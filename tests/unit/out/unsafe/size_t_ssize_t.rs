@@ -54,8 +54,9 @@ pub unsafe fn size_t_in_rules_3() {
                     {
                         let (__lhs, __arg0) = (
                             Indirection::indirection(__out.bind_lvalue_const()).as_ptr(),
-                            Indirection::indirection(__first.bind_lvalue_const()).as_ptr(),
+                            Indirection::indirection(__first.bind_lvalue_const()),
                         );
+                        let __arg0 = (__arg0.as_ptr() as *mut i32);
                         (*__lhs) = ((*__arg0) as u64);
                     };
                     PrefixIncrement::prefix_increment(__first.bind_lvalue());
@@ -140,11 +141,15 @@ pub unsafe fn size_t_in_rules_3() {
         match ((temporary!(__tmp_7, (&raw mut __tmp_7).write(((3), (4)))) as *mut (i32, i32)),) {
             (__tmp_6,) => {
                 {
-                    let (__return, (__arg0,)) = (&raw mut (*(p2)).0, (&raw mut (*__tmp_6).0,));
+                    let (__return, (__arg0,)) =
+                        (&raw mut (*(p2)).0, ((&mut (*__tmp_6).0).bind_rvalue(),));
+                    let __arg0 = (__arg0.as_ptr() as *mut i32);
                     __return.write(((*__arg0) as u64));
                 };
                 {
-                    let (__return, (__arg0,)) = (&raw mut (*(p2)).1, (&raw mut (*__tmp_6).1,));
+                    let (__return, (__arg0,)) =
+                        (&raw mut (*(p2)).1, ((&mut (*__tmp_6).1).bind_rvalue(),));
+                    let __arg0 = (__arg0.as_ptr() as *mut i32);
                     __return.write(((*__arg0) as u64));
                 };
             }
@@ -153,21 +158,25 @@ pub unsafe fn size_t_in_rules_3() {
     object!(pi, ((i32, i32)), |pi| (pi).write(((5), (6))));
     object!(p3, ((u64, u64)), |p3| {
         {
-            let (__return, (__arg0,)) = (&raw mut (*(p3)).0, (&raw const (pi).0,));
+            let (__return, (__arg0,)) = (&raw mut (*(p3)).0, ((&(pi).0).bind_lvalue_const(),));
+            let __arg0 = (__arg0.as_ptr() as *const i32);
             __return.write(((*__arg0) as u64));
         };
         {
-            let (__return, (__arg0,)) = (&raw mut (*(p3)).1, (&raw const (pi).1,));
+            let (__return, (__arg0,)) = (&raw mut (*(p3)).1, ((&(pi).1).bind_lvalue_const(),));
+            let __arg0 = (__arg0.as_ptr() as *const i32);
             __return.write(((*__arg0) as u64));
         };
     });
     {
         {
-            let (__lhs, __arg0) = (&raw mut (p).0, &raw const (pi).0);
+            let (__lhs, __arg0) = (&raw mut (p).0, (&(pi).0).bind_lvalue_const());
+            let __arg0 = (__arg0.as_ptr() as *const i32);
             (*__lhs) = ((*__arg0) as u64);
         };
         {
-            let (__lhs, __arg0) = (&raw mut (p).1, &raw const (pi).1);
+            let (__lhs, __arg0) = (&raw mut (p).1, (&(pi).1).bind_lvalue_const());
+            let __arg0 = (__arg0.as_ptr() as *const i32);
             (*__lhs) = ((*__arg0) as u64);
         };
     };
@@ -176,11 +185,13 @@ pub unsafe fn size_t_in_rules_3() {
         match ((temporary!(__tmp_9, (&raw mut __tmp_9).write(((7), (8)))) as *mut (i32, i32)),) {
             (__tmp_8,) => {
                 {
-                    let (__lhs, __arg0) = (&raw mut (p).0, &raw mut (*__tmp_8).0);
+                    let (__lhs, __arg0) = (&raw mut (p).0, (&mut (*__tmp_8).0).bind_rvalue());
+                    let __arg0 = (__arg0.as_ptr() as *mut i32);
                     (*__lhs) = ((*__arg0) as u64);
                 };
                 {
-                    let (__lhs, __arg0) = (&raw mut (p).1, &raw mut (*__tmp_8).1);
+                    let (__lhs, __arg0) = (&raw mut (p).1, (&mut (*__tmp_8).1).bind_rvalue());
+                    let __arg0 = (__arg0.as_ptr() as *mut i32);
                     (*__lhs) = ((*__arg0) as u64);
                 };
             }
@@ -262,6 +273,7 @@ pub unsafe fn size_t_in_rules_3() {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = (__arg0.as_ptr() as *mut i32);
                     __return.write(((*__arg0) as u64));
                 },
             );
@@ -282,7 +294,7 @@ pub unsafe fn size_t_in_rules_3() {
             (&mut v).bind_lvalue(),
             (RvalueRef::<u64>::bind(&raw mut __init),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {
@@ -308,8 +320,9 @@ pub unsafe fn size_t_in_rules_3() {
                 {
                     let (__lhs, __arg0) = (
                         Indirection::indirection(__it.bind_lvalue_const()).as_ptr(),
-                        &(k as u64) as *const u64,
+                        (&(k as u64)).bind_lvalue_const(),
                     );
+                    let __arg0 = (__arg0.as_ptr() as *const u64);
                     (*__lhs) = (*__arg0);
                 };
                 PrefixIncrement::prefix_increment(__it.bind_lvalue());

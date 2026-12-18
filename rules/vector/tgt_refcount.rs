@@ -5,11 +5,11 @@ use libcc2rs::*;
 use std::cell::RefCell;
 use std::rc::Rc;
 
-fn t5<T1, T2: ZeroInitialization>() -> CxxVector<T1, T2> {
+fn t5<T1: ByteRepr, T2: ZeroInitialization>() -> CxxVector<T1, T2> {
     CxxVector::zero_init()
 }
 
-fn t11<T1>() -> CxxVector<T1> {
+fn t11<T1: ByteRepr>() -> CxxVector<T1> {
     CxxVector::zero_init()
 }
 
@@ -21,11 +21,11 @@ fn t15<T1>() -> Ptr<bool> {
     Ptr::null()
 }
 
-fn t13<T1>() -> Ptr<T1> {
+fn t13<T1: ByteRepr>() -> Ptr<T1> {
     Ptr::null()
 }
 
-fn t14<T1>() -> Ptr<T1> {
+fn t14<T1: ByteRepr>() -> Ptr<T1> {
     Ptr::null()
 }
 
@@ -33,7 +33,7 @@ fn f38(ret: Ptr<CxxVector<bool, CxxAllocator<bool>>>, a0: usize, a1: LvalueRef<C
     Constructor::constructor(ret, (a0, a1))
 }
 
-fn f40<T1>(a0: Ptr<T1>) -> Ptr<T1> {
+fn f40<T1: ByteRepr>(a0: Ptr<T1>) -> Ptr<T1> {
     a0.to_end()
 }
 
@@ -52,15 +52,15 @@ fn f60<
     ret.write(CxxVector::erase(a0, a1))
 }
 
-fn f61<T1: 'static, T2: 'static>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> usize {
+fn f61<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> usize {
     CxxVector::size(a0)
 }
 
-fn f62<T1: 'static, T2: 'static>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> bool {
+fn f62<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> bool {
     CxxVector::empty(a0)
 }
 
-fn f63<T1: 'static, T2: DefaultConstructible + 'static>(ret: Ptr<CxxVector<T1, T2>>) {
+fn f63<T1: ByteRepr, T2: DefaultConstructible + ByteRepr>(ret: Ptr<CxxVector<T1, T2>>) {
     DefaultConstructible::default_constructor(ret)
 }
 
@@ -73,11 +73,11 @@ fn f64<
     CxxVector::pop_back(a0)
 }
 
-fn f65<T1: 'static, T2: 'static>(a0: LvalueRef<CxxVector<T1, T2>>) -> Ptr<T1> {
+fn f65<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<CxxVector<T1, T2>>) -> Ptr<T1> {
     CxxVector::data(a0)
 }
 
-fn f66<T1: 'static, T2: 'static>(a0: LvalueRef<CxxVector<T1, T2>>, a1: usize) -> Ptr<T1> {
+fn f66<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<CxxVector<T1, T2>>, a1: usize) -> Ptr<T1> {
     CxxVector::at(a0, a1)
 }
 
@@ -91,15 +91,15 @@ fn f67<
     Constructor::constructor(ret, (a0,))
 }
 
-fn f68<T1: 'static, T2: 'static>(a0: LvalueRef<CxxVector<T1, T2>>) -> Ptr<T1> {
+fn f68<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<CxxVector<T1, T2>>) -> Ptr<T1> {
     CxxVector::front(a0)
 }
 
-fn f69<T1: 'static, T2: 'static>(a0: LvalueRef<CxxVector<T1, T2>>) -> Ptr<T1> {
+fn f69<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<CxxVector<T1, T2>>) -> Ptr<T1> {
     CxxVector::back(a0)
 }
 
-fn f70<T1: 'static, T2: 'static>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> usize {
+fn f70<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> usize {
     CxxVector::capacity(a0)
 }
 
@@ -113,7 +113,7 @@ fn f71<
     CxxVector::reserve(a0, a1)
 }
 
-fn f72<T1: 'static, T2: 'static>(
+fn f72<T1: ByteRepr, T2: ByteRepr>(
     ret: Ptr<RandomAccessIterator<T1>>,
     a0: LvalueRef<CxxVector<T1, T2>>,
 ) {
@@ -149,7 +149,7 @@ fn f75<
     CxxVector::clear(a0)
 }
 
-fn f76<T1: 'static, T2: 'static>(
+fn f76<T1: ByteRepr, T2: ByteRepr>(
     ret: Ptr<RandomAccessIterator<T1>>,
     a0: LvalueRef<CxxVector<T1, T2>>,
 ) {
@@ -240,36 +240,38 @@ fn f92<
     );
 }
 
-fn f93<T1: 'static, T2: 'static>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> Ptr<T1> {
+fn f93<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> Ptr<T1> {
     CxxVector::data_const(a0)
 }
 
-fn f95<T1: 'static, T2: 'static>(
+fn f95<T1: ByteRepr, T2: ByteRepr>(
     ret: Ptr<RandomAccessIterator<T1>>,
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
 ) {
     ret.write(CxxVector::begin_const(a0))
 }
 
-fn f96<T1: 'static, T2: 'static>(
+fn f96<T1: ByteRepr, T2: ByteRepr>(
     ret: Ptr<RandomAccessIterator<T1>>,
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
 ) {
     ret.write(CxxVector::end_const(a0))
 }
 
-fn f97<T1: 'static, T2: 'static>(a0: LvalueRef<CxxVector<T1, T2>>, a1: LvalueRef<CxxVector<T1, T2>>)
-where
+fn f97<T1: ByteRepr, T2: ByteRepr>(
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: LvalueRef<CxxVector<T1, T2>>,
+) where
     CxxVector<T1, T2>: Swappable,
 {
     Swappable::swap(a0, a1)
 }
 
-fn f98<T1: 'static, T2: 'static>(a0: LvalueRef<Const<CxxVector<T1, T2>>>, a1: usize) -> Ptr<T1> {
+fn f98<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<Const<CxxVector<T1, T2>>>, a1: usize) -> Ptr<T1> {
     CxxVector::at_const(a0, a1)
 }
 
-fn f99<T1: 'static, T2: 'static>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> Ptr<T1> {
+fn f99<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> Ptr<T1> {
     CxxVector::back_const(a0)
 }
 
@@ -319,10 +321,10 @@ fn f103<T1: Cpp17Erasable<T2> + ByteRepr, T2: AllocatorTraits<ValueType = T1, Si
 where
     CxxVector<T1, T2>: MoveAssignable,
 {
-    MoveAssignable::move_assign(a0, a1)
+    MoveAssignable::move_assign(a0, a1).as_pointer()
 }
 
-fn f104<T1: 'static, T2: 'static>(
+fn f104<T1: ByteRepr, T2: ByteRepr>(
     ret: Ptr<RandomAccessIterator<T1>>,
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
 ) {
@@ -339,7 +341,7 @@ fn f105<
 where
     CxxVector<T1, T2>: CopyAssignable,
 {
-    CopyAssignable::copy_assign(a0, a1)
+    CopyAssignable::copy_assign(a0, a1).as_pointer()
 }
 
 fn f106<
@@ -351,7 +353,7 @@ fn f106<
     CxxVector::shrink_to_fit(a0)
 }
 
-fn f108<T1: 'static, T2: MoveConstructible>(
+fn f108<T1: ByteRepr, T2: MoveConstructible>(
     ret: Ptr<CxxVector<T1, T2>>,
     a0: RvalueRef<CxxVector<T1, T2>>,
 ) {
@@ -421,7 +423,7 @@ fn f117(ret: Ptr<Ptr<bool>>, a0: Ptr<bool>) {
     ret.write(a0)
 }
 
-fn f118<T1: 'static>(ret: Ptr<Ptr<bool>>, a0: LvalueRef<CxxVector<bool, T1>>, a1: usize) {
+fn f118<T1: ByteRepr>(ret: Ptr<Ptr<bool>>, a0: LvalueRef<CxxVector<bool, T1>>, a1: usize) {
     ret.write(CxxVector::element(a0, a1))
 }
 
@@ -440,68 +442,68 @@ fn f121(a0: Ptr<bool>, a1: Ptr<bool>) -> Ptr<bool> {
     a0
 }
 
-fn f123<T1: 'static, T2: 'static>(a0: LvalueRef<CxxVector<T1, T2>>, a1: usize) -> Ptr<T1> {
+fn f123<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<CxxVector<T1, T2>>, a1: usize) -> Ptr<T1> {
     CxxVector::element(a0, a1)
 }
 
-fn f124<T1: 'static, T2: 'static>(a0: LvalueRef<Const<CxxVector<T1, T2>>>, a1: usize) -> Ptr<T1> {
+fn f124<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<Const<CxxVector<T1, T2>>>, a1: usize) -> Ptr<T1> {
     CxxVector::element_const(a0, a1)
 }
 
-fn f125<T1: 'static>(a0: LvalueRef<Const<CxxVector<bool, T1>>>, a1: usize) -> bool {
+fn f125<T1: ByteRepr>(a0: LvalueRef<Const<CxxVector<bool, T1>>>, a1: usize) -> bool {
     CxxVector::element_const(a0, a1).read()
 }
 
-fn f126<T1: Cpp17EqualityComparable + 'static, T2: 'static>(
+fn f126<T1: Cpp17EqualityComparable + ByteRepr, T2: ByteRepr>(
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
     a1: LvalueRef<Const<CxxVector<T1, T2>>>,
 ) -> bool {
     Cpp17EqualityComparable::is_equal(a0, a1)
 }
 
-fn f127<T1: Cpp17EqualityComparable + 'static, T2: 'static>(
+fn f127<T1: Cpp17EqualityComparable + ByteRepr, T2: ByteRepr>(
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
     a1: LvalueRef<Const<CxxVector<T1, T2>>>,
 ) -> bool {
     NotEqualComparable::is_not_equal(a0, a1)
 }
 
-fn f128<T1: LessThanComparable + 'static, T2: 'static>(
+fn f128<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
     a1: LvalueRef<Const<CxxVector<T1, T2>>>,
 ) -> bool {
     LessThanComparable::is_less(a0, a1)
 }
 
-fn f129<T1: LessThanComparable + 'static, T2: 'static>(
+fn f129<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
     a1: LvalueRef<Const<CxxVector<T1, T2>>>,
 ) -> bool {
     GreaterThanComparable::is_greater(a0, a1)
 }
 
-fn f130<T1: LessThanComparable + 'static, T2: 'static>(
+fn f130<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
     a1: LvalueRef<Const<CxxVector<T1, T2>>>,
 ) -> bool {
     LessEqualComparable::is_less_equal(a0, a1)
 }
 
-fn f131<T1: LessThanComparable + 'static, T2: 'static>(
+fn f131<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
     a1: LvalueRef<Const<CxxVector<T1, T2>>>,
 ) -> bool {
     GreaterEqualComparable::is_greater_equal(a0, a1)
 }
 
-fn f132<T1: Cpp17EqualityComparable + 'static, T2: 'static>(
+fn f132<T1: Cpp17EqualityComparable + ByteRepr, T2: ByteRepr>(
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
     a1: LvalueRef<Const<CxxVector<T1, T2>>>,
 ) -> bool {
     !Cpp17EqualityComparable::is_equal(a0, a1)
 }
 
-fn f133<T1: IsThreeWayComparable + ByteRepr + 'static, T2: 'static>(
+fn f133<T1: IsThreeWayComparable + ByteRepr, T2: ByteRepr>(
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
     a1: LvalueRef<Const<CxxVector<T1, T2>>>,
 ) -> bool
@@ -511,7 +513,7 @@ where
     is_lt(CxxVector::compare_three_way(a0, a1))
 }
 
-fn f134<T1: IsThreeWayComparable + ByteRepr + 'static, T2: 'static>(
+fn f134<T1: IsThreeWayComparable + ByteRepr, T2: ByteRepr>(
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
     a1: LvalueRef<Const<CxxVector<T1, T2>>>,
 ) -> bool
@@ -521,7 +523,7 @@ where
     is_gt(CxxVector::compare_three_way(a0, a1))
 }
 
-fn f135<T1: IsThreeWayComparable + ByteRepr + 'static, T2: 'static>(
+fn f135<T1: IsThreeWayComparable + ByteRepr, T2: ByteRepr>(
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
     a1: LvalueRef<Const<CxxVector<T1, T2>>>,
 ) -> bool
@@ -531,7 +533,7 @@ where
     is_lteq(CxxVector::compare_three_way(a0, a1))
 }
 
-fn f136<T1: IsThreeWayComparable + ByteRepr + 'static, T2: 'static>(
+fn f136<T1: IsThreeWayComparable + ByteRepr, T2: ByteRepr>(
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
     a1: LvalueRef<Const<CxxVector<T1, T2>>>,
 ) -> bool
@@ -541,7 +543,7 @@ where
     is_gteq(CxxVector::compare_three_way(a0, a1))
 }
 
-fn f137<T1: IsThreeWayComparable + ByteRepr + 'static, T2: 'static>(
+fn f137<T1: IsThreeWayComparable + ByteRepr, T2: ByteRepr>(
     ret: Ptr<SynthThreeWayResult<T1>>,
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
     a1: LvalueRef<Const<CxxVector<T1, T2>>>,
@@ -552,7 +554,10 @@ fn f137<T1: IsThreeWayComparable + ByteRepr + 'static, T2: 'static>(
     ret.write(CxxVector::compare_three_way(a0, a1))
 }
 
-fn f138<T1: 'static, T2: CopyConstructible>(ret: Ptr<CxxVector<T1, T2>>, a0: LvalueRef<Const<T2>>) {
+fn f138<T1: ByteRepr, T2: CopyConstructible>(
+    ret: Ptr<CxxVector<T1, T2>>,
+    a0: LvalueRef<Const<T2>>,
+) {
     Constructor::constructor(ret, (a0,))
 }
 
@@ -590,7 +595,7 @@ fn f141<
     Constructor::constructor(ret, (a0, a1))
 }
 
-fn f142<T1: 'static, T2: ByteRepr>(
+fn f142<T1: ByteRepr, T2: ByteRepr>(
     ret: Ptr<CxxVector<T1, T2>>,
     a0: RvalueRef<CxxVector<T1, T2>>,
     a1: LvalueRef<Const<T2>>,
@@ -641,24 +646,24 @@ fn f144<
     );
 }
 
-fn f145<T1: 'static, T2: 'static>(
+fn f145<T1: ByteRepr, T2: ByteRepr>(
     ret: Ptr<RandomAccessIterator<T1>>,
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
 ) {
     ret.write(CxxVector::begin_const(a0))
 }
 
-fn f146<T1: 'static, T2: 'static>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> Ptr<T1> {
+fn f146<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> Ptr<T1> {
     CxxVector::front_const(a0)
 }
 
-fn f147<T1: 'static, T2: AllocatorTraits<SizeType = usize>>(
+fn f147<T1: ByteRepr, T2: AllocatorTraits<SizeType = usize>>(
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
 ) -> usize {
     CxxVector::max_size(a0)
 }
 
-fn f148<T1: 'static, T2: CopyConstructible + ByteRepr>(
+fn f148<T1: ByteRepr, T2: CopyConstructible + ByteRepr>(
     ret: Ptr<T2>,
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
 ) {

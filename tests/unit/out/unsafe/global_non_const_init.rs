@@ -72,9 +72,9 @@ pub static mut str_9: std::cell::LazyCell<Vec<libc::c_char>> =
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(BindTo::bind_lvalue(std::cell::LazyCell::force_mut(
-                    &mut *&raw mut str_9,
-                )))
+                Destructible::destroy(ReferenceBinding::bind_lvalue(
+                    std::cell::LazyCell::force_mut(&mut *&raw mut str_9),
+                ))
             });
             __static
         }
@@ -117,8 +117,8 @@ impl Singleton {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
     }
-    pub unsafe fn instance() -> *mut Singleton {
-        return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut s_15));
+    pub unsafe fn instance() -> LvalueRef<Singleton> {
+        return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut s_15)));
     }
 }
 impl Default for Singleton {
@@ -164,10 +164,17 @@ unsafe fn main_0() -> i32 {
     assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut inline_member_11)).v) == (5)));
     assert!(((local_static_12()) == (7)));
     assert!(((local_static_12()) == (7)));
-    (*Singleton::instance()).hits.postfix_inc();
-    (*Singleton::instance()).hits.postfix_inc();
-    assert!((((*Singleton::instance()).hits) == (2)));
-    assert!(((Singleton::instance()) == (Singleton::instance())));
+    (*((Singleton::instance()).as_ptr() as *mut Singleton))
+        .hits
+        .postfix_inc();
+    (*((Singleton::instance()).as_ptr() as *mut Singleton))
+        .hits
+        .postfix_inc();
+    assert!((((*((Singleton::instance()).as_ptr() as *mut Singleton)).hits) == (2)));
+    assert!(
+        (((Singleton::instance()).as_ptr() as *mut Singleton)
+            == ((Singleton::instance()).as_ptr() as *mut Singleton))
+    );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

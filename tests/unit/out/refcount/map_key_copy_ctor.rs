@@ -38,15 +38,21 @@ impl Key {
         field!(this, k).write(o.with(|__s| __s.k));
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn operator_lt(this: LvalueRef<Const<Self>>, o: Ptr<Key>) -> bool {
+    pub fn operator_lt(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Key>>) -> bool {
         let this = this.as_pointer();
+        let o = o.as_pointer();
         return ({ this.with(|__s| __s.k) } < { o.with(|__s| __s.k) });
     }
 }
 operators!(
     Key,
     is_less = |__lhs, __rhs| {
-        ({ Key::operator_lt(LvalueRef::bind((__lhs).clone()), (__rhs).clone()) })
+        ({
+            Key::operator_lt(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
     },
 );
 pub fn make_key_3(__return: Ptr<Key>, mut k: i32) {

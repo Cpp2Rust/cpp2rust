@@ -30,12 +30,14 @@ impl Access_S_ {
         let this = (this.as_ptr() as *mut Access_S_);
         return (((*p).base) + (1));
     }
-    pub unsafe fn ref_3(this: LvalueRef<Self>, r: *mut S) -> i32 {
+    pub unsafe fn ref_3(this: LvalueRef<Self>, r: LvalueRef<S>) -> i32 {
         let this = (this.as_ptr() as *mut Access_S_);
+        let r = (r.as_ptr() as *mut S);
         return (((*r).base) + (2));
     }
-    pub unsafe fn ref_4(this: LvalueRef<Self>, r: *const S) -> i32 {
+    pub unsafe fn ref_4(this: LvalueRef<Self>, r: LvalueRef<Const<S>>) -> i32 {
         let this = (this.as_ptr() as *mut Access_S_);
+        let r = (r.as_ptr() as *const S);
         return (((*r).base) + (3));
     }
 }
@@ -55,12 +57,14 @@ impl S {
         let this = (this.as_ptr() as *const S);
         return ((((*this).base) + (x as i32)) + (1));
     }
-    pub unsafe fn take_6(this: LvalueRef<Const<Self>>, x: *mut i32) -> i32 {
+    pub unsafe fn take_6(this: LvalueRef<Const<Self>>, x: LvalueRef<i32>) -> i32 {
         let this = (this.as_ptr() as *const S);
+        let x = (x.as_ptr() as *mut i32);
         return ((((*this).base) + (*x)) + (1));
     }
-    pub unsafe fn take_7(this: LvalueRef<Const<Self>>, x: *mut i32) -> i32 {
+    pub unsafe fn take_7(this: LvalueRef<Const<Self>>, x: RvalueRef<i32>) -> i32 {
         let this = (this.as_ptr() as *const S);
+        let x = (x.as_ptr() as *mut i32);
         return ((((*this).base) + (*x)) + (2));
     }
     pub unsafe fn pick_8(this: LvalueRef<Const<Self>>, p: ParameterObject<(i32, i32)>) -> i32 {
@@ -101,22 +105,24 @@ impl S {
     }
     pub unsafe fn combine_13(
         this: LvalueRef<Const<Self>>,
-        p: *const (i32, i64),
+        p: LvalueRef<Const<(i32, i64)>>,
         mut f: Option<unsafe fn(i32) -> i32>,
         mut q: *const i32,
         mut n: u64,
     ) -> i32 {
         let this = (this.as_ptr() as *const S);
+        let p = (p.as_ptr() as *const (i32, i64));
         return (((((*this).base) + (((*p).1) as i32)) + ((f).unwrap()((*q)))) + (n as i32));
     }
     pub unsafe fn combine_14(
         this: LvalueRef<Const<Self>>,
-        p: *const (i32, i32),
+        p: LvalueRef<Const<(i32, i32)>>,
         mut f: Option<unsafe fn(*mut i32, i32)>,
         mut q: *mut i32,
         mut n: u64,
     ) -> i32 {
         let this = (this.as_ptr() as *const S);
+        let p = (p.as_ptr() as *const (i32, i32));
         (f).unwrap()(q, (n as i32));
         return ((((*this).base) + ((*p).0)) + (*q));
     }
@@ -169,13 +175,13 @@ unsafe fn main_0() -> i32 {
     assert!(((S::plain_4(LvalueRef::bind(&raw const s), 1,)) == (101)));
     assert!(((S::plain_5(LvalueRef::bind(&raw const s), 1_i64,)) == (102)));
     let mut y: i32 = 1;
-    assert!(((S::take_6(LvalueRef::bind(&raw const s), &mut y,)) == (102)));
+    assert!(((S::take_6(LvalueRef::bind(&raw const s), LvalueRef::bind(&mut y),)) == (102)));
     {
         temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_0 = 5);
-                S::take_7(LvalueRef::bind(&raw const s), &mut __tmp_0)
+                S::take_7(LvalueRef::bind(&raw const s), RvalueRef::bind(&mut __tmp_0))
             }) == (107))
         )
     };
@@ -214,7 +220,7 @@ unsafe fn main_0() -> i32 {
                 temporary!(__tmp_3, (&raw mut __tmp_3).write(((1), (2_i64))));
                 S::combine_13(
                     LvalueRef::bind(&raw const s),
-                    &mut __tmp_3,
+                    LvalueRef::bind(&mut __tmp_3),
                     Some(twice_2),
                     (&c as *const i32),
                     4_u64,
@@ -230,7 +236,7 @@ unsafe fn main_0() -> i32 {
                 temporary!(__tmp_4, (&raw mut __tmp_4).write(((1), (2))));
                 S::combine_14(
                     LvalueRef::bind(&raw const s),
-                    &mut __tmp_4,
+                    LvalueRef::bind(&mut __tmp_4),
                     Some(add_1),
                     (&mut z as *mut i32),
                     5_u64,
@@ -244,8 +250,8 @@ unsafe fn main_0() -> i32 {
     let cr: *const S = &s;
     assert!(((Access_S_::get_1(LvalueRef::bind(&raw mut a), (&mut s as *mut S),)) == (100)));
     assert!(((Access_S_::get_2(LvalueRef::bind(&raw mut a), cs,)) == (101)));
-    assert!(((Access_S_::ref_3(LvalueRef::bind(&raw mut a), &mut s,)) == (102)));
-    assert!(((Access_S_::ref_4(LvalueRef::bind(&raw mut a), cr,)) == (103)));
+    assert!(((Access_S_::ref_3(LvalueRef::bind(&raw mut a), LvalueRef::bind(&mut s),)) == (102)));
+    assert!(((Access_S_::ref_4(LvalueRef::bind(&raw mut a), LvalueRef::bind(cr),)) == (103)));
     let mut b: Box_ = Box_ { v: 4 };
     assert!(((b.v) == (4)));
     return 0;

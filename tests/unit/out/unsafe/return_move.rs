@@ -68,7 +68,8 @@ pub unsafe fn ret_struct_9(mut a: i32, mut n: *mut node) -> pair_t {
 pub unsafe fn ret_struct_param_10(mut p: pair_t) -> pair_t {
     return p;
 }
-pub unsafe fn ret_struct_ref_11(p: *mut pair_t) -> pair_t {
+pub unsafe fn ret_struct_ref_11(p: LvalueRef<pair_t>) -> pair_t {
+    let p = (p.as_ptr() as *mut pair_t);
     return (*p);
 }
 pub unsafe fn ret_vec_12(__return: *mut CxxVector<i32>, v: ParameterObject<CxxVector<i32>>) {
@@ -124,7 +125,7 @@ unsafe fn main_0() -> i32 {
     assert!((((p.a) == (4)) && ((p.n) == (&mut a as *mut node))));
     let mut q: pair_t = ret_struct_param_10(p);
     assert!((((q.a) == (4)) && ((q.n) == (&mut a as *mut node))));
-    let mut r: pair_t = ret_struct_ref_11(&mut q);
+    let mut r: pair_t = ret_struct_ref_11(LvalueRef::bind(&mut q));
     assert!((((r.a) == (4)) && ((r.n) == (&mut a as *mut node))));
     {
         temporary!(__tmp_1: CxxVector<i32> = ZeroInitialization::zero_init());

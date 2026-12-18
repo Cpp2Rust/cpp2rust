@@ -52,7 +52,8 @@ impl Pair {
         };
     }
 }
-pub fn DoStuffWithSafePointer_0(safe_ptr: Ptr<Option<Value<SafePointer>>>) {
+pub fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Value<SafePointer>>>) {
+    let safe_ptr = safe_ptr.as_pointer();
     object!(x1, (Option<Value<i32>>), |x1| (x1.clone())
         .write(Some(Rc::new(RefCell::new(0)))));
     object!(x2, (Option<Value<i32>>), |x2| (x2.clone())
@@ -286,7 +287,7 @@ fn main_0() -> i32 {
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }))))
     });
-    ({ DoStuffWithSafePointer_0(safe_ptr.as_pointer()) });
+    ({ DoStuffWithSafePointer_0(LvalueRef::bind(safe_ptr.as_pointer())) });
     {
         temporary!(__tmp_1: Value<Option<Value<SafePointer>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(

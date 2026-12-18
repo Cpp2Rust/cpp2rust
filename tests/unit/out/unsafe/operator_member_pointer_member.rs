@@ -20,8 +20,10 @@ pub struct Inner {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Table {}
 impl Table {
-    pub unsafe fn operator_index(mut i: i32) -> *mut i32 {
-        return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut table_0))[(i) as usize];
+    pub unsafe fn operator_index(mut i: i32) -> LvalueRef<i32> {
+        return LvalueRef::bind(
+            &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut table_0))[(i) as usize],
+        );
     }
 }
 pub static mut table_0: std::cell::LazyCell<[i32; 3]> =
@@ -35,17 +37,20 @@ pub struct S {
     pub inner: Inner,
 }
 impl S {
-    pub unsafe fn operator_index_1(this: LvalueRef<Self>, mut i: i32) -> *mut i32 {
+    pub unsafe fn operator_index_1(this: LvalueRef<Self>, mut i: i32) -> LvalueRef<i32> {
         let this = (this.as_ptr() as *mut S);
-        return &mut (*this).data[(i) as usize];
+        return LvalueRef::bind(&mut (*this).data[(i) as usize]);
     }
-    pub unsafe fn operator_index_2(this: LvalueRef<Const<Self>>, mut i: i32) -> *const i32 {
+    pub unsafe fn operator_index_2(
+        this: LvalueRef<Const<Self>>,
+        mut i: i32,
+    ) -> LvalueRef<Const<i32>> {
         let this = (this.as_ptr() as *const S);
-        return &(*this).data[(i) as usize];
+        return LvalueRef::bind(&(*this).data[(i) as usize]);
     }
-    pub unsafe fn operator_deref(this: LvalueRef<Self>) -> *mut Inner {
+    pub unsafe fn operator_deref(this: LvalueRef<Self>) -> LvalueRef<Inner> {
         let this = (this.as_ptr() as *mut S);
-        return &mut (*this).inner;
+        return LvalueRef::bind(&mut (*this).inner);
     }
     pub unsafe fn operator_arrow(this: LvalueRef<Self>) -> *mut Inner {
         let this = (this.as_ptr() as *mut S);
@@ -59,7 +64,10 @@ impl S {
 operators!(
     S,
     indirection = |__lhs: LvalueRef<S>| -> LvalueRef<Inner> {
-        (LvalueRef::bind(&mut (*S::operator_deref(LvalueRef::bind(&raw mut (*__lhs))))))
+        (LvalueRef::bind(
+            &mut (*((S::operator_deref(LvalueRef::bind(&raw mut (*__lhs)))).as_ptr()
+                as *mut Inner)),
+        ))
     },
 );
 operators!(
@@ -77,14 +85,20 @@ operators!(
     S,
     i32,
     subscripting = |__lhs, __rhs| -> LvalueRef<Const<i32>> {
-        (LvalueRef::bind(&(*S::operator_index_2(LvalueRef::bind(&raw const (*__lhs)), (*__rhs)))))
+        (LvalueRef::bind(
+            &(*((S::operator_index_2(LvalueRef::bind(&raw const (*__lhs)), (*__rhs))).as_ptr()
+                as *const i32)),
+        ))
     },
 );
 operators!(
     S,
     i32,
     subscripting = |__lhs: LvalueRef<S>, __rhs: LvalueRef<Const<i32>>| -> LvalueRef<i32> {
-        (LvalueRef::bind(&mut (*S::operator_index_1(LvalueRef::bind(&raw mut (*__lhs)), (*__rhs)))))
+        (LvalueRef::bind(
+            &mut (*((S::operator_index_1(LvalueRef::bind(&raw mut (*__lhs)), (*__rhs))).as_ptr()
+                as *mut i32)),
+        ))
     },
 );
 pub fn main() {
@@ -98,13 +112,22 @@ unsafe fn main_0() -> i32 {
         data: [1, 2, 3],
         inner: Inner { x: 9 },
     };
-    assert!(((*S::operator_index_1(LvalueRef::bind(&raw mut s), 1,)) == (2)));
-    (*S::operator_index_1(LvalueRef::bind(&raw mut s), 1)) = 20;
-    assert!(((*S::operator_index_1(LvalueRef::bind(&raw mut s), 1,)) == (20)));
+    assert!(
+        ((*((S::operator_index_1(LvalueRef::bind(&raw mut s), 1,)).as_ptr() as *mut i32)) == (2))
+    );
+    (*((S::operator_index_1(LvalueRef::bind(&raw mut s), 1)).as_ptr() as *mut i32)) = 20;
+    assert!(
+        ((*((S::operator_index_1(LvalueRef::bind(&raw mut s), 1,)).as_ptr() as *mut i32)) == (20))
+    );
     let cs: *const S = &s;
-    assert!(((*S::operator_index_2(LvalueRef::bind(&raw const (*cs)), 2,)) == (3)));
-    assert!((((*S::operator_deref(LvalueRef::bind(&raw mut s),)).x) == (9)));
-    (*S::operator_deref(LvalueRef::bind(&raw mut s))).x = 10;
+    assert!(
+        ((*((S::operator_index_2(LvalueRef::bind(&raw const (*cs)), 2,)).as_ptr() as *const i32))
+            == (3))
+    );
+    assert!(
+        (((*((S::operator_deref(LvalueRef::bind(&raw mut s),)).as_ptr() as *mut Inner)).x) == (9))
+    );
+    (*((S::operator_deref(LvalueRef::bind(&raw mut s))).as_ptr() as *mut Inner)).x = 10;
     assert!((((*S::operator_arrow(LvalueRef::bind(&raw mut s),)).x) == (10)));
     (*S::operator_arrow(LvalueRef::bind(&raw mut s))).x = 11;
     assert!(((s.inner.x) == (11)));
@@ -113,8 +136,8 @@ unsafe fn main_0() -> i32 {
     (*p) = 5;
     assert!(((s.data[(0) as usize]) == (5)));
     let mut t: Table = <Table>::default();
-    assert!(((*Table::operator_index(1,)) == (8)));
-    (*Table::operator_index(1)) = 80;
+    assert!(((*((Table::operator_index(1,)).as_ptr() as *mut i32)) == (8)));
+    (*((Table::operator_index(1)).as_ptr() as *mut i32)) = 80;
     assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut table_0))[(1) as usize]) == (80)));
     return 0;
 }

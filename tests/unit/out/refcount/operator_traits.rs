@@ -15,15 +15,21 @@ pub struct Lt {
     pub v: i32,
 }
 impl Lt {
-    pub fn operator_lt(this: LvalueRef<Const<Self>>, o: Ptr<Lt>) -> bool {
+    pub fn operator_lt(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Lt>>) -> bool {
         let this = this.as_pointer();
+        let o = o.as_pointer();
         return ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) });
     }
 }
 operators!(
     Lt,
     is_less = |__lhs, __rhs| {
-        ({ Lt::operator_lt(LvalueRef::bind((__lhs).clone()), (__rhs).clone()) })
+        ({
+            Lt::operator_lt(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
     },
 );
 #[derive(TypeTraits)]
@@ -35,18 +41,29 @@ pub struct Eq {
     pub v: i32,
 }
 impl Eq {
-    pub fn operator_eq(this: LvalueRef<Const<Self>>, o: Ptr<Eq>) -> bool {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Eq>>) -> bool {
         let this = this.as_pointer();
+        let o = o.as_pointer();
         return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
     }
 }
 operators!(
     Eq,
     is_equal = |__lhs, __rhs| {
-        ({ Eq::operator_eq(LvalueRef::bind((__lhs).clone()), (__rhs).clone()) })
+        ({
+            Eq::operator_eq(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
     },
     is_not_equal = |__lhs, __rhs| {
-        !({ Eq::operator_eq(LvalueRef::bind((__lhs).clone()), (__rhs).clone()) })
+        !({
+            Eq::operator_eq(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
     },
 );
 #[derive(TypeTraits)]
@@ -59,44 +76,88 @@ pub struct Cmp {
     pub v: i32,
 }
 impl Cmp {
-    pub fn operator_cmp(this: LvalueRef<Const<Self>>, o: Ptr<Cmp>) -> libcc2rs::StrongOrdering {
+    pub fn operator_cmp(
+        this: LvalueRef<Const<Self>>,
+        o: LvalueRef<Const<Cmp>>,
+    ) -> libcc2rs::StrongOrdering {
         let this = this.as_pointer();
+        let o = o.as_pointer();
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
             &(this.with(|__s| __s.v)),
             &(o.with(|__s| __s.v)),
         ));
     }
-    pub fn operator_eq(this: LvalueRef<Const<Self>>, o: Ptr<Cmp>) -> bool {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Cmp>>) -> bool {
         let this = this.as_pointer();
+        let o = o.as_pointer();
         return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
     }
 }
 operators!(
     Cmp,
     is_equal = |__lhs, __rhs| {
-        ({ Cmp::operator_eq(LvalueRef::bind((__lhs).clone()), (__rhs).clone()) })
+        ({
+            Cmp::operator_eq(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
     },
     is_not_equal = |__lhs, __rhs| {
-        !({ Cmp::operator_eq(LvalueRef::bind((__lhs).clone()), (__rhs).clone()) })
+        !({
+            Cmp::operator_eq(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
     },
     is_less = |__lhs, __rhs| {
-        libcc2rs::is_lt(({ Cmp::operator_cmp(LvalueRef::bind((__lhs).clone()), (__rhs).clone()) }))
+        libcc2rs::is_lt(
+            ({
+                Cmp::operator_cmp(
+                    LvalueRef::bind((__lhs).clone()),
+                    LvalueRef::bind((__rhs).clone()),
+                )
+            }),
+        )
     },
     is_greater = |__lhs, __rhs| {
-        libcc2rs::is_gt(({ Cmp::operator_cmp(LvalueRef::bind((__lhs).clone()), (__rhs).clone()) }))
+        libcc2rs::is_gt(
+            ({
+                Cmp::operator_cmp(
+                    LvalueRef::bind((__lhs).clone()),
+                    LvalueRef::bind((__rhs).clone()),
+                )
+            }),
+        )
     },
     is_less_equal = |__lhs, __rhs| {
         libcc2rs::is_lteq(
-            ({ Cmp::operator_cmp(LvalueRef::bind((__lhs).clone()), (__rhs).clone()) }),
+            ({
+                Cmp::operator_cmp(
+                    LvalueRef::bind((__lhs).clone()),
+                    LvalueRef::bind((__rhs).clone()),
+                )
+            }),
         )
     },
     is_greater_equal = |__lhs, __rhs| {
         libcc2rs::is_gteq(
-            ({ Cmp::operator_cmp(LvalueRef::bind((__lhs).clone()), (__rhs).clone()) }),
+            ({
+                Cmp::operator_cmp(
+                    LvalueRef::bind((__lhs).clone()),
+                    LvalueRef::bind((__rhs).clone()),
+                )
+            }),
         )
     },
     three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        ({ Cmp::operator_cmp(LvalueRef::bind((__lhs).clone()), (__rhs).clone()) })
+        ({
+            Cmp::operator_cmp(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
     },
 );
 #[derive(TypeTraits)]
@@ -109,20 +170,49 @@ pub struct Free {
 }
 operators!(
     Free,
-    is_equal = |__lhs, __rhs| { ({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) },
-    is_not_equal = |__lhs, __rhs| { !({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) },
-    is_less = |__lhs, __rhs| { ({ operator_lt_1((__lhs).clone(), (__rhs).clone(),) }) },
+    is_equal = |__lhs, __rhs| {
+        ({
+            operator_eq_0(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !({
+            operator_eq_0(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        ({
+            operator_lt_1(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
 );
-pub fn operator_lt_1(a: Ptr<Free>, b: Ptr<Free>) -> bool {
+pub fn operator_lt_1(a: LvalueRef<Const<Free>>, b: LvalueRef<Const<Free>>) -> bool {
+    let a = a.as_pointer();
+    let b = b.as_pointer();
     return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
 }
-pub fn operator_eq_0(a: Ptr<Free>, b: Ptr<Free>) -> bool {
+pub fn operator_eq_0(a: LvalueRef<Const<Free>>, b: LvalueRef<Const<Free>>) -> bool {
+    let a = a.as_pointer();
+    let b = b.as_pointer();
     return ({ a.with(|__s| __s.v) } == { b.with(|__s| __s.v) });
 }
-pub fn operator_eq_2(a: Ptr<Wrapped_int_>, b: Ptr<Wrapped_int_>) -> bool {
+pub fn operator_eq_2(a: LvalueRef<Const<Wrapped_int_>>, b: LvalueRef<Const<Wrapped_int_>>) -> bool {
+    let a = a.as_pointer();
+    let b = b.as_pointer();
     return ({ a.with(|__s| __s.v) } == { b.with(|__s| __s.v) });
 }
-pub fn operator_lt_3(a: Ptr<Wrapped_int_>, b: Ptr<Wrapped_int_>) -> bool {
+pub fn operator_lt_3(a: LvalueRef<Const<Wrapped_int_>>, b: LvalueRef<Const<Wrapped_int_>>) -> bool {
+    let a = a.as_pointer();
+    let b = b.as_pointer();
     return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
 }
 #[derive(TypeTraits)]
@@ -135,9 +225,30 @@ pub struct Wrapped_int_ {
 }
 operators!(
     Wrapped_int_,
-    is_equal = |__lhs, __rhs| { ({ operator_eq_2((__lhs).clone(), (__rhs).clone(),) }) },
-    is_not_equal = |__lhs, __rhs| { !({ operator_eq_2((__lhs).clone(), (__rhs).clone(),) }) },
-    is_less = |__lhs, __rhs| { ({ operator_lt_3((__lhs).clone(), (__rhs).clone(),) }) },
+    is_equal = |__lhs, __rhs| {
+        ({
+            operator_eq_2(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !({
+            operator_eq_2(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        ({
+            operator_lt_3(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
 );
 pub fn main() {
     __cpp2rust_init_globals();

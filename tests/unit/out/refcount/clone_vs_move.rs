@@ -467,7 +467,8 @@ fn main_0() -> i32 {
     CopyAssignable::copy_assign(
         (v4.as_pointer()).bind_lvalue(),
         (v2.as_pointer()).bind_lvalue_const(),
-    );
+    )
+    .as_pointer();
     {
         let mut i: i32 = 0;
         'loop_: while (i < N) {

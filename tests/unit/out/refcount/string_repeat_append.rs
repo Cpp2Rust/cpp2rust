@@ -6,7 +6,8 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn append_to_reference_0(s: Ptr<Vec<i8>>) {
+pub fn append_to_reference_0(s: LvalueRef<Vec<i8>>) {
+    let s = s.as_pointer();
     s.with_mut(|__b0| {
         (*__b0).pop();
         (*__b0).resize((*__b0).len() + (1_usize), ('r' as i8));
@@ -185,7 +186,7 @@ fn main_0() -> i32 {
         __bytes.push(0);
         (indirect.clone()).write(__bytes)
     });
-    ({ append_to_reference_0(indirect.as_pointer()) });
+    ({ append_to_reference_0(LvalueRef::bind(indirect.as_pointer())) });
     assert!(
         ({
             (Ptr::<i8>::from_string_literal(b"cr")).with_c_str(|__s| {

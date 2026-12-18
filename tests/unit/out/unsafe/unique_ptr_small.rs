@@ -7,7 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn change_0(n: *mut Option<Box<i32>>) {
+pub unsafe fn change_0(n: LvalueRef<Option<Box<i32>>>) {
+    let n = (n.as_ptr() as *mut Option<Box<i32>>);
     object!(m, (Option<Box<i32>>), |m| (m).write(Some(Box::new(20))));
     {
         (*n) = (m).take();
@@ -21,7 +22,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(n, (Option<Box<i32>>), |n| (n).write(Some(Box::new(10))));
-    change_0(&mut n);
+    change_0(LvalueRef::bind(&mut n));
     assert!(
         ((*(n)
             .as_deref()

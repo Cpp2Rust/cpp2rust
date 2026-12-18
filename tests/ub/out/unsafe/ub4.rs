@@ -7,7 +7,9 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn smaller_0(x1: *mut i32, x2: *mut i32) -> *mut i32 {
+pub unsafe fn smaller_0(x1: LvalueRef<i32>, x2: LvalueRef<i32>) -> *mut i32 {
+    let x1 = (x1.as_ptr() as *mut i32);
+    let x2 = (x2.as_ptr() as *mut i32);
     return if ((*x1) < (*x2)) { (x1) } else { (x2) };
 }
 pub fn main() {
@@ -21,7 +23,7 @@ unsafe fn main_0() -> i32 {
     let mut x1: i32 = 1;
     if (x1 != 0) {
         let mut x2: i32 = -1_i32;
-        out = smaller_0(&mut x1, &mut x2);
+        out = smaller_0(LvalueRef::bind(&mut x1), LvalueRef::bind(&mut x2));
     }
     return (*out);
 }

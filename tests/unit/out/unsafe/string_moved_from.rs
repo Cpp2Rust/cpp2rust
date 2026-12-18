@@ -9,9 +9,11 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn print_moved_from_0(
     mut label: *const libc::c_char,
-    from: *const Vec<libc::c_char>,
-    to: *const Vec<libc::c_char>,
+    from: LvalueRef<Const<Vec<libc::c_char>>>,
+    to: LvalueRef<Const<Vec<libc::c_char>>>,
 ) {
+    let from = (from.as_ptr() as *const Vec<libc::c_char>);
+    let to = (to.as_ptr() as *const Vec<libc::c_char>);
     object!(sub, (Vec<libc::c_char>), |sub| {
         let __range = (0_usize)
             ..::std::cmp::min(
@@ -55,14 +57,19 @@ pub unsafe fn return_parameter_2(
     (__return).write(std::mem::replace(&mut (*word), vec![0]));
     return;
 }
-pub unsafe fn return_reference_3(__return: *mut Vec<libc::c_char>, word: *mut Vec<libc::c_char>) {
+pub unsafe fn return_reference_3(
+    __return: *mut Vec<libc::c_char>,
+    word: LvalueRef<Vec<libc::c_char>>,
+) {
+    let word = (word.as_ptr() as *mut Vec<libc::c_char>);
     (__return).write(std::mem::replace(&mut (*word), vec![0]));
     return;
 }
 pub unsafe fn return_rvalue_reference_4(
     __return: *mut Vec<libc::c_char>,
-    word: *mut Vec<libc::c_char>,
+    word: RvalueRef<Vec<libc::c_char>>,
 ) {
+    let word = (word.as_ptr() as *mut Vec<libc::c_char>);
     (__return).write(std::mem::replace(&mut (*word), vec![0]));
     return;
 }
@@ -76,7 +83,11 @@ unsafe fn main_0() -> i32 {
     object!(empty, (Vec<libc::c_char>), |empty| (empty).write(vec![0]));
     object!(from_empty, (Vec<libc::c_char>), |from_empty| (from_empty)
         .write(std::mem::replace(&mut (empty), vec![0])));
-    print_moved_from_0(c"construct empty".as_ptr(), &empty, &from_empty);
+    print_moved_from_0(
+        c"construct empty".as_ptr(),
+        LvalueRef::bind(&empty),
+        LvalueRef::bind(&from_empty),
+    );
     object!(word, (Vec<libc::c_char>), |word| (word).write(
         std::slice::from_raw_parts(
             (c"hello".as_ptr()),
@@ -89,7 +100,11 @@ unsafe fn main_0() -> i32 {
     ));
     object!(from_word, (Vec<libc::c_char>), |from_word| (from_word)
         .write(std::mem::replace(&mut (word), vec![0])));
-    print_moved_from_0(c"construct word".as_ptr(), &word, &from_word);
+    print_moved_from_0(
+        c"construct word".as_ptr(),
+        LvalueRef::bind(&word),
+        LvalueRef::bind(&from_word),
+    );
     object!(long_word, (Vec<libc::c_char>), |long_word| (long_word)
         .write(
             std::slice::from_raw_parts(
@@ -111,7 +126,11 @@ unsafe fn main_0() -> i32 {
     {
         (assigned) = (std::mem::replace(&mut long_word, vec![0]));
     };
-    print_moved_from_0(c"assign long".as_ptr(), &long_word, &assigned);
+    print_moved_from_0(
+        c"assign long".as_ptr(),
+        LvalueRef::bind(&long_word),
+        LvalueRef::bind(&assigned),
+    );
     object!(short_word, (Vec<libc::c_char>), |short_word| (short_word)
         .write(
             std::slice::from_raw_parts(
@@ -126,7 +145,11 @@ unsafe fn main_0() -> i32 {
     {
         (assigned_short) = (std::mem::replace(&mut short_word, vec![0]));
     };
-    print_moved_from_0(c"assign short".as_ptr(), &short_word, &assigned_short);
+    print_moved_from_0(
+        c"assign short".as_ptr(),
+        LvalueRef::bind(&short_word),
+        LvalueRef::bind(&assigned_short),
+    );
     {
         (word).splice((word).len().saturating_sub(1)..(word).len(), {
             let mut v = ::std::slice::from_raw_parts((c"again".as_ptr()), (5_usize)).to_vec();
@@ -175,9 +198,13 @@ unsafe fn main_0() -> i32 {
         .to_vec(),
     ));
     object!(reference, (Vec<libc::c_char>), |reference| {
-        return_reference_3(reference, &mut source)
+        return_reference_3(reference, LvalueRef::bind(&mut source))
     });
-    print_moved_from_0(c"return reference".as_ptr(), &source, &reference);
+    print_moved_from_0(
+        c"return reference".as_ptr(),
+        LvalueRef::bind(&source),
+        LvalueRef::bind(&reference),
+    );
     {
         (source).splice((source).len().saturating_sub(1)..(source).len(), {
             let mut v =
@@ -187,12 +214,12 @@ unsafe fn main_0() -> i32 {
         });
     };
     object!(rvalue_reference, (Vec<libc::c_char>), |rvalue_reference| {
-        return_rvalue_reference_4(rvalue_reference, &mut source)
+        return_rvalue_reference_4(rvalue_reference, RvalueRef::bind(&mut source))
     });
     print_moved_from_0(
         c"return rvalue reference".as_ptr(),
-        &source,
-        &rvalue_reference,
+        LvalueRef::bind(&source),
+        LvalueRef::bind(&rvalue_reference),
     );
     return 0;
 }

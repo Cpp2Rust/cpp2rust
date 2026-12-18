@@ -228,9 +228,13 @@ pub struct p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjec
 }
 impl p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload {
     pub unsafe fn pick_1(
-        self_: *mut p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload,
+        self_: LvalueRef<
+            p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload,
+        >,
         mut amount: i32,
     ) -> i32 {
+        let self_ = (self_.as_ptr()
+            as *mut p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut explicit_calls_13)).prefix_inc();
         return (((*self_).base) + (amount));
     }
@@ -258,7 +262,7 @@ pub unsafe fn test_15() {
         <p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload>::default();
     assert!(
         ((p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload::pick_1(
-            &mut object,
+            LvalueRef::bind(&mut object),
             1,
         )) == (11))
     );

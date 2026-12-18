@@ -28,7 +28,8 @@ pub static mut bump_2: std::cell::LazyCell<FnPtr<fn() -> i32>> =
 pub unsafe fn apply_3(mut f: FnPtr<fn(i32) -> i32>, mut x: i32) -> i32 {
     return f.call(x);
 }
-pub unsafe fn by_ref_4(v: *const i32) -> i32 {
+pub unsafe fn by_ref_4(v: LvalueRef<Const<i32>>) -> i32 {
+    let v = (v.as_ptr() as *const i32);
     return ((*v) * (2));
 }
 pub static mut twice_next_5: std::cell::LazyCell<FnPtr<fn(i32) -> i32>> =
@@ -39,7 +40,7 @@ pub static mut twice_next_5: std::cell::LazyCell<FnPtr<fn(i32) -> i32>> =
                     temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
                     ({
                         temporary!(__tmp_0 = ((x) + (1)));
-                        by_ref_4(&mut __tmp_0)
+                        by_ref_4(LvalueRef::bind(&mut __tmp_0))
                     })
                 };
             }

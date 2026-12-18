@@ -7,7 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn append_to_reference_0(s: *mut Vec<libc::c_char>) {
+pub unsafe fn append_to_reference_0(s: LvalueRef<Vec<libc::c_char>>) {
+    let s = (s.as_ptr() as *mut Vec<libc::c_char>);
     {
         (*s).splice(
             (*s).len() - 1..(*s).len() - 1,
@@ -197,7 +198,7 @@ unsafe fn main_0() -> i32 {
         )
         .to_vec(),
     ));
-    append_to_reference_0(&mut indirect);
+    append_to_reference_0(LvalueRef::bind(&mut indirect));
     assert!(
         ((indirect) == {
             std::slice::from_raw_parts(

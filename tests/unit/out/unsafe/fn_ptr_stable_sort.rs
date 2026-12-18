@@ -15,10 +15,14 @@ pub struct Item {
     pub key: i32,
     pub value: i32,
 }
-pub unsafe fn Compare_0(a: *const Item, b: *const Item) -> bool {
+pub unsafe fn Compare_0(a: LvalueRef<Const<Item>>, b: LvalueRef<Const<Item>>) -> bool {
+    let a = (a.as_ptr() as *const Item);
+    let b = (b.as_ptr() as *const Item);
     return (((*a).key) < ((*b).key));
 }
-pub unsafe fn CompareDesc_1(a: *const Item, b: *const Item) -> bool {
+pub unsafe fn CompareDesc_1(a: LvalueRef<Const<Item>>, b: LvalueRef<Const<Item>>) -> bool {
+    let a = (a.as_ptr() as *const Item);
+    let b = (b.as_ptr() as *const Item);
     return (((*a).key) > ((*b).key));
 }
 pub fn main() {
@@ -71,11 +75,15 @@ unsafe fn main_0() -> i32 {
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
-                let __a = __at(__x) as *const _;
-                let __b = __at(__y) as *const _;
-                if (Compare_0 as unsafe fn(*const Item, *const Item) -> bool).call(__a, __b) {
+                let __a = __at(__x) as *const Item;
+                let __b = __at(__y) as *const Item;
+                if (Compare_0 as unsafe fn(LvalueRef<Const<Item>>, LvalueRef<Const<Item>>) -> bool)
+                    .call(__a.bind_lvalue_const(), __b.bind_lvalue_const())
+                {
                     std::cmp::Ordering::Less
-                } else if (Compare_0 as unsafe fn(*const Item, *const Item) -> bool).call(__b, __a)
+                } else if (Compare_0
+                    as unsafe fn(LvalueRef<Const<Item>>, LvalueRef<Const<Item>>) -> bool)
+                    .call(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                 {
                     std::cmp::Ordering::Greater
                 } else {
@@ -122,12 +130,16 @@ unsafe fn main_0() -> i32 {
             };
             let mut __order: Vec<isize> = (0..__n).collect();
             __order.sort_by(|&__x, &__y| {
-                let __a = __at(__x) as *const _;
-                let __b = __at(__y) as *const _;
-                if (CompareDesc_1 as unsafe fn(*const Item, *const Item) -> bool).call(__a, __b) {
+                let __a = __at(__x) as *const Item;
+                let __b = __at(__y) as *const Item;
+                if (CompareDesc_1
+                    as unsafe fn(LvalueRef<Const<Item>>, LvalueRef<Const<Item>>) -> bool)
+                    .call(__a.bind_lvalue_const(), __b.bind_lvalue_const())
+                {
                     std::cmp::Ordering::Less
-                } else if (CompareDesc_1 as unsafe fn(*const Item, *const Item) -> bool)
-                    .call(__b, __a)
+                } else if (CompareDesc_1
+                    as unsafe fn(LvalueRef<Const<Item>>, LvalueRef<Const<Item>>) -> bool)
+                    .call(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                 {
                     std::cmp::Ordering::Greater
                 } else {
@@ -150,7 +162,7 @@ unsafe fn main_0() -> i32 {
         ({
             let _a: *const Item = &(*CxxVector::element((&mut v).bind_lvalue(), (2_usize)));
             let _b: *const Item = &(*CxxVector::element((&mut v).bind_lvalue(), (0_usize)));
-            (Compare_0)(_a, _b)
+            (Compare_0)(LvalueRef::bind(_a), LvalueRef::bind(_b))
         })
     );
     return 0;

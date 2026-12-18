@@ -47,7 +47,9 @@ impl Wrapped {
         (&raw mut (*this).v).write(v);
     }
 }
-pub unsafe fn exchange_1(x: *mut CxxVector<i32>, y: *mut CxxVector<i32>) {
+pub unsafe fn exchange_1(x: LvalueRef<CxxVector<i32>>, y: LvalueRef<CxxVector<i32>>) {
+    let x = (x.as_ptr() as *mut CxxVector<i32>);
+    let y = (y.as_ptr() as *mut CxxVector<i32>);
     Swappable::swap((x).bind_lvalue(), (y).bind_lvalue());
 }
 pub fn main() {
@@ -293,6 +295,7 @@ unsafe fn main_0() -> i32 {
                 .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = (__arg0.as_ptr() as *mut i32);
                     __return.write((*__arg0));
                 },
             ));
@@ -573,7 +576,7 @@ unsafe fn main_0() -> i32 {
             && ((*CxxVector::element((&mut foo.a).bind_lvalue(), (1_usize))) == (7)))
             && ((*CxxVector::element((&mut foo.b).bind_lvalue(), (0_usize))) == (5)))
     );
-    exchange_1(&mut foo.a, &mut v10);
+    exchange_1(LvalueRef::bind(&mut foo.a), LvalueRef::bind(&mut v10));
     assert!(
         ((((CxxVector::size((&mut foo.a).bind_lvalue_const())) == (1_usize))
             && ((*CxxVector::element((&mut foo.a).bind_lvalue(), (0_usize))) == (4)))
@@ -746,6 +749,7 @@ unsafe fn main_0() -> i32 {
                 (&mut (ints.as_mut_ptr().offset((3) as isize))).bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = (__arg0.as_ptr() as *mut i32);
                     __return.write(((*__arg0) as i64));
                 },
             ))
@@ -798,6 +802,7 @@ unsafe fn main_0() -> i32 {
                     .bind_parameter_object(),
                     |__dst, __src| {
                         let (__return, (__arg0,)) = (__dst, (__src,));
+                        let __arg0 = (__arg0.as_ptr() as *mut i32);
                         __return.write(((*__arg0) as i64));
                     },
                 ));
@@ -834,6 +839,7 @@ unsafe fn main_0() -> i32 {
                     (&mut (ints.as_mut_ptr().offset((2) as isize))).bind_parameter_object(),
                     |__dst, __src| {
                         let (__return, (__arg0,)) = (__dst, (__src,));
+                        let __arg0 = (__arg0.as_ptr() as *mut i32);
                         __return.write(((*__arg0) as f64));
                     },
                 ));
@@ -870,6 +876,7 @@ unsafe fn main_0() -> i32 {
                     (&mut (ints.as_mut_ptr().offset((3) as isize))).bind_parameter_object(),
                     |__dst, __src| {
                         let (__return, (__arg0,)) = (__dst, (__src,));
+                        let __arg0 = (__arg0.as_ptr() as *mut i32);
                         Wrapped::constructor_1(__return, (*__arg0));
                     },
                 ));
@@ -920,6 +927,7 @@ unsafe fn main_0() -> i32 {
                     .bind_parameter_object(),
                     |__dst, __src| {
                         let (__return, (__arg0,)) = (__dst, (__src,));
+                        let __arg0 = (__arg0.as_ptr() as *mut i32);
                         __return.write((*__arg0));
                     },
                 ));

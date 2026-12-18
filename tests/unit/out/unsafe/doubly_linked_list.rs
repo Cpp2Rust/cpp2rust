@@ -52,7 +52,9 @@ pub unsafe fn FindBack_1(mut tail: *mut Node, mut idx: i32) -> *mut Node {
     }
     return curr;
 }
-pub unsafe fn Append_2(head: *mut Node, new_node: *mut Node) {
+pub unsafe fn Append_2(head: LvalueRef<Node>, new_node: LvalueRef<Node>) {
+    let head = (head.as_ptr() as *mut Node);
+    let new_node = (new_node.as_ptr() as *mut Node);
     let mut curr: *mut Node = (head);
     'loop_: while !(((*curr).next).is_null()) {
         curr = (*curr).next;
@@ -137,13 +139,13 @@ unsafe fn main_0() -> i32 {
         next: std::ptr::null_mut(),
         prev: std::ptr::null_mut(),
     };
-    Append_2(&mut (*head), &mut n1);
-    Append_2(&mut (*head), &mut n2);
-    Append_2(&mut (*head), &mut n3);
-    Append_2(&mut (*head), &mut n4);
-    Append_2(&mut (*head), &mut n5);
-    Append_2(&mut (*head), &mut n6);
-    Append_2(&mut (*head), &mut n7);
+    Append_2(LvalueRef::bind(&mut (*head)), LvalueRef::bind(&mut n1));
+    Append_2(LvalueRef::bind(&mut (*head)), LvalueRef::bind(&mut n2));
+    Append_2(LvalueRef::bind(&mut (*head)), LvalueRef::bind(&mut n3));
+    Append_2(LvalueRef::bind(&mut (*head)), LvalueRef::bind(&mut n4));
+    Append_2(LvalueRef::bind(&mut (*head)), LvalueRef::bind(&mut n5));
+    Append_2(LvalueRef::bind(&mut (*head)), LvalueRef::bind(&mut n6));
+    Append_2(LvalueRef::bind(&mut (*head)), LvalueRef::bind(&mut n7));
     head = Delete_3(head, 5);
     head = Delete_3(head, 0);
     head = Delete_3(head, -2_i32);

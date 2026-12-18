@@ -148,6 +148,7 @@ pub fn test_0() {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     __return.write(
                         (({
                             p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
@@ -218,6 +219,7 @@ pub fn test_1() {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     __return.write(
                         (({
                             p38_insert_range_best_conversion_function_Level::to_i16(
@@ -576,11 +578,11 @@ impl CopyAssignable for p67_assign_fill_Element {
     fn copy_assign(
         this: LvalueRef<Self>,
         other: LvalueRef<Const<p67_assign_fill_Element>>,
-    ) -> Ptr<p67_assign_fill_Element> {
+    ) -> LvalueRef<p67_assign_fill_Element> {
         let this = this.as_pointer();
         let other = other.as_pointer();
         field!(this, value).write(other.with(|__s| __s.value));
-        return (this).clone();
+        return LvalueRef::bind((this).clone());
     }
 }
 pub fn test_5() {

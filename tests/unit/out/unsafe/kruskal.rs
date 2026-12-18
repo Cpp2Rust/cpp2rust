@@ -16,7 +16,12 @@ pub struct Edge {
     pub v: i32,
     pub weight: f64,
 }
-pub unsafe fn partition_0(arr: *mut Option<Box<[Edge]>>, mut start: i32, mut end: i32) -> i32 {
+pub unsafe fn partition_0(
+    arr: LvalueRef<Option<Box<[Edge]>>>,
+    mut start: i32,
+    mut end: i32,
+) -> i32 {
+    let arr = (arr.as_ptr() as *mut Option<Box<[Edge]>>);
     let pivot: *mut Edge = &mut (*(*arr)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Edge)
@@ -158,13 +163,14 @@ pub unsafe fn partition_0(arr: *mut Option<Box<[Edge]>>, mut start: i32, mut end
     }
     return pidx;
 }
-pub unsafe fn quicksort_1(arr: *mut Option<Box<[Edge]>>, mut start: i32, mut end: i32) {
+pub unsafe fn quicksort_1(arr: LvalueRef<Option<Box<[Edge]>>>, mut start: i32, mut end: i32) {
+    let arr = (arr.as_ptr() as *mut Option<Box<[Edge]>>);
     if ((start) >= (end)) {
         return;
     }
-    let mut p: i32 = partition_0(arr, start, end);
-    quicksort_1(arr, start, ((p) - (1)));
-    quicksort_1(arr, ((p) + (1)), end);
+    let mut p: i32 = partition_0(LvalueRef::bind(arr), start, end);
+    quicksort_1(LvalueRef::bind(arr), start, ((p) - (1)));
+    quicksort_1(LvalueRef::bind(arr), ((p) + (1)), end);
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -295,11 +301,12 @@ impl Graph {
         (&raw mut (*this).E).write(0_i32);
     }
 }
-pub unsafe fn MSTKruskal_2(graph: *mut Graph) -> f64 {
+pub unsafe fn MSTKruskal_2(graph: LvalueRef<Graph>) -> f64 {
+    let graph = (graph.as_ptr() as *mut Graph);
     ({
         let _arr: *mut Option<Box<[Edge]>> = &mut (*graph).edges;
         let _end: i32 = (((*graph).E) - (1));
-        quicksort_1(_arr, 0, _end)
+        quicksort_1(LvalueRef::bind(_arr), 0, _end)
     });
     object!(set, (DisjointSet), |set| {
         (&raw mut (*set).rank).write(Some(
@@ -405,7 +412,7 @@ unsafe fn main_0() -> i32 {
         v: 3,
         weight: 5_f64,
     };
-    let mut total_weight: f64 = MSTKruskal_2(&mut graph);
+    let mut total_weight: f64 = MSTKruskal_2(LvalueRef::bind(&mut graph));
     assert!(((total_weight) == (19_f64)));
     return 0;
 }

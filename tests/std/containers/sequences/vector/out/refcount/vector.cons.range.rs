@@ -65,6 +65,7 @@ pub fn test_2() {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     Foo::constructor_1(__return.clone(), (__arg0.read()));
                 },
             );
@@ -124,6 +125,7 @@ pub fn test_3() {
                 .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     Foo::constructor_2(__return.clone(), LvalueRef::bind((__arg0).clone()));
                 },
             );
@@ -149,16 +151,16 @@ pub struct p10_input_iterators_Input {
     pub p: Ptr<i32>,
 }
 impl p10_input_iterators_Input {
-    pub fn operator_deref(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
+    pub fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
         let this = this.as_pointer();
-        return this.with(|__s| __s.p.clone());
+        return LvalueRef::bind(this.with(|__s| __s.p.clone()));
     }
-    pub fn operator_inc_2(this: LvalueRef<Self>) -> Ptr<p10_input_iterators_Input> {
+    pub fn operator_inc_2(this: LvalueRef<Self>) -> LvalueRef<p10_input_iterators_Input> {
         let this = this.as_pointer();
         field!(this, p).with_mut(|__v| {
             __v.prefix_inc();
         });
-        return (this).clone();
+        return LvalueRef::bind((this).clone());
     }
     pub fn operator_post_inc_3(this: LvalueRef<Self>, mut _a0: i32) -> p10_input_iterators_Input {
         let this = this.as_pointer();
@@ -170,16 +172,18 @@ impl p10_input_iterators_Input {
     }
     pub fn operator_eq(
         this: LvalueRef<Const<Self>>,
-        other: Ptr<p10_input_iterators_Input>,
+        other: LvalueRef<Const<p10_input_iterators_Input>>,
     ) -> bool {
         let this = this.as_pointer();
+        let other = other.as_pointer();
         return ({ this.with(|__s| __s.p.clone()) } == { other.with(|__s| __s.p.clone()) });
     }
     pub fn operator_ne(
         this: LvalueRef<Const<Self>>,
-        other: Ptr<p10_input_iterators_Input>,
+        other: LvalueRef<Const<p10_input_iterators_Input>>,
     ) -> bool {
         let this = this.as_pointer();
+        let other = other.as_pointer();
         return ({ this.with(|__s| __s.p.clone()) } != { other.with(|__s| __s.p.clone()) });
     }
 }
@@ -189,7 +193,7 @@ operators!(
         ({
             p10_input_iterators_Input::operator_eq(
                 LvalueRef::bind((__lhs).clone()),
-                (__rhs).clone(),
+                LvalueRef::bind((__rhs).clone()),
             )
         })
     },
@@ -197,18 +201,20 @@ operators!(
         ({
             p10_input_iterators_Input::operator_ne(
                 LvalueRef::bind((__lhs).clone()),
-                (__rhs).clone(),
+                LvalueRef::bind((__rhs).clone()),
             )
         })
     },
     indirection = |__lhs| -> LvalueRef<i32> {
         (LvalueRef::bind(
-            ({ p10_input_iterators_Input::operator_deref(LvalueRef::bind((__lhs).clone())) }),
+            ({ p10_input_iterators_Input::operator_deref(LvalueRef::bind((__lhs).clone())) })
+                .as_pointer(),
         ))
     },
     prefix_increment = |__lhs| -> LvalueRef<p10_input_iterators_Input> {
         (LvalueRef::bind(
-            ({ p10_input_iterators_Input::operator_inc_2(LvalueRef::bind((__lhs).clone())) }),
+            ({ p10_input_iterators_Input::operator_inc_2(LvalueRef::bind((__lhs).clone())) })
+                .as_pointer(),
         ))
     },
     postfix_increment = |__return, __lhs| -> p10_input_iterators_Input {
@@ -251,6 +257,7 @@ pub fn test_4() {
                 .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     Foo::constructor_1(__return.clone(), (__arg0.read()));
                 },
             );
@@ -279,7 +286,7 @@ thread_local!(
 )]
 #[memberwise(copy_assign)]
 #[derive(Constructors)]
-#[constructor(constructor_1, Pointer<i32 >)]
+#[constructor(constructor_1, Ptr< i32 > )]
 #[constructor(constructor_2, LvalueRef<Const<p10_non_trivial_input_iterators_Input >>)]
 #[byte_size(8)]
 pub struct p10_non_trivial_input_iterators_Input {
@@ -288,8 +295,7 @@ pub struct p10_non_trivial_input_iterators_Input {
     pub p: Ptr<i32>,
 }
 impl p10_non_trivial_input_iterators_Input {
-    pub fn constructor_1(this: Ptr<Self>, p: Pointer<i32>) {
-        let mut p = p.as_pointer();
+    pub fn constructor_1(this: Ptr<Self>, mut p: Ptr<i32>) {
         field!(this, p).write((p).clone());
         (*live_5.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -301,16 +307,18 @@ impl p10_non_trivial_input_iterators_Input {
         field!(this, p).write(other.with(|__s| __s.p.clone()));
         (*live_5.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn operator_deref(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
+    pub fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
         let this = this.as_pointer();
-        return this.with(|__s| __s.p.clone());
+        return LvalueRef::bind(this.with(|__s| __s.p.clone()));
     }
-    pub fn operator_inc_6(this: LvalueRef<Self>) -> Ptr<p10_non_trivial_input_iterators_Input> {
+    pub fn operator_inc_6(
+        this: LvalueRef<Self>,
+    ) -> LvalueRef<p10_non_trivial_input_iterators_Input> {
         let this = this.as_pointer();
         field!(this, p).with_mut(|__v| {
             __v.prefix_inc();
         });
-        return (this).clone();
+        return LvalueRef::bind((this).clone());
     }
     pub fn operator_post_inc_7(
         this: LvalueRef<Self>,
@@ -333,16 +341,18 @@ impl p10_non_trivial_input_iterators_Input {
     }
     pub fn operator_eq(
         this: LvalueRef<Const<Self>>,
-        other: Ptr<p10_non_trivial_input_iterators_Input>,
+        other: LvalueRef<Const<p10_non_trivial_input_iterators_Input>>,
     ) -> bool {
         let this = this.as_pointer();
+        let other = other.as_pointer();
         return ({ this.with(|__s| __s.p.clone()) } == { other.with(|__s| __s.p.clone()) });
     }
     pub fn operator_ne(
         this: LvalueRef<Const<Self>>,
-        other: Ptr<p10_non_trivial_input_iterators_Input>,
+        other: LvalueRef<Const<p10_non_trivial_input_iterators_Input>>,
     ) -> bool {
         let this = this.as_pointer();
+        let other = other.as_pointer();
         return ({ this.with(|__s| __s.p.clone()) } != { other.with(|__s| __s.p.clone()) });
     }
 }
@@ -358,7 +368,7 @@ operators!(
         ({
             p10_non_trivial_input_iterators_Input::operator_eq(
                 LvalueRef::bind((__lhs).clone()),
-                (__rhs).clone(),
+                LvalueRef::bind((__rhs).clone()),
             )
         })
     },
@@ -366,7 +376,7 @@ operators!(
         ({
             p10_non_trivial_input_iterators_Input::operator_ne(
                 LvalueRef::bind((__lhs).clone()),
-                (__rhs).clone(),
+                LvalueRef::bind((__rhs).clone()),
             )
         })
     },
@@ -376,7 +386,8 @@ operators!(
                 p10_non_trivial_input_iterators_Input::operator_deref(LvalueRef::bind(
                     (__lhs).clone(),
                 ))
-            }),
+            })
+            .as_pointer(),
         ))
     },
     prefix_increment = |__lhs| -> LvalueRef<p10_non_trivial_input_iterators_Input> {
@@ -385,7 +396,8 @@ operators!(
                 p10_non_trivial_input_iterators_Input::operator_inc_6(LvalueRef::bind(
                     (__lhs).clone(),
                 ))
-            }),
+            })
+            .as_pointer(),
         ))
     },
     postfix_increment = |__return, __lhs| -> p10_non_trivial_input_iterators_Input {
@@ -407,13 +419,11 @@ pub fn test_6() {
     let src: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
     object!(
         first,
-        p10_non_trivial_input_iterators_Input::constructor_1(Pointer::bind(src.decay()))
+        p10_non_trivial_input_iterators_Input::constructor_1(src.decay())
     );
     object!(
         last,
-        p10_non_trivial_input_iterators_Input::constructor_1(Pointer::bind(
-            src.decay().offset((3) as isize)
-        ))
+        p10_non_trivial_input_iterators_Input::constructor_1(src.decay().offset((3) as isize))
     );
     object!(v, (CxxVector<Foo>), |v| {
         temporary!(__tmp_6: Value<p10_non_trivial_input_iterators_Input > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -443,6 +453,7 @@ pub fn test_6() {
                 .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     Foo::constructor_1(__return.clone(), (__arg0.read()));
                 },
             );

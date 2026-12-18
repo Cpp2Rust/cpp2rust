@@ -45,7 +45,7 @@ fn main_0() -> i32 {
                         {
                             let __v: Value<Ptr<::std::fs::File>> =
                                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            (__v.as_pointer()).write((ofs.as_pointer()));
+                            (__v.as_pointer()).write((ofs.as_pointer()).bind_lvalue().as_pointer());
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
                         }
                     },

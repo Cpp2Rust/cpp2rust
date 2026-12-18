@@ -182,7 +182,7 @@ pub fn local_array_7() {
             );
         };
         let _dtor_elems = std::mem::DropGuard::new(elems.clone(), |__p| {
-            Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
         });
         assert!((next_4.with(|rc| *rc.borrow()) == 0));
     }
@@ -234,7 +234,7 @@ pub fn nested_local_array_8() {
             };
         };
         let _dtor_elems = std::mem::DropGuard::new(elems.clone(), |__p| {
-            Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
         });
         assert!((next_4.with(|rc| *rc.borrow()) == 0));
     }
@@ -382,7 +382,7 @@ thread_local!(
         let __static: Value<p14_1_static_array_Checker> =
             Rc::new(RefCell::new(<p14_1_static_array_Checker>::default()));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(BindTo::bind_lvalue(
+            Destructible::destroy(ReferenceBinding::bind_lvalue(
                 checker_14.with(Value::clone).as_pointer(),
             ))
         });
@@ -403,7 +403,7 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(BindTo::bind_lvalue(
+            Destructible::destroy(ReferenceBinding::bind_lvalue(
                 elems_15.with(Value::clone).as_pointer(),
             ))
         });

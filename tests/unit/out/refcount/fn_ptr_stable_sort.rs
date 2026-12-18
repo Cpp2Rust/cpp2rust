@@ -16,10 +16,14 @@ pub struct Item {
     #[offset(4)]
     pub value: i32,
 }
-pub fn Compare_0(a: Ptr<Item>, b: Ptr<Item>) -> bool {
+pub fn Compare_0(a: LvalueRef<Const<Item>>, b: LvalueRef<Const<Item>>) -> bool {
+    let a = a.as_pointer();
+    let b = b.as_pointer();
     return ({ a.with(|__s| __s.key) } < { b.with(|__s| __s.key) });
 }
-pub fn CompareDesc_1(a: Ptr<Item>, b: Ptr<Item>) -> bool {
+pub fn CompareDesc_1(a: LvalueRef<Const<Item>>, b: LvalueRef<Const<Item>>) -> bool {
+    let a = a.as_pointer();
+    let b = b.as_pointer();
     return ({ a.with(|__s| __s.key) } > { b.with(|__s| __s.key) });
 }
 pub fn main() {
@@ -75,9 +79,12 @@ fn main_0() -> i32 {
             __order.sort_by(|&__x, &__y| {
                 let __a = __at(__x);
                 let __b = __at(__y);
-                if (Compare_0).call(__a.clone(), __b.clone()) {
+                if (Compare_0).call(
+                    __a.clone().bind_lvalue_const(),
+                    __b.clone().bind_lvalue_const(),
+                ) {
                     std::cmp::Ordering::Less
-                } else if (Compare_0).call(__b, __a) {
+                } else if (Compare_0).call(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                     std::cmp::Ordering::Greater
                 } else {
                     std::cmp::Ordering::Equal
@@ -128,9 +135,12 @@ fn main_0() -> i32 {
             __order.sort_by(|&__x, &__y| {
                 let __a = __at(__x);
                 let __b = __at(__y);
-                if (CompareDesc_1).call(__a.clone(), __b.clone()) {
+                if (CompareDesc_1).call(
+                    __a.clone().bind_lvalue_const(),
+                    __b.clone().bind_lvalue_const(),
+                ) {
                     std::cmp::Ordering::Less
-                } else if (CompareDesc_1).call(__b, __a) {
+                } else if (CompareDesc_1).call(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                     std::cmp::Ordering::Greater
                 } else {
                     std::cmp::Ordering::Equal
@@ -151,8 +161,14 @@ fn main_0() -> i32 {
     assert!(
         ({
             (Compare_0)(
-                CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize)),
-                CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)),
+                LvalueRef::bind(CxxVector::element(
+                    (v.as_pointer()).bind_lvalue(),
+                    (2_usize),
+                )),
+                LvalueRef::bind(CxxVector::element(
+                    (v.as_pointer()).bind_lvalue(),
+                    (0_usize),
+                )),
             )
         })
     );

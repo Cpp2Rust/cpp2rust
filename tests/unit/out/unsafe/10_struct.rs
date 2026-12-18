@@ -41,7 +41,7 @@ impl Graph {
 #[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
-#[constructor(constructor_2, Pointer<i32 >)]
+#[constructor(constructor_2, *mut i32 )]
 pub struct Partial {
     pub p: *mut i32,
 }
@@ -49,8 +49,7 @@ impl Partial {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
     }
-    pub unsafe fn constructor_2(this: *mut Self, q: Pointer<i32>) {
-        let mut q = (q.as_ptr() as *mut i32);
+    pub unsafe fn constructor_2(this: *mut Self, mut q: *mut i32) {
         (&raw mut (*this).p).write(q);
     }
 }
@@ -89,7 +88,7 @@ unsafe fn main_0() -> i32 {
         adj: std::ptr::null_mut(),
     };
     let mut arr: [i32; 3] = [3, 1, 4];
-    object!(it, Partial::constructor_2(Pointer::bind(arr.as_mut_ptr())));
+    object!(it, Partial::constructor_2(arr.as_mut_ptr()));
     if ((it.p) != (arr.as_mut_ptr())) {
         return 1;
     }

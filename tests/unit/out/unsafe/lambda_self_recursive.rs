@@ -41,7 +41,8 @@ unsafe fn main_0() -> i32 {
         {
             let calls: *mut i32 = &mut calls;
         },
-        |self_: *mut FnPtr<Generic>, mut n: i32| -> i32 {
+        |self_: LvalueRef<FnPtr<Generic>>, mut n: i32| -> i32 {
+            let self_ = (self_.as_ptr() as *mut FnPtr<Generic>);
             (*calls).postfix_inc();
             if ((n) <= (2)) {
                 return 1;
@@ -49,21 +50,21 @@ unsafe fn main_0() -> i32 {
             return (({
                 let _self_: *mut FnPtr<Generic> = self_;
                 (*self_)
-                    .spec::<fn(*mut FnPtr<Generic>, i32) -> i32>(0)
-                    .call(_self_, ((n) - (1)))
+                    .spec::<fn(LvalueRef<FnPtr<Generic>>, i32) -> i32>(0)
+                    .call(LvalueRef::bind(_self_), ((n) - (1)))
             }) + ({
                 let _self_: *mut FnPtr<Generic> = self_;
                 (*self_)
-                    .spec::<fn(*mut FnPtr<Generic>, i32) -> i32>(0)
-                    .call(_self_, ((n) - (2)))
+                    .spec::<fn(LvalueRef<FnPtr<Generic>>, i32) -> i32>(0)
+                    .call(LvalueRef::bind(_self_), ((n) - (2)))
             }));
         }
     );
     assert!(
         (({
             let _self_: *mut FnPtr<Generic> = &mut fib;
-            fib.spec::<fn(*mut FnPtr<Generic>, i32) -> i32>(0)
-                .call(_self_, 6)
+            fib.spec::<fn(LvalueRef<FnPtr<Generic>>, i32) -> i32>(0)
+                .call(LvalueRef::bind(_self_), 6)
         }) == (8))
     );
     assert!(((calls) == (15)));
@@ -73,7 +74,8 @@ unsafe fn main_0() -> i32 {
         {
             let depth: *mut i32 = &mut depth;
         },
-        |self_: *const FnPtr<Generic>, mut n: i32| {
+        |self_: LvalueRef<Const<FnPtr<Generic>>>, mut n: i32| {
+            let self_ = (self_.as_ptr() as *const FnPtr<Generic>);
             if ((n) == (0)) {
                 return;
             }
@@ -81,16 +83,16 @@ unsafe fn main_0() -> i32 {
             ({
                 let _self_: *const FnPtr<Generic> = self_;
                 (*self_)
-                    .spec::<fn(*const FnPtr<Generic>, i32)>(0)
-                    .call(_self_, ((n) - (1)))
+                    .spec::<fn(LvalueRef<Const<FnPtr<Generic>>>, i32)>(0)
+                    .call(LvalueRef::bind(_self_), ((n) - (1)))
             });
         }
     );
     ({
         let _self_: *const FnPtr<Generic> = &count_down;
         count_down
-            .spec::<fn(*const FnPtr<Generic>, i32)>(0)
-            .call(_self_, 4)
+            .spec::<fn(LvalueRef<Const<FnPtr<Generic>>>, i32)>(0)
+            .call(LvalueRef::bind(_self_), 4)
     });
     assert!(((depth) == (4)));
     return 0;

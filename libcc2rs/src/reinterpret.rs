@@ -188,6 +188,7 @@ impl<T: ByteRepr> ByteRepr for Box<[T]> {
     }
 }
 impl<T: ByteRepr> ByteRepr for Box<T> {}
+impl<T: ByteRepr, const N: usize> ByteRepr for [T; N] {}
 impl<T: 'static> ByteRepr for *const T {}
 impl<T: 'static> ByteRepr for *mut T {}
 

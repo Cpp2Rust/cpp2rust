@@ -69,7 +69,9 @@ pub fn make_0(__return: Ptr<Outer>) {
     };
     return;
 }
-pub fn two_1(a: Ptr<CxxVector<i32>>, b: Ptr<CxxVector<i32>>) -> i32 {
+pub fn two_1(a: LvalueRef<Const<CxxVector<i32>>>, b: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
+    let a = a.as_pointer();
+    let b = b.as_pointer();
     return ({ (CxxVector::element_const(((a).clone()).bind_lvalue_const(), (0_usize)).read()) }
         + { (CxxVector::element_const(((b).clone()).bind_lvalue_const(), (2_usize)).read()) });
 }
@@ -85,12 +87,16 @@ fn main_0() -> i32 {
             b"%d\n",
             ({
                 two_1(
-                    (match temporary!(__tmp_1, ({ make_0(__tmp_1.as_pointer(),) })) {
-                        __tmp_0 => field_ptr!(__tmp_0, values),
-                    }),
-                    (match temporary!(__tmp_3, ({ make_0(__tmp_3.as_pointer(),) })) {
-                        __tmp_2 => field_ptr!(field_ptr!(__tmp_2, inner), values),
-                    }),
+                    LvalueRef::bind(
+                        (match temporary!(__tmp_1, ({ make_0(__tmp_1.as_pointer(),) })) {
+                            __tmp_0 => field_ptr!(__tmp_0, values),
+                        }),
+                    ),
+                    LvalueRef::bind(
+                        (match temporary!(__tmp_3, ({ make_0(__tmp_3.as_pointer(),) })) {
+                            __tmp_2 => field_ptr!(field_ptr!(__tmp_2, inner), values),
+                        }),
+                    ),
                 )
             })
         )

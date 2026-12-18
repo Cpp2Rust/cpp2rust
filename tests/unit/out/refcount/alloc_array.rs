@@ -6,7 +6,8 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn All_0(arr: Ptr<Option<Value<Box<[i32]>>>>, mut N: i32, mut element: i32) {
+pub fn All_0(arr: LvalueRef<Option<Value<Box<[i32]>>>>, mut N: i32, mut element: i32) {
+    let arr = arr.as_pointer();
     object!(all, (Option<Value<Box<[i32]>>>), |all| (all.clone()).write(
         Some(Rc::new(RefCell::new(
             (0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
@@ -45,7 +46,7 @@ fn main_0() -> i32 {
             (0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
         )))
     ));
-    ({ All_0(arr.as_pointer(), N, 1) });
+    ({ All_0(LvalueRef::bind(arr.as_pointer()), N, 1) });
     {
         temporary!(__tmp_0: Value<Option<Value<Box<[i32]>>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(

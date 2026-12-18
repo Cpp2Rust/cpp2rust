@@ -32,7 +32,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let i1: Value<i32> = Rc::new(RefCell::new(10));
     object!(ref_1, (Ptr<i32>), |ref_1| (ref_1.clone())
-        .write((i1.as_pointer())));
+        .write((i1.as_pointer()).bind_lvalue().as_pointer()));
     ({ (*ref_1.borrow()).clone() }).write(20);
     let i2: Ptr<i32> = ({ (*ref_1.borrow()).clone() });
     {
@@ -42,9 +42,9 @@ fn main_0() -> i32 {
     let i3: Value<i32> = Rc::new(RefCell::new(1));
     let i4: Value<i32> = Rc::new(RefCell::new(2));
     object!(ref_3, (Ptr<i32>), |ref_3| (ref_3.clone())
-        .write((i3.as_pointer())));
+        .write((i3.as_pointer()).bind_lvalue().as_pointer()));
     object!(ref_4, (Ptr<i32>), |ref_4| (ref_4.clone())
-        .write((i4.as_pointer())));
+        .write((i4.as_pointer()).bind_lvalue().as_pointer()));
     ({ (*ref_3.borrow()).clone() }).write((({ (*ref_4.borrow()).clone() }).read()));
     write!(
         libcc2rs::cout(),
@@ -79,7 +79,7 @@ fn main_0() -> i32 {
     };
     let point: Value<Point> = Rc::new(RefCell::new(Point { x: 3, y: 4 }));
     object!(point_ref, (Ptr<Point>), |point_ref| (point_ref.clone())
-        .write((point.as_pointer())));
+        .write((point.as_pointer()).bind_lvalue().as_pointer()));
     field!(({ (*point_ref.borrow()).clone() }), x).write(30);
     field!(({ (*point_ref.borrow()).clone() }), y).write(40);
     write!(libcc2rs::cout(), "{:} {:}\n", { (*point.borrow()).x }, {

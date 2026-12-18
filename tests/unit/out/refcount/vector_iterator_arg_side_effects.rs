@@ -84,6 +84,7 @@ fn main_0() -> i32 {
             ))
             .bind_rvalue(),
         )
+        .as_pointer()
     };
     assert!(
         ((((Indirection::indirection((r.as_pointer()).bind_lvalue_const())

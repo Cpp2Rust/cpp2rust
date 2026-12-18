@@ -118,11 +118,19 @@ pub unsafe fn test_2() {
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
     object!(converted, ((i64, Option<Box<i32>>)), |converted| {
         {
-            let (__return, (__arg0,)) = (&raw mut (*(converted)).0, (&raw mut (source).0,));
+            let (__return, (__arg0,)) = (
+                &raw mut (*(converted)).0,
+                ((&mut (source).0).bind_rvalue(),),
+            );
+            let __arg0 = (__arg0.as_ptr() as *mut i32);
             __return.write(((*__arg0) as i64));
         };
         {
-            let (__return, (__arg0,)) = (&raw mut (*(converted)).1, (&raw mut (source).1,));
+            let (__return, (__arg0,)) = (
+                &raw mut (*(converted)).1,
+                ((&mut (source).1).bind_rvalue(),),
+            );
+            let __arg0 = (__arg0.as_ptr() as *mut Option<Box<i32>>);
             (__return).write((*__arg0).take());
         };
     });
@@ -165,11 +173,13 @@ pub unsafe fn test_3() {
     });
     {
         {
-            let (__lhs, __arg0) = (&raw mut (target).0, &raw mut (source).0);
+            let (__lhs, __arg0) = (&raw mut (target).0, (&mut (source).0).bind_rvalue());
+            let __arg0 = (__arg0.as_ptr() as *mut i32);
             (*__lhs) = ((*__arg0) as i64);
         };
         {
-            let (__lhs, __arg0) = (&raw mut (target).1, &raw mut (source).1);
+            let (__lhs, __arg0) = (&raw mut (target).1, (&mut (source).1).bind_rvalue());
+            let __arg0 = (__arg0.as_ptr() as *mut Option<Box<i32>>);
             {
                 (*__lhs) = (*__arg0).take();
             };

@@ -139,7 +139,8 @@ pub unsafe fn make_braced_2(
     };
     return;
 }
-pub unsafe fn sum_3(pair: *const p4_2_elements_from_initializer_clauses_Pair) -> i32 {
+pub unsafe fn sum_3(pair: LvalueRef<Const<p4_2_elements_from_initializer_clauses_Pair>>) -> i32 {
+    let pair = (pair.as_ptr() as *const p4_2_elements_from_initializer_clauses_Pair);
     return (((*pair).first.value) + ((*pair).second.value));
 }
 pub unsafe fn test_4() {
@@ -212,7 +213,7 @@ pub unsafe fn test_4() {
                         12,
                     );
                 });
-                sum_3(&mut __tmp_1)
+                sum_3(LvalueRef::bind(&mut __tmp_1))
             }) == (23))
         )
     };

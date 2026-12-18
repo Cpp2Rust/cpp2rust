@@ -52,7 +52,7 @@ fn main_0() -> i32 {
         let __p = a;
         if !__p.is_null() {
             for __i in (0..__p.len()).rev() {
-                Destructible::destroy(BindTo::bind_lvalue(__p.offset(__i as isize)));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__p.offset(__i as isize)));
             }
             __p.delete();
         }

@@ -89,3 +89,13 @@ pub fn expand(input: TokenStream) -> TokenStream {
     }
     .into()
 }
+
+pub fn expand_unsafe(input: TokenStream) -> TokenStream {
+    let input = parse_macro_input!(input as DeriveInput);
+    let name = &input.ident;
+    let (impl_generics, ty_generics, where_clause) = input.generics.split_for_impl();
+    quote! {
+        impl #impl_generics ::libcc2rs::ByteRepr for #name #ty_generics #where_clause {}
+    }
+    .into()
+}

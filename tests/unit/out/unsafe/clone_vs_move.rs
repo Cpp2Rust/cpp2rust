@@ -328,11 +328,11 @@ unsafe fn main_0() -> i32 {
     object!(pair2, ((i32, i32)), |pair2| {
         CopyConstructible::copy_constructor(
             &raw mut (*(pair2)).0,
-            (&raw const (*(&mut pair1)).0).bind_lvalue_const(),
+            (&raw const (*(&mut pair1).bind_lvalue_const().as_const_ptr()).0).bind_lvalue_const(),
         );
         CopyConstructible::copy_constructor(
             &raw mut (*(pair2)).1,
-            (&raw const (*(&mut pair1)).1).bind_lvalue_const(),
+            (&raw const (*(&mut pair1).bind_lvalue_const().as_const_ptr()).1).bind_lvalue_const(),
         );
     });
     (pair2).0 = (((pair2).0) * (10));
@@ -352,11 +352,11 @@ unsafe fn main_0() -> i32 {
     object!(pair4, ((CxxVector<i32>, i32)), |pair4| {
         CopyConstructible::copy_constructor(
             &raw mut (*(pair4)).0,
-            (&raw const (*(&mut pair3)).0).bind_lvalue_const(),
+            (&raw const (*(&mut pair3).bind_lvalue_const().as_const_ptr()).0).bind_lvalue_const(),
         );
         CopyConstructible::copy_constructor(
             &raw mut (*(pair4)).1,
-            (&raw const (*(&mut pair3)).1).bind_lvalue_const(),
+            (&raw const (*(&mut pair3).bind_lvalue_const().as_const_ptr()).1).bind_lvalue_const(),
         );
     });
     CxxVector::push_back_rvalue((&mut (pair4).0).bind_lvalue(), (&mut (1)).bind_rvalue());
@@ -393,7 +393,8 @@ unsafe fn main_0() -> i32 {
     object!(v4, (CxxVector<i32>), |v4| {
         DefaultConstructible::default_constructor((v4))
     });
-    &mut *CopyAssignable::copy_assign((&mut v4).bind_lvalue(), (&mut v2).bind_lvalue_const());
+    &mut *CopyAssignable::copy_assign((&mut v4).bind_lvalue(), (&mut v2).bind_lvalue_const())
+        .as_ptr();
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {

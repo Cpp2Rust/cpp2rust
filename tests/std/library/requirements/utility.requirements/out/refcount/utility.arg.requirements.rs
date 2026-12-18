@@ -17,9 +17,10 @@ pub struct table28_equal_operator_Ticket {
 impl table28_equal_operator_Ticket {
     pub fn operator_eq(
         this: LvalueRef<Const<Self>>,
-        other: Ptr<table28_equal_operator_Ticket>,
+        other: LvalueRef<Const<table28_equal_operator_Ticket>>,
     ) -> bool {
         let this = this.as_pointer();
+        let other = other.as_pointer();
         return ({ this.with(|__s| __s.number) } == { other.with(|__s| __s.number) });
     }
 }
@@ -29,7 +30,7 @@ operators!(
         ({
             table28_equal_operator_Ticket::operator_eq(
                 LvalueRef::bind((__lhs).clone()),
-                (__rhs).clone(),
+                LvalueRef::bind((__rhs).clone()),
             )
         })
     },
@@ -37,7 +38,7 @@ operators!(
         !({
             table28_equal_operator_Ticket::operator_eq(
                 LvalueRef::bind((__lhs).clone()),
-                (__rhs).clone(),
+                LvalueRef::bind((__rhs).clone()),
             )
         })
     },
@@ -407,9 +408,10 @@ pub struct table28_result_convertible_to_bool_Ticket {
 impl table28_result_convertible_to_bool_Ticket {
     pub fn operator_eq(
         this: LvalueRef<Const<Self>>,
-        other: Ptr<table28_result_convertible_to_bool_Ticket>,
+        other: LvalueRef<Const<table28_result_convertible_to_bool_Ticket>>,
     ) -> table28_result_convertible_to_bool_Truth {
         let this = this.as_pointer();
+        let other = other.as_pointer();
         return table28_result_convertible_to_bool_Truth {
             value: ({ this.with(|__s| __s.number) } == { other.with(|__s| __s.number) }),
         };
@@ -422,7 +424,7 @@ operators!(
             ({
                 table28_result_convertible_to_bool_Ticket::operator_eq(
                     LvalueRef::bind((__lhs).clone()),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         );
@@ -436,7 +438,7 @@ operators!(
                         ({
                             table28_result_convertible_to_bool_Ticket::operator_eq(
                                 LvalueRef::bind((__lhs).clone()),
-                                (__rhs).clone(),
+                                LvalueRef::bind((__rhs).clone()),
                             )
                         })
                     ))
@@ -456,9 +458,10 @@ pub struct table28_result_convertible_to_bool_Badge {
 impl table28_result_convertible_to_bool_Badge {
     pub fn operator_eq(
         this: LvalueRef<Const<Self>>,
-        other: Ptr<i32>,
+        other: LvalueRef<Const<i32>>,
     ) -> table28_result_convertible_to_bool_Truth {
         let this = this.as_pointer();
+        let other = other.as_pointer();
         return table28_result_convertible_to_bool_Truth {
             value: ({ this.with(|__s| __s.id) } == { (other.read()) }),
         };
@@ -472,7 +475,7 @@ operators!(
             ({
                 table28_result_convertible_to_bool_Badge::operator_eq(
                     LvalueRef::bind((__lhs).clone()),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         );
@@ -486,7 +489,7 @@ operators!(
                         ({
                             table28_result_convertible_to_bool_Badge::operator_eq(
                                 LvalueRef::bind((__lhs).clone()),
-                                (__rhs).clone(),
+                                LvalueRef::bind((__rhs).clone()),
                             )
                         })
                     ))
@@ -798,9 +801,10 @@ pub struct table29_member_operator_Version {
 impl table29_member_operator_Version {
     pub fn operator_lt(
         this: LvalueRef<Const<Self>>,
-        other: Ptr<table29_member_operator_Version>,
+        other: LvalueRef<Const<table29_member_operator_Version>>,
     ) -> bool {
         let this = this.as_pointer();
+        let other = other.as_pointer();
         (*less_calls_2.with(Value::clone).borrow_mut()).prefix_inc();
         return ({ this.with(|__s| __s.major) } < { other.with(|__s| __s.major) })
             || (({ this.with(|__s| __s.major) } == { other.with(|__s| __s.major) })
@@ -813,7 +817,7 @@ operators!(
         ({
             table29_member_operator_Version::operator_lt(
                 LvalueRef::bind((__lhs).clone()),
-                (__rhs).clone(),
+                LvalueRef::bind((__rhs).clone()),
             )
         })
     },
@@ -1119,12 +1123,21 @@ pub struct table29_other_operator_shapes_Height {
 }
 operators!(
     table29_other_operator_shapes_Height,
-    is_less = |__lhs, __rhs| { ({ operator_lt_4((__lhs).clone(), (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| {
+        ({
+            operator_lt_4(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
 );
 pub fn operator_lt_4(
-    lhs: Ptr<table29_other_operator_shapes_Height>,
-    rhs: Ptr<table29_other_operator_shapes_Height>,
+    lhs: LvalueRef<Const<table29_other_operator_shapes_Height>>,
+    rhs: LvalueRef<Const<table29_other_operator_shapes_Height>>,
 ) -> bool {
+    let lhs = lhs.as_pointer();
+    let rhs = rhs.as_pointer();
     return ({ lhs.with(|__s| __s.millimeters) } < { rhs.with(|__s| __s.millimeters) });
 }
 #[derive(TypeTraits)]
@@ -1138,9 +1151,10 @@ pub struct table29_other_operator_shapes_Depth {
 impl table29_other_operator_shapes_Depth {
     pub fn operator_cmp(
         this: LvalueRef<Const<Self>>,
-        other: Ptr<table29_other_operator_shapes_Depth>,
+        other: LvalueRef<Const<table29_other_operator_shapes_Depth>>,
     ) -> libcc2rs::StrongOrdering {
         let this = this.as_pointer();
+        let other = other.as_pointer();
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
             &(this.with(|__s| __s.millimeters)),
             &(other.with(|__s| __s.millimeters)),
@@ -1154,7 +1168,7 @@ operators!(
             ({
                 table29_other_operator_shapes_Depth::operator_cmp(
                     LvalueRef::bind((__lhs).clone()),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         )
@@ -1164,7 +1178,7 @@ operators!(
             ({
                 table29_other_operator_shapes_Depth::operator_cmp(
                     LvalueRef::bind((__lhs).clone()),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         )
@@ -1174,7 +1188,7 @@ operators!(
             ({
                 table29_other_operator_shapes_Depth::operator_cmp(
                     LvalueRef::bind((__lhs).clone()),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         )
@@ -1184,7 +1198,7 @@ operators!(
             ({
                 table29_other_operator_shapes_Depth::operator_cmp(
                     LvalueRef::bind((__lhs).clone()),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         )
@@ -1202,9 +1216,10 @@ pub struct table29_other_operator_shapes_Length {
 impl table29_other_operator_shapes_Length {
     pub fn operator_cmp(
         this: LvalueRef<Const<Self>>,
-        _a0: Ptr<table29_other_operator_shapes_Length>,
+        _a0: LvalueRef<Const<table29_other_operator_shapes_Length>>,
     ) -> libcc2rs::StrongOrdering {
         let this = this.as_pointer();
+        let _a0 = _a0.as_pointer();
         {
             let cmp: Value<libcc2rs::StrongOrdering> = Rc::new(RefCell::new(
                 libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
@@ -1220,9 +1235,10 @@ impl table29_other_operator_shapes_Length {
     }
     pub fn operator_eq(
         this: LvalueRef<Const<Self>>,
-        _a0: Ptr<table29_other_operator_shapes_Length>,
+        _a0: LvalueRef<Const<table29_other_operator_shapes_Length>>,
     ) -> bool {
         let this = this.as_pointer();
+        let _a0 = _a0.as_pointer();
         return ({ this.with(|__s| __s.meters) } == { _a0.with(|__s| __s.meters) });
     }
 }
@@ -1232,7 +1248,7 @@ operators!(
         ({
             table29_other_operator_shapes_Length::operator_eq(
                 LvalueRef::bind((__lhs).clone()),
-                (__rhs).clone(),
+                LvalueRef::bind((__rhs).clone()),
             )
         })
     },
@@ -1240,7 +1256,7 @@ operators!(
         !({
             table29_other_operator_shapes_Length::operator_eq(
                 LvalueRef::bind((__lhs).clone()),
-                (__rhs).clone(),
+                LvalueRef::bind((__rhs).clone()),
             )
         })
     },
@@ -1249,7 +1265,7 @@ operators!(
             ({
                 table29_other_operator_shapes_Length::operator_cmp(
                     LvalueRef::bind((__lhs).clone()),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         )
@@ -1259,7 +1275,7 @@ operators!(
             ({
                 table29_other_operator_shapes_Length::operator_cmp(
                     LvalueRef::bind((__lhs).clone()),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         )
@@ -1269,7 +1285,7 @@ operators!(
             ({
                 table29_other_operator_shapes_Length::operator_cmp(
                     LvalueRef::bind((__lhs).clone()),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         )
@@ -1279,7 +1295,7 @@ operators!(
             ({
                 table29_other_operator_shapes_Length::operator_cmp(
                     LvalueRef::bind((__lhs).clone()),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         )
@@ -1288,7 +1304,7 @@ operators!(
         ({
             table29_other_operator_shapes_Length::operator_cmp(
                 LvalueRef::bind((__lhs).clone()),
-                (__rhs).clone(),
+                LvalueRef::bind((__rhs).clone()),
             )
         })
     },
@@ -1500,9 +1516,10 @@ pub struct table29_result_convertible_to_bool_Priority {
 impl table29_result_convertible_to_bool_Priority {
     pub fn operator_lt(
         this: LvalueRef<Const<Self>>,
-        other: Ptr<table29_result_convertible_to_bool_Priority>,
+        other: LvalueRef<Const<table29_result_convertible_to_bool_Priority>>,
     ) -> table29_result_convertible_to_bool_Truth {
         let this = this.as_pointer();
+        let other = other.as_pointer();
         return table29_result_convertible_to_bool_Truth {
             value: ({ this.with(|__s| __s.level) } < { other.with(|__s| __s.level) }),
         };
@@ -1515,7 +1532,7 @@ operators!(
             ({
                 table29_result_convertible_to_bool_Priority::operator_lt(
                     LvalueRef::bind((__lhs).clone()),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         );
@@ -1529,7 +1546,7 @@ operators!(
                         ({
                             table29_result_convertible_to_bool_Priority::operator_lt(
                                 LvalueRef::bind((__lhs).clone()),
-                                (__rhs).clone(),
+                                LvalueRef::bind((__rhs).clone()),
                             )
                         })
                     ))
@@ -1748,9 +1765,10 @@ pub struct pairs_spec_p3_members_order_pairs_Rank {
 impl pairs_spec_p3_members_order_pairs_Rank {
     pub fn operator_lt(
         this: LvalueRef<Const<Self>>,
-        other: Ptr<pairs_spec_p3_members_order_pairs_Rank>,
+        other: LvalueRef<Const<pairs_spec_p3_members_order_pairs_Rank>>,
     ) -> bool {
         let this = this.as_pointer();
+        let other = other.as_pointer();
         return ({ this.with(|__s| __s.value) } < { other.with(|__s| __s.value) });
     }
 }
@@ -1760,7 +1778,7 @@ operators!(
         ({
             pairs_spec_p3_members_order_pairs_Rank::operator_lt(
                 LvalueRef::bind((__lhs).clone()),
-                (__rhs).clone(),
+                LvalueRef::bind((__rhs).clone()),
             )
         })
     },

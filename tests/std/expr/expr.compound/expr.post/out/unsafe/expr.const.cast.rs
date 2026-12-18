@@ -14,7 +14,8 @@ use std::rc::Rc;
 pub struct p4_reference_const_cast_Pair {
     pub x: i32,
 }
-pub unsafe fn take_0(r: *mut i32) {
+pub unsafe fn take_0(r: RvalueRef<i32>) {
+    let r = (r.as_ptr() as *mut i32);
     (*r) = 8;
 }
 pub unsafe fn test_1() {
@@ -22,7 +23,7 @@ pub unsafe fn test_1() {
     let cr: *const i32 = &v;
     (*(&raw const (*cr)).cast_mut()) = 2;
     assert!(((v) == (2)));
-    take_0((cr).cast_mut());
+    take_0(RvalueRef::bind((cr).cast_mut()));
     assert!(((v) == (8)));
     let mut pair: p4_reference_const_cast_Pair = p4_reference_const_cast_Pair { x: 1 };
     let cpair: *const p4_reference_const_cast_Pair = &pair;

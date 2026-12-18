@@ -24,7 +24,9 @@ impl NonTrivial {
         DefaultConstructible::default_constructor((field_ptr!(this, data)));
     }
 }
-pub fn unused_ref_param_1(x: Ptr<NonTrivial>) {}
+pub fn unused_ref_param_1(x: LvalueRef<Const<NonTrivial>>) {
+    let x = x.as_pointer();
+}
 pub fn unused_ptr_param_2(mut p: Ptr<NonTrivial>) {}
 thread_local!(
     pub static side_effect_counter_3: Value<i32> = Rc::new(RefCell::new(0));
@@ -58,7 +60,9 @@ impl NonCopyable {
         (field_ptr!(this, value)).write(None);
     }
 }
-pub fn unused_noncopyable_param_5(x: Ptr<NonCopyable>) {}
+pub fn unused_noncopyable_param_5(x: LvalueRef<Const<NonCopyable>>) {
+    let x = x.as_pointer();
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -107,13 +111,13 @@ fn main_0() -> i32 {
     let h: Value<Holder> = Rc::new(RefCell::new(Holder { field: 17 }));
     let mut hp: Ptr<Holder> = (h.as_pointer());
     object!(nt, NonTrivial::constructor_1());
-    ({ unused_ref_param_1(nt.as_pointer()) });
+    ({ unused_ref_param_1(LvalueRef::bind(nt.as_pointer())) });
     ({ unused_ptr_param_2((nt.as_pointer())) });
     object!(g, (NonCopyable), |g| {
         (field_ptr!(g.clone(), value)).write(Some(Rc::new(RefCell::new(9))));
     });
     ();
-    ({ unused_noncopyable_param_5(g.as_pointer()) });
+    ({ unused_noncopyable_param_5(LvalueRef::bind(g.as_pointer())) });
     assert!(((({ (*g.borrow()).value.clone() }).as_pointer().read()) == 9));
     return 0;
 }

@@ -3,6 +3,6 @@
 
 use libcc2rs::*;
 
-fn t3<T1>() -> Ptr<T1> {
+fn t3<T1: ByteRepr>() -> Ptr<T1> {
     Ptr::null()
 }

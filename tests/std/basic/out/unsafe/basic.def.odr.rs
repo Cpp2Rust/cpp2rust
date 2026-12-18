@@ -212,9 +212,9 @@ pub static mut global_12: std::cell::LazyCell<LifetimeTracked> =
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(BindTo::bind_lvalue(std::cell::LazyCell::force_mut(
-                    &mut *&raw mut global_12,
-                )))
+                Destructible::destroy(ReferenceBinding::bind_lvalue(
+                    std::cell::LazyCell::force_mut(&mut *&raw mut global_12),
+                ))
             });
             __static
         }
@@ -250,7 +250,7 @@ pub unsafe fn test_14() {
         }
     );
     let _dtor_f = std::mem::DropGuard::new(&raw mut f, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (1)));
     f.call();
@@ -548,7 +548,10 @@ impl p9_unused_copy_constructor_HasUndefinedCopyCtor {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctor_calls_29)).prefix_inc();
     }
 }
-pub unsafe fn read_30(object: *const p9_unused_copy_constructor_HasUndefinedCopyCtor) -> i32 {
+pub unsafe fn read_30(
+    object: LvalueRef<Const<p9_unused_copy_constructor_HasUndefinedCopyCtor>>,
+) -> i32 {
+    let object = (object.as_ptr() as *const p9_unused_copy_constructor_HasUndefinedCopyCtor);
     return (*object).value;
 }
 pub unsafe fn test_31() {
@@ -556,7 +559,7 @@ pub unsafe fn test_31() {
         a,
         p9_unused_copy_constructor_HasUndefinedCopyCtor::constructor_1()
     );
-    assert!(((read_30(&a,)) == (3)));
+    assert!(((read_30(LvalueRef::bind(&a),)) == (3)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut ctor_calls_29)) == (1)));
 }
 pub static mut m_ctors_32: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
@@ -733,7 +736,7 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for p9_unused_copy_constructor_HasUn
     }
 }
 impl CopyAssignable for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
-    unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> *mut Self {
+    unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!(
             "p9_unused_implicit_assignment_HasUndefinedCopyAssignment::copy_assign is never defined"
         )

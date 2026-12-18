@@ -6,7 +6,8 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn change_0(p: Ptr<Option<Value<i32>>>) {
+pub fn change_0(p: LvalueRef<Option<Value<i32>>>) {
+    let p = p.as_pointer();
     object!(q, (Option<Value<i32>>), |q| (q.clone())
         .write(Some(Rc::new(RefCell::new(7)))));
     p.with_mut(|__b0| {
@@ -20,7 +21,7 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(a, (Option<Value<i32>>), |a| (a.clone())
         .write(Some(Rc::new(RefCell::new(5)))));
-    ({ change_0(a.as_pointer()) });
+    ({ change_0(LvalueRef::bind(a.as_pointer())) });
     assert!(((({ (*a.borrow()).as_pointer() }).read()) == 7));
     return 0;
 }

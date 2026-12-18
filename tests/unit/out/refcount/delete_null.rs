@@ -82,7 +82,7 @@ fn main_0() -> i32 {
     {
         let __p = c1;
         if !__p.is_null() {
-            Destructible::destroy(BindTo::bind_lvalue(__p.clone()));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
         }
     };
@@ -91,7 +91,7 @@ fn main_0() -> i32 {
         let __p = c2;
         if !__p.is_null() {
             for __i in (0..__p.len()).rev() {
-                Destructible::destroy(BindTo::bind_lvalue(__p.offset(__i as isize)));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__p.offset(__i as isize)));
             }
             __p.delete();
         }
@@ -100,7 +100,7 @@ fn main_0() -> i32 {
     {
         let __p = r1;
         if !__p.is_null() {
-            Destructible::destroy(BindTo::bind_lvalue(__p.clone()));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
         }
     };
@@ -109,7 +109,7 @@ fn main_0() -> i32 {
         let __p = r2;
         if !__p.is_null() {
             for __i in (0..__p.len()).rev() {
-                Destructible::destroy(BindTo::bind_lvalue(__p.offset(__i as isize)));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__p.offset(__i as isize)));
             }
             __p.delete();
         }
@@ -118,7 +118,7 @@ fn main_0() -> i32 {
     {
         let __p = w1;
         if !__p.is_null() {
-            Destructible::destroy(BindTo::bind_lvalue(__p.clone()));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
         }
     };
@@ -127,7 +127,7 @@ fn main_0() -> i32 {
         let __p = w2;
         if !__p.is_null() {
             for __i in (0..__p.len()).rev() {
-                Destructible::destroy(BindTo::bind_lvalue(__p.offset(__i as isize)));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__p.offset(__i as isize)));
             }
             __p.delete();
         }
@@ -135,7 +135,7 @@ fn main_0() -> i32 {
     {
         let __p = ({ get_null_3() });
         if !__p.is_null() {
-            Destructible::destroy(BindTo::bind_lvalue(__p.clone()));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
         }
     };
@@ -143,7 +143,7 @@ fn main_0() -> i32 {
         let __p = ({ get_null_3() });
         if !__p.is_null() {
             for __i in (0..__p.len()).rev() {
-                Destructible::destroy(BindTo::bind_lvalue(__p.offset(__i as isize)));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__p.offset(__i as isize)));
             }
             __p.delete();
         }
@@ -155,7 +155,7 @@ fn main_0() -> i32 {
     {
         let __p = live_c;
         if !__p.is_null() {
-            Destructible::destroy(BindTo::bind_lvalue(__p.clone()));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
         }
     };
@@ -163,7 +163,7 @@ fn main_0() -> i32 {
     {
         let __p = live_r;
         if !__p.is_null() {
-            Destructible::destroy(BindTo::bind_lvalue(__p.clone()));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
         }
     };
@@ -173,7 +173,7 @@ fn main_0() -> i32 {
     {
         let __p = live_w;
         if !__p.is_null() {
-            Destructible::destroy(BindTo::bind_lvalue(__p.clone()));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));
             __p.delete();
         }
     };

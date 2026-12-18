@@ -81,29 +81,32 @@ fn f16<T1, T2>(a0: (Value<T1>, Value<T2>)) -> Value<T1> {
     a0.0
 }
 
-fn f17<const T1: usize, T2, T3>(
+fn f17<const T1: usize, T2: ByteRepr, T3: ByteRepr>(
     a0: (Value<T2>, Value<T3>),
 ) -> Ptr<<(T2, T3) as TupleElement<T1>>::Type>
 where
     (T2, T3): TupleElementValue<T1, Values = (Value<T2>, Value<T3>)>,
+    <(T2, T3) as TupleElement<T1>>::Type: ByteRepr,
 {
     a0.get_value::<T1>().as_pointer()
 }
 
-fn f19<const T1: usize, T2, T3>(
+fn f19<const T1: usize, T2: ByteRepr, T3: ByteRepr>(
     a0: (Value<T2>, Value<T3>),
 ) -> Ptr<<(T2, T3) as TupleElement<T1>>::Type>
 where
     (T2, T3): TupleElementValue<T1, Values = (Value<T2>, Value<T3>)>,
+    <(T2, T3) as TupleElement<T1>>::Type: ByteRepr,
 {
     a0.get_value::<T1>().as_pointer()
 }
 
-fn f21<const T1: usize, T2, T3>(
+fn f21<const T1: usize, T2: ByteRepr, T3: ByteRepr>(
     a0: (Value<T2>, Value<T3>),
 ) -> Ptr<<(T2, T3) as TupleElement<T1>>::Type>
 where
     (T2, T3): TupleElementValue<T1, Values = (Value<T2>, Value<T3>)>,
+    <(T2, T3) as TupleElement<T1>>::Type: ByteRepr,
 {
     a0.get_value::<T1>().as_pointer()
 }
@@ -117,8 +120,14 @@ fn f23<
     ret: Ptr<(Value<T1>, Value<T2>)>,
     a0: &mut (Value<T3>, Value<T4>),
 ) {
-    T1::construct(ret.with(|__p| __p.0.as_pointer()), (a0.0.as_pointer(),));
-    T2::construct(ret.with(|__p| __p.1.as_pointer()), (a0.1.as_pointer(),));
+    T1::construct(
+        ret.with(|__p| __p.0.as_pointer()),
+        (a0.0.as_pointer().bind_rvalue(),),
+    );
+    T2::construct(
+        ret.with(|__p| __p.1.as_pointer()),
+        (a0.1.as_pointer().bind_rvalue(),),
+    );
 }
 
 fn f24<
@@ -130,8 +139,14 @@ fn f24<
     ret: Ptr<(Value<T1>, Value<T2>)>,
     a0: (Value<T3>, Value<T4>),
 ) {
-    T1::construct(ret.with(|__p| __p.0.as_pointer()), (a0.0.as_pointer(),));
-    T2::construct(ret.with(|__p| __p.1.as_pointer()), (a0.1.as_pointer(),));
+    T1::construct(
+        ret.with(|__p| __p.0.as_pointer()),
+        (a0.0.as_pointer().bind_lvalue_const(),),
+    );
+    T2::construct(
+        ret.with(|__p| __p.1.as_pointer()),
+        (a0.1.as_pointer().bind_lvalue_const(),),
+    );
 }
 
 fn f25<
@@ -143,8 +158,8 @@ fn f25<
     a0: &mut (Value<T1>, Value<T2>),
     a1: (Value<T3>, Value<T4>),
 ) -> &mut (Value<T1>, Value<T2>) {
-    T1::assign_from(a0.0.as_pointer(), a1.0.as_pointer());
-    T2::assign_from(a0.1.as_pointer(), a1.1.as_pointer());
+    T1::assign_from(a0.0.as_pointer(), a1.0.as_pointer().bind_lvalue_const());
+    T2::assign_from(a0.1.as_pointer(), a1.1.as_pointer().bind_lvalue_const());
     a0
 }
 
@@ -158,16 +173,17 @@ fn f26<
     a0: &'a mut (Value<T1>, Value<T2>),
     a1: &mut (Value<T3>, Value<T4>),
 ) -> &'a mut (Value<T1>, Value<T2>) {
-    T1::assign_from(a0.0.as_pointer(), a1.0.as_pointer());
-    T2::assign_from(a0.1.as_pointer(), a1.1.as_pointer());
+    T1::assign_from(a0.0.as_pointer(), a1.0.as_pointer().bind_rvalue());
+    T2::assign_from(a0.1.as_pointer(), a1.1.as_pointer().bind_rvalue());
     a0
 }
 
-fn f27<const T1: usize, T2, T3>(
+fn f27<const T1: usize, T2: ByteRepr, T3: ByteRepr>(
     a0: (Value<T2>, Value<T3>),
 ) -> Ptr<<(T2, T3) as TupleElement<T1>>::Type>
 where
     (T2, T3): TupleElementValue<T1, Values = (Value<T2>, Value<T3>)>,
+    <(T2, T3) as TupleElement<T1>>::Type: ByteRepr,
 {
     a0.get_value::<T1>().as_pointer()
 }
@@ -194,8 +210,14 @@ fn f34<
     ret: Ptr<(Value<T1>, Value<T2>)>,
     a0: &mut (Value<T3>, Value<T4>),
 ) {
-    T1::construct(ret.with(|__p| __p.0.as_pointer()), (a0.0.as_pointer(),));
-    T2::construct(ret.with(|__p| __p.1.as_pointer()), (a0.1.as_pointer(),));
+    T1::construct(
+        ret.with(|__p| __p.0.as_pointer()),
+        (a0.0.as_pointer().bind_lvalue(),),
+    );
+    T2::construct(
+        ret.with(|__p| __p.1.as_pointer()),
+        (a0.1.as_pointer().bind_lvalue(),),
+    );
 }
 
 fn f29<T1: LessThanComparable + ByteRepr, T2: LessThanComparable + ByteRepr>(

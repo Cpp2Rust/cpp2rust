@@ -39,20 +39,20 @@ impl Tracked {
     }
 }
 impl CopyAssignable for Tracked {
-    fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Tracked>>) -> Ptr<Tracked> {
+    fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Tracked>>) -> LvalueRef<Tracked> {
         let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
-        return (this).clone();
+        return LvalueRef::bind((this).clone());
     }
 }
 impl MoveAssignable for Tracked {
-    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Tracked>) -> Ptr<Tracked> {
+    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Tracked>) -> LvalueRef<Tracked> {
         let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
-        return (this).clone();
+        return LvalueRef::bind((this).clone());
     }
 }
 impl Default for Tracked {
@@ -165,12 +165,12 @@ impl Destructible for CopyOnly {
     }
 }
 impl CopyAssignable for CopyOnly {
-    fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<CopyOnly>>) -> Ptr<CopyOnly> {
+    fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<CopyOnly>>) -> LvalueRef<CopyOnly> {
         let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copy_only_copies_1.with(Value::clone).borrow_mut()).prefix_inc();
-        return (this).clone();
+        return LvalueRef::bind((this).clone());
     }
 }
 #[derive(TypeTraits, CppRecord, DefaultInitializable, Memberwise, Swappable)]
@@ -222,22 +222,22 @@ impl Moved {
     }
 }
 impl CopyAssignable for Moved {
-    fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Moved>>) -> Ptr<Moved> {
+    fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Moved>>) -> LvalueRef<Moved> {
         let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
-        return (this).clone();
+        return LvalueRef::bind((this).clone());
     }
 }
 impl MoveAssignable for Moved {
-    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Moved>) -> Ptr<Moved> {
+    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Moved>) -> LvalueRef<Moved> {
         let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(-1_i32);
         (*move_assigns_4.with(Value::clone).borrow_mut()).prefix_inc();
-        return (this).clone();
+        return LvalueRef::bind((this).clone());
     }
 }
 impl Destructible for Moved {
@@ -669,7 +669,7 @@ fn main_0() -> i32 {
         (maps.as_pointer().decay().offset(__tmp_16)).write(Map::new());
     }
     let _dtor_maps = std::mem::DropGuard::new(maps.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     {
         temporary!(__tmp_17: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -776,7 +776,7 @@ fn main_0() -> i32 {
         CopyOnly::constructor_1(carr.as_pointer().decay().offset(1), 6);
     };
     let _dtor_carr = std::mem::DropGuard::new(carr.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     Swappable::swap(
         (carr.decay().offset(0)).bind_lvalue(),
@@ -816,7 +816,7 @@ fn main_0() -> i32 {
         Moved::constructor_1(marr.as_pointer().decay().offset(1), 6);
     };
     let _dtor_marr = std::mem::DropGuard::new(marr.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     Swappable::swap(
         (marr.decay().offset(0)).bind_lvalue(),

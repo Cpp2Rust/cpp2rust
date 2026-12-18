@@ -7,14 +7,15 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn read_0(value: *const i32) -> i32 {
+pub unsafe fn read_0(value: LvalueRef<Const<i32>>) -> i32 {
+    let value = (value.as_ptr() as *const i32);
     return (*value);
 }
 pub static mut selected_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
         temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
-        read_0({
+        read_0(LvalueRef::bind({
             temporary!(__tmp_0 = 0);
             temporary!(__tmp_1 = 0);
             {
@@ -26,7 +27,7 @@ pub static mut selected_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|
                     __a
                 }
             }
-        })
+        }))
     }
 });
 pub static mut x_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
@@ -83,7 +84,7 @@ pub static mut call_assigned_6: std::cell::LazyCell<i32> = std::cell::LazyCell::
         ({
             (*std::cell::LazyCell::force_mut(&mut *&raw mut x_2)) = ({
                 temporary!(__tmp_6 = 5);
-                read_0(&mut __tmp_6)
+                read_0(LvalueRef::bind(&mut __tmp_6))
             });
             (*std::cell::LazyCell::force_mut(&mut *&raw mut x_2))
         })
@@ -99,7 +100,8 @@ pub struct Item {
 pub unsafe fn read_array_7(value: *const [i32; 1]) -> i32 {
     return (*value)[(0) as usize];
 }
-pub unsafe fn read_record_8(value: *const Item) -> i32 {
+pub unsafe fn read_record_8(value: LvalueRef<Const<Item>>) -> i32 {
+    let value = (value.as_ptr() as *const Item);
     return (*value).value;
 }
 pub static mut aggregate_selected_9: std::cell::LazyCell<i32> =
@@ -152,7 +154,7 @@ pub static mut aggregate_selected_9: std::cell::LazyCell<i32> =
                         },
                     }
                 );
-                read_record_8(&mut __tmp_10)
+                read_record_8(LvalueRef::bind(&mut __tmp_10))
             }))
         }
     });
@@ -270,7 +272,7 @@ static mut aggregate_static_15: std::cell::LazyCell<i32> = std::cell::LazyCell::
                     },
                 }
             );
-            read_record_8(&mut __tmp_18)
+            read_record_8(LvalueRef::bind(&mut __tmp_18))
         }))
     }
 });

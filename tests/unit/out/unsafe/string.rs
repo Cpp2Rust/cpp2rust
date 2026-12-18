@@ -7,7 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn counted_string_0(__return: *mut Vec<libc::c_char>, calls: *mut i32) {
+pub unsafe fn counted_string_0(__return: *mut Vec<libc::c_char>, calls: LvalueRef<i32>) {
+    let calls = (calls.as_ptr() as *mut i32);
     (*calls).prefix_inc();
     (__return).write(
         std::slice::from_raw_parts(
@@ -21,9 +22,14 @@ pub unsafe fn counted_string_0(__return: *mut Vec<libc::c_char>, calls: *mut i32
     );
     return;
 }
-pub unsafe fn counted_ref_1(s: *mut Vec<libc::c_char>, calls: *mut i32) -> *mut Vec<libc::c_char> {
+pub unsafe fn counted_ref_1(
+    s: LvalueRef<Vec<libc::c_char>>,
+    calls: LvalueRef<i32>,
+) -> LvalueRef<Vec<libc::c_char>> {
+    let s = (s.as_ptr() as *mut Vec<libc::c_char>);
+    let calls = (calls.as_ptr() as *mut i32);
     (*calls).prefix_inc();
-    return s;
+    return LvalueRef::bind(s);
 }
 pub fn main() {
     unsafe {
@@ -516,7 +522,7 @@ unsafe fn main_0() -> i32 {
                 let mut __v: Vec<libc::c_char> = ZeroInitialization::zero_init();
                 match ((temporary!(
                     __tmp_2,
-                    counted_string_0(&raw mut __tmp_2, &mut receiver_calls,)
+                    counted_string_0(&raw mut __tmp_2, LvalueRef::bind(&mut receiver_calls),)
                 ) as *const Vec<libc::c_char>),)
                 {
                     (__tmp_1,) => {
@@ -548,14 +554,24 @@ unsafe fn main_0() -> i32 {
         )
         .to_vec(),
     ));
-    match ((counted_ref_1(&mut target, &mut ref_calls) as *mut Vec<libc::c_char>),) {
+    match ((((counted_ref_1(
+        LvalueRef::bind(&mut target),
+        LvalueRef::bind(&mut ref_calls),
+    ))
+    .as_ptr() as *mut Vec<libc::c_char>) as *mut Vec<libc::c_char>),)
+    {
         (__tmp_3,) => {
             (*__tmp_3).pop();
             (*__tmp_3).resize((1_usize) as usize, 0);
             (*__tmp_3).push(0)
         }
     };
-    (*match ((counted_ref_1(&mut target, &mut ref_calls) as *mut Vec<libc::c_char>),) {
+    (*match ((((counted_ref_1(
+        LvalueRef::bind(&mut target),
+        LvalueRef::bind(&mut ref_calls),
+    ))
+    .as_ptr() as *mut Vec<libc::c_char>) as *mut Vec<libc::c_char>),)
+    {
         (__tmp_4,) => {
             if (0_usize) >= (*__tmp_4).len() - 1 {
                 panic!("out of bounds access")
@@ -600,7 +616,7 @@ unsafe fn main_0() -> i32 {
         );
     };
     let _dtor_targets = std::mem::DropGuard::new(&raw mut targets, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     let mut target_index: i32 = 0;
     match ((&mut targets[(target_index.postfix_inc()) as usize] as *mut Vec<libc::c_char>),) {

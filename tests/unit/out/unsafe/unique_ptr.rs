@@ -44,7 +44,8 @@ impl Pair {
         (*this).y += k;
     }
 }
-pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: *mut Option<Box<SafePointer>>) {
+pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Box<SafePointer>>>) {
+    let safe_ptr = (safe_ptr.as_ptr() as *mut Option<Box<SafePointer>>);
     object!(x1, (Option<Box<i32>>), |x1| (x1).write(Some(Box::new(0))));
     object!(x2, (Option<Box<i32>>), |x2| (x2).write(Some(Box::new(0))));
     (*(x2)
@@ -323,7 +324,7 @@ unsafe fn main_0() -> i32 {
             };
             __v
         }))));
-    DoStuffWithSafePointer_0(&mut safe_ptr);
+    DoStuffWithSafePointer_0(LvalueRef::bind(&mut safe_ptr));
     {
         temporary!(__tmp_1: Option<Box<SafePointer>> = ZeroInitialization::zero_init());
         assert!(

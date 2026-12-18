@@ -108,10 +108,6 @@ public:
 
   const char *GetParameterObjectMarker() const;
 
-  const char *GetPointerMarker() const;
-
-  std::string GetPointerMarkerAsString(clang::QualType type);
-
   std::string GetCvObjectAsString(clang::QualType object);
 
   std::string GetParameterObjectType(clang::QualType type);
@@ -480,6 +476,8 @@ public:
   // Converts the calls that are converted to something other than a call,
   // and returns whether expr is one.
   bool ConvertSpecialCall(clang::CallExpr *expr);
+
+  bool CallReturnsReferenceMarker(const clang::CallExpr *expr) const;
 
   // Converts the call expr, and returns the temporaries of the arguments of a
   // call translated by a rule.

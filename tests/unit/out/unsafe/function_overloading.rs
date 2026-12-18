@@ -16,10 +16,12 @@ pub unsafe fn foo_1(mut x: *mut i32) -> i32 {
 pub unsafe fn foo_2(mut x: *mut i32, mut y: *mut i32) -> i32 {
     return ((*x) + (*y));
 }
-pub unsafe fn foo_3(mut x: *mut i32, mut y: *mut i32, z: *mut i32) -> i32 {
+pub unsafe fn foo_3(mut x: *mut i32, mut y: *mut i32, z: LvalueRef<i32>) -> i32 {
+    let z = (z.as_ptr() as *mut i32);
     return (((*x) + (*y)) + (*z));
 }
-pub unsafe fn bar_4(x: *mut i32) -> i32 {
+pub unsafe fn bar_4(x: LvalueRef<i32>) -> i32 {
+    let x = (x.as_ptr() as *mut i32);
     return (*x);
 }
 #[repr(C)]
@@ -64,12 +66,12 @@ unsafe fn main_0() -> i32 {
     let mut out: i32 = 0;
     out += foo_0(0);
     out += foo_1((&mut x as *mut i32));
-    out += bar_4(&mut x);
+    out += bar_4(LvalueRef::bind(&mut x));
     out += ({
         let _x: *mut i32 = (&mut x as *mut i32);
         let _y: *mut i32 = (&mut x as *mut i32);
         let _z: *mut i32 = &mut x;
-        foo_3(_x, _y, _z)
+        foo_3(_x, _y, LvalueRef::bind(_z))
     });
     out += ({
         let _x: *mut i32 = (&mut x as *mut i32);

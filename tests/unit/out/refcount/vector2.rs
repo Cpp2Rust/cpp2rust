@@ -6,8 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn fn_0(v: Ptr<CxxVector<i32>>, v3: ParameterObject<CxxVector<i32>>) {
+pub fn fn_0(v: LvalueRef<CxxVector<i32>>, v3: ParameterObject<CxxVector<i32>>) {
     let v3 = v3.as_pointer();
+    let v = v.as_pointer();
     CxxVector::push_back_rvalue(
         ((v).clone()).bind_lvalue(),
         ((Rc::new(RefCell::new(20))).as_pointer()).bind_rvalue(),
@@ -39,7 +40,8 @@ pub fn fn_0(v: Ptr<CxxVector<i32>>, v3: ParameterObject<CxxVector<i32>>) {
     CopyAssignable::copy_assign(
         (v2.as_pointer()).bind_lvalue(),
         ((v).clone()).bind_lvalue_const(),
-    );
+    )
+    .as_pointer();
     CxxVector::element(((v4).clone()).bind_lvalue(), (1_usize)).write(13);
     assert!((x == 6));
     assert!(((CxxVector::front(((v).clone()).bind_lvalue()).read()) == 4));
@@ -97,7 +99,10 @@ fn main_0() -> i32 {
                     (v2.as_pointer()).bind_lvalue_const()
                 )
             );
-            fn_0(v.as_pointer(), ParameterObject::bind(__tmp_0.as_pointer()))
+            fn_0(
+                LvalueRef::bind(v.as_pointer()),
+                ParameterObject::bind(__tmp_0.as_pointer()),
+            )
         })
     };
     return 0;

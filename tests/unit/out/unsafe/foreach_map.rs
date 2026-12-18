@@ -65,11 +65,13 @@ unsafe fn main_0() -> i32 {
                     {
                         CopyConstructible::copy_constructor(
                             &raw mut (*(i)).0,
-                            (&raw const (*(__tmp_0)).0).bind_lvalue_const(),
+                            (&raw const (*(__tmp_0).bind_lvalue_const().as_const_ptr()).0)
+                                .bind_lvalue_const(),
                         );
                         CopyConstructible::copy_constructor(
                             &raw mut (*(i)).1,
-                            (&raw const (*(__tmp_0)).1).bind_lvalue_const(),
+                            (&raw const (*(__tmp_0).bind_lvalue_const().as_const_ptr()).1)
+                                .bind_lvalue_const(),
                         );
                     }
                 }
@@ -98,11 +100,13 @@ unsafe fn main_0() -> i32 {
                     {
                         CopyConstructible::copy_constructor(
                             &raw mut (*(i)).0,
-                            (&raw const (*(__tmp_1)).0).bind_lvalue_const(),
+                            (&raw const (*(__tmp_1).bind_lvalue_const().as_const_ptr()).0)
+                                .bind_lvalue_const(),
                         );
                         CopyConstructible::copy_constructor(
                             &raw mut (*(i)).1,
-                            (&raw const (*(__tmp_1)).1).bind_lvalue_const(),
+                            (&raw const (*(__tmp_1).bind_lvalue_const().as_const_ptr()).1)
+                                .bind_lvalue_const(),
                         );
                     }
                 }

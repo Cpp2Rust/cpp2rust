@@ -90,6 +90,7 @@ pub fn push_local_from_field_1(mut jpg: Ptr<JPEGData>, mut cond: bool) {
                     .bind_parameter_object(),
                     |__dst, __src| {
                         let (__return, (__arg0,)) = (__dst, (__src,));
+                        let __arg0 = __arg0.as_pointer();
                         __return.write((__arg0.read()));
                     },
                 );
@@ -138,6 +139,7 @@ pub fn emplace_local_from_field_4(mut jpg: Ptr<JPEGData>, mut cond: bool) {
                         .bind_parameter_object(),
                         |__dst, __src| {
                             let (__return, (__arg0,)) = (__dst, (__src,));
+                            let __arg0 = __arg0.as_pointer();
                             __return.write((__arg0.read()));
                         },
                     );
@@ -307,7 +309,8 @@ pub fn emplace_ref_through_ptr_10(mut pairs: Ptr<CxxVector<Pair>>) {
         .with_mut(|__v| *__v = *__v + 1)
     };
 }
-pub fn emplace_addr_11(values: Ptr<CxxVector<i32>>) -> Ptr<i32> {
+pub fn emplace_addr_11(values: LvalueRef<CxxVector<i32>>) -> Ptr<i32> {
+    let values = values.as_pointer();
     return ({
         let __init: Value<i32> = Rc::new(RefCell::new(9));
         object!(@guard __init);
@@ -359,8 +362,9 @@ pub fn emplace_self_reads_12(mut values: Ptr<CxxVector<i64>>, mut pairs: Ptr<Cxx
         )
     };
 }
-pub fn emplace_ref_self_read_13(values: Ptr<CxxVector<i64>>) -> Ptr<i64> {
-    return {
+pub fn emplace_ref_self_read_13(values: LvalueRef<CxxVector<i64>>) -> LvalueRef<i64> {
+    let values = values.as_pointer();
+    return LvalueRef::bind({
         let __init: Value<i64> = Rc::new(RefCell::new(
             (CxxVector::front(((values).clone()).bind_lvalue()).read()),
         ));
@@ -369,7 +373,7 @@ pub fn emplace_ref_self_read_13(values: Ptr<CxxVector<i64>>) -> Ptr<i64> {
             ((values).clone()).bind_lvalue(),
             (RvalueRef::<i64>::bind(__init.as_pointer()),),
         )
-    };
+    });
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -420,6 +424,7 @@ pub fn emplace_from_element_14(mut v: Ptr<CxxVector<CxxVector<u8>>>) {
                         .bind_parameter_object(),
                         |__dst, __src| {
                             let (__return, (__arg0,)) = (__dst, (__src,));
+                            let __arg0 = __arg0.as_pointer();
                             __return.write((__arg0.read()));
                         },
                     );
@@ -523,6 +528,7 @@ pub fn emplace_from_sibling_18(mut s: Ptr<Bytes>) {
                         .bind_parameter_object(),
                         |__dst, __src| {
                             let (__return, (__arg0,)) = (__dst, (__src,));
+                            let __arg0 = __arg0.as_pointer();
                             __return.write((__arg0.read()));
                         },
                     );
@@ -537,7 +543,11 @@ pub fn emplace_from_sibling_18(mut s: Ptr<Bytes>) {
         }
     };
 }
-pub fn push_addresses_19(mut dest: Ptr<CxxVector<Ptr<Chunk>>>, chunks: Ptr<CxxVector<Chunk>>) {
+pub fn push_addresses_19(
+    mut dest: Ptr<CxxVector<Ptr<Chunk>>>,
+    chunks: LvalueRef<CxxVector<Chunk>>,
+) {
+    let chunks = chunks.as_pointer();
     {
         object!(__begin1, (RandomAccessIterator<Chunk>), |__begin1| {
             (__begin1.clone()).write(CxxVector::begin(((chunks).clone()).bind_lvalue()))
@@ -768,7 +778,7 @@ fn main_0() -> i32 {
         )
     };
     r.write(5);
-    let mut q: Ptr<i32> = ({ emplace_addr_11(ints.as_pointer()) });
+    let mut q: Ptr<i32> = ({ emplace_addr_11(LvalueRef::bind(ints.as_pointer())) });
     {
         q.with_mut(|__v| *__v = *__v + 1)
     };
@@ -836,7 +846,9 @@ fn main_0() -> i32 {
     };
     ({ emplace_self_reads_12((self_values.as_pointer()), (self_pairs.as_pointer())) });
     {
-        ({ emplace_ref_self_read_13(self_values.as_pointer()) }).with_mut(|__v| *__v = *__v + 1_i64)
+        ({ emplace_ref_self_read_13(LvalueRef::bind(self_values.as_pointer())) })
+            .as_pointer()
+            .with_mut(|__v| *__v = *__v + 1_i64)
     };
     assert!(
         (((CxxVector::size((self_values.as_pointer()).bind_lvalue_const()) == 3_usize)
@@ -941,7 +953,12 @@ fn main_0() -> i32 {
     object!(pointers, (CxxVector<Ptr<Chunk>>), |pointers| {
         DefaultConstructible::default_constructor((pointers.clone()))
     });
-    ({ push_addresses_19((pointers.as_pointer()), chunks.as_pointer()) });
+    ({
+        push_addresses_19(
+            (pointers.as_pointer()),
+            LvalueRef::bind(chunks.as_pointer()),
+        )
+    });
     assert!(
         (((CxxVector::size((pointers.as_pointer()).bind_lvalue_const()) == 3_usize)
             && ((CxxVector::element((pointers.as_pointer()).bind_lvalue(), (0_usize)).read())

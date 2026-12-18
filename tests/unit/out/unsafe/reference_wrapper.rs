@@ -32,15 +32,18 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut i1: i32 = 10;
-    object!(ref_1, (*mut i32), |ref_1| (ref_1).write((&mut i1)));
+    object!(ref_1, (*mut i32), |ref_1| (ref_1)
+        .write((&mut i1).bind_lvalue().as_ptr()));
     (*(ref_1)) = 20;
     let i2: *mut i32 = (ref_1);
     (*i2) += 5;
     write!((*libcc2rs::cout_unsafe()), "{:}\n", i1,);
     let mut i3: i32 = 1;
     let mut i4: i32 = 2;
-    object!(ref_3, (*mut i32), |ref_3| (ref_3).write((&mut i3)));
-    object!(ref_4, (*mut i32), |ref_4| (ref_4).write((&mut i4)));
+    object!(ref_3, (*mut i32), |ref_3| (ref_3)
+        .write((&mut i3).bind_lvalue().as_ptr()));
+    object!(ref_4, (*mut i32), |ref_4| (ref_4)
+        .write((&mut i4).bind_lvalue().as_ptr()));
     (*(ref_3)) = (*(ref_4));
     write!((*libcc2rs::cout_unsafe()), "{:} {:}\n", i3, i4,);
     {
@@ -64,7 +67,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut point: Point = Point { x: 3, y: 4 };
     object!(point_ref, (*mut Point), |point_ref| (point_ref)
-        .write((&mut point)));
+        .write((&mut point).bind_lvalue().as_ptr()));
     (*(point_ref)).x = 30;
     (*(point_ref)).y = 40;
     write!((*libcc2rs::cout_unsafe()), "{:} {:}\n", point.x, point.y,);

@@ -115,13 +115,19 @@ pub unsafe fn test_1() {
         {
             (__tmp_0,) => {
                 {
-                    let (__return, (__arg0,)) =
-                        (&raw mut (*(converted)).0, (&raw mut (*__tmp_0).0,));
+                    let (__return, (__arg0,)) = (
+                        &raw mut (*(converted)).0,
+                        ((&mut (*__tmp_0).0).bind_rvalue(),),
+                    );
+                    let __arg0 = (__arg0.as_ptr() as *mut i32);
                     p1_convertible_to_Meters::constructor_1(__return, (*__arg0));
                 };
                 {
-                    let (__return, (__arg0,)) =
-                        (&raw mut (*(converted)).1, (&raw mut (*__tmp_0).1,));
+                    let (__return, (__arg0,)) = (
+                        &raw mut (*(converted)).1,
+                        ((&mut (*__tmp_0).1).bind_rvalue(),),
+                    );
+                    let __arg0 = (__arg0.as_ptr() as *mut p1_convertible_to_Ratio);
                     __return.write(p1_convertible_to_Ratio::to_i32(LvalueRef::bind(&(*__arg0))));
                 };
             }
@@ -134,11 +140,19 @@ pub unsafe fn test_2() {
         .write(((1), (2 as i16))));
     object!(converted, ((i64, i32)), |converted| {
         {
-            let (__return, (__arg0,)) = (&raw mut (*(converted)).0, (&raw mut (source).0,));
+            let (__return, (__arg0,)) = (
+                &raw mut (*(converted)).0,
+                ((&mut (source).0).bind_lvalue(),),
+            );
+            let __arg0 = (__arg0.as_ptr() as *mut i32);
             __return.write(((*__arg0) as i64));
         };
         {
-            let (__return, (__arg0,)) = (&raw mut (*(converted)).1, (&raw mut (source).1,));
+            let (__return, (__arg0,)) = (
+                &raw mut (*(converted)).1,
+                ((&mut (source).1).bind_lvalue(),),
+            );
+            let __arg0 = (__arg0.as_ptr() as *mut i16);
             __return.write(((*__arg0) as i32));
         };
     });
@@ -148,11 +162,15 @@ pub unsafe fn test_2() {
         match ((temporary!(__tmp_3, (&raw mut __tmp_3).write(((3), (4)))) as *mut (i32, i32)),) {
             (__tmp_2,) => {
                 {
-                    let (__return, (__arg0,)) = (&raw mut (*(flags)).0, (&raw mut (*__tmp_2).0,));
+                    let (__return, (__arg0,)) =
+                        (&raw mut (*(flags)).0, ((&mut (*__tmp_2).0).bind_rvalue(),));
+                    let __arg0 = (__arg0.as_ptr() as *mut i32);
                     __return.write(((*__arg0) != 0));
                 };
                 {
-                    let (__return, (__arg0,)) = (&raw mut (*(flags)).1, (&raw mut (*__tmp_2).1,));
+                    let (__return, (__arg0,)) =
+                        (&raw mut (*(flags)).1, ((&mut (*__tmp_2).1).bind_rvalue(),));
+                    let __arg0 = (__arg0.as_ptr() as *mut i32);
                     __return.write(((*__arg0) as f64));
                 };
             }

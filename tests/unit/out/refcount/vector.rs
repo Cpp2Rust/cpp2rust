@@ -52,7 +52,9 @@ impl Wrapped {
         field!(this, v).write(v);
     }
 }
-pub fn exchange_1(x: Ptr<CxxVector<i32>>, y: Ptr<CxxVector<i32>>) {
+pub fn exchange_1(x: LvalueRef<CxxVector<i32>>, y: LvalueRef<CxxVector<i32>>) {
+    let x = x.as_pointer();
+    let y = y.as_pointer();
     Swappable::swap(((x).clone()).bind_lvalue(), ((y).clone()).bind_lvalue());
 }
 pub fn main() {
@@ -325,6 +327,7 @@ fn main_0() -> i32 {
                 .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     __return.write((__arg0.read()));
                 },
             ));
@@ -703,7 +706,12 @@ fn main_0() -> i32 {
                 .read())
                 == 5))
     );
-    ({ exchange_1(field_ptr!(foo.as_pointer(), a), v10.as_pointer()) });
+    ({
+        exchange_1(
+            LvalueRef::bind(field_ptr!(foo.as_pointer(), a)),
+            LvalueRef::bind(v10.as_pointer()),
+        )
+    });
     assert!(
         (((CxxVector::size((field_ptr!(foo.as_pointer(), a)).bind_lvalue_const()) == 1_usize)
             && ((CxxVector::element((field_ptr!(foo.as_pointer(), a)).bind_lvalue(), (0_usize))
@@ -919,6 +927,7 @@ fn main_0() -> i32 {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     __return.write(((__arg0.read()) as i64));
                 },
             ))
@@ -980,6 +989,7 @@ fn main_0() -> i32 {
                     .bind_parameter_object(),
                     |__dst, __src| {
                         let (__return, (__arg0,)) = (__dst, (__src,));
+                        let __arg0 = __arg0.as_pointer();
                         __return.write(((__arg0.read()) as i64));
                     },
                 ));
@@ -1019,6 +1029,7 @@ fn main_0() -> i32 {
                         .bind_parameter_object(),
                     |__dst, __src| {
                         let (__return, (__arg0,)) = (__dst, (__src,));
+                        let __arg0 = __arg0.as_pointer();
                         __return.write(((__arg0.read()) as f64));
                     },
                 ));
@@ -1058,6 +1069,7 @@ fn main_0() -> i32 {
                         .bind_parameter_object(),
                     |__dst, __src| {
                         let (__return, (__arg0,)) = (__dst, (__src,));
+                        let __arg0 = __arg0.as_pointer();
                         Wrapped::constructor_1(__return.clone(), (__arg0.read()));
                     },
                 ));
@@ -1115,6 +1127,7 @@ fn main_0() -> i32 {
                     .bind_parameter_object(),
                     |__dst, __src| {
                         let (__return, (__arg0,)) = (__dst, (__src,));
+                        let __arg0 = __arg0.as_pointer();
                         __return.write((__arg0.read()));
                     },
                 ));

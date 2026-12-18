@@ -54,7 +54,7 @@ unsafe fn main_0() -> i32 {
                     {
                         {
                             let mut __v: *mut ::std::fs::File = ZeroInitialization::zero_init();
-                            (&raw mut __v).write((&mut ofs));
+                            (&raw mut __v).write((&mut ofs).bind_lvalue().as_ptr());
                             __v
                         }
                     },

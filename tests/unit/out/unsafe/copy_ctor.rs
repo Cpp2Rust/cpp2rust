@@ -196,11 +196,14 @@ impl Tracked {
     }
 }
 impl CopyAssignable for Tracked {
-    unsafe fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Tracked>>) -> *mut Tracked {
+    unsafe fn copy_assign(
+        this: LvalueRef<Self>,
+        o: LvalueRef<Const<Tracked>>,
+    ) -> LvalueRef<Tracked> {
         let this = (this.as_ptr() as *mut Tracked);
         let o = (o.as_ptr() as *const Tracked);
         (*(&raw const (*o).copied_from).cast_mut()).prefix_inc();
-        return &mut (*this);
+        return LvalueRef::bind(&mut (*this));
     }
 }
 impl Default for Tracked {
@@ -375,6 +378,7 @@ unsafe fn main_0() -> i32 {
                 .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = (__arg0.as_ptr() as *mut Counted);
                     Counted::constructor_2(__return, LvalueRef::bind(__arg0));
                 },
             );

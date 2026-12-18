@@ -29,7 +29,7 @@ unsafe fn main_0() -> i32 {
                 &raw mut __init,
             ),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {
@@ -44,7 +44,7 @@ unsafe fn main_0() -> i32 {
                 &raw mut __init,
             ),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     object!(row, (CxxVector<Vec<libc::c_char>>), |row| {

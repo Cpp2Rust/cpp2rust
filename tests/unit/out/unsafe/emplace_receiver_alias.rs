@@ -74,6 +74,7 @@ unsafe fn main_0() -> i32 {
                         .bind_parameter_object(),
                         |__dst, __src| {
                             let (__return, (__arg0,)) = (__dst, (__src,));
+                            let __arg0 = (__arg0.as_ptr() as *mut i32);
                             __return.write((*__arg0));
                         },
                     );
@@ -84,7 +85,7 @@ unsafe fn main_0() -> i32 {
                 (__tmp_1).bind_lvalue(),
                 RvalueRef::<CxxVector<i32>>::bind(&raw mut __init),
             );
-            Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         }
     };
     libc::printf(

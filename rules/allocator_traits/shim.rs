@@ -7,9 +7,8 @@ use crate::{
     AnyPtr, BoolConstant, ByteRepr, Const, Constructor, ConstructorUnsafe, CopyAssignable,
     CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe, Cpp17EqualityComparable,
     Cpp17EqualityComparableUnsafe, Destructible, DestructibleUnsafe, FalseType, LvalueRef,
-    LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe, NumericLimits, Pointer, PointerUnsafe,
-    Ptr, RvalueRef, RvalueRefUnsafe, Swappable, SwappableUnsafe, TrueType,
-    ZeroInitializationUnsafe,
+    LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe, NumericLimits, Ptr, RvalueRef,
+    RvalueRefUnsafe, Swappable, SwappableUnsafe, TrueType, ZeroInitializationUnsafe,
 };
 
 // [allocator.requirements.general]: an allocator class. The member types are
@@ -27,9 +26,9 @@ pub trait Cpp17Allocator: ByteRepr + Sized {
     type HasMaxSize: BoolConstant;
     type HasSelectOnContainerCopyConstruction: BoolConstant;
 
-    fn allocate(this: LvalueRef<Self>, n: Self::SizeType) -> Pointer<Self::ValueType>;
+    fn allocate(this: LvalueRef<Self>, n: Self::SizeType) -> Ptr<Self::ValueType>;
 
-    fn deallocate(this: LvalueRef<Self>, p: Pointer<Self::ValueType>, n: Self::SizeType);
+    fn deallocate(this: LvalueRef<Self>, p: Ptr<Self::ValueType>, n: Self::SizeType);
 }
 
 // a.allocate(n, y)
@@ -38,7 +37,7 @@ pub trait Cpp17AllocatorAllocateHint: Cpp17Allocator {
         this: LvalueRef<Self>,
         n: Self::SizeType,
         hint: AnyPtr,
-    ) -> Pointer<Self::ValueType>;
+    ) -> Ptr<Self::ValueType>;
 }
 
 // a.max_size()
@@ -65,19 +64,12 @@ pub trait Cpp17AllocatorUnsafe: Sized {
 
     /// # Safety
     /// `this` must refer to a live allocator.
-    unsafe fn allocate(
-        this: LvalueRefUnsafe<Self>,
-        n: Self::SizeType,
-    ) -> PointerUnsafe<Self::ValueType>;
+    unsafe fn allocate(this: LvalueRefUnsafe<Self>, n: Self::SizeType) -> *mut Self::ValueType;
 
     /// # Safety
     /// `p` must come from `allocate(n)` of an allocator equal to `this`, and its objects must
     /// be destroyed.
-    unsafe fn deallocate(
-        this: LvalueRefUnsafe<Self>,
-        p: PointerUnsafe<Self::ValueType>,
-        n: Self::SizeType,
-    );
+    unsafe fn deallocate(this: LvalueRefUnsafe<Self>, p: *mut Self::ValueType, n: Self::SizeType);
 }
 
 pub trait Cpp17AllocatorAllocateHintUnsafe: Cpp17AllocatorUnsafe {
@@ -87,7 +79,7 @@ pub trait Cpp17AllocatorAllocateHintUnsafe: Cpp17AllocatorUnsafe {
         this: LvalueRefUnsafe<Self>,
         n: Self::SizeType,
         hint: *const ::libc::c_void,
-    ) -> PointerUnsafe<Self::ValueType>;
+    ) -> *mut Self::ValueType;
 }
 
 pub trait Cpp17AllocatorMaxSizeUnsafe: Cpp17AllocatorUnsafe {
@@ -108,17 +100,17 @@ pub trait Cpp17AllocatorSelectOnContainerCopyConstructionUnsafe: Cpp17AllocatorU
 // [allocator.traits.members]: the member of the allocator class if it declares
 // it, and the default otherwise.
 pub trait AllocateHint<A: Cpp17Allocator> {
-    fn allocate_hint(a: LvalueRef<A>, n: A::SizeType, hint: AnyPtr) -> Pointer<A::ValueType>;
+    fn allocate_hint(a: LvalueRef<A>, n: A::SizeType, hint: AnyPtr) -> Ptr<A::ValueType>;
 }
 
 impl<A: Cpp17AllocatorAllocateHint> AllocateHint<A> for TrueType {
-    fn allocate_hint(a: LvalueRef<A>, n: A::SizeType, hint: AnyPtr) -> Pointer<A::ValueType> {
+    fn allocate_hint(a: LvalueRef<A>, n: A::SizeType, hint: AnyPtr) -> Ptr<A::ValueType> {
         A::allocate_hint(a, n, hint)
     }
 }
 
 impl<A: Cpp17Allocator> AllocateHint<A> for FalseType {
-    fn allocate_hint(a: LvalueRef<A>, n: A::SizeType, _: AnyPtr) -> Pointer<A::ValueType> {
+    fn allocate_hint(a: LvalueRef<A>, n: A::SizeType, _: AnyPtr) -> Ptr<A::ValueType> {
         A::allocate(a, n)
     }
 }
@@ -167,7 +159,7 @@ pub trait AllocateHintUnsafe<A: Cpp17AllocatorUnsafe> {
         a: LvalueRefUnsafe<A>,
         n: A::SizeType,
         hint: *const ::libc::c_void,
-    ) -> PointerUnsafe<A::ValueType>;
+    ) -> *mut A::ValueType;
 }
 
 impl<A: Cpp17AllocatorAllocateHintUnsafe> AllocateHintUnsafe<A> for TrueType {
@@ -175,7 +167,7 @@ impl<A: Cpp17AllocatorAllocateHintUnsafe> AllocateHintUnsafe<A> for TrueType {
         a: LvalueRefUnsafe<A>,
         n: A::SizeType,
         hint: *const ::libc::c_void,
-    ) -> PointerUnsafe<A::ValueType> {
+    ) -> *mut A::ValueType {
         unsafe { A::allocate_hint(a, n, hint) }
     }
 }
@@ -185,7 +177,7 @@ impl<A: Cpp17AllocatorUnsafe> AllocateHintUnsafe<A> for FalseType {
         a: LvalueRefUnsafe<A>,
         n: A::SizeType,
         _: *const ::libc::c_void,
-    ) -> PointerUnsafe<A::ValueType> {
+    ) -> *mut A::ValueType {
         unsafe { A::allocate(a, n) }
     }
 }
@@ -258,28 +250,20 @@ pub trait AllocatorTraits: ByteRepr + Sized {
     type PropagateOnContainerSwap: BoolConstant;
     type IsAlwaysEqual: BoolConstant;
 
-    fn allocate(a: LvalueRef<Self>, n: Self::SizeType) -> Pointer<Self::ValueType>;
+    fn allocate(a: LvalueRef<Self>, n: Self::SizeType) -> Ptr<Self::ValueType>;
 
-    fn allocate_hint(
-        a: LvalueRef<Self>,
-        n: Self::SizeType,
-        hint: AnyPtr,
-    ) -> Pointer<Self::ValueType>;
+    fn allocate_hint(a: LvalueRef<Self>, n: Self::SizeType, hint: AnyPtr) -> Ptr<Self::ValueType>;
 
     fn allocate_at_least(
         a: LvalueRef<Self>,
         n: Self::SizeType,
-    ) -> AllocationResult<Pointer<Self::ValueType>, Self::SizeType>;
+    ) -> AllocationResult<Ptr<Self::ValueType>, Self::SizeType>;
 
-    fn deallocate(a: LvalueRef<Self>, p: Pointer<Self::ValueType>, n: Self::SizeType);
+    fn deallocate(a: LvalueRef<Self>, p: Ptr<Self::ValueType>, n: Self::SizeType);
 
-    fn construct<C: Constructor<Args> + ByteRepr, Args>(
-        a: LvalueRef<Self>,
-        p: Pointer<C>,
-        args: Args,
-    );
+    fn construct<C: Constructor<Args> + ByteRepr, Args>(a: LvalueRef<Self>, p: Ptr<C>, args: Args);
 
-    fn destroy<C: Destructible + ByteRepr>(a: LvalueRef<Self>, p: Pointer<C>);
+    fn destroy<C: Destructible + ByteRepr>(a: LvalueRef<Self>, p: Ptr<C>);
 
     fn max_size(a: LvalueRef<Const<Self>>) -> Self::SizeType;
 
@@ -300,42 +284,34 @@ where
     type PropagateOnContainerSwap = A::PropagateOnContainerSwap;
     type IsAlwaysEqual = A::IsAlwaysEqual;
 
-    fn allocate(a: LvalueRef<Self>, n: Self::SizeType) -> Pointer<Self::ValueType> {
+    fn allocate(a: LvalueRef<Self>, n: Self::SizeType) -> Ptr<Self::ValueType> {
         <A as Cpp17Allocator>::allocate(a, n)
     }
 
-    fn allocate_hint(
-        a: LvalueRef<Self>,
-        n: Self::SizeType,
-        hint: AnyPtr,
-    ) -> Pointer<Self::ValueType> {
+    fn allocate_hint(a: LvalueRef<Self>, n: Self::SizeType, hint: AnyPtr) -> Ptr<Self::ValueType> {
         <A::HasAllocateHint as AllocateHint<A>>::allocate_hint(a, n, hint)
     }
 
     fn allocate_at_least(
         a: LvalueRef<Self>,
         n: Self::SizeType,
-    ) -> AllocationResult<Pointer<Self::ValueType>, Self::SizeType> {
+    ) -> AllocationResult<Ptr<Self::ValueType>, Self::SizeType> {
         AllocationResult {
             ptr: <A as Cpp17Allocator>::allocate(a, n),
             count: n,
         }
     }
 
-    fn deallocate(a: LvalueRef<Self>, p: Pointer<Self::ValueType>, n: Self::SizeType) {
+    fn deallocate(a: LvalueRef<Self>, p: Ptr<Self::ValueType>, n: Self::SizeType) {
         <A as Cpp17Allocator>::deallocate(a, p, n)
     }
 
-    fn construct<C: Constructor<Args> + ByteRepr, Args>(
-        _: LvalueRef<Self>,
-        p: Pointer<C>,
-        args: Args,
-    ) {
-        C::constructor(p.as_pointer(), args)
+    fn construct<C: Constructor<Args> + ByteRepr, Args>(_: LvalueRef<Self>, p: Ptr<C>, args: Args) {
+        C::constructor(p, args)
     }
 
-    fn destroy<C: Destructible + ByteRepr>(_: LvalueRef<Self>, p: Pointer<C>) {
-        C::destroy(LvalueRef::bind(p.as_pointer()))
+    fn destroy<C: Destructible + ByteRepr>(_: LvalueRef<Self>, p: Ptr<C>) {
+        C::destroy(LvalueRef::bind(p))
     }
 
     fn max_size(a: LvalueRef<Const<Self>>) -> Self::SizeType {
@@ -358,10 +334,7 @@ pub trait AllocatorTraitsUnsafe: Sized {
 
     /// # Safety
     /// `a` must refer to a live allocator.
-    unsafe fn allocate(
-        a: LvalueRefUnsafe<Self>,
-        n: Self::SizeType,
-    ) -> PointerUnsafe<Self::ValueType>;
+    unsafe fn allocate(a: LvalueRefUnsafe<Self>, n: Self::SizeType) -> *mut Self::ValueType;
 
     /// # Safety
     /// `a` must refer to a live allocator.
@@ -369,29 +342,25 @@ pub trait AllocatorTraitsUnsafe: Sized {
         a: LvalueRefUnsafe<Self>,
         n: Self::SizeType,
         hint: *const ::libc::c_void,
-    ) -> PointerUnsafe<Self::ValueType>;
+    ) -> *mut Self::ValueType;
 
     /// # Safety
     /// `a` must refer to a live allocator.
     unsafe fn allocate_at_least(
         a: LvalueRefUnsafe<Self>,
         n: Self::SizeType,
-    ) -> AllocationResult<PointerUnsafe<Self::ValueType>, Self::SizeType>;
+    ) -> AllocationResult<*mut Self::ValueType, Self::SizeType>;
 
     /// # Safety
     /// `p` must come from `allocate(n)` of an allocator equal to `a`, and its objects must
     /// be destroyed.
-    unsafe fn deallocate(
-        a: LvalueRefUnsafe<Self>,
-        p: PointerUnsafe<Self::ValueType>,
-        n: Self::SizeType,
-    );
+    unsafe fn deallocate(a: LvalueRefUnsafe<Self>, p: *mut Self::ValueType, n: Self::SizeType);
 
     /// # Safety
     /// `p` is storage for a `C`, and `args` refer to live objects.
     unsafe fn construct<C: ConstructorUnsafe<Args> + ZeroInitializationUnsafe, Args>(
         a: LvalueRefUnsafe<Self>,
-        p: PointerUnsafe<C>,
+        p: *mut C,
         args: Args,
     );
 
@@ -399,7 +368,7 @@ pub trait AllocatorTraitsUnsafe: Sized {
     /// `p` must point to a live `C`.
     unsafe fn destroy<C: DestructibleUnsafe + ZeroInitializationUnsafe>(
         a: LvalueRefUnsafe<Self>,
-        p: PointerUnsafe<C>,
+        p: *mut C,
     );
 
     /// # Safety
@@ -428,10 +397,7 @@ where
     type PropagateOnContainerSwap = A::PropagateOnContainerSwap;
     type IsAlwaysEqual = A::IsAlwaysEqual;
 
-    unsafe fn allocate(
-        a: LvalueRefUnsafe<Self>,
-        n: Self::SizeType,
-    ) -> PointerUnsafe<Self::ValueType> {
+    unsafe fn allocate(a: LvalueRefUnsafe<Self>, n: Self::SizeType) -> *mut Self::ValueType {
         unsafe { <A as Cpp17AllocatorUnsafe>::allocate(a, n) }
     }
 
@@ -439,41 +405,37 @@ where
         a: LvalueRefUnsafe<Self>,
         n: Self::SizeType,
         hint: *const ::libc::c_void,
-    ) -> PointerUnsafe<Self::ValueType> {
+    ) -> *mut Self::ValueType {
         unsafe { <A::HasAllocateHint as AllocateHintUnsafe<A>>::allocate_hint(a, n, hint) }
     }
 
     unsafe fn allocate_at_least(
         a: LvalueRefUnsafe<Self>,
         n: Self::SizeType,
-    ) -> AllocationResult<PointerUnsafe<Self::ValueType>, Self::SizeType> {
+    ) -> AllocationResult<*mut Self::ValueType, Self::SizeType> {
         AllocationResult {
             ptr: unsafe { <A as Cpp17AllocatorUnsafe>::allocate(a, n) },
             count: n,
         }
     }
 
-    unsafe fn deallocate(
-        a: LvalueRefUnsafe<Self>,
-        p: PointerUnsafe<Self::ValueType>,
-        n: Self::SizeType,
-    ) {
+    unsafe fn deallocate(a: LvalueRefUnsafe<Self>, p: *mut Self::ValueType, n: Self::SizeType) {
         unsafe { <A as Cpp17AllocatorUnsafe>::deallocate(a, p, n) }
     }
 
     unsafe fn construct<C: ConstructorUnsafe<Args> + ZeroInitializationUnsafe, Args>(
         _: LvalueRefUnsafe<Self>,
-        p: PointerUnsafe<C>,
+        p: *mut C,
         args: Args,
     ) {
-        unsafe { C::constructor(p.as_ptr(), args) }
+        unsafe { C::constructor(p, args) }
     }
 
     unsafe fn destroy<C: DestructibleUnsafe + ZeroInitializationUnsafe>(
         _: LvalueRefUnsafe<Self>,
-        p: PointerUnsafe<C>,
+        p: *mut C,
     ) {
-        unsafe { C::destroy(LvalueRefUnsafe::bind(p.as_ptr())) }
+        unsafe { C::destroy(LvalueRefUnsafe::bind(p)) }
     }
 
     unsafe fn max_size(a: LvalueRefUnsafe<Const<Self>>) -> Self::SizeType {

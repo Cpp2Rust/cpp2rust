@@ -21,7 +21,7 @@ impl<K: 'static, V: 'static> ByteRepr for BTreeMap<K, V> {}
 // have side effects. Its index points to the keys of the entries, is ordered
 // by them with operator< (LessThanComparable), and is searched for a key through a
 // pointer to it.
-struct MapKey<K>(Ptr<K>);
+struct MapKey<K: ByteRepr>(Ptr<K>);
 
 impl<K: LessThanComparable> Ord for MapKey<K> {
     fn cmp(&self, other: &Self) -> Ordering {
@@ -78,7 +78,10 @@ impl<T> MapNode<T> {
             .expect("ub: decrement of an invalid map iterator")
     }
 
-    pub(crate) fn value(node: &Value<Self>) -> Ptr<T> {
+    pub(crate) fn value(node: &Value<Self>) -> Ptr<T>
+    where
+        T: ByteRepr,
+    {
         node.borrow()
             .value
             .as_ref()
@@ -87,18 +90,18 @@ impl<T> MapNode<T> {
     }
 }
 
-pub struct Map<K, T> {
+pub struct Map<K: ByteRepr, T> {
     nodes: BTreeMap<MapKey<K>, Value<MapNode<T>>>,
     header: Value<MapNode<T>>,
 }
 
-impl<K, T> crate::ZeroInitialization for Map<K, T> {
+impl<K: ByteRepr, T> crate::ZeroInitialization for Map<K, T> {
     fn zero_init() -> Self {
         Self::default()
     }
 }
 
-impl<K, T> Default for Map<K, T> {
+impl<K: ByteRepr, T> Default for Map<K, T> {
     fn default() -> Self {
         Self {
             nodes: BTreeMap::new(),
@@ -107,13 +110,13 @@ impl<K, T> Default for Map<K, T> {
     }
 }
 
-impl<K: 'static, T: 'static> ByteRepr for Map<K, T> {}
+impl<K: ByteRepr, T: ByteRepr> ByteRepr for Map<K, T> {}
 
-impl<K, T> crate::IsNothrowMoveConstructible for Map<K, T> {
+impl<K: ByteRepr, T> crate::IsNothrowMoveConstructible for Map<K, T> {
     type Type = crate::TrueType;
 }
 
-impl<K, T> crate::IsCopyConstructible for Map<K, T> {
+impl<K: ByteRepr, T> crate::IsCopyConstructible for Map<K, T> {
     type Type = crate::TrueType;
 }
 
@@ -121,8 +124,8 @@ impl<K, T> crate::IsCopyConstructible for Map<K, T> {
 // constructor.
 impl<K, V> Constructor<(LvalueRef<Const<Self>>,)> for Map<K, (Value<K>, Value<V>)>
 where
-    K: LessThanComparable + CopyConstructible + ZeroInitialization + 'static,
-    V: CopyConstructible + ZeroInitialization + 'static,
+    K: LessThanComparable + CopyConstructible + ZeroInitialization + ByteRepr,
+    V: CopyConstructible + ZeroInitialization + ByteRepr,
 {
     fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<Self>>,)) {
         this.write(Self::copied(src.as_pointer()));
@@ -131,8 +134,8 @@ where
 
 impl<K, V> Map<K, (Value<K>, Value<V>)>
 where
-    K: LessThanComparable + CopyConstructible + ZeroInitialization + 'static,
-    V: CopyConstructible + ZeroInitialization + 'static,
+    K: LessThanComparable + CopyConstructible + ZeroInitialization + ByteRepr,
+    V: CopyConstructible + ZeroInitialization + ByteRepr,
 {
     fn copied(src: Ptr<Self>) -> Self {
         let mut map = Self::default();
@@ -159,17 +162,19 @@ where
 
 impl<K, V> CopyAssignable for Map<K, (Value<K>, Value<V>)>
 where
-    K: LessThanComparable + CopyConstructible + ZeroInitialization + 'static,
-    V: CopyConstructible + ZeroInitialization + 'static,
+    K: LessThanComparable + CopyConstructible + ZeroInitialization + ByteRepr,
+    V: CopyConstructible + ZeroInitialization + ByteRepr,
 {
-    fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
+    fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         let map = Self::copied(src.as_pointer());
         this.as_pointer().write(map);
-        this.as_pointer()
+        this
     }
 }
 
-impl<K: LessThanComparable + Clone + 'static, V: Clone> Clone for Map<K, (Value<K>, Value<V>)> {
+impl<K: LessThanComparable + Clone + ByteRepr, V: Clone + ByteRepr> Clone
+    for Map<K, (Value<K>, Value<V>)>
+{
     fn clone(&self) -> Self {
         let mut map = Self::default();
         let mut prev = map.header.clone();
@@ -192,7 +197,7 @@ impl<K: LessThanComparable + Clone + 'static, V: Clone> Clone for Map<K, (Value<
     }
 }
 
-impl<K, T> Map<K, T> {
+impl<K: ByteRepr, T> Map<K, T> {
     pub fn new() -> Self {
         Self::default()
     }
@@ -217,7 +222,7 @@ impl<K, T> Map<K, T> {
 type Entry<K, V> = (Value<K>, Value<V>);
 type EntryNode<K, V> = Value<MapNode<Entry<K, V>>>;
 
-impl<K: LessThanComparable + 'static, V> Map<K, Entry<K, V>> {
+impl<K: LessThanComparable + ByteRepr, V: ByteRepr> Map<K, Entry<K, V>> {
     fn link_after(
         &mut self,
         prev: Value<MapNode<Entry<K, V>>>,
@@ -292,7 +297,7 @@ impl<K: LessThanComparable + 'static, V> Map<K, Entry<K, V>> {
 
 // The functions that modify a map take a pointer to it, and borrow it after
 // their arguments are evaluated, which may access the map.
-impl<K: LessThanComparable + 'static, V: 'static> Map<K, Entry<K, V>> {
+impl<K: LessThanComparable + ByteRepr, V: ByteRepr> Map<K, Entry<K, V>> {
     // operator[] with a key that is copied, and a value made by new_value, if
     // inserted.
     pub fn subscript(&mut self, key: Ptr<K>, new_value: impl FnOnce() -> V) -> Ptr<V>
@@ -452,6 +457,8 @@ impl<K, T> Default for MapUnsafe<K, T> {
     }
 }
 
+impl<K: 'static, T: 'static> ByteRepr for MapUnsafe<K, T> {}
+
 impl<K, T> crate::ZeroInitializationUnsafe for MapUnsafe<K, T> {
     unsafe fn zero_init() -> Self {
         Self::default()
@@ -498,10 +505,10 @@ impl<K: LessThanComparableUnsafe + CopyConstructibleUnsafe, V: CopyConstructible
     unsafe fn copy_assign(
         this: LvalueRefUnsafe<Self>,
         src: LvalueRefUnsafe<Const<Self>>,
-    ) -> *mut Self {
+    ) -> LvalueRefUnsafe<Self> {
         let src = src.as_const_ptr();
         unsafe { *this.as_ptr() = (*src).copied() };
-        this.as_ptr()
+        this
     }
 }
 
@@ -696,7 +703,7 @@ crate::constructor::impl_copy_by_clone!(<K, V> BTreeMap<K, V>);
 crate::constructor::impl_copy_construct_by_clone!(<K, V> BTreeMap<K, V>);
 crate::constructor::impl_move_by_take!(
     <K, V> BTreeMap<K, V>,
-    <K, T> Map<K, T>,
+    <K: ByteRepr, T> Map<K, T>,
     <K, T> MapUnsafe<K, T>,
 );
 
@@ -711,12 +718,12 @@ impl<K, V> crate::DestructibleUnsafe for BTreeMap<K, V> {
 }
 
 // TODO: destroy the elements; this destructor does nothing.
-impl<K: 'static, T: 'static> crate::Destructible for Map<K, T> {
+impl<K: ByteRepr, T: ByteRepr> crate::Destructible for Map<K, T> {
     fn destroy(_this: LvalueRef<Self>) {}
 }
 
 // TODO: destroy the elements; this destructor does nothing.
-impl<K, T> crate::DestructibleUnsafe for Map<K, T> {
+impl<K: ByteRepr, T> crate::DestructibleUnsafe for Map<K, T> {
     unsafe fn destroy(_this: LvalueRefUnsafe<Self>) {}
 }
 

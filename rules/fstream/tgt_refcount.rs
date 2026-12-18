@@ -17,8 +17,8 @@ fn f2(ret: Ptr<Ptr<::std::fs::File>>, a0: Ptr<::std::fs::File>) {
     ret.write(a0)
 }
 
-fn f3(ret: Ptr<Ptr<::std::fs::File>>, a0: Ptr<::std::fs::File>) {
-    ret.write(a0)
+fn f3(ret: Ptr<Ptr<::std::fs::File>>, a0: LvalueRef<::std::fs::File>) {
+    ret.write(a0.as_pointer())
 }
 
 fn f4(a0: Ptr<::std::fs::File>) -> Ptr<::std::fs::File> {

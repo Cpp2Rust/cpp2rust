@@ -38,7 +38,7 @@ fn main_0() -> i32 {
         NonCopy::constructor_1(arr.as_pointer().decay().offset(__tmp_0));
     }
     let _dtor_arr = std::mem::DropGuard::new(arr.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     (*arr.borrow_mut())[(0) as usize].tag = 7;
     CxxVector::push_back_rvalue(

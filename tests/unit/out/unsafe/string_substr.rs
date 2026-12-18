@@ -14,11 +14,17 @@ use std::rc::Rc;
 pub struct Text {
     pub value: *mut Vec<libc::c_char>,
 }
-pub unsafe fn receiver_0(s: *mut Vec<libc::c_char>, calls: *mut i32) -> *mut Vec<libc::c_char> {
+pub unsafe fn receiver_0(
+    s: LvalueRef<Vec<libc::c_char>>,
+    calls: LvalueRef<i32>,
+) -> LvalueRef<Vec<libc::c_char>> {
+    let s = (s.as_ptr() as *mut Vec<libc::c_char>);
+    let calls = (calls.as_ptr() as *mut i32);
     (*calls).prefix_inc();
-    return s;
+    return LvalueRef::bind(s);
 }
-pub unsafe fn temporary_1(__return: *mut Vec<libc::c_char>, calls: *mut i32) {
+pub unsafe fn temporary_1(__return: *mut Vec<libc::c_char>, calls: LvalueRef<i32>) {
+    let calls = (calls.as_ptr() as *mut i32);
     (*calls).prefix_inc();
     (__return).write(
         std::slice::from_raw_parts(
@@ -51,7 +57,8 @@ unsafe fn main_0() -> i32 {
     ));
     let mut calls: i32 = 0;
     object!(out, (Vec<libc::c_char>), |out| match (
-        (receiver_0(&mut s, &mut calls,) as *const Vec<libc::c_char>),
+        (((receiver_0(LvalueRef::bind(&mut s), LvalueRef::bind(&mut calls),)).as_ptr()
+            as *mut Vec<libc::c_char>) as *const Vec<libc::c_char>),
         { (calls as usize) },
     ) {
         (__tmp_0, mut __tmp_1) => {
@@ -78,10 +85,11 @@ unsafe fn main_0() -> i32 {
         {
             (out) = ({
                 let mut __v: Vec<libc::c_char> = ZeroInitialization::zero_init();
-                match (
-                    (temporary!(__tmp_3, temporary_1(&raw mut __tmp_3, &mut calls,))
-                        as *const Vec<libc::c_char>),
-                ) {
+                match ((temporary!(
+                    __tmp_3,
+                    temporary_1(&raw mut __tmp_3, LvalueRef::bind(&mut calls),)
+                ) as *const Vec<libc::c_char>),)
+                {
                     (__tmp_2,) => {
                         let __range = (1_usize)
                             ..::std::cmp::min(

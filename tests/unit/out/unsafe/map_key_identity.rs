@@ -22,20 +22,24 @@ operators!(
     is_equal = |__lhs, __rhs| {
         ({
             let _a: *const Key = __lhs;
-            operator_eq_1(_a, __rhs)
+            operator_eq_1(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
         })
     },
     is_less = |__lhs, __rhs| {
         ({
             let _a: *const Key = __lhs;
-            operator_lt_2(_a, __rhs)
+            operator_lt_2(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
         })
     },
 );
-pub unsafe fn operator_lt_2(a: *const Key, b: *const Key) -> bool {
+pub unsafe fn operator_lt_2(a: LvalueRef<Const<Key>>, b: LvalueRef<Const<Key>>) -> bool {
+    let a = (a.as_ptr() as *const Key);
+    let b = (b.as_ptr() as *const Key);
     return (((*a).order) < ((*b).order));
 }
-pub unsafe fn operator_eq_1(a: *const Key, b: *const Key) -> bool {
+pub unsafe fn operator_eq_1(a: LvalueRef<Const<Key>>, b: LvalueRef<Const<Key>>) -> bool {
+    let a = (a.as_ptr() as *const Key);
+    let b = (b.as_ptr() as *const Key);
     return (((*a).identity) == ((*b).identity));
 }
 #[repr(C)]
@@ -71,7 +75,7 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32)
         & (({
             let _a: *const Key = &distinct_a;
-            operator_eq_1(_a, &distinct_b)
+            operator_eq_1(LvalueRef::bind(_a), LvalueRef::bind(&distinct_b))
         }) as i32))
         != 0;
     object!(distinct, (Map<Key, (Key, Mapped)>), |distinct| (distinct)
@@ -169,7 +173,7 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32)
         & (({
             let _a: *const Key = &distinct_a;
-            operator_eq_1(_a, &distinct_b)
+            operator_eq_1(LvalueRef::bind(_a), LvalueRef::bind(&distinct_b))
         }) as i32))
         != 0;
     let mut distinct_count: usize = 0_usize;
@@ -212,7 +216,7 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32)
         & (!({
             let _a: *const Key = &equivalent_a;
-            operator_eq_1(_a, &equivalent_b)
+            operator_eq_1(LvalueRef::bind(_a), LvalueRef::bind(&equivalent_b))
         }) as i32))
         != 0;
     object!(equivalent, (Map<Key, (Key, Mapped)>), |equivalent| {
@@ -338,7 +342,7 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32)
         & (!({
             let _a: *const Key = &equivalent_a;
-            operator_eq_1(_a, &equivalent_b)
+            operator_eq_1(LvalueRef::bind(_a), LvalueRef::bind(&equivalent_b))
         }) as i32))
         != 0;
     let later_key: Key = Key {

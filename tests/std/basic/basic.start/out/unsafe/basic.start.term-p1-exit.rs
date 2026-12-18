@@ -40,9 +40,9 @@ pub static mut global_0: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new
             __v
         };
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(BindTo::bind_lvalue(std::cell::LazyCell::force_mut(
-                &mut *&raw mut global_0,
-            )))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(
+                std::cell::LazyCell::force_mut(&mut *&raw mut global_0),
+            ))
         });
         __static
     }
@@ -63,9 +63,9 @@ static mut local_static_2: std::cell::LazyCell<Tracker> = std::cell::LazyCell::n
             __v
         };
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(BindTo::bind_lvalue(std::cell::LazyCell::force_mut(
-                &mut *&raw mut local_static_2,
-            )))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(
+                std::cell::LazyCell::force_mut(&mut *&raw mut local_static_2),
+            ))
         });
         __static
     }

@@ -7,7 +7,8 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn All_0(arr: *mut Option<Box<[i32]>>, mut N: i32, mut element: i32) {
+pub unsafe fn All_0(arr: LvalueRef<Option<Box<[i32]>>>, mut N: i32, mut element: i32) {
+    let arr = (arr.as_ptr() as *mut Option<Box<[i32]>>);
     object!(all, (Option<Box<[i32]>>), |all| (all).write(Some(
         (0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
     )));
@@ -50,7 +51,7 @@ unsafe fn main_0() -> i32 {
     object!(arr, (Option<Box<[i32]>>), |arr| (arr).write(Some(
         (0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
     )));
-    All_0(&mut arr, N, 1);
+    All_0(LvalueRef::bind(&mut arr), N, 1);
     {
         temporary!(__tmp_0: Option<Box<[i32]>> = ZeroInitialization::zero_init());
         assert!(

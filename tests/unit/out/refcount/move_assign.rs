@@ -27,15 +27,15 @@ impl MoveOnly {
     }
 }
 impl MoveAssignable for MoveOnly {
-    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<MoveOnly>) -> Ptr<MoveOnly> {
+    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<MoveOnly>) -> LvalueRef<MoveOnly> {
         let this = this.as_pointer();
         let o = o.as_pointer();
         if (this == (o)) {
-            return (this).clone();
+            return LvalueRef::bind((this).clone());
         }
         field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(0);
-        return (this).clone();
+        return LvalueRef::bind((this).clone());
     }
 }
 #[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Constructors)]
@@ -51,19 +51,21 @@ impl ConstMoveAssign {
     }
     pub fn operator_assign_2(
         this: LvalueRef<Self>,
-        o: Ptr<ConstMoveAssign>,
-    ) -> Ptr<ConstMoveAssign> {
+        o: RvalueRef<ConstMoveAssign>,
+    ) -> LvalueRef<ConstMoveAssign> {
         let this = this.as_pointer();
+        let o = o.as_pointer();
         field!(this, mark).write((o.with(|__s| __s.mark) + 1));
-        return (this).clone();
+        return LvalueRef::bind((this).clone());
     }
     pub fn operator_assign_3(
         this: LvalueRef<Self>,
-        o: Ptr<ConstMoveAssign>,
-    ) -> Ptr<ConstMoveAssign> {
+        o: RvalueRef<Const<ConstMoveAssign>>,
+    ) -> LvalueRef<ConstMoveAssign> {
         let this = this.as_pointer();
+        let o = o.as_pointer();
         field!(this, mark).write((o.with(|__s| __s.mark) + 10));
-        return (this).clone();
+        return LvalueRef::bind((this).clone());
     }
 }
 impl Default for ConstMoveAssign {
@@ -94,7 +96,7 @@ fn main_0() -> i32 {
             assign!(b = RvalueRef(__tmp_0))
         })
     };
-    assign!(c = RvalueRef(*assign!(a = RvalueRef(b))));
+    assign!(c = RvalueRef(*(assign!(a = RvalueRef(b))).as_pointer()));
     assert!(
         ((({ (*b.borrow()).v } == 0) && ({ (*a.borrow()).v } == 0)) && ({ (*c.borrow()).v } == 3))
     );
@@ -136,8 +138,14 @@ fn main_0() -> i32 {
     let m1: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::default()));
     let m2: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::default()));
     let cm: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::default()));
-    ConstMoveAssign::operator_assign_2(LvalueRef::bind(m1.as_pointer()), m.as_pointer());
-    ConstMoveAssign::operator_assign_3(LvalueRef::bind(m2.as_pointer()), cm.as_pointer());
+    ConstMoveAssign::operator_assign_2(
+        LvalueRef::bind(m1.as_pointer()),
+        RvalueRef::bind(m.as_pointer()),
+    );
+    ConstMoveAssign::operator_assign_3(
+        LvalueRef::bind(m2.as_pointer()),
+        RvalueRef::bind(cm.as_pointer()),
+    );
     assert!(({ (*m1.borrow()).mark } == 1));
     assert!(({ (*m2.borrow()).mark } == 10));
     return 0;

@@ -22,9 +22,10 @@ pub struct p1_memberwise_in_declaration_order_Date {
 impl p1_memberwise_in_declaration_order_Date {
     pub fn operator_cmp(
         this: LvalueRef<Const<Self>>,
-        _a0: Ptr<p1_memberwise_in_declaration_order_Date>,
+        _a0: LvalueRef<Const<p1_memberwise_in_declaration_order_Date>>,
     ) -> libcc2rs::StrongOrdering {
         let this = this.as_pointer();
+        let _a0 = _a0.as_pointer();
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
@@ -56,9 +57,10 @@ impl p1_memberwise_in_declaration_order_Date {
     }
     pub fn operator_eq(
         this: LvalueRef<Const<Self>>,
-        _a0: Ptr<p1_memberwise_in_declaration_order_Date>,
+        _a0: LvalueRef<Const<p1_memberwise_in_declaration_order_Date>>,
     ) -> bool {
         let this = this.as_pointer();
+        let _a0 = _a0.as_pointer();
         return ({ this.with(|__s| __s.year) } == { _a0.with(|__s| __s.year) })
             && (({ this.with(|__s| __s.month) } == { _a0.with(|__s| __s.month) })
                 && ({ this.with(|__s| __s.day) } == { _a0.with(|__s| __s.day) }));
@@ -70,7 +72,7 @@ operators!(
         ({
             p1_memberwise_in_declaration_order_Date::operator_eq(
                 LvalueRef::bind((__lhs).clone()),
-                (__rhs).clone(),
+                LvalueRef::bind((__rhs).clone()),
             )
         })
     },
@@ -78,7 +80,7 @@ operators!(
         !({
             p1_memberwise_in_declaration_order_Date::operator_eq(
                 LvalueRef::bind((__lhs).clone()),
-                (__rhs).clone(),
+                LvalueRef::bind((__rhs).clone()),
             )
         })
     },
@@ -87,7 +89,7 @@ operators!(
             ({
                 p1_memberwise_in_declaration_order_Date::operator_cmp(
                     LvalueRef::bind((__lhs).clone()),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         )
@@ -97,7 +99,7 @@ operators!(
             ({
                 p1_memberwise_in_declaration_order_Date::operator_cmp(
                     LvalueRef::bind((__lhs).clone()),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         )
@@ -107,7 +109,7 @@ operators!(
             ({
                 p1_memberwise_in_declaration_order_Date::operator_cmp(
                     LvalueRef::bind((__lhs).clone()),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         )
@@ -117,7 +119,7 @@ operators!(
             ({
                 p1_memberwise_in_declaration_order_Date::operator_cmp(
                     LvalueRef::bind((__lhs).clone()),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         )
@@ -126,7 +128,7 @@ operators!(
         ({
             p1_memberwise_in_declaration_order_Date::operator_cmp(
                 LvalueRef::bind((__lhs).clone()),
-                (__rhs).clone(),
+                LvalueRef::bind((__rhs).clone()),
             )
         })
     },
@@ -155,7 +157,7 @@ pub fn test_0() {
             ({
                 p1_memberwise_in_declaration_order_Date::operator_cmp(
                     LvalueRef::bind(earlier.as_pointer()),
-                    later_day.as_pointer(),
+                    LvalueRef::bind(later_day.as_pointer()),
                 )
             })
         ))
@@ -165,7 +167,7 @@ pub fn test_0() {
             ({
                 p1_memberwise_in_declaration_order_Date::operator_cmp(
                     LvalueRef::bind(later_year.as_pointer()),
-                    later_day.as_pointer(),
+                    LvalueRef::bind(later_day.as_pointer()),
                 )
             })
         ))
@@ -175,7 +177,7 @@ pub fn test_0() {
             ({
                 p1_memberwise_in_declaration_order_Date::operator_cmp(
                     LvalueRef::bind(earlier.as_pointer()),
-                    earlier.as_pointer(),
+                    LvalueRef::bind(earlier.as_pointer()),
                 )
             })
         ))
@@ -185,7 +187,7 @@ pub fn test_0() {
             ({
                 p1_memberwise_in_declaration_order_Date::operator_cmp(
                     LvalueRef::bind(earlier.as_pointer()),
-                    later_day.as_pointer(),
+                    LvalueRef::bind(later_day.as_pointer()),
                 )
             })
         ))
@@ -195,7 +197,7 @@ pub fn test_0() {
             ({
                 p1_memberwise_in_declaration_order_Date::operator_cmp(
                     LvalueRef::bind(later_year.as_pointer()),
-                    earlier.as_pointer(),
+                    LvalueRef::bind(earlier.as_pointer()),
                 )
             })
         ))
@@ -205,7 +207,7 @@ pub fn test_0() {
             ({
                 p1_memberwise_in_declaration_order_Date::operator_cmp(
                     LvalueRef::bind(earlier.as_pointer()),
-                    earlier.as_pointer(),
+                    LvalueRef::bind(earlier.as_pointer()),
                 )
             })
         ))
@@ -215,7 +217,7 @@ pub fn test_0() {
             ({
                 p1_memberwise_in_declaration_order_Date::operator_cmp(
                     LvalueRef::bind(later_year.as_pointer()),
-                    later_day.as_pointer(),
+                    LvalueRef::bind(later_day.as_pointer()),
                 )
             })
         ))
@@ -224,7 +226,7 @@ pub fn test_0() {
         ({
             p1_memberwise_in_declaration_order_Date::operator_eq(
                 LvalueRef::bind(earlier.as_pointer()),
-                earlier.as_pointer(),
+                LvalueRef::bind(earlier.as_pointer()),
             )
         })
     );
@@ -232,7 +234,7 @@ pub fn test_0() {
         (!({
             p1_memberwise_in_declaration_order_Date::operator_eq(
                 LvalueRef::bind(earlier.as_pointer()),
-                later_day.as_pointer(),
+                LvalueRef::bind(later_day.as_pointer()),
             )
         }))
     );
@@ -251,9 +253,10 @@ pub struct p2_common_comparison_category_Reading {
 impl p2_common_comparison_category_Reading {
     pub fn operator_cmp(
         this: LvalueRef<Const<Self>>,
-        _a0: Ptr<p2_common_comparison_category_Reading>,
+        _a0: LvalueRef<Const<p2_common_comparison_category_Reading>>,
     ) -> libcc2rs::PartialOrdering {
         let this = this.as_pointer();
+        let _a0 = _a0.as_pointer();
         {
             let cmp: Value<libcc2rs::PartialOrdering> =
                 Rc::new(RefCell::new(libcc2rs::PartialOrdering::from(
@@ -283,9 +286,10 @@ impl p2_common_comparison_category_Reading {
     }
     pub fn operator_eq(
         this: LvalueRef<Const<Self>>,
-        _a0: Ptr<p2_common_comparison_category_Reading>,
+        _a0: LvalueRef<Const<p2_common_comparison_category_Reading>>,
     ) -> bool {
         let this = this.as_pointer();
+        let _a0 = _a0.as_pointer();
         return ({ this.with(|__s| __s.sensor) } == { _a0.with(|__s| __s.sensor) })
             && ({ this.with(|__s| __s.value) } == { _a0.with(|__s| __s.value) });
     }
@@ -296,7 +300,7 @@ operators!(
         ({
             p2_common_comparison_category_Reading::operator_eq(
                 LvalueRef::bind((__lhs).clone()),
-                (__rhs).clone(),
+                LvalueRef::bind((__rhs).clone()),
             )
         })
     },
@@ -304,7 +308,7 @@ operators!(
         !({
             p2_common_comparison_category_Reading::operator_eq(
                 LvalueRef::bind((__lhs).clone()),
-                (__rhs).clone(),
+                LvalueRef::bind((__rhs).clone()),
             )
         })
     },
@@ -313,7 +317,7 @@ operators!(
             ({
                 p2_common_comparison_category_Reading::operator_cmp(
                     LvalueRef::bind((__lhs).clone()),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         )
@@ -323,7 +327,7 @@ operators!(
             ({
                 p2_common_comparison_category_Reading::operator_cmp(
                     LvalueRef::bind((__lhs).clone()),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         )
@@ -333,7 +337,7 @@ operators!(
             ({
                 p2_common_comparison_category_Reading::operator_cmp(
                     LvalueRef::bind((__lhs).clone()),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         )
@@ -343,7 +347,7 @@ operators!(
             ({
                 p2_common_comparison_category_Reading::operator_cmp(
                     LvalueRef::bind((__lhs).clone()),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         )
@@ -352,7 +356,7 @@ operators!(
         ({
             p2_common_comparison_category_Reading::operator_cmp(
                 LvalueRef::bind((__lhs).clone()),
-                (__rhs).clone(),
+                LvalueRef::bind((__rhs).clone()),
             )
         })
     },
@@ -372,7 +376,7 @@ pub fn test_1() {
         ({
             p2_common_comparison_category_Reading::operator_cmp(
                 LvalueRef::bind(low.as_pointer()),
-                high.as_pointer(),
+                LvalueRef::bind(high.as_pointer()),
             )
         }),
     ));
@@ -382,7 +386,7 @@ pub fn test_1() {
             ({
                 p2_common_comparison_category_Reading::operator_cmp(
                     LvalueRef::bind(low.as_pointer()),
-                    high.as_pointer(),
+                    LvalueRef::bind(high.as_pointer()),
                 )
             })
         ))
@@ -392,7 +396,7 @@ pub fn test_1() {
             ({
                 p2_common_comparison_category_Reading::operator_cmp(
                     LvalueRef::bind(high.as_pointer()),
-                    low.as_pointer(),
+                    LvalueRef::bind(low.as_pointer()),
                 )
             })
         ))
@@ -402,7 +406,7 @@ pub fn test_1() {
             ({
                 p2_common_comparison_category_Reading::operator_cmp(
                     LvalueRef::bind(low.as_pointer()),
-                    low.as_pointer(),
+                    LvalueRef::bind(low.as_pointer()),
                 )
             })
         ))
@@ -412,7 +416,7 @@ pub fn test_1() {
             ({
                 p2_common_comparison_category_Reading::operator_cmp(
                     LvalueRef::bind(high.as_pointer()),
-                    low.as_pointer(),
+                    LvalueRef::bind(low.as_pointer()),
                 )
             })
         ))
@@ -431,9 +435,10 @@ pub struct weak_ordering_from_user_operator_Fraction {
 impl weak_ordering_from_user_operator_Fraction {
     pub fn operator_cmp(
         this: LvalueRef<Const<Self>>,
-        other: Ptr<weak_ordering_from_user_operator_Fraction>,
+        other: LvalueRef<Const<weak_ordering_from_user_operator_Fraction>>,
     ) -> libcc2rs::WeakOrdering {
         let this = this.as_pointer();
+        let other = other.as_pointer();
         return libcc2rs::WeakOrdering::from(
             (libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
                 &({ this.with(|__s| __s.numerator) } * { other.with(|__s| __s.denominator) }),
@@ -449,7 +454,7 @@ operators!(
             ({
                 weak_ordering_from_user_operator_Fraction::operator_cmp(
                     LvalueRef::bind((__lhs).clone()),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         )
@@ -459,7 +464,7 @@ operators!(
             ({
                 weak_ordering_from_user_operator_Fraction::operator_cmp(
                     LvalueRef::bind((__lhs).clone()),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         )
@@ -469,7 +474,7 @@ operators!(
             ({
                 weak_ordering_from_user_operator_Fraction::operator_cmp(
                     LvalueRef::bind((__lhs).clone()),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         )
@@ -479,7 +484,7 @@ operators!(
             ({
                 weak_ordering_from_user_operator_Fraction::operator_cmp(
                     LvalueRef::bind((__lhs).clone()),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         )
@@ -506,7 +511,7 @@ pub fn test_2() {
             ({
                 weak_ordering_from_user_operator_Fraction::operator_cmp(
                     LvalueRef::bind(half.as_pointer()),
-                    two_quarters.as_pointer(),
+                    LvalueRef::bind(two_quarters.as_pointer()),
                 )
             })
         ))
@@ -516,7 +521,7 @@ pub fn test_2() {
             ({
                 weak_ordering_from_user_operator_Fraction::operator_cmp(
                     LvalueRef::bind(third.as_pointer()),
-                    half.as_pointer(),
+                    LvalueRef::bind(half.as_pointer()),
                 )
             })
         ))
@@ -526,7 +531,7 @@ pub fn test_2() {
             ({
                 weak_ordering_from_user_operator_Fraction::operator_cmp(
                     LvalueRef::bind(third.as_pointer()),
-                    half.as_pointer(),
+                    LvalueRef::bind(half.as_pointer()),
                 )
             })
         ))
@@ -536,7 +541,7 @@ pub fn test_2() {
             ({
                 weak_ordering_from_user_operator_Fraction::operator_cmp(
                     LvalueRef::bind(half.as_pointer()),
-                    third.as_pointer(),
+                    LvalueRef::bind(third.as_pointer()),
                 )
             })
         ))
@@ -546,7 +551,7 @@ pub fn test_2() {
             ({
                 weak_ordering_from_user_operator_Fraction::operator_cmp(
                     LvalueRef::bind(half.as_pointer()),
-                    two_quarters.as_pointer(),
+                    LvalueRef::bind(two_quarters.as_pointer()),
                 )
             })
         ))
@@ -556,7 +561,7 @@ pub fn test_2() {
             ({
                 weak_ordering_from_user_operator_Fraction::operator_cmp(
                     LvalueRef::bind(half.as_pointer()),
-                    two_quarters.as_pointer(),
+                    LvalueRef::bind(two_quarters.as_pointer()),
                 )
             })
         ))
@@ -599,9 +604,10 @@ pub struct partial_ordering_from_user_operator_Interval {
 impl partial_ordering_from_user_operator_Interval {
     pub fn operator_cmp(
         this: LvalueRef<Const<Self>>,
-        other: Ptr<partial_ordering_from_user_operator_Interval>,
+        other: LvalueRef<Const<partial_ordering_from_user_operator_Interval>>,
     ) -> libcc2rs::PartialOrdering {
         let this = this.as_pointer();
+        let other = other.as_pointer();
         if ({ this.with(|__s| __s.high) } < { other.with(|__s| __s.low) }) {
             return (*libcc2rs::partial_ordering_less().upgrade().deref());
         }
@@ -623,7 +629,7 @@ operators!(
             ({
                 partial_ordering_from_user_operator_Interval::operator_cmp(
                     LvalueRef::bind((__lhs).clone()),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         )
@@ -633,7 +639,7 @@ operators!(
             ({
                 partial_ordering_from_user_operator_Interval::operator_cmp(
                     LvalueRef::bind((__lhs).clone()),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         )
@@ -643,7 +649,7 @@ operators!(
             ({
                 partial_ordering_from_user_operator_Interval::operator_cmp(
                     LvalueRef::bind((__lhs).clone()),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         )
@@ -653,7 +659,7 @@ operators!(
             ({
                 partial_ordering_from_user_operator_Interval::operator_cmp(
                     LvalueRef::bind((__lhs).clone()),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         )
@@ -680,7 +686,7 @@ pub fn test_3() {
             ({
                 partial_ordering_from_user_operator_Interval::operator_cmp(
                     LvalueRef::bind(early.as_pointer()),
-                    late.as_pointer(),
+                    LvalueRef::bind(late.as_pointer()),
                 )
             })
         ))
@@ -690,7 +696,7 @@ pub fn test_3() {
             ({
                 partial_ordering_from_user_operator_Interval::operator_cmp(
                     LvalueRef::bind(late.as_pointer()),
-                    early.as_pointer(),
+                    LvalueRef::bind(early.as_pointer()),
                 )
             })
         ))
@@ -700,7 +706,7 @@ pub fn test_3() {
             ({
                 partial_ordering_from_user_operator_Interval::operator_cmp(
                     LvalueRef::bind(early.as_pointer()),
-                    early.as_pointer(),
+                    LvalueRef::bind(early.as_pointer()),
                 )
             })
         ))
@@ -710,7 +716,7 @@ pub fn test_3() {
             ({
                 partial_ordering_from_user_operator_Interval::operator_cmp(
                     LvalueRef::bind(early.as_pointer()),
-                    overlapping.as_pointer(),
+                    LvalueRef::bind(overlapping.as_pointer()),
                 )
             })
         )))
@@ -720,7 +726,7 @@ pub fn test_3() {
             ({
                 partial_ordering_from_user_operator_Interval::operator_cmp(
                     LvalueRef::bind(early.as_pointer()),
-                    overlapping.as_pointer(),
+                    LvalueRef::bind(overlapping.as_pointer()),
                 )
             })
         )))
@@ -730,7 +736,7 @@ pub fn test_3() {
             ({
                 partial_ordering_from_user_operator_Interval::operator_cmp(
                     LvalueRef::bind(early.as_pointer()),
-                    overlapping.as_pointer(),
+                    LvalueRef::bind(overlapping.as_pointer()),
                 )
             })
         )))
@@ -740,7 +746,7 @@ pub fn test_3() {
             ({
                 partial_ordering_from_user_operator_Interval::operator_cmp(
                     LvalueRef::bind(early.as_pointer()),
-                    overlapping.as_pointer(),
+                    LvalueRef::bind(overlapping.as_pointer()),
                 )
             })
         )))
@@ -751,7 +757,7 @@ pub fn test_3() {
                 ({
                     partial_ordering_from_user_operator_Interval::operator_cmp(
                         LvalueRef::bind(early.as_pointer()),
-                        overlapping.as_pointer(),
+                        LvalueRef::bind(overlapping.as_pointer()),
                     )
                 }),
             );

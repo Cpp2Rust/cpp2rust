@@ -23,7 +23,9 @@ impl NonTrivial {
         DefaultConstructible::default_constructor((&raw mut (*this).data));
     }
 }
-pub unsafe fn unused_ref_param_1(x: *const NonTrivial) {}
+pub unsafe fn unused_ref_param_1(x: LvalueRef<Const<NonTrivial>>) {
+    let x = (x.as_ptr() as *const NonTrivial);
+}
 pub unsafe fn unused_ptr_param_2(mut p: *const NonTrivial) {}
 pub static mut side_effect_counter_3: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
@@ -53,7 +55,9 @@ impl NonCopyable {
         (&raw mut (*this).value).write(None);
     }
 }
-pub unsafe fn unused_noncopyable_param_5(x: *const NonCopyable) {}
+pub unsafe fn unused_noncopyable_param_5(x: LvalueRef<Const<NonCopyable>>) {
+    let x = (x.as_ptr() as *const NonCopyable);
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -104,13 +108,13 @@ unsafe fn main_0() -> i32 {
     let mut h: Holder = Holder { field: 17 };
     let mut hp: *mut Holder = (&mut h as *mut Holder);
     object!(nt, NonTrivial::constructor_1());
-    unused_ref_param_1(&nt);
+    unused_ref_param_1(LvalueRef::bind(&nt));
     unused_ptr_param_2((&mut nt as *mut NonTrivial).cast_const());
     object!(g, (NonCopyable), |g| {
         (&raw mut (*g).value).write(Some(Box::new(9)));
     });
     ();
-    unused_noncopyable_param_5(&g);
+    unused_noncopyable_param_5(LvalueRef::bind(&g));
     assert!(
         ((*(g.value)
             .as_deref()

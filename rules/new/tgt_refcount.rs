@@ -19,6 +19,6 @@ fn f4(a0: AnyPtr) {
     libcc2rs::c_free(a0)
 }
 
-fn f5<T1>(a0: Ptr<T1>) -> Ptr<T1> {
+fn f5<T1: ByteRepr>(a0: Ptr<T1>) -> Ptr<T1> {
     a0
 }

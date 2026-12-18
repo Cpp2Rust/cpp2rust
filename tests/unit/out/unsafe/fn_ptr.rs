@@ -19,7 +19,8 @@ pub unsafe fn foo_1(
 pub unsafe fn twice_2(mut x: u64) -> u64 {
     return (x).wrapping_mul(2_u64);
 }
-pub unsafe fn twice_in_place_3(x: *mut u64) -> u64 {
+pub unsafe fn twice_in_place_3(x: LvalueRef<u64>) -> u64 {
+    let x = (x.as_ptr() as *mut u64);
     (*x) = (*x).wrapping_mul(2_u64);
     return (*x);
 }
@@ -87,9 +88,10 @@ unsafe fn main_0() -> i32 {
     let mut n: usize = 21_usize;
     let mut r: usize = ((ul_fn).unwrap()((n as u64)) as usize);
     assert!(((r) == (42_usize)));
-    let mut ul_ref_fn: Option<unsafe fn(*mut u64) -> u64> = (Some(twice_in_place_3));
+    let mut ul_ref_fn: Option<unsafe fn(LvalueRef<u64>) -> u64> = (Some(twice_in_place_3));
     let mut m: usize = 21_usize;
-    let mut q: usize = ((ul_ref_fn).unwrap()(&mut *(&raw mut m).cast::<u64>()) as usize);
+    let mut q: usize =
+        ((ul_ref_fn).unwrap()(LvalueRef::bind(&mut *(&raw mut m).cast::<u64>())) as usize);
     assert!(((q) == (42_usize)));
     assert!(((m) == (42_usize)));
     assert!(((call_fn_5(Some(ret_size_4), 3,)) == (8_usize)));

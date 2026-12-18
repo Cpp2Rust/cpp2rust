@@ -64,11 +64,11 @@ impl Destructible for Buffer {
     }
 }
 impl CopyAssignable for Buffer {
-    unsafe fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Buffer>>) -> *mut Buffer {
+    unsafe fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Buffer>>) -> LvalueRef<Buffer> {
         let this = (this.as_ptr() as *mut Buffer);
         let o = (o.as_ptr() as *const Buffer);
         if (((this).cast_const()) == (o)) {
-            return &mut (*this);
+            return LvalueRef::bind(&mut (*this));
         }
         (*this).size = (*o).size;
         {
@@ -81,10 +81,11 @@ impl CopyAssignable for Buffer {
             }
         }
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)).prefix_inc();
-        return &mut (*this);
+        return LvalueRef::bind(&mut (*this));
     }
 }
-pub unsafe fn sum_2(b: *const Buffer) -> i32 {
+pub unsafe fn sum_2(b: LvalueRef<Const<Buffer>>) -> i32 {
+    let b = (b.as_ptr() as *const Buffer);
     let mut s: i32 = 0;
     {
         let mut i: i32 = 0;
@@ -125,8 +126,8 @@ unsafe fn main_0() -> i32 {
             assign!(c = *_o)
         });
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (2)));
-        assert!(((sum_2(&a,)) == (6)));
-        assert!(((sum_2(&b,)) == (106)));
+        assert!(((sum_2(LvalueRef::bind(&a),)) == (6)));
+        assert!(((sum_2(LvalueRef::bind(&b),)) == (106)));
         object!(d, Buffer::constructor_2(LvalueRef::bind(&a)));
         assert!(
             (((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (4))

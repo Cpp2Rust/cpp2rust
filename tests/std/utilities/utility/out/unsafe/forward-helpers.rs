@@ -50,11 +50,19 @@ impl p6_forward_like_Holder {
         p6_forward_like_Movable::constructor_1(&raw mut (*this).member, 1);
     }
 }
-pub unsafe fn take_1(__return: *mut p6_forward_like_Movable, self_: *mut p6_forward_like_Holder) {
+pub unsafe fn take_1(
+    __return: *mut p6_forward_like_Movable,
+    self_: LvalueRef<p6_forward_like_Holder>,
+) {
+    let self_ = (self_.as_ptr() as *mut p6_forward_like_Holder);
     p6_forward_like_Movable::constructor_2(__return, LvalueRef::bind(&(*self_).member));
     return;
 }
-pub unsafe fn take_2(__return: *mut p6_forward_like_Movable, self_: *mut p6_forward_like_Holder) {
+pub unsafe fn take_2(
+    __return: *mut p6_forward_like_Movable,
+    self_: RvalueRef<p6_forward_like_Holder>,
+) {
+    let self_ = (self_.as_ptr() as *mut p6_forward_like_Holder);
     p6_forward_like_Movable::constructor_3(__return, RvalueRef::bind(&mut (*self_).member));
     return;
 }
@@ -62,12 +70,12 @@ pub unsafe fn test_3() {
     object!(holder, p6_forward_like_Holder::constructor_1());
     object!(copied, (p6_forward_like_Movable), |copied| take_1(
         copied,
-        &mut holder,
+        LvalueRef::bind(&mut holder),
     ));
     assert!((((copied.value) == (1)) && ((holder.member.value) == (1))));
     object!(moved, (p6_forward_like_Movable), |moved| take_2(
         moved,
-        &mut holder,
+        RvalueRef::bind(&mut holder),
     ));
     assert!((((moved.value) == (1)) && ((holder.member.value) == (0))));
 }
@@ -167,27 +175,31 @@ impl p10_forward_in_template_A {
 }
 pub unsafe fn make_5(
     __return: *mut p10_forward_in_template_A,
-    source: *mut p10_forward_in_template_A,
+    source: LvalueRef<p10_forward_in_template_A>,
 ) {
+    let source = (source.as_ptr() as *mut p10_forward_in_template_A);
     p10_forward_in_template_A::constructor_2(__return, LvalueRef::bind(source));
     return;
 }
 pub unsafe fn make_6(
     __return: *mut p10_forward_in_template_A,
-    source: *mut p10_forward_in_template_A,
+    source: RvalueRef<p10_forward_in_template_A>,
 ) {
+    let source = (source.as_ptr() as *mut p10_forward_in_template_A);
     p10_forward_in_template_A::constructor_3(__return, RvalueRef::bind(source));
     return;
 }
 pub unsafe fn test_7() {
     object!(a, p10_forward_in_template_A::constructor_1(1));
     object!(copied, (p10_forward_in_template_A), |copied| make_5(
-        copied, &mut a,
+        copied,
+        LvalueRef::bind(&mut a),
     ));
     assert!(((((copied.value) == (1)) && ((copied.copies) == (1))) && ((copied.moves) == (0))));
     assert!(((a.value) == (1)));
     object!(moved, (p10_forward_in_template_A), |moved| make_6(
-        moved, &mut a,
+        moved,
+        RvalueRef::bind(&mut a),
     ));
     assert!(((((moved.value) == (1)) && ((moved.copies) == (0))) && ((moved.moves) == (1))));
     assert!(((a.value) == (0)));

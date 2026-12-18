@@ -174,7 +174,7 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
         } else if is_assign {
             quote! {
                 unsafe { *this.as_ptr() = (*src.as_const_ptr()).clone() };
-                this.as_ptr()
+                this
             }
         } else {
             quote!(unsafe { ::std::ptr::write(this, (*src.as_const_ptr()).clone()) })
@@ -193,7 +193,7 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
                 unsafe fn #method(
                     this: ::libcc2rs::LvalueRefUnsafe<Self>,
                     src: #src_ty,
-                ) -> *mut Self {
+                ) -> ::libcc2rs::LvalueRefUnsafe<Self> {
                     #body
                 }
             }
@@ -220,7 +220,7 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
             quote! {
                 this.as_pointer()
                     .write(src.as_pointer().with(<Self as ::std::clone::Clone>::clone));
-                this.as_pointer()
+                this
             }
         } else {
             quote!(this.write(src.as_pointer().with(<Self as ::std::clone::Clone>::clone));)
@@ -239,7 +239,7 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
                 fn #method(
                     this: ::libcc2rs::LvalueRef<Self>,
                     src: #src_ty,
-                ) -> ::libcc2rs::Ptr<Self> {
+                ) -> ::libcc2rs::LvalueRef<Self> {
                     #body
                 }
             }
@@ -429,15 +429,15 @@ fn impl_memberwise(
                 unsafe fn #method(
                     this: ::libcc2rs::LvalueRefUnsafe<Self>,
                     src: #src_ty,
-                ) -> *mut Self {
+                ) -> ::libcc2rs::LvalueRefUnsafe<Self> {
                     let src = src.#object();
                     #(unsafe {
                         #tr::#method(
-                            ::libcc2rs::BindToUnsafe::bind_lvalue(&raw mut (*this.as_ptr()).#members),
+                            ::libcc2rs::ReferenceBinding::bind_lvalue(&raw mut (*this.as_ptr()).#members),
                             #marker::bind(#src_field (*src).#members),
                         )
                     };)*
-                    this.as_ptr()
+                    this
                 }
             }
         };
@@ -481,13 +481,13 @@ fn impl_memberwise(
             fn #method(
                 this: ::libcc2rs::LvalueRef<Self>,
                 src: #src_ty,
-            ) -> ::libcc2rs::Ptr<Self> {
+            ) -> ::libcc2rs::LvalueRef<Self> {
                 let src = src.as_pointer();
                 #(#tr::#method(
-                    ::libcc2rs::BindTo::bind_lvalue(::libcc2rs::field_ptr!(this.as_pointer(), #members)),
+                    ::libcc2rs::ReferenceBinding::bind_lvalue(::libcc2rs::field_ptr!(this.as_pointer(), #members)),
                     #marker::bind(::libcc2rs::field_ptr!(src, #members)),
                 );)*
-                this.as_pointer()
+                this
             }
         }
     }

@@ -10,10 +10,12 @@ use std::rc::Rc;
 pub unsafe fn foo_0(mut x: u32) {
     x = (x).wrapping_add(1_u32);
 }
-pub unsafe fn bar_1(x: *mut u32) {
+pub unsafe fn bar_1(x: LvalueRef<u32>) {
+    let x = (x.as_ptr() as *mut u32);
     (*x) = (*x).wrapping_add(1_u32);
 }
-pub unsafe fn inc_2(x: *mut i32) {
+pub unsafe fn inc_2(x: LvalueRef<i32>) {
+    let x = (x.as_ptr() as *mut i32);
     (*x).postfix_inc();
 }
 #[repr(C)]
@@ -75,7 +77,9 @@ unsafe fn main_0() -> i32 {
     assert!(((*(m).subscript_move((&mut (2_i16)), || 0_u32)) == (3_u32)));
     foo_0((*(m).subscript_move((&mut (0_i16)), || 0_u32)));
     assert!(((*(m).subscript_move((&mut (0_i16)), || 0_u32)) == (1_u32)));
-    bar_1(&mut (*(m).subscript_move((&mut (2_i16)), || 0_u32)));
+    bar_1(LvalueRef::bind(
+        &mut (*(m).subscript_move((&mut (2_i16)), || 0_u32)),
+    ));
     assert!(((*(m).subscript_move((&mut (2_i16)), || 0_u32)) == (4_u32)));
     (*(m).subscript_move((&mut (0_i16)), || 0_u32)) = (*(m)
         .subscript_move((&mut (0_i16)), || 0_u32))
@@ -356,6 +360,7 @@ unsafe fn main_0() -> i32 {
             ))
             .bind_rvalue(),
         )
+        .as_ptr()
     };
     {
         temporary!(__tmp_16: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
@@ -558,13 +563,19 @@ unsafe fn main_0() -> i32 {
                 {
                     (__tmp_19,) => {
                         {
-                            let (__return, (__arg0,)) =
-                                (&raw mut (*(&raw mut __v)).0, (&raw mut (*__tmp_19).0,));
+                            let (__return, (__arg0,)) = (
+                                &raw mut (*(&raw mut __v)).0,
+                                ((&mut (*__tmp_19).0).bind_rvalue(),),
+                            );
+                            let __arg0 = (__arg0.as_ptr() as *mut i32);
                             __return.write((*__arg0));
                         };
                         {
-                            let (__return, (__arg0,)) =
-                                (&raw mut (*(&raw mut __v)).1, (&raw mut (*__tmp_19).1,));
+                            let (__return, (__arg0,)) = (
+                                &raw mut (*(&raw mut __v)).1,
+                                ((&mut (*__tmp_19).1).bind_rvalue(),),
+                            );
+                            let __arg0 = (__arg0.as_ptr() as *mut i32);
                             __return.write((*__arg0));
                         };
                     }
@@ -776,7 +787,9 @@ unsafe fn main_0() -> i32 {
         (*r) = 6;
         let mut p: *mut i32 = (&mut (*(t).subscript_move((&mut (2_i64)), || 0_i32)) as *mut i32);
         (*p) = 4;
-        inc_2(&mut (*(t).subscript_move((&mut (3_i64)), || 0_i32)));
+        inc_2(LvalueRef::bind(
+            &mut (*(t).subscript_move((&mut (3_i64)), || 0_i32)),
+        ));
         Swappable::swap(
             (&mut (*(t).subscript_move((&mut (1_i64)), || 0_i32))).bind_lvalue(),
             (&mut (*(t).subscript_move((&mut (2_i64)), || 0_i32))).bind_lvalue(),

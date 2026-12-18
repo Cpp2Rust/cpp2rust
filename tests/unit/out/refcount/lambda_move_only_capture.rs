@@ -65,13 +65,13 @@ fn main_0() -> i32 {
         }
     )));
     let _dtor_f = std::mem::DropGuard::new(f.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     assert!((({ (*o.borrow()).p.clone() }).is_null()));
     assert!(({ (({ (*f.borrow()).call() }) == 5) }));
     let g: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new((*f.borrow()).move_from()));
     let _dtor_g = std::mem::DropGuard::new(g.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     assert!(({ (({ (*g.borrow()).call() }) == 5) }));
     let total: Value<i32> = Rc::new(RefCell::new(0));
@@ -93,7 +93,7 @@ fn main_0() -> i32 {
         }
     )));
     let _dtor_consume = std::mem::DropGuard::new(consume.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     ({ (*consume.borrow()).call() });
     ({ (*consume.borrow()).call() });
@@ -103,7 +103,7 @@ fn main_0() -> i32 {
         ({ Owner::take(LvalueRef::bind(o2.as_pointer())) }),
     ));
     let _dtor_t = std::mem::DropGuard::new(t.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     assert!((({ (*o2.borrow()).p.clone() }).is_null()));
     assert!(({ (({ (*t.borrow()).call() }) == 9) }));

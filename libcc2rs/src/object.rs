@@ -31,21 +31,22 @@ use std::rc::Rc;
 use crate::capture::{Destructible, DestructibleUnsafe};
 use crate::initialization::ZeroInitialization;
 use crate::rc::{AsPointer, Ptr, Value};
+use crate::reinterpret::ByteRepr;
 
 // The pointer to an object of the assign! macro: a variable (Value) or a
 // reference (Ptr) to it.
-pub trait ObjectPtr<T> {
+pub trait ObjectPtr<T: ByteRepr> {
     fn object_ptr(&self) -> Ptr<T>;
 }
 
-impl<T> ObjectPtr<T> for Value<T> {
+impl<T: ByteRepr> ObjectPtr<T> for Value<T> {
     #[inline(always)]
     fn object_ptr(&self) -> Ptr<T> {
         self.as_pointer()
     }
 }
 
-impl<T> ObjectPtr<T> for Ptr<T> {
+impl<T: ByteRepr> ObjectPtr<T> for Ptr<T> {
     #[inline(always)]
     fn object_ptr(&self) -> Ptr<T> {
         self.clone()

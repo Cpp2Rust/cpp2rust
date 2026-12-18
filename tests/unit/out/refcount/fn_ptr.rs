@@ -15,7 +15,8 @@ pub fn foo_1(mut fn_: FnPtr<fn(AnyPtr) -> i32>, mut pi: Ptr<i32>) -> i32 {
 pub fn twice_2(mut x: u64) -> u64 {
     return (x).wrapping_mul(2_u64);
 }
-pub fn twice_in_place_3(x: Ptr<u64>) -> u64 {
+pub fn twice_in_place_3(x: LvalueRef<u64>) -> u64 {
+    let x = x.as_pointer();
     x.write({ (x.read()).wrapping_mul(2_u64) });
     return (x.read());
 }
@@ -83,10 +84,12 @@ fn main_0() -> i32 {
     let mut n: usize = 21_usize;
     let mut r: usize = (({ ul_fn.call((n as u64)) }) as usize);
     assert!((r == 42_usize));
-    let mut ul_ref_fn: FnPtr<fn(Ptr<u64>) -> u64> =
-        (FnPtr::<fn(Ptr<u64>) -> u64>::new(twice_in_place_3));
+    let mut ul_ref_fn: FnPtr<fn(LvalueRef<u64>) -> u64> =
+        (FnPtr::<fn(LvalueRef<u64>) -> u64>::new(twice_in_place_3));
     let m: Value<usize> = Rc::new(RefCell::new(21_usize));
-    let mut q: usize = (({ ul_ref_fn.call((m.as_pointer()).reinterpret_cast::<u64>()) }) as usize);
+    let mut q: usize =
+        (({ ul_ref_fn.call(LvalueRef::bind((m.as_pointer()).reinterpret_cast::<u64>())) })
+            as usize);
     assert!((q == 42_usize));
     assert!(({ ((*m.borrow()) == 42_usize) }));
     assert!((({ call_fn_5(FnPtr::<fn(i32) -> usize>::new(ret_size_4), 3,) }) == 8_usize));
