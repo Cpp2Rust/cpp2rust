@@ -31,16 +31,16 @@ unsafe fn main_0() -> i32 {
             (&mut v).bind_lvalue(),
             (temporary!(
                 __tmp_0,
-                CopyConstructible::copy_constructor(
+                Constructor::constructor(
                     (&raw mut __tmp_0),
-                    (temporary!(
+                    ((temporary!(
                         __tmp_1,
                         PostfixIncrement::postfix_increment(
                             (&raw mut __tmp_1),
                             (&mut it).bind_lvalue()
                         )
                     ))
-                    .bind_lvalue_const()
+                    .bind_lvalue_const(),)
                 )
             ))
             .bind_parameter_object(),
@@ -64,16 +64,16 @@ unsafe fn main_0() -> i32 {
                     (&mut v).bind_lvalue(),
                     (temporary!(
                         __tmp_3,
-                        CopyConstructible::copy_constructor(
+                        Constructor::constructor(
                             (&raw mut __tmp_3),
-                            (temporary!(
+                            ((temporary!(
                                 __tmp_4,
                                 PostfixIncrement::postfix_increment(
                                     (&raw mut __tmp_4),
                                     (&mut it2).bind_lvalue()
                                 )
                             ))
-                            .bind_lvalue_const()
+                            .bind_lvalue_const(),)
                         )
                     ))
                     .bind_parameter_object(),

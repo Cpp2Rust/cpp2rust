@@ -30,16 +30,16 @@ fn main_0() -> i32 {
             (v.as_pointer()).bind_lvalue(),
             (temporary!(
                 __tmp_0,
-                CopyConstructible::copy_constructor(
+                Constructor::constructor(
                     (__tmp_0.as_pointer()),
-                    (temporary!(
+                    ((temporary!(
                         __tmp_1,
                         PostfixIncrement::postfix_increment(
                             (__tmp_1.as_pointer()),
                             (it.as_pointer()).bind_lvalue()
                         )
                     ))
-                    .bind_lvalue_const()
+                    .bind_lvalue_const(),)
                 )
             ))
             .bind_parameter_object(),
@@ -66,16 +66,16 @@ fn main_0() -> i32 {
                     (v.as_pointer()).bind_lvalue(),
                     (temporary!(
                         __tmp_3,
-                        CopyConstructible::copy_constructor(
+                        Constructor::constructor(
                             (__tmp_3.as_pointer()),
-                            (temporary!(
+                            ((temporary!(
                                 __tmp_4,
                                 PostfixIncrement::postfix_increment(
                                     (__tmp_4.as_pointer()),
                                     (it2.as_pointer()).bind_lvalue()
                                 )
                             ))
-                            .bind_lvalue_const()
+                            .bind_lvalue_const(),)
                         )
                     ))
                     .bind_parameter_object(),

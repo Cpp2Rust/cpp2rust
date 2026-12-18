@@ -68,9 +68,9 @@ unsafe fn main_0() -> i32 {
                                 },
                                 (temporary!(
                                     __tmp_2,
-                                    CopyConstructible::copy_constructor(
+                                    Constructor::constructor(
                                         (&raw mut __tmp_2),
-                                        (temporary!(
+                                        ((temporary!(
                                             __tmp_3,
                                             hint_1(
                                                 &raw mut __tmp_3,
@@ -79,7 +79,7 @@ unsafe fn main_0() -> i32 {
                                                 (&mut b as *mut i32),
                                             )
                                         ))
-                                        .bind_lvalue_const()
+                                        .bind_lvalue_const(),)
                                     )
                                 )
                                     as *mut BidirectionalIterator<(i32, CxxVector<i32>)>),
@@ -102,9 +102,9 @@ unsafe fn main_0() -> i32 {
                             {
                                 let _ = (temporary!(
                                     __tmp_5,
-                                    CopyConstructible::copy_constructor(
+                                    Constructor::constructor(
                                         (&raw mut __tmp_5),
-                                        (temporary!(
+                                        ((temporary!(
                                             __tmp_6,
                                             hint_1(
                                                 &raw mut __tmp_6,
@@ -113,7 +113,7 @@ unsafe fn main_0() -> i32 {
                                                 (&mut b as *mut i32),
                                             )
                                         ))
-                                        .bind_lvalue_const()
+                                        .bind_lvalue_const(),)
                                     )
                                 ))
                                 .bind_parameter_object();

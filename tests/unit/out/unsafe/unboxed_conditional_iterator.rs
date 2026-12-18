@@ -124,9 +124,9 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                             (&mut items).bind_lvalue(),
                             (temporary!(
                                 __tmp_5,
-                                CopyConstructible::copy_constructor(
+                                Constructor::constructor(
                                     (&raw mut __tmp_5),
-                                    (&mut it).bind_lvalue_const()
+                                    ((&mut it).bind_lvalue_const(),)
                                 )
                             ))
                             .bind_parameter_object(),

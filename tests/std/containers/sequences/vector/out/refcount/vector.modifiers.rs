@@ -438,9 +438,9 @@ pub fn test_6() {
                 (v.as_pointer()).bind_lvalue(),
                 (temporary!(
                     __tmp_7,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (__tmp_7.as_pointer()),
-                        (temporary!(__tmp_8, {
+                        ((temporary!(__tmp_8, {
                             let __n: Value<isize> = Rc::new(RefCell::new(1_isize));
                             Addition::addition(
                                 (__tmp_8.as_pointer()),
@@ -453,15 +453,15 @@ pub fn test_6() {
                                 __n.as_pointer().bind_lvalue_const(),
                             )
                         }))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
                 (temporary!(
                     __tmp_10,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (__tmp_10.as_pointer()),
-                        (temporary!(__tmp_11, {
+                        ((temporary!(__tmp_11, {
                             let __n: Value<isize> = Rc::new(RefCell::new(3_isize));
                             Addition::addition(
                                 (__tmp_11.as_pointer()),
@@ -474,7 +474,7 @@ pub fn test_6() {
                                 __n.as_pointer().bind_lvalue_const(),
                             )
                         }))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),

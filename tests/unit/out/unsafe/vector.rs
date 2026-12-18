@@ -107,13 +107,13 @@ unsafe fn main_0() -> i32 {
                 (&mut v2).bind_lvalue(),
                 (temporary!(
                     __tmp_0,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (&raw mut __tmp_0),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_1,
                             (&raw mut __tmp_1).write(CxxVector::begin((&mut v2).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -140,13 +140,13 @@ unsafe fn main_0() -> i32 {
                 (&mut v2).bind_lvalue(),
                 (temporary!(
                     __tmp_2,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (&raw mut __tmp_2),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_3,
                             (&raw mut __tmp_3).write(CxxVector::begin((&mut v2).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -194,9 +194,9 @@ unsafe fn main_0() -> i32 {
                 (&mut v2).bind_lvalue(),
                 (temporary!(
                     __tmp_5,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (&raw mut __tmp_5),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_6,
                             Addition::addition(
                                 (&raw mut __tmp_6),
@@ -209,7 +209,7 @@ unsafe fn main_0() -> i32 {
                                 (&1_isize).bind_lvalue_const()
                             )
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -242,13 +242,13 @@ unsafe fn main_0() -> i32 {
                 (&mut v2).bind_lvalue(),
                 (temporary!(
                     __tmp_8,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (&raw mut __tmp_8),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_9,
                             (&raw mut __tmp_9).write(CxxVector::end((&mut v2).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -278,9 +278,9 @@ unsafe fn main_0() -> i32 {
                 (&mut v2).bind_lvalue(),
                 (temporary!(
                     __tmp_10,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (&raw mut __tmp_10),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_11,
                             Addition::addition(
                                 (&raw mut __tmp_11),
@@ -293,7 +293,7 @@ unsafe fn main_0() -> i32 {
                                 (&2_isize).bind_lvalue_const()
                             )
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -351,13 +351,13 @@ unsafe fn main_0() -> i32 {
                 (&mut v2).bind_lvalue(),
                 (temporary!(
                     __tmp_13,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (&raw mut __tmp_13),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_14,
                             (&raw mut __tmp_14).write(CxxVector::begin((&mut v2).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -404,13 +404,13 @@ unsafe fn main_0() -> i32 {
                 (&mut v2).bind_lvalue(),
                 (temporary!(
                     __tmp_17,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (&raw mut __tmp_17),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_18,
                             (&raw mut __tmp_18).write(CxxVector::begin((&mut v2).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -426,13 +426,13 @@ unsafe fn main_0() -> i32 {
                 (&mut v2).bind_lvalue(),
                 (temporary!(
                     __tmp_19,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (&raw mut __tmp_19),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_20,
                             (&raw mut __tmp_20).write(CxxVector::begin((&mut v2).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -453,9 +453,9 @@ unsafe fn main_0() -> i32 {
                             (&mut v2).bind_lvalue(),
                             (temporary!(
                                 __tmp_21,
-                                CopyConstructible::copy_constructor(
+                                Constructor::constructor(
                                     (&raw mut __tmp_21),
-                                    (temporary!(
+                                    ((temporary!(
                                         __tmp_22,
                                         Addition::addition(
                                             (&raw mut __tmp_22),
@@ -469,7 +469,7 @@ unsafe fn main_0() -> i32 {
                                             (&1_isize).bind_lvalue_const()
                                         )
                                     ))
-                                    .bind_lvalue_const()
+                                    .bind_lvalue_const(),)
                                 )
                             ))
                             .bind_parameter_object(),
@@ -871,9 +871,9 @@ unsafe fn main_0() -> i32 {
             (&mut v16).bind_lvalue(),
             (temporary!(
                 __tmp_24,
-                CopyConstructible::copy_constructor(
+                Constructor::constructor(
                     (&raw mut __tmp_24),
-                    (temporary!(
+                    ((temporary!(
                         __tmp_25,
                         Addition::addition(
                             (&raw mut __tmp_25),
@@ -886,7 +886,7 @@ unsafe fn main_0() -> i32 {
                             (&1_isize).bind_lvalue_const()
                         )
                     ))
-                    .bind_lvalue_const()
+                    .bind_lvalue_const(),)
                 )
             ))
             .bind_parameter_object(),
@@ -905,13 +905,13 @@ unsafe fn main_0() -> i32 {
                 (&mut v16).bind_lvalue(),
                 (temporary!(
                     __tmp_27,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (&raw mut __tmp_27),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_28,
                             (&raw mut __tmp_28).write(CxxVector::begin((&mut v16).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -949,9 +949,9 @@ unsafe fn main_0() -> i32 {
                 (&mut longs).bind_lvalue(),
                 (temporary!(
                     __tmp_29,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (&raw mut __tmp_29),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_30,
                             Addition::addition(
                                 (&raw mut __tmp_30),
@@ -964,7 +964,7 @@ unsafe fn main_0() -> i32 {
                                 (&1_isize).bind_lvalue_const()
                             )
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -1007,14 +1007,14 @@ unsafe fn main_0() -> i32 {
                     (&mut longs).bind_lvalue(),
                     (temporary!(
                         __tmp_32,
-                        CopyConstructible::copy_constructor(
+                        Constructor::constructor(
                             (&raw mut __tmp_32),
-                            (temporary!(
+                            ((temporary!(
                                 __tmp_33,
                                 (&raw mut __tmp_33)
                                     .write(CxxVector::end((&mut longs).bind_lvalue()))
                             ))
-                            .bind_lvalue_const()
+                            .bind_lvalue_const(),)
                         )
                     ))
                     .bind_parameter_object(),
@@ -1054,14 +1054,14 @@ unsafe fn main_0() -> i32 {
                     (&mut doubles).bind_lvalue(),
                     (temporary!(
                         __tmp_36,
-                        CopyConstructible::copy_constructor(
+                        Constructor::constructor(
                             (&raw mut __tmp_36),
-                            (temporary!(
+                            ((temporary!(
                                 __tmp_37,
                                 (&raw mut __tmp_37)
                                     .write(CxxVector::begin((&mut doubles).bind_lvalue()))
                             ))
-                            .bind_lvalue_const()
+                            .bind_lvalue_const(),)
                         )
                     ))
                     .bind_parameter_object(),
@@ -1093,14 +1093,14 @@ unsafe fn main_0() -> i32 {
                     (&mut wrapped).bind_lvalue(),
                     (temporary!(
                         __tmp_38,
-                        CopyConstructible::copy_constructor(
+                        Constructor::constructor(
                             (&raw mut __tmp_38),
-                            (temporary!(
+                            ((temporary!(
                                 __tmp_39,
                                 (&raw mut __tmp_39)
                                     .write(CxxVector::begin((&mut wrapped).bind_lvalue()))
                             ))
-                            .bind_lvalue_const()
+                            .bind_lvalue_const(),)
                         )
                     ))
                     .bind_parameter_object(),
@@ -1139,14 +1139,14 @@ unsafe fn main_0() -> i32 {
                     (&mut same).bind_lvalue(),
                     (temporary!(
                         __tmp_40,
-                        CopyConstructible::copy_constructor(
+                        Constructor::constructor(
                             (&raw mut __tmp_40),
-                            (temporary!(
+                            ((temporary!(
                                 __tmp_41,
                                 (&raw mut __tmp_41)
                                     .write(CxxVector::begin((&mut same).bind_lvalue()))
                             ))
-                            .bind_lvalue_const()
+                            .bind_lvalue_const(),)
                         )
                     ))
                     .bind_parameter_object(),

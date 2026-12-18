@@ -132,14 +132,14 @@ pub fn test_0() {
                 (longs.as_pointer()).bind_lvalue(),
                 (temporary!(
                     __tmp_0,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (__tmp_0.as_pointer()),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_1,
                             (__tmp_1.as_pointer())
                                 .write(CxxVector::end((longs.as_pointer()).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -208,14 +208,14 @@ pub fn test_1() {
                 (ints.as_pointer()).bind_lvalue(),
                 (temporary!(
                     __tmp_2,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (__tmp_2.as_pointer()),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_3,
                             (__tmp_3.as_pointer())
                                 .write(CxxVector::end((ints.as_pointer()).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -348,9 +348,9 @@ pub fn test_3() {
             (v.as_pointer()).bind_lvalue(),
             (temporary!(
                 __tmp_8,
-                CopyConstructible::copy_constructor(
+                Constructor::constructor(
                     (__tmp_8.as_pointer()),
-                    (temporary!(__tmp_9, {
+                    ((temporary!(__tmp_9, {
                         let __n: Value<isize> = Rc::new(RefCell::new(1_isize));
                         Addition::addition(
                             (__tmp_9.as_pointer()),
@@ -363,15 +363,15 @@ pub fn test_3() {
                             __n.as_pointer().bind_lvalue_const(),
                         )
                     }))
-                    .bind_lvalue_const()
+                    .bind_lvalue_const(),)
                 )
             ))
             .bind_parameter_object(),
             (temporary!(
                 __tmp_11,
-                CopyConstructible::copy_constructor(
+                Constructor::constructor(
                     (__tmp_11.as_pointer()),
-                    (temporary!(__tmp_12, {
+                    ((temporary!(__tmp_12, {
                         let __n: Value<isize> = Rc::new(RefCell::new(3_isize));
                         Addition::addition(
                             (__tmp_12.as_pointer()),
@@ -384,7 +384,7 @@ pub fn test_3() {
                             __n.as_pointer().bind_lvalue_const(),
                         )
                     }))
-                    .bind_lvalue_const()
+                    .bind_lvalue_const(),)
                 )
             ))
             .bind_parameter_object(),
@@ -446,27 +446,27 @@ pub fn test_3() {
                         (v.as_pointer()).bind_lvalue(),
                         (temporary!(
                             __tmp_17,
-                            CopyConstructible::copy_constructor(
+                            Constructor::constructor(
                                 (__tmp_17.as_pointer()),
-                                (temporary!(
+                                ((temporary!(
                                     __tmp_18,
                                     (__tmp_18.as_pointer())
                                         .write(CxxVector::begin((v.as_pointer()).bind_lvalue()))
                                 ))
-                                .bind_lvalue_const()
+                                .bind_lvalue_const(),)
                             )
                         ))
                         .bind_parameter_object(),
                         (temporary!(
                             __tmp_19,
-                            CopyConstructible::copy_constructor(
+                            Constructor::constructor(
                                 (__tmp_19.as_pointer()),
-                                (temporary!(
+                                ((temporary!(
                                     __tmp_20,
                                     (__tmp_20.as_pointer())
                                         .write(CxxVector::begin((v.as_pointer()).bind_lvalue()))
                                 ))
-                                .bind_lvalue_const()
+                                .bind_lvalue_const(),)
                             )
                         ))
                         .bind_parameter_object()
@@ -497,9 +497,9 @@ pub fn test_3() {
                         (v.as_pointer()).bind_lvalue(),
                         (temporary!(
                             __tmp_23,
-                            CopyConstructible::copy_constructor(
+                            Constructor::constructor(
                                 (__tmp_23.as_pointer()),
-                                (temporary!(__tmp_24, {
+                                ((temporary!(__tmp_24, {
                                     let __n: Value<isize> = Rc::new(RefCell::new(1_isize));
                                     Addition::addition(
                                         (__tmp_24.as_pointer()),
@@ -513,20 +513,20 @@ pub fn test_3() {
                                         __n.as_pointer().bind_lvalue_const(),
                                     )
                                 }))
-                                .bind_lvalue_const()
+                                .bind_lvalue_const(),)
                             )
                         ))
                         .bind_parameter_object(),
                         (temporary!(
                             __tmp_26,
-                            CopyConstructible::copy_constructor(
+                            Constructor::constructor(
                                 (__tmp_26.as_pointer()),
-                                (temporary!(
+                                ((temporary!(
                                     __tmp_27,
                                     (__tmp_27.as_pointer())
                                         .write(CxxVector::end((v.as_pointer()).bind_lvalue()))
                                 ))
-                                .bind_lvalue_const()
+                                .bind_lvalue_const(),)
                             )
                         ))
                         .bind_parameter_object()

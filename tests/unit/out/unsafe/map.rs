@@ -111,9 +111,12 @@ unsafe fn main_0() -> i32 {
         .write(m.find(&1_i16)));
     object!(const_it, (BidirectionalIterator<(i16, u32)>), |const_it| {
         temporary!(__tmp_0: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
-        CopyConstructible::copy_constructor(
+        Constructor::constructor(
             (const_it),
-            (temporary!(__tmp_0, (&raw mut __tmp_0).write(m.find(&10_i16)))).bind_lvalue_const(),
+            (
+                (temporary!(__tmp_0, (&raw mut __tmp_0).write(m.find(&10_i16))))
+                    .bind_lvalue_const(),
+            ),
         )
     });
     let mut x1: u32 = if Cpp17EqualityComparable::is_equal(
@@ -135,10 +138,7 @@ unsafe fn main_0() -> i32 {
             (&mut const_it).bind_lvalue_const(),
             (temporary!(
                 __tmp_1,
-                CopyConstructible::copy_constructor(
-                    (&raw mut __tmp_1),
-                    (&mut end).bind_lvalue_const()
-                )
+                Constructor::constructor((&raw mut __tmp_1), ((&mut end).bind_lvalue_const(),))
             ))
             .bind_lvalue_const(),
         )
@@ -175,9 +175,12 @@ unsafe fn main_0() -> i32 {
             (&mut const_it).bind_lvalue_const(),
             (temporary!(
                 __tmp_3,
-                CopyConstructible::copy_constructor(
+                Constructor::constructor(
                     (&raw mut __tmp_3),
-                    (temporary!(__tmp_4, (&raw mut __tmp_4).write(m.end()))).bind_lvalue_const()
+                    (
+                        (temporary!(__tmp_4, (&raw mut __tmp_4).write(m.end())))
+                            .bind_lvalue_const(),
+                    )
                 )
             ))
             .bind_lvalue_const(),
@@ -236,9 +239,12 @@ unsafe fn main_0() -> i32 {
         (BidirectionalIterator<(i16, u32)>),
         |const_it4| {
             temporary!(__tmp_5: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
-            CopyConstructible::copy_constructor(
+            Constructor::constructor(
                 (const_it4),
-                (temporary!(__tmp_5, (&raw mut __tmp_5).write(m.find(&4_i16)))).bind_lvalue_const(),
+                (
+                    (temporary!(__tmp_5, (&raw mut __tmp_5).write(m.find(&4_i16))))
+                        .bind_lvalue_const(),
+                ),
             )
         }
     );
@@ -298,9 +304,12 @@ unsafe fn main_0() -> i32 {
     assert!((((*r).len()) == (5_usize)));
     object!(cit, (BidirectionalIterator<(i16, u32)>), |cit| {
         temporary!(__tmp_11: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
-        CopyConstructible::copy_constructor(
+        Constructor::constructor(
             (cit),
-            (temporary!(__tmp_11, (&raw mut __tmp_11).write(m.find(&7_i16)))).bind_lvalue_const(),
+            (
+                (temporary!(__tmp_11, (&raw mut __tmp_11).write(m.find(&7_i16))))
+                    .bind_lvalue_const(),
+            ),
         )
     });
     object!(next, (BidirectionalIterator<(i16, u32)>), |next| {
@@ -579,9 +588,10 @@ unsafe fn main_0() -> i32 {
         {
             let _ = (temporary!(
                 __tmp_21,
-                CopyConstructible::copy_constructor(
+                Constructor::constructor(
                     (&raw mut __tmp_21),
-                    (temporary!(__tmp_22, (&raw mut __tmp_22).write(m3.end()))).bind_lvalue_const()
+                    ((temporary!(__tmp_22, (&raw mut __tmp_22).write(m3.end())))
+                        .bind_lvalue_const(),)
                 )
             ))
             .bind_parameter_object();

@@ -419,9 +419,9 @@ pub unsafe fn test_6() {
                 (&mut v).bind_lvalue(),
                 (temporary!(
                     __tmp_7,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (&raw mut __tmp_7),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_8,
                             Addition::addition(
                                 (&raw mut __tmp_8),
@@ -434,15 +434,15 @@ pub unsafe fn test_6() {
                                 (&1_isize).bind_lvalue_const()
                             )
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
                 (temporary!(
                     __tmp_10,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (&raw mut __tmp_10),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_11,
                             Addition::addition(
                                 (&raw mut __tmp_11),
@@ -455,7 +455,7 @@ pub unsafe fn test_6() {
                                 (&3_isize).bind_lvalue_const()
                             )
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),

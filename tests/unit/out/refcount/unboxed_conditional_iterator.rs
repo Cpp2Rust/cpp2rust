@@ -134,9 +134,9 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                             (items.as_pointer()).bind_lvalue(),
                             (temporary!(
                                 __tmp_5,
-                                CopyConstructible::copy_constructor(
+                                Constructor::constructor(
                                     (__tmp_5.as_pointer()),
-                                    (it.as_pointer()).bind_lvalue_const()
+                                    ((it.as_pointer()).bind_lvalue_const(),)
                                 )
                             ))
                             .bind_parameter_object(),

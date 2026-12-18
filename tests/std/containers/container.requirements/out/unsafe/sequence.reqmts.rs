@@ -82,13 +82,13 @@ pub unsafe fn test_0() {
                 (&mut longs).bind_lvalue(),
                 (temporary!(
                     __tmp_0,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (&raw mut __tmp_0),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_1,
                             (&raw mut __tmp_1).write(CxxVector::end((&mut longs).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -150,13 +150,13 @@ pub unsafe fn test_1() {
                 (&mut ints).bind_lvalue(),
                 (temporary!(
                     __tmp_2,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (&raw mut __tmp_2),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_3,
                             (&raw mut __tmp_3).write(CxxVector::end((&mut ints).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -271,9 +271,9 @@ pub unsafe fn test_3() {
             (&mut v).bind_lvalue(),
             (temporary!(
                 __tmp_8,
-                CopyConstructible::copy_constructor(
+                Constructor::constructor(
                     (&raw mut __tmp_8),
-                    (temporary!(
+                    ((temporary!(
                         __tmp_9,
                         Addition::addition(
                             (&raw mut __tmp_9),
@@ -285,15 +285,15 @@ pub unsafe fn test_3() {
                             (&1_isize).bind_lvalue_const()
                         )
                     ))
-                    .bind_lvalue_const()
+                    .bind_lvalue_const(),)
                 )
             ))
             .bind_parameter_object(),
             (temporary!(
                 __tmp_11,
-                CopyConstructible::copy_constructor(
+                Constructor::constructor(
                     (&raw mut __tmp_11),
-                    (temporary!(
+                    ((temporary!(
                         __tmp_12,
                         Addition::addition(
                             (&raw mut __tmp_12),
@@ -305,7 +305,7 @@ pub unsafe fn test_3() {
                             (&3_isize).bind_lvalue_const()
                         )
                     ))
-                    .bind_lvalue_const()
+                    .bind_lvalue_const(),)
                 )
             ))
             .bind_parameter_object(),
@@ -362,27 +362,27 @@ pub unsafe fn test_3() {
                         (&mut v).bind_lvalue(),
                         (temporary!(
                             __tmp_17,
-                            CopyConstructible::copy_constructor(
+                            Constructor::constructor(
                                 (&raw mut __tmp_17),
-                                (temporary!(
+                                ((temporary!(
                                     __tmp_18,
                                     (&raw mut __tmp_18)
                                         .write(CxxVector::begin((&mut v).bind_lvalue()))
                                 ))
-                                .bind_lvalue_const()
+                                .bind_lvalue_const(),)
                             )
                         ))
                         .bind_parameter_object(),
                         (temporary!(
                             __tmp_19,
-                            CopyConstructible::copy_constructor(
+                            Constructor::constructor(
                                 (&raw mut __tmp_19),
-                                (temporary!(
+                                ((temporary!(
                                     __tmp_20,
                                     (&raw mut __tmp_20)
                                         .write(CxxVector::begin((&mut v).bind_lvalue()))
                                 ))
-                                .bind_lvalue_const()
+                                .bind_lvalue_const(),)
                             )
                         ))
                         .bind_parameter_object()
@@ -413,9 +413,9 @@ pub unsafe fn test_3() {
                         (&mut v).bind_lvalue(),
                         (temporary!(
                             __tmp_23,
-                            CopyConstructible::copy_constructor(
+                            Constructor::constructor(
                                 (&raw mut __tmp_23),
-                                (temporary!(
+                                ((temporary!(
                                     __tmp_24,
                                     Addition::addition(
                                         (&raw mut __tmp_24),
@@ -428,20 +428,20 @@ pub unsafe fn test_3() {
                                         (&1_isize).bind_lvalue_const()
                                     )
                                 ))
-                                .bind_lvalue_const()
+                                .bind_lvalue_const(),)
                             )
                         ))
                         .bind_parameter_object(),
                         (temporary!(
                             __tmp_26,
-                            CopyConstructible::copy_constructor(
+                            Constructor::constructor(
                                 (&raw mut __tmp_26),
-                                (temporary!(
+                                ((temporary!(
                                     __tmp_27,
                                     (&raw mut __tmp_27)
                                         .write(CxxVector::end((&mut v).bind_lvalue()))
                                 ))
-                                .bind_lvalue_const()
+                                .bind_lvalue_const(),)
                             )
                         ))
                         .bind_parameter_object()

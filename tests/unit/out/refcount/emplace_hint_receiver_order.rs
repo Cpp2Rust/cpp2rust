@@ -80,9 +80,9 @@ fn main_0() -> i32 {
                                 },
                                 temporary!(
                                     __tmp_2,
-                                    CopyConstructible::copy_constructor(
+                                    Constructor::constructor(
                                         (__tmp_2.as_pointer()),
-                                        (temporary!(
+                                        ((temporary!(
                                             __tmp_3,
                                             ({
                                                 hint_1(
@@ -93,7 +93,7 @@ fn main_0() -> i32 {
                                                 )
                                             })
                                         ))
-                                        .bind_lvalue_const()
+                                        .bind_lvalue_const(),)
                                     )
                                 ),
                                 {
@@ -128,9 +128,9 @@ fn main_0() -> i32 {
                             match (
                                 temporary!(
                                     __tmp_6,
-                                    CopyConstructible::copy_constructor(
+                                    Constructor::constructor(
                                         (__tmp_6.as_pointer()),
-                                        (temporary!(
+                                        ((temporary!(
                                             __tmp_7,
                                             ({
                                                 hint_1(
@@ -141,7 +141,7 @@ fn main_0() -> i32 {
                                                 )
                                             })
                                         ))
-                                        .bind_lvalue_const()
+                                        .bind_lvalue_const(),)
                                     )
                                 ),
                                 {

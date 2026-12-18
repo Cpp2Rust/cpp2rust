@@ -15,6 +15,14 @@ fn t5<T1>() -> RandomAccessIterator<T1> {
     RandomAccessIterator::default()
 }
 
+fn t11<T1>() -> BidirectionalIterator<T1> {
+    BidirectionalIterator::default()
+}
+
+fn t12<T1>() -> RandomAccessIterator<T1> {
+    RandomAccessIterator::default()
+}
+
 fn t6() -> InputIteratorTag {
     InputIteratorTag
 }

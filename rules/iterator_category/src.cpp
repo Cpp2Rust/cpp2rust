@@ -45,6 +45,8 @@ template <
            std::is_same<typename std::iterator_traits<It>::reference,
                         const typename std::iterator_traits<It>::value_type
                             &>::value)) &&
+        std::is_same<typename std::iterator_traits<It>::reference,
+                     typename std::iterator_traits<It>::value_type &>::value &&
         !std::is_pointer<It>::value>::type>
 using t4 = It;
 
@@ -60,8 +62,55 @@ template <
           std::is_same<
               typename std::iterator_traits<It>::reference,
               const typename std::iterator_traits<It>::value_type &>::value)) &&
+        std::is_same<typename std::iterator_traits<It>::reference,
+                     typename std::iterator_traits<It>::value_type &>::value &&
         !std::is_pointer<It>::value>::type>
 using t5 = It;
+
+template <
+    typename It, typename T1 = typename std::iterator_traits<It>::value_type,
+    typename = typename std::enable_if<
+        (std::is_base_of<
+             std::bidirectional_iterator_tag,
+             typename std::iterator_traits<It>::iterator_category>::value &&
+         (std::is_same<
+              typename std::iterator_traits<It>::reference,
+              typename std::iterator_traits<It>::value_type &>::value ||
+          std::is_same<
+              typename std::iterator_traits<It>::reference,
+              const typename std::iterator_traits<It>::value_type &>::value)) &&
+        !(std::is_base_of<
+              std::random_access_iterator_tag,
+              typename std::iterator_traits<It>::iterator_category>::value &&
+          (std::is_same<
+               typename std::iterator_traits<It>::reference,
+               typename std::iterator_traits<It>::value_type &>::value ||
+           std::is_same<typename std::iterator_traits<It>::reference,
+                        const typename std::iterator_traits<It>::value_type
+                            &>::value)) &&
+        std::is_same<
+            typename std::iterator_traits<It>::reference,
+            const typename std::iterator_traits<It>::value_type &>::value &&
+        !std::is_pointer<It>::value>::type>
+using t11 = It;
+
+template <
+    typename It, typename T1 = typename std::iterator_traits<It>::value_type,
+    typename = typename std::enable_if<
+        (std::is_base_of<
+             std::random_access_iterator_tag,
+             typename std::iterator_traits<It>::iterator_category>::value &&
+         (std::is_same<
+              typename std::iterator_traits<It>::reference,
+              typename std::iterator_traits<It>::value_type &>::value ||
+          std::is_same<
+              typename std::iterator_traits<It>::reference,
+              const typename std::iterator_traits<It>::value_type &>::value)) &&
+        std::is_same<
+            typename std::iterator_traits<It>::reference,
+            const typename std::iterator_traits<It>::value_type &>::value &&
+        !std::is_pointer<It>::value>::type>
+using t12 = It;
 
 typedef std::input_iterator_tag t6;
 
@@ -509,8 +558,8 @@ template <
          std::is_base_of<
              std::output_iterator_tag,
              typename std::iterator_traits<T1>::iterator_category>::value) &&
-        !std::is_pointer<T1>::value &&
-        !std::is_reference<decltype(*std::declval<const T1 &>())>::value>::type>
+        !std::is_reference<decltype(*std::declval<const T1 &>())>::value &&
+        !std::is_pointer<T1>::value>::type>
 decltype(*std::declval<const T1 &>()) f28(const T1 &a0) {
   return *a0;
 }

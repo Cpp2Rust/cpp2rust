@@ -263,13 +263,13 @@ pub unsafe fn size_t_in_rules_3() {
                 (&mut v).bind_lvalue(),
                 (temporary!(
                     __tmp_11,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (&raw mut __tmp_11),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_12,
                             (&raw mut __tmp_12).write(CxxVector::begin((&mut v).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -430,13 +430,13 @@ pub unsafe fn size_t_in_rules_3() {
                 (&mut v3).bind_lvalue(),
                 (temporary!(
                     __tmp_19,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (&raw mut __tmp_19),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_20,
                             (&raw mut __tmp_20).write(CxxVector::begin((&mut v3).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -497,13 +497,13 @@ pub unsafe fn size_t_in_rules_3() {
     );
     object!(ci, (RandomAccessIterator<u64>), |ci| {
         temporary!(__tmp_25: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
-        CopyConstructible::copy_constructor(
+        Constructor::constructor(
             (ci),
-            (temporary!(
+            ((temporary!(
                 __tmp_25,
                 (&raw mut __tmp_25).write(CxxVector::begin((&mut v).bind_lvalue()))
             ))
-            .bind_lvalue_const(),
+            .bind_lvalue_const(),),
         )
     });
     assert!(

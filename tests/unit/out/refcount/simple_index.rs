@@ -20,10 +20,28 @@ fn main_0() -> i32 {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    assert!(CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read());
-    let mut r: Ptr<bool> = CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize);
-    let mut copy: Ptr<bool> = (r).clone();
-    assert!(copy.read());
+    {
+        temporary!(__tmp_0: Value<VectorBoolReference > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(VectorBoolReference::operator_bool(
+            (temporary!(
+                __tmp_0,
+                (__tmp_0.as_pointer()).write(VectorBoolReference::new(CxxVector::element(
+                    (v.as_pointer()).bind_lvalue(),
+                    0_usize
+                )))
+            ))
+            .bind_lvalue_const()
+        ))
+    };
+    object!(r, (VectorBoolReference), |r| (r.clone()).write(
+        VectorBoolReference::new(CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize))
+    ));
+    object!(copy, (VectorBoolReference), |copy| {
+        CopyConstructible::copy_constructor((copy.clone()), (r.as_pointer()).bind_lvalue_const())
+    });
+    assert!(VectorBoolReference::operator_bool(
+        (copy.as_pointer()).bind_lvalue_const()
+    ));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

@@ -108,9 +108,9 @@ pub fn size_t_in_rules_3() {
             .read())
             == 2_u64)
     );
-    object!(mx, (u64), |mx| (mx.clone()).write(NumericLimits::max()));
-    object!(mn, (u64), |mn| (mn.clone()).write(NumericLimits::min()));
-    assert!(({ ((*mx.borrow()) > (*mn.borrow())) }));
+    let mut mx: usize = ((<u64>::MAX) as usize);
+    let mut mn: usize = ((<u64>::MIN) as usize);
+    assert!((mx > mn));
     let m: Value<Map<u64, (Value<u64>, Value<u64>)>> = Rc::new(RefCell::new(Map::new()));
     let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
@@ -372,14 +372,14 @@ pub fn size_t_in_rules_3() {
                 (v.as_pointer()).bind_lvalue(),
                 (temporary!(
                     __tmp_14,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (__tmp_14.as_pointer()),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_15,
                             (__tmp_15.as_pointer())
                                 .write(CxxVector::begin((v.as_pointer()).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -608,14 +608,14 @@ pub fn size_t_in_rules_3() {
                 (v3.as_pointer()).bind_lvalue(),
                 (temporary!(
                     __tmp_26,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (__tmp_26.as_pointer()),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_27,
                             (__tmp_27.as_pointer())
                                 .write(CxxVector::begin((v3.as_pointer()).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -690,13 +690,13 @@ pub fn size_t_in_rules_3() {
     );
     object!(ci, (RandomAccessIterator<u64>), |ci| {
         temporary!(__tmp_33: Value<RandomAccessIterator<u64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        CopyConstructible::copy_constructor(
+        Constructor::constructor(
             (ci.clone()),
-            (temporary!(
+            ((temporary!(
                 __tmp_33,
                 (__tmp_33.as_pointer()).write(CxxVector::begin((v.as_pointer()).bind_lvalue()))
             ))
-            .bind_lvalue_const(),
+            .bind_lvalue_const(),),
         )
     });
     assert!(
