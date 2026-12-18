@@ -68,8 +68,6 @@ pub struct TypeInfo {
     pub is_refcount_pointer: bool,
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub is_unsafe_pointer: bool,
-    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-    pub is_reference: bool,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub derives: Vec<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -120,8 +118,6 @@ pub struct FnIr {
     pub return_type: Option<TypeInfo>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub is_extern: Option<bool>,
-    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-    pub returns_place: bool,
 }
 
 impl FnIr {
@@ -145,9 +141,6 @@ impl FnIr {
                 BodyFragment::Placeholder { placeholder } => placeholder.access == Access::Unknown,
                 BodyFragment::MethodCall { method_call } => {
                     check(&method_call.receiver) || check(&method_call.body)
-                }
-                BodyFragment::RefExpr { ref_expr } => {
-                    check(&ref_expr.setup) || check(&ref_expr.inner)
                 }
                 BodyFragment::GenericCall { generic_call } => {
                     generic_call.args.iter().any(|arg| check(arg))
@@ -225,9 +218,6 @@ pub enum BodyFragment {
     MethodCall {
         method_call: MethodCallInner,
     },
-    RefExpr {
-        ref_expr: RefExprInner,
-    },
     VaArgs {
         va_args: std::marker::PhantomData<()>,
     },
@@ -270,15 +260,6 @@ pub struct PlaceholderInner {
 pub struct MethodCallInner {
     pub receiver: Vec<BodyFragment>,
     pub body: Vec<BodyFragment>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct RefExprInner {
-    pub prefix: String,
-    /// The statements that only compute the reference, e.g., its index.
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub setup: Vec<BodyFragment>,
-    pub inner: Vec<BodyFragment>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -337,13 +318,6 @@ fn resolve_nth_unknown(
                         return true;
                     }
                     if resolve(&mut method_call.body, param, nth, count, patch) {
-                        return true;
-                    }
-                }
-                BodyFragment::RefExpr { ref_expr } => {
-                    if resolve(&mut ref_expr.setup, param, nth, count, patch)
-                        || resolve(&mut ref_expr.inner, param, nth, count, patch)
-                    {
                         return true;
                     }
                 }
