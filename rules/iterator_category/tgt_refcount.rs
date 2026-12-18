@@ -52,7 +52,9 @@ fn f4<T1: CppIterator<T2>, T2: ByteRepr>(a0: LvalueRef<T1>, a1: RvalueRef<T1>) -
     MoveAssignable::move_assign(a0, a1)
 }
 
-fn f5<T1: CppIterator<T2>, T2: ByteRepr>(a0: LvalueRef<Const<T1>>) -> LvalueRef<T2> {
+fn f5<T1: CppIterator<T2> + Indirection<IndirectionResult = LvalueRef<T2>>, T2: ByteRepr>(
+    a0: LvalueRef<Const<T1>>,
+) -> LvalueRef<T2> {
     Indirection::indirection(a0)
 }
 
@@ -64,7 +66,9 @@ fn f7<T1: CppIterator<T2>, T2: ByteRepr>(ret: Ptr<T1>, a0: LvalueRef<T1>) {
     PostfixIncrement::postfix_increment(ret, a0)
 }
 
-fn f8<T1: CppInputIterator<T2>, T2: ByteRepr>(a0: LvalueRef<Const<T1>>) -> Ptr<T2> {
+fn f8<T1: CppInputIterator<T2> + Indirection<IndirectionResult = LvalueRef<T2>>, T2: ByteRepr>(
+    a0: LvalueRef<Const<T1>>,
+) -> Ptr<T2> {
     Indirection::indirection(a0).as_pointer()
 }
 
@@ -201,11 +205,17 @@ fn f27<
     Cpp17EqualityComparable::is_equal(a0, a1)
 }
 
-fn f28<T1: CppIterator<T2>, T2: ByteRepr>(ret: Ptr<Ptr<T2>>, a0: LvalueRef<Const<T1>>) {
+fn f28<T1: CppIterator<T2> + Indirection<IndirectionResult = LvalueRef<T2>>, T2: ByteRepr>(
+    ret: Ptr<Ptr<T2>>,
+    a0: LvalueRef<Const<T1>>,
+) {
     ret.write(Indirection::indirection(a0).as_pointer())
 }
 
-fn f29<T1: CppIterator<T2>, T2: CopyConstructible + ByteRepr>(
+fn f29<
+    T1: CppIterator<T2> + Indirection<IndirectionResult = LvalueRef<T2>>,
+    T2: CopyConstructible + ByteRepr,
+>(
     ret: Ptr<T2>,
     a0: LvalueRef<Const<T1>>,
 ) {
