@@ -21,70 +21,33 @@ unsafe fn main_0() -> i32 {
                 .bind_parameter_object(),
         )
     ));
-    object!(r1, (*mut bool), |r1| (r1)
-        .write(CxxVector::element((&mut v1).bind_lvalue(), 0_usize)));
+    let mut r1: *mut bool = CxxVector::element((&mut v1).bind_lvalue(), 0_usize);
+    assert!((*CxxVector::element((&mut v1).bind_lvalue(), 0_usize)) && (*r1));
     {
-        temporary!(__tmp_0: *mut bool = ZeroInitialization::zero_init());
-        assert!(
-            (*(*temporary!(
-                __tmp_0,
-                (&raw mut __tmp_0).write(CxxVector::element((&mut v1).bind_lvalue(), 0_usize))
-            ))) && (*r1)
-        )
+        let __this = (r1).bind_lvalue().as_ptr();
+        **__this = false;
+        __this.bind_lvalue()
     };
-    {
-        *r1 = false;
-        r1
-    };
-    {
-        temporary!(__tmp_1: *mut bool = ZeroInitialization::zero_init());
-        assert!(
-            !(*(*temporary!(
-                __tmp_1,
-                (&raw mut __tmp_1).write(CxxVector::element((&mut v1).bind_lvalue(), 0_usize))
-            )))
-        )
-    };
+    assert!(!(*CxxVector::element((&mut v1).bind_lvalue(), 0_usize)));
     object!(it, (RandomAccessIterator<bool>), |it| (it)
         .write(CxxVector::begin((&mut v1).bind_lvalue())));
     object!(r2, (*mut bool), |r2| (r2).write(
         Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()
     ));
     {
-        *r2 = true;
-        r2
+        let __this = (r2).bind_lvalue().as_ptr();
+        **__this = true;
+        __this.bind_lvalue()
     };
+    assert!(*CxxVector::element((&mut v1).bind_lvalue(), 0_usize));
     {
-        temporary!(__tmp_2: *mut bool = ZeroInitialization::zero_init());
-        assert!(
-            *(*temporary!(
-                __tmp_2,
-                (&raw mut __tmp_2).write(CxxVector::element((&mut v1).bind_lvalue(), 0_usize))
-            ))
-        )
+        let __this = (CxxVector::element((&mut v1).bind_lvalue(), 0_usize))
+            .bind_lvalue()
+            .as_ptr();
+        **__this = false;
+        __this.bind_lvalue()
     };
-    {
-        temporary!(__tmp_4: *mut bool = ZeroInitialization::zero_init());
-        match ((temporary!(
-            __tmp_4,
-            (&raw mut __tmp_4).write(CxxVector::element((&mut v1).bind_lvalue(), 0_usize))
-        ) as *mut *mut bool),)
-        {
-            (__tmp_3,) => {
-                *(*__tmp_3) = false;
-                (*__tmp_3)
-            }
-        }
-    };
-    {
-        temporary!(__tmp_5: *mut bool = ZeroInitialization::zero_init());
-        assert!(
-            !(*(*temporary!(
-                __tmp_5,
-                (&raw mut __tmp_5).write(CxxVector::element((&mut v1).bind_lvalue(), 0_usize))
-            )))
-        )
-    };
+    assert!(!(*CxxVector::element((&mut v1).bind_lvalue(), 0_usize)));
     {
         object!(v, (CxxVector<bool>), |v| Constructor::constructor(
             (v),
@@ -94,22 +57,14 @@ unsafe fn main_0() -> i32 {
             )
         ));
         let mut i: i32 = 0;
-        let mut b: bool = {
-            temporary!(__tmp_7: *mut bool = ZeroInitialization::zero_init());
-            *match ((temporary!(
-                __tmp_7,
-                (&raw mut __tmp_7).write(CxxVector::element(
-                    (&mut v).bind_lvalue(),
-                    (i.postfix_inc() as usize)
-                ))
-            ) as *mut *mut bool),)
-            {
-                (__tmp_6,) => {
-                    *(*__tmp_6) = true;
-                    (*__tmp_6)
-                }
-            }
-        };
+        let mut b: bool = *(*(({
+            let __this = (CxxVector::element((&mut v).bind_lvalue(), (i.postfix_inc() as usize)))
+                .bind_lvalue()
+                .as_ptr();
+            **__this = true;
+            __this.bind_lvalue()
+        })
+        .as_ptr() as *mut *mut bool));
         assert!((b) && ((i) == (1)));
     }
     return 0;
