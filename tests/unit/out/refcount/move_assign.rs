@@ -130,11 +130,11 @@ fn main_0() -> i32 {
     };
     object!(d, MoveOnly::constructor_1(8));
     assign!(
-        *(CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
-            .as_pointer() = RvalueRef(d)
+        *(CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize))).as_pointer() =
+            RvalueRef(d)
     );
     assert!(
-        ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
+        ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)))
             .as_pointer()
             .with(|__s| __s.v)
             == 8)

@@ -75,8 +75,8 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_4: (*const i32, u32) = ZeroInitialization::zero_init());
         match (
-            (((CxxVector::element((&mut const_ptr_pairs).bind_lvalue(), (0_usize)).bind_lvalue())
-                .as_ptr() as *mut (*const i32, u64)) as *mut (*const i32, u64)),
+            (((CxxVector::element((&mut const_ptr_pairs).bind_lvalue(), (0_usize))).as_ptr()
+                as *mut (*const i32, u64)) as *mut (*const i32, u64)),
             (temporary!(__tmp_4 = ((arr.as_ptr().offset((1) as isize)), (n)))
                 as *mut (*const i32, u32)),
         ) {
@@ -101,8 +101,7 @@ unsafe fn main_0() -> i32 {
         (((*(*(((&raw const (*(((CxxVector::element(
             (&mut const_ptr_pairs).bind_lvalue(),
             (0_usize)
-        )
-        .bind_lvalue())
+        ))
         .as_ptr() as *mut (*const i32, u64))
             as *const (*const i32, u64)))
             .0)
@@ -112,8 +111,7 @@ unsafe fn main_0() -> i32 {
             && ((*(((&raw const (*(((CxxVector::element(
                 (&mut const_ptr_pairs).bind_lvalue(),
                 (0_usize)
-            )
-            .bind_lvalue())
+            ))
             .as_ptr() as *mut (*const i32, u64))
                 as *const (*const i32, u64)))
                 .1)

@@ -47,7 +47,7 @@ pub fn test_0() {
     assert!(
         ((({
             (*({
-                (*(CxxVector::element((pairs.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
+                (*(CxxVector::element((pairs.as_pointer()).bind_lvalue(), (0_usize)))
                     .as_pointer()
                     .upgrade()
                     .deref())
@@ -101,7 +101,7 @@ pub fn test_1() {
     assert!(
         ((({
             (*({
-                (*(CxxVector::element((pairs.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
+                (*(CxxVector::element((pairs.as_pointer()).bind_lvalue(), (0_usize)))
                     .as_pointer()
                     .upgrade()
                     .deref())

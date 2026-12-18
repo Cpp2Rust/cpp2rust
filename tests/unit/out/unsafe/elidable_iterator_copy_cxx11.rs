@@ -151,11 +151,9 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
-            as *mut i32))
+        (((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr() as *mut i32))
             == (4))
-            && ((*((CxxVector::element((&mut v).bind_lvalue(), (1_usize)).bind_lvalue()).as_ptr()
-                as *mut i32))
+            && ((*((CxxVector::element((&mut v).bind_lvalue(), (1_usize))).as_ptr() as *mut i32))
                 == (7)))
     );
     return 0;

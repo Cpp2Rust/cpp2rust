@@ -83,8 +83,7 @@ unsafe fn main_0() -> i32 {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     let a: *mut Mapped = &mut (*(((distinct)
-        .subscript(&(distinct_a), || <Mapped>::default_constructed())
-        .bind_lvalue())
+        .subscript(&(distinct_a), || <Mapped>::default_constructed()))
     .as_ptr() as *mut Mapped));
     (*a).value = 11;
     object!(a_it, (BidirectionalIterator<(Key, Mapped)>), |a_it| (a_it)
@@ -102,8 +101,7 @@ unsafe fn main_0() -> i32 {
             as i32))
         != 0;
     let b: *mut Mapped = &mut (*(((distinct)
-        .subscript(&(distinct_b), || <Mapped>::default_constructed())
-        .bind_lvalue())
+        .subscript(&(distinct_b), || <Mapped>::default_constructed()))
     .as_ptr() as *mut Mapped));
     (*b).value = 22;
     object!(b_it, (BidirectionalIterator<(Key, Mapped)>), |b_it| (b_it)
@@ -245,8 +243,7 @@ unsafe fn main_0() -> i32 {
     let before_equivalent: i32 =
         (*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0));
     let first: *mut Mapped = &mut (*(((equivalent)
-        .subscript(&(equivalent_a), || <Mapped>::default_constructed())
-        .bind_lvalue())
+        .subscript(&(equivalent_a), || <Mapped>::default_constructed()))
     .as_ptr() as *mut Mapped));
     (*first).value = 31;
     object!(
@@ -265,8 +262,7 @@ unsafe fn main_0() -> i32 {
             == ((before_equivalent) + (1))) as i32))
         != 0;
     let second: *mut Mapped = &mut (*(((equivalent)
-        .subscript(&(equivalent_b), || <Mapped>::default_constructed())
-        .bind_lvalue())
+        .subscript(&(equivalent_b), || <Mapped>::default_constructed()))
     .as_ptr() as *mut Mapped));
     let reused: bool = ((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0))
         == ((before_equivalent) + (1)));
@@ -375,8 +371,7 @@ unsafe fn main_0() -> i32 {
         identity: 10,
     };
     let later: *mut Mapped = &mut (*(((equivalent)
-        .subscript(&(later_key), || <Mapped>::default_constructed())
-        .bind_lvalue())
+        .subscript(&(later_key), || <Mapped>::default_constructed()))
     .as_ptr() as *mut Mapped));
     (*later).value = 41;
     ok = ((ok as i32)
@@ -437,8 +432,7 @@ unsafe fn main_0() -> i32 {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     let matched: *mut Mapped = &mut (*(((matching)
-        .subscript(&(matching_a), || <Mapped>::default_constructed())
-        .bind_lvalue())
+        .subscript(&(matching_a), || <Mapped>::default_constructed()))
     .as_ptr() as *mut Mapped));
     (*matched).value = 51;
     object!(
@@ -457,8 +451,7 @@ unsafe fn main_0() -> i32 {
             == ((before_matching) + (1))) as i32))
         != 0;
     let matched_again: *mut Mapped = &mut (*(((matching)
-        .subscript(&(matching_b), || <Mapped>::default_constructed())
-        .bind_lvalue())
+        .subscript(&(matching_b), || <Mapped>::default_constructed()))
     .as_ptr() as *mut Mapped));
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0))
@@ -500,8 +493,7 @@ unsafe fn main_0() -> i32 {
             == (51)) as i32))
         != 0;
     let other: *mut Mapped = &mut (*(((matching)
-        .subscript(&(matching_c), || <Mapped>::default_constructed())
-        .bind_lvalue())
+        .subscript(&(matching_c), || <Mapped>::default_constructed()))
     .as_ptr() as *mut Mapped));
     (*other).value = 61;
     ok = ((ok as i32)

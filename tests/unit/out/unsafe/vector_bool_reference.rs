@@ -22,7 +22,7 @@ unsafe fn main_0() -> i32 {
         )
     ));
     object!(r1, (VectorBoolReference), |r1| (r1).write(
-        VectorBoolReference::new(CxxVector::element((&mut v1).bind_lvalue(), (0_usize)))
+        VectorBoolReference::new(CxxVector::element((&mut v1).bind_lvalue(), (0_usize)).as_ptr(),)
     ));
     {
         temporary!(__tmp_0: VectorBoolReference = ZeroInitialization::zero_init());
@@ -30,10 +30,9 @@ unsafe fn main_0() -> i32 {
             ((VectorBoolReference::operator_bool(
                 (temporary!(
                     __tmp_0,
-                    (&raw mut __tmp_0).write(VectorBoolReference::new(CxxVector::element(
-                        (&mut v1).bind_lvalue(),
-                        (0_usize)
-                    )))
+                    (&raw mut __tmp_0).write(VectorBoolReference::new(
+                        CxxVector::element((&mut v1).bind_lvalue(), (0_usize)).as_ptr(),
+                    ))
                 ))
                 .bind_lvalue_const()
             )) && (VectorBoolReference::operator_bool((&mut r1).bind_lvalue_const())))
@@ -46,10 +45,9 @@ unsafe fn main_0() -> i32 {
             (!(VectorBoolReference::operator_bool(
                 (temporary!(
                     __tmp_1,
-                    (&raw mut __tmp_1).write(VectorBoolReference::new(CxxVector::element(
-                        (&mut v1).bind_lvalue(),
-                        (0_usize)
-                    )))
+                    (&raw mut __tmp_1).write(VectorBoolReference::new(
+                        CxxVector::element((&mut v1).bind_lvalue(), (0_usize)).as_ptr(),
+                    ))
                 ))
                 .bind_lvalue_const()
             )))
@@ -68,10 +66,9 @@ unsafe fn main_0() -> i32 {
             (VectorBoolReference::operator_bool(
                 (temporary!(
                     __tmp_2,
-                    (&raw mut __tmp_2).write(VectorBoolReference::new(CxxVector::element(
-                        (&mut v1).bind_lvalue(),
-                        (0_usize)
-                    )))
+                    (&raw mut __tmp_2).write(VectorBoolReference::new(
+                        CxxVector::element((&mut v1).bind_lvalue(), (0_usize)).as_ptr(),
+                    ))
                 ))
                 .bind_lvalue_const()
             ))
@@ -82,10 +79,9 @@ unsafe fn main_0() -> i32 {
         VectorBoolReference::assign(
             (temporary!(
                 __tmp_3,
-                (&raw mut __tmp_3).write(VectorBoolReference::new(CxxVector::element(
-                    (&mut v1).bind_lvalue(),
-                    (0_usize)
-                )))
+                (&raw mut __tmp_3).write(VectorBoolReference::new(
+                    CxxVector::element((&mut v1).bind_lvalue(), (0_usize)).as_ptr(),
+                ))
             ))
             .bind_lvalue(),
             (false),
@@ -97,10 +93,9 @@ unsafe fn main_0() -> i32 {
             (!(VectorBoolReference::operator_bool(
                 (temporary!(
                     __tmp_4,
-                    (&raw mut __tmp_4).write(VectorBoolReference::new(CxxVector::element(
-                        (&mut v1).bind_lvalue(),
-                        (0_usize)
-                    )))
+                    (&raw mut __tmp_4).write(VectorBoolReference::new(
+                        CxxVector::element((&mut v1).bind_lvalue(), (0_usize)).as_ptr(),
+                    ))
                 ))
                 .bind_lvalue_const()
             )))
@@ -121,10 +116,10 @@ unsafe fn main_0() -> i32 {
                 ((VectorBoolReference::assign(
                     (temporary!(
                         __tmp_5,
-                        (&raw mut __tmp_5).write(VectorBoolReference::new(CxxVector::element(
-                            (&mut v).bind_lvalue(),
-                            (i.postfix_inc() as usize)
-                        )))
+                        (&raw mut __tmp_5).write(VectorBoolReference::new(
+                            CxxVector::element((&mut v).bind_lvalue(), (i.postfix_inc() as usize))
+                                .as_ptr(),
+                        ))
                     ))
                     .bind_lvalue(),
                     (true),

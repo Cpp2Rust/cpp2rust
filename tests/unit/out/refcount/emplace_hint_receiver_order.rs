@@ -14,7 +14,7 @@ pub fn receiver_0(
     calls.with_mut(|__v| {
         __v.prefix_inc();
     });
-    (CxxVector::element(((v).clone()).bind_lvalue(), (2_usize)).bind_lvalue())
+    (CxxVector::element(((v).clone()).bind_lvalue(), (2_usize)))
         .as_pointer()
         .write(9);
     return m;
@@ -28,7 +28,7 @@ pub fn hint_1(
     calls.with_mut(|__v| {
         __v.prefix_inc();
     });
-    (CxxVector::element(((v).clone()).bind_lvalue(), (2_usize)).bind_lvalue())
+    (CxxVector::element(((v).clone()).bind_lvalue(), (2_usize)))
         .as_pointer()
         .write(7);
     (__return.clone())
@@ -178,14 +178,13 @@ fn main_0() -> i32 {
                     b"receiver=%d hint=%d source=%d inserted=%d\n",
                     (*a.borrow()),
                     (*b.borrow()),
-                    ((CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize)).bind_lvalue())
+                    ((CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize)))
                         .as_pointer()
                         .read()),
                     ((CxxVector::element_const(
                         ((inserted).clone()).bind_lvalue_const(),
                         (2_usize)
-                    )
-                    .bind_lvalue_const())
+                    ))
                     .as_pointer()
                     .read())
                 );

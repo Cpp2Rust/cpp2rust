@@ -118,26 +118,14 @@ pub fn size_t_in_rules_3() {
     {
         temporary!(__tmp_4: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (match (temporary!(__tmp_4 = Rc::new(RefCell::new(1_u64))),) {
-            (__tmp_3,) => {
-                ({
-                    (*m.borrow_mut())
-                        .subscript_move((__tmp_3), || 0_u64)
-                        .bind_lvalue()
-                })
-            }
+            (__tmp_3,) => ({ (*m.borrow_mut()).subscript_move((__tmp_3), || 0_u64) }),
         })
         .as_pointer()
         .write(2_u64)
     };
     let key: Value<usize> = Rc::new(RefCell::new(3_usize));
     (match ((key.as_pointer()).reinterpret_cast::<u64>(),) {
-        (__tmp_5,) => {
-            ({
-                (*m.borrow_mut())
-                    .subscript_move((__tmp_5), || 0_u64)
-                    .bind_lvalue()
-            })
-        }
+        (__tmp_5,) => ({ (*m.borrow_mut()).subscript_move((__tmp_5), || 0_u64) }),
     })
     .as_pointer()
     .write(4_u64);
@@ -409,7 +397,7 @@ pub fn size_t_in_rules_3() {
     });
     assert!(
         ((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 4_usize)
-            && (((CxxVector::element((v2.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
+            && (((CxxVector::element((v2.as_pointer()).bind_lvalue(), (1_usize)))
                 .as_pointer()
                 .read())
                 == 2_u64))
@@ -427,7 +415,6 @@ pub fn size_t_in_rules_3() {
                 (v.as_pointer()).bind_lvalue(),
                 (RvalueRef::<u64>::bind(__init.as_pointer()),),
             )
-            .bind_lvalue()
         }
     });
     {
@@ -466,19 +453,16 @@ pub fn size_t_in_rules_3() {
         })
     };
     Swappable::swap(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
-            .as_pointer())
-        .bind_lvalue(),
+        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize))).as_pointer())
+            .bind_lvalue(),
         ((k.as_pointer()).reinterpret_cast::<u64>()).bind_lvalue(),
     );
     let mut big: usize = {
         temporary!(__tmp_22: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (({
             temporary!(__tmp_22 = Rc::new(RefCell::new(((*k.borrow()) as u64))));
-            ((match (
-                (CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
-                    .as_pointer(),
-            ) {
+            ((match ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize))).as_pointer(),)
+            {
                 (__tmp_21,) => {
                     if LessThanComparable::is_less(
                         ((__tmp_21).clone()).clone().bind_lvalue_const(),
@@ -494,12 +478,11 @@ pub fn size_t_in_rules_3() {
             .read())
         }) as usize)
     };
-    let elem: Ptr<usize> = ((CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize))
-        .bind_lvalue())
-    .as_pointer())
+    let elem: Ptr<usize> = ((CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize)))
+        .as_pointer())
     .reinterpret_cast::<usize>();
     elem.write({ (*k.borrow()) });
-    let __rhs = (((CxxVector::back((v.as_pointer()).bind_lvalue()).bind_lvalue())
+    let __rhs = (((CxxVector::back((v.as_pointer()).bind_lvalue()))
         .as_pointer()
         .read()) as usize);
     (*k.borrow_mut()) = __rhs;
@@ -550,22 +533,18 @@ pub fn size_t_in_rules_3() {
         )
     };
     ({
-        (*m2.borrow_mut())
-            .subscript(
-                ((Rc::new(RefCell::new(((*k.borrow()) as u64)))).as_pointer()),
-                || 0_u64,
-            )
-            .bind_lvalue()
+        (*m2.borrow_mut()).subscript(
+            ((Rc::new(RefCell::new(((*k.borrow()) as u64)))).as_pointer()),
+            || 0_u64,
+        )
     })
     .as_pointer()
     .write((big as u64));
     let mv: Ptr<usize> = (({
-        (*m2.borrow_mut())
-            .subscript(
-                ((Rc::new(RefCell::new(((*k.borrow()) as u64)))).as_pointer()),
-                || 0_u64,
-            )
-            .bind_lvalue()
+        (*m2.borrow_mut()).subscript(
+            ((Rc::new(RefCell::new(((*k.borrow()) as u64)))).as_pointer()),
+            || 0_u64,
+        )
     })
     .as_pointer())
     .reinterpret_cast::<usize>();

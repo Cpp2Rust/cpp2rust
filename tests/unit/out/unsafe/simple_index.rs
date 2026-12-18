@@ -27,17 +27,16 @@ unsafe fn main_0() -> i32 {
             (VectorBoolReference::operator_bool(
                 (temporary!(
                     __tmp_0,
-                    (&raw mut __tmp_0).write(VectorBoolReference::new(CxxVector::element(
-                        (&mut v).bind_lvalue(),
-                        (0_usize)
-                    )))
+                    (&raw mut __tmp_0).write(VectorBoolReference::new(
+                        CxxVector::element((&mut v).bind_lvalue(), (0_usize)).as_ptr(),
+                    ))
                 ))
                 .bind_lvalue_const()
             ))
         )
     };
     object!(r, (VectorBoolReference), |r| (r).write(
-        VectorBoolReference::new(CxxVector::element((&mut v).bind_lvalue(), (0_usize)))
+        VectorBoolReference::new(CxxVector::element((&mut v).bind_lvalue(), (0_usize)).as_ptr(),)
     ));
     object!(copy, (VectorBoolReference), |copy| {
         CopyConstructible::copy_constructor((copy), (&mut r).bind_lvalue_const())

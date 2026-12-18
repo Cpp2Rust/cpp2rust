@@ -680,7 +680,7 @@ unsafe fn main_0() -> i32 {
     let _dtor_changed = std::mem::DropGuard::new(&raw mut changed, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    (*(((changed).subscript(&(key), || 0_i32).bind_lvalue()).as_ptr() as *mut i32)) = 10;
+    (*(((changed).subscript(&(key), || 0_i32)).as_ptr() as *mut i32)) = 10;
     let mut effects: i32 = 0;
     let mut erased: (BidirectionalIterator<(i32, i32)>, bool) = match (({
         (changed).erase_key(&(key));
@@ -715,8 +715,7 @@ unsafe fn main_0() -> i32 {
                 == (1)))
     );
     let mut updated: (BidirectionalIterator<(i32, i32)>, bool) = match (({
-        (*(((changed).subscript(&(key), || 0_i32).bind_lvalue()).as_ptr() as *mut i32))
-            .prefix_inc();
+        (*(((changed).subscript(&(key), || 0_i32)).as_ptr() as *mut i32)).prefix_inc();
         {
             let __tmp_58 = &mut effects;
             (*__tmp_58).prefix_inc();
@@ -797,8 +796,7 @@ unsafe fn main_0() -> i32 {
                             (&mut __end3).bind_lvalue_const(),
                         ) {
                             let mut k: i32 = (*__begin3);
-                            (*(((values).subscript(&(k), || 0_i32).bind_lvalue()).as_ptr()
-                                as *mut i32)) = 42;
+                            (*(((values).subscript(&(k), || 0_i32)).as_ptr() as *mut i32)) = 42;
                         }
                     }
                 }
@@ -917,8 +915,7 @@ unsafe fn main_0() -> i32 {
                     ) {
                         let mut k: i32 = (*__begin2);
                         assert!(
-                            ((*(((values).subscript(&(k), || 0_i32).bind_lvalue()).as_ptr()
-                                as *mut i32))
+                            ((*(((values).subscript(&(k), || 0_i32)).as_ptr() as *mut i32))
                                 == (if (hit != 0) {
                                     42
                                 } else {
@@ -956,8 +953,7 @@ unsafe fn main_0() -> i32 {
                                     ) {
                                         let mut k: i32 = (*__begin4);
                                         (*(((selected)
-                                            .subscript(&(k), || <Item>::default_constructed())
-                                            .bind_lvalue())
+                                            .subscript(&(k), || <Item>::default_constructed()))
                                         .as_ptr()
                                             as *mut Item))
                                             .value = 42;
@@ -1206,8 +1202,7 @@ unsafe fn main_0() -> i32 {
                             (&mut __end3).bind_lvalue_const(),
                         ) {
                             let mut k: i32 = (*__begin3);
-                            (*(((values).subscript(&(k), || 0_i32).bind_lvalue()).as_ptr()
-                                as *mut i32)) = 42;
+                            (*(((values).subscript(&(k), || 0_i32)).as_ptr() as *mut i32)) = 42;
                         }
                     }
                 }
@@ -1345,8 +1340,7 @@ unsafe fn main_0() -> i32 {
                                         }),
                                     };
                                     value = (*(*(((references)
-                                        .subscript(&(key), || <Held>::default_constructed())
-                                        .bind_lvalue())
+                                        .subscript(&(key), || <Held>::default_constructed()))
                                     .as_ptr()
                                         as *mut Held))
                                         .ptr)
@@ -1417,8 +1411,7 @@ unsafe fn main_0() -> i32 {
                                         }
                                     };
                                     value = (*(*(((arrays)
-                                        .subscript(&(key), || <Held>::default_constructed())
-                                        .bind_lvalue())
+                                        .subscript(&(key), || <Held>::default_constructed()))
                                     .as_ptr()
                                         as *mut Held))
                                         .ptr
@@ -1457,8 +1450,7 @@ unsafe fn main_0() -> i32 {
                             (&mut __end3).bind_lvalue_const(),
                         ) {
                             let mut k: i32 = (*__begin3);
-                            (*(((values).subscript(&(k), || 0_i32).bind_lvalue()).as_ptr()
-                                as *mut i32)) = 42;
+                            (*(((values).subscript(&(k), || 0_i32)).as_ptr() as *mut i32)) = 42;
                         }
                     }
                 }
@@ -1635,8 +1627,7 @@ unsafe fn main_0() -> i32 {
                     ) {
                         let mut k: i32 = (*__begin2);
                         assert!(
-                            ((*(((values).subscript(&(k), || 0_i32).bind_lvalue()).as_ptr()
-                                as *mut i32))
+                            ((*(((values).subscript(&(k), || 0_i32)).as_ptr() as *mut i32))
                                 == (if (hit != 0) {
                                     42
                                 } else {
@@ -1712,8 +1703,7 @@ unsafe fn main_0() -> i32 {
                                         }),
                                     };
                                     value = (*(*(((references)
-                                        .subscript(&(key), || <Held>::default_constructed())
-                                        .bind_lvalue())
+                                        .subscript(&(key), || <Held>::default_constructed()))
                                     .as_ptr()
                                         as *mut Held))
                                         .ptr)
@@ -1761,8 +1751,7 @@ unsafe fn main_0() -> i32 {
                                         }),
                                     };
                                     value = (*(*(((owners)
-                                        .subscript(&(key), || <Held>::default_constructed())
-                                        .bind_lvalue())
+                                        .subscript(&(key), || <Held>::default_constructed()))
                                     .as_ptr()
                                         as *mut Held))
                                         .ptr)

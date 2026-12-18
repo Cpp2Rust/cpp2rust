@@ -61,38 +61,42 @@ impl<T: ByteRepr, A: ByteRepr> CxxVector<T, A> {
         this.as_pointer().with(|v| v.start.clone())
     }
 
-    pub fn element(this: LvalueRef<Self>, n: usize) -> Ptr<T> {
-        this.as_pointer().with(|v| v.start.offset(n))
+    pub fn element(this: LvalueRef<Self>, n: usize) -> LvalueRef<T> {
+        LvalueRef::bind(this.as_pointer().with(|v| v.start.offset(n)))
     }
 
-    pub fn element_const(this: LvalueRef<Const<Self>>, n: usize) -> Ptr<T> {
-        this.as_pointer().with(|v| v.start.offset(n))
+    pub fn element_const(this: LvalueRef<Const<Self>>, n: usize) -> LvalueRef<Const<T>> {
+        LvalueRef::bind(this.as_pointer().with(|v| v.start.offset(n)))
     }
 
-    pub fn at(this: LvalueRef<Self>, n: usize) -> Ptr<T> {
-        this.as_pointer()
-            .with(|v| checked_element(&v.start, v.len, n))
+    pub fn at(this: LvalueRef<Self>, n: usize) -> LvalueRef<T> {
+        LvalueRef::bind(
+            this.as_pointer()
+                .with(|v| checked_element(&v.start, v.len, n)),
+        )
     }
 
-    pub fn at_const(this: LvalueRef<Const<Self>>, n: usize) -> Ptr<T> {
-        this.as_pointer()
-            .with(|v| checked_element(&v.start, v.len, n))
+    pub fn at_const(this: LvalueRef<Const<Self>>, n: usize) -> LvalueRef<Const<T>> {
+        LvalueRef::bind(
+            this.as_pointer()
+                .with(|v| checked_element(&v.start, v.len, n)),
+        )
     }
 
-    pub fn front(this: LvalueRef<Self>) -> Ptr<T> {
-        this.as_pointer().with(|v| v.start.clone())
+    pub fn front(this: LvalueRef<Self>) -> LvalueRef<T> {
+        LvalueRef::bind(this.as_pointer().with(|v| v.start.clone()))
     }
 
-    pub fn front_const(this: LvalueRef<Const<Self>>) -> Ptr<T> {
-        this.as_pointer().with(|v| v.start.clone())
+    pub fn front_const(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<T>> {
+        LvalueRef::bind(this.as_pointer().with(|v| v.start.clone()))
     }
 
-    pub fn back(this: LvalueRef<Self>) -> Ptr<T> {
-        this.as_pointer().with(|v| v.start.offset(v.len - 1))
+    pub fn back(this: LvalueRef<Self>) -> LvalueRef<T> {
+        LvalueRef::bind(this.as_pointer().with(|v| v.start.offset(v.len - 1)))
     }
 
-    pub fn back_const(this: LvalueRef<Const<Self>>) -> Ptr<T> {
-        this.as_pointer().with(|v| v.start.offset(v.len - 1))
+    pub fn back_const(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<T>> {
+        LvalueRef::bind(this.as_pointer().with(|v| v.start.offset(v.len - 1)))
     }
 
     pub fn begin(this: LvalueRef<Self>) -> RandomAccessIterator<T> {
@@ -211,7 +215,7 @@ impl<
         Self::emplace_back(this, (value,));
     }
 
-    pub fn emplace_back<Args>(this: LvalueRef<Self>, args: Args) -> Ptr<T>
+    pub fn emplace_back<Args>(this: LvalueRef<Self>, args: Args) -> LvalueRef<T>
     where
         T: Constructor<Args> + Cpp17MoveInsertable<A>,
     {
@@ -221,7 +225,7 @@ impl<
         if len < cap {
             construct_at(alloc, start.offset(len), args);
             Self::set_len(LvalueRef::bind(this.clone()), len + 1);
-            return start.offset(len);
+            return LvalueRef::bind(start.offset(len));
         }
         // The new element is constructed before the others are moved, since
         // args may refer to them.
@@ -236,7 +240,7 @@ impl<
             len + 1,
             new_cap,
         );
-        new_start.offset(len)
+        LvalueRef::bind(new_start.offset(len))
     }
 
     pub fn insert(
@@ -283,7 +287,7 @@ impl<
             last,
             construct,
         );
-        RandomAccessIterator::Vec(Self::element(LvalueRef::bind(this), p))
+        RandomAccessIterator::Vec(Self::element(LvalueRef::bind(this), p).as_pointer())
     }
 
     pub fn insert_fill(
@@ -305,7 +309,7 @@ impl<
                 (LvalueRef::<Const<T>>::bind(value.as_pointer()),),
             )
         });
-        RandomAccessIterator::Vec(Self::element(LvalueRef::bind(this), p))
+        RandomAccessIterator::Vec(Self::element(LvalueRef::bind(this), p).as_pointer())
     }
 
     pub fn insert_list(
@@ -333,7 +337,7 @@ impl<
             );
             k += 1;
         });
-        RandomAccessIterator::Vec(Self::element(LvalueRef::bind(this), p))
+        RandomAccessIterator::Vec(Self::element(LvalueRef::bind(this), p).as_pointer())
     }
 
     pub fn erase(
@@ -1082,7 +1086,7 @@ impl<
         Self::insert_with(LvalueRef::bind(this.clone()), p, 1, |dst| {
             construct_at(alloc.clone(), dst, (value.take().unwrap(),))
         });
-        RandomAccessIterator::Vec(Self::element(LvalueRef::bind(this), p))
+        RandomAccessIterator::Vec(Self::element(LvalueRef::bind(this), p).as_pointer())
     }
 
     // [vector.capacity]/18: appends sz - size() copies of c to the sequence.
@@ -1214,58 +1218,64 @@ impl<T, A> CxxVectorUnsafe<T, A> {
 
     /// # Safety
     /// `this` points to a live vector with more than `n` elements.
-    pub unsafe fn element(this: LvalueRefUnsafe<Self>, n: usize) -> *mut T {
+    pub unsafe fn element(this: LvalueRefUnsafe<Self>, n: usize) -> LvalueRefUnsafe<T> {
         let this = this.as_ptr();
-        unsafe { (*this).start.add(n) }
+        unsafe { LvalueRefUnsafe::bind((*this).start.add(n)) }
     }
 
     /// # Safety
     /// `this` points to a live vector with more than `n` elements.
-    pub unsafe fn element_const(this: LvalueRefUnsafe<Const<Self>>, n: usize) -> *const T {
+    pub unsafe fn element_const(
+        this: LvalueRefUnsafe<Const<Self>>,
+        n: usize,
+    ) -> LvalueRefUnsafe<Const<T>> {
         let this = this.as_const_ptr();
-        unsafe { (*this).start.add(n).cast_const() }
+        unsafe { LvalueRefUnsafe::bind((*this).start.add(n)) }
     }
 
     /// # Safety
     /// `this` points to a live vector.
-    pub unsafe fn at(this: LvalueRefUnsafe<Self>, n: usize) -> *mut T {
+    pub unsafe fn at(this: LvalueRefUnsafe<Self>, n: usize) -> LvalueRefUnsafe<T> {
         let this = this.as_ptr();
-        unsafe { checked_element_unsafe((*this).start, (*this).len, n) }
+        unsafe { LvalueRefUnsafe::bind(checked_element_unsafe((*this).start, (*this).len, n)) }
     }
 
     /// # Safety
     /// `this` points to a live vector.
-    pub unsafe fn at_const(this: LvalueRefUnsafe<Const<Self>>, n: usize) -> *const T {
+    pub unsafe fn at_const(
+        this: LvalueRefUnsafe<Const<Self>>,
+        n: usize,
+    ) -> LvalueRefUnsafe<Const<T>> {
         let this = this.as_const_ptr();
-        unsafe { checked_element_unsafe((*this).start, (*this).len, n).cast_const() }
+        unsafe { LvalueRefUnsafe::bind(checked_element_unsafe((*this).start, (*this).len, n)) }
     }
 
     /// # Safety
     /// `this` points to a live, nonempty vector.
-    pub unsafe fn front(this: LvalueRefUnsafe<Self>) -> *mut T {
+    pub unsafe fn front(this: LvalueRefUnsafe<Self>) -> LvalueRefUnsafe<T> {
         let this = this.as_ptr();
-        unsafe { (*this).start }
+        unsafe { LvalueRefUnsafe::bind((*this).start) }
     }
 
     /// # Safety
     /// `this` points to a live, nonempty vector.
-    pub unsafe fn front_const(this: LvalueRefUnsafe<Const<Self>>) -> *const T {
+    pub unsafe fn front_const(this: LvalueRefUnsafe<Const<Self>>) -> LvalueRefUnsafe<Const<T>> {
         let this = this.as_const_ptr();
-        unsafe { (*this).start.cast_const() }
+        unsafe { LvalueRefUnsafe::bind((*this).start) }
     }
 
     /// # Safety
     /// `this` points to a live, nonempty vector.
-    pub unsafe fn back(this: LvalueRefUnsafe<Self>) -> *mut T {
+    pub unsafe fn back(this: LvalueRefUnsafe<Self>) -> LvalueRefUnsafe<T> {
         let this = this.as_ptr();
-        unsafe { (*this).start.add((*this).len - 1) }
+        unsafe { LvalueRefUnsafe::bind((*this).start.add((*this).len - 1)) }
     }
 
     /// # Safety
     /// `this` points to a live, nonempty vector.
-    pub unsafe fn back_const(this: LvalueRefUnsafe<Const<Self>>) -> *const T {
+    pub unsafe fn back_const(this: LvalueRefUnsafe<Const<Self>>) -> LvalueRefUnsafe<Const<T>> {
         let this = this.as_const_ptr();
-        unsafe { (*this).start.add((*this).len - 1).cast_const() }
+        unsafe { LvalueRefUnsafe::bind((*this).start.add((*this).len - 1)) }
     }
 
     /// # Safety
@@ -1432,7 +1442,7 @@ impl<
 
     /// # Safety
     /// `this` points to a live vector, and `args` refer to live objects.
-    pub unsafe fn emplace_back<Args>(this: LvalueRefUnsafe<Self>, args: Args) -> *mut T
+    pub unsafe fn emplace_back<Args>(this: LvalueRefUnsafe<Self>, args: Args) -> LvalueRefUnsafe<T>
     where
         T: ConstructorUnsafe<Args> + Cpp17MoveInsertableUnsafe<A>,
     {
@@ -1444,7 +1454,7 @@ impl<
                 prepare_unsafe(start.add(len));
                 construct_at_unsafe(alloc, start.add(len), args);
                 (*this).len = len + 1;
-                return start.add(len);
+                return LvalueRefUnsafe::bind(start.add(len));
             }
             // The new element is constructed before the others are moved,
             // since args may refer to them.
@@ -1455,7 +1465,7 @@ impl<
             relocate_unsafe(alloc, start, new_start, len);
             deallocate_with_unsafe(alloc, start, cap);
             Self::set(LvalueRefUnsafe::bind(this), new_start, len + 1, new_cap);
-            new_start.add(len)
+            LvalueRefUnsafe::bind(new_start.add(len))
         }
     }
 

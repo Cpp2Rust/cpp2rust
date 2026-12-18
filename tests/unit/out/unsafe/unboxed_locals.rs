@@ -159,19 +159,17 @@ unsafe fn main_0() -> i32 {
     ));
     let mut four: i32 = 4;
     CxxVector::push_back((&mut vec_).bind_lvalue(), (&mut four).bind_lvalue_const());
-    (*((CxxVector::element((&mut vec_).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
-        as *mut i32)) = ((*((CxxVector::element((&mut vec_).bind_lvalue(), (3_usize)).bind_lvalue())
-        .as_ptr() as *mut i32))
-        + (1));
-    (*((CxxVector::element((&mut vec_).bind_lvalue(), (1_usize)).bind_lvalue()).as_ptr()
-        as *mut i32))
+    (*((CxxVector::element((&mut vec_).bind_lvalue(), (0_usize))).as_ptr() as *mut i32)) =
+        ((*((CxxVector::element((&mut vec_).bind_lvalue(), (3_usize))).as_ptr() as *mut i32))
+            + (1));
+    (*((CxxVector::element((&mut vec_).bind_lvalue(), (1_usize))).as_ptr() as *mut i32))
         .postfix_inc();
     assert!(
         ((((CxxVector::size((&mut vec_).bind_lvalue_const())) == (4_usize))
-            && ((*((CxxVector::element((&mut vec_).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
+            && ((*((CxxVector::element((&mut vec_).bind_lvalue(), (0_usize))).as_ptr()
                 as *mut i32))
                 == (5)))
-            && ((*((CxxVector::element((&mut vec_).bind_lvalue(), (1_usize)).bind_lvalue()).as_ptr()
+            && ((*((CxxVector::element((&mut vec_).bind_lvalue(), (1_usize))).as_ptr()
                 as *mut i32))
                 == (2)))
     );
@@ -202,13 +200,12 @@ unsafe fn main_0() -> i32 {
         Constructor::constructor((elem_ptr), ((2_usize), (&mut (0)).bind_lvalue_const()))
     });
     set_0(
-        (&mut (*((CxxVector::element((&mut elem_ptr).bind_lvalue(), (1_usize)).bind_lvalue())
-            .as_ptr() as *mut i32)) as *mut i32),
+        (&mut (*((CxxVector::element((&mut elem_ptr).bind_lvalue(), (1_usize))).as_ptr()
+            as *mut i32)) as *mut i32),
         7,
     );
     assert!(
-        ((*((CxxVector::element((&mut elem_ptr).bind_lvalue(), (1_usize)).bind_lvalue()).as_ptr()
-            as *mut i32))
+        ((*((CxxVector::element((&mut elem_ptr).bind_lvalue(), (1_usize))).as_ptr() as *mut i32))
             == (7))
     );
     object!(data, (CxxVector<i32>), |data| Constructor::constructor(
@@ -217,8 +214,7 @@ unsafe fn main_0() -> i32 {
     ));
     set_0(CxxVector::data((&mut data).bind_lvalue()), 8);
     assert!(
-        ((*((CxxVector::element((&mut data).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
-            as *mut i32))
+        ((*((CxxVector::element((&mut data).bind_lvalue(), (0_usize))).as_ptr() as *mut i32))
             == (8))
     );
     object!(square, Square::constructor_1());

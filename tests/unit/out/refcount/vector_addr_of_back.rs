@@ -22,10 +22,10 @@ fn main_0() -> i32 {
         (inner.as_pointer()).bind_lvalue_const(),
     );
     let mut sink: Ptr<CxxVector<i32>> =
-        ((CxxVector::back((outer.as_pointer()).bind_lvalue()).bind_lvalue()).as_pointer());
+        ((CxxVector::back((outer.as_pointer()).bind_lvalue())).as_pointer());
     assert!((CxxVector::size(((sink).clone()).bind_lvalue_const()) == 0_usize));
     let mut p: Ptr<CxxVector<CxxVector<i32>>> = (outer.as_pointer());
-    sink = ((CxxVector::back(((p).clone()).bind_lvalue()).bind_lvalue()).as_pointer());
+    sink = ((CxxVector::back(((p).clone()).bind_lvalue())).as_pointer());
     assert!((CxxVector::size(((sink).clone()).bind_lvalue_const()) == 0_usize));
     return 0;
 }

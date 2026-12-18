@@ -86,7 +86,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((((*((Indirection::indirection((&mut r).bind_lvalue_const())).as_ptr() as *mut i32))
             == (9))
-            && ((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
+            && ((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr()
                 as *mut i32))
                 == (9)))
             && ((CxxVector::size((&mut v).bind_lvalue_const())) == (4_usize)))
@@ -94,9 +94,8 @@ unsafe fn main_0() -> i32 {
     let c: *const CxxVector<i32> = &v;
     let mut i: i32 = 1;
     assert!(
-        (((*((CxxVector::at_const((c).bind_lvalue_const(), (i.postfix_inc() as usize))
-            .bind_lvalue_const())
-        .as_ptr() as *const i32))
+        (((*((CxxVector::at_const((c).bind_lvalue_const(), (i.postfix_inc() as usize))).as_ptr()
+            as *const i32))
             == (1))
             && ((i) == (2)))
     );

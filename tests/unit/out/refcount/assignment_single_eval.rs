@@ -1327,9 +1327,8 @@ pub fn test_borrows_29() {
             observe_24(
                 {
                     match ({ 99 }, {
-                        (CxxVector::element((values.as_pointer()).bind_lvalue(), (0_usize))
-                            .bind_lvalue())
-                        .as_pointer()
+                        (CxxVector::element((values.as_pointer()).bind_lvalue(), (0_usize)))
+                            .as_pointer()
                     }) {
                         (__tmp_97, __tmp_98) => __tmp_98.with_mut(|__tmp_98| {
                             (*__tmp_98) = __tmp_97;
@@ -1337,9 +1336,7 @@ pub fn test_borrows_29() {
                         }),
                     }
                 },
-                ((CxxVector::element((values.as_pointer()).bind_lvalue(), (0_usize))
-                    .bind_lvalue())
-                .as_pointer()),
+                ((CxxVector::element((values.as_pointer()).bind_lvalue(), (0_usize))).as_pointer()),
             )
         })
     );
@@ -1349,9 +1346,8 @@ pub fn test_borrows_29() {
             observe_24(
                 {
                     match ({ 5 }, {
-                        (CxxVector::element((values.as_pointer()).bind_lvalue(), (0_usize))
-                            .bind_lvalue())
-                        .as_pointer()
+                        (CxxVector::element((values.as_pointer()).bind_lvalue(), (0_usize)))
+                            .as_pointer()
                     }) {
                         (__tmp_99, __tmp_100) => __tmp_100.with_mut(|__tmp_100| {
                             (*__tmp_100) = (*__tmp_100) + __tmp_99;
@@ -1359,9 +1355,7 @@ pub fn test_borrows_29() {
                         }),
                     }
                 },
-                ((CxxVector::element((values.as_pointer()).bind_lvalue(), (0_usize))
-                    .bind_lvalue())
-                .as_pointer()),
+                ((CxxVector::element((values.as_pointer()).bind_lvalue(), (0_usize))).as_pointer()),
             )
         })
     );
@@ -2124,8 +2118,7 @@ pub fn test_stable_containers_58() {
             (CxxVector::element(
                 (buf.as_pointer()).bind_lvalue(),
                 ({ ((*k.borrow()) as usize) }),
-            )
-            .bind_lvalue())
+            ))
             .as_pointer()
         }) {
             (__tmp_136, __tmp_137) => __tmp_137.with_mut(|__tmp_137| {
@@ -2167,8 +2160,7 @@ pub fn test_stable_containers_58() {
             (CxxVector::element(
                 (field_ptr!(owner.as_pointer(), counts)).bind_lvalue(),
                 ({ ((*k.borrow()) as usize) }),
-            )
-            .bind_lvalue())
+            ))
             .as_pointer()
         }) {
             (__tmp_140, __tmp_141) => __tmp_141.with_mut(|__tmp_141| {
@@ -2195,9 +2187,8 @@ pub fn test_stable_containers_58() {
     let vr: Ptr<CxxVector<u32>> = vector_values.as_pointer();
     {
         match ({ 1_u32 }, {
-            (CxxVector::element(((vr).clone()).bind_lvalue(), ({ ((*k.borrow()) as usize) }))
-                .bind_lvalue())
-            .as_pointer()
+            (CxxVector::element(((vr).clone()).bind_lvalue(), ({ ((*k.borrow()) as usize) })))
+                .as_pointer()
         }) {
             (__tmp_142, __tmp_143) => __tmp_143.with_mut(|__tmp_143| {
                 (*__tmp_143) = (*__tmp_143).wrapping_add(__tmp_142);
@@ -2218,8 +2209,7 @@ pub fn test_stable_containers_58() {
                 (CxxVector::element(
                     (ps.as_pointer()).bind_lvalue(),
                     ({ ((*k.borrow()) as usize) })
-                )
-                .bind_lvalue())
+                ))
                 .as_pointer(),
                 u
             )
@@ -2234,8 +2224,7 @@ pub fn test_stable_containers_58() {
             (CxxVector::element(
                 (v.as_pointer()).bind_lvalue(),
                 ({ ((*k.borrow()) as usize) }),
-            )
-            .bind_lvalue())
+            ))
             .as_pointer()
         }) {
             (__tmp_146, __tmp_147) => __tmp_147.with_mut(|__tmp_147| {
@@ -2249,8 +2238,7 @@ pub fn test_stable_containers_58() {
             (CxxVector::element(
                 (v.as_pointer()).bind_lvalue(),
                 ({ ((*k.borrow()) as usize) }),
-            )
-            .bind_lvalue())
+            ))
             .as_pointer()
         }) {
             (__tmp_148, __tmp_149) => __tmp_149.with_mut(|__tmp_149| {
@@ -2265,8 +2253,7 @@ pub fn test_stable_containers_58() {
                 (CxxVector::element(
                     (ps.as_pointer()).bind_lvalue(),
                     ({ ((*k.borrow()) as usize) })
-                )
-                .bind_lvalue())
+                ))
                 .as_pointer(),
                 f
             )
@@ -2303,13 +2290,11 @@ pub fn test_stable_containers_58() {
                 ((CxxVector::element(
                     (g.as_pointer()).bind_lvalue(),
                     ({ ((*k.borrow()) as usize) }),
-                )
-                .bind_lvalue())
+                ))
                 .as_pointer())
                 .bind_lvalue(),
                 ({ ((*k.borrow()) as usize) }),
-            )
-            .bind_lvalue())
+            ))
             .as_pointer()
         }) {
             (__tmp_153, __tmp_154) => __tmp_154.with_mut(|__tmp_154| {
@@ -2333,8 +2318,7 @@ pub fn test_stable_containers_58() {
         (((CxxVector::element(
             (buf.as_pointer()).bind_lvalue(),
             ({ ((*k.borrow()) as usize) })
-        )
-        .bind_lvalue())
+        ))
         .as_pointer()
         .read()) as u32),
         { (*a.borrow())[((*k.borrow()) as usize)] },
@@ -2342,19 +2326,16 @@ pub fn test_stable_containers_58() {
         ((CxxVector::element(
             (field_ptr!(owner.as_pointer(), counts)).bind_lvalue(),
             ({ ((*k.borrow()) as usize) })
-        )
-        .bind_lvalue())
+        ))
         .as_pointer()
         .read()),
-        ((CxxVector::element(((vr).clone()).bind_lvalue(), ({ ((*k.borrow()) as usize) }))
-            .bind_lvalue())
-        .as_pointer()
-        .read()),
+        ((CxxVector::element(((vr).clone()).bind_lvalue(), ({ ((*k.borrow()) as usize) })))
+            .as_pointer()
+            .read()),
         (CxxVector::element(
             (ps.as_pointer()).bind_lvalue(),
             ({ ((*k.borrow()) as usize) })
-        )
-        .bind_lvalue())
+        ))
         .as_pointer()
         .with(|__s| __s.u),
         compound,
@@ -2379,21 +2360,12 @@ pub fn test_stable_containers_58() {
     let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    ({
-        (*m.borrow_mut())
-            .subscript((k.as_pointer()), || 0_u32)
-            .bind_lvalue()
-    })
-    .as_pointer()
-    .write(10_u32);
+    ({ (*m.borrow_mut()).subscript((k.as_pointer()), || 0_u32) })
+        .as_pointer()
+        .write(10_u32);
     let mut mapped_value: u32 = ({
         match ({ 1_u32 }, {
-            ({
-                (*m.borrow_mut())
-                    .subscript((k.as_pointer()), || 0_u32)
-                    .bind_lvalue()
-            })
-            .as_pointer()
+            ({ (*m.borrow_mut()).subscript((k.as_pointer()), || 0_u32) }).as_pointer()
         }) {
             (__tmp_157, __tmp_158) => __tmp_158.with_mut(|__tmp_158| {
                 (*__tmp_158) = (*__tmp_158).wrapping_add(__tmp_157);

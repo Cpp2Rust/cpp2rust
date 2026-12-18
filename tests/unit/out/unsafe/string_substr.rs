@@ -311,9 +311,8 @@ unsafe fn main_0() -> i32 {
     let mut index: usize = 0_usize;
     {
         (out) = (match (
-            (((CxxVector::element((&mut strings).bind_lvalue(), (index.postfix_inc()))
-                .bind_lvalue())
-            .as_ptr() as *mut Vec<libc::c_char>) as *const Vec<libc::c_char>),
+            (((CxxVector::element((&mut strings).bind_lvalue(), (index.postfix_inc()))).as_ptr()
+                as *mut Vec<libc::c_char>) as *const Vec<libc::c_char>),
         ) {
             (__tmp_11,) => {
                 let __range = (1_usize)

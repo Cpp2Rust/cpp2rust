@@ -46,8 +46,8 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
         let mut i: u32 = 0_u32;
         'loop_: while ((i) < (len)) {
             'for_body: {
-                (*((CxxVector::element((&mut items).bind_lvalue(), (i as usize)).bind_lvalue())
-                    .as_ptr() as *mut u32)) = i;
+                (*((CxxVector::element((&mut items).bind_lvalue(), (i as usize))).as_ptr()
+                    as *mut u32)) = i;
             }
             i.prefix_inc();
         }

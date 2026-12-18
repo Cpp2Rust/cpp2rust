@@ -18,13 +18,9 @@ fn main_0() -> i32 {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     let __rhs = (*sentinel.borrow());
-    ({
-        (*m.borrow_mut())
-            .subscript((sentinel.as_pointer()), || 0_i32)
-            .bind_lvalue()
-    })
-    .as_pointer()
-    .write(__rhs);
+    ({ (*m.borrow_mut()).subscript((sentinel.as_pointer()), || 0_i32) })
+        .as_pointer()
+        .write(__rhs);
     object!(
         it,
         (BidirectionalIterator<(Value<i32>, Value<i32>)>),
@@ -80,13 +76,9 @@ fn main_0() -> i32 {
         'loop_: while ((*i.borrow()) < (*sentinel.borrow())) {
             'for_body: {
                 let __rhs = (*i.borrow());
-                ({
-                    (*m.borrow_mut())
-                        .subscript((i.as_pointer()), || 0_i32)
-                        .bind_lvalue()
-                })
-                .as_pointer()
-                .write(__rhs);
+                ({ (*m.borrow_mut()).subscript((i.as_pointer()), || 0_i32) })
+                    .as_pointer()
+                    .write(__rhs);
             }
             (*i.borrow_mut()).prefix_inc();
         }
@@ -96,13 +88,9 @@ fn main_0() -> i32 {
         'loop_: while ((*i.borrow()) <= N) {
             'for_body: {
                 let __rhs = (*i.borrow());
-                ({
-                    (*m.borrow_mut())
-                        .subscript((i.as_pointer()), || 0_i32)
-                        .bind_lvalue()
-                })
-                .as_pointer()
-                .write(__rhs);
+                ({ (*m.borrow_mut()).subscript((i.as_pointer()), || 0_i32) })
+                    .as_pointer()
+                    .write(__rhs);
             }
             (*i.borrow_mut()).prefix_inc();
         }
@@ -166,13 +154,9 @@ fn main_0() -> i32 {
     .as_pointer()
     .write(57005);
     assert!(
-        ((({
-            (*m.borrow_mut())
-                .subscript((sentinel.as_pointer()), || 0_i32)
-                .bind_lvalue()
-        })
-        .as_pointer()
-        .read())
+        ((({ (*m.borrow_mut()).subscript((sentinel.as_pointer()), || 0_i32) })
+            .as_pointer()
+            .read())
             == 57005)
     );
     assert!(((p.read()) == 57005));

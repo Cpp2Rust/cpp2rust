@@ -23,8 +23,7 @@ pub fn test_0() {
     });
     assert!(
         (((Indirection::indirection((it.as_pointer()).bind_lvalue_const())).as_pointer())
-            == ((CxxVector::element((dst.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
-                .as_pointer()))
+            == ((CxxVector::element((dst.as_pointer()).bind_lvalue(), (0_usize))).as_pointer()))
     );
     assert!(
         (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
@@ -54,8 +53,7 @@ pub fn test_1() {
     );
     assert!(
         (((Indirection::indirection((it.as_pointer()).bind_lvalue_const())).as_pointer())
-            == ((CxxVector::element((dst.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
-                .as_pointer()))
+            == ((CxxVector::element((dst.as_pointer()).bind_lvalue(), (0_usize))).as_pointer()))
     );
     PrefixIncrement::prefix_increment((it.as_pointer()).bind_lvalue());
     assert!(
@@ -94,19 +92,17 @@ pub fn test_2() {
     );
     assert!(
         (((Indirection::indirection((it_a.as_pointer()).bind_lvalue_const())).as_pointer())
-            == ((CxxVector::element((b.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
-                .as_pointer()))
+            == ((CxxVector::element((b.as_pointer()).bind_lvalue(), (0_usize))).as_pointer()))
     );
     assert!(
         (((Indirection::indirection((it_b.as_pointer()).bind_lvalue_const())).as_pointer())
-            == ((CxxVector::element((a.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
-                .as_pointer()))
+            == ((CxxVector::element((a.as_pointer()).bind_lvalue(), (0_usize))).as_pointer()))
     );
     (Indirection::indirection((it_a.as_pointer()).bind_lvalue_const()))
         .as_pointer()
         .write(10);
     assert!(
-        (((CxxVector::element((b.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
+        (((CxxVector::element((b.as_pointer()).bind_lvalue(), (0_usize)))
             .as_pointer()
             .read())
             == 10)

@@ -35,8 +35,7 @@ unsafe fn main_0() -> i32 {
     (*((CxxVector::element(
         ((get_1()).as_ptr() as *mut CxxVector<u8>).bind_lvalue(),
         (1_usize),
-    )
-    .bind_lvalue())
+    ))
     .as_ptr() as *mut u8)) = 4_u8;
     let mut v: Option<Box<CxxVector<u8>>> = Some(Box::from_raw(
         ({
@@ -58,15 +57,13 @@ unsafe fn main_0() -> i32 {
         .as_ptr() as *mut CxxVector<u8>)
             .bind_lvalue(),
         (2_usize),
-    )
-    .bind_lvalue())
+    ))
     .as_ptr() as *mut u8)) = 5_u8;
     assert!(
         (((*((CxxVector::element(
             ((get_1()).as_ptr() as *mut CxxVector<u8>).bind_lvalue(),
             (1_usize)
-        )
-        .bind_lvalue())
+        ))
         .as_ptr() as *mut u8)) as i32)
             == (4))
     );
@@ -80,8 +77,7 @@ unsafe fn main_0() -> i32 {
             .as_ptr() as *mut CxxVector<u8>)
                 .bind_lvalue(),
             (2_usize)
-        )
-        .bind_lvalue())
+        ))
         .as_ptr() as *mut u8)) as i32)
             == (5))
     );

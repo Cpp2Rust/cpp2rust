@@ -90,11 +90,9 @@ fn main_0() -> i32 {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     let a: Ptr<Mapped> = ({
-        (*distinct.borrow_mut())
-            .subscript((distinct_a.as_pointer()), || {
-                <Mapped>::default_constructed()
-            })
-            .bind_lvalue()
+        (*distinct.borrow_mut()).subscript((distinct_a.as_pointer()), || {
+            <Mapped>::default_constructed()
+        })
     })
     .as_pointer();
     field!(a, value).write(11);
@@ -117,11 +115,9 @@ fn main_0() -> i32 {
     .as_pointer());
     ok = { ((ok as i32) & ((default_constructions_0.with(|rc| *rc.borrow()) == 1) as i32)) != 0 };
     let b: Ptr<Mapped> = ({
-        (*distinct.borrow_mut())
-            .subscript((distinct_b.as_pointer()), || {
-                <Mapped>::default_constructed()
-            })
-            .bind_lvalue()
+        (*distinct.borrow_mut()).subscript((distinct_b.as_pointer()), || {
+            <Mapped>::default_constructed()
+        })
     })
     .as_pointer();
     field!(b, value).write(22);
@@ -335,11 +331,9 @@ fn main_0() -> i32 {
     });
     let mut before_equivalent: i32 = default_constructions_0.with(|rc| *rc.borrow());
     let first: Ptr<Mapped> = ({
-        (*equivalent.borrow_mut())
-            .subscript((equivalent_a.as_pointer()), || {
-                <Mapped>::default_constructed()
-            })
-            .bind_lvalue()
+        (*equivalent.borrow_mut()).subscript((equivalent_a.as_pointer()), || {
+            <Mapped>::default_constructed()
+        })
     })
     .as_pointer();
     field!(first, value).write(31);
@@ -366,11 +360,9 @@ fn main_0() -> i32 {
             != 0
     };
     let second: Ptr<Mapped> = ({
-        (*equivalent.borrow_mut())
-            .subscript((equivalent_b.as_pointer()), || {
-                <Mapped>::default_constructed()
-            })
-            .bind_lvalue()
+        (*equivalent.borrow_mut()).subscript((equivalent_b.as_pointer()), || {
+            <Mapped>::default_constructed()
+        })
     })
     .as_pointer();
     let mut reused: bool =
@@ -535,7 +527,6 @@ fn main_0() -> i32 {
     let later: Ptr<Mapped> = ({
         (*equivalent.borrow_mut())
             .subscript((later_key.as_pointer()), || <Mapped>::default_constructed())
-            .bind_lvalue()
     })
     .as_pointer();
     field!(later, value).write(41);
@@ -614,11 +605,9 @@ fn main_0() -> i32 {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     let matched: Ptr<Mapped> = ({
-        (*matching.borrow_mut())
-            .subscript((matching_a.as_pointer()), || {
-                <Mapped>::default_constructed()
-            })
-            .bind_lvalue()
+        (*matching.borrow_mut()).subscript((matching_a.as_pointer()), || {
+            <Mapped>::default_constructed()
+        })
     })
     .as_pointer();
     field!(matched, value).write(51);
@@ -645,11 +634,9 @@ fn main_0() -> i32 {
             != 0
     };
     let matched_again: Ptr<Mapped> = ({
-        (*matching.borrow_mut())
-            .subscript((matching_b.as_pointer()), || {
-                <Mapped>::default_constructed()
-            })
-            .bind_lvalue()
+        (*matching.borrow_mut()).subscript((matching_b.as_pointer()), || {
+            <Mapped>::default_constructed()
+        })
     })
     .as_pointer();
     ok = {
@@ -709,11 +696,9 @@ fn main_0() -> i32 {
             != 0
     };
     let other: Ptr<Mapped> = ({
-        (*matching.borrow_mut())
-            .subscript((matching_c.as_pointer()), || {
-                <Mapped>::default_constructed()
-            })
-            .bind_lvalue()
+        (*matching.borrow_mut()).subscript((matching_c.as_pointer()), || {
+            <Mapped>::default_constructed()
+        })
     })
     .as_pointer();
     field!(other, value).write(61);

@@ -53,8 +53,7 @@ fn main_0() -> i32 {
         (((CxxVector::element(
             (field_ptr!(arr.decay().offset(1), data)).bind_lvalue(),
             (0_usize)
-        )
-        .bind_lvalue())
+        ))
         .as_pointer()
         .read())
             == 42)

@@ -17,7 +17,6 @@ fn f1<
     a1: Ptr<T1>,
 ) -> LvalueRef<T2> {
     a0.subscript(a1, || <T2>::default_constructed())
-        .bind_lvalue()
 }
 
 fn f2<T1: ByteRepr, T2>(a0: Map<T1, (Value<T1>, Value<T2>)>) -> usize {
@@ -66,7 +65,6 @@ fn f8<
     a1: Ptr<T1>,
 ) -> LvalueRef<T2> {
     a0.subscript_move(a1, || <T2>::default_constructed())
-        .bind_lvalue()
 }
 
 fn f9<T1: ByteRepr, T2: ByteRepr>(

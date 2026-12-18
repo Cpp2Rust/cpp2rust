@@ -318,7 +318,7 @@ unsafe fn main_0() -> i32 {
     });
     CxxVector::push_back((&mut vec_).bind_lvalue(), (&mut a).bind_lvalue_const());
     assert!(
-        (((*((CxxVector::element((&mut vec_).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
+        (((*((CxxVector::element((&mut vec_).bind_lvalue(), (0_usize))).as_ptr()
             as *mut Counted))
             .v)
             == (1))
@@ -390,7 +390,7 @@ unsafe fn main_0() -> i32 {
         }
     });
     assert!(
-        ((((*((CxxVector::element((&mut range).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
+        ((((*((CxxVector::element((&mut range).bind_lvalue(), (0_usize))).as_ptr()
             as *mut Counted))
             .v)
             == (1))
@@ -413,17 +413,16 @@ unsafe fn main_0() -> i32 {
         (&mut self_src).bind_lvalue_const(),
     );
     assert!(
-        ((((*((CxxVector::element((&mut selfs).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
+        ((((*((CxxVector::element((&mut selfs).bind_lvalue(), (0_usize))).as_ptr()
             as *mut SelfPtr))
             .self_)
-            == (&mut (*((CxxVector::element((&mut selfs).bind_lvalue(), (0_usize)).bind_lvalue())
-                .as_ptr() as *mut SelfPtr)) as *mut SelfPtr))
-            && (((*((CxxVector::element((&mut selfs).bind_lvalue(), (1_usize)).bind_lvalue())
-                .as_ptr() as *mut SelfPtr))
+            == (&mut (*((CxxVector::element((&mut selfs).bind_lvalue(), (0_usize))).as_ptr()
+                as *mut SelfPtr)) as *mut SelfPtr))
+            && (((*((CxxVector::element((&mut selfs).bind_lvalue(), (1_usize))).as_ptr()
+                as *mut SelfPtr))
                 .self_)
-                == (&mut (*((CxxVector::element((&mut selfs).bind_lvalue(), (1_usize))
-                    .bind_lvalue())
-                .as_ptr() as *mut SelfPtr)) as *mut SelfPtr)))
+                == (&mut (*((CxxVector::element((&mut selfs).bind_lvalue(), (1_usize))).as_ptr()
+                    as *mut SelfPtr)) as *mut SelfPtr)))
     );
     object!(temps, (CxxVector<Counted>), |temps| {
         DefaultConstructible::default_constructor((temps))
@@ -437,7 +436,7 @@ unsafe fn main_0() -> i32 {
         )
     };
     assert!(
-        ((((*((CxxVector::element((&mut temps).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
+        ((((*((CxxVector::element((&mut temps).bind_lvalue(), (0_usize))).as_ptr()
             as *mut Counted))
             .v)
             == (30))

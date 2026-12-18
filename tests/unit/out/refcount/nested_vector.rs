@@ -29,11 +29,9 @@ fn main_0() -> i32 {
     );
     assert!(
         (((CxxVector::at(
-            ((CxxVector::back((v1.as_pointer()).bind_lvalue()).bind_lvalue()).as_pointer())
-                .bind_lvalue(),
+            ((CxxVector::back((v1.as_pointer()).bind_lvalue())).as_pointer()).bind_lvalue(),
             (0_usize)
-        )
-        .bind_lvalue())
+        ))
         .as_pointer()
         .read())
             == 1)

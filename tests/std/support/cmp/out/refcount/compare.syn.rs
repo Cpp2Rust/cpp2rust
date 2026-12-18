@@ -8,25 +8,25 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_0() {
     let less: Value<libcc2rs::PartialOrdering> = Rc::new(RefCell::new(
-        (*(libcc2rs::partial_ordering_less().bind_lvalue_const())
+        (*(libcc2rs::partial_ordering_less())
             .as_pointer()
             .upgrade()
             .deref()),
     ));
     let equivalent: Value<libcc2rs::PartialOrdering> = Rc::new(RefCell::new(
-        (*(libcc2rs::partial_ordering_equivalent().bind_lvalue_const())
+        (*(libcc2rs::partial_ordering_equivalent())
             .as_pointer()
             .upgrade()
             .deref()),
     ));
     let greater: Value<libcc2rs::PartialOrdering> = Rc::new(RefCell::new(
-        (*(libcc2rs::partial_ordering_greater().bind_lvalue_const())
+        (*(libcc2rs::partial_ordering_greater())
             .as_pointer()
             .upgrade()
             .deref()),
     ));
     let unordered: Value<libcc2rs::PartialOrdering> = Rc::new(RefCell::new(
-        (*(libcc2rs::partial_ordering_unordered().bind_lvalue_const())
+        (*(libcc2rs::partial_ordering_unordered())
             .as_pointer()
             .upgrade()
             .deref()),
@@ -69,7 +69,7 @@ pub fn test_1() {
         (libcc2rs::is_lt(
             (libcc2rs::PartialOrdering::from(
                 ({
-                    (*(libcc2rs::strong_ordering_less().bind_lvalue_const())
+                    (*(libcc2rs::strong_ordering_less())
                         .as_pointer()
                         .upgrade()
                         .deref())
@@ -81,7 +81,7 @@ pub fn test_1() {
         (libcc2rs::is_eq(
             (libcc2rs::PartialOrdering::from(
                 ({
-                    (*(libcc2rs::strong_ordering_equal().bind_lvalue_const())
+                    (*(libcc2rs::strong_ordering_equal())
                         .as_pointer()
                         .upgrade()
                         .deref())
@@ -93,7 +93,7 @@ pub fn test_1() {
         (libcc2rs::is_gt(
             (libcc2rs::PartialOrdering::from(
                 ({
-                    (*(libcc2rs::weak_ordering_greater().bind_lvalue_const())
+                    (*(libcc2rs::weak_ordering_greater())
                         .as_pointer()
                         .upgrade()
                         .deref())

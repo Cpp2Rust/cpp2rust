@@ -74,37 +74,19 @@ fn main_0() -> i32 {
     object!(b, Key::constructor_1(2));
     object!(c, Key::constructor_1(3));
     (match (a.as_pointer(),) {
-        (__tmp_0,) => {
-            ({
-                (*m.borrow_mut())
-                    .subscript((__tmp_0), || 0_i32)
-                    .bind_lvalue()
-            })
-        }
+        (__tmp_0,) => ({ (*m.borrow_mut()).subscript((__tmp_0), || 0_i32) }),
     })
     .as_pointer()
     .write(10);
     ok = { ((ok as i32) & ((copies_0.with(|rc| *rc.borrow()) == 1) as i32)) != 0 };
     (match (b.as_pointer(),) {
-        (__tmp_1,) => {
-            ({
-                (*m.borrow_mut())
-                    .subscript((__tmp_1), || 0_i32)
-                    .bind_lvalue()
-            })
-        }
+        (__tmp_1,) => ({ (*m.borrow_mut()).subscript((__tmp_1), || 0_i32) }),
     })
     .as_pointer()
     .write(20);
     ok = { ((ok as i32) & ((copies_0.with(|rc| *rc.borrow()) == 2) as i32)) != 0 };
     (match (a.as_pointer(),) {
-        (__tmp_2,) => {
-            ({
-                (*m.borrow_mut())
-                    .subscript((__tmp_2), || 0_i32)
-                    .bind_lvalue()
-            })
-        }
+        (__tmp_2,) => ({ (*m.borrow_mut()).subscript((__tmp_2), || 0_i32) }),
     })
     .as_pointer()
     .write(11);
@@ -158,13 +140,7 @@ fn main_0() -> i32 {
             ({ make_key_3(__tmp_5.as_pointer(), 4,) })
         ),)
         {
-            (__tmp_4,) => {
-                ({
-                    (*m.borrow_mut())
-                        .subscript_move((__tmp_4), || 0_i32)
-                        .bind_lvalue()
-                })
-            }
+            (__tmp_4,) => ({ (*m.borrow_mut()).subscript_move((__tmp_4), || 0_i32) }),
         })
         .as_pointer()
         .write(40)
@@ -176,13 +152,7 @@ fn main_0() -> i32 {
             ({ make_key_3(__tmp_7.as_pointer(), 4,) })
         ),)
         {
-            (__tmp_6,) => {
-                ({
-                    (*m.borrow_mut())
-                        .subscript_move((__tmp_6), || 0_i32)
-                        .bind_lvalue()
-                })
-            }
+            (__tmp_6,) => ({ (*m.borrow_mut()).subscript_move((__tmp_6), || 0_i32) }),
         })
         .as_pointer()
         .write(41)
@@ -194,24 +164,12 @@ fn main_0() -> i32 {
             != 0
     };
     (match (c.as_pointer(),) {
-        (__tmp_8,) => {
-            ({
-                (*m.borrow_mut())
-                    .subscript_move((__tmp_8), || 0_i32)
-                    .bind_lvalue()
-            })
-        }
+        (__tmp_8,) => ({ (*m.borrow_mut()).subscript_move((__tmp_8), || 0_i32) }),
     })
     .as_pointer()
     .write(30);
     (match (c.as_pointer(),) {
-        (__tmp_9,) => {
-            ({
-                (*m.borrow_mut())
-                    .subscript_move((__tmp_9), || 0_i32)
-                    .bind_lvalue()
-            })
-        }
+        (__tmp_9,) => ({ (*m.borrow_mut()).subscript_move((__tmp_9), || 0_i32) }),
     })
     .as_pointer()
     .write(31);
@@ -243,13 +201,7 @@ fn main_0() -> i32 {
             .bind_lvalue_const())
             .as_pointer(),)
             {
-                (__tmp_10,) => {
-                    ({
-                        (*m.borrow_mut())
-                            .subscript((__tmp_10), || 0_i32)
-                            .bind_lvalue()
-                    })
-                }
+                (__tmp_10,) => ({ (*m.borrow_mut()).subscript((__tmp_10), || 0_i32) }),
             })
             .as_pointer()
             .with_mut(|__v| *__v = *__v + 1)
@@ -259,13 +211,7 @@ fn main_0() -> i32 {
         ((ok as i32)
             & (((copies_0.with(|rc| *rc.borrow()) == 2)
                 && (((match (a.as_pointer(),) {
-                    (__tmp_12,) => {
-                        ({
-                            (*m.borrow_mut())
-                                .subscript((__tmp_12), || 0_i32)
-                                .bind_lvalue()
-                        })
-                    }
+                    (__tmp_12,) => ({ (*m.borrow_mut()).subscript((__tmp_12), || 0_i32) }),
                 })
                 .as_pointer()
                 .read())
@@ -298,13 +244,7 @@ fn main_0() -> i32 {
             Key::constructor_1(__tmp_15.as_pointer(), 0)
         ),)
         {
-            (__tmp_14,) => {
-                ({
-                    (*m.borrow_mut())
-                        .subscript_move((__tmp_14), || 0_i32)
-                        .bind_lvalue()
-                })
-            }
+            (__tmp_14,) => ({ (*m.borrow_mut()).subscript_move((__tmp_14), || 0_i32) }),
         })
         .as_pointer()
         .write(0)
@@ -345,13 +285,7 @@ fn main_0() -> i32 {
         ((ok as i32)
             & ((((*n.borrow()).len() == 5_usize)
                 && (((match (a.as_pointer(),) {
-                    (__tmp_17,) => {
-                        ({
-                            (*n.borrow_mut())
-                                .subscript((__tmp_17), || 0_i32)
-                                .bind_lvalue()
-                        })
-                    }
+                    (__tmp_17,) => ({ (*n.borrow_mut()).subscript((__tmp_17), || 0_i32) }),
                 })
                 .as_pointer()
                 .read())

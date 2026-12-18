@@ -44,7 +44,7 @@ pub fn test_0() {
             );
             let __b = libcc2rs::PartialOrdering::from(
                 ({
-                    (*(libcc2rs::strong_ordering_less().bind_lvalue_const())
+                    (*(libcc2rs::strong_ordering_less())
                         .as_pointer()
                         .upgrade()
                         .deref())
@@ -65,7 +65,7 @@ pub fn test_0() {
             );
             let __b = libcc2rs::PartialOrdering::from(
                 ({
-                    (*(libcc2rs::strong_ordering_greater().bind_lvalue_const())
+                    (*(libcc2rs::strong_ordering_greater())
                         .as_pointer()
                         .upgrade()
                         .deref())
@@ -86,7 +86,7 @@ pub fn test_0() {
             );
             let __b = libcc2rs::PartialOrdering::from(
                 ({
-                    (*(libcc2rs::strong_ordering_equal().bind_lvalue_const())
+                    (*(libcc2rs::strong_ordering_equal())
                         .as_pointer()
                         .upgrade()
                         .deref())
@@ -107,7 +107,7 @@ pub fn test_0() {
             );
             let __b = libcc2rs::PartialOrdering::from(
                 ({
-                    (*(libcc2rs::strong_ordering_less().bind_lvalue_const())
+                    (*(libcc2rs::strong_ordering_less())
                         .as_pointer()
                         .upgrade()
                         .deref())
@@ -189,7 +189,7 @@ pub fn test_1() {
             );
             let __b = libcc2rs::PartialOrdering::from(
                 ({
-                    (*(libcc2rs::weak_ordering_less().bind_lvalue_const())
+                    (*(libcc2rs::weak_ordering_less())
                         .as_pointer()
                         .upgrade()
                         .deref())
@@ -210,7 +210,7 @@ pub fn test_1() {
             );
             let __b = libcc2rs::PartialOrdering::from(
                 ({
-                    (*(libcc2rs::weak_ordering_greater().bind_lvalue_const())
+                    (*(libcc2rs::weak_ordering_greater())
                         .as_pointer()
                         .upgrade()
                         .deref())
@@ -231,7 +231,7 @@ pub fn test_1() {
             );
             let __b = libcc2rs::PartialOrdering::from(
                 ({
-                    (*(libcc2rs::weak_ordering_equivalent().bind_lvalue_const())
+                    (*(libcc2rs::weak_ordering_equivalent())
                         .as_pointer()
                         .upgrade()
                         .deref())
@@ -275,18 +275,18 @@ impl p4_user_three_way_elements_Version {
         let this = this.as_pointer();
         let o = o.as_pointer();
         if ({ this.with(|__s| __s.major) } < { o.with(|__s| __s.major) }) {
-            return (*(libcc2rs::strong_ordering_less().bind_lvalue_const())
+            return (*(libcc2rs::strong_ordering_less())
                 .as_pointer()
                 .upgrade()
                 .deref());
         }
         if ({ this.with(|__s| __s.major) } > { o.with(|__s| __s.major) }) {
-            return (*(libcc2rs::strong_ordering_greater().bind_lvalue_const())
+            return (*(libcc2rs::strong_ordering_greater())
                 .as_pointer()
                 .upgrade()
                 .deref());
         }
-        return (*(libcc2rs::strong_ordering_equal().bind_lvalue_const())
+        return (*(libcc2rs::strong_ordering_equal())
             .as_pointer()
             .upgrade()
             .deref());
@@ -408,7 +408,7 @@ pub fn test_2() {
             );
             let __b = libcc2rs::PartialOrdering::from(
                 ({
-                    (*(libcc2rs::strong_ordering_less().bind_lvalue_const())
+                    (*(libcc2rs::strong_ordering_less())
                         .as_pointer()
                         .upgrade()
                         .deref())
@@ -467,7 +467,7 @@ pub fn test_3() {
             );
             let __b = libcc2rs::PartialOrdering::from(
                 ({
-                    (*(libcc2rs::partial_ordering_unordered().bind_lvalue_const())
+                    (*(libcc2rs::partial_ordering_unordered())
                         .as_pointer()
                         .upgrade()
                         .deref())
@@ -571,7 +571,7 @@ pub fn test_4() {
             );
             let __b = libcc2rs::PartialOrdering::from(
                 ({
-                    (*(libcc2rs::strong_ordering_less().bind_lvalue_const())
+                    (*(libcc2rs::strong_ordering_less())
                         .as_pointer()
                         .upgrade()
                         .deref())

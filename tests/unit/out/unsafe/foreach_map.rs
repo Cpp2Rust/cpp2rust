@@ -23,8 +23,7 @@ unsafe fn main_0() -> i32 {
         let mut k: i32 = 100;
         'loop_: while ((i) < (100)) {
             'for_body: {
-                (*(((m).subscript(&(i), || 0_f64).bind_lvalue()).as_ptr() as *mut f64)) =
-                    ((k as f64) / (2_f64));
+                (*(((m).subscript(&(i), || 0_f64)).as_ptr() as *mut f64)) = ((k as f64) / (2_f64));
             }
             {
                 i.prefix_inc();

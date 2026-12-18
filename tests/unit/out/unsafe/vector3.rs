@@ -19,40 +19,32 @@ unsafe fn main_0() -> i32 {
     });
     CxxVector::resize((&mut v).bind_lvalue(), (2_usize));
     CxxVector::resize(
-        ((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
-            as *mut CxxVector<i32>)
+        ((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr() as *mut CxxVector<i32>)
             .bind_lvalue(),
         (2_usize),
     );
     CxxVector::resize(
-        ((CxxVector::element((&mut v).bind_lvalue(), (1_usize)).bind_lvalue()).as_ptr()
-            as *mut CxxVector<i32>)
+        ((CxxVector::element((&mut v).bind_lvalue(), (1_usize))).as_ptr() as *mut CxxVector<i32>)
             .bind_lvalue(),
         (1_usize),
     );
     (*((CxxVector::element(
-        ((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
-            as *mut CxxVector<i32>)
+        ((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr() as *mut CxxVector<i32>)
             .bind_lvalue(),
         (0_usize),
-    )
-    .bind_lvalue())
+    ))
     .as_ptr() as *mut i32)) = 1;
     (*((CxxVector::element(
-        ((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
-            as *mut CxxVector<i32>)
+        ((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr() as *mut CxxVector<i32>)
             .bind_lvalue(),
         (1_usize),
-    )
-    .bind_lvalue())
+    ))
     .as_ptr() as *mut i32)) = 5;
     (*((CxxVector::element(
-        ((CxxVector::element((&mut v).bind_lvalue(), (1_usize)).bind_lvalue()).as_ptr()
-            as *mut CxxVector<i32>)
+        ((CxxVector::element((&mut v).bind_lvalue(), (1_usize))).as_ptr() as *mut CxxVector<i32>)
             .bind_lvalue(),
         (0_usize),
-    )
-    .bind_lvalue())
+    ))
     .as_ptr() as *mut i32)) = 6;
     {
         object!(

@@ -221,15 +221,16 @@ pub unsafe fn test_0() {
         }
     );
     assert!(
-        (((((*((CxxVector::element((&mut tickets).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
+        (((((*((CxxVector::element((&mut tickets).bind_lvalue(), (0_usize))).as_ptr()
             as *mut table28_equal_operator_Ticket))
-            .number) == (4))
-            && (((*((CxxVector::element((&mut tickets).bind_lvalue(), (1_usize)).bind_lvalue())
-                .as_ptr() as *mut table28_equal_operator_Ticket))
+            .number)
+            == (4))
+            && (((*((CxxVector::element((&mut tickets).bind_lvalue(), (1_usize))).as_ptr()
+                as *mut table28_equal_operator_Ticket))
                 .number)
                 == (7)))
-            && (((*((CxxVector::element((&mut tickets).bind_lvalue(), (2_usize)).bind_lvalue())
-                .as_ptr() as *mut table28_equal_operator_Ticket))
+            && (((*((CxxVector::element((&mut tickets).bind_lvalue(), (2_usize))).as_ptr()
+                as *mut table28_equal_operator_Ticket))
                 .number)
                 == (9)))
     );
@@ -797,29 +798,32 @@ pub unsafe fn test_3() {
         }
     };
     assert!(
-        ((((*((CxxVector::element((&mut versions).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
+        ((((*((CxxVector::element((&mut versions).bind_lvalue(), (0_usize))).as_ptr()
             as *mut table29_member_operator_Version))
-            .major) == (1))
-            && (((*((CxxVector::element((&mut versions).bind_lvalue(), (0_usize)).bind_lvalue())
-                .as_ptr() as *mut table29_member_operator_Version))
+            .major)
+            == (1))
+            && (((*((CxxVector::element((&mut versions).bind_lvalue(), (0_usize))).as_ptr()
+                as *mut table29_member_operator_Version))
                 .minor)
                 == (9)))
     );
     assert!(
-        ((((*((CxxVector::element((&mut versions).bind_lvalue(), (1_usize)).bind_lvalue()).as_ptr()
+        ((((*((CxxVector::element((&mut versions).bind_lvalue(), (1_usize))).as_ptr()
             as *mut table29_member_operator_Version))
-            .major) == (2))
-            && (((*((CxxVector::element((&mut versions).bind_lvalue(), (1_usize)).bind_lvalue())
-                .as_ptr() as *mut table29_member_operator_Version))
+            .major)
+            == (2))
+            && (((*((CxxVector::element((&mut versions).bind_lvalue(), (1_usize))).as_ptr()
+                as *mut table29_member_operator_Version))
                 .minor)
                 == (0)))
     );
     assert!(
-        ((((*((CxxVector::element((&mut versions).bind_lvalue(), (2_usize)).bind_lvalue()).as_ptr()
+        ((((*((CxxVector::element((&mut versions).bind_lvalue(), (2_usize))).as_ptr()
             as *mut table29_member_operator_Version))
-            .major) == (2))
-            && (((*((CxxVector::element((&mut versions).bind_lvalue(), (2_usize)).bind_lvalue())
-                .as_ptr() as *mut table29_member_operator_Version))
+            .major)
+            == (2))
+            && (((*((CxxVector::element((&mut versions).bind_lvalue(), (2_usize))).as_ptr()
+                as *mut table29_member_operator_Version))
                 .minor)
                 == (1)))
     );
@@ -886,18 +890,9 @@ pub unsafe fn test_3() {
     let _dtor_downloads = std::mem::DropGuard::new(&raw mut downloads, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    (*(((downloads)
-        .subscript(&(new_version), || 0_i32)
-        .bind_lvalue())
-    .as_ptr() as *mut i32)) = 7;
-    (*(((downloads)
-        .subscript(&(old_version), || 0_i32)
-        .bind_lvalue())
-    .as_ptr() as *mut i32)) = 3;
-    (*(((downloads)
-        .subscript(&(new_version), || 0_i32)
-        .bind_lvalue())
-    .as_ptr() as *mut i32)) += 1;
+    (*(((downloads).subscript(&(new_version), || 0_i32)).as_ptr() as *mut i32)) = 7;
+    (*(((downloads).subscript(&(old_version), || 0_i32)).as_ptr() as *mut i32)) = 3;
+    (*(((downloads).subscript(&(new_version), || 0_i32)).as_ptr() as *mut i32)) += 1;
     assert!((((downloads).len()) == (2_usize)));
     {
         temporary!(__tmp_41: BidirectionalIterator<(table29_member_operator_Version, i32)> = ZeroInitialization::zero_init());
@@ -914,13 +909,7 @@ pub unsafe fn test_3() {
                 == (3))
         )
     };
-    assert!(
-        ((*(((downloads)
-            .subscript(&(new_version), || 0_i32)
-            .bind_lvalue())
-        .as_ptr() as *mut i32))
-            == (8))
-    );
+    assert!(((*(((downloads).subscript(&(new_version), || 0_i32)).as_ptr() as *mut i32)) == (8)));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -1425,9 +1414,24 @@ pub unsafe fn test_6() {
             }
         }
     };
-    assert!((( ( ( * ((CxxVector::element((& mut priorities ).bind_lvalue(), (0_usize )).bind_lvalue() ).as_ptr() as *mut table29_result_convertible_to_bool_Priority ) ) . level ) == ( 1 ) ) ));
-    assert!((( ( ( * ((CxxVector::element((& mut priorities ).bind_lvalue(), (1_usize )).bind_lvalue() ).as_ptr() as *mut table29_result_convertible_to_bool_Priority ) ) . level ) == ( 3 ) ) ));
-    assert!((( ( ( * ((CxxVector::element((& mut priorities ).bind_lvalue(), (2_usize )).bind_lvalue() ).as_ptr() as *mut table29_result_convertible_to_bool_Priority ) ) . level ) == ( 5 ) ) ));
+    assert!(
+        (((*((CxxVector::element((&mut priorities).bind_lvalue(), (0_usize))).as_ptr()
+            as *mut table29_result_convertible_to_bool_Priority))
+            .level)
+            == (1))
+    );
+    assert!(
+        (((*((CxxVector::element((&mut priorities).bind_lvalue(), (1_usize))).as_ptr()
+            as *mut table29_result_convertible_to_bool_Priority))
+            .level)
+            == (3))
+    );
+    assert!(
+        (((*((CxxVector::element((&mut priorities).bind_lvalue(), (2_usize))).as_ptr()
+            as *mut table29_result_convertible_to_bool_Priority))
+            .level)
+            == (5))
+    );
     {
         temporary!(__tmp_58: RandomAccessIterator<table29_result_convertible_to_bool_Priority> = ZeroInitialization::zero_init());
         temporary!(__tmp_59: RandomAccessIterator<table29_result_convertible_to_bool_Priority> = ZeroInitialization::zero_init());

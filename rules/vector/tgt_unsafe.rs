@@ -92,7 +92,7 @@ unsafe fn f65<T1, T2>(a0: LvalueRef<CxxVector<T1, T2>>) -> *mut T1 {
 }
 
 unsafe fn f66<T1, T2>(a0: LvalueRef<CxxVector<T1, T2>>, a1: usize) -> LvalueRef<T1> {
-    CxxVector::at(a0, a1).bind_lvalue()
+    CxxVector::at(a0, a1)
 }
 
 unsafe fn f67<
@@ -106,11 +106,11 @@ unsafe fn f67<
 }
 
 unsafe fn f68<T1, T2>(a0: LvalueRef<CxxVector<T1, T2>>) -> LvalueRef<T1> {
-    CxxVector::front(a0).bind_lvalue()
+    CxxVector::front(a0)
 }
 
 unsafe fn f69<T1, T2>(a0: LvalueRef<CxxVector<T1, T2>>) -> LvalueRef<T1> {
-    CxxVector::back(a0).bind_lvalue()
+    CxxVector::back(a0)
 }
 
 unsafe fn f70<T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> usize {
@@ -266,11 +266,11 @@ where
 }
 
 unsafe fn f98<T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>, a1: usize) -> LvalueRef<Const<T1>> {
-    CxxVector::at_const(a0, a1).bind_lvalue_const()
+    CxxVector::at_const(a0, a1)
 }
 
 unsafe fn f99<T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> LvalueRef<Const<T1>> {
-    CxxVector::back_const(a0).bind_lvalue_const()
+    CxxVector::back_const(a0)
 }
 
 unsafe fn f101<
@@ -380,7 +380,7 @@ unsafe fn f114<
     let mut __init: T1 = init;
     let __elem = CxxVector::emplace_back(a0, (RvalueRef::<T1>::bind(&raw mut __init),));
     Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
-    __elem.bind_lvalue()
+    __elem
 }
 
 unsafe fn f122<
@@ -425,7 +425,9 @@ unsafe fn f117(ret: *mut VectorBoolReference, a0: LvalueRef<Const<VectorBoolRefe
 }
 
 unsafe fn f118<T1>(ret: *mut VectorBoolReference, a0: LvalueRef<CxxVector<bool, T1>>, a1: usize) {
-    ret.write(VectorBoolReference::new(CxxVector::element(a0, a1)))
+    ret.write(VectorBoolReference::new(
+        CxxVector::element(a0, a1).as_ptr(),
+    ))
 }
 
 unsafe fn f119(a0: LvalueRef<VectorBoolReference>, a1: bool) -> LvalueRef<VectorBoolReference> {
@@ -447,15 +449,15 @@ unsafe fn f121(
 }
 
 unsafe fn f123<T1, T2>(a0: LvalueRef<CxxVector<T1, T2>>, a1: usize) -> LvalueRef<T1> {
-    CxxVector::element(a0, a1).bind_lvalue()
+    CxxVector::element(a0, a1)
 }
 
 unsafe fn f124<T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>, a1: usize) -> LvalueRef<Const<T1>> {
-    CxxVector::element_const(a0, a1).bind_lvalue_const()
+    CxxVector::element_const(a0, a1)
 }
 
 unsafe fn f125<T1>(a0: LvalueRef<Const<CxxVector<bool, T1>>>, a1: usize) -> bool {
-    *CxxVector::element_const(a0, a1)
+    *CxxVector::element_const(a0, a1).as_const_ptr()
 }
 
 unsafe fn f126<T1: Cpp17EqualityComparable, T2: ZeroInitialization + ByteRepr>(
@@ -652,7 +654,7 @@ unsafe fn f145<T1, T2>(
 }
 
 unsafe fn f146<T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> LvalueRef<Const<T1>> {
-    CxxVector::front_const(a0).bind_lvalue_const()
+    CxxVector::front_const(a0)
 }
 
 unsafe fn f147<T1, T2: AllocatorTraits<SizeType = usize>>(

@@ -26,20 +26,18 @@ fn main_0() -> i32 {
             (VectorBoolReference::operator_bool(
                 (temporary!(
                     __tmp_0,
-                    (__tmp_0.as_pointer()).write(VectorBoolReference::new(CxxVector::element(
-                        (v.as_pointer()).bind_lvalue(),
-                        (0_usize)
-                    )))
+                    (__tmp_0.as_pointer()).write(VectorBoolReference::new(
+                        CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).as_pointer(),
+                    ))
                 ))
                 .bind_lvalue_const()
             ))
         )
     };
     object!(r, (VectorBoolReference), |r| (r.clone()).write(
-        VectorBoolReference::new(CxxVector::element(
-            (v.as_pointer()).bind_lvalue(),
-            (0_usize)
-        ))
+        VectorBoolReference::new(
+            CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).as_pointer(),
+        )
     ));
     object!(copy, (VectorBoolReference), |copy| {
         CopyConstructible::copy_constructor((copy.clone()), (r.as_pointer()).bind_lvalue_const())

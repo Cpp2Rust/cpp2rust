@@ -1258,10 +1258,9 @@ pub fn test_50() {
         };
         assert!(
             ((({ count_4() }) == 1)
-                && ((CxxVector::element((values.as_pointer()).bind_lvalue(), (0_usize))
-                    .bind_lvalue())
-                .as_pointer()
-                .with(|__s| __s.id)
+                && ((CxxVector::element((values.as_pointer()).bind_lvalue(), (0_usize)))
+                    .as_pointer()
+                    .with(|__s| __s.id)
                     == 3))
         );
         object!(numbers, (CxxVector<i32>), |numbers| {
@@ -1272,7 +1271,7 @@ pub fn test_50() {
             ((Rc::new(RefCell::new(5))).as_pointer()).bind_rvalue(),
         );
         assert!(
-            (((CxxVector::element((numbers.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
+            (((CxxVector::element((numbers.as_pointer()).bind_lvalue(), (0_usize)))
                 .as_pointer()
                 .read())
                 == 5)

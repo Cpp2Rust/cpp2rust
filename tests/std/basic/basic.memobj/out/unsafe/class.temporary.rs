@@ -1173,16 +1173,17 @@ pub unsafe fn test_50() {
         };
         assert!(
             (((count_4()) == (1))
-                && (((*((CxxVector::element((&mut values).bind_lvalue(), (0_usize)).bind_lvalue())
-                    .as_ptr() as *mut Tracked))
-                    .id) == (3)))
+                && (((*((CxxVector::element((&mut values).bind_lvalue(), (0_usize))).as_ptr()
+                    as *mut Tracked))
+                    .id)
+                    == (3)))
         );
         object!(numbers, (CxxVector<i32>), |numbers| {
             DefaultConstructible::default_constructor((numbers))
         });
         CxxVector::push_back_rvalue((&mut numbers).bind_lvalue(), (&mut (5)).bind_rvalue());
         assert!(
-            ((*((CxxVector::element((&mut numbers).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
+            ((*((CxxVector::element((&mut numbers).bind_lvalue(), (0_usize))).as_ptr()
                 as *mut i32))
                 == (5))
         );

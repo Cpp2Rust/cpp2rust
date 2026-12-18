@@ -48,10 +48,9 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
         let mut i: u32 = 0_u32;
         'loop_: while (i < len) {
             'for_body: {
-                (CxxVector::element((items.as_pointer()).bind_lvalue(), (i as usize))
-                    .bind_lvalue())
-                .as_pointer()
-                .write(i);
+                (CxxVector::element((items.as_pointer()).bind_lvalue(), (i as usize)))
+                    .as_pointer()
+                    .write(i);
             }
             i.prefix_inc();
         }

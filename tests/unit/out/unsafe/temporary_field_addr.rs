@@ -123,8 +123,7 @@ unsafe fn main_0() -> i32 {
             .values)
                 .bind_lvalue(),
             (((calls) - (2)) as usize),
-        )
-        .bind_lvalue())
+        ))
         .as_ptr() as *mut i32))
     };
     let mut length: usize = {

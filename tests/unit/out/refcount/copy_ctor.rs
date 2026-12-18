@@ -346,7 +346,7 @@ fn main_0() -> i32 {
         (a.as_pointer()).bind_lvalue_const(),
     );
     assert!(
-        ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
+        ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)))
             .as_pointer()
             .with(|__s| __s.v)
             == 1)
@@ -428,7 +428,7 @@ fn main_0() -> i32 {
         }
     });
     assert!(
-        (((CxxVector::element((range.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
+        (((CxxVector::element((range.as_pointer()).bind_lvalue(), (0_usize)))
             .as_pointer()
             .with(|__s| __s.v)
             == 1)
@@ -452,19 +452,17 @@ fn main_0() -> i32 {
     );
     assert!(
         (({
-            (CxxVector::element((selfs.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
+            (CxxVector::element((selfs.as_pointer()).bind_lvalue(), (0_usize)))
                 .as_pointer()
                 .with(|__s| __s.self_.clone())
         } == {
-            ((CxxVector::element((selfs.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
-                .as_pointer())
+            ((CxxVector::element((selfs.as_pointer()).bind_lvalue(), (0_usize))).as_pointer())
         }) && ({
-            (CxxVector::element((selfs.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
+            (CxxVector::element((selfs.as_pointer()).bind_lvalue(), (1_usize)))
                 .as_pointer()
                 .with(|__s| __s.self_.clone())
         } == {
-            ((CxxVector::element((selfs.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
-                .as_pointer())
+            ((CxxVector::element((selfs.as_pointer()).bind_lvalue(), (1_usize))).as_pointer())
         }))
     );
     object!(temps, (CxxVector<Counted>), |temps| {
@@ -479,7 +477,7 @@ fn main_0() -> i32 {
         )
     };
     assert!(
-        (((CxxVector::element((temps.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
+        (((CxxVector::element((temps.as_pointer()).bind_lvalue(), (0_usize)))
             .as_pointer()
             .with(|__s| __s.v)
             == 30)

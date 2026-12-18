@@ -115,7 +115,6 @@ thread_local!(
         ({
             (*global_map_6.with(Value::clone).borrow_mut())
                 .subscript((global_key_7.with(|v| v.as_pointer())), || 0_i32)
-                .bind_lvalue()
         })
         .as_pointer()
         .write(10);
@@ -235,12 +234,10 @@ fn main_0() -> i32 {
                                                                     let __rhs =
                                                                         (10 + (*k.borrow()));
                                                                     ({
-                                                                        (*m.borrow_mut())
-                                                                            .subscript(
-                                                                                (k.as_pointer()),
-                                                                                || 0_i32,
-                                                                            )
-                                                                            .bind_lvalue()
+                                                                        (*m.borrow_mut()).subscript(
+                                                                            (k.as_pointer()),
+                                                                            || 0_i32,
+                                                                        )
                                                                     })
                                                                     .as_pointer()
                                                                     .write(__rhs);

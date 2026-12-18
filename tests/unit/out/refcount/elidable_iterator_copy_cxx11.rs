@@ -143,11 +143,11 @@ fn main_0() -> i32 {
         }
     };
     assert!(
-        ((((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
+        ((((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)))
             .as_pointer()
             .read())
             == 4)
-            && (((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
+            && (((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)))
                 .as_pointer()
                 .read())
                 == 7))

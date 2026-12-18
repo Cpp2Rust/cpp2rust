@@ -20,7 +20,7 @@ unsafe fn main_0() -> i32 {
     let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    (*(((m).subscript(&(sentinel), || 0_i32).bind_lvalue()).as_ptr() as *mut i32)) = sentinel;
+    (*(((m).subscript(&(sentinel), || 0_i32)).as_ptr() as *mut i32)) = sentinel;
     object!(it, (BidirectionalIterator<(i32, i32)>), |it| (it)
         .write((m).find(&(sentinel))));
     let mut p: *mut i32 =
@@ -46,7 +46,7 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (sentinel)) {
             'for_body: {
-                (*(((m).subscript(&(i), || 0_i32).bind_lvalue()).as_ptr() as *mut i32)) = i;
+                (*(((m).subscript(&(i), || 0_i32)).as_ptr() as *mut i32)) = i;
             }
             i.prefix_inc();
         }
@@ -55,7 +55,7 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = ((sentinel) + (1));
         'loop_: while ((i) <= (N)) {
             'for_body: {
-                (*(((m).subscript(&(i), || 0_i32).bind_lvalue()).as_ptr() as *mut i32)) = i;
+                (*(((m).subscript(&(i), || 0_i32)).as_ptr() as *mut i32)) = i;
             }
             i.prefix_inc();
         }
@@ -88,9 +88,7 @@ unsafe fn main_0() -> i32 {
         .1)
         .bind_lvalue_const())
     .as_ptr() as *mut i32)) = 57005;
-    assert!(
-        ((*(((m).subscript(&(sentinel), || 0_i32).bind_lvalue()).as_ptr() as *mut i32)) == (57005))
-    );
+    assert!(((*(((m).subscript(&(sentinel), || 0_i32)).as_ptr() as *mut i32)) == (57005)));
     assert!(((*p) == (57005)));
     assert!((((m).len()) == ((((N) + (1)) as u32) as usize)));
     let mut prev: i32 = -1_i32;

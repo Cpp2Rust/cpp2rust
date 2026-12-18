@@ -98,12 +98,10 @@ pub unsafe fn size_t_in_rules_3() {
     let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    (*(((m).subscript_move((&mut (1_u64)), || 0_u64).bind_lvalue()).as_ptr() as *mut u64)) = 2_u64;
+    (*(((m).subscript_move((&mut (1_u64)), || 0_u64)).as_ptr() as *mut u64)) = 2_u64;
     let mut key: usize = 3_usize;
-    (*(((m)
-        .subscript_move(((&mut key as *mut usize).cast::<u64>()), || 0_u64)
-        .bind_lvalue())
-    .as_ptr() as *mut u64)) = 4_u64;
+    (*(((m).subscript_move(((&mut key as *mut usize).cast::<u64>()), || 0_u64)).as_ptr()
+        as *mut u64)) = 4_u64;
     {
         temporary!(__tmp_3: BidirectionalIterator<(u64, u64)> = ZeroInitialization::zero_init());
         temporary!(__tmp_4: BidirectionalIterator<(u64, u64)> = ZeroInitialization::zero_init());
@@ -301,7 +299,7 @@ pub unsafe fn size_t_in_rules_3() {
     });
     assert!(
         (((CxxVector::size((&mut v).bind_lvalue_const())) == (4_usize))
-            && ((*((CxxVector::element((&mut v2).bind_lvalue(), (1_usize)).bind_lvalue()).as_ptr()
+            && ((*((CxxVector::element((&mut v2).bind_lvalue(), (1_usize))).as_ptr()
                 as *mut u64))
                 == (2_u64)))
     );
@@ -317,7 +315,7 @@ pub unsafe fn size_t_in_rules_3() {
             (RvalueRef::<u64>::bind(&raw mut __init),),
         );
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
-        __elem.bind_lvalue()
+        __elem
     };
     {
         temporary!(__tmp_15: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
@@ -352,8 +350,7 @@ pub unsafe fn size_t_in_rules_3() {
         }
     };
     Swappable::swap(
-        ((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
-            as *mut u64)
+        ((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr() as *mut u64)
             .bind_lvalue(),
         ((&mut k as *mut usize).cast::<u64>()).bind_lvalue(),
     );
@@ -362,9 +359,8 @@ pub unsafe fn size_t_in_rules_3() {
         ((*{
             temporary!(__tmp_17 = (k as u64));
             (({
-                let __a: *const _ = ((CxxVector::element((&mut v).bind_lvalue(), (1_usize))
-                    .bind_lvalue())
-                .as_ptr() as *mut u64);
+                let __a: *const _ =
+                    ((CxxVector::element((&mut v).bind_lvalue(), (1_usize))).as_ptr() as *mut u64);
                 let __b: *const _ = (&mut __tmp_17);
                 if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                     __b.bind_lvalue_const()
@@ -376,12 +372,11 @@ pub unsafe fn size_t_in_rules_3() {
         }) as usize)
     };
     let elem: *mut usize =
-        &mut *(&raw mut (*((CxxVector::element((&mut v).bind_lvalue(), (2_usize)).bind_lvalue())
-            .as_ptr() as *mut u64)))
+        &mut *(&raw mut (*((CxxVector::element((&mut v).bind_lvalue(), (2_usize))).as_ptr()
+            as *mut u64)))
             .cast::<usize>();
     (*elem) = k;
-    k = ((*((CxxVector::back((&mut v).bind_lvalue()).bind_lvalue()).as_ptr() as *mut u64))
-        as usize);
+    k = ((*((CxxVector::back((&mut v).bind_lvalue())).as_ptr() as *mut u64)) as usize);
     (m2).emplace(((k as u64), (k as u64)));
     {
         temporary!(__tmp_18: BidirectionalIterator<(u64, u64)> = ZeroInitialization::zero_init());
@@ -397,9 +392,9 @@ pub unsafe fn size_t_in_rules_3() {
                 == (k))
         )
     };
-    (*(((m2).subscript(&(k as u64), || 0_u64).bind_lvalue()).as_ptr() as *mut u64)) = (big as u64);
-    let mv: *mut usize = &mut *(&raw mut (*(((m2).subscript(&(k as u64), || 0_u64).bind_lvalue())
-        .as_ptr() as *mut u64)))
+    (*(((m2).subscript(&(k as u64), || 0_u64)).as_ptr() as *mut u64)) = (big as u64);
+    let mv: *mut usize = &mut *(&raw mut (*(((m2).subscript(&(k as u64), || 0_u64)).as_ptr()
+        as *mut u64)))
         .cast::<usize>();
     (*mv) = 1_usize;
     ar3[(0_usize)] = (k as u64);

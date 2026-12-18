@@ -71,28 +71,32 @@ pub unsafe fn test_0() {
         )
     };
     assert!(
-        (((((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
+        (((((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr()
             as *mut p2_push_back_nothrow_move_Element))
             .value)
             == (1))
-            && (((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
+            && (((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr()
                 as *mut p2_push_back_nothrow_move_Element))
-                .moves) == (2)))
-            && (((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
+                .moves)
+                == (2)))
+            && (((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr()
                 as *mut p2_push_back_nothrow_move_Element))
-                .copies) == (0)))
+                .copies)
+                == (0)))
     );
     assert!(
-        (((((*((CxxVector::element((&mut v).bind_lvalue(), (1_usize)).bind_lvalue()).as_ptr()
+        (((((*((CxxVector::element((&mut v).bind_lvalue(), (1_usize))).as_ptr()
             as *mut p2_push_back_nothrow_move_Element))
             .value)
             == (2))
-            && (((*((CxxVector::element((&mut v).bind_lvalue(), (1_usize)).bind_lvalue()).as_ptr()
+            && (((*((CxxVector::element((&mut v).bind_lvalue(), (1_usize))).as_ptr()
                 as *mut p2_push_back_nothrow_move_Element))
-                .moves) == (1)))
-            && (((*((CxxVector::element((&mut v).bind_lvalue(), (1_usize)).bind_lvalue()).as_ptr()
+                .moves)
+                == (1)))
+            && (((*((CxxVector::element((&mut v).bind_lvalue(), (1_usize))).as_ptr()
                 as *mut p2_push_back_nothrow_move_Element))
-                .copies) == (0)))
+                .copies)
+                == (0)))
     );
 }
 #[repr(C)]
@@ -159,28 +163,32 @@ pub unsafe fn test_1() {
         )
     };
     assert!(
-        (((((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
+        (((((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr()
             as *mut p2_push_back_throwing_move_copyable_Element))
             .value)
             == (1))
-            && (((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
+            && (((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr()
                 as *mut p2_push_back_throwing_move_copyable_Element))
-                .moves) == (1)))
-            && (((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
+                .moves)
+                == (1)))
+            && (((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr()
                 as *mut p2_push_back_throwing_move_copyable_Element))
-                .copies) == (1)))
+                .copies)
+                == (1)))
     );
     assert!(
-        (((((*((CxxVector::element((&mut v).bind_lvalue(), (1_usize)).bind_lvalue()).as_ptr()
+        (((((*((CxxVector::element((&mut v).bind_lvalue(), (1_usize))).as_ptr()
             as *mut p2_push_back_throwing_move_copyable_Element))
             .value)
             == (2))
-            && (((*((CxxVector::element((&mut v).bind_lvalue(), (1_usize)).bind_lvalue()).as_ptr()
+            && (((*((CxxVector::element((&mut v).bind_lvalue(), (1_usize))).as_ptr()
                 as *mut p2_push_back_throwing_move_copyable_Element))
-                .moves) == (1)))
-            && (((*((CxxVector::element((&mut v).bind_lvalue(), (1_usize)).bind_lvalue()).as_ptr()
+                .moves)
+                == (1)))
+            && (((*((CxxVector::element((&mut v).bind_lvalue(), (1_usize))).as_ptr()
                 as *mut p2_push_back_throwing_move_copyable_Element))
-                .copies) == (0)))
+                .copies)
+                == (0)))
     );
 }
 #[repr(C)]
@@ -234,22 +242,24 @@ pub unsafe fn test_2() {
         )
     };
     assert!(
-        ((((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
+        ((((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr()
             as *mut p2_push_back_throwing_move_not_copyable_Element))
             .value)
             == (1))
-            && (((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
+            && (((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr()
                 as *mut p2_push_back_throwing_move_not_copyable_Element))
-                .moves) == (2)))
+                .moves)
+                == (2)))
     );
     assert!(
-        ((((*((CxxVector::element((&mut v).bind_lvalue(), (1_usize)).bind_lvalue()).as_ptr()
+        ((((*((CxxVector::element((&mut v).bind_lvalue(), (1_usize))).as_ptr()
             as *mut p2_push_back_throwing_move_not_copyable_Element))
             .value)
             == (2))
-            && (((*((CxxVector::element((&mut v).bind_lvalue(), (1_usize)).bind_lvalue()).as_ptr()
+            && (((*((CxxVector::element((&mut v).bind_lvalue(), (1_usize))).as_ptr()
                 as *mut p2_push_back_throwing_move_not_copyable_Element))
-                .moves) == (1)))
+                .moves)
+                == (1)))
     );
 }
 #[repr(C)]
@@ -299,24 +309,22 @@ pub unsafe fn test_3() {
     CxxVector::push_back((&mut v).bind_lvalue(), (&mut inner).bind_lvalue_const());
     assert!(
         (((*((CxxVector::element(
-            ((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
+            ((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr()
                 as *mut CxxVector<p2_push_back_vector_of_vectors_Element>)
                 .bind_lvalue(),
             (0_usize)
-        )
-        .bind_lvalue())
+        ))
         .as_ptr() as *mut p2_push_back_vector_of_vectors_Element))
             .copies)
             == (1))
     );
     assert!(
         (((*((CxxVector::element(
-            ((CxxVector::element((&mut v).bind_lvalue(), (1_usize)).bind_lvalue()).as_ptr()
+            ((CxxVector::element((&mut v).bind_lvalue(), (1_usize))).as_ptr()
                 as *mut CxxVector<p2_push_back_vector_of_vectors_Element>)
                 .bind_lvalue(),
             (0_usize)
-        )
-        .bind_lvalue())
+        ))
         .as_ptr() as *mut p2_push_back_vector_of_vectors_Element))
             .copies)
             == (1))
@@ -456,15 +464,18 @@ pub unsafe fn test_6() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assignments_5)) == (2)));
     assert!(
         (((((CxxVector::size((&mut v).bind_lvalue_const())) == (3_usize))
-            && (((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
+            && (((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr()
                 as *mut p5_erase_range_counts_Element))
-                .value) == (0)))
-            && (((*((CxxVector::element((&mut v).bind_lvalue(), (1_usize)).bind_lvalue()).as_ptr()
+                .value)
+                == (0)))
+            && (((*((CxxVector::element((&mut v).bind_lvalue(), (1_usize))).as_ptr()
                 as *mut p5_erase_range_counts_Element))
-                .value) == (3)))
-            && (((*((CxxVector::element((&mut v).bind_lvalue(), (2_usize)).bind_lvalue()).as_ptr()
+                .value)
+                == (3)))
+            && (((*((CxxVector::element((&mut v).bind_lvalue(), (2_usize))).as_ptr()
                 as *mut p5_erase_range_counts_Element))
-                .value) == (4)))
+                .value)
+                == (4)))
     );
 }
 pub fn main() {

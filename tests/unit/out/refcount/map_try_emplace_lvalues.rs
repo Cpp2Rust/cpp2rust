@@ -1095,13 +1095,9 @@ fn main_0() -> i32 {
     let _dtor_changed = std::mem::DropGuard::new(changed.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    ({
-        (*changed.borrow_mut())
-            .subscript((key.as_pointer()), || 0_i32)
-            .bind_lvalue()
-    })
-    .as_pointer()
-    .write(10);
+    ({ (*changed.borrow_mut()).subscript((key.as_pointer()), || 0_i32) })
+        .as_pointer()
+        .write(10);
     let effects: Value<i32> = Rc::new(RefCell::new(0));
     let erased: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
@@ -1164,15 +1160,11 @@ fn main_0() -> i32 {
         Value<bool>,
     )> = Rc::new(RefCell::new(
         match ({
-            ({
-                (*changed.borrow_mut())
-                    .subscript((key.as_pointer()), || 0_i32)
-                    .bind_lvalue()
-            })
-            .as_pointer()
-            .with_mut(|__v| {
-                __v.prefix_inc();
-            });
+            ({ (*changed.borrow_mut()).subscript((key.as_pointer()), || 0_i32) })
+                .as_pointer()
+                .with_mut(|__v| {
+                    __v.prefix_inc();
+                });
             {
                 let __tmp_65 = effects.as_pointer();
                 __tmp_65.with_mut(|__v| {
@@ -1302,13 +1294,9 @@ fn main_0() -> i32 {
                         ) {
                             let k: Value<i32> =
                                 Rc::new(RefCell::new(((*__begin3.borrow()).read())));
-                            ({
-                                (*values.borrow_mut())
-                                    .subscript((k.as_pointer()), || 0_i32)
-                                    .bind_lvalue()
-                            })
-                            .as_pointer()
-                            .write(42);
+                            ({ (*values.borrow_mut()).subscript((k.as_pointer()), || 0_i32) })
+                                .as_pointer()
+                                .write(42);
                         }
                     }
                 }
@@ -1553,13 +1541,9 @@ fn main_0() -> i32 {
                     ) {
                         let k: Value<i32> = Rc::new(RefCell::new(((*__begin2.borrow()).read())));
                         assert!(
-                            ((({
-                                (*values.borrow_mut())
-                                    .subscript((k.as_pointer()), || 0_i32)
-                                    .bind_lvalue()
-                            })
-                            .as_pointer()
-                            .read())
+                            ((({ (*values.borrow_mut()).subscript((k.as_pointer()), || 0_i32) })
+                                .as_pointer()
+                                .read())
                                 == (if (hit != 0) {
                                     42
                                 } else {
@@ -1609,7 +1593,6 @@ fn main_0() -> i32 {
                                                     .subscript((k.as_pointer()), || {
                                                         <Item>::default_constructed()
                                                     })
-                                                    .bind_lvalue()
                                             })
                                             .as_pointer(),
                                             value
@@ -1952,13 +1935,9 @@ fn main_0() -> i32 {
                         ) {
                             let k: Value<i32> =
                                 Rc::new(RefCell::new(((*__begin3.borrow()).read())));
-                            ({
-                                (*values.borrow_mut())
-                                    .subscript((k.as_pointer()), || 0_i32)
-                                    .bind_lvalue()
-                            })
-                            .as_pointer()
-                            .write(42);
+                            ({ (*values.borrow_mut()).subscript((k.as_pointer()), || 0_i32) })
+                                .as_pointer()
+                                .write(42);
                         }
                     }
                 }
@@ -2234,7 +2213,6 @@ fn main_0() -> i32 {
                                             .subscript((key.as_pointer()), || {
                                                 <Held>::default_constructed()
                                             })
-                                            .bind_lvalue()
                                     })
                                     .as_pointer()
                                     .with(|__s| __s.ptr.clone())
@@ -2367,7 +2345,6 @@ fn main_0() -> i32 {
                                                 .subscript((key.as_pointer()), || {
                                                     <Held>::default_constructed()
                                                 })
-                                                .bind_lvalue()
                                         })
                                         .as_pointer()
                                         .with(|__s| __s.ptr.clone()),
@@ -2410,13 +2387,9 @@ fn main_0() -> i32 {
                         ) {
                             let k: Value<i32> =
                                 Rc::new(RefCell::new(((*__begin3.borrow()).read())));
-                            ({
-                                (*values.borrow_mut())
-                                    .subscript((k.as_pointer()), || 0_i32)
-                                    .bind_lvalue()
-                            })
-                            .as_pointer()
-                            .write(42);
+                            ({ (*values.borrow_mut()).subscript((k.as_pointer()), || 0_i32) })
+                                .as_pointer()
+                                .write(42);
                         }
                     }
                 }
@@ -2716,13 +2689,9 @@ fn main_0() -> i32 {
                     ) {
                         let k: Value<i32> = Rc::new(RefCell::new(((*__begin2.borrow()).read())));
                         assert!(
-                            ((({
-                                (*values.borrow_mut())
-                                    .subscript((k.as_pointer()), || 0_i32)
-                                    .bind_lvalue()
-                            })
-                            .as_pointer()
-                            .read())
+                            ((({ (*values.borrow_mut()).subscript((k.as_pointer()), || 0_i32) })
+                                .as_pointer()
+                                .read())
                                 == (if (hit != 0) {
                                     42
                                 } else {
@@ -2868,7 +2837,6 @@ fn main_0() -> i32 {
                                             .subscript((key.as_pointer()), || {
                                                 <Held>::default_constructed()
                                             })
-                                            .bind_lvalue()
                                     })
                                     .as_pointer()
                                     .with(|__s| __s.ptr.clone())
@@ -2940,11 +2908,9 @@ fn main_0() -> i32 {
                                         }
                                     };
                                     value = (({
-                                        (*owners.borrow_mut())
-                                            .subscript((key.as_pointer()), || {
-                                                <Held>::default_constructed()
-                                            })
-                                            .bind_lvalue()
+                                        (*owners.borrow_mut()).subscript((key.as_pointer()), || {
+                                            <Held>::default_constructed()
+                                        })
                                     })
                                     .as_pointer()
                                     .with(|__s| __s.ptr.clone())

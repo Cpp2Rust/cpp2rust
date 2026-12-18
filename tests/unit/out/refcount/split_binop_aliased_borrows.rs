@@ -22,13 +22,12 @@ fn main_0() -> i32 {
     ));
     object!(p, (RandomAccessIterator<i32>), |p| (p.clone())
         .write(CxxVector::begin((v.as_pointer()).bind_lvalue())));
-    let r: Ptr<i32> =
-        (CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue()).as_pointer();
+    let r: Ptr<i32> = (CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize))).as_pointer();
     (Indirection::indirection((p.as_pointer()).bind_lvalue_const()))
         .as_pointer()
         .write((r.read()));
     assert!(
-        (((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
+        (((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)))
             .as_pointer()
             .read())
             == 2)

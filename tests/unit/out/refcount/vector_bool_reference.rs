@@ -21,10 +21,9 @@ fn main_0() -> i32 {
         .bind_parameter_object(),)
     ));
     object!(r1, (VectorBoolReference), |r1| (r1.clone()).write(
-        VectorBoolReference::new(CxxVector::element(
-            (v1.as_pointer()).bind_lvalue(),
-            (0_usize)
-        ))
+        VectorBoolReference::new(
+            CxxVector::element((v1.as_pointer()).bind_lvalue(), (0_usize)).as_pointer(),
+        )
     ));
     {
         temporary!(__tmp_0: Value<VectorBoolReference > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -32,10 +31,9 @@ fn main_0() -> i32 {
             ((VectorBoolReference::operator_bool(
                 (temporary!(
                     __tmp_0,
-                    (__tmp_0.as_pointer()).write(VectorBoolReference::new(CxxVector::element(
-                        (v1.as_pointer()).bind_lvalue(),
-                        (0_usize)
-                    )))
+                    (__tmp_0.as_pointer()).write(VectorBoolReference::new(
+                        CxxVector::element((v1.as_pointer()).bind_lvalue(), (0_usize)).as_pointer(),
+                    ))
                 ))
                 .bind_lvalue_const()
             )) && (VectorBoolReference::operator_bool((r1.as_pointer()).bind_lvalue_const())))
@@ -48,10 +46,9 @@ fn main_0() -> i32 {
             (!(VectorBoolReference::operator_bool(
                 (temporary!(
                     __tmp_1,
-                    (__tmp_1.as_pointer()).write(VectorBoolReference::new(CxxVector::element(
-                        (v1.as_pointer()).bind_lvalue(),
-                        (0_usize)
-                    )))
+                    (__tmp_1.as_pointer()).write(VectorBoolReference::new(
+                        CxxVector::element((v1.as_pointer()).bind_lvalue(), (0_usize)).as_pointer(),
+                    ))
                 ))
                 .bind_lvalue_const()
             )))
@@ -72,10 +69,9 @@ fn main_0() -> i32 {
             (VectorBoolReference::operator_bool(
                 (temporary!(
                     __tmp_2,
-                    (__tmp_2.as_pointer()).write(VectorBoolReference::new(CxxVector::element(
-                        (v1.as_pointer()).bind_lvalue(),
-                        (0_usize)
-                    )))
+                    (__tmp_2.as_pointer()).write(VectorBoolReference::new(
+                        CxxVector::element((v1.as_pointer()).bind_lvalue(), (0_usize)).as_pointer(),
+                    ))
                 ))
                 .bind_lvalue_const()
             ))
@@ -86,10 +82,9 @@ fn main_0() -> i32 {
         VectorBoolReference::assign(
             (temporary!(
                 __tmp_3,
-                (__tmp_3.as_pointer()).write(VectorBoolReference::new(CxxVector::element(
-                    (v1.as_pointer()).bind_lvalue(),
-                    (0_usize)
-                )))
+                (__tmp_3.as_pointer()).write(VectorBoolReference::new(
+                    CxxVector::element((v1.as_pointer()).bind_lvalue(), (0_usize)).as_pointer(),
+                ))
             ))
             .bind_lvalue(),
             (false),
@@ -101,10 +96,9 @@ fn main_0() -> i32 {
             (!(VectorBoolReference::operator_bool(
                 (temporary!(
                     __tmp_4,
-                    (__tmp_4.as_pointer()).write(VectorBoolReference::new(CxxVector::element(
-                        (v1.as_pointer()).bind_lvalue(),
-                        (0_usize)
-                    )))
+                    (__tmp_4.as_pointer()).write(VectorBoolReference::new(
+                        CxxVector::element((v1.as_pointer()).bind_lvalue(), (0_usize)).as_pointer(),
+                    ))
                 ))
                 .bind_lvalue_const()
             )))
@@ -127,10 +121,13 @@ fn main_0() -> i32 {
                 ((VectorBoolReference::assign(
                     (temporary!(
                         __tmp_5,
-                        (__tmp_5.as_pointer()).write(VectorBoolReference::new(CxxVector::element(
-                            (v.as_pointer()).bind_lvalue(),
-                            (i.postfix_inc() as usize)
-                        )))
+                        (__tmp_5.as_pointer()).write(VectorBoolReference::new(
+                            CxxVector::element(
+                                (v.as_pointer()).bind_lvalue(),
+                                (i.postfix_inc() as usize)
+                            )
+                            .as_pointer(),
+                        ))
                     ))
                     .bind_lvalue(),
                     (true),

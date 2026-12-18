@@ -491,8 +491,7 @@ fn main_0() -> i32 {
             && (((CxxVector::element(
                 (field_ptr!(e2.as_pointer(), w)).bind_lvalue(),
                 (0_usize)
-            )
-            .bind_lvalue())
+            ))
             .as_pointer()
             .read())
                 == 5))

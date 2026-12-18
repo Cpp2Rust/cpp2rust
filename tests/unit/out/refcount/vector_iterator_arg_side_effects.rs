@@ -90,7 +90,7 @@ fn main_0() -> i32 {
             .as_pointer()
             .read())
             == 9)
-            && (((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
+            && (((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)))
                 .as_pointer()
                 .read())
                 == 9))
@@ -102,8 +102,7 @@ fn main_0() -> i32 {
         ((((CxxVector::at_const(
             ((c).clone()).bind_lvalue_const(),
             (i.postfix_inc() as usize)
-        )
-        .bind_lvalue_const())
+        ))
         .as_pointer()
         .read())
             == 1)

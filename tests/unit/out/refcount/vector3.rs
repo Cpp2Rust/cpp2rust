@@ -16,42 +16,34 @@ fn main_0() -> i32 {
     });
     CxxVector::resize((v.as_pointer()).bind_lvalue(), (2_usize));
     CxxVector::resize(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
-            .as_pointer())
-        .bind_lvalue(),
+        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize))).as_pointer())
+            .bind_lvalue(),
         (2_usize),
     );
     CxxVector::resize(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
-            .as_pointer())
-        .bind_lvalue(),
+        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize))).as_pointer())
+            .bind_lvalue(),
         (1_usize),
     );
     (CxxVector::element(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
-            .as_pointer())
-        .bind_lvalue(),
+        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize))).as_pointer())
+            .bind_lvalue(),
         (0_usize),
-    )
-    .bind_lvalue())
+    ))
     .as_pointer()
     .write(1);
     (CxxVector::element(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
-            .as_pointer())
-        .bind_lvalue(),
+        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize))).as_pointer())
+            .bind_lvalue(),
         (1_usize),
-    )
-    .bind_lvalue())
+    ))
     .as_pointer()
     .write(5);
     (CxxVector::element(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
-            .as_pointer())
-        .bind_lvalue(),
+        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize))).as_pointer())
+            .bind_lvalue(),
         (0_usize),
-    )
-    .bind_lvalue())
+    ))
     .as_pointer()
     .write(6);
     {

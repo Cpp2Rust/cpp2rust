@@ -23,13 +23,11 @@ unsafe fn main_0() -> i32 {
     ));
     object!(p, (RandomAccessIterator<i32>), |p| (p)
         .write(CxxVector::begin((&mut v).bind_lvalue())));
-    let r: *const i32 = &(*((CxxVector::element((&mut v).bind_lvalue(), (1_usize)).bind_lvalue())
-        .as_ptr() as *mut i32));
+    let r: *const i32 =
+        &(*((CxxVector::element((&mut v).bind_lvalue(), (1_usize))).as_ptr() as *mut i32));
     (*((Indirection::indirection((&mut p).bind_lvalue_const())).as_ptr() as *mut i32)) = (*r);
     assert!(
-        ((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
-            as *mut i32))
-            == (2))
+        ((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr() as *mut i32)) == (2))
     );
     return 0;
 }

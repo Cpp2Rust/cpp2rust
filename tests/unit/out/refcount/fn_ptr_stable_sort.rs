@@ -94,19 +94,19 @@ fn main_0() -> i32 {
         }
     };
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
+        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)))
             .as_pointer()
             .with(|__s| __s.key)
             == 1)
     );
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
+        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)))
             .as_pointer()
             .with(|__s| __s.key)
             == 2)
     );
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize)).bind_lvalue())
+        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize)))
             .as_pointer()
             .with(|__s| __s.key)
             == 3)
@@ -159,19 +159,19 @@ fn main_0() -> i32 {
         }
     };
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
+        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)))
             .as_pointer()
             .with(|__s| __s.key)
             == 3)
     );
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
+        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)))
             .as_pointer()
             .with(|__s| __s.key)
             == 2)
     );
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize)).bind_lvalue())
+        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize)))
             .as_pointer()
             .with(|__s| __s.key)
             == 1)
@@ -180,12 +180,10 @@ fn main_0() -> i32 {
         ({
             (Compare_0)(
                 LvalueRef::bind(
-                    (CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize)).bind_lvalue())
-                        .as_pointer(),
+                    (CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize))).as_pointer(),
                 ),
                 LvalueRef::bind(
-                    (CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
-                        .as_pointer(),
+                    (CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize))).as_pointer(),
                 ),
             )
         })

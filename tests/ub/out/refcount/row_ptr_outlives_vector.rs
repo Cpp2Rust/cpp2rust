@@ -40,9 +40,8 @@ pub fn second_row_0() -> Ptr<i32> {
         )
     });
     return CxxVector::data(
-        ((CxxVector::element((rows.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
-            .as_pointer())
-        .bind_lvalue(),
+        ((CxxVector::element((rows.as_pointer()).bind_lvalue(), (1_usize))).as_pointer())
+            .bind_lvalue(),
     );
 }
 pub fn main() {

@@ -254,7 +254,19 @@ unsafe fn main_0() -> i32 {
             }
         }
     };
-    assert!((( ( ( ( ( * ((CxxVector::element((& mut lts ).bind_lvalue(), (0_usize )).bind_lvalue() ).as_ptr() as *mut Lt ) ) . v ) == ( 1 ) ) ) && ( ( ( ( * ((CxxVector::element((& mut lts ).bind_lvalue(), (1_usize )).bind_lvalue() ).as_ptr() as *mut Lt ) ) . v ) == ( 2 ) ) ) ) && ( ( ( ( * ((CxxVector::element((& mut lts ).bind_lvalue(), (2_usize )).bind_lvalue() ).as_ptr() as *mut Lt ) ) . v ) == ( 3 ) ) ) ));
+    assert!(
+        (((((*((CxxVector::element((&mut lts).bind_lvalue(), (0_usize))).as_ptr() as *mut Lt))
+            .v)
+            == (1))
+            && (((*((CxxVector::element((&mut lts).bind_lvalue(), (1_usize))).as_ptr()
+                as *mut Lt))
+                .v)
+                == (2)))
+            && (((*((CxxVector::element((&mut lts).bind_lvalue(), (2_usize))).as_ptr()
+                as *mut Lt))
+                .v)
+                == (3)))
+    );
     object!(eqs, (CxxVector<Eq>), |eqs| Constructor::constructor(
         (eqs),
         ((&mut (CxxInitializerList::new(
@@ -404,12 +416,11 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((((*((CxxVector::element((&mut cmps).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
-            as *mut Cmp))
+        ((((*((CxxVector::element((&mut cmps).bind_lvalue(), (0_usize))).as_ptr() as *mut Cmp))
             .v)
             == (1))
-            && (((*((CxxVector::element((&mut cmps).bind_lvalue(), (2_usize)).bind_lvalue())
-                .as_ptr() as *mut Cmp))
+            && (((*((CxxVector::element((&mut cmps).bind_lvalue(), (2_usize))).as_ptr()
+                as *mut Cmp))
                 .v)
                 == (3)))
     );
@@ -511,8 +522,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((*((CxxVector::element((&mut frees).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
-            as *mut Free))
+        (((*((CxxVector::element((&mut frees).bind_lvalue(), (0_usize))).as_ptr() as *mut Free))
             .v)
             == (1))
     );
@@ -559,14 +569,8 @@ unsafe fn main_0() -> i32 {
     let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    (*(((m)
-        .subscript_move((&mut (Lt { v: 2 })), || 0_i32)
-        .bind_lvalue())
-    .as_ptr() as *mut i32)) = 20;
-    (*(((m)
-        .subscript_move((&mut (Lt { v: 1 })), || 0_i32)
-        .bind_lvalue())
-    .as_ptr() as *mut i32)) = 10;
+    (*(((m).subscript_move((&mut (Lt { v: 2 })), || 0_i32)).as_ptr() as *mut i32)) = 20;
+    (*(((m).subscript_move((&mut (Lt { v: 1 })), || 0_i32)).as_ptr() as *mut i32)) = 10;
     {
         temporary!(__tmp_19: BidirectionalIterator<(Lt, i32)> = ZeroInitialization::zero_init());
         assert!(
@@ -581,11 +585,7 @@ unsafe fn main_0() -> i32 {
         )
     };
     assert!(
-        ((*(((m)
-            .subscript_move((&mut (Lt { v: 2 })), || 0_i32)
-            .bind_lvalue())
-        .as_ptr() as *mut i32))
-            == (20))
+        ((*(((m).subscript_move((&mut (Lt { v: 2 })), || 0_i32)).as_ptr() as *mut i32)) == (20))
     );
     return 0;
 }

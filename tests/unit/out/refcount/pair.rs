@@ -94,9 +94,8 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_4: Value<(Value<Ptr< i32 >>, Value<u32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (
-            (CxxVector::element((const_ptr_pairs.as_pointer()).bind_lvalue(), (0_usize))
-                .bind_lvalue())
-            .as_pointer(),
+            (CxxVector::element((const_ptr_pairs.as_pointer()).bind_lvalue(), (0_usize)))
+                .as_pointer(),
             temporary!(
                 __tmp_4 = Rc::new(RefCell::new((
                     Rc::new(RefCell::new((arr.decay().offset((1) as isize)))),
@@ -133,11 +132,10 @@ fn main_0() -> i32 {
     };
     assert!(
         ((((({
-            (*(CxxVector::element((const_ptr_pairs.as_pointer()).bind_lvalue(), (0_usize))
-                .bind_lvalue())
-            .as_pointer()
-            .upgrade()
-            .deref())
+            (*(CxxVector::element((const_ptr_pairs.as_pointer()).bind_lvalue(), (0_usize)))
+                .as_pointer()
+                .upgrade()
+                .deref())
             .0
             .as_pointer()
             .bind_lvalue_const()
@@ -147,11 +145,10 @@ fn main_0() -> i32 {
         .read())
             == 2)
             && ((({
-                (*(CxxVector::element((const_ptr_pairs.as_pointer()).bind_lvalue(), (0_usize))
-                    .bind_lvalue())
-                .as_pointer()
-                .upgrade()
-                .deref())
+                (*(CxxVector::element((const_ptr_pairs.as_pointer()).bind_lvalue(), (0_usize)))
+                    .as_pointer()
+                    .upgrade()
+                    .deref())
                 .1
                 .as_pointer()
                 .bind_lvalue_const()

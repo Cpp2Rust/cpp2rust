@@ -95,15 +95,13 @@ fn main_0() -> i32 {
         {
             'for_body: {
                 assert!(
-                    (((CxxVector::element((v.as_pointer()).bind_lvalue(), (i as usize))
-                        .bind_lvalue())
-                    .as_pointer()
-                    .read())
+                    (((CxxVector::element((v.as_pointer()).bind_lvalue(), (i as usize)))
+                        .as_pointer()
+                        .read())
                         < ((CxxVector::element(
                             (v.as_pointer()).bind_lvalue(),
                             (((i).wrapping_add(1_u32)) as usize)
-                        )
-                        .bind_lvalue())
+                        ))
                         .as_pointer()
                         .read()))
                 );

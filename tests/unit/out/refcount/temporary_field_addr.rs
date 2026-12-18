@@ -147,8 +147,7 @@ fn main_0() -> i32 {
             })
             .bind_lvalue(),
             ({ (((*calls.borrow()) - 2) as usize) }),
-        )
-        .bind_lvalue())
+        ))
         .as_pointer()
         .read())
     };

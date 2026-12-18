@@ -130,8 +130,7 @@ pub unsafe fn test_1() {
                 .as_ptr() as *mut CxxVector<i32>)))
                     .bind_lvalue(),
                 (1_usize)
-            )
-            .bind_lvalue())
+            ))
             .as_ptr() as *mut i32))
                 == (7)))
     );

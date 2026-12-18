@@ -42,7 +42,7 @@ impl p1_defaulted_three_way_Version {
                 return (*cmp.borrow_mut());
             }
         }
-        return (*(libcc2rs::strong_ordering_equal().bind_lvalue_const())
+        return (*(libcc2rs::strong_ordering_equal())
             .as_pointer()
             .upgrade()
             .deref());

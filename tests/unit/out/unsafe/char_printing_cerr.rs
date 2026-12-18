@@ -41,12 +41,12 @@ unsafe fn main_0() -> i32 {
     (*((libcc2rs::cerr_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)).write_all(
         &([
             (&[
-                (*((CxxVector::element((&mut vec_).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
-                    as *mut u8)) as u8,
+                (*((CxxVector::element((&mut vec_).bind_lvalue(), (0_usize))).as_ptr() as *mut u8))
+                    as u8,
             ] as &[u8]),
             (&[
-                (*((CxxVector::element((&mut vec_).bind_lvalue(), (1_usize)).bind_lvalue()).as_ptr()
-                    as *mut u8)) as u8,
+                (*((CxxVector::element((&mut vec_).bind_lvalue(), (1_usize))).as_ptr() as *mut u8))
+                    as u8,
             ] as &[u8]),
             (&[('o' as libc::c_char) as u8] as &[u8]),
             (&(str)
@@ -85,13 +85,13 @@ unsafe fn main_0() -> i32 {
     (*((libcc2rs::cerr_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)).write_all(
         &([
             (&[
-                (*((CxxVector::element((&mut vec_).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
-                    as *mut u8)) as u8,
+                (*((CxxVector::element((&mut vec_).bind_lvalue(), (0_usize))).as_ptr() as *mut u8))
+                    as u8,
             ] as &[u8]),
             (&[('\n' as libc::c_char) as u8] as &[u8]),
             (&[
-                (*((CxxVector::element((&mut vec_).bind_lvalue(), (1_usize)).bind_lvalue()).as_ptr()
-                    as *mut u8)) as u8,
+                (*((CxxVector::element((&mut vec_).bind_lvalue(), (1_usize))).as_ptr() as *mut u8))
+                    as u8,
             ] as &[u8]),
             (&[('\n' as libc::c_char) as u8] as &[u8]),
         ]

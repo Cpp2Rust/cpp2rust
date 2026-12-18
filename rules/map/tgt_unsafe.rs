@@ -24,7 +24,6 @@ fn f1<T1: LessThanComparable + CopyConstructible, T2: DefaultConstructible>(
     a1: T1,
 ) -> LvalueRef<T2> {
     a0.subscript(&a1, || <T2>::default_constructed())
-        .bind_lvalue()
 }
 
 fn f2<T1, T2>(a0: Map<T1, (T1, T2)>) -> usize {
@@ -59,7 +58,6 @@ unsafe fn f8<T1: LessThanComparable + MoveConstructible, T2: DefaultConstructibl
     a1: *mut T1,
 ) -> LvalueRef<T2> {
     a0.subscript_move(a1, || <T2>::default_constructed())
-        .bind_lvalue()
 }
 
 unsafe fn f9<T1, T2>(ret: *mut BidirectionalIterator<(T1, T2)>, a0: Map<T1, (T1, T2)>) {

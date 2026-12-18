@@ -83,20 +83,20 @@ unsafe fn main_0() -> i32 {
     });
     CxxVector::push_back_rvalue(
         (&mut v2).bind_lvalue(),
-        (&mut (&mut (*((CxxVector::element((&mut v1).bind_lvalue(), (0_usize)).bind_lvalue())
-            .as_ptr() as *mut i32)) as *mut i32))
+        (&mut (&mut (*((CxxVector::element((&mut v1).bind_lvalue(), (0_usize))).as_ptr()
+            as *mut i32)) as *mut i32))
             .bind_rvalue(),
     );
     CxxVector::push_back_rvalue(
         (&mut v2).bind_lvalue(),
-        (&mut (&mut (*((CxxVector::element((&mut v1).bind_lvalue(), (1_usize)).bind_lvalue())
-            .as_ptr() as *mut i32)) as *mut i32))
+        (&mut (&mut (*((CxxVector::element((&mut v1).bind_lvalue(), (1_usize))).as_ptr()
+            as *mut i32)) as *mut i32))
             .bind_rvalue(),
     );
     CxxVector::push_back_rvalue(
         (&mut v2).bind_lvalue(),
-        (&mut (&mut (*((CxxVector::element((&mut v1).bind_lvalue(), (2_usize)).bind_lvalue())
-            .as_ptr() as *mut i32)) as *mut i32))
+        (&mut (&mut (*((CxxVector::element((&mut v1).bind_lvalue(), (2_usize))).as_ptr()
+            as *mut i32)) as *mut i32))
             .bind_rvalue(),
     );
     {

@@ -43,9 +43,8 @@ pub unsafe fn test_0() {
         }
     };
     assert!(
-        ((*(((*(((&raw const (*(((CxxVector::element((&mut pairs).bind_lvalue(), (0_usize))
-            .bind_lvalue())
-        .as_ptr() as *mut (Option<Box<i32>>, i32))
+        ((*(((*(((&raw const (*(((CxxVector::element((&mut pairs).bind_lvalue(), (0_usize)))
+            .as_ptr() as *mut (Option<Box<i32>>, i32))
             as *const (Option<Box<i32>>, i32)))
             .0)
             .bind_lvalue_const())
@@ -76,9 +75,8 @@ pub unsafe fn test_1() {
     });
     CxxVector::push_back_rvalue((&mut pairs).bind_lvalue(), (&mut source).bind_rvalue());
     assert!(
-        ((*(((*(((&raw const (*(((CxxVector::element((&mut pairs).bind_lvalue(), (0_usize))
-            .bind_lvalue())
-        .as_ptr() as *mut (Option<Box<i32>>, i32))
+        ((*(((*(((&raw const (*(((CxxVector::element((&mut pairs).bind_lvalue(), (0_usize)))
+            .as_ptr() as *mut (Option<Box<i32>>, i32))
             as *const (Option<Box<i32>>, i32)))
             .0)
             .bind_lvalue_const())

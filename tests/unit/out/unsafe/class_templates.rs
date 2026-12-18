@@ -29,8 +29,7 @@ impl MyContainer_int_ {
     pub unsafe fn back_4(this: LvalueRef<Self>) -> LvalueRef<i32> {
         let this = (this.as_ptr() as *mut MyContainer_int_);
         return LvalueRef::bind(
-            ((CxxVector::back((&mut (*this).vec_).bind_lvalue()).bind_lvalue()).as_ptr()
-                as *mut i32),
+            ((CxxVector::back((&mut (*this).vec_).bind_lvalue())).as_ptr() as *mut i32),
         );
     }
     pub unsafe fn pop_back(this: LvalueRef<Self>) {
@@ -72,8 +71,7 @@ impl MyContainer_char_ {
     pub unsafe fn back_4(this: LvalueRef<Self>) -> LvalueRef<libc::c_char> {
         let this = (this.as_ptr() as *mut MyContainer_char_);
         return LvalueRef::bind(
-            ((CxxVector::back((&mut (*this).vec_).bind_lvalue()).bind_lvalue()).as_ptr()
-                as *mut libc::c_char),
+            ((CxxVector::back((&mut (*this).vec_).bind_lvalue())).as_ptr() as *mut libc::c_char),
         );
     }
     pub unsafe fn pop_back(this: LvalueRef<Self>) {
@@ -115,8 +113,7 @@ impl MyContainer_float_ {
     pub unsafe fn back_4(this: LvalueRef<Self>) -> LvalueRef<f32> {
         let this = (this.as_ptr() as *mut MyContainer_float_);
         return LvalueRef::bind(
-            ((CxxVector::back((&mut (*this).vec_).bind_lvalue()).bind_lvalue()).as_ptr()
-                as *mut f32),
+            ((CxxVector::back((&mut (*this).vec_).bind_lvalue())).as_ptr() as *mut f32),
         );
     }
     pub unsafe fn pop_back(this: LvalueRef<Self>) {
@@ -274,9 +271,7 @@ unsafe fn main_0() -> i32 {
         (&mut (Elem { i: 2 })).bind_rvalue(),
     );
     assert!(
-        (((*((CxxVector::element((&mut ev).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
-            as *mut Elem))
-            .i)
+        (((*((CxxVector::element((&mut ev).bind_lvalue(), (0_usize))).as_ptr() as *mut Elem)).i)
             == (2))
     );
     assert!(((Boxed_short_::twice(2_i16,) as i32) == (4)));

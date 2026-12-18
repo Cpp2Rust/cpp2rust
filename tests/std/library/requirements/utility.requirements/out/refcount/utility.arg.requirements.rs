@@ -252,19 +252,17 @@ pub fn test_0() {
         }
     );
     assert!(
-        ((((CxxVector::element((tickets.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
+        ((((CxxVector::element((tickets.as_pointer()).bind_lvalue(), (0_usize)))
             .as_pointer()
             .with(|__s| __s.number)
             == 4)
-            && ((CxxVector::element((tickets.as_pointer()).bind_lvalue(), (1_usize))
-                .bind_lvalue())
-            .as_pointer()
-            .with(|__s| __s.number)
+            && ((CxxVector::element((tickets.as_pointer()).bind_lvalue(), (1_usize)))
+                .as_pointer()
+                .with(|__s| __s.number)
                 == 7))
-            && ((CxxVector::element((tickets.as_pointer()).bind_lvalue(), (2_usize))
-                .bind_lvalue())
-            .as_pointer()
-            .with(|__s| __s.number)
+            && ((CxxVector::element((tickets.as_pointer()).bind_lvalue(), (2_usize)))
+                .as_pointer()
+                .with(|__s| __s.number)
                 == 9))
     );
     PrefixIncrement::prefix_increment((last.as_pointer()).bind_lvalue());
@@ -892,36 +890,33 @@ pub fn test_3() {
         }
     };
     assert!(
-        (((CxxVector::element((versions.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
+        (((CxxVector::element((versions.as_pointer()).bind_lvalue(), (0_usize)))
             .as_pointer()
             .with(|__s| __s.major)
             == 1)
-            && ((CxxVector::element((versions.as_pointer()).bind_lvalue(), (0_usize))
-                .bind_lvalue())
-            .as_pointer()
-            .with(|__s| __s.minor)
+            && ((CxxVector::element((versions.as_pointer()).bind_lvalue(), (0_usize)))
+                .as_pointer()
+                .with(|__s| __s.minor)
                 == 9))
     );
     assert!(
-        (((CxxVector::element((versions.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
+        (((CxxVector::element((versions.as_pointer()).bind_lvalue(), (1_usize)))
             .as_pointer()
             .with(|__s| __s.major)
             == 2)
-            && ((CxxVector::element((versions.as_pointer()).bind_lvalue(), (1_usize))
-                .bind_lvalue())
-            .as_pointer()
-            .with(|__s| __s.minor)
+            && ((CxxVector::element((versions.as_pointer()).bind_lvalue(), (1_usize)))
+                .as_pointer()
+                .with(|__s| __s.minor)
                 == 0))
     );
     assert!(
-        (((CxxVector::element((versions.as_pointer()).bind_lvalue(), (2_usize)).bind_lvalue())
+        (((CxxVector::element((versions.as_pointer()).bind_lvalue(), (2_usize)))
             .as_pointer()
             .with(|__s| __s.major)
             == 2)
-            && ((CxxVector::element((versions.as_pointer()).bind_lvalue(), (2_usize))
-                .bind_lvalue())
-            .as_pointer()
-            .with(|__s| __s.minor)
+            && ((CxxVector::element((versions.as_pointer()).bind_lvalue(), (2_usize)))
+                .as_pointer()
+                .with(|__s| __s.minor)
                 == 1))
     );
     {
@@ -995,36 +990,18 @@ pub fn test_3() {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     (match (new_version.as_pointer(),) {
-        (__tmp_41,) => {
-            ({
-                (*downloads.borrow_mut())
-                    .subscript((__tmp_41), || 0_i32)
-                    .bind_lvalue()
-            })
-        }
+        (__tmp_41,) => ({ (*downloads.borrow_mut()).subscript((__tmp_41), || 0_i32) }),
     })
     .as_pointer()
     .write(7);
     (match (old_version.as_pointer(),) {
-        (__tmp_42,) => {
-            ({
-                (*downloads.borrow_mut())
-                    .subscript((__tmp_42), || 0_i32)
-                    .bind_lvalue()
-            })
-        }
+        (__tmp_42,) => ({ (*downloads.borrow_mut()).subscript((__tmp_42), || 0_i32) }),
     })
     .as_pointer()
     .write(3);
     {
         (match (new_version.as_pointer(),) {
-            (__tmp_43,) => {
-                ({
-                    (*downloads.borrow_mut())
-                        .subscript((__tmp_43), || 0_i32)
-                        .bind_lvalue()
-                })
-            }
+            (__tmp_43,) => ({ (*downloads.borrow_mut()).subscript((__tmp_43), || 0_i32) }),
         })
         .as_pointer()
         .with_mut(|__v| *__v = *__v + 1)
@@ -1059,11 +1036,7 @@ pub fn test_3() {
     assert!(
         (((match (new_version.as_pointer(),) {
             (__tmp_45,) => {
-                ({
-                    (*downloads.borrow_mut())
-                        .subscript((__tmp_45), || 0_i32)
-                        .bind_lvalue()
-                })
+                ({ (*downloads.borrow_mut()).subscript((__tmp_45), || 0_i32) })
             }
         })
         .as_pointer()
@@ -1216,7 +1189,7 @@ impl table29_other_operator_shapes_Length {
                 return (*cmp.borrow_mut());
             }
         }
-        return (*(libcc2rs::strong_ordering_equal().bind_lvalue_const())
+        return (*(libcc2rs::strong_ordering_equal())
             .as_pointer()
             .upgrade()
             .deref());
@@ -1655,19 +1628,19 @@ pub fn test_6() {
         }
     };
     assert!(
-        ((CxxVector::element((priorities.as_pointer()).bind_lvalue(), (0_usize)).bind_lvalue())
+        ((CxxVector::element((priorities.as_pointer()).bind_lvalue(), (0_usize)))
             .as_pointer()
             .with(|__s| __s.level)
             == 1)
     );
     assert!(
-        ((CxxVector::element((priorities.as_pointer()).bind_lvalue(), (1_usize)).bind_lvalue())
+        ((CxxVector::element((priorities.as_pointer()).bind_lvalue(), (1_usize)))
             .as_pointer()
             .with(|__s| __s.level)
             == 3)
     );
     assert!(
-        ((CxxVector::element((priorities.as_pointer()).bind_lvalue(), (2_usize)).bind_lvalue())
+        ((CxxVector::element((priorities.as_pointer()).bind_lvalue(), (2_usize)))
             .as_pointer()
             .with(|__s| __s.level)
             == 5)

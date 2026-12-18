@@ -54,13 +54,7 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (match (temporary!(__tmp_2 = Rc::new(RefCell::new(0))),) {
-            (__tmp_1,) => {
-                ({
-                    (*m.borrow_mut())
-                        .subscript_move((__tmp_1), || 0_i32)
-                        .bind_lvalue()
-                })
-            }
+            (__tmp_1,) => ({ (*m.borrow_mut()).subscript_move((__tmp_1), || 0_i32) }),
         })
         .as_pointer()
         .write(1)

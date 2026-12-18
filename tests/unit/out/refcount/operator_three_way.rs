@@ -23,18 +23,18 @@ impl S {
         let this = this.as_pointer();
         let o = o.as_pointer();
         if ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) }) {
-            return (*(libcc2rs::strong_ordering_less().bind_lvalue_const())
+            return (*(libcc2rs::strong_ordering_less())
                 .as_pointer()
                 .upgrade()
                 .deref());
         }
         if ({ this.with(|__s| __s.v) } > { o.with(|__s| __s.v) }) {
-            return (*(libcc2rs::strong_ordering_greater().bind_lvalue_const())
+            return (*(libcc2rs::strong_ordering_greater())
                 .as_pointer()
                 .upgrade()
                 .deref());
         }
-        return (*(libcc2rs::strong_ordering_equal().bind_lvalue_const())
+        return (*(libcc2rs::strong_ordering_equal())
             .as_pointer()
             .upgrade()
             .deref());
@@ -179,7 +179,7 @@ fn main_0() -> i32 {
             );
             let __b = libcc2rs::PartialOrdering::from(
                 ({
-                    (*(libcc2rs::strong_ordering_less().bind_lvalue_const())
+                    (*(libcc2rs::strong_ordering_less())
                         .as_pointer()
                         .upgrade()
                         .deref())

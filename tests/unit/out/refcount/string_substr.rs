@@ -267,9 +267,8 @@ fn main_0() -> i32 {
     let mut index: usize = 0_usize;
     {
         (out.as_pointer()).write(
-            (((CxxVector::element((strings.as_pointer()).bind_lvalue(), (index.postfix_inc()))
-                .bind_lvalue())
-            .as_pointer())
+            (((CxxVector::element((strings.as_pointer()).bind_lvalue(), (index.postfix_inc())))
+                .as_pointer())
             .with(|__s: &Vec<i8>| {
                 let mut __tmp1 = __s[(1_usize)
                     ..::std::cmp::min((1_usize) + (2_usize), __s.len().saturating_sub(1))]

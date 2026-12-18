@@ -6,7 +6,8 @@ use std::cmp::Ordering;
 use std::rc::Rc;
 
 use crate::{
-    ArgRepr, AsPointer, ByteRepr, FnPtrArg, Ptr, Value, ZeroInitialization, record_from_repr,
+    ArgRepr, AsPointer, ByteRepr, Const, FnPtrArg, LvalueRef, Value, ZeroInitialization,
+    record_from_repr,
 };
 
 // The comparison categories of [cmp.categories]. Each holds -1, 0 or 1 for
@@ -136,46 +137,46 @@ thread_local! {
     static PARTIAL_ORDERING_UNORDERED_VALUE: Value<PartialOrdering> = Rc::new(RefCell::new(PartialOrdering(2)));
 }
 
-pub fn strong_ordering_less() -> Ptr<StrongOrdering> {
-    STRONG_ORDERING_LESS_VALUE.with(AsPointer::as_pointer)
+pub fn strong_ordering_less() -> LvalueRef<Const<StrongOrdering>> {
+    LvalueRef::bind(STRONG_ORDERING_LESS_VALUE.with(AsPointer::as_pointer))
 }
 
-pub fn strong_ordering_equal() -> Ptr<StrongOrdering> {
-    STRONG_ORDERING_EQUAL_VALUE.with(AsPointer::as_pointer)
+pub fn strong_ordering_equal() -> LvalueRef<Const<StrongOrdering>> {
+    LvalueRef::bind(STRONG_ORDERING_EQUAL_VALUE.with(AsPointer::as_pointer))
 }
 
-pub fn strong_ordering_equivalent() -> Ptr<StrongOrdering> {
-    STRONG_ORDERING_EQUIVALENT_VALUE.with(AsPointer::as_pointer)
+pub fn strong_ordering_equivalent() -> LvalueRef<Const<StrongOrdering>> {
+    LvalueRef::bind(STRONG_ORDERING_EQUIVALENT_VALUE.with(AsPointer::as_pointer))
 }
 
-pub fn strong_ordering_greater() -> Ptr<StrongOrdering> {
-    STRONG_ORDERING_GREATER_VALUE.with(AsPointer::as_pointer)
+pub fn strong_ordering_greater() -> LvalueRef<Const<StrongOrdering>> {
+    LvalueRef::bind(STRONG_ORDERING_GREATER_VALUE.with(AsPointer::as_pointer))
 }
 
-pub fn weak_ordering_less() -> Ptr<WeakOrdering> {
-    WEAK_ORDERING_LESS_VALUE.with(AsPointer::as_pointer)
+pub fn weak_ordering_less() -> LvalueRef<Const<WeakOrdering>> {
+    LvalueRef::bind(WEAK_ORDERING_LESS_VALUE.with(AsPointer::as_pointer))
 }
 
-pub fn weak_ordering_equivalent() -> Ptr<WeakOrdering> {
-    WEAK_ORDERING_EQUIVALENT_VALUE.with(AsPointer::as_pointer)
+pub fn weak_ordering_equivalent() -> LvalueRef<Const<WeakOrdering>> {
+    LvalueRef::bind(WEAK_ORDERING_EQUIVALENT_VALUE.with(AsPointer::as_pointer))
 }
 
-pub fn weak_ordering_greater() -> Ptr<WeakOrdering> {
-    WEAK_ORDERING_GREATER_VALUE.with(AsPointer::as_pointer)
+pub fn weak_ordering_greater() -> LvalueRef<Const<WeakOrdering>> {
+    LvalueRef::bind(WEAK_ORDERING_GREATER_VALUE.with(AsPointer::as_pointer))
 }
 
-pub fn partial_ordering_less() -> Ptr<PartialOrdering> {
-    PARTIAL_ORDERING_LESS_VALUE.with(AsPointer::as_pointer)
+pub fn partial_ordering_less() -> LvalueRef<Const<PartialOrdering>> {
+    LvalueRef::bind(PARTIAL_ORDERING_LESS_VALUE.with(AsPointer::as_pointer))
 }
 
-pub fn partial_ordering_equivalent() -> Ptr<PartialOrdering> {
-    PARTIAL_ORDERING_EQUIVALENT_VALUE.with(AsPointer::as_pointer)
+pub fn partial_ordering_equivalent() -> LvalueRef<Const<PartialOrdering>> {
+    LvalueRef::bind(PARTIAL_ORDERING_EQUIVALENT_VALUE.with(AsPointer::as_pointer))
 }
 
-pub fn partial_ordering_greater() -> Ptr<PartialOrdering> {
-    PARTIAL_ORDERING_GREATER_VALUE.with(AsPointer::as_pointer)
+pub fn partial_ordering_greater() -> LvalueRef<Const<PartialOrdering>> {
+    LvalueRef::bind(PARTIAL_ORDERING_GREATER_VALUE.with(AsPointer::as_pointer))
 }
 
-pub fn partial_ordering_unordered() -> Ptr<PartialOrdering> {
-    PARTIAL_ORDERING_UNORDERED_VALUE.with(AsPointer::as_pointer)
+pub fn partial_ordering_unordered() -> LvalueRef<Const<PartialOrdering>> {
+    LvalueRef::bind(PARTIAL_ORDERING_UNORDERED_VALUE.with(AsPointer::as_pointer))
 }

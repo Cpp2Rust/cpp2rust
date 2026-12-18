@@ -100,21 +100,15 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
-            as *mut Item))
-            .key)
+        (((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr() as *mut Item)).key)
             == (1))
     );
     assert!(
-        (((*((CxxVector::element((&mut v).bind_lvalue(), (1_usize)).bind_lvalue()).as_ptr()
-            as *mut Item))
-            .key)
+        (((*((CxxVector::element((&mut v).bind_lvalue(), (1_usize))).as_ptr() as *mut Item)).key)
             == (2))
     );
     assert!(
-        (((*((CxxVector::element((&mut v).bind_lvalue(), (2_usize)).bind_lvalue()).as_ptr()
-            as *mut Item))
-            .key)
+        (((*((CxxVector::element((&mut v).bind_lvalue(), (2_usize))).as_ptr() as *mut Item)).key)
             == (3))
     );
     {
@@ -171,31 +165,23 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).bind_lvalue()).as_ptr()
-            as *mut Item))
-            .key)
+        (((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr() as *mut Item)).key)
             == (3))
     );
     assert!(
-        (((*((CxxVector::element((&mut v).bind_lvalue(), (1_usize)).bind_lvalue()).as_ptr()
-            as *mut Item))
-            .key)
+        (((*((CxxVector::element((&mut v).bind_lvalue(), (1_usize))).as_ptr() as *mut Item)).key)
             == (2))
     );
     assert!(
-        (((*((CxxVector::element((&mut v).bind_lvalue(), (2_usize)).bind_lvalue()).as_ptr()
-            as *mut Item))
-            .key)
+        (((*((CxxVector::element((&mut v).bind_lvalue(), (2_usize))).as_ptr() as *mut Item)).key)
             == (1))
     );
     assert!(
         ({
-            let _a: *const Item = &(*((CxxVector::element((&mut v).bind_lvalue(), (2_usize))
-                .bind_lvalue())
-            .as_ptr() as *mut Item));
-            let _b: *const Item = &(*((CxxVector::element((&mut v).bind_lvalue(), (0_usize))
-                .bind_lvalue())
-            .as_ptr() as *mut Item));
+            let _a: *const Item =
+                &(*((CxxVector::element((&mut v).bind_lvalue(), (2_usize))).as_ptr() as *mut Item));
+            let _b: *const Item =
+                &(*((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr() as *mut Item));
             (Compare_0)(LvalueRef::bind(_a), LvalueRef::bind(_b))
         })
     );
