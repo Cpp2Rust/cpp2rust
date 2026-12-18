@@ -864,36 +864,36 @@ unsafe fn main_0() -> i32 {
         || 0_i32,
     )) = 0;
     {
-        temporary!(__tmp_26: BidirectionalIterator<(Bag, i32)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_27: BidirectionalIterator<(Bag, i32)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_26: *mut (Bag, i32) = ZeroInitialization::zero_init());
         assert!(
-            (((*{
-                let mut __v: *mut (Bag, i32) = ZeroInitialization::zero_init();
-                (&raw mut __v).write(
+            (((*(*temporary!(
+                __tmp_26,
+                (&raw mut __tmp_26).write(
                     Indirection::indirection(
                         (temporary!(
-                            __tmp_26,
-                            (&raw mut __tmp_26).write((bag_map).find(&(bags[(2) as usize])))
+                            __tmp_27,
+                            (&raw mut __tmp_27).write((bag_map).find(&(bags[(2) as usize])))
                         ))
-                        .bind_lvalue_const(),
+                        .bind_lvalue_const()
                     )
-                    .as_ptr(),
-                );
-                __v
-            })
+                    .as_ptr()
+                )
+            )))
             .1) == (2))
         )
     };
     {
-        temporary!(__tmp_27: BidirectionalIterator<(Bag, i32)> = ZeroInitialization::zero_init());
         temporary!(__tmp_28: BidirectionalIterator<(Bag, i32)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_29: BidirectionalIterator<(Bag, i32)> = ZeroInitialization::zero_init());
         assert!(
             (Cpp17EqualityComparable::is_equal(
                 (temporary!(
-                    __tmp_27,
-                    (&raw mut __tmp_27).write((bag_map).find(&(bags[(1) as usize])))
+                    __tmp_28,
+                    (&raw mut __tmp_28).write((bag_map).find(&(bags[(1) as usize])))
                 ))
                 .bind_lvalue_const(),
-                (temporary!(__tmp_28, (&raw mut __tmp_28).write((bag_map).end())))
+                (temporary!(__tmp_29, (&raw mut __tmp_29).write((bag_map).end())))
                     .bind_lvalue_const()
             ))
         )
@@ -942,18 +942,18 @@ unsafe fn main_0() -> i32 {
         &mut *__elem
     };
     {
-        temporary!(__tmp_29: RandomAccessIterator<MoveOnly> = ZeroInitialization::zero_init());
         temporary!(__tmp_30: RandomAccessIterator<MoveOnly> = ZeroInitialization::zero_init());
+        temporary!(__tmp_31: RandomAccessIterator<MoveOnly> = ZeroInitialization::zero_init());
         {
             let __first = (temporary!(
-                __tmp_29,
-                (&raw mut __tmp_29).write(CxxVector::begin((&mut moves).bind_lvalue()))
+                __tmp_30,
+                (&raw mut __tmp_30).write(CxxVector::begin((&mut moves).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
             let __last = (temporary!(
-                __tmp_30,
-                (&raw mut __tmp_30).write(CxxVector::end((&mut moves).bind_lvalue()))
+                __tmp_31,
+                (&raw mut __tmp_31).write(CxxVector::end((&mut moves).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
@@ -997,18 +997,18 @@ unsafe fn main_0() -> i32 {
             && (((*CxxVector::element((&mut moves).bind_lvalue(), (2_usize))).v) == (3)))
     );
     {
-        temporary!(__tmp_31: RandomAccessIterator<MoveOnly> = ZeroInitialization::zero_init());
         temporary!(__tmp_32: RandomAccessIterator<MoveOnly> = ZeroInitialization::zero_init());
+        temporary!(__tmp_33: RandomAccessIterator<MoveOnly> = ZeroInitialization::zero_init());
         {
             let __first = (temporary!(
-                __tmp_31,
-                (&raw mut __tmp_31).write(CxxVector::begin((&mut moves).bind_lvalue()))
+                __tmp_32,
+                (&raw mut __tmp_32).write(CxxVector::begin((&mut moves).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
             let __last = (temporary!(
-                __tmp_32,
-                (&raw mut __tmp_32).write(CxxVector::end((&mut moves).bind_lvalue()))
+                __tmp_33,
+                (&raw mut __tmp_33).write(CxxVector::end((&mut moves).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();

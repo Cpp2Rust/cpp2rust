@@ -321,40 +321,42 @@ pub fn test_3() {
             ))
         )
     };
-    assert!(
-        ({
-            let __v: Value<Ptr<p1_different_types_Meters>> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            (__v.as_pointer()).write(
-                Indirection::indirection((found.as_pointer()).bind_lvalue_const()).as_pointer(),
-            );
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }
-        .with(|__s| __s.value)
-            == 2)
-    );
     {
-        temporary!(__tmp_11: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_9: Value<Ptr< p1_different_types_Meters > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            ((temporary!(
+                __tmp_9,
+                (__tmp_9.as_pointer()).write(
+                    Indirection::indirection((found.as_pointer()).bind_lvalue_const()).as_pointer()
+                )
+            )
+            .read())
+            .with(|__s| __s.value)
+                == 2)
+        )
+    };
+    {
         temporary!(__tmp_12: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_9: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_13: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_10: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_14: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (Cpp17EqualityComparable::is_equal(
                 (temporary!(
-                    __tmp_9,
+                    __tmp_10,
                     match ((Rc::new(RefCell::new(7))).as_pointer(),) {
-                        (__tmp_10,) => {
+                        (__tmp_11,) => {
                             {
                                 let __it = (temporary!(
-                                    __tmp_11,
-                                    (__tmp_11.as_pointer()).write(CxxVector::begin(
+                                    __tmp_12,
+                                    (__tmp_12.as_pointer()).write(CxxVector::begin(
                                         (lengths.as_pointer()).bind_lvalue()
                                     ))
                                 ))
                                 .bind_parameter_object();
                                 let __last = (temporary!(
-                                    __tmp_12,
-                                    (__tmp_12.as_pointer()).write(CxxVector::end(
+                                    __tmp_13,
+                                    (__tmp_13.as_pointer()).write(CxxVector::end(
                                         (lengths.as_pointer()).bind_lvalue()
                                     ))
                                 ))
@@ -366,14 +368,14 @@ pub fn test_3() {
                                     Indirection::indirection(__it.as_pointer().bind_lvalue_const())
                                         .as_pointer()
                                         .bind_lvalue_const(),
-                                    ((__tmp_10).clone()).clone().bind_lvalue_const(),
+                                    ((__tmp_11).clone()).clone().bind_lvalue_const(),
                                 ) {
                                     PrefixIncrement::prefix_increment(
                                         __it.as_pointer().bind_lvalue(),
                                     );
                                 }
                                 MoveConstructible::move_constructor(
-                                    (__tmp_9.as_pointer()),
+                                    (__tmp_10.as_pointer()),
                                     __it.as_pointer().bind_rvalue(),
                                 );
                             }
@@ -382,8 +384,8 @@ pub fn test_3() {
                 ))
                 .bind_lvalue_const(),
                 (temporary!(
-                    __tmp_13,
-                    (__tmp_13.as_pointer())
+                    __tmp_14,
+                    (__tmp_14.as_pointer())
                         .write(CxxVector::end((lengths.as_pointer()).bind_lvalue()))
                 ))
                 .bind_lvalue_const()

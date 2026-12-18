@@ -670,33 +670,30 @@ unsafe fn main_0() -> i32 {
     );
     let mut ris: [RefInt; 2] = [RefInt { v: 1 }, RefInt { v: 2 }];
     {
-        temporary!(__tmp_10: *mut RefInt = ZeroInitialization::zero_init());
         temporary!(__tmp_11: *mut RefInt = ZeroInitialization::zero_init());
+        temporary!(__tmp_12: *mut RefInt = ZeroInitialization::zero_init());
+        temporary!(__tmp_10: *mut RefInt = ZeroInitialization::zero_init());
         assert!(
-            (({
-                let mut __v: *mut RefInt = ZeroInitialization::zero_init();
-                {
-                    let __it = (temporary!(__tmp_10 = ris.as_mut_ptr()))
-                        .bind_parameter_object()
-                        .as_ptr();
-                    let __last = (temporary!(__tmp_11 = ris.as_mut_ptr().offset((2) as isize)))
-                        .bind_parameter_object()
-                        .as_ptr();
-                    while NotEqualComparable::is_not_equal(
-                        __it.bind_lvalue_const(),
-                        __last.bind_lvalue_const(),
-                    ) && !Cpp17EqualityComparable::is_equal(
-                        Indirection::indirection(__it.bind_lvalue_const())
-                            .as_ptr()
-                            .bind_lvalue_const(),
-                        (&(ri2)).bind_lvalue_const(),
-                    ) {
-                        PrefixIncrement::prefix_increment(__it.bind_lvalue());
-                    }
-                    MoveConstructible::move_constructor((&raw mut __v), __it.bind_rvalue());
-                };
-                __v
-            }) == (ris.as_mut_ptr()))
+            ((*temporary!(__tmp_10, {
+                let __it = (temporary!(__tmp_11 = ris.as_mut_ptr()))
+                    .bind_parameter_object()
+                    .as_ptr();
+                let __last = (temporary!(__tmp_12 = ris.as_mut_ptr().offset((2) as isize)))
+                    .bind_parameter_object()
+                    .as_ptr();
+                while NotEqualComparable::is_not_equal(
+                    __it.bind_lvalue_const(),
+                    __last.bind_lvalue_const(),
+                ) && !Cpp17EqualityComparable::is_equal(
+                    Indirection::indirection(__it.bind_lvalue_const())
+                        .as_ptr()
+                        .bind_lvalue_const(),
+                    (&(ri2)).bind_lvalue_const(),
+                ) {
+                    PrefixIncrement::prefix_increment(__it.bind_lvalue());
+                }
+                MoveConstructible::move_constructor((&raw mut __tmp_10), __it.bind_rvalue());
+            })) == (ris.as_mut_ptr()))
         )
     };
     return 0;

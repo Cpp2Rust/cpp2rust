@@ -5134,6 +5134,12 @@ bool Converter::ConvertInBlockStorage(clang::Expr *producer) {
   if (in_place_.expr == producer) {
     return false;
   }
+  if (auto type = producer->getType(); type->isScalarType()) {
+    auto temporary = CreateTemporary(producer, type).Expression();
+    StrCat(isVoid() ? temporary : DerefPtrExpr(temporary, type));
+    MarkFresh();
+    return true;
+  }
   PushBrace block(*this);
   StrCat(CreatePlacementStorage(producer->getType()));
   ConvertIntoStorage(producer, GetPlacementReceiver());

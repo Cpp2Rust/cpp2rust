@@ -28,38 +28,44 @@ fn main_0() -> i32 {
             )
         }
     );
-    let mut p: Ptr<i32> = ((*{
-        let __v: Value<Ptr<(Value<i32>, Value<i32>)>> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        (__v.as_pointer())
-            .write(Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }
-    .upgrade()
-    .deref())
-    .1
-    .as_pointer());
-    assert!(
-        ({
-            ((*(*{
-                let __v: Value<Ptr<(Value<i32>, Value<i32>)>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(
-                    Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer(),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-            .upgrade()
-            .deref())
-            .1
-            .borrow())
-                == (*sentinel.borrow()))
-                && (!(Ptr::<i8>::from_string_literal(
-                    b"iterator does not have correct value before insert",
-                ))
-                .is_null())
-        })
-    );
+    let mut p: Ptr<i32> = {
+        temporary!(__tmp_0: Value<Ptr< (Value<i32>, Value<i32>) > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        ((*(temporary!(
+            __tmp_0,
+            (__tmp_0.as_pointer()).write(
+                Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer()
+            )
+        )
+        .read())
+        .upgrade()
+        .deref())
+        .1
+        .as_pointer())
+    };
+    {
+        temporary!(__tmp_1: Value<Ptr< (Value<i32>, Value<i32>) > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            ({
+                ((*(*(temporary!(
+                    __tmp_1,
+                    (__tmp_1.as_pointer()).write(
+                        Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+                            .as_pointer()
+                    )
+                )
+                .read())
+                .upgrade()
+                .deref())
+                .1
+                .borrow())
+                    == (*sentinel.borrow()))
+                    && (!(Ptr::<i8>::from_string_literal(
+                        b"iterator does not have correct value before insert",
+                    ))
+                    .is_null())
+            })
+        )
+    };
     assert!(
         ({
             ({ (p.read()) } == { (*sentinel.borrow()) })
@@ -89,48 +95,54 @@ fn main_0() -> i32 {
             (*i.borrow_mut()).prefix_inc();
         }
     }
-    assert!(
-        ({
-            ((*(*{
-                let __v: Value<Ptr<(Value<i32>, Value<i32>)>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(
-                    Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer(),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-            .upgrade()
-            .deref())
-            .1
-            .borrow())
-                != 0)
-                && (!(Ptr::<i8>::from_string_literal(
-                    b"in refcount, iterator points to index 0 instead of sentinel",
-                ))
-                .is_null())
-        })
-    );
-    assert!(
-        ({
-            ((*(*{
-                let __v: Value<Ptr<(Value<i32>, Value<i32>)>> =
-                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write(
-                    Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer(),
-                );
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-            .upgrade()
-            .deref())
-            .1
-            .borrow())
-                == (*sentinel.borrow()))
-                && (!(Ptr::<i8>::from_string_literal(
-                    b"iterator does not have correct value after insert",
-                ))
-                .is_null())
-        })
-    );
+    {
+        temporary!(__tmp_2: Value<Ptr< (Value<i32>, Value<i32>) > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            ({
+                ((*(*(temporary!(
+                    __tmp_2,
+                    (__tmp_2.as_pointer()).write(
+                        Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+                            .as_pointer()
+                    )
+                )
+                .read())
+                .upgrade()
+                .deref())
+                .1
+                .borrow())
+                    != 0)
+                    && (!(Ptr::<i8>::from_string_literal(
+                        b"in refcount, iterator points to index 0 instead of sentinel",
+                    ))
+                    .is_null())
+            })
+        )
+    };
+    {
+        temporary!(__tmp_3: Value<Ptr< (Value<i32>, Value<i32>) > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            ({
+                ((*(*(temporary!(
+                    __tmp_3,
+                    (__tmp_3.as_pointer()).write(
+                        Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+                            .as_pointer()
+                    )
+                )
+                .read())
+                .upgrade()
+                .deref())
+                .1
+                .borrow())
+                    == (*sentinel.borrow()))
+                    && (!(Ptr::<i8>::from_string_literal(
+                        b"iterator does not have correct value after insert",
+                    ))
+                    .is_null())
+            })
+        )
+    };
     assert!(
         ({
             ({ (p.read()) } == { (*sentinel.borrow()) })
@@ -140,30 +152,31 @@ fn main_0() -> i32 {
                 .is_null())
         })
     );
-    (*(*{
-        let __v: Value<Ptr<(Value<i32>, Value<i32>)>> =
-            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        (__v.as_pointer())
-            .write(Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer());
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    }
-    .upgrade()
-    .deref())
-    .1
-    .borrow_mut()) = 57005;
+    {
+        temporary!(__tmp_4: Value<Ptr< (Value<i32>, Value<i32>) > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        (*(*(temporary!(
+            __tmp_4,
+            (__tmp_4.as_pointer()).write(
+                Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer()
+            )
+        )
+        .read())
+        .upgrade()
+        .deref())
+        .1
+        .borrow_mut()) = 57005
+    };
     assert!(
         ((({ (*m.borrow_mut()).subscript((sentinel.as_pointer()), || 0_i32) }).read()) == 57005)
     );
     assert!(((p.read()) == 57005));
-    assert!(
-        ({
-            ({
-                let __v: Value<usize> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (__v.as_pointer()).write((*m.borrow()).len());
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            } == (((N + 1) as u32) as usize))
-        })
-    );
+    {
+        temporary!(__tmp_5: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            ((temporary!(__tmp_5, (__tmp_5.as_pointer()).write((*m.borrow()).len())).read())
+                == (((N + 1) as u32) as usize))
+        )
+    };
     let mut prev: i32 = -1_i32;
     {
         object!(

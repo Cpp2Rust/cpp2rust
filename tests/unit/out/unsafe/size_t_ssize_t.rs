@@ -32,39 +32,37 @@ pub unsafe fn size_t_in_rules_3() {
     let mut src: [i32; 3] = [1, 2, 3];
     let mut dst: [usize; 3] = [0_usize; 3];
     {
-        temporary!(__tmp_0: *mut i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_1: *mut i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_2: *mut u64 = ZeroInitialization::zero_init());
-        {
-            let mut __v: *mut u64 = ZeroInitialization::zero_init();
-            {
-                let __first = (temporary!(__tmp_0 = src.as_mut_ptr()))
-                    .bind_parameter_object()
-                    .as_ptr();
-                let __last = (temporary!(__tmp_1 = src.as_mut_ptr().offset((3) as isize)))
-                    .bind_parameter_object()
-                    .as_ptr();
-                let __out = (temporary!(__tmp_2 = (dst.as_mut_ptr() as *mut usize).cast::<u64>()))
-                    .bind_parameter_object()
-                    .as_ptr();
-                while NotEqualComparable::is_not_equal(
-                    __first.bind_lvalue_const(),
-                    __last.bind_lvalue_const(),
-                ) {
-                    {
-                        let (__lhs, __arg0) = (
-                            Indirection::indirection(__out.bind_lvalue_const()).as_ptr(),
-                            Indirection::indirection(__first.bind_lvalue_const()),
-                        );
-                        let __arg0 = (__arg0.as_ptr() as *mut i32);
-                        (*__lhs) = ((*__arg0) as u64);
-                    };
-                    PrefixIncrement::prefix_increment(__first.bind_lvalue());
-                    PrefixIncrement::prefix_increment(__out.bind_lvalue());
-                }
-                MoveConstructible::move_constructor((&raw mut __v), __out.bind_rvalue());
-            };
-        }
+        temporary!(__tmp_2: *mut i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: *mut u64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: *mut u64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_0, {
+            let __first = (temporary!(__tmp_1 = src.as_mut_ptr()))
+                .bind_parameter_object()
+                .as_ptr();
+            let __last = (temporary!(__tmp_2 = src.as_mut_ptr().offset((3) as isize)))
+                .bind_parameter_object()
+                .as_ptr();
+            let __out = (temporary!(__tmp_3 = (dst.as_mut_ptr() as *mut usize).cast::<u64>()))
+                .bind_parameter_object()
+                .as_ptr();
+            while NotEqualComparable::is_not_equal(
+                __first.bind_lvalue_const(),
+                __last.bind_lvalue_const(),
+            ) {
+                {
+                    let (__lhs, __arg0) = (
+                        Indirection::indirection(__out.bind_lvalue_const()).as_ptr(),
+                        Indirection::indirection(__first.bind_lvalue_const()),
+                    );
+                    let __arg0 = (__arg0.as_ptr() as *mut i32);
+                    (*__lhs) = ((*__arg0) as u64);
+                };
+                PrefixIncrement::prefix_increment(__first.bind_lvalue());
+                PrefixIncrement::prefix_increment(__out.bind_lvalue());
+            }
+            MoveConstructible::move_constructor((&raw mut __tmp_0), __out.bind_rvalue());
+        })
     };
     assert!(((dst[(2) as usize]) == (3_usize)));
     let mut ar: [u64; 3] = ([1_u64, 2_u64, 3_u64]);
@@ -97,58 +95,55 @@ pub unsafe fn size_t_in_rules_3() {
     let mut key: usize = 3_usize;
     (*(m).subscript_move(((&mut key as *mut usize).cast::<u64>()), || 0_u64)) = 4_u64;
     {
-        temporary!(__tmp_3: BidirectionalIterator<(u64, u64)> = ZeroInitialization::zero_init());
         temporary!(__tmp_4: BidirectionalIterator<(u64, u64)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: BidirectionalIterator<(u64, u64)> = ZeroInitialization::zero_init());
         assert!(
             (NotEqualComparable::is_not_equal(
-                (temporary!(__tmp_3, (&raw mut __tmp_3).write((m).find(&(1_u64)))))
+                (temporary!(__tmp_4, (&raw mut __tmp_4).write((m).find(&(1_u64)))))
                     .bind_lvalue_const(),
-                (temporary!(__tmp_4, (&raw mut __tmp_4).write((m).end()))).bind_lvalue_const()
+                (temporary!(__tmp_5, (&raw mut __tmp_5).write((m).end()))).bind_lvalue_const()
             ))
         )
     };
     {
-        temporary!(__tmp_5: BidirectionalIterator<(u64, u64)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_7: BidirectionalIterator<(u64, u64)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: *mut (u64, u64) = ZeroInitialization::zero_init());
         assert!(
-            (((*{
-                let mut __v: *mut (u64, u64) = ZeroInitialization::zero_init();
-                (&raw mut __v).write(
+            (((*(*temporary!(
+                __tmp_6,
+                (&raw mut __tmp_6).write(
                     Indirection::indirection(
-                        (temporary!(__tmp_5, (&raw mut __tmp_5).write((m).begin())))
-                            .bind_lvalue_const(),
+                        (temporary!(__tmp_7, (&raw mut __tmp_7).write((m).begin())))
+                            .bind_lvalue_const()
                     )
-                    .as_ptr(),
-                );
-                __v
-            })
+                    .as_ptr()
+                )
+            )))
             .0) == (1_u64))
         )
     };
     object!(m2, (Map<u64, (u64, u64)>), |m2| {
         MoveConstructible::move_constructor((m2), (&raw mut (m)).bind_rvalue())
     });
-    assert!(
-        (({
-            let mut __v: usize = ZeroInitialization::zero_init();
-            (&raw mut __v).write((m2).len());
-            __v
-        }) == (2_usize))
-    );
+    {
+        temporary!(__tmp_8: usize = ZeroInitialization::zero_init());
+        assert!(((*temporary!(__tmp_8, (&raw mut __tmp_8).write((m2).len()))) == (2_usize)))
+    };
     object!(p, ((u64, u64)), |p| (p).write(((1 as u64), (2 as u64))));
     assert!(((*(p).get_mut::<0>()) == (1_u64)));
     object!(p2, ((u64, u64)), |p2| {
-        temporary!(__tmp_7: (i32, i32) = ZeroInitialization::zero_init());
-        match ((temporary!(__tmp_7, (&raw mut __tmp_7).write(((3), (4)))) as *mut (i32, i32)),) {
-            (__tmp_6,) => {
+        temporary!(__tmp_10: (i32, i32) = ZeroInitialization::zero_init());
+        match ((temporary!(__tmp_10, (&raw mut __tmp_10).write(((3), (4)))) as *mut (i32, i32)),) {
+            (__tmp_9,) => {
                 {
                     let (__return, (__arg0,)) =
-                        (&raw mut (*(p2)).0, ((&mut (*__tmp_6).0).bind_rvalue(),));
+                        (&raw mut (*(p2)).0, ((&mut (*__tmp_9).0).bind_rvalue(),));
                     let __arg0 = (__arg0.as_ptr() as *mut i32);
                     __return.write(((*__arg0) as u64));
                 };
                 {
                     let (__return, (__arg0,)) =
-                        (&raw mut (*(p2)).1, ((&mut (*__tmp_6).1).bind_rvalue(),));
+                        (&raw mut (*(p2)).1, ((&mut (*__tmp_9).1).bind_rvalue(),));
                     let __arg0 = (__arg0.as_ptr() as *mut i32);
                     __return.write(((*__arg0) as u64));
                 };
@@ -181,16 +176,16 @@ pub unsafe fn size_t_in_rules_3() {
         };
     };
     {
-        temporary!(__tmp_9: (i32, i32) = ZeroInitialization::zero_init());
-        match ((temporary!(__tmp_9, (&raw mut __tmp_9).write(((7), (8)))) as *mut (i32, i32)),) {
-            (__tmp_8,) => {
+        temporary!(__tmp_12: (i32, i32) = ZeroInitialization::zero_init());
+        match ((temporary!(__tmp_12, (&raw mut __tmp_12).write(((7), (8)))) as *mut (i32, i32)),) {
+            (__tmp_11,) => {
                 {
-                    let (__lhs, __arg0) = (&raw mut (p).0, (&mut (*__tmp_8).0).bind_rvalue());
+                    let (__lhs, __arg0) = (&raw mut (p).0, (&mut (*__tmp_11).0).bind_rvalue());
                     let __arg0 = (__arg0.as_ptr() as *mut i32);
                     (*__lhs) = ((*__arg0) as u64);
                 };
                 {
-                    let (__lhs, __arg0) = (&raw mut (p).1, (&mut (*__tmp_8).1).bind_rvalue());
+                    let (__lhs, __arg0) = (&raw mut (p).1, (&mut (*__tmp_11).1).bind_rvalue());
                     let __arg0 = (__arg0.as_ptr() as *mut i32);
                     (*__lhs) = ((*__arg0) as u64);
                 };
@@ -214,11 +209,11 @@ pub unsafe fn size_t_in_rules_3() {
     );
     object!(u, (Option<Box<u64>>), |u| (u).write(None));
     {
-        let mut __tmp_10 = { (Box::leak(Box::new((3_usize as u64))) as *mut u64) };
-        (u) = if (__tmp_10).is_null() {
+        let mut __tmp_13 = { (Box::leak(Box::new((3_usize as u64))) as *mut u64) };
+        (u) = if (__tmp_13).is_null() {
             None
         } else {
-            Some(Box::from_raw((__tmp_10)))
+            Some(Box::from_raw((__tmp_13)))
         }
     };
     let mut up: *mut usize =
@@ -238,19 +233,19 @@ pub unsafe fn size_t_in_rules_3() {
     ));
     CxxVector::resize((&mut v).bind_lvalue(), (5_usize));
     {
-        temporary!(__tmp_12: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
-        temporary!(__tmp_11: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
+        temporary!(__tmp_15: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
+        temporary!(__tmp_14: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
         {
             let mut __v: RandomAccessIterator<u64> = ZeroInitialization::zero_init();
             (&raw mut __v).write(CxxVector::erase(
                 (&mut v).bind_lvalue(),
                 (temporary!(
-                    __tmp_11,
+                    __tmp_14,
                     CopyConstructible::copy_constructor(
-                        (&raw mut __tmp_11),
+                        (&raw mut __tmp_14),
                         (temporary!(
-                            __tmp_12,
-                            (&raw mut __tmp_12).write(CxxVector::begin((&mut v).bind_lvalue()))
+                            __tmp_15,
+                            (&raw mut __tmp_15).write(CxxVector::begin((&mut v).bind_lvalue()))
                         ))
                         .bind_lvalue_const()
                     )
@@ -260,16 +255,16 @@ pub unsafe fn size_t_in_rules_3() {
         }
     };
     object!(v2, (CxxVector<u64>), |v2| {
-        temporary!(__tmp_13: *mut i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_14: *mut i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_16: *mut i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_17: *mut i32 = ZeroInitialization::zero_init());
         {
             Constructor::constructor((v2), ());
             let mut __pos = CxxVector::<u64, CxxAllocator<u64>>::end((v2).bind_lvalue());
             CxxVector::<u64, CxxAllocator<u64>>::insert_iterators(
                 (v2).bind_lvalue(),
                 ParameterObject::bind(&raw mut __pos),
-                (temporary!(__tmp_13 = src.as_mut_ptr())).bind_parameter_object(),
-                (temporary!(__tmp_14 = src.as_mut_ptr().offset((3) as isize)))
+                (temporary!(__tmp_16 = src.as_mut_ptr())).bind_parameter_object(),
+                (temporary!(__tmp_17 = src.as_mut_ptr().offset((3) as isize)))
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
@@ -298,18 +293,18 @@ pub unsafe fn size_t_in_rules_3() {
         &mut *__elem
     };
     {
-        temporary!(__tmp_15: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
-        temporary!(__tmp_16: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
+        temporary!(__tmp_18: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
+        temporary!(__tmp_19: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
         {
             let __it = (temporary!(
-                __tmp_15,
-                (&raw mut __tmp_15).write(CxxVector::begin((&mut v).bind_lvalue()))
+                __tmp_18,
+                (&raw mut __tmp_18).write(CxxVector::begin((&mut v).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
             let __last = (temporary!(
-                __tmp_16,
-                (&raw mut __tmp_16).write(CxxVector::end((&mut v).bind_lvalue()))
+                __tmp_19,
+                (&raw mut __tmp_19).write(CxxVector::end((&mut v).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
@@ -334,12 +329,12 @@ pub unsafe fn size_t_in_rules_3() {
         ((&mut k as *mut usize).cast::<u64>()).bind_lvalue(),
     );
     let mut big: usize = {
-        temporary!(__tmp_17: u64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_20: u64 = ZeroInitialization::zero_init());
         (({
-            temporary!(__tmp_17 = (k as u64));
+            temporary!(__tmp_20 = (k as u64));
             (*{
                 let __a: *const _ = (&mut *CxxVector::element((&mut v).bind_lvalue(), (1_usize)));
-                let __b: *const _ = (&mut __tmp_17);
+                let __b: *const _ = (&mut __tmp_20);
                 if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                     __b
                 } else {
@@ -361,19 +356,19 @@ pub unsafe fn size_t_in_rules_3() {
         }));
     };
     {
-        temporary!(__tmp_18: BidirectionalIterator<(u64, u64)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_22: BidirectionalIterator<(u64, u64)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_21: *mut (u64, u64) = ZeroInitialization::zero_init());
         assert!(
-            ((((*{
-                let mut __v: *mut (u64, u64) = ZeroInitialization::zero_init();
-                (&raw mut __v).write(
+            ((((*(*temporary!(
+                __tmp_21,
+                (&raw mut __tmp_21).write(
                     Indirection::indirection(
-                        (temporary!(__tmp_18, (&raw mut __tmp_18).write((m2).find(&(k as u64)))))
-                            .bind_lvalue_const(),
+                        (temporary!(__tmp_22, (&raw mut __tmp_22).write((m2).find(&(k as u64)))))
+                            .bind_lvalue_const()
                     )
-                    .as_ptr(),
-                );
-                __v
-            })
+                    .as_ptr()
+                )
+            )))
             .1) as usize)
                 == (k))
         )
@@ -400,19 +395,19 @@ pub unsafe fn size_t_in_rules_3() {
         )
     ));
     {
-        temporary!(__tmp_20: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
-        temporary!(__tmp_19: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
+        temporary!(__tmp_24: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
+        temporary!(__tmp_23: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
         {
             let mut __v: RandomAccessIterator<u64> = ZeroInitialization::zero_init();
             (&raw mut __v).write(CxxVector::insert(
                 (&mut v3).bind_lvalue(),
                 (temporary!(
-                    __tmp_19,
+                    __tmp_23,
                     CopyConstructible::copy_constructor(
-                        (&raw mut __tmp_19),
+                        (&raw mut __tmp_23),
                         (temporary!(
-                            __tmp_20,
-                            (&raw mut __tmp_20).write(CxxVector::begin((&mut v3).bind_lvalue()))
+                            __tmp_24,
+                            (&raw mut __tmp_24).write(CxxVector::begin((&mut v3).bind_lvalue()))
                         ))
                         .bind_lvalue_const()
                     )
@@ -428,22 +423,22 @@ pub unsafe fn size_t_in_rules_3() {
         (&mut (k as u64)).bind_lvalue_const(),
     );
     {
-        temporary!(__tmp_22: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
-        temporary!(__tmp_23: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
-        temporary!(__tmp_21: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
-        temporary!(__tmp_24: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
+        temporary!(__tmp_26: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
+        temporary!(__tmp_27: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
+        temporary!(__tmp_25: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
+        temporary!(__tmp_28: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
         assert!(
             (NotEqualComparable::is_not_equal(
-                (temporary!(__tmp_21, {
+                (temporary!(__tmp_25, {
                     let __it = (temporary!(
-                        __tmp_22,
-                        (&raw mut __tmp_22).write(CxxVector::begin((&mut v3).bind_lvalue()))
+                        __tmp_26,
+                        (&raw mut __tmp_26).write(CxxVector::begin((&mut v3).bind_lvalue()))
                     ))
                     .bind_parameter_object()
                     .as_ptr();
                     let __last = (temporary!(
-                        __tmp_23,
-                        (&raw mut __tmp_23).write(CxxVector::end((&mut v3).bind_lvalue()))
+                        __tmp_27,
+                        (&raw mut __tmp_27).write(CxxVector::end((&mut v3).bind_lvalue()))
                     ))
                     .bind_parameter_object()
                     .as_ptr();
@@ -458,12 +453,12 @@ pub unsafe fn size_t_in_rules_3() {
                     ) {
                         PrefixIncrement::prefix_increment(__it.bind_lvalue());
                     }
-                    MoveConstructible::move_constructor((&raw mut __tmp_21), __it.bind_rvalue());
+                    MoveConstructible::move_constructor((&raw mut __tmp_25), __it.bind_rvalue());
                 }))
                 .bind_lvalue_const(),
                 (temporary!(
-                    __tmp_24,
-                    (&raw mut __tmp_24).write(CxxVector::end((&mut v3).bind_lvalue()))
+                    __tmp_28,
+                    (&raw mut __tmp_28).write(CxxVector::end((&mut v3).bind_lvalue()))
                 ))
                 .bind_lvalue_const()
             ))
@@ -474,12 +469,12 @@ pub unsafe fn size_t_in_rules_3() {
             && ((((pk).1) as usize) == (k)))
     );
     object!(ci, (RandomAccessIterator<u64>), |ci| {
-        temporary!(__tmp_25: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
+        temporary!(__tmp_29: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
         CopyConstructible::copy_constructor(
             (ci),
             (temporary!(
-                __tmp_25,
-                (&raw mut __tmp_25).write(CxxVector::begin((&mut v).bind_lvalue()))
+                __tmp_29,
+                (&raw mut __tmp_29).write(CxxVector::begin((&mut v).bind_lvalue()))
             ))
             .bind_lvalue_const(),
         )
@@ -533,14 +528,14 @@ unsafe fn main_0() -> i32 {
     let mut fr2: u64 = take_ulong_1((sz as u64));
     assert!(((fr2) == (21_u64)));
     let mut lo: usize = (({
-        temporary!(__tmp_26: u64 = ZeroInitialization::zero_init());
-        temporary!(__tmp_27: u64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_30: u64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_31: u64 = ZeroInitialization::zero_init());
         {
-            temporary!(__tmp_26 = (sz as u64));
-            temporary!(__tmp_27 = (::std::mem::size_of::<i64>() as u64).wrapping_add(ul));
+            temporary!(__tmp_30 = (sz as u64));
+            temporary!(__tmp_31 = (::std::mem::size_of::<i64>() as u64).wrapping_add(ul));
             (*{
-                let __a: *const _ = (&mut __tmp_26);
-                let __b: *const _ = (&mut __tmp_27);
+                let __a: *const _ = (&mut __tmp_30);
+                let __b: *const _ = (&mut __tmp_31);
                 if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                     __b
                 } else {
@@ -550,11 +545,11 @@ unsafe fn main_0() -> i32 {
         }
     }) as usize);
     let mut hi: usize = (({
-        temporary!(__tmp_28: u64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_32: u64 = ZeroInitialization::zero_init());
         {
-            temporary!(__tmp_28 = (::std::mem::size_of::<i32>() as u64).wrapping_add((sz as u64)));
+            temporary!(__tmp_32 = (::std::mem::size_of::<i32>() as u64).wrapping_add((sz as u64)));
             (*{
-                let __a: *const _ = (&mut __tmp_28);
+                let __a: *const _ = (&mut __tmp_32);
                 let __b: *const _ = (&mut ul);
                 if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                     __b
@@ -567,14 +562,14 @@ unsafe fn main_0() -> i32 {
     assert!(((lo) == ((::std::mem::size_of::<i64>() as usize).wrapping_add(10_usize))));
     assert!(((hi) == ((::std::mem::size_of::<i32>() as usize).wrapping_add(21_usize))));
     let mut bound: usize = (({
-        temporary!(__tmp_29: u64 = ZeroInitialization::zero_init());
-        temporary!(__tmp_30: u64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_33: u64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_34: u64 = ZeroInitialization::zero_init());
         {
-            temporary!(__tmp_29 = (sz as u64));
-            temporary!(__tmp_30 = (4_usize as u64));
+            temporary!(__tmp_33 = (sz as u64));
+            temporary!(__tmp_34 = (4_usize as u64));
             (*{
-                let __a: *const _ = (&mut __tmp_29);
-                let __b: *const _ = (&mut __tmp_30);
+                let __a: *const _ = (&mut __tmp_33);
+                let __b: *const _ = (&mut __tmp_34);
                 if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                     __b
                 } else {
@@ -630,14 +625,14 @@ unsafe fn main_0() -> i32 {
     assert!(((sm) == (15_isize)));
     assert!(((sm) > (l as isize)));
     let mut smin: isize = {
-        temporary!(__tmp_31: i64 = ZeroInitialization::zero_init());
-        temporary!(__tmp_32: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_35: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_36: i64 = ZeroInitialization::zero_init());
         (({
-            temporary!(__tmp_31 = (sd as i64));
-            temporary!(__tmp_32 = (sm as i64));
+            temporary!(__tmp_35 = (sd as i64));
+            temporary!(__tmp_36 = (sm as i64));
             (*{
-                let __a: *const _ = (&mut __tmp_31);
-                let __b: *const _ = (&mut __tmp_32);
+                let __a: *const _ = (&mut __tmp_35);
+                let __b: *const _ = (&mut __tmp_36);
                 if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                     __b
                 } else {
@@ -647,14 +642,14 @@ unsafe fn main_0() -> i32 {
         }) as isize)
     };
     let mut smax: isize = {
-        temporary!(__tmp_33: i64 = ZeroInitialization::zero_init());
-        temporary!(__tmp_34: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_37: i64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_38: i64 = ZeroInitialization::zero_init());
         (({
-            temporary!(__tmp_33 = (sd as i64));
-            temporary!(__tmp_34 = (sm as i64));
+            temporary!(__tmp_37 = (sd as i64));
+            temporary!(__tmp_38 = (sm as i64));
             (*{
-                let __a: *const _ = (&mut __tmp_33);
-                let __b: *const _ = (&mut __tmp_34);
+                let __a: *const _ = (&mut __tmp_37);
+                let __b: *const _ = (&mut __tmp_38);
                 if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                     __b
                 } else {
@@ -679,18 +674,18 @@ unsafe fn main_0() -> i32 {
     assert!(((((n).wrapping_rem(7_usize)) as i32) == (1)));
     let mx: usize = 5_usize;
     let mut mins: [usize; 4] = {
-        temporary!(__tmp_35: u64 = ZeroInitialization::zero_init());
-        temporary!(__tmp_36: u64 = ZeroInitialization::zero_init());
-        temporary!(__tmp_37: u64 = ZeroInitialization::zero_init());
-        temporary!(__tmp_38: u64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_39: u64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_40: u64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_41: u64 = ZeroInitialization::zero_init());
+        temporary!(__tmp_42: u64 = ZeroInitialization::zero_init());
         [
             0_usize,
             (({
-                temporary!(__tmp_35 = 1_u64);
-                temporary!(__tmp_36 = (mx as u64));
+                temporary!(__tmp_39 = 1_u64);
+                temporary!(__tmp_40 = (mx as u64));
                 (*{
-                    let __a: *const _ = (&mut __tmp_35);
-                    let __b: *const _ = (&mut __tmp_36);
+                    let __a: *const _ = (&mut __tmp_39);
+                    let __b: *const _ = (&mut __tmp_40);
                     if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                     {
                         __b
@@ -700,11 +695,11 @@ unsafe fn main_0() -> i32 {
                 })
             }) as usize),
             (({
-                temporary!(__tmp_37 = (mx as u64));
-                temporary!(__tmp_38 = ((mx).wrapping_sub(3_usize) as u64));
+                temporary!(__tmp_41 = (mx as u64));
+                temporary!(__tmp_42 = ((mx).wrapping_sub(3_usize) as u64));
                 (*{
-                    let __a: *const _ = (&mut __tmp_37);
-                    let __b: *const _ = (&mut __tmp_38);
+                    let __a: *const _ = (&mut __tmp_41);
+                    let __b: *const _ = (&mut __tmp_42);
                     if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                     {
                         __b

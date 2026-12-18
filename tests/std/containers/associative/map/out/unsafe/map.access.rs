@@ -16,13 +16,10 @@ pub unsafe fn test_0() {
         (((*(*(m).subscript(&(key), || vec![0])).as_ptr()) as i32)
             == (('\0' as libc::c_char) as i32))
     );
-    assert!(
-        (({
-            let mut __v: usize = ZeroInitialization::zero_init();
-            (&raw mut __v).write((m).len());
-            __v
-        }) == (1_usize))
-    );
+    {
+        temporary!(__tmp_0: usize = ZeroInitialization::zero_init());
+        assert!(((*temporary!(__tmp_0, (&raw mut __tmp_0).write((m).len()))) == (1_usize)))
+    };
 }
 pub unsafe fn test_1() {
     object!(m, (Map<i32, (i32, Vec<libc::c_char>)>), |m| (m)
@@ -32,13 +29,10 @@ pub unsafe fn test_1() {
         (((*(*(m).subscript_move((&mut (1)), || vec![0])).as_ptr()) as i32)
             == (('\0' as libc::c_char) as i32))
     );
-    assert!(
-        (({
-            let mut __v: usize = ZeroInitialization::zero_init();
-            (&raw mut __v).write((m).len());
-            __v
-        }) == (1_usize))
-    );
+    {
+        temporary!(__tmp_1: usize = ZeroInitialization::zero_init());
+        assert!(((*temporary!(__tmp_1, (&raw mut __tmp_1).write((m).len()))) == (1_usize)))
+    };
 }
 pub fn main() {
     unsafe {

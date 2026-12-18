@@ -270,25 +270,26 @@ unsafe fn main_0() -> i32 {
     let mut two: Eq = Eq { v: 2 };
     let mut nine: Eq = Eq { v: 9 };
     {
-        temporary!(__tmp_3: RandomAccessIterator<Eq> = ZeroInitialization::zero_init());
         temporary!(__tmp_4: RandomAccessIterator<Eq> = ZeroInitialization::zero_init());
-        temporary!(__tmp_2: RandomAccessIterator<Eq> = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: RandomAccessIterator<Eq> = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: RandomAccessIterator<Eq> = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: *mut Eq = ZeroInitialization::zero_init());
         assert!(
-            (((*{
-                let mut __v: *mut Eq = ZeroInitialization::zero_init();
-                (&raw mut __v).write(
+            (((*(*temporary!(
+                __tmp_2,
+                (&raw mut __tmp_2).write(
                     Indirection::indirection(
-                        (temporary!(__tmp_2, {
+                        (temporary!(__tmp_3, {
                             let __it = (temporary!(
-                                __tmp_3,
-                                (&raw mut __tmp_3)
+                                __tmp_4,
+                                (&raw mut __tmp_4)
                                     .write(CxxVector::begin((&mut eqs).bind_lvalue()))
                             ))
                             .bind_parameter_object()
                             .as_ptr();
                             let __last = (temporary!(
-                                __tmp_4,
-                                (&raw mut __tmp_4).write(CxxVector::end((&mut eqs).bind_lvalue()))
+                                __tmp_5,
+                                (&raw mut __tmp_5).write(CxxVector::end((&mut eqs).bind_lvalue()))
                             ))
                             .bind_parameter_object()
                             .as_ptr();
@@ -304,36 +305,35 @@ unsafe fn main_0() -> i32 {
                                 PrefixIncrement::prefix_increment(__it.bind_lvalue());
                             }
                             MoveConstructible::move_constructor(
-                                (&raw mut __tmp_2),
+                                (&raw mut __tmp_3),
                                 __it.bind_rvalue(),
                             );
                         }))
-                        .bind_lvalue_const(),
+                        .bind_lvalue_const()
                     )
-                    .as_ptr(),
-                );
-                __v
-            })
+                    .as_ptr()
+                )
+            )))
             .v) == (2))
         )
     };
     {
-        temporary!(__tmp_6: RandomAccessIterator<Eq> = ZeroInitialization::zero_init());
         temporary!(__tmp_7: RandomAccessIterator<Eq> = ZeroInitialization::zero_init());
-        temporary!(__tmp_5: RandomAccessIterator<Eq> = ZeroInitialization::zero_init());
         temporary!(__tmp_8: RandomAccessIterator<Eq> = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: RandomAccessIterator<Eq> = ZeroInitialization::zero_init());
+        temporary!(__tmp_9: RandomAccessIterator<Eq> = ZeroInitialization::zero_init());
         assert!(
             (Cpp17EqualityComparable::is_equal(
-                (temporary!(__tmp_5, {
+                (temporary!(__tmp_6, {
                     let __it = (temporary!(
-                        __tmp_6,
-                        (&raw mut __tmp_6).write(CxxVector::begin((&mut eqs).bind_lvalue()))
+                        __tmp_7,
+                        (&raw mut __tmp_7).write(CxxVector::begin((&mut eqs).bind_lvalue()))
                     ))
                     .bind_parameter_object()
                     .as_ptr();
                     let __last = (temporary!(
-                        __tmp_7,
-                        (&raw mut __tmp_7).write(CxxVector::end((&mut eqs).bind_lvalue()))
+                        __tmp_8,
+                        (&raw mut __tmp_8).write(CxxVector::end((&mut eqs).bind_lvalue()))
                     ))
                     .bind_parameter_object()
                     .as_ptr();
@@ -348,12 +348,12 @@ unsafe fn main_0() -> i32 {
                     ) {
                         PrefixIncrement::prefix_increment(__it.bind_lvalue());
                     }
-                    MoveConstructible::move_constructor((&raw mut __tmp_5), __it.bind_rvalue());
+                    MoveConstructible::move_constructor((&raw mut __tmp_6), __it.bind_rvalue());
                 }))
                 .bind_lvalue_const(),
                 (temporary!(
-                    __tmp_8,
-                    (&raw mut __tmp_8).write(CxxVector::end((&mut eqs).bind_lvalue()))
+                    __tmp_9,
+                    (&raw mut __tmp_9).write(CxxVector::end((&mut eqs).bind_lvalue()))
                 ))
                 .bind_lvalue_const()
             ))
@@ -368,18 +368,18 @@ unsafe fn main_0() -> i32 {
             .bind_parameter_object(),)
     ));
     {
-        temporary!(__tmp_9: RandomAccessIterator<Cmp> = ZeroInitialization::zero_init());
         temporary!(__tmp_10: RandomAccessIterator<Cmp> = ZeroInitialization::zero_init());
+        temporary!(__tmp_11: RandomAccessIterator<Cmp> = ZeroInitialization::zero_init());
         {
             let __first = (temporary!(
-                __tmp_9,
-                (&raw mut __tmp_9).write(CxxVector::begin((&mut cmps).bind_lvalue()))
+                __tmp_10,
+                (&raw mut __tmp_10).write(CxxVector::begin((&mut cmps).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
             let __last = (temporary!(
-                __tmp_10,
-                (&raw mut __tmp_10).write(CxxVector::end((&mut cmps).bind_lvalue()))
+                __tmp_11,
+                (&raw mut __tmp_11).write(CxxVector::end((&mut cmps).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
@@ -423,25 +423,26 @@ unsafe fn main_0() -> i32 {
     );
     let mut three: Cmp = Cmp { v: 3 };
     {
-        temporary!(__tmp_12: RandomAccessIterator<Cmp> = ZeroInitialization::zero_init());
+        temporary!(__tmp_14: RandomAccessIterator<Cmp> = ZeroInitialization::zero_init());
+        temporary!(__tmp_15: RandomAccessIterator<Cmp> = ZeroInitialization::zero_init());
         temporary!(__tmp_13: RandomAccessIterator<Cmp> = ZeroInitialization::zero_init());
-        temporary!(__tmp_11: RandomAccessIterator<Cmp> = ZeroInitialization::zero_init());
+        temporary!(__tmp_12: *mut Cmp = ZeroInitialization::zero_init());
         assert!(
-            (((*{
-                let mut __v: *mut Cmp = ZeroInitialization::zero_init();
-                (&raw mut __v).write(
+            (((*(*temporary!(
+                __tmp_12,
+                (&raw mut __tmp_12).write(
                     Indirection::indirection(
-                        (temporary!(__tmp_11, {
+                        (temporary!(__tmp_13, {
                             let __it = (temporary!(
-                                __tmp_12,
-                                (&raw mut __tmp_12)
+                                __tmp_14,
+                                (&raw mut __tmp_14)
                                     .write(CxxVector::begin((&mut cmps).bind_lvalue()))
                             ))
                             .bind_parameter_object()
                             .as_ptr();
                             let __last = (temporary!(
-                                __tmp_13,
-                                (&raw mut __tmp_13)
+                                __tmp_15,
+                                (&raw mut __tmp_15)
                                     .write(CxxVector::end((&mut cmps).bind_lvalue()))
                             ))
                             .bind_parameter_object()
@@ -458,16 +459,15 @@ unsafe fn main_0() -> i32 {
                                 PrefixIncrement::prefix_increment(__it.bind_lvalue());
                             }
                             MoveConstructible::move_constructor(
-                                (&raw mut __tmp_11),
+                                (&raw mut __tmp_13),
                                 __it.bind_rvalue(),
                             );
                         }))
-                        .bind_lvalue_const(),
+                        .bind_lvalue_const()
                     )
-                    .as_ptr(),
-                );
-                __v
-            })
+                    .as_ptr()
+                )
+            )))
             .v) == (3))
         )
     };
@@ -480,18 +480,18 @@ unsafe fn main_0() -> i32 {
             .bind_parameter_object(),)
     ));
     {
-        temporary!(__tmp_14: RandomAccessIterator<Free> = ZeroInitialization::zero_init());
-        temporary!(__tmp_15: RandomAccessIterator<Free> = ZeroInitialization::zero_init());
+        temporary!(__tmp_16: RandomAccessIterator<Free> = ZeroInitialization::zero_init());
+        temporary!(__tmp_17: RandomAccessIterator<Free> = ZeroInitialization::zero_init());
         {
             let __first = (temporary!(
-                __tmp_14,
-                (&raw mut __tmp_14).write(CxxVector::begin((&mut frees).bind_lvalue()))
+                __tmp_16,
+                (&raw mut __tmp_16).write(CxxVector::begin((&mut frees).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
             let __last = (temporary!(
-                __tmp_15,
-                (&raw mut __tmp_15).write(CxxVector::end((&mut frees).bind_lvalue()))
+                __tmp_17,
+                (&raw mut __tmp_17).write(CxxVector::end((&mut frees).bind_lvalue()))
             ))
             .bind_parameter_object()
             .as_ptr();
@@ -532,25 +532,26 @@ unsafe fn main_0() -> i32 {
     assert!((((*CxxVector::element((&mut frees).bind_lvalue(), (0_usize))).v) == (1)));
     let mut ftwo: Free = Free { v: 2 };
     {
-        temporary!(__tmp_17: RandomAccessIterator<Free> = ZeroInitialization::zero_init());
-        temporary!(__tmp_18: RandomAccessIterator<Free> = ZeroInitialization::zero_init());
-        temporary!(__tmp_16: RandomAccessIterator<Free> = ZeroInitialization::zero_init());
+        temporary!(__tmp_20: RandomAccessIterator<Free> = ZeroInitialization::zero_init());
+        temporary!(__tmp_21: RandomAccessIterator<Free> = ZeroInitialization::zero_init());
+        temporary!(__tmp_19: RandomAccessIterator<Free> = ZeroInitialization::zero_init());
+        temporary!(__tmp_18: *mut Free = ZeroInitialization::zero_init());
         assert!(
-            (((*{
-                let mut __v: *mut Free = ZeroInitialization::zero_init();
-                (&raw mut __v).write(
+            (((*(*temporary!(
+                __tmp_18,
+                (&raw mut __tmp_18).write(
                     Indirection::indirection(
-                        (temporary!(__tmp_16, {
+                        (temporary!(__tmp_19, {
                             let __it = (temporary!(
-                                __tmp_17,
-                                (&raw mut __tmp_17)
+                                __tmp_20,
+                                (&raw mut __tmp_20)
                                     .write(CxxVector::begin((&mut frees).bind_lvalue()))
                             ))
                             .bind_parameter_object()
                             .as_ptr();
                             let __last = (temporary!(
-                                __tmp_18,
-                                (&raw mut __tmp_18)
+                                __tmp_21,
+                                (&raw mut __tmp_21)
                                     .write(CxxVector::end((&mut frees).bind_lvalue()))
                             ))
                             .bind_parameter_object()
@@ -567,16 +568,15 @@ unsafe fn main_0() -> i32 {
                                 PrefixIncrement::prefix_increment(__it.bind_lvalue());
                             }
                             MoveConstructible::move_constructor(
-                                (&raw mut __tmp_16),
+                                (&raw mut __tmp_19),
                                 __it.bind_rvalue(),
                             );
                         }))
-                        .bind_lvalue_const(),
+                        .bind_lvalue_const()
                     )
-                    .as_ptr(),
-                );
-                __v
-            })
+                    .as_ptr()
+                )
+            )))
             .v) == (2))
         )
     };
@@ -584,19 +584,19 @@ unsafe fn main_0() -> i32 {
     (*(m).subscript_move((&mut (Lt { v: 2 })), || 0_i32)) = 20;
     (*(m).subscript_move((&mut (Lt { v: 1 })), || 0_i32)) = 10;
     {
-        temporary!(__tmp_19: BidirectionalIterator<(Lt, i32)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_23: BidirectionalIterator<(Lt, i32)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_22: *mut (Lt, i32) = ZeroInitialization::zero_init());
         assert!(
-            (((*{
-                let mut __v: *mut (Lt, i32) = ZeroInitialization::zero_init();
-                (&raw mut __v).write(
+            (((*(*temporary!(
+                __tmp_22,
+                (&raw mut __tmp_22).write(
                     Indirection::indirection(
-                        (temporary!(__tmp_19, (&raw mut __tmp_19).write((m).begin())))
-                            .bind_lvalue_const(),
+                        (temporary!(__tmp_23, (&raw mut __tmp_23).write((m).begin())))
+                            .bind_lvalue_const()
                     )
-                    .as_ptr(),
-                );
-                __v
-            })
+                    .as_ptr()
+                )
+            )))
             .1) == (10))
         )
     };

@@ -12,25 +12,31 @@ pub unsafe fn sink_0(it: ParameterObject<BidirectionalIterator<(i32, i32)>>) -> 
     object!(cit, (BidirectionalIterator<(i32, i32)>), |cit| {
         CopyConstructible::copy_constructor((cit), (it).bind_lvalue_const())
     });
-    return if {
-        temporary!(__tmp_0: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
-        Cpp17EqualityComparable::is_equal(
-            (&mut cit).bind_lvalue_const(),
-            (temporary!(
-                __tmp_0,
-                CopyConstructible::copy_constructor((&raw mut __tmp_0), (it).bind_lvalue_const())
-            ))
-            .bind_lvalue_const(),
-        )
-    } {
-        (*{
-            let mut __v: *mut (i32, i32) = ZeroInitialization::zero_init();
-            (&raw mut __v).write(Indirection::indirection((it).bind_lvalue_const()).as_ptr());
-            __v
-        })
-        .1
-    } else {
-        0
+    return {
+        temporary!(__tmp_1: *mut (i32, i32) = ZeroInitialization::zero_init());
+        if {
+            temporary!(__tmp_0: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
+            Cpp17EqualityComparable::is_equal(
+                (&mut cit).bind_lvalue_const(),
+                (temporary!(
+                    __tmp_0,
+                    CopyConstructible::copy_constructor(
+                        (&raw mut __tmp_0),
+                        (it).bind_lvalue_const()
+                    )
+                ))
+                .bind_lvalue_const(),
+            )
+        } {
+            (*(*temporary!(
+                __tmp_1,
+                (&raw mut __tmp_1)
+                    .write(Indirection::indirection((it).bind_lvalue_const()).as_ptr())
+            )))
+            .1
+        } else {
+            0
+        }
     };
 }
 pub fn main() {
@@ -50,13 +56,13 @@ unsafe fn main_0() -> i32 {
         CopyConstructible::copy_constructor((const_it), (&mut it0).bind_lvalue_const())
     });
     let mut r: i32 = if {
-        temporary!(__tmp_1: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
         Cpp17EqualityComparable::is_equal(
             (&mut const_it).bind_lvalue_const(),
             (temporary!(
-                __tmp_1,
+                __tmp_2,
                 CopyConstructible::copy_constructor(
-                    (&raw mut __tmp_1),
+                    (&raw mut __tmp_2),
                     (&mut end).bind_lvalue_const()
                 )
             ))
@@ -68,16 +74,16 @@ unsafe fn main_0() -> i32 {
         1
     };
     {
-        temporary!(__tmp_2: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
         r += ({
             temporary!(
-                __tmp_2,
+                __tmp_3,
                 CopyConstructible::copy_constructor(
-                    (&raw mut __tmp_2),
+                    (&raw mut __tmp_3),
                     (&mut it0).bind_lvalue_const()
                 )
             );
-            sink_0(ParameterObject::bind(&mut __tmp_2))
+            sink_0(ParameterObject::bind(&mut __tmp_3))
         })
     };
     r += if Cpp17EqualityComparable::is_equal(
@@ -97,12 +103,12 @@ unsafe fn main_0() -> i32 {
         )
     ));
     object!(middle, (RandomAccessIterator<u32>), |middle| {
-        temporary!(__tmp_3: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
         Addition::addition(
             (middle),
             (temporary!(
-                __tmp_3,
-                (&raw mut __tmp_3).write(CxxVector::begin((&mut values).bind_lvalue()))
+                __tmp_4,
+                (&raw mut __tmp_4).write(CxxVector::begin((&mut values).bind_lvalue()))
             ))
             .bind_lvalue_const(),
             (&(1_isize)).bind_lvalue_const(),
@@ -114,16 +120,18 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((*Indirection::indirection((&mut const_middle).bind_lvalue_const()).as_ptr()) == (8_u32))
     );
-    assert!(
-        ({
-            let mut __v: bool = ZeroInitialization::zero_init();
-            (&raw mut __v).write(Cpp17EqualityComparable::is_equal(
-                (&mut const_middle).bind_lvalue_const(),
-                (&mut middle).bind_lvalue_const(),
-            ));
-            __v
-        })
-    );
+    {
+        temporary!(__tmp_5: bool = ZeroInitialization::zero_init());
+        assert!(
+            (*temporary!(
+                __tmp_5,
+                (&raw mut __tmp_5).write(Cpp17EqualityComparable::is_equal(
+                    (&mut const_middle).bind_lvalue_const(),
+                    (&mut middle).bind_lvalue_const()
+                ))
+            ))
+        )
+    };
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}
