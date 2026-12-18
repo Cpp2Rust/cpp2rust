@@ -98,8 +98,8 @@ unsafe fn main_0() -> i32 {
     cookie.inner.b = 3;
     assert!(((consume_3(&cookie,)) == (23)));
     assert!(
-        (((data[(0) as usize]) == (22)) && ((data[(1) as usize]) == (22)))
-            && ((data[(3) as usize]) == (8))
+        ((((data[(0) as usize]) == (22)) && ((data[(1) as usize]) == (22)))
+            && ((data[(3) as usize]) == (8)))
     );
     assert!(((get_1(&cookie,)) == (2)));
     let mut local: Inner = <Inner>::default();

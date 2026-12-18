@@ -109,12 +109,12 @@ fn main_0() -> i32 {
     head = ({ Delete_2((head).clone(), 0) });
     head = ({ Delete_2((head).clone(), -2_i32) });
     assert!(
-        (((((({ Find_0((head).clone(), 0,) }).with(|__s| __s.val) == 4)
+        ((((((({ Find_0((head).clone(), 0,) }).with(|__s| __s.val) == 4)
             && (({ Find_0((head).clone(), 1,) }).with(|__s| __s.val) == 3))
             && (({ Find_0((head).clone(), 2,) }).with(|__s| __s.val) == 2))
             && (({ Find_0((head).clone(), 3,) }).with(|__s| __s.val) == 1))
             && (({ Find_0((head).clone(), 4,) }).with(|__s| __s.val) == -1_i32))
-            && (({ Find_0((head).clone(), 5,) }).is_null())
+            && (({ Find_0((head).clone(), 5,) }).is_null()))
     );
     return 0;
 }

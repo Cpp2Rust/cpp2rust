@@ -21,8 +21,8 @@ unsafe fn main_0() -> i32 {
     let mut vptr1: *mut ::libc::c_void = libc::bsearch(
         ((&mut a1[(0) as usize] as *mut i32) as *const ::libc::c_void),
         (a1.as_mut_ptr() as *const ::libc::c_void),
-        1_usize,
-        ::std::mem::size_of::<i32>(),
+        (1_usize),
+        (::std::mem::size_of::<i32>()),
         Some(std::mem::transmute::<
             *const (),
             unsafe extern "C" fn(*const ::libc::c_void, *const ::libc::c_void) -> i32,

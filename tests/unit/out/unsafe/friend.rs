@@ -83,10 +83,10 @@ unsafe fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             let _a: *const V = &a;
             operator_eq_1(_a, &c)
-        })
+        }))
     );
     assert!(((scaled_2(&c, 2,)) == (8)));
     assert!(((scaled_3(&c, 1.5_f64,)) == (6_f64)));

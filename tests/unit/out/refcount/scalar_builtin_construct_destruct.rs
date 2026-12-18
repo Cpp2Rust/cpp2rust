@@ -32,7 +32,7 @@ fn main_0() -> i32 {
     let mut p: Ptr<i32> = ({ zero_0() });
     assert!((i == 0));
     assert!((d == 0_f64));
-    assert!((p).is_null());
+    assert!(((p).is_null()));
     assert!((({ zero_1() }) == 0_i64));
     let x: Value<i32> = Rc::new(RefCell::new(5));
     ({ destroy_2((x.as_pointer())) });

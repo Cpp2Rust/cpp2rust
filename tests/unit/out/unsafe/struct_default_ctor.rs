@@ -87,7 +87,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut d: *mut Declared = std::ptr::null_mut();
-    assert!((d).is_null());
+    assert!(((d).is_null()));
     let mut s: S = <S>::default();
     assert!(((s.a) == (11)));
     assert!(((s.b as i32) == (true as i32)));

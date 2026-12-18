@@ -15,11 +15,11 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut n: u32 = 17_u32;
-    let mut d: u32 = n;
+    let mut d: u32 = (n);
     assert!(((d) == (17_u32)));
     let mut name: *const libc::c_char = c"dir/file.txt".as_ptr();
     let mut p: Vec<libc::c_char> = {
-        let mut __v = ::std::ffi::CStr::from_ptr(name)
+        let mut __v = ::std::ffi::CStr::from_ptr((name))
             .to_bytes()
             .iter()
             .map(|&__b| __b as libc::c_char)
@@ -30,22 +30,22 @@ unsafe fn main_0() -> i32 {
     let _dtor_p = std::mem::DropGuard::new(&raw mut p, |__p| unsafe {
         Destructible::destroy(BindTo::bind_lvalue(__p))
     });
-    let mut s: Vec<libc::c_char> = p;
+    let mut s: Vec<libc::c_char> = (p);
     let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
         Destructible::destroy(BindTo::bind_lvalue(__p))
     });
-    assert!(((s.len() - 1) == (12_usize)));
+    assert!((((s).len() - 1) == (12_usize)));
     assert!(
-        s == {
+        ((s) == {
             std::slice::from_raw_parts(
-                c"dir/file.txt".as_ptr(),
+                (c"dir/file.txt".as_ptr()),
                 (0..)
-                    .take_while(|&i| *c"dir/file.txt".as_ptr().add(i) != 0)
+                    .take_while(|&i| *(c"dir/file.txt".as_ptr()).add(i) != 0)
                     .count()
                     + 1,
             )
             .to_vec()
-        }
+        })
     );
     return 0;
 }

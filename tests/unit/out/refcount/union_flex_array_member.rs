@@ -74,7 +74,7 @@ fn main_0() -> i32 {
     assert!((((q.read()) as i32) == 20));
     q.write(187_u8);
     assert!((((q.read()) as i32) == 187));
-    libcc2rs::c_free((n).to_any());
+    libcc2rs::c_free(((n).to_any()));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

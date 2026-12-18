@@ -16,10 +16,10 @@ fn main_0() -> i32 {
             Some(__m) => nix::sys::stat::Mode::from_bits_truncate(i32::get(__m) as ::libc::mode_t),
             None => nix::sys::stat::Mode::empty(),
         };
-        match Ptr::<i8>::from_string_literal(b"/dev/null").with_c_bytes(|__path| {
+        match (Ptr::<i8>::from_string_literal(b"/dev/null")).with_c_bytes(|__path| {
             nix::fcntl::open(
                 __path,
-                nix::fcntl::OFlag::from_bits_retain(::libc::O_RDONLY),
+                nix::fcntl::OFlag::from_bits_retain((::libc::O_RDONLY)),
                 __mode,
             )
         }) {
@@ -30,8 +30,8 @@ fn main_0() -> i32 {
             }
         }
     };
-    FdRegistry::close(fd);
-    return if (FdRegistry::close(fd) == -1_i32) {
+    FdRegistry::close((fd));
+    return if (FdRegistry::close((fd)) == -1_i32) {
         0
     } else {
         1

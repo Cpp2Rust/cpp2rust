@@ -18,14 +18,17 @@ fn main_0() -> i32 {
         Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
     });
     let __rhs = (*sentinel.borrow());
-    ({ (*m.borrow_mut()).subscript(sentinel.as_pointer(), || 0_i32) }).write(__rhs);
+    ({ (*m.borrow_mut()).subscript((sentinel.as_pointer()), || 0_i32) }).write(__rhs);
     object!(
         it,
         (BidirectionalIterator<(Value<i32>, Value<i32>)>),
-        |it| (it.clone()).write(
-            m.as_pointer()
-                .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.find(&sentinel.as_pointer()))
-        )
+        |it| {
+            (it.clone()).write(
+                (m.as_pointer()).with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| {
+                    __m.find(&(sentinel.as_pointer()))
+                }),
+            )
+        }
     );
     let mut p: Ptr<i32> = ((*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
         .as_pointer()
@@ -62,7 +65,7 @@ fn main_0() -> i32 {
         'loop_: while ((*i.borrow()) < (*sentinel.borrow())) {
             'for_body: {
                 let __rhs = (*i.borrow());
-                ({ (*m.borrow_mut()).subscript(i.as_pointer(), || 0_i32) }).write(__rhs);
+                ({ (*m.borrow_mut()).subscript((i.as_pointer()), || 0_i32) }).write(__rhs);
             }
             (*i.borrow_mut()).prefix_inc();
         }
@@ -72,7 +75,7 @@ fn main_0() -> i32 {
         'loop_: while ((*i.borrow()) <= N) {
             'for_body: {
                 let __rhs = (*i.borrow());
-                ({ (*m.borrow_mut()).subscript(i.as_pointer(), || 0_i32) }).write(__rhs);
+                ({ (*m.borrow_mut()).subscript((i.as_pointer()), || 0_i32) }).write(__rhs);
             }
             (*i.borrow_mut()).prefix_inc();
         }
@@ -122,7 +125,9 @@ fn main_0() -> i32 {
         .deref())
     .1
     .borrow_mut()) = 57005;
-    assert!(((({ (*m.borrow_mut()).subscript(sentinel.as_pointer(), || 0_i32) }).read()) == 57005));
+    assert!(
+        ((({ (*m.borrow_mut()).subscript((sentinel.as_pointer()), || 0_i32) }).read()) == 57005)
+    );
     assert!(((p.read()) == 57005));
     assert!(({ ((*m.borrow()).len() == (((N + 1) as u32) as usize)) }));
     let mut prev: i32 = -1_i32;
@@ -131,17 +136,14 @@ fn main_0() -> i32 {
             __begin1,
             (BidirectionalIterator<(Value<i32>, Value<i32>)>),
             |__begin1| (__begin1.clone()).write(
-                m.as_pointer()
-                    .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.begin())
+                (m.as_pointer()).with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.begin())
             )
         );
         object!(
             __end1,
             (BidirectionalIterator<(Value<i32>, Value<i32>)>),
-            |__end1| (__end1.clone()).write(
-                m.as_pointer()
-                    .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end())
-            )
+            |__end1| (__end1.clone())
+                .write((m.as_pointer()).with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end()))
         );
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),

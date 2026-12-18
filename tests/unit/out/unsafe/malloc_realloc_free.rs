@@ -17,12 +17,12 @@ unsafe fn main_0() -> i32 {
     let mut __do_while = true;
     'loop_: while __do_while || (false) {
         __do_while = false;
-        let mut p: *mut i32 = ((c_malloc(::std::mem::size_of::<i32>())) as *mut i32);
+        let mut p: *mut i32 = ((c_malloc((::std::mem::size_of::<i32>()))) as *mut i32);
         (*p) = 42;
         assert!(((*p) == (42)));
         c_free((p as *mut ::libc::c_void));
         let mut arr: *mut i32 =
-            ((c_malloc((4_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize))))
+            ((c_malloc(((4_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)))))
                 as *mut i32);
         {
             let mut i: i32 = 0;
@@ -37,13 +37,13 @@ unsafe fn main_0() -> i32 {
         assert!(((*arr.offset((3) as isize)) == (30)));
         c_free((arr as *mut ::libc::c_void));
         let mut grow: *mut i32 =
-            ((c_malloc((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize))))
+            ((c_malloc(((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)))))
                 as *mut i32);
         (*grow.offset((0) as isize)) = 1;
         (*grow.offset((1) as isize)) = 2;
         grow = ((c_realloc(
             (grow as *mut ::libc::c_void),
-            (4_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)),
+            ((4_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize))),
         )) as *mut i32);
         (*grow.offset((2) as isize)) = 3;
         (*grow.offset((3) as isize)) = 4;
@@ -52,7 +52,8 @@ unsafe fn main_0() -> i32 {
         assert!(((*grow.offset((2) as isize)) == (3)));
         assert!(((*grow.offset((3) as isize)) == (4)));
         c_free((grow as *mut ::libc::c_void));
-        let mut zeros: *mut i32 = ((c_calloc(4_usize, ::std::mem::size_of::<i32>())) as *mut i32);
+        let mut zeros: *mut i32 =
+            ((c_calloc((4_usize), (::std::mem::size_of::<i32>()))) as *mut i32);
         {
             let mut i: i32 = 0;
             'loop_: while ((i) < (4)) {

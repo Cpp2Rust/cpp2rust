@@ -53,7 +53,7 @@ pub unsafe fn exit_from_nested_call_1() {
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut local_static_2)).tag),
     );
     object!(automatic, Tracker::constructor_1(3));
-    libcc2rs::cpp2rust_exit(0);
+    libcc2rs::cpp2rust_exit((0));
 }
 static mut local_static_2: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
     {

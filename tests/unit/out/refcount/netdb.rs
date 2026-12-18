@@ -22,37 +22,37 @@ pub fn test_ipv4_literal_0() {
         ({
             let mut __tmp_0 = { (hints.as_pointer()) };
             let mut __tmp_1 = { (res.as_pointer()) };
-            let __family = if __tmp_0.is_null() {
+            let __family = if (__tmp_0).is_null() {
                 ::libc::AF_UNSPEC
             } else {
-                __tmp_0.with(|__h| __h.ai_family)
+                (__tmp_0).with(|__h| __h.ai_family)
             };
-            let __socktype = if __tmp_0.is_null() {
+            let __socktype = if (__tmp_0).is_null() {
                 0
             } else {
-                __tmp_0.with(|__h| __h.ai_socktype)
+                (__tmp_0).with(|__h| __h.ai_socktype)
             };
-            let __protocol = if __tmp_0.is_null() {
+            let __protocol = if (__tmp_0).is_null() {
                 0
             } else {
-                __tmp_0.with(|__h| __h.ai_protocol)
+                (__tmp_0).with(|__h| __h.ai_protocol)
             };
-            let __port: u16 = if Ptr::<i8>::from_string_literal(b"8080").is_null() {
+            let __port: u16 = if (Ptr::<i8>::from_string_literal(b"8080")).is_null() {
                 0
             } else {
-                Ptr::<i8>::from_string_literal(b"8080")
+                (Ptr::<i8>::from_string_literal(b"8080"))
                     .with_c_bytes(|__s| str::from_utf8(__s).ok()?.parse().ok())
                     .unwrap_or(0)
             };
             let mut __addrs: Vec<::std::net::IpAddr> = Vec::new();
-            if Ptr::<i8>::from_string_literal(b"127.0.0.1").is_null() {
+            if (Ptr::<i8>::from_string_literal(b"127.0.0.1")).is_null() {
                 if __family == ::libc::AF_INET6 {
                     __addrs.push(::std::net::IpAddr::V6(::std::net::Ipv6Addr::UNSPECIFIED));
                 } else {
                     __addrs.push(::std::net::IpAddr::V4(::std::net::Ipv4Addr::UNSPECIFIED));
                 }
             } else {
-                match Ptr::<i8>::from_string_literal(b"127.0.0.1")
+                match (Ptr::<i8>::from_string_literal(b"127.0.0.1"))
                     .with_c_bytes(|__s| str::from_utf8(__s).map(str::to_owned))
                 {
                     Ok(__host) => match __host.parse::<::std::net::IpAddr>() {
@@ -106,7 +106,7 @@ pub fn test_ipv4_literal_0() {
                     __ai.ai_next = __next;
                     __next = Ptr::alloc(__ai);
                 }
-                __tmp_1.write(__next);
+                (__tmp_1).write(__next);
                 0
             }
         } == 0)
@@ -125,17 +125,13 @@ pub fn test_ipv4_literal_0() {
         ((8080 % 256) as u8),
     ])));
     assert!(
-        ((field_ptr!(sin, sin_port))
-            .to_any()
-            .memcmp(&(port_be.decay()).to_any(), 2_usize)
+        (((field_ptr!(sin, sin_port)).to_any()).memcmp(&((port_be.decay()).to_any()), (2_usize))
             == 0)
     );
     let addr_be: Value<Box<[u8]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([127_u8, 0_u8, 0_u8, 1_u8])));
     assert!(
-        ((field_ptr!(sin, sin_addr))
-            .to_any()
-            .memcmp(&(addr_be.decay()).to_any(), 4_usize)
+        (((field_ptr!(sin, sin_addr)).to_any()).memcmp(&((addr_be.decay()).to_any()), (4_usize))
             == 0)
     );
     {
@@ -168,37 +164,37 @@ pub fn test_ipv6_literal_1() {
         ({
             let mut __tmp_2 = { (hints.as_pointer()) };
             let mut __tmp_3 = { (res.as_pointer()) };
-            let __family = if __tmp_2.is_null() {
+            let __family = if (__tmp_2).is_null() {
                 ::libc::AF_UNSPEC
             } else {
-                __tmp_2.with(|__h| __h.ai_family)
+                (__tmp_2).with(|__h| __h.ai_family)
             };
-            let __socktype = if __tmp_2.is_null() {
+            let __socktype = if (__tmp_2).is_null() {
                 0
             } else {
-                __tmp_2.with(|__h| __h.ai_socktype)
+                (__tmp_2).with(|__h| __h.ai_socktype)
             };
-            let __protocol = if __tmp_2.is_null() {
+            let __protocol = if (__tmp_2).is_null() {
                 0
             } else {
-                __tmp_2.with(|__h| __h.ai_protocol)
+                (__tmp_2).with(|__h| __h.ai_protocol)
             };
-            let __port: u16 = if Ptr::<i8>::from_string_literal(b"443").is_null() {
+            let __port: u16 = if (Ptr::<i8>::from_string_literal(b"443")).is_null() {
                 0
             } else {
-                Ptr::<i8>::from_string_literal(b"443")
+                (Ptr::<i8>::from_string_literal(b"443"))
                     .with_c_bytes(|__s| str::from_utf8(__s).ok()?.parse().ok())
                     .unwrap_or(0)
             };
             let mut __addrs: Vec<::std::net::IpAddr> = Vec::new();
-            if Ptr::<i8>::from_string_literal(b"::1").is_null() {
+            if (Ptr::<i8>::from_string_literal(b"::1")).is_null() {
                 if __family == ::libc::AF_INET6 {
                     __addrs.push(::std::net::IpAddr::V6(::std::net::Ipv6Addr::UNSPECIFIED));
                 } else {
                     __addrs.push(::std::net::IpAddr::V4(::std::net::Ipv4Addr::UNSPECIFIED));
                 }
             } else {
-                match Ptr::<i8>::from_string_literal(b"::1")
+                match (Ptr::<i8>::from_string_literal(b"::1"))
                     .with_c_bytes(|__s| str::from_utf8(__s).map(str::to_owned))
                 {
                     Ok(__host) => match __host.parse::<::std::net::IpAddr>() {
@@ -252,7 +248,7 @@ pub fn test_ipv6_literal_1() {
                     __ai.ai_next = __next;
                     __next = Ptr::alloc(__ai);
                 }
-                __tmp_3.write(__next);
+                (__tmp_3).write(__next);
                 0
             }
         } == 0)
@@ -270,9 +266,7 @@ pub fn test_ipv6_literal_1() {
         ((443 % 256) as u8),
     ])));
     assert!(
-        ((field_ptr!(sin6, sin6_port))
-            .to_any()
-            .memcmp(&(port_be.decay()).to_any(), 2_usize)
+        (((field_ptr!(sin6, sin6_port)).to_any()).memcmp(&((port_be.decay()).to_any()), (2_usize))
             == 0)
     );
     let addr_be: Value<Box<[u8]>> = Rc::new(RefCell::new(Box::<[_]>::from([
@@ -280,9 +274,8 @@ pub fn test_ipv6_literal_1() {
         1_u8,
     ])));
     assert!(
-        ((field_ptr!(sin6, sin6_addr))
-            .to_any()
-            .memcmp(&(addr_be.decay()).to_any(), 16_usize)
+        (((field_ptr!(sin6, sin6_addr)).to_any())
+            .memcmp(&((addr_be.decay()).to_any()), (16_usize))
             == 0)
     );
     {
@@ -305,37 +298,37 @@ pub fn test_null_hints_2() {
     assert!(
         ({
             let mut __tmp_4 = { (res.as_pointer()) };
-            let __family = if Ptr::<libcc2rs::Addrinfo>::null().is_null() {
+            let __family = if (Ptr::<libcc2rs::Addrinfo>::null()).is_null() {
                 ::libc::AF_UNSPEC
             } else {
-                Ptr::<libcc2rs::Addrinfo>::null().with(|__h| __h.ai_family)
+                (Ptr::<libcc2rs::Addrinfo>::null()).with(|__h| __h.ai_family)
             };
-            let __socktype = if Ptr::<libcc2rs::Addrinfo>::null().is_null() {
+            let __socktype = if (Ptr::<libcc2rs::Addrinfo>::null()).is_null() {
                 0
             } else {
-                Ptr::<libcc2rs::Addrinfo>::null().with(|__h| __h.ai_socktype)
+                (Ptr::<libcc2rs::Addrinfo>::null()).with(|__h| __h.ai_socktype)
             };
-            let __protocol = if Ptr::<libcc2rs::Addrinfo>::null().is_null() {
+            let __protocol = if (Ptr::<libcc2rs::Addrinfo>::null()).is_null() {
                 0
             } else {
-                Ptr::<libcc2rs::Addrinfo>::null().with(|__h| __h.ai_protocol)
+                (Ptr::<libcc2rs::Addrinfo>::null()).with(|__h| __h.ai_protocol)
             };
-            let __port: u16 = if Ptr::<i8>::from_string_literal(b"80").is_null() {
+            let __port: u16 = if (Ptr::<i8>::from_string_literal(b"80")).is_null() {
                 0
             } else {
-                Ptr::<i8>::from_string_literal(b"80")
+                (Ptr::<i8>::from_string_literal(b"80"))
                     .with_c_bytes(|__s| str::from_utf8(__s).ok()?.parse().ok())
                     .unwrap_or(0)
             };
             let mut __addrs: Vec<::std::net::IpAddr> = Vec::new();
-            if Ptr::<i8>::from_string_literal(b"127.0.0.1").is_null() {
+            if (Ptr::<i8>::from_string_literal(b"127.0.0.1")).is_null() {
                 if __family == ::libc::AF_INET6 {
                     __addrs.push(::std::net::IpAddr::V6(::std::net::Ipv6Addr::UNSPECIFIED));
                 } else {
                     __addrs.push(::std::net::IpAddr::V4(::std::net::Ipv4Addr::UNSPECIFIED));
                 }
             } else {
-                match Ptr::<i8>::from_string_literal(b"127.0.0.1")
+                match (Ptr::<i8>::from_string_literal(b"127.0.0.1"))
                     .with_c_bytes(|__s| str::from_utf8(__s).map(str::to_owned))
                 {
                     Ok(__host) => match __host.parse::<::std::net::IpAddr>() {
@@ -389,7 +382,7 @@ pub fn test_null_hints_2() {
                     __ai.ai_next = __next;
                     __next = Ptr::alloc(__ai);
                 }
-                __tmp_4.write(__next);
+                (__tmp_4).write(__next);
                 0
             }
         } == 0)
@@ -402,9 +395,7 @@ pub fn test_null_hints_2() {
     let addr_be: Value<Box<[u8]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([127_u8, 0_u8, 0_u8, 1_u8])));
     assert!(
-        ((field_ptr!(sin, sin_addr))
-            .to_any()
-            .memcmp(&(addr_be.decay()).to_any(), 4_usize)
+        (((field_ptr!(sin, sin_addr)).to_any()).memcmp(&((addr_be.decay()).to_any()), (4_usize))
             == 0)
     );
     {

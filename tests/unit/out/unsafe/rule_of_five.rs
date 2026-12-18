@@ -135,39 +135,41 @@ unsafe fn main_0() -> i32 {
         object!(a, Buffer::constructor_1(4));
         object!(b, Buffer::constructor_2(LvalueRef::bind(&a)));
         assert!(
-            (((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (2))
+            ((((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (2))
                 && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (1)))
-                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (0))
+                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (0)))
         );
         b.data[(0) as usize] = 100;
         assert!(((a.data[(0) as usize]) == (0)));
         object!(c, Buffer::constructor_3(RvalueRef::bind(&mut a)));
         assert!(
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (3))
-                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (1))
+            (((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (3))
+                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (1)))
         );
-        assert!(((a.size) == (0)) && ((a.data[(0) as usize]) == (-1_i32)));
-        assert!(((c.size) == (4)) && ((c.data[(3) as usize]) == (3)));
+        assert!((((a.size) == (0)) && ((a.data[(0) as usize]) == (-1_i32))));
+        assert!((((c.size) == (4)) && ((c.data[(3) as usize]) == (3))));
         object!(d, (Buffer), |d| make_3(d, 2,));
         assert!(
-            ((d.size) == (2)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (2))
+            (((d.size) == (2))
+                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (2)))
         );
         assign!(d = b);
         assert!(
-            (((d.size) == (4)) && ((d.data[(0) as usize]) == (100)))
-                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (2))
+            ((((d.size) == (4)) && ((d.data[(0) as usize]) == (100)))
+                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (2)))
         );
         assign!(d = RvalueRef(c));
         assert!(
-            (((d.data[(0) as usize]) == (0)) && ((c.size) == (0)))
-                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (3))
+            ((((d.data[(0) as usize]) == (0)) && ((c.size) == (0)))
+                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (3)))
         );
         ({
             let _o: *mut Buffer = &mut d;
             assign!(d = RvalueRef(*_o))
         });
         assert!(
-            ((d.size) == (4)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (3))
+            (((d.size) == (4))
+                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_2)) == (3)))
         );
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)) == (0)));

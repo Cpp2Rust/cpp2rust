@@ -25,25 +25,25 @@ fn main_0() -> i32 {
         Constructor::constructor(
             (rows.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                temporary!(__tmp_0, {
+                (temporary!(__tmp_0, {
                     Constructor::constructor(
                         (__tmp_0.as_pointer().decay().offset(0)),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
-                            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])))).decay(),
+                            ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])))).decay()),
                             3,
                         ))))
                         .as_pointer())
                         .bind_parameter_object(),),
                     );
                 })
-                .decay(),
+                .decay()),
                 1,
             ))))
             .as_pointer())
             .bind_parameter_object(),),
         )
     });
-    CxxVector::reserve((rows.as_pointer()).bind_lvalue(), 2_usize);
+    CxxVector::reserve((rows.as_pointer()).bind_lvalue(), (2_usize));
     let calls: Value<i32> = Rc::new(RefCell::new(0));
     let mut alias: Ptr<CxxVector<CxxVector<i32>>> = (rows.as_pointer());
     {
@@ -64,7 +64,7 @@ fn main_0() -> i32 {
                         ParameterObject::bind(__pos.as_pointer()),
                         (temporary!(
                             __tmp_2 = Rc::new(RefCell::new(CxxVector::data(
-                                (CxxVector::element(((alias).clone()).bind_lvalue(), 0_usize))
+                                (CxxVector::element(((alias).clone()).bind_lvalue(), (0_usize)))
                                     .bind_lvalue()
                             )))
                         ))
@@ -72,8 +72,11 @@ fn main_0() -> i32 {
                         (temporary!(
                             __tmp_3 = Rc::new(RefCell::new(
                                 CxxVector::data(
-                                    (CxxVector::element(((alias).clone()).bind_lvalue(), 0_usize))
-                                        .bind_lvalue()
+                                    (CxxVector::element(
+                                        ((alias).clone()).bind_lvalue(),
+                                        (0_usize)
+                                    ))
+                                    .bind_lvalue()
                                 )
                                 .offset((3) as isize)
                             ))
@@ -99,8 +102,8 @@ fn main_0() -> i32 {
         (*calls.borrow()),
         CxxVector::size((rows.as_pointer()).bind_lvalue_const()),
         (CxxVector::element(
-            (CxxVector::element((rows.as_pointer()).bind_lvalue(), 1_usize)).bind_lvalue(),
-            2_usize
+            (CxxVector::element((rows.as_pointer()).bind_lvalue(), (1_usize))).bind_lvalue(),
+            (2_usize)
         )
         .read())
     );

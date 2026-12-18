@@ -173,7 +173,7 @@ fn main_0() -> i32 {
     assert!((cr.with(|__s| __s.a_) == 9));
     object!(t, S::constructor_1(0));
     assert!(({ S::is(LvalueRef::bind(s.as_pointer()), (s.as_pointer()),) }));
-    assert!(!({ S::is(LvalueRef::bind(s.as_pointer()), (t.as_pointer()),) }));
+    assert!((!({ S::is(LvalueRef::bind(s.as_pointer()), (t.as_pointer()),) })));
     let mut p: Ptr<S> = {
         let __p = Ptr::alloc(<S>::zero_init());
         S::constructor_1(__p.clone(), 1);
@@ -191,7 +191,7 @@ fn main_0() -> i32 {
     ({ S::destroy(LvalueRef::bind((h).clone())) });
     ({ S::reset(LvalueRef::bind(s.as_pointer())) });
     assert!(({ (*s.borrow()).a_ } == 0));
-    assert!(({ (*s.borrow()).self__.clone() }).is_null());
+    assert!((({ (*s.borrow()).self__.clone() }).is_null()));
     assert!(
         ((({ S::copy_if_different(LvalueRef::bind(s.as_pointer()), (s.as_pointer()),) }) as i32)
             == (false as i32))
@@ -216,7 +216,7 @@ fn main_0() -> i32 {
         u1,
         S::constructor_3(1, Pointer::bind((s_const.as_pointer())))
     );
-    assert!(({ (*u1.borrow()).self__.clone() }).is_null());
+    assert!((({ (*u1.borrow()).self__.clone() }).is_null()));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

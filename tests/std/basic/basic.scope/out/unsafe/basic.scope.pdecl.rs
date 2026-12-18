@@ -46,7 +46,7 @@ pub unsafe fn test_1() {
         assert!(((node.next) != (outer)));
         assert!((((*node.next).value) == (7)));
     }
-    assert!((node.next).is_null());
+    assert!(((node.next).is_null()));
     assert!(((node.value) == (3)));
 }
 pub unsafe fn test_2() {
@@ -92,13 +92,13 @@ pub unsafe fn plain_function_5() -> *const libc::c_char {
     return c"plain_function".as_ptr();
 }
 pub unsafe fn test_6() {
-    assert!(((libc::strcmp(plain_function_5(), c"plain_function".as_ptr())) == (0)));
+    assert!(((libc::strcmp((plain_function_5()), (c"plain_function".as_ptr()))) == (0)));
     assert!(((plain_function_5()) == (plain_function_5())));
     object!(
         object,
         p9_func_declared_before_function_body_RecordsConstructorName::constructor_1()
     );
-    assert!(((libc::strcmp(object.name, c"RecordsConstructorName".as_ptr())) == (0)));
+    assert!(((libc::strcmp((object.name), (c"RecordsConstructorName".as_ptr()))) == (0)));
     let mut enclosing: *const libc::c_char = c"test".as_ptr();
     let mut lambda: FnPtr<fn() -> *const libc::c_char> =
         FnPtr::<fn() -> *const libc::c_char>::new(|| -> *const libc::c_char {
@@ -107,7 +107,7 @@ pub unsafe fn test_6() {
             }
         });
     assert!(((lambda.call()) != (enclosing)));
-    assert!(((libc::strcmp(enclosing, c"test".as_ptr())) == (0)));
+    assert!(((libc::strcmp((enclosing), (c"test".as_ptr()))) == (0)));
 }
 pub unsafe fn test_7() {
     let mut values: [i32; 3] = [2, 5, 9];

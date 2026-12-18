@@ -20,9 +20,9 @@ pub unsafe fn test_0() {
             == (3_usize))
     );
     assert!(
-        (((CxxVector::size((&mut v).bind_lvalue_const())) == (2_usize))
-            && ((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)) == (2)))
-            && ((*CxxVector::element((&mut v).bind_lvalue(), 1_usize)) == (3))
+        ((((CxxVector::size((&mut v).bind_lvalue_const())) == (2_usize))
+            && ((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))) == (2)))
+            && ((*CxxVector::element((&mut v).bind_lvalue(), (1_usize))) == (3)))
     );
     assert!(
         ((CxxVector::erase_value((&mut v).bind_lvalue(), (&mut (4)).bind_lvalue_const()))
@@ -92,12 +92,12 @@ pub unsafe fn test_1() {
     );
     assert!(((CxxVector::size((&mut v).bind_lvalue_const())) == (2_usize)));
     assert!(
-        (((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).key) == (2))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).payload) == (20))
+        ((((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))).key) == (2))
+            && (((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))).payload) == (20)))
     );
     assert!(
-        (((*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).key) == (3))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).payload) == (40))
+        ((((*CxxVector::element((&mut v).bind_lvalue(), (1_usize))).key) == (3))
+            && (((*CxxVector::element((&mut v).bind_lvalue(), (1_usize))).payload) == (40)))
     );
 }
 pub fn main() {

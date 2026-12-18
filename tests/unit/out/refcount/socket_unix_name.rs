@@ -10,17 +10,17 @@ pub fn check_name_0(mut fd: i32, mut path: Ptr<i8>) {
     let full: Value<libcc2rs::SockaddrStorage> = Rc::new(RefCell::new(Default::default()));
     {
         let mut __tmp_0 = { (full.as_pointer()).to_any() };
-        __tmp_0.memset((165) as u8, 128usize);
-        (__tmp_0).clone()
+        (__tmp_0).memset((165) as u8, (128usize));
+        ((__tmp_0).clone())
     };
     let actual: Value<libc::socklen_t> = Rc::new(RefCell::new((128usize as libc::socklen_t)));
     assert!(
         ({
             let mut __tmp_1 = { (full.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>() };
             let mut __tmp_2 = { (actual.as_pointer()) };
-            match nix::sys::socket::getsockname::<nix::sys::socket::SockaddrStorage>(fd) {
+            match nix::sys::socket::getsockname::<nix::sys::socket::SockaddrStorage>((fd)) {
                 Ok(__ss) => {
-                    Sockaddr::encode(&__ss, &__tmp_1, &__tmp_2);
+                    Sockaddr::encode(&__ss, &(__tmp_1), &(__tmp_2));
                     0
                 }
                 Err(__e) => {
@@ -35,7 +35,7 @@ pub fn check_name_0(mut fd: i32, mut path: Ptr<i8>) {
     assert!(({ (((*actual.borrow()) as usize) < 128usize) }));
     if !(path).is_null() {
         let mut path_len: libc::socklen_t = (((2_usize as usize)
-            .wrapping_add(path.to_c_string_iterator().count()))
+            .wrapping_add((path).to_c_string_iterator().count()))
             as libc::socklen_t);
         assert!(
             ({
@@ -44,12 +44,12 @@ pub fn check_name_0(mut fd: i32, mut path: Ptr<i8>) {
             })
         );
         assert!(
-            ((array_field_ptr!(
+            (((array_field_ptr!(
                 ((full.as_pointer()).reinterpret_cast::<libcc2rs::SockaddrUn>()),
                 sun_path
             ))
-            .to_any()
-            .memcmp(&(path).to_any(), path.to_c_string_iterator().count())
+            .to_any())
+            .memcmp(&((path).to_any()), ((path).to_c_string_iterator().count()))
                 == 0)
         );
     } else {
@@ -88,18 +88,19 @@ pub fn check_name_0(mut fd: i32, mut path: Ptr<i8>) {
                     Rc::new(RefCell::new((0..136).map(|_| 0_u8).collect::<Box<[u8]>>()));
                 {
                     let mut __tmp_3 = { (out.decay()).to_any() };
-                    __tmp_3.memset((165) as u8, ::std::mem::size_of::<[u8; 136]>());
-                    (__tmp_3).clone()
+                    (__tmp_3).memset((165) as u8, (::std::mem::size_of::<[u8; 136]>()));
+                    ((__tmp_3).clone())
                 };
                 let len: Value<libc::socklen_t> = Rc::new(RefCell::new(capacities[(i) as usize]));
                 assert!(
                     ({
                         let mut __tmp_4 = { out.decay().reinterpret_cast::<libcc2rs::Sockaddr>() };
                         let mut __tmp_5 = { (len.as_pointer()) };
-                        match nix::sys::socket::getsockname::<nix::sys::socket::SockaddrStorage>(fd)
-                        {
+                        match nix::sys::socket::getsockname::<nix::sys::socket::SockaddrStorage>(
+                            (fd),
+                        ) {
                             Ok(__ss) => {
-                                Sockaddr::encode(&__ss, &__tmp_4, &__tmp_5);
+                                Sockaddr::encode(&__ss, &(__tmp_4), &(__tmp_5));
                                 0
                             }
                             Err(__e) => {
@@ -116,9 +117,8 @@ pub fn check_name_0(mut fd: i32, mut path: Ptr<i8>) {
                     (*actual.borrow())
                 } as u32);
                 assert!(
-                    ((out.decay())
-                        .to_any()
-                        .memcmp(&(full.as_pointer()).to_any(), (copied as usize))
+                    (((out.decay()).to_any())
+                        .memcmp(&((full.as_pointer()).to_any()), (copied as usize))
                         == 0)
                 );
                 {
@@ -141,19 +141,19 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut fd: i32 = {
-        let __family = match 1 {
+        let __family = match (1) {
             ::libc::AF_INET => nix::sys::socket::AddressFamily::Inet,
             ::libc::AF_INET6 => nix::sys::socket::AddressFamily::Inet6,
             ::libc::AF_UNIX => nix::sys::socket::AddressFamily::Unix,
             __d => panic!("socket: unsupported domain {__d}"),
         };
-        let __flags = nix::sys::socket::SockFlag::from_bits_truncate(libc::SOCK_DGRAM);
-        let __ty = match libc::SOCK_DGRAM & !nix::sys::socket::SockFlag::all().bits() {
+        let __flags = nix::sys::socket::SockFlag::from_bits_truncate((libc::SOCK_DGRAM));
+        let __ty = match (libc::SOCK_DGRAM) & !nix::sys::socket::SockFlag::all().bits() {
             ::libc::SOCK_STREAM => nix::sys::socket::SockType::Stream,
             ::libc::SOCK_DGRAM => nix::sys::socket::SockType::Datagram,
             __t => panic!("socket: unsupported type {__t}"),
         };
-        let __proto = match 0 {
+        let __proto = match (0) {
             0 => None,
             ::libc::IPPROTO_TCP => Some(nix::sys::socket::SockProtocol::Tcp),
             ::libc::IPPROTO_UDP => Some(nix::sys::socket::SockProtocol::Udp),
@@ -172,17 +172,17 @@ fn main_0() -> i32 {
     let addr: Value<libcc2rs::SockaddrStorage> = Rc::new(RefCell::new(Default::default()));
     {
         let mut __tmp_6 = { (addr.as_pointer()).to_any() };
-        __tmp_6.memset((0) as u8, 128usize);
-        (__tmp_6).clone()
+        (__tmp_6).memset((0) as u8, (128usize));
+        ((__tmp_6).clone())
     };
     let len: Value<libc::socklen_t> = Rc::new(RefCell::new((128usize as libc::socklen_t)));
     assert!(
         ({
             let mut __tmp_7 = { (addr.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>() };
             let mut __tmp_8 = { (len.as_pointer()) };
-            match nix::sys::socket::getsockname::<nix::sys::socket::SockaddrStorage>(fd) {
+            match nix::sys::socket::getsockname::<nix::sys::socket::SockaddrStorage>((fd)) {
                 Ok(__ss) => {
-                    Sockaddr::encode(&__ss, &__tmp_7, &__tmp_8);
+                    Sockaddr::encode(&__ss, &(__tmp_7), &(__tmp_8));
                     0
                 }
                 Err(__e) => {
@@ -196,22 +196,22 @@ fn main_0() -> i32 {
         (addr.as_pointer()).reinterpret_cast::<libcc2rs::SockaddrUn>();
     {
         let mut __tmp_9 = { (array_field_ptr!(un, sun_path)).to_any() };
-        __tmp_9.memcpy(
-            &(Ptr::<i8>::from_string_literal(b"socket-unix-name")).to_any(),
-            ::std::mem::size_of::<[i8; 17]>(),
+        (__tmp_9).memcpy(
+            &((Ptr::<i8>::from_string_literal(b"socket-unix-name")).to_any()),
+            (::std::mem::size_of::<[i8; 17]>()),
         );
-        (__tmp_9).clone()
+        ((__tmp_9).clone())
     };
     assert!(
         (match Sockaddr::decode(
-            &(addr.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>(),
+            &((addr.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>()),
             (((2_usize as usize).wrapping_add(
-                array_field_ptr!(un, sun_path)
+                (array_field_ptr!(un, sun_path))
                     .to_c_string_iterator()
                     .count()
             )) as libc::socklen_t)
         ) {
-            Some(__addr) => match nix::sys::socket::bind(fd, &*__addr) {
+            Some(__addr) => match nix::sys::socket::bind((fd), &*__addr) {
                 Ok(()) => 0,
                 Err(__e) => {
                     libcc2rs::cpp2rust_errno().write(__e as i32);
@@ -225,9 +225,9 @@ fn main_0() -> i32 {
         } == 0)
     );
     ({ check_name_0(fd, array_field_ptr!(un, sun_path)) });
-    assert!((FdRegistry::close(fd) == 0));
+    assert!((FdRegistry::close((fd)) == 0));
     assert!(
-        (match array_field_ptr!(un, sun_path).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
+        (match (array_field_ptr!(un, sun_path)).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
             Ok(()) => 0,
             Err(__e) => {
                 libcc2rs::cpp2rust_errno().write(__e as i32);

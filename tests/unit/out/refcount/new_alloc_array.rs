@@ -15,11 +15,11 @@ fn main_0() -> i32 {
         Ptr::alloc_array((0..100_usize).map(|_| 0_i32).collect::<Box<[i32]>>());
     {
         let mut __tmp_0 = { (array).to_any() };
-        __tmp_0.memset(
+        (__tmp_0).memset(
             (0) as u8,
-            (::std::mem::size_of::<i32>() as usize).wrapping_mul(100_usize),
+            ((::std::mem::size_of::<i32>() as usize).wrapping_mul(100_usize)),
         );
-        (__tmp_0).clone()
+        ((__tmp_0).clone())
     };
     elem!(array, 99).write(-1_i32);
     {

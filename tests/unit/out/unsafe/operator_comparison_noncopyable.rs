@@ -66,10 +66,10 @@ unsafe fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             let _x: *const S = &b;
             operator_lt_1(_x, &a)
-        })
+        }))
     );
     return 0;
 }

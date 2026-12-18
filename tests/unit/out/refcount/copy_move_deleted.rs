@@ -127,9 +127,9 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(a, NoCopy::constructor_1(1));
     object!(b, NoCopy::constructor_3(RvalueRef::bind(a.as_pointer())));
-    assert!(({ (*b.borrow()).v } == 1) && ({ (*a.borrow()).v } == 0));
+    assert!((({ (*b.borrow()).v } == 1) && ({ (*a.borrow()).v } == 0)));
     assign!(a = RvalueRef(b));
-    assert!(({ (*a.borrow()).v } == 1) && ({ (*b.borrow()).v } == 0));
+    assert!((({ (*a.borrow()).v } == 1) && ({ (*b.borrow()).v } == 0)));
     ({ bump_0((a.as_pointer())) });
     assert!(({ (*a.borrow()).v } == 2));
     let p: Value<PrivateCopy> = Rc::new(RefCell::new(<PrivateCopy>::default()));
@@ -138,9 +138,9 @@ fn main_0() -> i32 {
         q,
         PrivateCopy::constructor_3(RvalueRef::bind(p.as_pointer()))
     );
-    assert!(({ (*q.borrow()).v } == 3) && ({ (*p.borrow()).v } == 0));
+    assert!((({ (*q.borrow()).v } == 3) && ({ (*p.borrow()).v } == 0)));
     assign!(p = RvalueRef(q));
-    assert!(({ (*p.borrow()).v } == 3) && ({ (*q.borrow()).v } == 0));
+    assert!((({ (*p.borrow()).v } == 3) && ({ (*q.borrow()).v } == 0)));
     let im: Value<Immovable> = Rc::new(RefCell::new(<Immovable>::default()));
     (*im.borrow_mut()).v = 4;
     ({ bump_ref_1(im.as_pointer()) });
@@ -157,8 +157,8 @@ fn main_0() -> i32 {
         )
     });
     assert!(
-        (({ (*d.borrow()).inner.v } == 6) && ({ (*d.borrow()).tag } == 7))
-            && ({ (*c.borrow()).inner.v } == 0)
+        ((({ (*d.borrow()).inner.v } == 6) && ({ (*d.borrow()).tag } == 7))
+            && ({ (*c.borrow()).inner.v } == 0))
     );
     object!(h, VecHolder::constructor_1());
     object!(h2, (VecHolder), |h2| {

@@ -39,7 +39,7 @@ const _: () = assert!(true, "std::constructible_from<int, const Ratio &>");
 const _: () = assert!(!(false), "!std::constructible_from<Meters, const Ratio &>");
 pub unsafe fn test_0() {
     let mut source: (i32, p1_constructible_from_Ratio) = (
-        2,
+        (2),
         (p1_constructible_from_Ratio {
             numerator: 9,
             denominator: 3,
@@ -50,18 +50,18 @@ pub unsafe fn test_0() {
         ((p1_constructible_from_Meters, i32)),
         |converted| {
             {
-                let (__return, (__arg0,)) = (&raw mut (*(converted)).0, (&raw mut source.0,));
+                let (__return, (__arg0,)) = (&raw mut (*(converted)).0, (&raw mut (source).0,));
                 p1_constructible_from_Meters::constructor_1(__return, (*__arg0));
             };
             {
-                let (__return, (__arg0,)) = (&raw mut (*(converted)).1, (&raw mut source.1,));
+                let (__return, (__arg0,)) = (&raw mut (*(converted)).1, (&raw mut (source).1,));
                 __return.write(p1_constructible_from_Ratio::to_i32(LvalueRef::bind(
                     &raw const (*__arg0),
                 )));
             };
         }
     );
-    assert!(((converted.0.value) == (2)) && ((converted.1) == (3)));
+    assert!(((((converted).0.value) == (2)) && (((converted).1) == (3))));
 }
 #[repr(C)]
 #[derive(

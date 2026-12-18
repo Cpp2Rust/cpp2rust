@@ -78,7 +78,7 @@ unsafe fn main_0() -> i32 {
     assert!(((c.v) == (3)));
     assert!(((move_m_1(5,)) == (5)));
     object!(d, D::constructor_1());
-    assert!(((d.n) == (0)) && ((d.p).is_null()));
+    assert!((((d.n) == (0)) && ((d.p).is_null())));
     object!(derived, Derived::constructor_1(3));
     let mut base: *mut dyn Base = (&mut derived as *mut Derived);
     assert!((((*base).apply(5,)) == (15)));

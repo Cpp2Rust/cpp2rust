@@ -22,16 +22,18 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut v: Option<Box<CxxVector<u8>>> = Some(Box::from_raw({
-        let __p: *mut CxxVector<u8> = Box::leak(Box::new(<CxxVector<u8>>::zero_init()));
-        Constructor::constructor((__p), (3_usize,));
-        __p
-    }));
+    let mut v: Option<Box<CxxVector<u8>>> = Some(Box::from_raw(
+        ({
+            let __p: *mut CxxVector<u8> = Box::leak(Box::new(<CxxVector<u8>>::zero_init()));
+            Constructor::constructor((__p), ((3_usize),));
+            __p
+        }),
+    ));
     let _dtor_v = std::mem::DropGuard::new(&raw mut v, |__p| unsafe {
         Destructible::destroy(BindTo::bind_lvalue(__p))
     });
     let mut p: *mut u8 = CxxVector::data(
-        (v.as_deref().map_or(::std::ptr::null_mut(), |v| {
+        ((v).as_deref().map_or(::std::ptr::null_mut(), |v| {
             v as *const CxxVector<u8> as *mut CxxVector<u8>
         }))
         .bind_lvalue(),

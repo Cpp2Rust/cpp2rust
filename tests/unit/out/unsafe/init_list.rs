@@ -68,7 +68,7 @@ unsafe fn main_0() -> i32 {
     let mut i2: i32 = 0_i32;
     let mut carr1: [i32; 2] = [1, 2];
     let mut carr2: [i32; 3] = [1, 0_i32, 0_i32];
-    let mut arr: [i32; 3] = [1, 2, 3];
+    let mut arr: [i32; 3] = ([1, 2, 3]);
     object!(vec_, (CxxVector<i32>), |vec_| Constructor::constructor(
         (vec_),
         (
@@ -90,7 +90,7 @@ unsafe fn main_0() -> i32 {
     let mut p: Pair = Pair { a: 1, b: 2 };
     object!(h, Holder::constructor_1());
     Holder::operator_assign_1(LvalueRef::bind(&raw mut h), &mut p);
-    assert!(((h.p.a) == (1)) && ((h.p.b) == (2)));
+    assert!((((h.p.a) == (1)) && ((h.p.b) == (2))));
     assert!(((sum_1(&p,)) == (3)));
     let mut sevens: [Seven; 4] = [Seven { v: 7 }; 4];
     {

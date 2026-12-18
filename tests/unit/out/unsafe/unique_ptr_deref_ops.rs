@@ -18,20 +18,23 @@ unsafe fn main_0() -> i32 {
     let _dtor_p = std::mem::DropGuard::new(&raw mut p, |__p| unsafe {
         Destructible::destroy(BindTo::bind_lvalue(__p))
     });
-    (*p.as_deref()
+    (*(p)
+        .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) += 5;
-    (*p.as_deref()
+    (*(p)
+        .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) -= 3;
-    (*p.as_deref()
+    (*(p)
+        .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) *= 2;
     let mut q: Option<Box<i32>> = Some(Box::new(1));
     let _dtor_q = std::mem::DropGuard::new(&raw mut q, |__p| unsafe {
         Destructible::destroy(BindTo::bind_lvalue(__p))
     });
-    let mut sum: i32 = ((*p
+    let mut sum: i32 = ((*(p)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
-        + (*q
+        + (*(q)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)));
     assert!(((sum) == (25)));

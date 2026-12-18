@@ -46,7 +46,7 @@ unsafe fn main_0() -> i32 {
     object!(v, (CxxVector<Elem>), |v| {
         DefaultConstructible::default_constructor((v))
     });
-    CxxVector::reserve((&mut v).bind_lvalue(), 4_usize);
+    CxxVector::reserve((&mut v).bind_lvalue(), (4_usize));
     object!(a, Elem::constructor_1(1));
     object!(b, Elem::constructor_1(2));
     {
@@ -97,8 +97,8 @@ unsafe fn main_0() -> i32 {
     };
     let mut ok: bool = ((((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1))
         && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (1)))
-        && (((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).v) == (1)))
-        && (((*CxxVector::element((&mut v).bind_lvalue(), 1_usize)).v) == (2));
+        && (((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))).v) == (1)))
+        && (((*CxxVector::element((&mut v).bind_lvalue(), (1_usize))).v) == (2));
     let mut pa: *mut Elem = (&mut a as *mut Elem);
     libc::printf(
         c"%d %d %d\n".as_ptr() as *const libc::c_char,

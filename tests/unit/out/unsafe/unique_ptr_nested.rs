@@ -43,25 +43,25 @@ unsafe fn main_0() -> i32 {
     let _dtor_o = std::mem::DropGuard::new(&raw mut o, |__p| unsafe {
         Destructible::destroy(BindTo::bind_lvalue(__p))
     });
-    (*(*o
+    (*((*(o)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const Outer as *mut Outer))
-    .inner
-    .as_deref()
-    .map_or(::std::ptr::null_mut(), |v| v as *const Inner as *mut Inner))
+    .inner)
+        .as_deref()
+        .map_or(::std::ptr::null_mut(), |v| v as *const Inner as *mut Inner))
     .x += 5;
-    let mut sum: i32 = (((*(*o
+    let mut sum: i32 = (((*((*(o)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const Outer as *mut Outer))
-    .inner
-    .as_deref()
-    .map_or(::std::ptr::null_mut(), |v| v as *const Inner as *mut Inner))
-    .x) + ((*(*o
+    .inner)
+        .as_deref()
+        .map_or(::std::ptr::null_mut(), |v| v as *const Inner as *mut Inner))
+    .x) + ((*((*(o)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const Outer as *mut Outer))
-    .inner
-    .as_deref()
-    .map_or(::std::ptr::null_mut(), |v| v as *const Inner as *mut Inner))
+    .inner)
+        .as_deref()
+        .map_or(::std::ptr::null_mut(), |v| v as *const Inner as *mut Inner))
     .y));
     let mut a: Option<Box<i32>> = Some(Box::new(100));
     let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe {
@@ -71,13 +71,14 @@ unsafe fn main_0() -> i32 {
     let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe {
         Destructible::destroy(BindTo::bind_lvalue(__p))
     });
-    (*b.as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = (*a
+    (*(b)
+        .as_deref()
+        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = (*(a)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32));
     assert!(
         (((sum)
-            + (*b
+            + (*(b)
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)))
             == (135))

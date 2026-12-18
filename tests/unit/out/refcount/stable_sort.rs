@@ -13,8 +13,8 @@ pub fn main() {
 fn main_0() -> i32 {
     let arr1: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([5, 2, 8, 1, 3])));
     {
-        let __first: Value<Ptr<i32>> = Rc::new(RefCell::new(arr1.decay()));
-        let __last: Value<Ptr<i32>> = Rc::new(RefCell::new(arr1.decay().offset((5) as isize)));
+        let __first: Value<Ptr<i32>> = Rc::new(RefCell::new((arr1.decay())));
+        let __last: Value<Ptr<i32>> = Rc::new(RefCell::new((arr1.decay().offset((5) as isize))));
         let __distance: Value<isize> = Rc::new(RefCell::new(0));
         Subtraction::subtraction(
             __distance.as_pointer(),
@@ -34,19 +34,19 @@ fn main_0() -> i32 {
         __order.sort_by(|&__x, &__y| {
             let __a = __at(__x);
             let __b = __at(__y);
-            if FnPtr::<fn(i32, i32) -> bool>::new(|mut x: i32, mut y: i32| -> bool {
+            if (FnPtr::<fn(i32, i32) -> bool>::new(|mut x: i32, mut y: i32| -> bool {
                 {
                     return (x < y);
                 }
-            })
+            }))
             .call(__a.read(), __b.read())
             {
                 std::cmp::Ordering::Less
-            } else if FnPtr::<fn(i32, i32) -> bool>::new(|mut x: i32, mut y: i32| -> bool {
+            } else if (FnPtr::<fn(i32, i32) -> bool>::new(|mut x: i32, mut y: i32| -> bool {
                 {
                     return (x < y);
                 }
-            })
+            }))
             .call(__b.read(), __a.read())
             {
                 std::cmp::Ordering::Greater

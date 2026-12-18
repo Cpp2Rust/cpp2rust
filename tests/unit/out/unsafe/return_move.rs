@@ -121,11 +121,11 @@ unsafe fn main_0() -> i32 {
     assert!(((ret_global_7()) == (&mut a as *mut node)));
     assert!(((address_taken_8((&mut a as *mut node),)) == (&mut a as *mut node)));
     let mut p: pair_t = ret_struct_9(4, (&mut a as *mut node));
-    assert!(((p.a) == (4)) && ((p.n) == (&mut a as *mut node)));
+    assert!((((p.a) == (4)) && ((p.n) == (&mut a as *mut node))));
     let mut q: pair_t = ret_struct_param_10(p);
-    assert!(((q.a) == (4)) && ((q.n) == (&mut a as *mut node)));
+    assert!((((q.a) == (4)) && ((q.n) == (&mut a as *mut node))));
     let mut r: pair_t = ret_struct_ref_11(&mut q);
-    assert!(((r.a) == (4)) && ((r.n) == (&mut a as *mut node)));
+    assert!((((r.a) == (4)) && ((r.n) == (&mut a as *mut node))));
     {
         temporary!(__tmp_1: CxxVector<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_0: CxxVector<i32> = ZeroInitialization::zero_init());

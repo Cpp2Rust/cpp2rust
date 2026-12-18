@@ -93,7 +93,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut d: Ptr<Declared> = Ptr::<Declared>::null();
-    assert!((d).is_null());
+    assert!(((d).is_null()));
     let mut s: S = <S>::default();
     assert!((s.a == 11));
     assert!(((s.b as i32) == (true as i32)));

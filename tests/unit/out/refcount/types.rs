@@ -58,7 +58,7 @@ fn main_0() -> i32 {
     let mut fbig: f32 = f32::INFINITY;
     assert!((fbig > 3.4028235e+38_f32));
     assert!(((((xwc + (xc8 as i32)) + (xc16 as i32)) as u32).wrapping_add(xc32) == 266_u32));
-    assert!((AnyPtr::default()).is_null());
+    assert!(((AnyPtr::default()).is_null()));
     let mut ip: Ptr<i32> = Ptr::<i32>::null();
     assert!((8usize == 8usize));
     return 0;

@@ -46,11 +46,11 @@ unsafe fn main_0() -> i32 {
     let mut buf: [u8; 4] = [0_u8; 4];
     {
         let mut __tmp_0 = { (buf.as_mut_ptr() as *mut ::libc::c_void) };
-        let byte_0 = __tmp_0 as *mut u8;
-        for offset in 0..::std::mem::size_of::<[u8; 4]>() {
-            *byte_0.offset(offset as isize) = 0 as u8;
+        let byte_0 = (__tmp_0) as *mut u8;
+        for offset in 0..(::std::mem::size_of::<[u8; 4]>()) {
+            *byte_0.offset(offset as isize) = (0) as u8;
         }
-        __tmp_0
+        (__tmp_0)
     };
     let mut ru: *mut basic = (buf.as_mut_ptr() as *mut basic);
     let mut pi: *mut i32 = (&mut (*ru).i as *mut i32);

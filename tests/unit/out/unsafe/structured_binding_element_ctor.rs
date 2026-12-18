@@ -90,7 +90,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: Elem = ZeroInitialization::zero_init());
         temporary!(__tmp_1: Elem = ZeroInitialization::zero_init());
         (
-            {
+            ({
                 let mut __v: Elem = ZeroInitialization::zero_init();
                 Elem::constructor_3(
                     &raw mut __v,
@@ -100,8 +100,8 @@ unsafe fn main_0() -> i32 {
                     )),
                 );
                 __v
-            },
-            {
+            }),
+            ({
                 let mut __v: Elem = ZeroInitialization::zero_init();
                 Elem::constructor_3(
                     &raw mut __v,
@@ -111,27 +111,27 @@ unsafe fn main_0() -> i32 {
                     )),
                 );
                 __v
-            },
+            }),
         )
     };
     before_copies = (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
     object!(__decomp_7, ((Elem, Elem)), |__decomp_7| {
         CopyConstructible::copy_constructor(
             &raw mut (*(__decomp_7)).0,
-            (&raw const (*&mut p).0).bind_lvalue_const(),
+            (&raw const (*(&mut p)).0).bind_lvalue_const(),
         );
         CopyConstructible::copy_constructor(
             &raw mut (*(__decomp_7)).1,
-            (&raw const (*&mut p).1).bind_lvalue_const(),
+            (&raw const (*(&mut p)).1).bind_lvalue_const(),
         );
     });
-    let x: *mut Elem = &mut *__decomp_7.get_mut::<0>();
-    let y: *mut Elem = &mut *__decomp_7.get_mut::<1>();
+    let x: *mut Elem = &mut *(__decomp_7).get_mut::<0>();
+    let y: *mut Elem = &mut *(__decomp_7).get_mut::<1>();
     assert!(
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((before_copies) + (2)))
     );
-    assert!((((*x).v) == ((p.0.v) + (100))));
-    assert!((((*y).v) == ((p.1.v) + (100))));
+    assert!((((*x).v) == (((p).0.v) + (100))));
+    assert!((((*y).v) == (((p).1.v) + (100))));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

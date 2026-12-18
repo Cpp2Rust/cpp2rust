@@ -13,7 +13,7 @@ pub unsafe fn change_0(p: *mut Option<Box<i32>>) {
         Destructible::destroy(BindTo::bind_lvalue(__p))
     });
     {
-        (*p) = q.take();
+        (*p) = (q).take();
     };
 }
 pub fn main() {
@@ -29,7 +29,8 @@ unsafe fn main_0() -> i32 {
     });
     change_0(&mut a);
     assert!(
-        ((*a.as_deref()
+        ((*(a)
+            .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
             == (7))
     );

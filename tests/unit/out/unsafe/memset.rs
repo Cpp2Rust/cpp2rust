@@ -19,11 +19,11 @@ unsafe fn main_0() -> i32 {
         Box::leak((0..(N as usize)).map(|_| 0_i32).collect::<Box<[i32]>>()).as_mut_ptr();
     {
         let mut __tmp_0 = { (arr as *mut ::libc::c_void) };
-        let byte_0 = __tmp_0 as *mut u8;
-        for offset in 0..(::std::mem::size_of::<i32>() as usize).wrapping_mul((N as usize)) {
-            *byte_0.offset(offset as isize) = 1 as u8;
+        let byte_0 = (__tmp_0) as *mut u8;
+        for offset in 0..((::std::mem::size_of::<i32>() as usize).wrapping_mul((N as usize))) {
+            *byte_0.offset(offset as isize) = (1) as u8;
         }
-        __tmp_0
+        (__tmp_0)
     };
     let mut sum: i32 = 0;
     {
@@ -52,25 +52,25 @@ unsafe fn main_0() -> i32 {
     {
         let mut __tmp_1 = { ((&mut bytes[(0) as usize] as *mut u8) as *mut ::libc::c_void) };
         let mut __tmp_2 = { ((fill as i32) + (1)) };
-        let byte_0 = __tmp_1 as *mut u8;
+        let byte_0 = (__tmp_1) as *mut u8;
         for offset in 0..(n as usize) {
-            *byte_0.offset(offset as isize) = __tmp_2 as u8;
+            *byte_0.offset(offset as isize) = (__tmp_2) as u8;
         }
-        __tmp_1
+        (__tmp_1)
     };
     {
         let mut __tmp_3 = { ((&mut bytes[(n) as usize] as *mut u8) as *mut ::libc::c_void) };
         let mut __tmp_4 = { (fill as i32) };
-        let byte_0 = __tmp_3 as *mut u8;
+        let byte_0 = (__tmp_3) as *mut u8;
         for offset in 0..(((4) - (n)) as usize) {
-            *byte_0.offset(offset as isize) = __tmp_4 as u8;
+            *byte_0.offset(offset as isize) = (__tmp_4) as u8;
         }
-        __tmp_3
+        (__tmp_3)
     };
     assert!(
-        ((((bytes[(0) as usize] as i32) == (8)) && ((bytes[(1) as usize] as i32) == (8)))
+        (((((bytes[(0) as usize] as i32) == (8)) && ((bytes[(1) as usize] as i32) == (8)))
             && ((bytes[(2) as usize] as i32) == (7)))
-            && ((bytes[(3) as usize] as i32) == (7))
+            && ((bytes[(3) as usize] as i32) == (7)))
     );
     return 0;
 }

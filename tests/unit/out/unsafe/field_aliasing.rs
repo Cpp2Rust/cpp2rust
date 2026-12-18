@@ -34,7 +34,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut p: *mut S = (c_calloc(1_usize, ::std::mem::size_of::<S>()) as *mut S);
+    let mut p: *mut S = (c_calloc((1_usize), (::std::mem::size_of::<S>())) as *mut S);
     assert!((!((p).is_null())));
     let mut q: *mut S = p;
     (*p).in_.x = 1;

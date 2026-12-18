@@ -60,10 +60,10 @@ pub unsafe fn test_2() {
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut next_1)) == (4)));
     assert!(
-        (((((*std::cell::LazyCell::force_mut(&mut *&raw mut log_0))[(0) as usize]) == (14))
+        ((((((*std::cell::LazyCell::force_mut(&mut *&raw mut log_0))[(0) as usize]) == (14))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut log_0))[(1) as usize]) == (13)))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut log_0))[(2) as usize]) == (12)))
-            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut log_0))[(3) as usize]) == (11))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut log_0))[(3) as usize]) == (11)))
     );
 }
 pub static mut order_3: std::cell::LazyCell<[i32; 8]> =
@@ -160,9 +160,9 @@ pub unsafe fn local_array_7() {
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut next_4)) == (3)));
     assert!(
-        ((((*std::cell::LazyCell::force_mut(&mut *&raw mut order_3))[(0) as usize]) == (3))
+        (((((*std::cell::LazyCell::force_mut(&mut *&raw mut order_3))[(0) as usize]) == (3))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut order_3))[(1) as usize]) == (2)))
-            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut order_3))[(2) as usize]) == (1))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut order_3))[(2) as usize]) == (1)))
     );
 }
 pub unsafe fn nested_local_array_8() {
@@ -199,10 +199,11 @@ pub unsafe fn nested_local_array_8() {
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut next_4)) == (4)));
     assert!(
-        (((((*std::cell::LazyCell::force_mut(&mut *&raw mut order_3))[(0) as usize]) == (4))
-            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut order_3))[(1) as usize]) == (3)))
+        ((((((*std::cell::LazyCell::force_mut(&mut *&raw mut order_3))[(0) as usize]) == (4))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut order_3))[(1) as usize])
+                == (3)))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut order_3))[(2) as usize]) == (2)))
-            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut order_3))[(3) as usize]) == (1))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut order_3))[(3) as usize]) == (1)))
     );
 }
 pub unsafe fn member_array_9() {
@@ -216,8 +217,8 @@ pub unsafe fn member_array_9() {
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut next_4)) == (2)));
     assert!(
-        (((*std::cell::LazyCell::force_mut(&mut *&raw mut order_3))[(0) as usize]) == (2))
-            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut order_3))[(1) as usize]) == (1))
+        ((((*std::cell::LazyCell::force_mut(&mut *&raw mut order_3))[(0) as usize]) == (2))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut order_3))[(1) as usize]) == (1)))
     );
 }
 pub unsafe fn array_temporary_10() {
@@ -225,7 +226,7 @@ pub unsafe fn array_temporary_10() {
     {
         temporary!(__tmp_0: [ p13_array_elements_in_reverse_order_Tracked ; 2] = ZeroInitialization::zero_init());
         assert!(
-            (({
+            ((({
                 temporary!(__tmp_0, {
                     p13_array_elements_in_reverse_order_Tracked::constructor_1(
                         &raw mut (*&raw mut __tmp_0)[0],
@@ -238,13 +239,13 @@ pub unsafe fn array_temporary_10() {
                 });
                 id_of_5(&mut __tmp_0, 1)
             }) == (2))
-                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut next_4)) == (0))
+                && ((*std::cell::LazyCell::force_mut(&mut *&raw mut next_4)) == (0)))
         )
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut next_4)) == (2)));
     assert!(
-        (((*std::cell::LazyCell::force_mut(&mut *&raw mut order_3))[(0) as usize]) == (2))
-            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut order_3))[(1) as usize]) == (1))
+        ((((*std::cell::LazyCell::force_mut(&mut *&raw mut order_3))[(0) as usize]) == (2))
+            && (((*std::cell::LazyCell::force_mut(&mut *&raw mut order_3))[(1) as usize]) == (1)))
     );
 }
 pub unsafe fn test_11() {
@@ -269,11 +270,11 @@ impl Destructible for p14_1_static_array_Checker {
         let this = (this.as_ptr() as *mut p14_1_static_array_Checker);
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut next_13)) == (3)));
         assert!(
-            ((((*std::cell::LazyCell::force_mut(&mut *&raw mut order_12))[(0) as usize]) == (3))
+            (((((*std::cell::LazyCell::force_mut(&mut *&raw mut order_12))[(0) as usize]) == (3))
                 && (((*std::cell::LazyCell::force_mut(&mut *&raw mut order_12))[(1) as usize])
                     == (2)))
                 && (((*std::cell::LazyCell::force_mut(&mut *&raw mut order_12))[(2) as usize])
-                    == (1))
+                    == (1)))
         );
     }
 }
@@ -334,8 +335,8 @@ pub static mut elems_15: std::cell::LazyCell<[p14_1_static_array_Tracked; 3]> =
     });
 pub unsafe fn test_16() {
     assert!(
-        (((*std::cell::LazyCell::force_mut(&mut *&raw mut elems_15))[(2) as usize].id) == (3))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut next_13)) == (0))
+        ((((*std::cell::LazyCell::force_mut(&mut *&raw mut elems_15))[(2) as usize].id) == (3))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut next_13)) == (0)))
     );
 }
 pub fn main() {

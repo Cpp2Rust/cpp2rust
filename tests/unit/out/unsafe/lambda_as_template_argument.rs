@@ -110,8 +110,8 @@ unsafe fn main_0() -> i32 {
             return (((x) % (2)) == (0));
         }
     });
-    assert!(none_match_7(is_even.copy_from(), 1, 3,));
-    assert!(!(none_match_7(is_even.copy_from(), 1, 4,)));
+    assert!((none_match_7(is_even.copy_from(), 1, 3,)));
+    assert!((!(none_match_7(is_even.copy_from(), 1, 4,))));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

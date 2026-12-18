@@ -59,7 +59,7 @@ unsafe fn main_0() -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut half_8)) = 7;
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut half_8)) == (7)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut half_9)) == (0.5_f64)));
-    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut half_10)).is_null());
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut half_10)).is_null()));
     (*std::cell::LazyCell::force_mut(&mut *&raw mut half_10)) = (&mut x as *mut i32);
     assert!(((*(*std::cell::LazyCell::force_mut(&mut *&raw mut half_10))) == (10)));
     assert!(((pick_3()) == (1)));

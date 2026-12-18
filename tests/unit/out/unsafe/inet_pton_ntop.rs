@@ -19,21 +19,21 @@ pub unsafe fn test_s6_addr_access_0() {
             (((*(&mut addr as *mut ::libc::in6_addr)).s6_addr).as_mut_ptr() as *mut ::libc::c_void)
         };
         let mut __tmp_1 = { (loopback.as_ptr() as *const ::libc::c_void) };
-        if 16_usize != 0 {
-            ::std::ptr::copy_nonoverlapping(__tmp_1, __tmp_0, 16_usize)
+        if (16_usize) != 0 {
+            ::std::ptr::copy_nonoverlapping((__tmp_1), (__tmp_0), (16_usize))
         }
-        __tmp_0
+        (__tmp_0)
     };
     assert!(
         (({
             let sa = core::slice::from_raw_parts(
                 (((*(ap as *mut ::libc::in6_addr)).s6_addr).as_mut_ptr() as *const ::libc::c_void)
                     as *const u8,
-                16_usize,
+                (16_usize),
             );
             let sb = core::slice::from_raw_parts(
                 (loopback.as_ptr() as *const ::libc::c_void) as *const u8,
-                16_usize,
+                (16_usize),
             );
             let mut diff = 0_i32;
             for (x, y) in sa.iter().zip(sb.iter()) {
@@ -66,21 +66,21 @@ pub unsafe fn test_s6_addr_access_0() {
         let mut __tmp_2 =
             { (((*(ap as *mut ::libc::in6_addr)).s6_addr).as_mut_ptr() as *mut ::libc::c_void) };
         let mut __tmp_3 = { (loopback.as_ptr() as *const ::libc::c_void) };
-        if 16_usize != 0 {
-            ::std::ptr::copy_nonoverlapping(__tmp_3, __tmp_2, 16_usize)
+        if (16_usize) != 0 {
+            ::std::ptr::copy_nonoverlapping((__tmp_3), (__tmp_2), (16_usize))
         }
-        __tmp_2
+        (__tmp_2)
     };
     assert!(
         (({
             let sa = core::slice::from_raw_parts(
                 (((*(&mut addr as *mut ::libc::in6_addr)).s6_addr).as_mut_ptr()
                     as *const ::libc::c_void) as *const u8,
-                16_usize,
+                (16_usize),
             );
             let sb = core::slice::from_raw_parts(
                 (loopback.as_ptr() as *const ::libc::c_void) as *const u8,
-                16_usize,
+                (16_usize),
             );
             let mut diff = 0_i32;
             for (x, y) in sa.iter().zip(sb.iter()) {
@@ -108,8 +108,8 @@ unsafe fn main_0() -> i32 {
                 fn inet_pton(af: i32, src: *const libc::c_char, dst: *mut ::libc::c_void) -> i32;
             }
             inet_pton(
-                libc::AF_INET,
-                (c"1.2.3.4".as_ptr().cast_mut()).cast_const(),
+                (libc::AF_INET),
+                ((c"1.2.3.4".as_ptr().cast_mut()).cast_const()),
                 (buf.as_mut_ptr() as *mut ::libc::c_void),
             )
         }) == (1))
@@ -125,8 +125,8 @@ unsafe fn main_0() -> i32 {
                 fn inet_pton(af: i32, src: *const libc::c_char, dst: *mut ::libc::c_void) -> i32;
             }
             inet_pton(
-                libc::AF_INET,
-                (c"999.1.1.1".as_ptr().cast_mut()).cast_const(),
+                (libc::AF_INET),
+                ((c"999.1.1.1".as_ptr().cast_mut()).cast_const()),
                 (buf.as_mut_ptr() as *mut ::libc::c_void),
             )
         }) == (0))
@@ -137,8 +137,8 @@ unsafe fn main_0() -> i32 {
                 fn inet_pton(af: i32, src: *const libc::c_char, dst: *mut ::libc::c_void) -> i32;
             }
             inet_pton(
-                libc::AF_INET,
-                (c"not an ip".as_ptr().cast_mut()).cast_const(),
+                (libc::AF_INET),
+                ((c"not an ip".as_ptr().cast_mut()).cast_const()),
                 (buf.as_mut_ptr() as *mut ::libc::c_void),
             )
         }) == (0))
@@ -149,8 +149,8 @@ unsafe fn main_0() -> i32 {
                 fn inet_pton(af: i32, src: *const libc::c_char, dst: *mut ::libc::c_void) -> i32;
             }
             inet_pton(
-                libc::AF_INET6,
-                (c"::1".as_ptr().cast_mut()).cast_const(),
+                (libc::AF_INET6),
+                ((c"::1".as_ptr().cast_mut()).cast_const()),
                 (buf.as_mut_ptr() as *mut ::libc::c_void),
             )
         }) == (1))
@@ -162,8 +162,8 @@ unsafe fn main_0() -> i32 {
                 fn inet_pton(af: i32, src: *const libc::c_char, dst: *mut ::libc::c_void) -> i32;
             }
             inet_pton(
-                libc::AF_INET6,
-                (c"2001:db8::5".as_ptr().cast_mut()).cast_const(),
+                (libc::AF_INET6),
+                ((c"2001:db8::5".as_ptr().cast_mut()).cast_const()),
                 (buf.as_mut_ptr() as *mut ::libc::c_void),
             )
         }) == (1))
@@ -176,7 +176,7 @@ unsafe fn main_0() -> i32 {
     let mut four: [u8; 4] = [10_u8, 0_u8, 0_u8, 1_u8];
     assert!(
         ((libc::strcmp(
-            {
+            ({
                 unsafe extern "C" {
                     fn inet_ntop(
                         af: i32,
@@ -186,20 +186,20 @@ unsafe fn main_0() -> i32 {
                     ) -> *const libc::c_char;
                 }
                 inet_ntop(
-                    libc::AF_INET,
+                    (libc::AF_INET),
                     (four.as_mut_ptr() as *const ::libc::c_void),
-                    text.as_mut_ptr(),
+                    (text.as_mut_ptr()),
                     (::std::mem::size_of::<[libc::c_char; 64]>() as libc::socklen_t),
                 )
-            },
-            (c"10.0.0.1".as_ptr().cast_mut()).cast_const()
+            }),
+            ((c"10.0.0.1".as_ptr().cast_mut()).cast_const())
         )) == (0))
     );
     let mut sixteen: [u8; 16] = [0_u8; 16];
     sixteen[(15) as usize] = 1_u8;
     assert!(
         ((libc::strcmp(
-            {
+            ({
                 unsafe extern "C" {
                     fn inet_ntop(
                         af: i32,
@@ -209,13 +209,13 @@ unsafe fn main_0() -> i32 {
                     ) -> *const libc::c_char;
                 }
                 inet_ntop(
-                    libc::AF_INET6,
+                    (libc::AF_INET6),
                     (sixteen.as_mut_ptr() as *const ::libc::c_void),
-                    text.as_mut_ptr(),
+                    (text.as_mut_ptr()),
                     (::std::mem::size_of::<[libc::c_char; 64]>() as libc::socklen_t),
                 )
-            },
-            (c"::1".as_ptr().cast_mut()).cast_const()
+            }),
+            ((c"::1".as_ptr().cast_mut()).cast_const())
         )) == (0))
     );
     assert!(
@@ -229,9 +229,9 @@ unsafe fn main_0() -> i32 {
                 ) -> *const libc::c_char;
             }
             inet_ntop(
-                libc::AF_INET,
+                (libc::AF_INET),
                 (four.as_mut_ptr() as *const ::libc::c_void),
-                text.as_mut_ptr(),
+                (text.as_mut_ptr()),
                 (4 as libc::socklen_t),
             )
         })

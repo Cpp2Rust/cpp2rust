@@ -55,11 +55,11 @@ pub fn main() {
 fn main_0() -> i32 {
     const _: () = assert!(!(false), "!Small<long>");;
     assert!(({ is_small_0() }));
-    assert!(!({ is_small_1() }));
-    assert!(true);
-    assert!(!(false));
+    assert!((!({ is_small_1() })));
+    assert!((true));
+    assert!((!(false)));
     assert!(({ has_size_2() }));
-    assert!(!({ has_size_3() }));
+    assert!((!({ has_size_3() })));
     assert!((({ pick_4(1,) }) == 1));
     assert!((({ pick_5(1_i64,) }) == 2));
     assert!((({ pick_6(1_f32,) }) == 2));

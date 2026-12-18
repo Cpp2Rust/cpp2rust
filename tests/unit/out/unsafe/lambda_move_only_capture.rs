@@ -73,7 +73,7 @@ unsafe fn main_0() -> i32 {
     let _dtor_f = std::mem::DropGuard::new(&raw mut f, |__p| unsafe {
         Destructible::destroy(BindTo::bind_lvalue(__p))
     });
-    assert!((o.p).is_null());
+    assert!(((o.p).is_null()));
     assert!(((f.call()) == (5)));
     let mut g: FnPtr<fn() -> i32> = f.move_from();
     let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe {
@@ -106,7 +106,7 @@ unsafe fn main_0() -> i32 {
     let _dtor_t = std::mem::DropGuard::new(&raw mut t, |__p| unsafe {
         Destructible::destroy(BindTo::bind_lvalue(__p))
     });
-    assert!((o2.p).is_null());
+    assert!(((o2.p).is_null()));
     assert!(((t.call()) == (9)));
     return 0;
 }
