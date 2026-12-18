@@ -131,10 +131,7 @@ pub fn test_4() {
     );
     assert!(
         ({
-            match (CxxVector::element(
-                (strings.as_pointer()).bind_lvalue(),
-                0_usize,
-            ),)
+            match ((CxxVector::element((strings.as_pointer()).bind_lvalue(), 0_usize)).as_pointer(),)
             {
                 (__tmp_0,) => Ptr::<i8>::from_string_literal(b"text").with_c_str(|__s| {
                     (*__tmp_0.upgrade().deref())

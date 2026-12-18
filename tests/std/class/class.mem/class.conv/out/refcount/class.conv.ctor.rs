@@ -98,10 +98,11 @@ pub fn test_1() {
         }
     );
     assert!(
-        ({
-            ({ (*(*copied.borrow()).0.borrow()).value } == 3)
-                && ((*(*copied.borrow()).1.borrow()) == 4_i64)
-        })
+        (({ (*copied.borrow()).0 })
+            .as_pointer()
+            .with(|__s| __s.value)
+            == 3)
+            && ((({ (*copied.borrow()).1 }).as_pointer().read()) == 4_i64)
     );
     object!(
         moved,
@@ -145,10 +146,8 @@ pub fn test_1() {
         }
     );
     assert!(
-        ({
-            ({ (*(*moved.borrow()).0.borrow()).value } == 6)
-                && ((*(*moved.borrow()).1.borrow()) == 7_i64)
-        })
+        (({ (*moved.borrow()).0 }).as_pointer().with(|__s| __s.value) == 6)
+            && ((({ (*moved.borrow()).1 }).as_pointer().read()) == 7_i64)
     );
 }
 #[derive(TypeTraits)]
@@ -207,10 +206,11 @@ pub fn test_2() {
         }
     );
     assert!(
-        ({
-            ({ (*(*converted.borrow()).0.borrow()).degrees } == 5)
-                && ((*(*converted.borrow()).1.borrow()) == 6)
-        })
+        (({ (*converted.borrow()).0 })
+            .as_pointer()
+            .with(|__s| __s.degrees)
+            == 5)
+            && ((({ (*converted.borrow()).1 }).as_pointer().read()) == 6)
     );
 }
 #[derive(TypeTraits)]

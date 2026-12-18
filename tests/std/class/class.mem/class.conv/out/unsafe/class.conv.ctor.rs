@@ -79,7 +79,11 @@ pub unsafe fn test_1() {
             };
         }
     );
-    assert!(((copied.0.value) == (3)) && ((copied.1) == (4_i64)));
+    assert!(
+        (((*((copied.0).as_ptr() as *mut p1_implicit_conversion_by_constructor_Meters)).value)
+            == (3))
+            && ((*((copied.1).as_ptr() as *mut i64)) == (4_i64))
+    );
     object!(
         moved,
         ((p1_implicit_conversion_by_constructor_Meters, i64)),
@@ -106,7 +110,11 @@ pub unsafe fn test_1() {
             }
         }
     );
-    assert!(((moved.0.value) == (6)) && ((moved.1) == (7_i64)));
+    assert!(
+        (((*((moved.0).as_ptr() as *mut p1_implicit_conversion_by_constructor_Meters)).value)
+            == (6))
+            && ((*((moved.1).as_ptr() as *mut i64)) == (7_i64))
+    );
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -153,7 +161,10 @@ pub unsafe fn test_2() {
             }
         }
     );
-    assert!(((converted.0.degrees) == (5)) && ((converted.1) == (6)));
+    assert!(
+        (((*((converted.0).as_ptr() as *mut p2_explicit_constructor_Celsius)).degrees) == (5))
+            && ((*((converted.1).as_ptr() as *mut i32)) == (6))
+    );
 }
 #[repr(C)]
 #[derive(TypeTraits)]

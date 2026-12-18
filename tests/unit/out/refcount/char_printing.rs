@@ -41,13 +41,19 @@ fn main_0() -> i32 {
     let _dtor_str = std::mem::DropGuard::new(str.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    write!(libcc2rs::cout(), "{:} a", i,);
-    libcc2rs::cout().write_all(
+    write!((libcc2rs::cout()).as_pointer(), "{:} a", i,);
+    (libcc2rs::cout()).as_pointer().write_all(
         &([
-            (&[(CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).read()) as u8]
-                as &[u8]),
-            (&[(CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize).read()) as u8]
-                as &[u8]),
+            (&[
+                ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize))
+                    .as_pointer()
+                    .read()) as u8,
+            ] as &[u8]),
+            (&[
+                ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize))
+                    .as_pointer()
+                    .read()) as u8,
+            ] as &[u8]),
             (&[('o' as i8) as u8] as &[u8]),
             (&(*str.borrow())
                 .split_last()
@@ -60,8 +66,8 @@ fn main_0() -> i32 {
         ]
         .concat()),
     );
-    write!(libcc2rs::cout(), "0x{:x}", 27,);
-    libcc2rs::cout().write_all(
+    write!((libcc2rs::cout()).as_pointer(), "0x{:x}", 27,);
+    (libcc2rs::cout()).as_pointer().write_all(
         &([
             (b" a\xc3\xa7ordas?" as &[u8]),
             (&[('\n' as i8) as u8] as &[u8]),
@@ -69,22 +75,28 @@ fn main_0() -> i32 {
         ]
         .concat()),
     );
-    write!(libcc2rs::cout(), "{:x}.\n", i,);
-    write!(libcc2rs::cout(), "Hello, World!\n",);
-    libcc2rs::cout().write_all(
+    write!((libcc2rs::cout()).as_pointer(), "{:x}.\n", i,);
+    write!((libcc2rs::cout()).as_pointer(), "Hello, World!\n",);
+    (libcc2rs::cout()).as_pointer().write_all(
         &([
-            (&[(CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).read()) as u8]
-                as &[u8]),
+            (&[
+                ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize))
+                    .as_pointer()
+                    .read()) as u8,
+            ] as &[u8]),
             (&[('\n' as i8) as u8] as &[u8]),
-            (&[(CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize).read()) as u8]
-                as &[u8]),
+            (&[
+                ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize))
+                    .as_pointer()
+                    .read()) as u8,
+            ] as &[u8]),
             (&[('\n' as i8) as u8] as &[u8]),
         ]
         .concat()),
     );
     {
         temporary!(__tmp_0: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        libcc2rs::cout().write_all(
+        (libcc2rs::cout()).as_pointer().write_all(
             &([
                 (&(*temporary!(
                     __tmp_0,
@@ -110,7 +122,7 @@ fn main_0() -> i32 {
     };
     {
         temporary!(__tmp_1: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        libcc2rs::cout().write_all(
+        (libcc2rs::cout()).as_pointer().write_all(
             &(*temporary!(
                 __tmp_1,
                 ({
@@ -130,11 +142,11 @@ fn main_0() -> i32 {
             .collect::<Vec<u8>>(),
         );
     };
-    write!(libcc2rs::cout(), "\n",);
+    write!((libcc2rs::cout()).as_pointer(), "\n",);
     assert!((made_0.with(|rc| *rc.borrow()) == 2));
     let mut bytes: Ptr<i8> = Ptr::<i8>::from_string_literal(b"\xe9\xc3\xa9");
     let mut ubytes: Ptr<u8> = bytes.reinterpret_cast::<u8>();
-    libcc2rs::cout().write_all(
+    (libcc2rs::cout()).as_pointer().write_all(
         &([
             (&(bytes).to_c_u8_bytes() as &[u8]),
             (&[('|' as i8) as u8] as &[u8]),

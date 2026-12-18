@@ -27,12 +27,12 @@ unsafe fn main_0() -> i32 {
     assert!(((arr[(0) as usize]) == (7)));
     assert!(((arr[(2) as usize]) == (5)));
     let mut std_arr: [i32; 3] = [4, 5, 6];
-    let mut last: i32 = (std_arr[2]);
-    (std_arr[0]) = 8;
+    let mut last: i32 = (*((&mut std_arr[2]).as_ptr() as *mut i32));
+    (*((&mut std_arr[0]).as_ptr() as *mut i32)) = 8;
     let __decomp_2: *mut [i32; 3] = &mut std_arr;
-    let p: *mut i32 = &raw mut (&mut (*__decomp_2))[0];
-    let q: *mut i32 = &raw mut (&mut (*__decomp_2))[1];
-    let r: *mut i32 = &raw mut (&mut (*__decomp_2))[2];
+    let p: *mut i32 = ((&mut (&mut (*__decomp_2))[0]).as_ptr() as *mut i32);
+    let q: *mut i32 = ((&mut (&mut (*__decomp_2))[1]).as_ptr() as *mut i32);
+    let r: *mut i32 = ((&mut (&mut (*__decomp_2))[2]).as_ptr() as *mut i32);
     (*q) += 10;
     assert!(((last) == (6)));
     assert!(((std_arr[(0_usize)]) == (8)));

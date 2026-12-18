@@ -25,11 +25,12 @@ pub fn test_errno_preserved_across_strdup_1() {
 }
 pub fn test_errno_from_fseek_2() {
     libcc2rs::cpp2rust_errno().write(0);
-    let mut r: i32 =
-        match libcc2rs::c_stdin().with_mut(|__v: &mut CFile| __v.seek(0_i64, ::libc::SEEK_SET)) {
-            -1 => -1,
-            _ => 0,
-        };
+    let mut r: i32 = match ((libcc2rs::c_stdin()).as_pointer().read())
+        .with_mut(|__v: &mut CFile| __v.seek(0_i64, ::libc::SEEK_SET))
+    {
+        -1 => -1,
+        _ => 0,
+    };
     assert!((r == -1_i32));
     assert!(((libcc2rs::cpp2rust_errno().read()) == libc::ESPIPE));
     libcc2rs::cpp2rust_errno().write(0);

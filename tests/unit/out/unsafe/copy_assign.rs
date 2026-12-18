@@ -455,7 +455,9 @@ unsafe fn main_0() -> i32 {
     assign!(e2 = e1);
     assert!(
         (((CxxVector::size((&mut e2.w).bind_lvalue_const())) == (1_usize))
-            && ((*CxxVector::element((&mut e2.w).bind_lvalue(), 0_usize)) == (5)))
+            && ((*((&mut *CxxVector::element((&mut e2.w).bind_lvalue(), 0_usize)).as_ptr()
+                as *mut i32))
+                == (5)))
             && ((CxxVector::size((&mut e1.w).bind_lvalue_const())) == (1_usize))
     );
     object!(sw1, Swapped::constructor_1(1));

@@ -50,7 +50,7 @@ pub fn test_1() {
 }
 pub fn read_by_value_2(it: ParameterObject<RandomAccessIterator<i32>>) -> i32 {
     let it = it.as_pointer();
-    return (Indirection::indirection(((it).clone()).bind_lvalue_const())
+    return ((Indirection::indirection(((it).clone()).bind_lvalue_const()).as_pointer())
         .as_pointer()
         .read());
 }
@@ -91,7 +91,7 @@ pub fn test_3() {
         )
     };
     assert!(
-        ((Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+        (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer())
             .as_pointer()
             .read())
             == 7)
@@ -100,13 +100,13 @@ pub fn test_3() {
         MoveConstructible::move_constructor((moved_it.clone()), (it.as_pointer()).bind_rvalue())
     });
     assert!(
-        ((Indirection::indirection((moved_it.as_pointer()).bind_lvalue_const())
+        (((Indirection::indirection((moved_it.as_pointer()).bind_lvalue_const()).as_pointer())
             .as_pointer()
             .read())
             == 7)
     );
     assert!(
-        ((Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+        (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer())
             .as_pointer()
             .read())
             == 7)

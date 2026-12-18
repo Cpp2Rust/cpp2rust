@@ -25,14 +25,16 @@ pub unsafe fn fill_1(arr: LvalueRef<Option<Box<[*mut i32]>>>, n1: LvalueRef<i32>
     let n1 = (n1.as_ptr() as *mut i32);
     let mut n2: i32 = (*n1);
     let mut pair: Pair = mkPair_0(LvalueRef::bind(n1), LvalueRef::bind(&mut n2));
-    (*(*arr)
+    (*(((*arr)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut *mut i32)
-        .add(0_usize)) = (pair.x1);
-    (*(*arr)
+        .add(0_usize))
+    .as_ptr() as *mut *mut i32)) = (pair.x1);
+    (*(((*arr)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut *mut i32)
-        .add(1_usize)) = (pair.x2);
+        .add(1_usize))
+    .as_ptr() as *mut *mut i32)) = (pair.x2);
 }
 pub unsafe fn any_2(arr: LvalueRef<Option<Box<[*mut i32]>>>, n1: LvalueRef<i32>) -> bool {
     let arr = (arr.as_ptr() as *mut Option<Box<[*mut i32]>>);
@@ -43,10 +45,11 @@ pub unsafe fn any_2(arr: LvalueRef<Option<Box<[*mut i32]>>>, n1: LvalueRef<i32>)
         'loop_: while ((i) < (*n1)) {
             'for_body: {
                 out = (out)
-                    || ((*(*(*arr)
+                    || ((*(*(((*arr)
                         .as_deref()
                         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut *mut i32)
-                        .add((i as usize))))
+                        .add((i as usize)))
+                    .as_ptr() as *mut *mut i32)))
                         == (0));
             }
             i.prefix_inc();

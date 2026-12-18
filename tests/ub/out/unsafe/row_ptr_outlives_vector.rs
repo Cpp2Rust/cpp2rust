@@ -35,7 +35,9 @@ pub unsafe fn second_row_0() -> *mut i32 {
         )
     });
     return CxxVector::data(
-        (&mut *CxxVector::element((&mut rows).bind_lvalue(), 1_usize)).bind_lvalue(),
+        ((&mut *CxxVector::element((&mut rows).bind_lvalue(), 1_usize)).as_ptr()
+            as *mut CxxVector<i32>)
+            .bind_lvalue(),
     );
 }
 pub fn main() {

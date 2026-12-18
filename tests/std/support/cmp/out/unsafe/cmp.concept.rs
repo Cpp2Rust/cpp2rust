@@ -39,7 +39,8 @@ impl p1_defaulted_three_way_Version {
                 return cmp;
             }
         }
-        return (libcc2rs::STRONG_ORDERING_EQUAL);
+        return (*((&raw const libcc2rs::STRONG_ORDERING_EQUAL).as_ptr()
+            as *const libcc2rs::StrongOrdering));
     }
     pub unsafe fn operator_eq(
         this: LvalueRef<Const<Self>>,

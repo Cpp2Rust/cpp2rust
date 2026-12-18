@@ -19,12 +19,20 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut i1: i32 = 0;
     let mut i2: i32 = 1;
-    write!(libcc2rs::cout(), "{:}\n", (true as u8),);
-    write!(libcc2rs::cout(), "{:}\n", (false as u8),);
-    write!(libcc2rs::cout(), "{:}\n", ((i1 != i2) as u8),);
-    write!(libcc2rs::cout(), "{:}\n", ((i1 == i2) as u8),);
-    write!(libcc2rs::cout(), "{:}\n", (({ foo_0() }) as u8),);
-    write!(libcc2rs::cout(), "{:}\n", (({ bar_1() }) as u8),);
+    write!((libcc2rs::cout()).as_pointer(), "{:}\n", (true as u8),);
+    write!((libcc2rs::cout()).as_pointer(), "{:}\n", (false as u8),);
+    write!((libcc2rs::cout()).as_pointer(), "{:}\n", ((i1 != i2) as u8),);
+    write!((libcc2rs::cout()).as_pointer(), "{:}\n", ((i1 == i2) as u8),);
+    write!(
+        (libcc2rs::cout()).as_pointer(),
+        "{:}\n",
+        (({ foo_0() }) as u8),
+    );
+    write!(
+        (libcc2rs::cout()).as_pointer(),
+        "{:}\n",
+        (({ bar_1() }) as u8),
+    );
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

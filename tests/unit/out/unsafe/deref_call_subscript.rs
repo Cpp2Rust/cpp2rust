@@ -32,10 +32,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (*CxxVector::element(
+    (*((&mut *CxxVector::element(
         ((get_1()).as_ptr() as *mut CxxVector<u8>).bind_lvalue(),
         1_usize,
-    )) = 4_u8;
+    ))
+        .as_ptr() as *mut u8)) = 4_u8;
     let mut v: Option<Box<CxxVector<u8>>> = Some(Box::from_raw({
         let __p: *mut CxxVector<u8> = Box::leak(Box::new(<CxxVector<u8>>::zero_init()));
         Constructor::constructor((__p), (3_usize,));
@@ -44,28 +45,33 @@ unsafe fn main_0() -> i32 {
     let _dtor_v = std::mem::DropGuard::new(&raw mut v, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    (*CxxVector::element(
-        (v.as_deref().map_or(::std::ptr::null_mut(), |v| {
+    (*((&mut *CxxVector::element(
+        ((v.as_deref().map_or(::std::ptr::null_mut(), |v| {
             v as *const CxxVector<u8> as *mut CxxVector<u8>
         }))
-        .bind_lvalue(),
+        .as_ptr() as *mut CxxVector<u8>)
+            .bind_lvalue(),
         2_usize,
-    )) = 5_u8;
+    ))
+        .as_ptr() as *mut u8)) = 5_u8;
     assert!(
-        (((*CxxVector::element(
+        (((*((&mut *CxxVector::element(
             ((get_1()).as_ptr() as *mut CxxVector<u8>).bind_lvalue(),
             1_usize
-        )) as i32)
+        ))
+            .as_ptr() as *mut u8)) as i32)
             == (4))
     );
     assert!(
-        (((*CxxVector::element(
-            (v.as_deref()
+        (((*((&mut *CxxVector::element(
+            ((v.as_deref()
                 .map_or(::std::ptr::null_mut(), |v| v as *const CxxVector<u8>
                     as *mut CxxVector<u8>))
-            .bind_lvalue(),
+            .as_ptr() as *mut CxxVector<u8>)
+                .bind_lvalue(),
             2_usize
-        )) as i32)
+        ))
+            .as_ptr() as *mut u8)) as i32)
             == (5))
     );
     return 0;

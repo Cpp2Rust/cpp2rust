@@ -314,11 +314,36 @@ pub fn test_20() {
             reorder(__order, __at);
         }
     };
-    assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), 0_usize).read()) == 5));
-    assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), 1_usize).read()) == 4));
-    assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), 2_usize).read()) == 3));
-    assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), 3_usize).read()) == 1));
-    assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), 4_usize).read()) == -1_i32));
+    assert!(
+        (((CxxVector::element((values.as_pointer()).bind_lvalue(), 0_usize))
+            .as_pointer()
+            .read())
+            == 5)
+    );
+    assert!(
+        (((CxxVector::element((values.as_pointer()).bind_lvalue(), 1_usize))
+            .as_pointer()
+            .read())
+            == 4)
+    );
+    assert!(
+        (((CxxVector::element((values.as_pointer()).bind_lvalue(), 2_usize))
+            .as_pointer()
+            .read())
+            == 3)
+    );
+    assert!(
+        (((CxxVector::element((values.as_pointer()).bind_lvalue(), 3_usize))
+            .as_pointer()
+            .read())
+            == 1)
+    );
+    assert!(
+        (((CxxVector::element((values.as_pointer()).bind_lvalue(), 4_usize))
+            .as_pointer()
+            .read())
+            == -1_i32)
+    );
     {
         temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));

@@ -260,7 +260,8 @@ pub fn vector_capacity_4() {
         (v.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
     );
-    let mut i0: usize = (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize)).to_int();
+    let mut i0: usize =
+        ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize)).as_pointer()).to_int();
     CxxVector::push_back_rvalue(
         (v.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(2))).as_pointer()).bind_rvalue(),
@@ -270,7 +271,7 @@ pub fn vector_capacity_4() {
         ((Rc::new(RefCell::new(3))).as_pointer()).bind_rvalue(),
     );
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize)).to_int()
+        (((CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize)).as_pointer()).to_int()
             == ((i0 as u64).wrapping_add(
                 ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64)
             ) as usize))
@@ -283,9 +284,11 @@ pub fn vector_capacity_4() {
             == 2)
     );
     CxxVector::reserve((v.as_pointer()).bind_lvalue(), 100_usize);
-    let mut j0: usize = (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize)).to_int();
+    let mut j0: usize =
+        ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize)).as_pointer()).to_int();
     assert!(
-        (((CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize)).to_int()).wrapping_sub(j0)
+        ((((CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize)).as_pointer()).to_int())
+            .wrapping_sub(j0)
             == (2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)))
     );
     assert!(
@@ -359,9 +362,13 @@ pub fn nested_5() {
         ((Rc::new(RefCell::new(2))).as_pointer()).bind_rvalue(),
     );
     let mut ib: usize =
-        (CxxVector::element((field_ptr!(b.as_pointer(), items)).bind_lvalue(), 0_usize)).to_int();
+        ((CxxVector::element((field_ptr!(b.as_pointer(), items)).bind_lvalue(), 0_usize))
+            .as_pointer())
+        .to_int();
     assert!(
-        ((CxxVector::element((field_ptr!(b.as_pointer(), items)).bind_lvalue(), 1_usize)).to_int()
+        (((CxxVector::element((field_ptr!(b.as_pointer(), items)).bind_lvalue(), 1_usize))
+            .as_pointer())
+        .to_int()
             == ((ib as u64).wrapping_add((::std::mem::size_of::<i32>() as u64)) as usize))
     );
     CxxVector::push_back_rvalue(
@@ -369,7 +376,9 @@ pub fn nested_5() {
         ((Rc::new(RefCell::new(3))).as_pointer()).bind_rvalue(),
     );
     assert!(
-        ((CxxVector::element((field_ptr!(b.as_pointer(), items)).bind_lvalue(), 2_usize)).to_int()
+        (((CxxVector::element((field_ptr!(b.as_pointer(), items)).bind_lvalue(), 2_usize))
+            .as_pointer())
+        .to_int()
             == ((ib as u64).wrapping_add(
                 ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64)
             ) as usize))
@@ -379,12 +388,15 @@ pub fn nested_5() {
     )
     .write(20);
     assert!(
-        ((CxxVector::element((field_ptr!(b.as_pointer(), items)).bind_lvalue(), 1_usize).read())
+        (((CxxVector::element((field_ptr!(b.as_pointer(), items)).bind_lvalue(), 1_usize))
+            .as_pointer()
+            .read())
             == 20)
     );
     assert!(
         (<Ptr<i32>>::from_int(ib)
-            == (CxxVector::element((field_ptr!(b.as_pointer(), items)).bind_lvalue(), 0_usize)))
+            == ((CxxVector::element((field_ptr!(b.as_pointer(), items)).bind_lvalue(), 0_usize))
+                .as_pointer()))
     );
     assert!(((b.as_pointer()).to_int() != ib));
     object!(vv, (CxxVector<CxxVector<i32>>), |vv| {
@@ -407,26 +419,31 @@ pub fn nested_5() {
             ),
         )
     });
-    let mut iv: usize = (CxxVector::element(
-        (CxxVector::element((vv.as_pointer()).bind_lvalue(), 1_usize)).bind_lvalue(),
+    let mut iv: usize = ((CxxVector::element(
+        ((CxxVector::element((vv.as_pointer()).bind_lvalue(), 1_usize)).as_pointer()).bind_lvalue(),
         0_usize,
     ))
+    .as_pointer())
     .to_int();
     assert!(
-        ((CxxVector::element(
-            (CxxVector::element((vv.as_pointer()).bind_lvalue(), 1_usize)).bind_lvalue(),
+        (((CxxVector::element(
+            ((CxxVector::element((vv.as_pointer()).bind_lvalue(), 1_usize)).as_pointer())
+                .bind_lvalue(),
             2_usize
         ))
+        .as_pointer())
         .to_int()
             == ((iv as u64).wrapping_add(
                 ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64)
             ) as usize))
     );
     assert!(
-        ((CxxVector::element(
-            (CxxVector::element((vv.as_pointer()).bind_lvalue(), 0_usize)).bind_lvalue(),
+        (((CxxVector::element(
+            ((CxxVector::element((vv.as_pointer()).bind_lvalue(), 0_usize)).as_pointer())
+                .bind_lvalue(),
             0_usize
         ))
+        .as_pointer())
         .to_int()
             != iv)
     );
@@ -435,10 +452,12 @@ pub fn nested_5() {
     )
     .write(9);
     assert!(
-        ((CxxVector::element(
-            (CxxVector::element((vv.as_pointer()).bind_lvalue(), 1_usize)).bind_lvalue(),
+        (((CxxVector::element(
+            ((CxxVector::element((vv.as_pointer()).bind_lvalue(), 1_usize)).as_pointer())
+                .bind_lvalue(),
             1_usize
-        )
+        ))
+        .as_pointer()
         .read())
             == 9)
     );
@@ -447,10 +466,12 @@ pub fn nested_5() {
             ((iv as u64).wrapping_add(
                 ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64)
             )) as usize
-        ) == (CxxVector::element(
-            (CxxVector::element((vv.as_pointer()).bind_lvalue(), 1_usize)).bind_lvalue(),
+        ) == ((CxxVector::element(
+            ((CxxVector::element((vv.as_pointer()).bind_lvalue(), 1_usize)).as_pointer())
+                .bind_lvalue(),
             2_usize
-        )))
+        ))
+        .as_pointer()))
     );
 }
 pub fn struct_fields_6() {

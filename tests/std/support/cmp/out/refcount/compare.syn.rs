@@ -8,16 +8,28 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_0() {
     let less: Value<libcc2rs::PartialOrdering> = Rc::new(RefCell::new(
-        (*libcc2rs::partial_ordering_less().upgrade().deref()),
+        (*(libcc2rs::partial_ordering_less())
+            .as_pointer()
+            .upgrade()
+            .deref()),
     ));
     let equivalent: Value<libcc2rs::PartialOrdering> = Rc::new(RefCell::new(
-        (*libcc2rs::partial_ordering_equivalent().upgrade().deref()),
+        (*(libcc2rs::partial_ordering_equivalent())
+            .as_pointer()
+            .upgrade()
+            .deref()),
     ));
     let greater: Value<libcc2rs::PartialOrdering> = Rc::new(RefCell::new(
-        (*libcc2rs::partial_ordering_greater().upgrade().deref()),
+        (*(libcc2rs::partial_ordering_greater())
+            .as_pointer()
+            .upgrade()
+            .deref()),
     ));
     let unordered: Value<libcc2rs::PartialOrdering> = Rc::new(RefCell::new(
-        (*libcc2rs::partial_ordering_unordered().upgrade().deref()),
+        (*(libcc2rs::partial_ordering_unordered())
+            .as_pointer()
+            .upgrade()
+            .deref()),
     ));
     assert!(
         ((libcc2rs::is_eq(({ (*equivalent.borrow()) })))
@@ -54,13 +66,28 @@ pub fn test_0() {
 }
 pub fn test_1() {
     assert!(libcc2rs::is_lt(libcc2rs::PartialOrdering::from(
-        ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) })
+        ({
+            (*(libcc2rs::strong_ordering_less())
+                .as_pointer()
+                .upgrade()
+                .deref())
+        })
     )));
     assert!(libcc2rs::is_eq(libcc2rs::PartialOrdering::from(
-        ({ (*libcc2rs::strong_ordering_equal().upgrade().deref()) })
+        ({
+            (*(libcc2rs::strong_ordering_equal())
+                .as_pointer()
+                .upgrade()
+                .deref())
+        })
     )));
     assert!(libcc2rs::is_gt(libcc2rs::PartialOrdering::from(
-        ({ (*libcc2rs::weak_ordering_greater().upgrade().deref()) })
+        ({
+            (*(libcc2rs::weak_ordering_greater())
+                .as_pointer()
+                .upgrade()
+                .deref())
+        })
     )));
     assert!(libcc2rs::is_lteq(libcc2rs::PartialOrdering::from(
         libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(1), &(2)))

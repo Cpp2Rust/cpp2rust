@@ -12,6 +12,7 @@ pub fn append_to_reference_0(s: LvalueRef<Vec<i8>>) {
         (*__b0).pop();
         (*__b0).resize((*__b0).len() + 1_usize, ('r' as i8));
         (*__b0).push(0);
+        (*__b0)
     });
 }
 pub fn main() {
@@ -116,10 +117,13 @@ fn main_0() -> i32 {
                                         if (shrink != 0) {
                                             (*s.borrow_mut()).shrink_to_fit();
                                         }
-                                        s.with_mut(|__b0| {
-                                            (*__b0).pop();
-                                            (*__b0).resize((*__b0).len() + count, character);
-                                            (*__b0).push(0);
+                                        ({
+                                            s.with_mut(|__b0| {
+                                                (*__b0).pop();
+                                                (*__b0).resize((*__b0).len() + count, character);
+                                                (*__b0).push(0);
+                                                (*__b0)
+                                            })
                                         });
                                         assert!(
                                             ({
@@ -177,10 +181,13 @@ fn main_0() -> i32 {
     let _dtor_unboxed = std::mem::DropGuard::new(unboxed.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    unboxed.with_mut(|__b0| {
-        (*__b0).pop();
-        (*__b0).resize((*__b0).len() + 2_usize, ('b' as i8));
-        (*__b0).push(0);
+    ({
+        unboxed.with_mut(|__b0| {
+            (*__b0).pop();
+            (*__b0).resize((*__b0).len() + 2_usize, ('b' as i8));
+            (*__b0).push(0);
+            (*__b0)
+        })
     });
     assert!(
         ({
@@ -210,6 +217,7 @@ fn main_0() -> i32 {
         (*__b0).pop();
         (*__b0).resize((*__b0).len() + 0_usize, ('\0' as i8));
         (*__b0).push(0);
+        (*__b0)
     });
     assert!(
         ({
@@ -226,17 +234,22 @@ fn main_0() -> i32 {
     let _dtor_chained = std::mem::DropGuard::new(chained.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    {
+    match (({
         chained.with_mut(|__b0| {
             (*__b0).pop();
             (*__b0).resize((*__b0).len() + 3_usize, ('x' as i8));
             (*__b0).push(0);
-        });
-        chained.with_mut(|__b0| {
+            (*__b0)
+        })
+    })
+    .as_pointer(),)
+    {
+        (__tmp_0,) => __tmp_0.with_mut(|__b0| {
             (*__b0).pop();
             (*__b0).resize((*__b0).len() + 2_usize, ('y' as i8));
             (*__b0).push(0);
-        })
+            (*__b0)
+        }),
     };
     assert!(
         ({

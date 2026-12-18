@@ -53,10 +53,16 @@ pub fn fft_3(
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     if (N == 1) {
-        ({ (*y.borrow()).decay().offset(0_usize) }).write(Complex {
-            re: ({ (*a.upgrade().deref()).decay().offset(0_usize) }).with(|__s| __s.re),
-            img: ({ (*a.upgrade().deref()).decay().offset(0_usize) }).with(|__s| __s.img),
-        });
+        ({ (*y.borrow()).decay().offset(0_usize) })
+            .as_pointer()
+            .write(Complex {
+                re: ({ (*a.upgrade().deref()).decay().offset(0_usize) })
+                    .as_pointer()
+                    .with(|__s| __s.re),
+                img: ({ (*a.upgrade().deref()).decay().offset(0_usize) })
+                    .as_pointer()
+                    .with(|__s| __s.img),
+            });
         __return.write((*y.borrow_mut()).take());
         return;
     }
@@ -79,7 +85,9 @@ pub fn fft_3(
                     re: alpha.cos(),
                     img: alpha.sin(),
                 };
-                ({ (*w.borrow()).decay().offset((i as usize)) }).write(__rhs);
+                ({ (*w.borrow()).decay().offset((i as usize)) })
+                    .as_pointer()
+                    .write(__rhs);
             }
             i.postfix_inc();
         }
@@ -106,26 +114,34 @@ pub fn fft_3(
         let mut i: i32 = 0;
         'loop_: while (i < (N / 2)) {
             'for_body: {
-                ({ (*A0.borrow()).decay().offset((i as usize)) }).write(Complex {
-                    re: ({ (*a.upgrade().deref()).decay().offset(((i * 2) as usize)) })
+                ({ (*A0.borrow()).decay().offset((i as usize)) })
+                    .as_pointer()
+                    .write(Complex {
+                        re: ({ (*a.upgrade().deref()).decay().offset(((i * 2) as usize)) })
+                            .as_pointer()
+                            .with(|__s| __s.re),
+                        img: ({ (*a.upgrade().deref()).decay().offset(((i * 2) as usize)) })
+                            .as_pointer()
+                            .with(|__s| __s.img),
+                    });
+                ({ (*A1.borrow()).decay().offset((i as usize)) })
+                    .as_pointer()
+                    .write(Complex {
+                        re: ({
+                            (*a.upgrade().deref())
+                                .decay()
+                                .offset((((i * 2) + 1) as usize))
+                        })
+                        .as_pointer()
                         .with(|__s| __s.re),
-                    img: ({ (*a.upgrade().deref()).decay().offset(((i * 2) as usize)) })
+                        img: ({
+                            (*a.upgrade().deref())
+                                .decay()
+                                .offset((((i * 2) + 1) as usize))
+                        })
+                        .as_pointer()
                         .with(|__s| __s.img),
-                });
-                ({ (*A1.borrow()).decay().offset((i as usize)) }).write(Complex {
-                    re: ({
-                        (*a.upgrade().deref())
-                            .decay()
-                            .offset((((i * 2) + 1) as usize))
-                    })
-                    .with(|__s| __s.re),
-                    img: ({
-                        (*a.upgrade().deref())
-                            .decay()
-                            .offset((((i * 2) + 1) as usize))
-                    })
-                    .with(|__s| __s.img),
-                });
+                    });
             }
             i.postfix_inc();
         }
@@ -144,6 +160,7 @@ pub fn fft_3(
                     Sum_1(
                         {
                             (*({ (*y0.borrow()).decay().offset((k as usize)) })
+                                .as_pointer()
                                 .upgrade()
                                 .deref())
                         },
@@ -151,11 +168,13 @@ pub fn fft_3(
                             Product_0(
                                 {
                                     (*({ (*w.borrow()).decay().offset((k as usize)) })
+                                        .as_pointer()
                                         .upgrade()
                                         .deref())
                                 },
                                 {
                                     (*({ (*y1.borrow()).decay().offset((k as usize)) })
+                                        .as_pointer()
                                         .upgrade()
                                         .deref())
                                 },
@@ -163,14 +182,17 @@ pub fn fft_3(
                         }),
                     )
                 });
-                ({ (*y.borrow()).decay().offset((k as usize)) }).write(Complex {
-                    re: yk.re,
-                    img: yk.img,
-                });
+                ({ (*y.borrow()).decay().offset((k as usize)) })
+                    .as_pointer()
+                    .write(Complex {
+                        re: yk.re,
+                        img: yk.img,
+                    });
                 let mut yk_n2: Complex = ({
                     Sum_1(
                         {
                             (*({ (*y0.borrow()).decay().offset((k as usize)) })
+                                .as_pointer()
                                 .upgrade()
                                 .deref())
                         },
@@ -180,11 +202,13 @@ pub fn fft_3(
                                     Product_0(
                                         {
                                             (*({ (*w.borrow()).decay().offset((k as usize)) })
+                                                .as_pointer()
                                                 .upgrade()
                                                 .deref())
                                         },
                                         {
                                             (*({ (*y1.borrow()).decay().offset((k as usize)) })
+                                                .as_pointer()
                                                 .upgrade()
                                                 .deref())
                                         },
@@ -194,10 +218,12 @@ pub fn fft_3(
                         }),
                     )
                 });
-                ({ (*y.borrow()).decay().offset(((k + (N / 2)) as usize)) }).write(Complex {
-                    re: yk_n2.re,
-                    img: yk_n2.img,
-                });
+                ({ (*y.borrow()).decay().offset(((k + (N / 2)) as usize)) })
+                    .as_pointer()
+                    .write(Complex {
+                        re: yk_n2.re,
+                        img: yk_n2.img,
+                    });
             }
             k.postfix_inc();
         }
@@ -224,10 +250,12 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
             'for_body: {
-                ({ (*a.borrow()).decay().offset((i as usize)) }).write(Complex {
-                    re: ((i as f64) + 1_f64),
-                    img: 0_f64,
-                });
+                ({ (*a.borrow()).decay().offset((i as usize)) })
+                    .as_pointer()
+                    .write(Complex {
+                        re: ((i as f64) + 1_f64),
+                        img: 0_f64,
+                    });
             }
             i.postfix_inc();
         }
@@ -251,29 +279,59 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
             'for_body: {
-                ({ (*reals.borrow()).decay().offset((i as usize)) }).write(
-                    ((({ (*b.borrow()).decay().offset((i as usize)) })
-                        .with(|__s| __s.re)
-                        .round()) as i32),
-                );
-                ({ (*imgs.borrow()).decay().offset((i as usize)) }).write(
-                    ((({ (*b.borrow()).decay().offset((i as usize)) })
-                        .with(|__s| __s.img)
-                        .round()) as i32),
-                );
+                ({ (*reals.borrow()).decay().offset((i as usize)) })
+                    .as_pointer()
+                    .write(
+                        ((({ (*b.borrow()).decay().offset((i as usize)) })
+                            .as_pointer()
+                            .with(|__s| __s.re)
+                            .round()) as i32),
+                    );
+                ({ (*imgs.borrow()).decay().offset((i as usize)) })
+                    .as_pointer()
+                    .write(
+                        ((({ (*b.borrow()).decay().offset((i as usize)) })
+                            .as_pointer()
+                            .with(|__s| __s.img)
+                            .round()) as i32),
+                    );
             }
             i.prefix_inc();
         }
     }
     assert!(
-        ((((((((({ (*reals.borrow()).decay().offset(0_usize) }).read()) == 10)
-            && ((({ (*imgs.borrow()).decay().offset(0_usize) }).read()) == 0))
-            && ((({ (*reals.borrow()).decay().offset(1_usize) }).read()) == -2_i32))
-            && ((({ (*imgs.borrow()).decay().offset(1_usize) }).read()) == 2))
-            && ((({ (*reals.borrow()).decay().offset(2_usize) }).read()) == -2_i32))
-            && ((({ (*imgs.borrow()).decay().offset(2_usize) }).read()) == 0))
-            && ((({ (*reals.borrow()).decay().offset(3_usize) }).read()) == -2_i32))
-            && ((({ (*imgs.borrow()).decay().offset(3_usize) }).read()) == -2_i32)
+        ((((((((({ (*reals.borrow()).decay().offset(0_usize) })
+            .as_pointer()
+            .read())
+            == 10)
+            && ((({ (*imgs.borrow()).decay().offset(0_usize) })
+                .as_pointer()
+                .read())
+                == 0))
+            && ((({ (*reals.borrow()).decay().offset(1_usize) })
+                .as_pointer()
+                .read())
+                == -2_i32))
+            && ((({ (*imgs.borrow()).decay().offset(1_usize) })
+                .as_pointer()
+                .read())
+                == 2))
+            && ((({ (*reals.borrow()).decay().offset(2_usize) })
+                .as_pointer()
+                .read())
+                == -2_i32))
+            && ((({ (*imgs.borrow()).decay().offset(2_usize) })
+                .as_pointer()
+                .read())
+                == 0))
+            && ((({ (*reals.borrow()).decay().offset(3_usize) })
+                .as_pointer()
+                .read())
+                == -2_i32))
+            && ((({ (*imgs.borrow()).decay().offset(3_usize) })
+                .as_pointer()
+                .read())
+                == -2_i32)
     );
     let mut l: i64 = -5000000000_i64;
     let mut ll: i64 = -6000000000_i64;

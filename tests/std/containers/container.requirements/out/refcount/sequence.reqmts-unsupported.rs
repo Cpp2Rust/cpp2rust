@@ -46,18 +46,24 @@ pub fn test_0() {
     };
     assert!(
         ((({
-            (*(*CxxVector::element((pairs.as_pointer()).bind_lvalue(), 0_usize)
-                .upgrade()
-                .deref())
-            .0
-            .borrow())
+            (*({
+                (*(CxxVector::element((pairs.as_pointer()).bind_lvalue(), 0_usize))
+                    .as_pointer()
+                    .upgrade()
+                    .deref())
+                .0
+            })
+            .as_pointer()
+            .upgrade()
+            .deref())
             .as_pointer()
         })
+        .as_pointer()
         .read())
             == 1)
     );
-    assert!(({ (*(*source.borrow()).0.borrow()).is_none() }));
-    assert!(({ ((*(*source.borrow()).1.borrow()) == 2) }));
+    assert!(({ (*({ (*source.borrow()).0 }).as_pointer().upgrade().deref()).is_none() }));
+    assert!(((({ (*source.borrow()).1 }).as_pointer().read()) == 2));
 }
 pub fn test_1() {
     let source: Value<(Value<Option<Value<i32>>>, Value<i32>)> = Rc::new(RefCell::new((
@@ -78,18 +84,24 @@ pub fn test_1() {
     );
     assert!(
         ((({
-            (*(*CxxVector::element((pairs.as_pointer()).bind_lvalue(), 0_usize)
-                .upgrade()
-                .deref())
-            .0
-            .borrow())
+            (*({
+                (*(CxxVector::element((pairs.as_pointer()).bind_lvalue(), 0_usize))
+                    .as_pointer()
+                    .upgrade()
+                    .deref())
+                .0
+            })
+            .as_pointer()
+            .upgrade()
+            .deref())
             .as_pointer()
         })
+        .as_pointer()
         .read())
             == 1)
     );
-    assert!(({ (*(*source.borrow()).0.borrow()).is_none() }));
-    assert!(({ ((*(*source.borrow()).1.borrow()) == 2) }));
+    assert!(({ (*({ (*source.borrow()).0 }).as_pointer().upgrade().deref()).is_none() }));
+    assert!(((({ (*source.borrow()).1 }).as_pointer().read()) == 2));
 }
 pub fn main() {
     __cpp2rust_init_globals();

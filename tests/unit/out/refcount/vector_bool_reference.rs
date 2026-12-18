@@ -67,7 +67,7 @@ fn main_0() -> i32 {
             .bind_parameter_object(),)
         ));
         let mut i: i32 = 0;
-        let mut b: bool = match ((Rc::new(RefCell::new(CxxVector::element(
+        let mut b: bool = (*(match ((Rc::new(RefCell::new(CxxVector::element(
             (v.as_pointer()).bind_lvalue(),
             (i.postfix_inc() as usize),
         ))))
@@ -81,7 +81,10 @@ fn main_0() -> i32 {
                     }
                 })
             }
-        }
+        })
+        .as_pointer()
+        .upgrade()
+        .deref())
         .read();
         assert!((b) && (i == 1));
     }

@@ -167,7 +167,8 @@ fn main_0() -> i32 {
     ({ Outer::push(LvalueRef::bind(o.as_pointer()), { (*o.borrow()).inner.a }) });
     assert!(
         (CxxVector::size((field_ptr!(o.as_pointer(), v)).bind_lvalue_const()) == 1_usize)
-            && ((CxxVector::element((field_ptr!(o.as_pointer(), v)).bind_lvalue(), 0_usize)
+            && (((CxxVector::element((field_ptr!(o.as_pointer(), v)).bind_lvalue(), 0_usize))
+                .as_pointer()
                 .read())
                 == 7)
     );

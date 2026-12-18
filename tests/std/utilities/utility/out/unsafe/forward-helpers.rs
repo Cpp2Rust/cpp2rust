@@ -125,13 +125,15 @@ pub unsafe fn test_4() {
     });
     CxxVector::push_back_rvalue((&mut strings).bind_lvalue(), (&mut text).bind_rvalue());
     assert!(
-        (*CxxVector::element((&mut strings).bind_lvalue(), 0_usize)) == {
-            std::slice::from_raw_parts(
-                c"text".as_ptr(),
-                (0..).take_while(|&i| *c"text".as_ptr().add(i) != 0).count() + 1,
-            )
-            .to_vec()
-        }
+        (*((&mut *CxxVector::element((&mut strings).bind_lvalue(), 0_usize)).as_ptr()
+            as *mut Vec<libc::c_char>))
+            == {
+                std::slice::from_raw_parts(
+                    c"text".as_ptr(),
+                    (0..).take_while(|&i| *c"text".as_ptr().add(i) != 0).count() + 1,
+                )
+                .to_vec()
+            }
     );
 }
 #[repr(C)]

@@ -20,14 +20,15 @@ fn main_0() -> i32 {
         ('\0' as i8),
     ])));
     match buf.decay().with_c_bytes(|__bytes| {
-        libcc2rs::c_stdout().with_mut(|__f| __f.write(__bytes)) == __bytes.len()
+        ((libcc2rs::c_stdout()).as_pointer().read()).with_mut(|__f| __f.write(__bytes))
+            == __bytes.len()
     }) {
         true => 0,
         false => -1,
     };
     {
         let __c = (('|' as i8) as i32) as u8;
-        match libcc2rs::c_stdout().with_mut(|__f| __f.write(&[__c])) {
+        match ((libcc2rs::c_stdout()).as_pointer().read()).with_mut(|__f| __f.write(&[__c])) {
             1 => __c as i32,
             _ => -1,
         }

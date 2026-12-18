@@ -171,8 +171,13 @@ fn main_0() -> i32 {
         }
     };
     assert!(
-        ((CxxVector::element((widened.as_pointer()).bind_lvalue(), 0_usize).read()) == 1_i64)
-            && ((CxxVector::element((widened.as_pointer()).bind_lvalue(), 2_usize).read())
+        (((CxxVector::element((widened.as_pointer()).bind_lvalue(), 0_usize))
+            .as_pointer()
+            .read())
+            == 1_i64)
+            && (((CxxVector::element((widened.as_pointer()).bind_lvalue(), 2_usize))
+                .as_pointer()
+                .read())
                 == 3_i64)
     );
     object!(constructed, (CxxVector<Degrees>), |constructed| {
@@ -236,10 +241,12 @@ fn main_0() -> i32 {
         }
     };
     assert!(
-        (CxxVector::element((constructed.as_pointer()).bind_lvalue(), 0_usize)
+        ((CxxVector::element((constructed.as_pointer()).bind_lvalue(), 0_usize))
+            .as_pointer()
             .with(|__s| __s.value)
             == 1)
-            && (CxxVector::element((constructed.as_pointer()).bind_lvalue(), 2_usize)
+            && ((CxxVector::element((constructed.as_pointer()).bind_lvalue(), 2_usize))
+                .as_pointer()
                 .with(|__s| __s.value)
                 == 3)
     );
@@ -296,7 +303,12 @@ fn main_0() -> i32 {
             };
         }
     };
-    assert!(((CxxVector::element((floating.as_pointer()).bind_lvalue(), 1_usize).read()) == 8_f64));
+    assert!(
+        (((CxxVector::element((floating.as_pointer()).bind_lvalue(), 1_usize))
+            .as_pointer()
+            .read())
+            == 8_f64)
+    );
     let counters: Value<Box<[Counter]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Counter { hits: 1 },
         Counter { hits: 2 },
@@ -351,9 +363,11 @@ fn main_0() -> i32 {
         }
     };
     assert!(
-        ((CxxVector::element((tallies.as_pointer()).bind_lvalue(), 0_usize)
+        (((CxxVector::element((tallies.as_pointer()).bind_lvalue(), 0_usize))
+            .as_pointer()
             .with(|__s| __s.mutated))
-            && (CxxVector::element((tallies.as_pointer()).bind_lvalue(), 1_usize)
+            && ((CxxVector::element((tallies.as_pointer()).bind_lvalue(), 1_usize))
+                .as_pointer()
                 .with(|__s| __s.seen)
                 == 2))
             && ({ (*counters.borrow())[(1) as usize].hits } == 3)
@@ -407,9 +421,11 @@ fn main_0() -> i32 {
         }
     };
     assert!(
-        ((!(CxxVector::element((tallies.as_pointer()).bind_lvalue(), 0_usize)
+        ((!((CxxVector::element((tallies.as_pointer()).bind_lvalue(), 0_usize))
+            .as_pointer()
             .with(|__s| __s.mutated)))
-            && (CxxVector::element((tallies.as_pointer()).bind_lvalue(), 1_usize)
+            && ((CxxVector::element((tallies.as_pointer()).bind_lvalue(), 1_usize))
+                .as_pointer()
                 .with(|__s| __s.seen)
                 == 3))
             && ({ (*counters.borrow())[(1) as usize].hits } == 3)

@@ -17,23 +17,25 @@ fn main_0() -> i32 {
     let pb: Value<Ptr<i32>> = Rc::new(RefCell::new((b.as_pointer())));
     let mut ppa: Ptr<Ptr<i32>> = (pa.as_pointer());
     let mut ppb: Ptr<Ptr<i32>> = (pb.as_pointer());
-    let mut r1: i32 = (if LessThanComparable::is_less(
+    let mut r1: i32 = ((if LessThanComparable::is_less(
         (ppa.read()).clone().bind_lvalue_const(),
         (ppb.read()).clone().bind_lvalue_const(),
     ) {
         (ppb.read())
     } else {
         (ppa.read())
-    }
+    })
+    .as_pointer()
     .read());
-    let mut r2: i32 = (if LessThanComparable::is_less(
+    let mut r2: i32 = ((if LessThanComparable::is_less(
         (ppb.read()).clone().bind_lvalue_const(),
         (ppa.read()).clone().bind_lvalue_const(),
     ) {
         (ppb.read())
     } else {
         (ppa.read())
-    }
+    })
+    .as_pointer()
     .read());
     assert!(((r1 + r2) == 30));
     let values: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([2, 1])));
@@ -42,14 +44,15 @@ fn main_0() -> i32 {
     assert!(
         ({
             ({
-                (if LessThanComparable::is_less(
+                ((if LessThanComparable::is_less(
                     high.as_pointer().clone().bind_lvalue_const(),
                     low.as_pointer().clone().bind_lvalue_const(),
                 ) {
                     high.as_pointer()
                 } else {
                     low.as_pointer()
-                }
+                })
+                .as_pointer()
                 .read())
             } == { (*low.borrow()).clone() })
         })
@@ -57,14 +60,15 @@ fn main_0() -> i32 {
     assert!(
         ({
             ({
-                (if LessThanComparable::is_less(
+                ((if LessThanComparable::is_less(
                     low.as_pointer().clone().bind_lvalue_const(),
                     high.as_pointer().clone().bind_lvalue_const(),
                 ) {
                     low.as_pointer()
                 } else {
                     high.as_pointer()
-                }
+                })
+                .as_pointer()
                 .read())
             } == { (*low.borrow()).clone() })
         })
@@ -72,14 +76,15 @@ fn main_0() -> i32 {
     assert!(
         ({
             ({
-                (if LessThanComparable::is_less(
+                ((if LessThanComparable::is_less(
                     low.as_pointer().clone().bind_lvalue_const(),
                     high.as_pointer().clone().bind_lvalue_const(),
                 ) {
                     high.as_pointer()
                 } else {
                     low.as_pointer()
-                }
+                })
+                .as_pointer()
                 .read())
             } == { (*high.borrow()).clone() })
         })
@@ -87,14 +92,15 @@ fn main_0() -> i32 {
     assert!(
         ({
             ({
-                (if LessThanComparable::is_less(
+                ((if LessThanComparable::is_less(
                     high.as_pointer().clone().bind_lvalue_const(),
                     low.as_pointer().clone().bind_lvalue_const(),
                 ) {
                     low.as_pointer()
                 } else {
                     high.as_pointer()
-                }
+                })
+                .as_pointer()
                 .read())
             } == { (*high.borrow()).clone() })
         })

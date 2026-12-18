@@ -12,10 +12,12 @@ pub unsafe fn select_rows_0(
     mut calls: *mut i32,
 ) -> *mut CxxVector<CxxVector<i32>> {
     (*calls).prefix_inc();
-    (*CxxVector::element(
-        (&mut *CxxVector::element((rows).bind_lvalue(), 0_usize)).bind_lvalue(),
+    (*((&mut *CxxVector::element(
+        ((&mut *CxxVector::element((rows).bind_lvalue(), 0_usize)).as_ptr() as *mut CxxVector<i32>)
+            .bind_lvalue(),
         2_usize,
-    )) = 9;
+    ))
+        .as_ptr() as *mut i32)) = 9;
     return rows;
 }
 pub fn main() {
@@ -72,20 +74,24 @@ unsafe fn main_0() -> i32 {
                                         ParameterObject::bind(&raw mut __pos),
                                         (temporary!(
                                             __tmp_1 = CxxVector::data(
-                                                (&mut *CxxVector::element(
+                                                ((&mut *CxxVector::element(
                                                     (&mut rows).bind_lvalue(),
                                                     0_usize
                                                 ))
+                                                    .as_ptr()
+                                                    as *mut CxxVector<i32>)
                                                     .bind_lvalue()
                                             )
                                         ))
                                         .bind_parameter_object(),
                                         (temporary!(
                                             __tmp_2 = CxxVector::data(
-                                                (&mut *CxxVector::element(
+                                                ((&mut *CxxVector::element(
                                                     (&mut rows).bind_lvalue(),
                                                     0_usize
                                                 ))
+                                                    .as_ptr()
+                                                    as *mut CxxVector<i32>)
                                                     .bind_lvalue()
                                             )
                                             .offset((3) as isize)
@@ -130,20 +136,24 @@ unsafe fn main_0() -> i32 {
                                         ParameterObject::bind(&raw mut __pos),
                                         (temporary!(
                                             __tmp_4 = CxxVector::data(
-                                                (&mut *CxxVector::element(
+                                                ((&mut *CxxVector::element(
                                                     (&mut rows).bind_lvalue(),
                                                     0_usize
                                                 ))
+                                                    .as_ptr()
+                                                    as *mut CxxVector<i32>)
                                                     .bind_lvalue()
                                             )
                                         ))
                                         .bind_parameter_object(),
                                         (temporary!(
                                             __tmp_5 = CxxVector::data(
-                                                (&mut *CxxVector::element(
+                                                ((&mut *CxxVector::element(
                                                     (&mut rows).bind_lvalue(),
                                                     0_usize
                                                 ))
+                                                    .as_ptr()
+                                                    as *mut CxxVector<i32>)
                                                     .bind_lvalue()
                                             )
                                             .offset((3) as isize)
@@ -168,16 +178,20 @@ unsafe fn main_0() -> i32 {
                 }
                 libc::printf(
                     c"source=%d inserted=%d calls=%d\n".as_ptr() as *const libc::c_char,
-                    (*CxxVector::element(
-                        (&mut *CxxVector::element((&mut rows).bind_lvalue(), 0_usize))
+                    (*((&mut *CxxVector::element(
+                        ((&mut *CxxVector::element((&mut rows).bind_lvalue(), 0_usize)).as_ptr()
+                            as *mut CxxVector<i32>)
                             .bind_lvalue(),
                         2_usize,
-                    )),
-                    (*CxxVector::element(
-                        (&mut *CxxVector::element((&mut rows).bind_lvalue(), 1_usize))
+                    ))
+                        .as_ptr() as *mut i32)),
+                    (*((&mut *CxxVector::element(
+                        ((&mut *CxxVector::element((&mut rows).bind_lvalue(), 1_usize)).as_ptr()
+                            as *mut CxxVector<i32>)
                             .bind_lvalue(),
                         2_usize,
-                    )),
+                    ))
+                        .as_ptr() as *mut i32)),
                     (calls),
                 );
             }

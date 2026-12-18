@@ -58,7 +58,7 @@ unsafe fn main_0() -> i32 {
             )
         ));
         let mut i: i32 = 0;
-        let mut b: bool = *match ((&mut (CxxVector::element(
+        let mut b: bool = *(*((match ((&mut (CxxVector::element(
             (&mut v).bind_lvalue(),
             (i.postfix_inc() as usize),
         )) as *mut *mut bool),)
@@ -67,7 +67,8 @@ unsafe fn main_0() -> i32 {
                 *(*__tmp_2) = true;
                 (*__tmp_2)
             }
-        };
+        })
+        .as_ptr() as *mut *mut bool));
         assert!((b) && ((i) == (1)));
     }
     return 0;

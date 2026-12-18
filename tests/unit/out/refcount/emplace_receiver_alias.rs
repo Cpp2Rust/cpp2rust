@@ -64,16 +64,21 @@ fn main_0() -> i32 {
                         ParameterObject::bind(__pos.as_pointer()),
                         (temporary!(
                             __tmp_2 = Rc::new(RefCell::new(CxxVector::data(
-                                (CxxVector::element(((alias).clone()).bind_lvalue(), 0_usize))
-                                    .bind_lvalue()
+                                ((CxxVector::element(((alias).clone()).bind_lvalue(), 0_usize))
+                                    .as_pointer())
+                                .bind_lvalue()
                             )))
                         ))
                         .bind_parameter_object(),
                         (temporary!(
                             __tmp_3 = Rc::new(RefCell::new(
                                 CxxVector::data(
-                                    (CxxVector::element(((alias).clone()).bind_lvalue(), 0_usize))
-                                        .bind_lvalue()
+                                    ((CxxVector::element(
+                                        ((alias).clone()).bind_lvalue(),
+                                        0_usize
+                                    ))
+                                    .as_pointer())
+                                    .bind_lvalue()
                                 )
                                 .offset((3) as isize)
                             ))
@@ -99,10 +104,12 @@ fn main_0() -> i32 {
         b"calls=%d size=%zu last=%d\n",
         (*calls.borrow()),
         CxxVector::size((rows.as_pointer()).bind_lvalue_const()),
-        (CxxVector::element(
-            (CxxVector::element((rows.as_pointer()).bind_lvalue(), 1_usize)).bind_lvalue(),
+        ((CxxVector::element(
+            ((CxxVector::element((rows.as_pointer()).bind_lvalue(), 1_usize)).as_pointer())
+                .bind_lvalue(),
             2_usize
-        )
+        ))
+        .as_pointer()
         .read())
     );
     0

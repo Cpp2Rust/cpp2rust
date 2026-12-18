@@ -22,11 +22,16 @@ fn main_0() -> i32 {
     ));
     object!(p, (RandomAccessIterator<i32>), |p| (p.clone())
         .write(CxxVector::begin((v.as_pointer()).bind_lvalue())));
-    let r: Ptr<i32> = CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize);
-    Indirection::indirection((p.as_pointer()).bind_lvalue_const())
+    let r: Ptr<i32> = (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize)).as_pointer();
+    (Indirection::indirection((p.as_pointer()).bind_lvalue_const()).as_pointer())
         .as_pointer()
         .write((r.read()));
-    assert!(((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read()) == 2));
+    assert!(
+        (((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize))
+            .as_pointer()
+            .read())
+            == 2)
+    );
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

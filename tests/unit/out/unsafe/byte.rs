@@ -64,16 +64,18 @@ unsafe fn main_0() -> i32 {
     let mut shl5: u8 = ((b4 as u32) << lshift) as u8;
     assert!(((shl5) == ((0) as u8)));
     let mut b5: u8 = 1_u8;
-    match (((match ((({
+    match ((((match (((({
         *&mut b5 = ((*&mut b5 as u32) << ushift3) as u8;
         &mut *&mut b5
-    }) as *mut u8),)
+    })
+    .as_ptr() as *mut u8) as *mut u8),)
     {
         (__tmp_1,) => {
             *__tmp_1 = ((*__tmp_1 as u32) >> ushift4) as u8;
             &mut *__tmp_1
         }
-    }) as *mut u8),)
+    })
+    .as_ptr() as *mut u8) as *mut u8),)
     {
         (__tmp_0,) => {
             *__tmp_0 = ((*__tmp_0 as u32) << ushift2) as u8;

@@ -29,7 +29,9 @@ impl MyContainer_int_ {
     }
     pub fn back_4(this: LvalueRef<Self>) -> LvalueRef<i32> {
         let this = this.as_pointer();
-        return LvalueRef::bind(CxxVector::back((field_ptr!(this, vec_)).bind_lvalue()));
+        return LvalueRef::bind(
+            (CxxVector::back((field_ptr!(this, vec_)).bind_lvalue())).as_pointer(),
+        );
     }
     pub fn pop_back(this: LvalueRef<Self>) {
         let this = this.as_pointer();
@@ -71,7 +73,9 @@ impl MyContainer_char_ {
     }
     pub fn back_4(this: LvalueRef<Self>) -> LvalueRef<i8> {
         let this = this.as_pointer();
-        return LvalueRef::bind(CxxVector::back((field_ptr!(this, vec_)).bind_lvalue()));
+        return LvalueRef::bind(
+            (CxxVector::back((field_ptr!(this, vec_)).bind_lvalue())).as_pointer(),
+        );
     }
     pub fn pop_back(this: LvalueRef<Self>) {
         let this = this.as_pointer();
@@ -113,7 +117,9 @@ impl MyContainer_float_ {
     }
     pub fn back_4(this: LvalueRef<Self>) -> LvalueRef<f32> {
         let this = this.as_pointer();
-        return LvalueRef::bind(CxxVector::back((field_ptr!(this, vec_)).bind_lvalue()));
+        return LvalueRef::bind(
+            (CxxVector::back((field_ptr!(this, vec_)).bind_lvalue())).as_pointer(),
+        );
     }
     pub fn pop_back(this: LvalueRef<Self>) {
         let this = this.as_pointer();
@@ -285,7 +291,12 @@ fn main_0() -> i32 {
         (ev.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(Elem { i: 2 }))).as_pointer()).bind_rvalue(),
     );
-    assert!((CxxVector::element((ev.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.i) == 2));
+    assert!(
+        ((CxxVector::element((ev.as_pointer()).bind_lvalue(), 0_usize))
+            .as_pointer()
+            .with(|__s| __s.i)
+            == 2)
+    );
     assert!(((({ Boxed_short_::twice(2_i16,) }) as i32) == 4));
     let oi: Value<Outer_int_> = Rc::new(RefCell::new(Outer_int_ { v: 3 }));
     {

@@ -65,7 +65,10 @@ pub unsafe fn test_0() {
             };
         }
     );
-    assert!(((converted.0.value) == (2)) && ((converted.1) == (3)));
+    assert!(
+        (((*((converted.0).as_ptr() as *mut p1_constructible_from_Meters)).value) == (2))
+            && ((*((converted.1).as_ptr() as *mut i32)) == (3))
+    );
 }
 #[repr(C)]
 #[derive(

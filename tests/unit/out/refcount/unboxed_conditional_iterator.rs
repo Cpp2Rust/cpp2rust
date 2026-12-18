@@ -48,7 +48,9 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
         let mut i: u32 = 0_u32;
         'loop_: while (i < len) {
             'for_body: {
-                CxxVector::element((items.as_pointer()).bind_lvalue(), (i as usize)).write(i);
+                (CxxVector::element((items.as_pointer()).bind_lvalue(), (i as usize)))
+                    .as_pointer()
+                    .write(i);
             }
             i.prefix_inc();
         }
@@ -163,9 +165,10 @@ pub fn sum_4(v: LvalueRef<CxxVector<i32>>) -> i32 {
             )
         } {
             'for_body: {
-                s += (Indirection::indirection((it.as_pointer()).bind_lvalue_const())
-                    .as_pointer()
-                    .read());
+                s += ((Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+                    .as_pointer())
+                .as_pointer()
+                .read());
             }
             PrefixIncrement::prefix_increment((it.as_pointer()).bind_lvalue()).as_pointer();
         }

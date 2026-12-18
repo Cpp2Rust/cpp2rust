@@ -292,11 +292,31 @@ pub unsafe fn test_20() {
             }
         }
     };
-    assert!(((*CxxVector::element((&mut values).bind_lvalue(), 0_usize)) == (5)));
-    assert!(((*CxxVector::element((&mut values).bind_lvalue(), 1_usize)) == (4)));
-    assert!(((*CxxVector::element((&mut values).bind_lvalue(), 2_usize)) == (3)));
-    assert!(((*CxxVector::element((&mut values).bind_lvalue(), 3_usize)) == (1)));
-    assert!(((*CxxVector::element((&mut values).bind_lvalue(), 4_usize)) == (-1_i32)));
+    assert!(
+        ((*((&mut *CxxVector::element((&mut values).bind_lvalue(), 0_usize)).as_ptr()
+            as *mut i32))
+            == (5))
+    );
+    assert!(
+        ((*((&mut *CxxVector::element((&mut values).bind_lvalue(), 1_usize)).as_ptr()
+            as *mut i32))
+            == (4))
+    );
+    assert!(
+        ((*((&mut *CxxVector::element((&mut values).bind_lvalue(), 2_usize)).as_ptr()
+            as *mut i32))
+            == (3))
+    );
+    assert!(
+        ((*((&mut *CxxVector::element((&mut values).bind_lvalue(), 3_usize)).as_ptr()
+            as *mut i32))
+            == (1))
+    );
+    assert!(
+        ((*((&mut *CxxVector::element((&mut values).bind_lvalue(), 4_usize)).as_ptr()
+            as *mut i32))
+            == (-1_i32))
+    );
     {
         temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());

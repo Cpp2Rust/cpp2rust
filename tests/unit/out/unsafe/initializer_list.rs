@@ -55,9 +55,11 @@ unsafe fn main_0() -> i32 {
     ));
     assert!(((CxxVector::size((&mut v).bind_lvalue_const())) == (3_usize)));
     assert!(
-        ((((*CxxVector::element((&mut v).bind_lvalue(), 0_usize))
-            + (*CxxVector::element((&mut v).bind_lvalue(), 1_usize)))
-            + (*CxxVector::element((&mut v).bind_lvalue(), 2_usize)))
+        ((((*((&mut *CxxVector::element((&mut v).bind_lvalue(), 0_usize)).as_ptr() as *mut i32))
+            + (*((&mut *CxxVector::element((&mut v).bind_lvalue(), 1_usize)).as_ptr()
+                as *mut i32)))
+            + (*((&mut *CxxVector::element((&mut v).bind_lvalue(), 2_usize)).as_ptr()
+                as *mut i32)))
             == (15))
     );
     temporary!(__tmp_2: [ i32 ; 2] = ZeroInitialization::zero_init());

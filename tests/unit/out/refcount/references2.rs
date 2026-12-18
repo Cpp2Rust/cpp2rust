@@ -12,8 +12,11 @@ pub fn change_0(p: LvalueRef<Option<Value<i32>>>) {
     let _dtor_q = std::mem::DropGuard::new(q.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    p.with_mut(|__b0| {
-        (*__b0) = (*q.borrow_mut()).take();
+    ({
+        p.with_mut(|__b0| {
+            (*__b0) = (*q.borrow_mut()).take();
+            (*__b0)
+        })
     });
 }
 pub fn main() {
@@ -26,7 +29,7 @@ fn main_0() -> i32 {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     ({ change_0(LvalueRef::bind(a.as_pointer())) });
-    assert!(((({ (*a.borrow()).as_pointer() }).read()) == 7));
+    assert!(((({ (*a.borrow()).as_pointer() }).as_pointer().read()) == 7));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

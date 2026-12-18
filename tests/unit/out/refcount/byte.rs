@@ -65,11 +65,12 @@ fn main_0() -> i32 {
     let mut shl5: u8 = ((b4 as u32) << lshift) as u8;
     assert!((shl5 == ((0) as u8)));
     let b5: Value<u8> = Rc::new(RefCell::new(1_u8));
-    match ((match (({
+    match (((match ((({
         b5.as_pointer()
             .write(((b5.as_pointer().read() as u32) << ushift3) as u8);
         b5.as_pointer()
-    }),)
+    })
+    .as_pointer()),)
     {
         (__tmp_1,) => {
             (__tmp_1)
@@ -77,7 +78,8 @@ fn main_0() -> i32 {
                 .write((((__tmp_1).clone().read() as u32) >> ushift4) as u8);
             (__tmp_1).clone()
         }
-    }),)
+    })
+    .as_pointer()),)
     {
         (__tmp_0,) => {
             (__tmp_0)

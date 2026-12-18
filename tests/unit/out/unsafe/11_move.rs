@@ -15,6 +15,7 @@ pub unsafe fn change_0(n: LvalueRef<Option<Box<i32>>>) {
     });
     {
         (*n) = m.take();
+        (*n)
     };
     assert!(
         (m.as_deref_mut()
@@ -35,8 +36,10 @@ unsafe fn main_0() -> i32 {
     });
     change_0(LvalueRef::bind(&mut n));
     assert!(
-        ((*n.as_deref()
+        ((*((n
+            .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+        .as_ptr() as *mut i32))
             == (20))
     );
     return 0;

@@ -74,10 +74,11 @@ pub fn test_0() {
         }
     );
     assert!(
-        ({
-            ({ (*(*converted.borrow()).0.borrow()).value } == 2)
-                && ((*(*converted.borrow()).1.borrow()) == 3)
-        })
+        (({ (*converted.borrow()).0 })
+            .as_pointer()
+            .with(|__s| __s.value)
+            == 2)
+            && ((({ (*converted.borrow()).1 }).as_pointer().read()) == 3)
     );
 }
 #[derive(

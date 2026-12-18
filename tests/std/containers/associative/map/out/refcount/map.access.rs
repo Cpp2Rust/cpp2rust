@@ -15,6 +15,7 @@ pub fn test_0() {
     assert!(
         ({
             (((*({ (*m.borrow_mut()).subscript(key.as_pointer(), || vec![0]) })
+                .as_pointer()
                 .upgrade()
                 .deref())
             .len()
@@ -24,6 +25,7 @@ pub fn test_0() {
     );
     assert!(
         (((({ (*m.borrow_mut()).subscript(key.as_pointer(), || vec![0]) })
+            .as_pointer()
             .decay()
             .read()) as i32)
             == (('\0' as i8) as i32))
@@ -36,11 +38,12 @@ pub fn test_1() {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     assert!(
-        (((*match ((Rc::new(RefCell::new(1))).as_pointer(),) {
+        (((*(match ((Rc::new(RefCell::new(1))).as_pointer(),) {
             (__tmp_0,) => {
                 ({ (*m.borrow_mut()).subscript_move(__tmp_0, || vec![0]) })
             }
-        }
+        })
+        .as_pointer()
         .upgrade()
         .deref())
         .len()
@@ -50,11 +53,12 @@ pub fn test_1() {
     {
         temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (((match (temporary!(__tmp_2 = Rc::new(RefCell::new(1))),) {
+            ((((match (temporary!(__tmp_2 = Rc::new(RefCell::new(1))),) {
                 (__tmp_1,) => {
                     ({ (*m.borrow_mut()).subscript_move(__tmp_1, || vec![0]) })
                 }
-            }
+            })
+            .as_pointer()
             .decay()
             .read()) as i32)
                 == (('\0' as i8) as i32))

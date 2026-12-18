@@ -17,14 +17,22 @@ fn main_0() -> i32 {
     let _dtor_g = std::mem::DropGuard::new(g.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    ({ (*g.borrow()).decay().offset(0_usize) }).write(11);
-    ({ (*g.borrow()).decay().offset(1_usize) }).write(12);
+    ({ (*g.borrow()).decay().offset(0_usize) })
+        .as_pointer()
+        .write(11);
+    ({ (*g.borrow()).decay().offset(1_usize) })
+        .as_pointer()
+        .write(12);
     let mut g_ptr: Ptr<i32> = ({ (*g.borrow()).decay() });
     elem!(g_ptr, 0).write(13);
     elem!(g_ptr, 1).write(14);
     assert!(
-        (((({ (*g.borrow()).decay().offset(0_usize) }).read())
-            + (({ (*g.borrow()).decay().offset(1_usize) }).read()))
+        (((({ (*g.borrow()).decay().offset(0_usize) })
+            .as_pointer()
+            .read())
+            + (({ (*g.borrow()).decay().offset(1_usize) })
+                .as_pointer()
+                .read()))
             == 27)
     );
     return 0;

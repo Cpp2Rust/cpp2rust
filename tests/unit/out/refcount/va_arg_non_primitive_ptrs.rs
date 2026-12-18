@@ -74,7 +74,7 @@ fn main_0() -> i32 {
         (({
             dispatch_0(
                 (opt_OPT_FILE as i32),
-                Box::new([(libcc2rs::c_stdout()).into()]),
+                Box::new([((libcc2rs::c_stdout()).as_pointer().read()).into()]),
             )
         }) == 1)
     );

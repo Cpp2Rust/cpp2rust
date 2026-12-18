@@ -20,7 +20,7 @@ unsafe fn main_0() -> i32 {
         {
             temporary!(__tmp_0 = 1);
             temporary!(__tmp_1 = 2);
-            {
+            (({
                 let __a: *const _ = &mut __tmp_0;
                 let __b: *const _ = &mut __tmp_1;
                 if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
@@ -28,7 +28,8 @@ unsafe fn main_0() -> i32 {
                 } else {
                     __a
                 }
-            }
+            })
+            .as_ptr() as *const i32)
         }
     };
     let b: *const i32 = {
@@ -37,7 +38,7 @@ unsafe fn main_0() -> i32 {
         {
             temporary!(__tmp_2 = 1);
             temporary!(__tmp_3 = 2);
-            {
+            (({
                 let __a: *const _ = &mut __tmp_2;
                 let __b: *const _ = &mut __tmp_3;
                 if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
@@ -45,7 +46,8 @@ unsafe fn main_0() -> i32 {
                 } else {
                     __a
                 }
-            }
+            })
+            .as_ptr() as *const i32)
         }
     };
     return (((*a) == (*b)) as i32);

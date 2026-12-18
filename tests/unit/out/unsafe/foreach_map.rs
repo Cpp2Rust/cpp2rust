@@ -23,7 +23,8 @@ unsafe fn main_0() -> i32 {
         let mut k: i32 = 100;
         'loop_: while ((i) < (100)) {
             'for_body: {
-                (*m.subscript(&i, || 0_f64)) = ((k as f64) / (2_f64));
+                (*((&mut (*m.subscript(&i, || 0_f64))).as_ptr() as *mut f64)) =
+                    ((k as f64) / (2_f64));
             }
             {
                 i.prefix_inc();
@@ -44,8 +45,9 @@ unsafe fn main_0() -> i32 {
             (&mut __end1).bind_lvalue_const(),
         ) {
             let i: *const (i32, f64) =
-                &(*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
-            sum += (*i).1;
+                &(*((Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr())
+                    .as_ptr() as *mut (i32, f64)));
+            sum += (*(((*i).1).as_ptr() as *const f64));
         }
     }
     {
@@ -59,10 +61,12 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            object!(i, ((i32, f64)), |i| match ((Indirection::indirection(
+            object!(i, ((i32, f64)), |i| match ((((Indirection::indirection(
                 (&mut __begin1).bind_lvalue_const()
             )
-            .as_ptr() as *const (i32, f64)),)
+            .as_ptr())
+            .as_ptr() as *mut (i32, f64))
+                as *const (i32, f64)),)
             {
                 (__tmp_0,) => {
                     {
@@ -79,7 +83,7 @@ unsafe fn main_0() -> i32 {
                     }
                 }
             });
-            sum += ((i.0) as f64);
+            sum += ((*((i.0).as_ptr() as *const i32)) as f64);
         }
     }
     assert!(((sum) == (7475_f64)));
@@ -94,10 +98,12 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            object!(i, ((i32, f64)), |i| match ((Indirection::indirection(
+            object!(i, ((i32, f64)), |i| match ((((Indirection::indirection(
                 (&mut __begin1).bind_lvalue_const()
             )
-            .as_ptr() as *const (i32, f64)),)
+            .as_ptr())
+            .as_ptr() as *mut (i32, f64))
+                as *const (i32, f64)),)
             {
                 (__tmp_1,) => {
                     {
@@ -114,8 +120,8 @@ unsafe fn main_0() -> i32 {
                     }
                 }
             });
-            i.1 = (-1_i32 as f64);
-            assert!(((i.1) == (-1_i32 as f64)));
+            (*((i.1).as_ptr() as *mut f64)) = (-1_i32 as f64);
+            assert!(((*((i.1).as_ptr() as *mut f64)) == (-1_i32 as f64)));
         }
     }
     {
@@ -130,8 +136,9 @@ unsafe fn main_0() -> i32 {
             (&mut __end1).bind_lvalue_const(),
         ) {
             let i: *const (i32, f64) =
-                &(*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
-            assert!((((*i).1) != (-1_i32 as f64)));
+                &(*((Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr())
+                    .as_ptr() as *mut (i32, f64)));
+            assert!(((*(((*i).1).as_ptr() as *const f64)) != (-1_i32 as f64)));
         }
     }
     return 0;

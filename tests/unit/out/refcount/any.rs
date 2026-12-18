@@ -70,7 +70,7 @@ fn main_0() -> i32 {
         })
         .is_null()
     );
-    let q: Ptr<Point> = {
+    let q: Ptr<Point> = ({
         let mut __tmp_2 = {
             {
                 let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -82,7 +82,8 @@ fn main_0() -> i32 {
         let __ptr = __value.as_pointer();
         (*a.borrow_mut()) = Some(__value);
         __ptr
-    };
+    })
+    .as_pointer();
     assert!((q.with(|__s| __s.x) == 5));
     assert!(
         ({

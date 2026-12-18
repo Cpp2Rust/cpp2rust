@@ -22,11 +22,12 @@ pub fn test_0() {
         MoveConstructible::move_constructor((dst.clone()), (src.as_pointer()).bind_rvalue())
     });
     assert!(
-        ((Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer())
-            == (CxxVector::element((dst.as_pointer()).bind_lvalue(), 0_usize)))
+        (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer())
+            .as_pointer())
+            == ((CxxVector::element((dst.as_pointer()).bind_lvalue(), 0_usize)).as_pointer()))
     );
     assert!(
-        ((Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+        (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer())
             .as_pointer()
             .read())
             == 1)
@@ -53,12 +54,13 @@ pub fn test_1() {
     )
     .as_pointer();
     assert!(
-        ((Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer())
-            == (CxxVector::element((dst.as_pointer()).bind_lvalue(), 0_usize)))
+        (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer())
+            .as_pointer())
+            == ((CxxVector::element((dst.as_pointer()).bind_lvalue(), 0_usize)).as_pointer()))
     );
     PrefixIncrement::prefix_increment((it.as_pointer()).bind_lvalue()).as_pointer();
     assert!(
-        ((Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+        (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer())
             .as_pointer()
             .read())
             == 2)
@@ -92,17 +94,24 @@ pub fn test_2() {
         (b.as_pointer()).bind_lvalue(),
     );
     assert!(
-        ((Indirection::indirection((it_a.as_pointer()).bind_lvalue_const()).as_pointer())
-            == (CxxVector::element((b.as_pointer()).bind_lvalue(), 0_usize)))
+        (((Indirection::indirection((it_a.as_pointer()).bind_lvalue_const()).as_pointer())
+            .as_pointer())
+            == ((CxxVector::element((b.as_pointer()).bind_lvalue(), 0_usize)).as_pointer()))
     );
     assert!(
-        ((Indirection::indirection((it_b.as_pointer()).bind_lvalue_const()).as_pointer())
-            == (CxxVector::element((a.as_pointer()).bind_lvalue(), 0_usize)))
+        (((Indirection::indirection((it_b.as_pointer()).bind_lvalue_const()).as_pointer())
+            .as_pointer())
+            == ((CxxVector::element((a.as_pointer()).bind_lvalue(), 0_usize)).as_pointer()))
     );
-    Indirection::indirection((it_a.as_pointer()).bind_lvalue_const())
+    (Indirection::indirection((it_a.as_pointer()).bind_lvalue_const()).as_pointer())
         .as_pointer()
         .write(10);
-    assert!(((CxxVector::element((b.as_pointer()).bind_lvalue(), 0_usize).read()) == 10));
+    assert!(
+        (((CxxVector::element((b.as_pointer()).bind_lvalue(), 0_usize))
+            .as_pointer()
+            .read())
+            == 10)
+    );
 }
 pub fn main() {
     __cpp2rust_init_globals();

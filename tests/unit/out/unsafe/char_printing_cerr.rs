@@ -30,11 +30,21 @@ unsafe fn main_0() -> i32 {
     let _dtor_str = std::mem::DropGuard::new(&raw mut str, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    write!((*libcc2rs::cerr_unsafe()), "{:} a", i,);
-    (*libcc2rs::cerr_unsafe()).write_all(
+    write!(
+        (*((libcc2rs::cerr_unsafe()).as_ptr() as *mut std::fs::File)),
+        "{:} a",
+        i,
+    );
+    (*((libcc2rs::cerr_unsafe()).as_ptr() as *mut std::fs::File)).write_all(
         &([
-            (&[(*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)) as u8] as &[u8]),
-            (&[(*CxxVector::element((&mut vec_).bind_lvalue(), 1_usize)) as u8] as &[u8]),
+            (&[
+                (*((&mut *CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).as_ptr()
+                    as *mut u8)) as u8,
+            ] as &[u8]),
+            (&[
+                (*((&mut *CxxVector::element((&mut vec_).bind_lvalue(), 1_usize)).as_ptr()
+                    as *mut u8)) as u8,
+            ] as &[u8]),
             (&[('o' as libc::c_char) as u8] as &[u8]),
             (&(str)
                 .split_last()
@@ -47,8 +57,12 @@ unsafe fn main_0() -> i32 {
         ]
         .concat()),
     );
-    write!((*libcc2rs::cerr_unsafe()), "0x{:x}", 27,);
-    (*libcc2rs::cerr_unsafe()).write_all(
+    write!(
+        (*((libcc2rs::cerr_unsafe()).as_ptr() as *mut std::fs::File)),
+        "0x{:x}",
+        27,
+    );
+    (*((libcc2rs::cerr_unsafe()).as_ptr() as *mut std::fs::File)).write_all(
         &([
             (b" a\xc3\xa7ordas?" as &[u8]),
             (&[('\n' as libc::c_char) as u8] as &[u8]),
@@ -56,13 +70,26 @@ unsafe fn main_0() -> i32 {
         ]
         .concat()),
     );
-    write!((*libcc2rs::cerr_unsafe()), "{:x}.\n", i,);
-    write!((*libcc2rs::cerr_unsafe()), "Hello, World!\n",);
-    (*libcc2rs::cerr_unsafe()).write_all(
+    write!(
+        (*((libcc2rs::cerr_unsafe()).as_ptr() as *mut std::fs::File)),
+        "{:x}.\n",
+        i,
+    );
+    write!(
+        (*((libcc2rs::cerr_unsafe()).as_ptr() as *mut std::fs::File)),
+        "Hello, World!\n",
+    );
+    (*((libcc2rs::cerr_unsafe()).as_ptr() as *mut std::fs::File)).write_all(
         &([
-            (&[(*CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)) as u8] as &[u8]),
+            (&[
+                (*((&mut *CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).as_ptr()
+                    as *mut u8)) as u8,
+            ] as &[u8]),
             (&[('\n' as libc::c_char) as u8] as &[u8]),
-            (&[(*CxxVector::element((&mut vec_).bind_lvalue(), 1_usize)) as u8] as &[u8]),
+            (&[
+                (*((&mut *CxxVector::element((&mut vec_).bind_lvalue(), 1_usize)).as_ptr()
+                    as *mut u8)) as u8,
+            ] as &[u8]),
             (&[('\n' as libc::c_char) as u8] as &[u8]),
         ]
         .concat()),

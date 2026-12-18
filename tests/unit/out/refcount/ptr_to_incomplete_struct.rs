@@ -11,7 +11,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut fp: Ptr<CFile> = libcc2rs::c_stdout();
+    let mut fp: Ptr<CFile> = ((libcc2rs::c_stdout()).as_pointer().read());
     let mut p: AnyPtr = (fp).to_any();
     let mut fp2: Ptr<CFile> = p.reinterpret_cast::<CFile>();
     assert!(({ (fp).clone() } == { (fp2).clone() }));

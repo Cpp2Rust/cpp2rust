@@ -76,8 +76,8 @@ fn main_0() -> i32 {
     (*calls.borrow_mut()) = 0;
     {
         temporary!(__tmp_2: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            (*out.borrow_mut()) = temporary!(
+        out.with_mut(|__b0| {
+            (*__b0) = temporary!(
                 __tmp_2,
                 ({ temporary_1(__tmp_2.as_pointer(), LvalueRef::bind(calls.as_pointer()),) })
             )
@@ -88,11 +88,12 @@ fn main_0() -> i32 {
                 __tmp1.push(0);
                 __tmp1
             });
-        }
+            (*__b0)
+        })
     };
     printf!(b"temporary: %s %d\n", out.decay(), (*calls.borrow()));
-    {
-        (*out.borrow_mut()) = {
+    out.with_mut(|__b0| {
+        (*__b0) = {
             let mut __tmp_3 = {
                 ({
                     (*s.borrow_mut())[0_usize] = ('j' as i8);
@@ -107,10 +108,11 @@ fn main_0() -> i32 {
                 __tmp1
             })
         };
-    };
+        (*__b0)
+    });
     printf!(b"position mutation: %s %s\n", out.decay(), s.decay());
-    {
-        (*out.borrow_mut()) = {
+    out.with_mut(|__b0| {
+        (*__b0) = {
             let mut __tmp_4 = {
                 ({
                     (*s.borrow_mut())[1_usize] = ('a' as i8);
@@ -125,27 +127,29 @@ fn main_0() -> i32 {
                 __tmp1
             })
         };
-    };
+        (*__b0)
+    });
     printf!(b"count mutation: %s %s\n", out.decay(), s.decay());
     (*out.borrow_mut())[0_usize] = ('X' as i8);
     (*s.borrow_mut())[1_usize] = ('b' as i8);
     printf!(b"independent: %s %s\n", out.decay(), s.decay());
     let mut p: Ptr<Vec<i8>> = (s.as_pointer());
-    {
-        (*out.borrow_mut()) = p.with(|__s: &Vec<i8>| {
+    out.with_mut(|__b0| {
+        (*__b0) = p.with(|__s: &Vec<i8>| {
             let mut __tmp1 = __s
                 [1_usize..::std::cmp::min(1_usize + 2_usize, __s.len().saturating_sub(1))]
                 .to_vec();
             __tmp1.push(0);
             __tmp1
         });
-    };
+        (*__b0)
+    });
     printf!(b"pointer: %s\n", out.decay());
     {
         temporary!(__tmp_6: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_5: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            (*out.borrow_mut()) = temporary!(
+        out.with_mut(|__b0| {
+            (*__b0) = temporary!(
                 __tmp_5 = Rc::new(RefCell::new(
                     temporary!(
                         __tmp_6 = Rc::new(RefCell::new({
@@ -170,11 +174,12 @@ fn main_0() -> i32 {
                 __tmp1.push(0);
                 __tmp1
             });
-        }
+            (*__b0)
+        })
     };
     printf!(b"nested: %s\n", out.decay());
-    {
-        (*out.borrow_mut()) = {
+    out.with_mut(|__b0| {
+        (*__b0) = {
             let mut __tmp_7 = { ((*s.borrow()).len() - 1) };
             s.as_pointer().with(|__s: &Vec<i8>| {
                 let mut __tmp1 = __s
@@ -184,7 +189,8 @@ fn main_0() -> i32 {
                 __tmp1
             })
         };
-    };
+        (*__b0)
+    });
     printf!(b"empty: %zu\n", ((*out.borrow()).len() - 1));
     let field: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
@@ -197,15 +203,16 @@ fn main_0() -> i32 {
     let text: Value<Text> = Rc::new(RefCell::new(Text {
         value: field.as_pointer(),
     }));
-    {
-        (*out.borrow_mut()) = { (*text.borrow()).value.clone() }.with(|__s: &Vec<i8>| {
+    out.with_mut(|__b0| {
+        (*__b0) = { (*text.borrow()).value.clone() }.with(|__s: &Vec<i8>| {
             let mut __tmp1 = __s
                 [1_usize..::std::cmp::min(1_usize + 2_usize, __s.len().saturating_sub(1))]
                 .to_vec();
             __tmp1.push(0);
             __tmp1
         });
-    };
+        (*__b0)
+    });
     printf!(
         b"field: %s %s\n",
         out.decay(),
@@ -238,18 +245,18 @@ fn main_0() -> i32 {
         )
     });
     let mut index: usize = 0_usize;
-    {
-        (*out.borrow_mut()) =
-            CxxVector::element((strings.as_pointer()).bind_lvalue(), index.postfix_inc()).with(
-                |__s: &Vec<i8>| {
-                    let mut __tmp1 = __s
-                        [1_usize..::std::cmp::min(1_usize + 2_usize, __s.len().saturating_sub(1))]
-                        .to_vec();
-                    __tmp1.push(0);
-                    __tmp1
-                },
-            );
-    };
+    out.with_mut(|__b0| {
+        (*__b0) = (CxxVector::element((strings.as_pointer()).bind_lvalue(), index.postfix_inc()))
+            .as_pointer()
+            .with(|__s: &Vec<i8>| {
+                let mut __tmp1 = __s
+                    [1_usize..::std::cmp::min(1_usize + 2_usize, __s.len().saturating_sub(1))]
+                    .to_vec();
+                __tmp1.push(0);
+                __tmp1
+            });
+        (*__b0)
+    });
     printf!(b"element: %s %zu\n", out.decay(), index);
     return 0;
 }

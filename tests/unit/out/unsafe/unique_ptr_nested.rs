@@ -71,15 +71,19 @@ unsafe fn main_0() -> i32 {
     let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    (*b.as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = (*a
+    (*((b
         .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32));
+        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+    .as_ptr() as *mut i32)) = (*((a
+        .as_deref()
+        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+    .as_ptr() as *mut i32));
     assert!(
         (((sum)
-            + (*b
+            + (*((b
                 .as_deref()
-                .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)))
+                .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+            .as_ptr() as *mut i32)))
             == (135))
     );
     return 0;

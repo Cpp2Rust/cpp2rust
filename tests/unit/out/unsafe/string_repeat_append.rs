@@ -14,6 +14,7 @@ pub unsafe fn append_to_reference_0(s: LvalueRef<Vec<libc::c_char>>) {
             (*s).len() - 1..(*s).len() - 1,
             ::std::vec::from_elem(('r' as libc::c_char), 1_usize as usize),
         );
+        (*s)
     };
 }
 pub fn main() {
@@ -124,6 +125,7 @@ unsafe fn main_0() -> i32 {
                                                 s.len() - 1..s.len() - 1,
                                                 ::std::vec::from_elem(character, count as usize),
                                             );
+                                            s
                                         };
                                         assert!(((s.len() - 1) == ((length).wrapping_add(count))));
                                         let mut data: *const libc::c_char =
@@ -179,6 +181,7 @@ unsafe fn main_0() -> i32 {
             unboxed.len() - 1..unboxed.len() - 1,
             ::std::vec::from_elem(('b' as libc::c_char), 2_usize as usize),
         );
+        unboxed
     };
     assert!(
         unboxed == {
@@ -213,6 +216,7 @@ unsafe fn main_0() -> i32 {
             (*pointer).len() - 1..(*pointer).len() - 1,
             ::std::vec::from_elem(('\0' as libc::c_char), 0_usize as usize),
         );
+        (*pointer)
     };
     assert!(
         indirect == {
@@ -231,18 +235,21 @@ unsafe fn main_0() -> i32 {
     let _dtor_chained = std::mem::DropGuard::new(&raw mut chained, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
+    match (((({
+        chained.splice(
+            chained.len() - 1..chained.len() - 1,
+            ::std::vec::from_elem(('x' as libc::c_char), 3_usize as usize),
+        );
+        chained
+    })
+    .as_ptr() as *mut Vec<libc::c_char>) as *mut Vec<libc::c_char>),)
     {
-        {
-            chained.splice(
-                chained.len() - 1..chained.len() - 1,
-                ::std::vec::from_elem(('x' as libc::c_char), 3_usize as usize),
-            );
-        };
-        {
-            chained.splice(
-                chained.len() - 1..chained.len() - 1,
+        (__tmp_0,) => {
+            (*__tmp_0).splice(
+                (*__tmp_0).len() - 1..(*__tmp_0).len() - 1,
                 ::std::vec::from_elem(('y' as libc::c_char), 2_usize as usize),
             );
+            (*__tmp_0)
         }
     };
     assert!(

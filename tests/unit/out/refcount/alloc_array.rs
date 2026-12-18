@@ -18,13 +18,18 @@ pub fn All_0(arr: LvalueRef<Option<Value<Box<[i32]>>>>, mut N: i32, mut element:
         let mut i: i32 = 0;
         'loop_: while (i < N) {
             'for_body: {
-                ({ (*all.borrow()).decay().offset((i as usize)) }).write(element);
+                ({ (*all.borrow()).decay().offset((i as usize)) })
+                    .as_pointer()
+                    .write(element);
             }
             i.prefix_inc();
         }
     }
-    arr.with_mut(|__b0| {
-        (*__b0) = (*all.borrow_mut()).take();
+    ({
+        arr.with_mut(|__b0| {
+            (*__b0) = (*all.borrow_mut()).take();
+            (*__b0)
+        })
     });
 }
 pub fn Consume_1(arr: ParameterObject<Option<Value<Box<[i32]>>>>, mut N: i32) -> i32 {
@@ -32,7 +37,9 @@ pub fn Consume_1(arr: ParameterObject<Option<Value<Box<[i32]>>>>, mut N: i32) ->
     let mut sum: i32 = 0;
     let mut i: i32 = -1_i32;
     'loop_: while ((*i.prefix_inc()) < N) {
-        sum += (({ (*arr.upgrade().deref()).decay().offset((i as usize)) }).read());
+        sum += (({ (*arr.upgrade().deref()).decay().offset((i as usize)) })
+            .as_pointer()
+            .read());
     }
     return sum;
 }
