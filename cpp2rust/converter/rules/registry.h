@@ -53,7 +53,6 @@ clang::QualType GetGenericType(clang::ASTContext &ctx, const clang::Expr *expr,
 bool HasExprRule(const clang::FunctionDecl *decl);
 bool IsLibcPassthrough(clang::ASTContext &ctx, const clang::Expr *expr);
 bool ReturnsPointer(clang::ASTContext &ctx, const clang::Expr *expr);
-bool ReturnsReference(const clang::Expr *expr);
 
 // Whether the rule of expr constructs its result in storage, through ret.
 bool ReturnsInSlot(clang::ASTContext &ctx, const clang::Expr *expr);
@@ -65,14 +64,6 @@ std::vector<clang::Expr *> GetRuleArgs(clang::ASTContext &ctx,
                                        clang::Expr *expr, clang::Expr **args,
                                        unsigned num_args);
 
-clang::QualType GetReferenceReturnedByReference(const clang::Expr *expr);
-// The argument of expr, a call, that its rule returns a reference to, or to an
-// element of, which element is then set to.
-clang::Expr *GetReferencedArg(clang::ASTContext &ctx, const clang::Expr *expr,
-                              bool *element = nullptr);
-// The argument of expr, a call, that its rule returns a reference to, after
-// computing something else, e.g., the receiver of std::string::append.
-clang::Expr *GetReturnedArg(clang::ASTContext &ctx, const clang::Expr *expr);
 bool ParamBindsReference(clang::ASTContext &ctx, const clang::Expr *expr,
                          unsigned index);
 

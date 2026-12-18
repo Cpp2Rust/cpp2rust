@@ -99,10 +99,12 @@ bool IsTrivialAssignment(clang::CXXOperatorCallExpr *expr) {
 } // namespace
 
 const clang::Expr *GetEnclosingObject(const clang::Expr *expr) {
-  // A union member is accessed through a pointer to the union.
+  // A union member is accessed through a pointer to the union, and one of a
+  // standard class through a reference.
   if (auto *member = clang::dyn_cast<clang::MemberExpr>(expr)) {
     auto *field = clang::dyn_cast<clang::FieldDecl>(member->getMemberDecl());
-    return !member->isArrow() && field && !field->getParent()->isUnion()
+    return !member->isArrow() && field && !field->getParent()->isUnion() &&
+                   !field->getParent()->isInStdNamespace()
                ? member->getBase()
                : nullptr;
   }
@@ -325,9 +327,6 @@ private:
     void VisitCallExpr(const clang::CallExpr *expr) {
       if (IsTransparentStdCall(owner_.ctx_, expr)) {
         Traverse(expr->getArg(0));
-      } else if (auto *arg =
-                     RuleRegistry::GetReferencedArg(owner_.ctx_, expr)) {
-        Traverse(arg);
       } else {
         VisitExpr(expr);
       }
@@ -375,9 +374,6 @@ private:
     auto all_args = RuleRegistry::GetRuleArgs(ctx_, expr, args, num_args);
     auto bound = rule->argsToBind(ctx_, expr, all_args,
                                   /*temporaries_in_place=*/false);
-    // The use of the argument that the rule returns a reference to is that of
-    // the reference.
-    auto *referenced = RuleRegistry::GetReferencedArg(ctx_, expr);
     for (unsigned i = 0; i < all_args.size(); ++i) {
       if (bound[i]) {
         if (all_args[i]->isGLValue()) {
@@ -407,9 +403,8 @@ private:
               })) {
         continue;
       }
-      if (all_args[i] != referenced &&
-          (!rule->takesAddress(ctx_, expr, i, arg) ||
-           rule->takesTemporaryAddress(ctx_, expr, i, arg))) {
+      if (!rule->takesAddress(ctx_, expr, i, arg) ||
+          rule->takesTemporaryAddress(ctx_, expr, i, arg)) {
         AddValueUse(arg);
       }
     }
@@ -437,17 +432,6 @@ private:
     } else if (auto *assign = clang::dyn_cast<clang::BinaryOperator>(expr);
                assign && assign->isAssignmentOp() && !write) {
       AddValueUse(assign->getLHS(), /*write=*/true);
-    } else if (bool element; auto *arg = RuleRegistry::GetReferencedArg(
-                                 ctx_, expr, &element)) {
-      // The reference that a rule returns to its argument, or to an element
-      // of it, is the argument, or the element of it, in place.
-      auto *call = clang::cast<clang::CallExpr>(expr);
-      if (!write || !element ||
-          llvm::none_of(call->arguments(), [&](const clang::Expr *other) {
-            return other != arg && ReferToCommonVar(arg, other);
-          })) {
-        AddValueUse(arg, write);
-      }
     } else if (auto *object = GetEnclosingObject(expr)) {
       // Rust doesn't let the index of an element that is written to read the
       // vector, as the vector is borrowed mutably first.
@@ -470,8 +454,6 @@ private:
     if (auto *op = clang::dyn_cast<clang::UnaryOperator>(expr);
         op && op->isIncrementDecrementOp()) {
       AddValueUse(op->getSubExpr(), /*write=*/true);
-    } else if (RuleRegistry::GetReferencedArg(ctx_, expr)) {
-      AddValueUse(expr);
     } else if (auto *comma = clang::dyn_cast<clang::BinaryOperator>(expr);
                comma && comma->getOpcode() == clang::BO_Comma) {
       AddDiscardedUse(comma->getRHS());
@@ -726,21 +708,9 @@ bool PlacesMayAlias(
 }
 
 // Whether call only computes a place in its arguments, without accessing it,
-// like std::string::operator[], which is translated to a Rust subscript.
+// like std::move or std::string::operator[].
 bool ComputesPlace(clang::ASTContext &ctx, const clang::CallExpr *call) {
-  if (IsTransparentStdCall(ctx, call)) {
-    return true;
-  }
-  if (auto *rule = RuleRegistry::GetExprRule(ctx, call)) {
-    return RuleRegistry::GetReferencedArg(ctx, call) &&
-           rule->refExprEffect().empty();
-  }
-  auto *op = clang::dyn_cast<clang::CXXOperatorCallExpr>(call);
-  auto *callee = call->getCalleeDecl();
-  return op && callee && !IsUserDefinedDecl(callee) &&
-         (op->getOperator() == clang::OO_Subscript ||
-          op->getOperator() == clang::OO_Star ||
-          op->getOperator() == clang::OO_Arrow);
+  return IsTransparentStdCall(ctx, call) || GetEnclosingObject(call);
 }
 
 bool CallMayHaveSideEffects(clang::ASTContext &ctx,

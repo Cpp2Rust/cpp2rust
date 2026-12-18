@@ -929,13 +929,8 @@ bool Converter::IsPassThroughRule(clang::Expr *expr) {
   if (!rule || rule->body.size() != 1) {
     return false;
   }
-  // The rule returns its argument, or a reference to it.
-  auto *operand = rule->refExprOperand();
-  auto &body = operand ? *operand : rule->body;
-  if (body.size() != 1) {
-    return false;
-  }
-  auto *ph = std::get_if<TranslationRule::PlaceholderFragment>(&body[0]);
+  // The rule returns its argument.
+  auto *ph = std::get_if<TranslationRule::PlaceholderFragment>(&rule->body[0]);
   if (!ph) {
     return false;
   }
@@ -2301,17 +2296,12 @@ bool Converter::VisitCallExpr(clang::CallExpr *expr) {
     temps = ConvertCallExpr(expr);
     str = std::move(buf).str();
   }
-  if (!isVoid() && CallReturnsReferenceMarker(expr)) {
+  if (!isVoid() && IsReferenceToObject(GetReturnTypeOfFunction(expr))) {
     str = GetReferredObjectPointer(std::format("({})", str),
                                    GetReturnTypeOfFunction(expr));
   }
   EmitCallResult(expr, std::move(str), temps ? &*temps : nullptr);
   return false;
-}
-
-bool Converter::CallReturnsReferenceMarker(const clang::CallExpr *expr) const {
-  return !Mapper::Contains(ctx_, expr) &&
-         IsReferenceToObject(GetReturnTypeOfFunction(expr));
 }
 
 bool Converter::ConvertSpecialCall(clang::CallExpr *expr) {
@@ -2375,37 +2365,24 @@ bool Converter::ConvertSpecialCall(clang::CallExpr *expr) {
   return false;
 }
 
-bool Converter::ExprMapsValueToPointer(const clang::CallExpr *expr) const {
-  return Mapper::Contains(ctx_, expr) && !expr->getType()->isPointerType() &&
-         RuleRegistry::MapsToPointer(ctx_, expr->getType());
-}
-
 void Converter::EmitCallResult(clang::CallExpr *expr, std::string str,
                                const TempMaterializationCtx *temps) {
   bool deref = (GetReturnTypeOfFunction(expr)->isReferenceType() ||
                 (temps && IsReferenceType(expr))) &&
-               !isAddrOf() && !isVoid() && !ExprMapsValueToPointer(expr);
-  // The dereference is in the block of the temporaries, so they are still
-  // alive, as is the read of a field of the result.
-  if (deref && !(temps && Mapper::IsRefExpr(ctx_, expr))) {
+               !isAddrOf() && !isVoid();
+  bool deferred = deref && DeferTemporaries(expr, temps);
+  if (deref) {
+    // A place in the block of the temporaries is not one outside it.
+    if (!deferred && temps && !temps->temporary_bindings.empty() &&
+        full_expression_temporaries_) {
+      str = temps->Wrap(std::move(str));
+      temps = nullptr;
+    }
     Buffer buf(*this);
     EmitDeref(std::move(str), expr->getType());
     str = std::move(buf).str();
   }
-  if (deref && DeferTemporaries(expr, temps)) {
-    StrCat(str);
-  } else if (deref && temps && !temps->temporary_bindings.empty() &&
-             Mapper::IsRefExpr(ctx_, expr) && full_expression_temporaries_) {
-    // The temporaries live through the full expression, and so the place is
-    // reached through a pointer to it, as a place in their block is not one.
-    StrCat(std::format(
-        "(*{})",
-        temps->Wrap(std::format(
-            "&raw {} {}", expr->getType().isConstQualified() ? "const" : "mut",
-            str))));
-  } else {
-    StrCat(temps ? temps->Wrap(std::move(str)) : str);
-  }
+  StrCat(temps && !deferred ? temps->Wrap(std::move(str)) : str);
   if (deref) {
     SetValueFreshness(expr->getType());
   } else if (!temps || !IsPassThroughRule(expr)) {
@@ -4088,8 +4065,8 @@ std::string Converter::ConvertDeclRef(clang::Expr *expr,
 
   if (ShouldReplaceWithMappedBody(decl)) {
     if (auto str = GetMappedAsString(expr); !str.empty()) {
-      if (RuleRegistry::ReturnsReference(expr) && !isAddrOf() &&
-          !Mapper::IsRefExpr(ctx_, expr)) {
+      if (expr->isGLValue() && IsReferredObjectType(expr->getType()) &&
+          !isAddrOf()) {
         return std::format("({}{})", GetPointerDerefPrefix(expr->getType()),
                            str);
       }
@@ -4361,7 +4338,7 @@ bool Converter::VisitMemberExpr(clang::MemberExpr *expr) {
       is_reference_type |= method->getReturnType()->isReferenceType();
     }
 
-    if (is_reference_type || RuleRegistry::ReturnsPointer(ctx_, expr)) {
+    if (is_reference_type) {
       MarkNotFresh();
     } else {
       StrCat(token::kRef,
@@ -4425,14 +4402,8 @@ void Converter::SetUFCSReceiver(clang::Expr *base, bool is_arrow,
 
 void Converter::ConvertMemberExpr(clang::MemberExpr *expr) {
   if (auto mapped = GetMappedAsString(expr); !mapped.empty()) {
-    if (auto type = expr->getMemberDecl()->getType();
-        IsReferenceToObject(type)) {
-      mapped =
-          std::format("({}.as_ptr() as {})", mapped,
-                      ToString(ctx_.getPointerType(type->getPointeeType())));
-    }
-    if (RuleRegistry::ReturnsPointer(ctx_, expr) && !isAddrOf() &&
-        !Mapper::IsRefExpr(ctx_, expr)) {
+    if (expr->isGLValue() && IsReferredObjectType(expr->getType()) &&
+        !expr->getMemberDecl()->getType()->isReferenceType()) {
       PushParen paren(*this);
       StrCat(token::kStar, mapped);
     } else {
@@ -7092,40 +7063,9 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
   // the C++ arguments.
   auto all_args = RuleRegistry::GetRuleArgs(ctx_, expr, args, num_args);
 
-  // An argument that is the reference that another rule returns to its own
-  // argument is that argument, after the rest of the other rule, unless the
-  // rule may return a place, which can't be computed after something else.
-  std::string effects;
-  bool may_be_place = expr->isGLValue() && !isAddrOf() && !isVoid();
-  for (size_t i = 0; !may_be_place && i < all_args.size(); ++i) {
-    auto *returned = RuleRegistry::GetReturnedArg(ctx_, all_args[i]);
-    if (!returned || returned->HasSideEffects(ctx_) ||
-        llvm::any_of(all_args, [&](clang::Expr *arg) {
-          return arg != all_args[i] && arg->HasSideEffects(ctx_);
-        })) {
-      continue;
-    }
-    PushExprKind push(*this, ExprKind::Void);
-    effects += ToString(all_args[i]) + token::kSemiColon;
-    all_args[i] = returned;
-  }
-
   bool temporaries_in_place = !tgt_ir->usesInit() && tgt_ir->isFlatExpression();
   ScopedValue in_place(rule_temporaries_in_place_, temporaries_in_place);
   auto bind = tgt_ir->argsToBind(ctx_, expr, all_args, temporaries_in_place);
-  auto *operand = tgt_ir->refExprOperand();
-  auto effect = tgt_ir->refExprEffect();
-  auto setup = tgt_ir->refExprSetup();
-  // The C++ expression is a reference to the argument, or an element of it.
-  auto *base = expr->isGLValue() ? tgt_ir->refExprBase() : nullptr;
-  bool discards_ref = DiscardsRef(expr, *tgt_ir);
-
-  // The temporaries of an argument that a pointer is returned to live as long
-  // as the binding.
-  if (base && !discards_ref && all_args[base->n]->HasSideEffects(ctx_) &&
-      ReturnsPointerToArg(all_args[base->n])) {
-    bind[base->n] = true;
-  }
   // Construction happens inside the C++ call, after its fixed operands.
   // Plan fixed-operand bindings before checking for conflicting init borrows.
   auto num_params = std::min(tgt_ir->params.size(), all_args.size());
@@ -7265,57 +7205,12 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
   auto outer_borrows = std::exchange(borrows_, false);
   BorrowArgsForCall(expr, *tgt_ir, all_args);
 
-  bool place = false;
   // The statements of the rule are in the block that binds the values, if
   // they are bound by lets.
   bool let_block = !values.empty() && all_by_value && mut_borrows_.empty();
-  std::string result;
-  if (discards_ref) {
-    // The reference to the argument is not used.
-    result = ConvertIRFragment(effect, bindings, expr, all_args, ctx);
-    if (!let_block) {
-      result = '{' + result + '}';
-    }
-  } else if (base && ReturnsPointerToArg(all_args[base->n])) {
-    auto str = ConvertIRFragment(effect, bindings, expr, all_args, ctx) +
-               ConvertIRFragment(setup, bindings, expr, all_args, ctx);
-
-    std::string index;
-    if (operand->size() > 1) {
-      index = ConvertIRFragment(llvm::ArrayRef(*operand).drop_front(), bindings,
-                                expr, all_args, ctx);
-      index = index.substr(1, index.size() - 2);
-    }
-
-    result = str + ConvertPointerToArg(all_args[base->n], index);
-    if (!str.empty() && !let_block) {
-      result = '{' + result + '}';
-    }
-  } else if (base && isAddrOf()) {
-    // A pointer to the place is a raw one.
-    auto &prefix = std::get<std::unique_ptr<TranslationRule::RefExprFragment>>(
-                       tgt_ir->body.back())
-                       ->prefix;
-    result = std::format(
-        "{}{}{} {}", ConvertIRFragment(effect, bindings, expr, all_args, ctx),
-        ConvertIRFragment(setup, bindings, expr, all_args, ctx),
-        prefix == "&mut" ? "&raw mut"
-        : prefix == "&"  ? "&raw const"
-                         : prefix,
-        ConvertIRFragment(*operand, bindings, expr, all_args, ctx));
-    if (!effect.empty() || !setup.empty()) {
-      result = '{' + result + '}';
-    }
-  } else {
-    place = operand && !isAddrOf() && !isVoid();
-    result = ConvertIRFragment(place && values.empty() && effect.empty() &&
-                                       setup.empty()
-                                   ? *operand
-                                   : tgt_ir->body,
-                               bindings, expr, all_args, ctx);
-    if (tgt_ir->multi_statement && (!let_block || place)) {
-      result = '{' + result + '}';
-    }
+  auto result = ConvertIRFragment(tgt_ir->body, bindings, expr, all_args, ctx);
+  if (tgt_ir->multi_statement && !let_block) {
+    result = '{' + result + '}';
   }
 
   // The arguments borrowed through pointers are borrowed for the whole call.
@@ -7330,10 +7225,13 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
   mut_borrows_ = std::move(saved_borrows);
   borrowed_args_ = std::move(saved_borrowed_args);
 
-  // A pointer that the rule returns doesn't need the borrows of its arguments,
-  // e.g., of the map that std::map::operator[] inserts into, which end with
-  // the block, unless it may point to a temporary, which would end too.
-  if (borrows_ && tgt_ir->return_type.is_pointer() &&
+  // A pointer or reference that the rule returns doesn't need the borrows of
+  // its arguments, e.g., of the map that std::map::operator[] inserts into,
+  // which end with the block, unless it may point to a temporary, which would
+  // end too.
+  if (borrows_ &&
+      ((expr->isGLValue() && IsReferredObjectType(expr->getType())) ||
+       tgt_ir->return_type.is_pointer()) &&
       llvm::none_of(all_args,
                     [&](clang::Expr *arg) { return CreatesTemporary(arg); })) {
     result = std::format("({{ {} }})", result);
@@ -7341,10 +7239,7 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
   }
   borrows_ |= outer_borrows;
 
-  // The values, whose temporaries end with them, are bound by lets, unless
-  // the call is a place in one of them. Pointers to objects are bound by a
-  // match, which keeps their temporaries until the end of the statement.
-  if (!values.empty() && all_by_value && !place) {
+  if (!values.empty() && all_by_value) {
     std::string lets;
     for (size_t i = 0; i < values.size(); ++i) {
       lets += std::format("let {} = {};", names[i], values[i]);
@@ -7356,39 +7251,15 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
                     llvm::join(values, ", "), llvm::join(names, ", "), result);
   }
 
-  // A place is reached through a reference to it, out of the match or the
-  // block that computes it, so that it can be assigned.
-  if (place) {
-    result = !values.empty() || !effect.empty() || !setup.empty()
-                 ? std::format("(*{})", result)
-                 : std::format("({})", result);
-    if (auto wrap = std::exchange(autoref_mut_, std::nullopt)) {
-      result = std::format("({} {})", *wrap ? "&mut" : "&", result);
-    }
-  }
-
-  returned_place_ = place && base;
   bound_inits_.erase(expr);
 
-  if (!effects.empty()) {
-    result = std::format("{{ {} {} }}", effects, result);
+  // VisitCallExpr converts the references that calls return.
+  if (clang::isa<clang::CallExpr>(expr) || !expr->isGLValue() ||
+      !IsReferredObjectType(expr->getType())) {
+    return result;
   }
-  if (auto referred = RuleRegistry::GetReferenceReturnedByReference(expr);
-      !referred.isNull() && IsReferenceToObject(referred) &&
-      tgt_ir->return_type.is_pointer()) {
-    result = CollapseReference(result, referred, place);
-  }
-  return result;
-}
-
-std::string Converter::CollapseReference(std::string_view result,
-                                         clang::QualType referred,
-                                         bool is_place) {
-  auto type = ToString(ctx_.getPointerType(referred->getPointeeType()));
-  if (is_place) {
-    return std::format("(*(({}).as_ptr() as {}))", result, type);
-  }
-  return std::format("((*({})).as_ptr() as {})", result, type);
+  return GetReferredObjectPointer(std::format("({})", result),
+                                  ctx_.getLValueReferenceType(expr->getType()));
 }
 
 bool Converter::UsedOnce(const TranslationRule::ExprRule &rule, unsigned n) {
@@ -7543,12 +7414,6 @@ std::string Converter::GetParamTypeAsString(const clang::ParmVarDecl *param) {
   return ToString(GetConvertedVarType(param));
 }
 
-bool Converter::ReturnsPointerToArg(clang::Expr *) { return false; }
-
-std::string Converter::ConvertPointerToArg(clang::Expr *, std::string_view) {
-  llvm_unreachable("the reference to the argument is a place");
-}
-
 std::string Converter::ConvertIRFragment(
     llvm::ArrayRef<TranslationRule::BodyFragment> fragments,
     llvm::ArrayRef<clang::TemplateArgument> bindings, clang::Expr *expr,
@@ -7634,11 +7499,6 @@ std::string Converter::ConvertIRFragment(
     } else if (auto *mc =
                    std::get_if<std::unique_ptr<MethodCallFragment>>(&frag)) {
       result += ConvertMappedMethodCall(expr, **mc, bindings, all_args, ctx);
-    } else if (auto *re =
-                   std::get_if<std::unique_ptr<RefExprFragment>>(&frag)) {
-      result += ConvertIRFragment((*re)->setup, bindings, expr, all_args, ctx) +
-                (*re)->prefix + ' ' +
-                ConvertIRFragment((*re)->inner, bindings, expr, all_args, ctx);
     } else if (auto *call =
                    std::get_if<std::unique_ptr<GenericCallFragment>>(&frag)) {
       result += ConvertGenericCall(**call, bindings, expr, all_args, ctx);
@@ -7932,11 +7792,6 @@ bool Converter::isAddrOf() const {
 
 bool Converter::isObject() const {
   return !curr_expr_kind_.empty() && curr_expr_kind_.back() == ExprKind::Object;
-}
-
-bool Converter::DiscardsRef(const clang::Expr *expr,
-                            const TranslationRule::ExprRule &rule) const {
-  return expr->isGLValue() && isVoid() && rule.refExprDiscardable();
 }
 
 bool Converter::isVoid() const {
