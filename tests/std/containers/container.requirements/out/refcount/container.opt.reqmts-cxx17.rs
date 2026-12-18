@@ -205,19 +205,12 @@ fn main_0() -> i32 {
     ({ test_2() });
     return 0;
 }
-impl
-    LessThanComparable<ordering_Key, LvalueRef<Const<ordering_Key>>, LvalueRef<Const<ordering_Key>>>
-    for ordering_Key
-{
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for ordering_Key {
     type Result = bool;
-    fn less(
-        __return: Ptr<bool>,
-        a: LvalueRef<Const<ordering_Key>>,
-        b: LvalueRef<Const<ordering_Key>>,
-    ) {
+    fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
-        __return.write(({ ordering_Key::operator_lt(LvalueRef::bind((a).clone()), (b).clone()) }));
+        __return.write(({ Self::operator_lt(LvalueRef::bind((a).clone()), (b).clone()) }));
     }
 }
 pub fn __cpp2rust_init_globals() {}

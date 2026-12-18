@@ -435,68 +435,64 @@ unsafe fn main_0() -> i32 {
     };
     return 0;
 }
-impl LessThanComparable<X, LvalueRef<Const<X>>, LvalueRef<Const<X>>> for X {
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for X {
     type Result = i32;
-    unsafe fn less(__return: *mut i32, a: LvalueRef<Const<X>>, b: LvalueRef<Const<X>>) {
-        let a = (a.as_ptr() as *const X);
-        let b = (b.as_ptr() as *const X);
+    unsafe fn less(__return: *mut i32, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
         __return.write(
             ({
-                let _a: X = (*a);
+                let _a: Self = (*a);
                 operator_lt_2(_a, (*b))
             }),
         );
     }
 }
-impl LessThanComparable<Mixed, LvalueRef<Const<Mixed>>, LvalueRef<Const<Mixed>>> for Mixed {
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Mixed {
     type Result = i32;
-    unsafe fn less(__return: *mut i32, a: LvalueRef<Const<Mixed>>, b: LvalueRef<Const<Mixed>>) {
-        let a = (a.as_ptr() as *const Mixed);
-        let b = (b.as_ptr() as *const Mixed);
-        __return.write(Mixed::operator_lt(LvalueRef::bind(&raw const (*a)), b));
+    unsafe fn less(__return: *mut i32, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(Self::operator_lt(LvalueRef::bind(&raw const (*a)), b));
     }
 }
-impl LessThanComparable<Boolish, LvalueRef<Const<Boolish>>, LvalueRef<Const<Boolish>>> for Boolish {
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Boolish {
     type Result = MyBool;
-    unsafe fn less(
-        __return: *mut MyBool,
-        a: LvalueRef<Const<Boolish>>,
-        b: LvalueRef<Const<Boolish>>,
-    ) {
-        let a = (a.as_ptr() as *const Boolish);
-        let b = (b.as_ptr() as *const Boolish);
+    unsafe fn less(__return: *mut MyBool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
         __return.write(
             ({
-                let _a: Boolish = (*a);
+                let _a: Self = (*a);
                 operator_lt_7(_a, (*b))
             }),
         );
     }
 }
-impl Cpp17EqualityComparable<RefInt, LvalueRef<RefInt>, LvalueRef<Const<RefInt>>> for RefInt {
+impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for RefInt {
     type EqualResult = LvalueRef<RefBool>;
     unsafe fn equal(
         __return: *mut LvalueRef<RefBool>,
-        a: LvalueRef<RefInt>,
-        b: LvalueRef<Const<RefInt>>,
+        a: LvalueRef<Self>,
+        b: LvalueRef<Const<Self>>,
     ) {
-        let a = (a.as_ptr() as *mut RefInt);
-        let b = (b.as_ptr() as *const RefInt);
+        let a = (a.as_ptr() as *mut Self);
+        let b = (b.as_ptr() as *const Self);
         __return.write(LvalueRef::bind(
-            &mut (*RefInt::operator_eq(LvalueRef::bind(&raw const (*a)), b)),
+            &mut (*Self::operator_eq(LvalueRef::bind(&raw const (*a)), b)),
         ));
     }
 }
 impl ConvertibleTo<bool> for MyBool {
-    unsafe fn convert(__return: *mut bool, from: RvalueRef<MyBool>) {
-        let from = (from.as_ptr() as *mut MyBool);
-        __return.write(MyBool::to_bool(LvalueRef::bind(&(*from))));
+    unsafe fn convert(__return: *mut bool, from: RvalueRef<Self>) {
+        let from = (from.as_ptr() as *mut Self);
+        __return.write(Self::to_bool(LvalueRef::bind(&(*from))));
     }
 }
 impl ConvertibleTo<bool> for RefBool {
-    unsafe fn convert(__return: *mut bool, from: RvalueRef<RefBool>) {
-        let from = (from.as_ptr() as *mut RefBool);
-        __return.write(RefBool::to_bool(LvalueRef::bind(&(*from))));
+    unsafe fn convert(__return: *mut bool, from: RvalueRef<Self>) {
+        let from = (from.as_ptr() as *mut Self);
+        __return.write(Self::to_bool(LvalueRef::bind(&(*from))));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {

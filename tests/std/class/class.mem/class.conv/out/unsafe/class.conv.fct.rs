@@ -202,19 +202,15 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl ConversionFunction<i32> for p2_implicit_conversion_function_Ratio {
-    unsafe fn convert(__return: *mut i32, from: RvalueRef<p2_implicit_conversion_function_Ratio>) {
-        let from = (from.as_ptr() as *mut p2_implicit_conversion_function_Ratio);
-        __return.write(p2_implicit_conversion_function_Ratio::to_i32(
-            LvalueRef::bind(&(*from)),
-        ));
+    unsafe fn convert(__return: *mut i32, from: RvalueRef<Self>) {
+        let from = (from.as_ptr() as *mut Self);
+        __return.write(Self::to_i32(LvalueRef::bind(&(*from))));
     }
 }
 impl ConversionFunction<i64> for p2_implicit_conversion_function_Ratio {
-    unsafe fn convert(__return: *mut i64, from: RvalueRef<p2_implicit_conversion_function_Ratio>) {
-        let from = (from.as_ptr() as *mut p2_implicit_conversion_function_Ratio);
-        __return.write(
-            (p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind(&(*from))) as i64),
-        );
+    unsafe fn convert(__return: *mut i64, from: RvalueRef<Self>) {
+        let from = (from.as_ptr() as *mut Self);
+        __return.write((Self::to_i32(LvalueRef::bind(&(*from))) as i64));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -987,43 +987,41 @@ fn main_0() -> i32 {
     );
     return copies_0.with(|rc| *rc.borrow());
 }
-impl LessThanComparable<Tracked, LvalueRef<Const<Tracked>>, LvalueRef<Const<Tracked>>> for Tracked {
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Tracked {
     type Result = bool;
-    fn less(__return: Ptr<bool>, a: LvalueRef<Const<Tracked>>, b: LvalueRef<Const<Tracked>>) {
+    fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(({ operator_lt_1((a).clone(), (b).clone()) }));
     }
 }
-impl LessThanComparable<Bag, LvalueRef<Const<Bag>>, LvalueRef<Const<Bag>>> for Bag {
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Bag {
     type Result = bool;
-    fn less(__return: Ptr<bool>, a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) {
+    fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(({ operator_lt_4((a).clone(), (b).clone()) }));
     }
 }
-impl Cpp17EqualityComparable<Bag, LvalueRef<Bag>, LvalueRef<Const<Bag>>> for Bag {
+impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for Bag {
     type EqualResult = bool;
-    fn equal(__return: Ptr<bool>, a: LvalueRef<Bag>, b: LvalueRef<Const<Bag>>) {
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Self>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(({ operator_eq_5((a).clone(), (b).clone()) }));
     }
 }
-impl LessThanComparable<Bag, LvalueRef<Bag>, LvalueRef<Bag>> for Bag {
+impl LessThanComparable<Self, LvalueRef<Self>, LvalueRef<Self>> for Bag {
     type Result = bool;
-    fn less(__return: Ptr<bool>, a: LvalueRef<Bag>, b: LvalueRef<Bag>) {
+    fn less(__return: Ptr<bool>, a: LvalueRef<Self>, b: LvalueRef<Self>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(({ operator_lt_4((a).clone(), (b).clone()) }));
     }
 }
-impl LessThanComparable<MoveOnly, LvalueRef<Const<MoveOnly>>, LvalueRef<Const<MoveOnly>>>
-    for MoveOnly
-{
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for MoveOnly {
     type Result = bool;
-    fn less(__return: Ptr<bool>, a: LvalueRef<Const<MoveOnly>>, b: LvalueRef<Const<MoveOnly>>) {
+    fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(({ operator_lt_3((a).clone(), (b).clone()) }));

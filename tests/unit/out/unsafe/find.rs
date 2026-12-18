@@ -430,12 +430,12 @@ unsafe fn main_0() -> i32 {
     };
     return 0;
 }
-impl Cpp17EqualityComparable<P, LvalueRef<P>, LvalueRef<Const<P>>> for P {
+impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for P {
     type EqualResult = bool;
-    unsafe fn equal(__return: *mut bool, a: LvalueRef<P>, b: LvalueRef<Const<P>>) {
-        let a = (a.as_ptr() as *mut P);
-        let b = (b.as_ptr() as *const P);
-        __return.write(P::operator_eq(LvalueRef::bind(&raw const (*a)), b));
+    unsafe fn equal(__return: *mut bool, a: LvalueRef<Self>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *mut Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(Self::operator_eq(LvalueRef::bind(&raw const (*a)), b));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

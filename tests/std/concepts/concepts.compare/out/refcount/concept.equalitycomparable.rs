@@ -302,20 +302,14 @@ fn main_0() -> i32 {
     ({ test_4() });
     return 0;
 }
-impl Cpp17EqualityComparable<i32, LvalueRef<p1_different_types_Meters>, LvalueRef<Const<i32>>>
+impl Cpp17EqualityComparable<i32, LvalueRef<Self>, LvalueRef<Const<i32>>>
     for p1_different_types_Meters
 {
     type EqualResult = bool;
-    fn equal(
-        __return: Ptr<bool>,
-        a: LvalueRef<p1_different_types_Meters>,
-        b: LvalueRef<Const<i32>>,
-    ) {
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Self>, b: LvalueRef<Const<i32>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
-        __return.write(
-            ({ p1_different_types_Meters::operator_eq(LvalueRef::bind((a).clone()), (b).clone()) }),
-        );
+        __return.write(({ Self::operator_eq(LvalueRef::bind((a).clone()), (b).clone()) }));
     }
 }
 pub fn __cpp2rust_init_globals() {

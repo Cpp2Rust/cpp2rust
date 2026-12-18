@@ -511,28 +511,15 @@ fn main_0() -> i32 {
     ({ test_3() });
     return 0;
 }
-impl
-    LessThanComparable<
-        weak_ordering_from_user_operator_Fraction,
-        LvalueRef<Const<weak_ordering_from_user_operator_Fraction>>,
-        LvalueRef<Const<weak_ordering_from_user_operator_Fraction>>,
-    > for weak_ordering_from_user_operator_Fraction
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for weak_ordering_from_user_operator_Fraction
 {
     type Result = bool;
-    fn less(
-        __return: Ptr<bool>,
-        a: LvalueRef<Const<weak_ordering_from_user_operator_Fraction>>,
-        b: LvalueRef<Const<weak_ordering_from_user_operator_Fraction>>,
-    ) {
+    fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(libcc2rs::is_lt(
-            ({
-                weak_ordering_from_user_operator_Fraction::operator_cmp(
-                    LvalueRef::bind((a).clone()),
-                    (b).clone(),
-                )
-            }),
+            ({ Self::operator_cmp(LvalueRef::bind((a).clone()), (b).clone()) }),
         ));
     }
 }

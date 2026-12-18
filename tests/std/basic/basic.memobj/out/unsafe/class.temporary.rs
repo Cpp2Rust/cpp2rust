@@ -2438,18 +2438,14 @@ unsafe fn main_0() -> i32 {
     test_105();
     return 0;
 }
-impl LessThanComparable<Tracked, LvalueRef<Const<Tracked>>, LvalueRef<Const<Tracked>>> for Tracked {
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Tracked {
     type Result = bool;
-    unsafe fn less(
-        __return: *mut bool,
-        a: LvalueRef<Const<Tracked>>,
-        b: LvalueRef<Const<Tracked>>,
-    ) {
-        let a = (a.as_ptr() as *const Tracked);
-        let b = (b.as_ptr() as *const Tracked);
+    unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
         __return.write(
             ({
-                let _left: *const Tracked = a;
+                let _left: *const Self = a;
                 operator_lt_5(_left, b)
             }),
         );

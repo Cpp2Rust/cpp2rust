@@ -446,51 +446,29 @@ fn main_0() -> i32 {
     ({ test_15() });
     return 0;
 }
-impl Cpp17EqualityComparable<Alloc_int_, LvalueRef<Const<Alloc_int_>>, LvalueRef<Const<Alloc_int_>>>
-    for Alloc_int_
-{
+impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Alloc_int_ {
     type EqualResult = bool;
-    fn equal(
-        __return: Ptr<bool>,
-        a: LvalueRef<Const<Alloc_int_>>,
-        b: LvalueRef<Const<Alloc_int_>>,
-    ) {
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(({ operator_eq_3((a).clone(), (b).clone()) }));
     }
 }
-impl
-    Cpp17EqualityComparable<
-        p90_move_assignment_always_equal_AlwaysEqualAlloc_int_,
-        LvalueRef<Const<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>>,
-        LvalueRef<Const<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>>,
-    > for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_
+impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_
 {
     type EqualResult = bool;
-    fn equal(
-        __return: Ptr<bool>,
-        a: LvalueRef<Const<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>>,
-        b: LvalueRef<Const<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>>,
-    ) {
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(({ operator_eq_10((a).clone(), (b).clone()) }));
     }
 }
-impl
-    Cpp17EqualityComparable<
-        p91_move_assignment_empty_allocator_EmptyAlloc_int_,
-        LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
-        LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
-    > for p91_move_assignment_empty_allocator_EmptyAlloc_int_
+impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p91_move_assignment_empty_allocator_EmptyAlloc_int_
 {
     type EqualResult = bool;
-    fn equal(
-        __return: Ptr<bool>,
-        a: LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
-        b: LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
-    ) {
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(({ operator_eq_13((a).clone(), (b).clone()) }));

@@ -164,16 +164,16 @@ fn main_0() -> i32 {
     return 0;
 }
 impl ConstructibleFrom<(RvalueRef<i32>,)> for p1_convertible_to_Meters {
-    fn construct(__return: Ptr<p1_convertible_to_Meters>, __args: (RvalueRef<i32>,)) {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<i32>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         p1_convertible_to_Meters::constructor_1(__return.clone(), (args.read()));
     }
 }
 impl ConversionFunction<i32> for p1_convertible_to_Ratio {
-    fn convert(__return: Ptr<i32>, from: RvalueRef<p1_convertible_to_Ratio>) {
+    fn convert(__return: Ptr<i32>, from: RvalueRef<Self>) {
         let from = from.as_pointer();
-        __return.write(({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind((from).clone())) }));
+        __return.write(({ Self::to_i32(LvalueRef::bind((from).clone())) }));
     }
 }
 pub fn __cpp2rust_init_globals() {}

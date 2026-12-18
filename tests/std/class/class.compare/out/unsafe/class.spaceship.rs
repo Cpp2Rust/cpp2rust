@@ -415,27 +415,17 @@ unsafe fn main_0() -> i32 {
     test_3();
     return 0;
 }
-impl
-    LessThanComparable<
-        weak_ordering_from_user_operator_Fraction,
-        LvalueRef<Const<weak_ordering_from_user_operator_Fraction>>,
-        LvalueRef<Const<weak_ordering_from_user_operator_Fraction>>,
-    > for weak_ordering_from_user_operator_Fraction
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for weak_ordering_from_user_operator_Fraction
 {
     type Result = bool;
-    unsafe fn less(
-        __return: *mut bool,
-        a: LvalueRef<Const<weak_ordering_from_user_operator_Fraction>>,
-        b: LvalueRef<Const<weak_ordering_from_user_operator_Fraction>>,
-    ) {
-        let a = (a.as_ptr() as *const weak_ordering_from_user_operator_Fraction);
-        let b = (b.as_ptr() as *const weak_ordering_from_user_operator_Fraction);
-        __return.write(libcc2rs::is_lt(
-            weak_ordering_from_user_operator_Fraction::operator_cmp(
-                LvalueRef::bind(&raw const (*a)),
-                b,
-            ),
-        ));
+    unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(libcc2rs::is_lt(Self::operator_cmp(
+            LvalueRef::bind(&raw const (*a)),
+            b,
+        )));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

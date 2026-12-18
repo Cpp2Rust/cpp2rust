@@ -444,62 +444,62 @@ unsafe fn main_0() -> i32 {
     assert!(((*m.subscript_move((&mut (Lt { v: 2 })), || 0_i32)) == (20)));
     return 0;
 }
-impl LessThanComparable<Lt, LvalueRef<Const<Lt>>, LvalueRef<Const<Lt>>> for Lt {
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Lt {
     type Result = bool;
-    unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Lt>>, b: LvalueRef<Const<Lt>>) {
-        let a = (a.as_ptr() as *const Lt);
-        let b = (b.as_ptr() as *const Lt);
-        __return.write(Lt::operator_lt(LvalueRef::bind(&raw const (*a)), b));
+    unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(Self::operator_lt(LvalueRef::bind(&raw const (*a)), b));
     }
 }
-impl Cpp17EqualityComparable<Eq, LvalueRef<Eq>, LvalueRef<Const<Eq>>> for Eq {
+impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for Eq {
     type EqualResult = bool;
-    unsafe fn equal(__return: *mut bool, a: LvalueRef<Eq>, b: LvalueRef<Const<Eq>>) {
-        let a = (a.as_ptr() as *mut Eq);
-        let b = (b.as_ptr() as *const Eq);
-        __return.write(Eq::operator_eq(LvalueRef::bind(&raw const (*a)), b));
+    unsafe fn equal(__return: *mut bool, a: LvalueRef<Self>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *mut Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(Self::operator_eq(LvalueRef::bind(&raw const (*a)), b));
     }
 }
-impl LessThanComparable<Cmp, LvalueRef<Const<Cmp>>, LvalueRef<Const<Cmp>>> for Cmp {
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Cmp {
     type Result = bool;
-    unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Cmp>>, b: LvalueRef<Const<Cmp>>) {
-        let a = (a.as_ptr() as *const Cmp);
-        let b = (b.as_ptr() as *const Cmp);
-        __return.write(libcc2rs::is_lt(Cmp::operator_cmp(
+    unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(libcc2rs::is_lt(Self::operator_cmp(
             LvalueRef::bind(&raw const (*a)),
             b,
         )));
     }
 }
-impl Cpp17EqualityComparable<Cmp, LvalueRef<Cmp>, LvalueRef<Const<Cmp>>> for Cmp {
+impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for Cmp {
     type EqualResult = bool;
-    unsafe fn equal(__return: *mut bool, a: LvalueRef<Cmp>, b: LvalueRef<Const<Cmp>>) {
-        let a = (a.as_ptr() as *mut Cmp);
-        let b = (b.as_ptr() as *const Cmp);
-        __return.write(Cmp::operator_eq(LvalueRef::bind(&raw const (*a)), b));
+    unsafe fn equal(__return: *mut bool, a: LvalueRef<Self>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *mut Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(Self::operator_eq(LvalueRef::bind(&raw const (*a)), b));
     }
 }
-impl LessThanComparable<Free, LvalueRef<Const<Free>>, LvalueRef<Const<Free>>> for Free {
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Free {
     type Result = bool;
-    unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Free>>, b: LvalueRef<Const<Free>>) {
-        let a = (a.as_ptr() as *const Free);
-        let b = (b.as_ptr() as *const Free);
+    unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
         __return.write(
             ({
-                let _a: *const Free = a;
+                let _a: *const Self = a;
                 operator_lt_0(_a, b)
             }),
         );
     }
 }
-impl Cpp17EqualityComparable<Free, LvalueRef<Free>, LvalueRef<Const<Free>>> for Free {
+impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for Free {
     type EqualResult = bool;
-    unsafe fn equal(__return: *mut bool, a: LvalueRef<Free>, b: LvalueRef<Const<Free>>) {
-        let a = (a.as_ptr() as *mut Free);
-        let b = (b.as_ptr() as *const Free);
+    unsafe fn equal(__return: *mut bool, a: LvalueRef<Self>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *mut Self);
+        let b = (b.as_ptr() as *const Self);
         __return.write(
             ({
-                let _a: *const Free = a;
+                let _a: *const Self = a;
                 operator_eq_1(_a, b)
             }),
         );

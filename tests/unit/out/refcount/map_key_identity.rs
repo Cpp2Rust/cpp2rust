@@ -607,9 +607,9 @@ fn main_0() -> i32 {
     };
     return if ok { 0 } else { 1 };
 }
-impl LessThanComparable<Key, LvalueRef<Const<Key>>, LvalueRef<Const<Key>>> for Key {
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Key {
     type Result = bool;
-    fn less(__return: Ptr<bool>, a: LvalueRef<Const<Key>>, b: LvalueRef<Const<Key>>) {
+    fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(({ operator_lt_1((a).clone(), (b).clone()) }));

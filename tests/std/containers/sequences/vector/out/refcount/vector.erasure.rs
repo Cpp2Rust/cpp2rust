@@ -111,24 +111,14 @@ fn main_0() -> i32 {
     ({ test_1() });
     return 0;
 }
-impl
-    Cpp17EqualityComparable<
-        p1_erase_records_Item,
-        LvalueRef<Const<p1_erase_records_Item>>,
-        LvalueRef<Const<p1_erase_records_Item>>,
-    > for p1_erase_records_Item
+impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p1_erase_records_Item
 {
     type EqualResult = bool;
-    fn equal(
-        __return: Ptr<bool>,
-        a: LvalueRef<Const<p1_erase_records_Item>>,
-        b: LvalueRef<Const<p1_erase_records_Item>>,
-    ) {
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
-        __return.write(
-            ({ p1_erase_records_Item::operator_eq(LvalueRef::bind((a).clone()), (b).clone()) }),
-        );
+        __return.write(({ Self::operator_eq(LvalueRef::bind((a).clone()), (b).clone()) }));
     }
 }
 pub fn __cpp2rust_init_globals() {}

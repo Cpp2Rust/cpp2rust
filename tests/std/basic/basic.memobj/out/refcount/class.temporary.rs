@@ -2661,9 +2661,9 @@ fn main_0() -> i32 {
     ({ test_105() });
     return 0;
 }
-impl LessThanComparable<Tracked, LvalueRef<Const<Tracked>>, LvalueRef<Const<Tracked>>> for Tracked {
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Tracked {
     type Result = bool;
-    fn less(__return: Ptr<bool>, a: LvalueRef<Const<Tracked>>, b: LvalueRef<Const<Tracked>>) {
+    fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(({ operator_lt_5((a).clone(), (b).clone()) }));

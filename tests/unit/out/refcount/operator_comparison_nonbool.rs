@@ -384,50 +384,50 @@ fn main_0() -> i32 {
     };
     return 0;
 }
-impl LessThanComparable<X, LvalueRef<Const<X>>, LvalueRef<Const<X>>> for X {
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for X {
     type Result = i32;
-    fn less(__return: Ptr<i32>, a: LvalueRef<Const<X>>, b: LvalueRef<Const<X>>) {
+    fn less(__return: Ptr<i32>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(({ operator_lt_2({ (*a.upgrade().deref()) }, { (*b.upgrade().deref()) }) }));
     }
 }
-impl LessThanComparable<Mixed, LvalueRef<Const<Mixed>>, LvalueRef<Const<Mixed>>> for Mixed {
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Mixed {
     type Result = i32;
-    fn less(__return: Ptr<i32>, a: LvalueRef<Const<Mixed>>, b: LvalueRef<Const<Mixed>>) {
+    fn less(__return: Ptr<i32>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
-        __return.write(({ Mixed::operator_lt(LvalueRef::bind((a).clone()), (b).clone()) }));
+        __return.write(({ Self::operator_lt(LvalueRef::bind((a).clone()), (b).clone()) }));
     }
 }
-impl LessThanComparable<Boolish, LvalueRef<Const<Boolish>>, LvalueRef<Const<Boolish>>> for Boolish {
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Boolish {
     type Result = MyBool;
-    fn less(__return: Ptr<MyBool>, a: LvalueRef<Const<Boolish>>, b: LvalueRef<Const<Boolish>>) {
+    fn less(__return: Ptr<MyBool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(({ operator_lt_7({ (*a.upgrade().deref()) }, { (*b.upgrade().deref()) }) }));
     }
 }
-impl Cpp17EqualityComparable<RefInt, LvalueRef<RefInt>, LvalueRef<Const<RefInt>>> for RefInt {
+impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for RefInt {
     type EqualResult = LvalueRef<RefBool>;
-    fn equal(__return: Ptr<LvalueRef<RefBool>>, a: LvalueRef<RefInt>, b: LvalueRef<Const<RefInt>>) {
+    fn equal(__return: Ptr<LvalueRef<RefBool>>, a: LvalueRef<Self>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(LvalueRef::bind(
-            ({ RefInt::operator_eq(LvalueRef::bind((a).clone()), (b).clone()) }),
+            ({ Self::operator_eq(LvalueRef::bind((a).clone()), (b).clone()) }),
         ));
     }
 }
 impl ConvertibleTo<bool> for MyBool {
-    fn convert(__return: Ptr<bool>, from: RvalueRef<MyBool>) {
+    fn convert(__return: Ptr<bool>, from: RvalueRef<Self>) {
         let from = from.as_pointer();
-        __return.write(({ MyBool::to_bool(LvalueRef::bind((from).clone())) }));
+        __return.write(({ Self::to_bool(LvalueRef::bind((from).clone())) }));
     }
 }
 impl ConvertibleTo<bool> for RefBool {
-    fn convert(__return: Ptr<bool>, from: RvalueRef<RefBool>) {
+    fn convert(__return: Ptr<bool>, from: RvalueRef<Self>) {
         let from = from.as_pointer();
-        __return.write(({ RefBool::to_bool(LvalueRef::bind((from).clone())) }));
+        __return.write(({ Self::to_bool(LvalueRef::bind((from).clone())) }));
     }
 }
 pub fn __cpp2rust_init_globals() {

@@ -262,14 +262,14 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
-impl LessThanComparable<Bag, LvalueRef<Const<Bag>>, LvalueRef<Const<Bag>>> for Bag {
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Bag {
     type Result = bool;
-    unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) {
-        let a = (a.as_ptr() as *const Bag);
-        let b = (b.as_ptr() as *const Bag);
+    unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
         __return.write(
             ({
-                let _a: *const Bag = a;
+                let _a: *const Self = a;
                 operator_lt_4(_a, b)
             }),
         );

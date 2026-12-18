@@ -464,8 +464,8 @@ fn main_0() -> i32 {
     );
     return 0;
 }
-impl ConstructibleFrom<(LvalueRef<Counted>,)> for Counted {
-    fn construct(__return: Ptr<Counted>, __args: (LvalueRef<Counted>,)) {
+impl ConstructibleFrom<(LvalueRef<Self>,)> for Counted {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         Counted::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));

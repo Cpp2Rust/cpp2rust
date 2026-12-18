@@ -428,14 +428,14 @@ unsafe fn main_0() -> i32 {
         != 0;
     return if ok { 0 } else { 1 };
 }
-impl LessThanComparable<Key, LvalueRef<Const<Key>>, LvalueRef<Const<Key>>> for Key {
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Key {
     type Result = bool;
-    unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Key>>, b: LvalueRef<Const<Key>>) {
-        let a = (a.as_ptr() as *const Key);
-        let b = (b.as_ptr() as *const Key);
+    unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
         __return.write(
             ({
-                let _a: *const Key = a;
+                let _a: *const Self = a;
                 operator_lt_1(_a, b)
             }),
         );

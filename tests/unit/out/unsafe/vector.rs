@@ -910,7 +910,7 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl ConstructibleFrom<(LvalueRef<i32>,)> for Wrapped {
-    unsafe fn construct(__return: *mut Wrapped, __args: (LvalueRef<i32>,)) {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<i32>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut i32);
         Wrapped::constructor_1(__return, (*args));

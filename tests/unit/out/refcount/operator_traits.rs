@@ -471,51 +471,51 @@ fn main_0() -> i32 {
     );
     return 0;
 }
-impl LessThanComparable<Lt, LvalueRef<Const<Lt>>, LvalueRef<Const<Lt>>> for Lt {
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Lt {
     type Result = bool;
-    fn less(__return: Ptr<bool>, a: LvalueRef<Const<Lt>>, b: LvalueRef<Const<Lt>>) {
+    fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
-        __return.write(({ Lt::operator_lt(LvalueRef::bind((a).clone()), (b).clone()) }));
+        __return.write(({ Self::operator_lt(LvalueRef::bind((a).clone()), (b).clone()) }));
     }
 }
-impl Cpp17EqualityComparable<Eq, LvalueRef<Eq>, LvalueRef<Const<Eq>>> for Eq {
+impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for Eq {
     type EqualResult = bool;
-    fn equal(__return: Ptr<bool>, a: LvalueRef<Eq>, b: LvalueRef<Const<Eq>>) {
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Self>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
-        __return.write(({ Eq::operator_eq(LvalueRef::bind((a).clone()), (b).clone()) }));
+        __return.write(({ Self::operator_eq(LvalueRef::bind((a).clone()), (b).clone()) }));
     }
 }
-impl LessThanComparable<Cmp, LvalueRef<Const<Cmp>>, LvalueRef<Const<Cmp>>> for Cmp {
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Cmp {
     type Result = bool;
-    fn less(__return: Ptr<bool>, a: LvalueRef<Const<Cmp>>, b: LvalueRef<Const<Cmp>>) {
+    fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(libcc2rs::is_lt(
-            ({ Cmp::operator_cmp(LvalueRef::bind((a).clone()), (b).clone()) }),
+            ({ Self::operator_cmp(LvalueRef::bind((a).clone()), (b).clone()) }),
         ));
     }
 }
-impl Cpp17EqualityComparable<Cmp, LvalueRef<Cmp>, LvalueRef<Const<Cmp>>> for Cmp {
+impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for Cmp {
     type EqualResult = bool;
-    fn equal(__return: Ptr<bool>, a: LvalueRef<Cmp>, b: LvalueRef<Const<Cmp>>) {
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Self>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
-        __return.write(({ Cmp::operator_eq(LvalueRef::bind((a).clone()), (b).clone()) }));
+        __return.write(({ Self::operator_eq(LvalueRef::bind((a).clone()), (b).clone()) }));
     }
 }
-impl LessThanComparable<Free, LvalueRef<Const<Free>>, LvalueRef<Const<Free>>> for Free {
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Free {
     type Result = bool;
-    fn less(__return: Ptr<bool>, a: LvalueRef<Const<Free>>, b: LvalueRef<Const<Free>>) {
+    fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(({ operator_lt_0((a).clone(), (b).clone()) }));
     }
 }
-impl Cpp17EqualityComparable<Free, LvalueRef<Free>, LvalueRef<Const<Free>>> for Free {
+impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for Free {
     type EqualResult = bool;
-    fn equal(__return: Ptr<bool>, a: LvalueRef<Free>, b: LvalueRef<Const<Free>>) {
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Self>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(({ operator_eq_1((a).clone(), (b).clone()) }));

@@ -420,10 +420,10 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
-impl ConstructibleFrom<(LvalueRef<Counted>,)> for Counted {
-    unsafe fn construct(__return: *mut Counted, __args: (LvalueRef<Counted>,)) {
+impl ConstructibleFrom<(LvalueRef<Self>,)> for Counted {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *mut Counted);
+        let args = (args.as_ptr() as *mut Self);
         Counted::constructor_2(__return, LvalueRef::bind(args));
     }
 }

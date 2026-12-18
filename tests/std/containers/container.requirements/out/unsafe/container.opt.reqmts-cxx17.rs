@@ -184,22 +184,12 @@ unsafe fn main_0() -> i32 {
     test_2();
     return 0;
 }
-impl
-    LessThanComparable<ordering_Key, LvalueRef<Const<ordering_Key>>, LvalueRef<Const<ordering_Key>>>
-    for ordering_Key
-{
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for ordering_Key {
     type Result = bool;
-    unsafe fn less(
-        __return: *mut bool,
-        a: LvalueRef<Const<ordering_Key>>,
-        b: LvalueRef<Const<ordering_Key>>,
-    ) {
-        let a = (a.as_ptr() as *const ordering_Key);
-        let b = (b.as_ptr() as *const ordering_Key);
-        __return.write(ordering_Key::operator_lt(
-            LvalueRef::bind(&raw const (*a)),
-            b,
-        ));
+    unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(Self::operator_lt(LvalueRef::bind(&raw const (*a)), b));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -395,157 +395,105 @@ unsafe fn main_0() -> i32 {
     test_4();
     return 0;
 }
-impl
-    Cpp17EqualityComparable<
-        p4_user_three_way_elements_Version,
-        LvalueRef<Const<p4_user_three_way_elements_Version>>,
-        LvalueRef<Const<p4_user_three_way_elements_Version>>,
-    > for p4_user_three_way_elements_Version
+impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p4_user_three_way_elements_Version
 {
     type EqualResult = bool;
-    unsafe fn equal(
-        __return: *mut bool,
-        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
-        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
-    ) {
-        let a = (a.as_ptr() as *const p4_user_three_way_elements_Version);
-        let b = (b.as_ptr() as *const p4_user_three_way_elements_Version);
-        __return.write(p4_user_three_way_elements_Version::operator_eq(
-            LvalueRef::bind(&raw const (*a)),
-            b,
-        ));
+    unsafe fn equal(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(Self::operator_eq(LvalueRef::bind(&raw const (*a)), b));
     }
 }
-impl
-    LessThanComparable<
-        p4_less_than_comparable_elements_Key,
-        LvalueRef<Const<p4_less_than_comparable_elements_Key>>,
-        LvalueRef<Const<p4_less_than_comparable_elements_Key>>,
-    > for p4_less_than_comparable_elements_Key
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p4_less_than_comparable_elements_Key
 {
     type Result = bool;
-    unsafe fn less(
-        __return: *mut bool,
-        a: LvalueRef<Const<p4_less_than_comparable_elements_Key>>,
-        b: LvalueRef<Const<p4_less_than_comparable_elements_Key>>,
-    ) {
-        let a = (a.as_ptr() as *const p4_less_than_comparable_elements_Key);
-        let b = (b.as_ptr() as *const p4_less_than_comparable_elements_Key);
-        __return.write(p4_less_than_comparable_elements_Key::operator_lt(
-            LvalueRef::bind(&raw const (*a)),
-            b,
-        ));
+    unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(Self::operator_lt(LvalueRef::bind(&raw const (*a)), b));
     }
 }
 impl ThreeWayComparable for p4_user_three_way_elements_Version {
     type Category = libcc2rs::StrongOrdering;
     unsafe fn three_way(
-        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
-        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        a: LvalueRef<Const<Self>>,
+        b: LvalueRef<Const<Self>>,
     ) -> libcc2rs::StrongOrdering {
-        let a = (a.as_ptr() as *const p4_user_three_way_elements_Version);
-        let b = (b.as_ptr() as *const p4_user_three_way_elements_Version);
-        p4_user_three_way_elements_Version::operator_cmp(LvalueRef::bind(&raw const (*a)), b)
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
+        Self::operator_cmp(LvalueRef::bind(&raw const (*a)), b)
     }
 }
-impl
-    LessThanComparable<
-        p4_user_three_way_elements_Version,
-        LvalueRef<Const<p4_user_three_way_elements_Version>>,
-        LvalueRef<Const<p4_user_three_way_elements_Version>>,
-    > for p4_user_three_way_elements_Version
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p4_user_three_way_elements_Version
 {
     type Result = bool;
-    unsafe fn less(
-        __return: *mut bool,
-        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
-        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
-    ) {
-        let a = (a.as_ptr() as *const p4_user_three_way_elements_Version);
-        let b = (b.as_ptr() as *const p4_user_three_way_elements_Version);
-        __return.write(libcc2rs::is_lt(
-            p4_user_three_way_elements_Version::operator_cmp(LvalueRef::bind(&raw const (*a)), b),
-        ));
+    unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(libcc2rs::is_lt(Self::operator_cmp(
+            LvalueRef::bind(&raw const (*a)),
+            b,
+        )));
     }
 }
-impl
-    GreaterThanComparable<
-        p4_user_three_way_elements_Version,
-        LvalueRef<Const<p4_user_three_way_elements_Version>>,
-        LvalueRef<Const<p4_user_three_way_elements_Version>>,
-    > for p4_user_three_way_elements_Version
+impl GreaterThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p4_user_three_way_elements_Version
 {
     type GreaterResult = bool;
-    unsafe fn greater(
-        __return: *mut bool,
-        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
-        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
-    ) {
-        let a = (a.as_ptr() as *const p4_user_three_way_elements_Version);
-        let b = (b.as_ptr() as *const p4_user_three_way_elements_Version);
-        __return.write(libcc2rs::is_gt(
-            p4_user_three_way_elements_Version::operator_cmp(LvalueRef::bind(&raw const (*a)), b),
-        ));
+    unsafe fn greater(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(libcc2rs::is_gt(Self::operator_cmp(
+            LvalueRef::bind(&raw const (*a)),
+            b,
+        )));
     }
 }
-impl
-    LessEqualComparable<
-        p4_user_three_way_elements_Version,
-        LvalueRef<Const<p4_user_three_way_elements_Version>>,
-        LvalueRef<Const<p4_user_three_way_elements_Version>>,
-    > for p4_user_three_way_elements_Version
+impl LessEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p4_user_three_way_elements_Version
 {
     type LessEqualResult = bool;
     unsafe fn less_equal(
         __return: *mut bool,
-        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
-        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        a: LvalueRef<Const<Self>>,
+        b: LvalueRef<Const<Self>>,
     ) {
-        let a = (a.as_ptr() as *const p4_user_three_way_elements_Version);
-        let b = (b.as_ptr() as *const p4_user_three_way_elements_Version);
-        __return.write(libcc2rs::is_lteq(
-            p4_user_three_way_elements_Version::operator_cmp(LvalueRef::bind(&raw const (*a)), b),
-        ));
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(libcc2rs::is_lteq(Self::operator_cmp(
+            LvalueRef::bind(&raw const (*a)),
+            b,
+        )));
     }
 }
-impl
-    GreaterEqualComparable<
-        p4_user_three_way_elements_Version,
-        LvalueRef<Const<p4_user_three_way_elements_Version>>,
-        LvalueRef<Const<p4_user_three_way_elements_Version>>,
-    > for p4_user_three_way_elements_Version
+impl GreaterEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p4_user_three_way_elements_Version
 {
     type GreaterEqualResult = bool;
     unsafe fn greater_equal(
         __return: *mut bool,
-        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
-        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
+        a: LvalueRef<Const<Self>>,
+        b: LvalueRef<Const<Self>>,
     ) {
-        let a = (a.as_ptr() as *const p4_user_three_way_elements_Version);
-        let b = (b.as_ptr() as *const p4_user_three_way_elements_Version);
-        __return.write(libcc2rs::is_gteq(
-            p4_user_three_way_elements_Version::operator_cmp(LvalueRef::bind(&raw const (*a)), b),
-        ));
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(libcc2rs::is_gteq(Self::operator_cmp(
+            LvalueRef::bind(&raw const (*a)),
+            b,
+        )));
     }
 }
-impl
-    NotEqualComparable<
-        p4_user_three_way_elements_Version,
-        LvalueRef<Const<p4_user_three_way_elements_Version>>,
-        LvalueRef<Const<p4_user_three_way_elements_Version>>,
-    > for p4_user_three_way_elements_Version
+impl NotEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p4_user_three_way_elements_Version
 {
     type NotEqualResult = bool;
-    unsafe fn not_equal(
-        __return: *mut bool,
-        a: LvalueRef<Const<p4_user_three_way_elements_Version>>,
-        b: LvalueRef<Const<p4_user_three_way_elements_Version>>,
-    ) {
-        let a = (a.as_ptr() as *const p4_user_three_way_elements_Version);
-        let b = (b.as_ptr() as *const p4_user_three_way_elements_Version);
-        __return.write(
-            !(p4_user_three_way_elements_Version::operator_eq(LvalueRef::bind(&raw const (*a)), b)),
-        );
+    unsafe fn not_equal(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(!(Self::operator_eq(LvalueRef::bind(&raw const (*a)), b)));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

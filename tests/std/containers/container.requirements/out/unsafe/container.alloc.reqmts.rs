@@ -381,66 +381,44 @@ unsafe fn main_0() -> i32 {
     test_15();
     return 0;
 }
-impl Cpp17EqualityComparable<Alloc_int_, LvalueRef<Const<Alloc_int_>>, LvalueRef<Const<Alloc_int_>>>
-    for Alloc_int_
-{
+impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Alloc_int_ {
     type EqualResult = bool;
-    unsafe fn equal(
-        __return: *mut bool,
-        a: LvalueRef<Const<Alloc_int_>>,
-        b: LvalueRef<Const<Alloc_int_>>,
-    ) {
-        let a = (a.as_ptr() as *const Alloc_int_);
-        let b = (b.as_ptr() as *const Alloc_int_);
+    unsafe fn equal(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
         __return.write(
             ({
-                let _a: *const Alloc_int_ = a;
+                let _a: *const Self = a;
                 operator_eq_3(_a, b)
             }),
         );
     }
 }
-impl
-    Cpp17EqualityComparable<
-        p90_move_assignment_always_equal_AlwaysEqualAlloc_int_,
-        LvalueRef<Const<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>>,
-        LvalueRef<Const<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>>,
-    > for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_
+impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_
 {
     type EqualResult = bool;
-    unsafe fn equal(
-        __return: *mut bool,
-        a: LvalueRef<Const<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>>,
-        b: LvalueRef<Const<p90_move_assignment_always_equal_AlwaysEqualAlloc_int_>>,
-    ) {
-        let a = (a.as_ptr() as *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_);
-        let b = (b.as_ptr() as *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_);
+    unsafe fn equal(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
         __return.write(
             ({
-                let _arg0: *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ = a;
+                let _arg0: *const Self = a;
                 operator_eq_10(_arg0, b)
             }),
         );
     }
 }
-impl
-    Cpp17EqualityComparable<
-        p91_move_assignment_empty_allocator_EmptyAlloc_int_,
-        LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
-        LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
-    > for p91_move_assignment_empty_allocator_EmptyAlloc_int_
+impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p91_move_assignment_empty_allocator_EmptyAlloc_int_
 {
     type EqualResult = bool;
-    unsafe fn equal(
-        __return: *mut bool,
-        a: LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
-        b: LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
-    ) {
-        let a = (a.as_ptr() as *const p91_move_assignment_empty_allocator_EmptyAlloc_int_);
-        let b = (b.as_ptr() as *const p91_move_assignment_empty_allocator_EmptyAlloc_int_);
+    unsafe fn equal(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
         __return.write(
             ({
-                let _arg0: *const p91_move_assignment_empty_allocator_EmptyAlloc_int_ = a;
+                let _arg0: *const Self = a;
                 operator_eq_13(_arg0, b)
             }),
         );

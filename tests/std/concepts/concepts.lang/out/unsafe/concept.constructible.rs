@@ -116,18 +116,16 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl ConstructibleFrom<(LvalueRef<i32>,)> for p1_constructible_from_Meters {
-    unsafe fn construct(__return: *mut p1_constructible_from_Meters, __args: (LvalueRef<i32>,)) {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<i32>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut i32);
         p1_constructible_from_Meters::constructor_1(__return, (*args));
     }
 }
 impl ConversionFunction<i32> for p1_constructible_from_Ratio {
-    unsafe fn convert(__return: *mut i32, from: RvalueRef<p1_constructible_from_Ratio>) {
-        let from = (from.as_ptr() as *mut p1_constructible_from_Ratio);
-        __return.write(p1_constructible_from_Ratio::to_i32(LvalueRef::bind(
-            &(*from),
-        )));
+    unsafe fn convert(__return: *mut i32, from: RvalueRef<Self>) {
+        let from = (from.as_ptr() as *mut Self);
+        __return.write(Self::to_i32(LvalueRef::bind(&(*from))));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

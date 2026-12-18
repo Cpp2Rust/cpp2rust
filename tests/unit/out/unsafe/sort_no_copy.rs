@@ -1011,76 +1011,66 @@ unsafe fn main_0() -> i32 {
     );
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
 }
-impl LessThanComparable<Tracked, LvalueRef<Const<Tracked>>, LvalueRef<Const<Tracked>>> for Tracked {
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Tracked {
     type Result = bool;
-    unsafe fn less(
-        __return: *mut bool,
-        a: LvalueRef<Const<Tracked>>,
-        b: LvalueRef<Const<Tracked>>,
-    ) {
-        let a = (a.as_ptr() as *const Tracked);
-        let b = (b.as_ptr() as *const Tracked);
+    unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
         __return.write(
             ({
-                let _a: *const Tracked = a;
+                let _a: *const Self = a;
                 operator_lt_1(_a, b)
             }),
         );
     }
 }
-impl LessThanComparable<Bag, LvalueRef<Const<Bag>>, LvalueRef<Const<Bag>>> for Bag {
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Bag {
     type Result = bool;
-    unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) {
-        let a = (a.as_ptr() as *const Bag);
-        let b = (b.as_ptr() as *const Bag);
+    unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
         __return.write(
             ({
-                let _a: *const Bag = a;
+                let _a: *const Self = a;
                 operator_lt_4(_a, b)
             }),
         );
     }
 }
-impl Cpp17EqualityComparable<Bag, LvalueRef<Bag>, LvalueRef<Const<Bag>>> for Bag {
+impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for Bag {
     type EqualResult = bool;
-    unsafe fn equal(__return: *mut bool, a: LvalueRef<Bag>, b: LvalueRef<Const<Bag>>) {
-        let a = (a.as_ptr() as *mut Bag);
-        let b = (b.as_ptr() as *const Bag);
+    unsafe fn equal(__return: *mut bool, a: LvalueRef<Self>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *mut Self);
+        let b = (b.as_ptr() as *const Self);
         __return.write(
             ({
-                let _a: *const Bag = a;
+                let _a: *const Self = a;
                 operator_eq_5(_a, b)
             }),
         );
     }
 }
-impl LessThanComparable<Bag, LvalueRef<Bag>, LvalueRef<Bag>> for Bag {
+impl LessThanComparable<Self, LvalueRef<Self>, LvalueRef<Self>> for Bag {
     type Result = bool;
-    unsafe fn less(__return: *mut bool, a: LvalueRef<Bag>, b: LvalueRef<Bag>) {
-        let a = (a.as_ptr() as *mut Bag);
-        let b = (b.as_ptr() as *mut Bag);
+    unsafe fn less(__return: *mut bool, a: LvalueRef<Self>, b: LvalueRef<Self>) {
+        let a = (a.as_ptr() as *mut Self);
+        let b = (b.as_ptr() as *mut Self);
         __return.write(
             ({
-                let _a: *const Bag = a;
+                let _a: *const Self = a;
                 operator_lt_4(_a, b)
             }),
         );
     }
 }
-impl LessThanComparable<MoveOnly, LvalueRef<Const<MoveOnly>>, LvalueRef<Const<MoveOnly>>>
-    for MoveOnly
-{
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for MoveOnly {
     type Result = bool;
-    unsafe fn less(
-        __return: *mut bool,
-        a: LvalueRef<Const<MoveOnly>>,
-        b: LvalueRef<Const<MoveOnly>>,
-    ) {
-        let a = (a.as_ptr() as *const MoveOnly);
-        let b = (b.as_ptr() as *const MoveOnly);
+    unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
         __return.write(
             ({
-                let _a: *const MoveOnly = a;
+                let _a: *const Self = a;
                 operator_lt_3(_a, b)
             }),
         );

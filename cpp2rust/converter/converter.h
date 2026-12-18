@@ -952,6 +952,8 @@ protected:
 
   virtual std::string GetRecordName(const clang::NamedDecl *decl) const;
 
+  std::string GetRecordSpelling(const clang::NamedDecl *decl) const;
+
   virtual std::vector<const char *>
   GetStructAttributes(const clang::RecordDecl *decl);
 

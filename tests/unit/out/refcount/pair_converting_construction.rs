@@ -560,97 +560,93 @@ fn main_0() -> i32 {
     return 0;
 }
 impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for Celsius {
-    fn construct(__return: Ptr<Celsius>, __args: (LvalueRef<Const<i32>>,)) {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<i32>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         Celsius::constructor_1(__return.clone(), (args.read()));
     }
 }
 impl ConstructibleFrom<(LvalueRef<Const<Celsius>>,)> for Label {
-    fn construct(__return: Ptr<Label>, __args: (LvalueRef<Const<Celsius>>,)) {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Celsius>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         Label::constructor_1(__return.clone(), LvalueRef::bind((args).clone()));
     }
 }
 impl ConstructibleFrom<(LvalueRef<Const<Celsius>>,)> for Owner {
-    fn construct(__return: Ptr<Owner>, __args: (LvalueRef<Const<Celsius>>,)) {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Celsius>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         Owner::constructor_1(__return.clone(), LvalueRef::bind((args).clone()));
     }
 }
 impl ConstructibleFrom<(RvalueRef<Celsius>,)> for Label {
-    fn construct(__return: Ptr<Label>, __args: (RvalueRef<Celsius>,)) {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Celsius>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         Label::constructor_1(__return.clone(), LvalueRef::bind((args).clone()));
     }
 }
 impl ConstructibleFrom<(RvalueRef<Celsius>,)> for Owner {
-    fn construct(__return: Ptr<Owner>, __args: (RvalueRef<Celsius>,)) {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Celsius>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         Owner::constructor_2(__return.clone(), RvalueRef::bind((args).clone()));
     }
 }
 impl ConstructibleFrom<(LvalueRef<Const<Celsius>>,)> for Holder {
-    fn construct(__return: Ptr<Holder>, __args: (LvalueRef<Const<Celsius>>,)) {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Celsius>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         Holder::constructor_1(__return.clone(), { (*args.upgrade().deref()) });
     }
 }
 impl ConstructibleFrom<(RvalueRef<Celsius>,)> for Holder {
-    fn construct(__return: Ptr<Holder>, __args: (RvalueRef<Celsius>,)) {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Celsius>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         Holder::constructor_1(__return.clone(), { (*args.upgrade().deref()) });
     }
 }
 impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for Fallback {
-    fn construct(__return: Ptr<Fallback>, __args: (LvalueRef<Const<i32>>,)) {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<i32>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         Fallback::constructor_1(__return.clone(), (args.read()));
     }
 }
 impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for Span {
-    fn construct(__return: Ptr<Span>, __args: (LvalueRef<Const<i32>>,)) {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<i32>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         Span::constructor_1(__return.clone(), (args.read()), 10);
     }
 }
 impl AssignableFrom<LvalueRef<Const<i32>>> for Gauge {
-    fn assign_from(lhs: LvalueRef<Gauge>, rhs: LvalueRef<Const<i32>>) -> LvalueRef<Gauge> {
+    fn assign_from(lhs: LvalueRef<Self>, rhs: LvalueRef<Const<i32>>) -> LvalueRef<Self> {
         let lhs = lhs.as_pointer();
         let rhs = rhs.as_pointer();
-        LvalueRef::bind(
-            ({ Gauge::operator_assign_1(LvalueRef::bind((lhs).clone()), (rhs.read())) }),
-        )
+        LvalueRef::bind(({ Self::operator_assign_1(LvalueRef::bind((lhs).clone()), (rhs.read())) }))
     }
 }
 impl AssignableFrom<RvalueRef<i32>> for Gauge {
-    fn assign_from(lhs: LvalueRef<Gauge>, rhs: RvalueRef<i32>) -> LvalueRef<Gauge> {
+    fn assign_from(lhs: LvalueRef<Self>, rhs: RvalueRef<i32>) -> LvalueRef<Self> {
         let lhs = lhs.as_pointer();
         let rhs = rhs.as_pointer();
-        LvalueRef::bind(
-            ({ Gauge::operator_assign_1(LvalueRef::bind((lhs).clone()), (rhs.read())) }),
-        )
+        LvalueRef::bind(({ Self::operator_assign_1(LvalueRef::bind((lhs).clone()), (rhs.read())) }))
     }
 }
 impl ConstructibleFrom<(LvalueRef<Const<Celsius>>,)> for Tag {
-    fn construct(__return: Ptr<Tag>, __args: (LvalueRef<Const<Celsius>>,)) {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Celsius>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         Tag::constructor_1_1(__return.clone(), LvalueRef::bind((args).clone()));
     }
 }
 impl ConversionFunction<i32> for Meters {
-    fn convert(__return: Ptr<i32>, from: RvalueRef<Meters>) {
+    fn convert(__return: Ptr<i32>, from: RvalueRef<Self>) {
         let from = from.as_pointer();
-        __return.write(({ Meters::to_i32(LvalueRef::bind((from).clone())) }));
+        __return.write(({ Self::to_i32(LvalueRef::bind((from).clone())) }));
     }
 }
 pub fn __cpp2rust_init_globals() {}

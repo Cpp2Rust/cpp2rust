@@ -542,27 +542,15 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl ConversionFunction<i64> for p38_insert_range_by_conversion_function_Ratio {
-    unsafe fn convert(
-        __return: *mut i64,
-        from: RvalueRef<p38_insert_range_by_conversion_function_Ratio>,
-    ) {
-        let from = (from.as_ptr() as *mut p38_insert_range_by_conversion_function_Ratio);
-        __return.write(
-            (p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(&(*from)))
-                as i64),
-        );
+    unsafe fn convert(__return: *mut i64, from: RvalueRef<Self>) {
+        let from = (from.as_ptr() as *mut Self);
+        __return.write((Self::to_i32(LvalueRef::bind(&(*from))) as i64));
     }
 }
 impl ConversionFunction<i32> for p38_insert_range_best_conversion_function_Level {
-    unsafe fn convert(
-        __return: *mut i32,
-        from: RvalueRef<p38_insert_range_best_conversion_function_Level>,
-    ) {
-        let from = (from.as_ptr() as *mut p38_insert_range_best_conversion_function_Level);
-        __return.write(
-            (p38_insert_range_best_conversion_function_Level::to_i16(LvalueRef::bind(&(*from)))
-                as i32),
-        );
+    unsafe fn convert(__return: *mut i32, from: RvalueRef<Self>) {
+        let from = (from.as_ptr() as *mut Self);
+        __return.write((Self::to_i16(LvalueRef::bind(&(*from))) as i32));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

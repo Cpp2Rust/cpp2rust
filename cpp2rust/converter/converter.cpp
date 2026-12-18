@@ -249,12 +249,12 @@ bool Converter::VisitRecordType(clang::RecordType *type) {
     return false;
   }
 
-  StrCat(GetRecordName(decl));
+  StrCat(GetRecordSpelling(decl));
   return false;
 }
 
 bool Converter::VisitEnumType(clang::EnumType *type) {
-  StrCat(GetRecordName(type->getDecl()));
+  StrCat(GetRecordSpelling(type->getDecl()));
   return false;
 }
 
@@ -553,6 +553,8 @@ void Converter::EmitRequirementImpls() {
       continue;
     }
     StrCat(GetRequirementImplHeader(method));
+    ScopedValue push_fn(curr_function_,
+                        const_cast<clang::FunctionDecl *>(method));
     PushBrace impl_brace(*this);
     EmitRequirementAliases(method);
     EmitRequirementMethod(method);
@@ -604,11 +606,13 @@ Converter::GetRequirementTraitPath(const clang::FunctionDecl *method,
 
 std::string
 Converter::GetRequirementImplHeader(const clang::FunctionDecl *method) {
+  auto self =
+      GetUnboxedTypeAsString(RuleRegistry::GetRequirementTypes(method).front());
+  ScopedValue push_fn(curr_function_,
+                      const_cast<clang::FunctionDecl *>(method));
   return std::format(
       "impl {} for {}",
-      GetRequirementTraitPath(method, GetRequirementTraitArgs(method)),
-      GetUnboxedTypeAsString(
-          RuleRegistry::GetRequirementTypes(method).front()));
+      GetRequirementTraitPath(method, GetRequirementTraitArgs(method)), self);
 }
 
 void Converter::EmitRequirementAliases(const clang::FunctionDecl *method) {
@@ -2938,7 +2942,7 @@ std::string Converter::GetUFCSName(const clang::CXXMethodDecl *method) const {
   if (auto *trait = GetRecordTrait(method)) {
     return trait->name;
   }
-  return GetRecordName(method->getParent());
+  return GetRecordSpelling(method->getParent());
 }
 
 const RecordTraitSpelling &
@@ -5960,6 +5964,18 @@ std::string Converter::GetRecordName(const clang::NamedDecl *decl) const {
   }
   return Printer::ToRustName(
       Printer::ToString(ctx_, GetTypeForDecl(ctx_, decl)));
+}
+
+std::string Converter::GetRecordSpelling(const clang::NamedDecl *decl) const {
+  if (curr_function_ && RuleRegistry::GetEnclosingRequirement(curr_function_)) {
+    auto *self = RuleRegistry::GetRequirementTypes(curr_function_)
+                     .front()
+                     ->getAsTagDecl();
+    if (self && self->getCanonicalDecl() == decl->getCanonicalDecl()) {
+      return "Self";
+    }
+  }
+  return GetRecordName(decl);
 }
 
 std::vector<const char *>

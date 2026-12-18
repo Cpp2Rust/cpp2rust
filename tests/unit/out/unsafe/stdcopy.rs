@@ -318,12 +318,12 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl AssignableFrom<LvalueRef<i32>> for Degrees {
-    unsafe fn assign_from(lhs: LvalueRef<Degrees>, rhs: LvalueRef<i32>) -> LvalueRef<Degrees> {
-        let lhs = (lhs.as_ptr() as *mut Degrees);
+    unsafe fn assign_from(lhs: LvalueRef<Self>, rhs: LvalueRef<i32>) -> LvalueRef<Self> {
+        let lhs = (lhs.as_ptr() as *mut Self);
         let rhs = (rhs.as_ptr() as *mut i32);
         LvalueRef::bind({
             (*lhs) = {
-                let mut __v: Degrees = ZeroInitialization::zero_init();
+                let mut __v: Self = ZeroInitialization::zero_init();
                 Degrees::constructor_1(&raw mut __v, (*rhs));
                 __v
             };
@@ -332,20 +332,17 @@ impl AssignableFrom<LvalueRef<i32>> for Degrees {
     }
 }
 impl AssignableFrom<LvalueRef<Counter>> for Tally {
-    unsafe fn assign_from(lhs: LvalueRef<Tally>, rhs: LvalueRef<Counter>) -> LvalueRef<Tally> {
-        let lhs = (lhs.as_ptr() as *mut Tally);
+    unsafe fn assign_from(lhs: LvalueRef<Self>, rhs: LvalueRef<Counter>) -> LvalueRef<Self> {
+        let lhs = (lhs.as_ptr() as *mut Self);
         let rhs = (rhs.as_ptr() as *mut Counter);
-        LvalueRef::bind(&mut (*Tally::operator_assign_1(LvalueRef::bind(&raw mut (*lhs)), rhs)))
+        LvalueRef::bind(&mut (*Self::operator_assign_1(LvalueRef::bind(&raw mut (*lhs)), rhs)))
     }
 }
 impl AssignableFrom<LvalueRef<Const<Counter>>> for Tally {
-    unsafe fn assign_from(
-        lhs: LvalueRef<Tally>,
-        rhs: LvalueRef<Const<Counter>>,
-    ) -> LvalueRef<Tally> {
-        let lhs = (lhs.as_ptr() as *mut Tally);
+    unsafe fn assign_from(lhs: LvalueRef<Self>, rhs: LvalueRef<Const<Counter>>) -> LvalueRef<Self> {
+        let lhs = (lhs.as_ptr() as *mut Self);
         let rhs = (rhs.as_ptr() as *const Counter);
-        LvalueRef::bind(&mut (*Tally::operator_assign_2(LvalueRef::bind(&raw mut (*lhs)), rhs)))
+        LvalueRef::bind(&mut (*Self::operator_assign_2(LvalueRef::bind(&raw mut (*lhs)), rhs)))
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}
