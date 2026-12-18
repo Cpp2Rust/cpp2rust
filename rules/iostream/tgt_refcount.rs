@@ -20,16 +20,16 @@ fn t6() -> Ptr<std::fs::File> {
     Ptr::null()
 }
 
-fn f1() -> Ptr<::std::fs::File> {
-    libcc2rs::cout()
+fn f1() -> LvalueRef<::std::fs::File> {
+    libcc2rs::cout().bind_lvalue()
 }
 
-fn f2() -> Ptr<::std::fs::File> {
-    libcc2rs::cerr()
+fn f2() -> LvalueRef<::std::fs::File> {
+    libcc2rs::cerr().bind_lvalue()
 }
 
-fn f3() -> Ptr<::std::fs::File> {
-    libcc2rs::cin()
+fn f3() -> LvalueRef<::std::fs::File> {
+    libcc2rs::cin().bind_lvalue()
 }
 
 fn f4(a0: LvalueRef<::std::fs::File>) -> i32 {

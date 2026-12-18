@@ -45,46 +45,46 @@ unsafe fn f4<T1: MoveConstructible, const T2: usize>(ret: *mut [T1; T2], a0: &mu
     }
 }
 
-unsafe fn f5<'a, T1: MoveAssignable, const T2: usize>(
-    a0: &'a mut [T1; T2],
+unsafe fn f5<T1: MoveAssignable, const T2: usize>(
+    a0: &mut [T1; T2],
     a1: &mut [T1; T2],
-) -> &'a mut [T1; T2] {
+) -> LvalueRef<[T1; T2]> {
     for __i in 0..T2 {
         assign!(a0[__i] = RvalueRef(a1[__i]));
     }
-    a0
+    (&raw mut *a0).bind_lvalue()
 }
 
 unsafe fn f6<T1: CopyConstructible, const T2: usize>(ret: *mut [T1; T2], a0: *const [T1; T2]) {
     CopyConstructible::copy_constructor(ret, (&raw const *a0).bind_lvalue_const())
 }
 
-unsafe fn f7<'a, T1: CopyAssignable, const T2: usize>(
-    a0: &'a mut [T1; T2],
+unsafe fn f7<T1: CopyAssignable, const T2: usize>(
+    a0: &mut [T1; T2],
     a1: &[T1; T2],
-) -> &'a mut [T1; T2] {
+) -> LvalueRef<[T1; T2]> {
     for __i in 0..T2 {
         assign!(a0[__i] = a1[__i]);
     }
-    a0
+    (&raw mut *a0).bind_lvalue()
 }
 
 fn f8<T1, const T2: usize>(a0: [T1; T2]) -> [T1; T2] {
     a0
 }
 
-fn f9<const T1: usize, T2, const T3: usize>(a0: &mut [T2; T3]) -> &mut T2 {
-    &mut a0[T1]
+fn f9<const T1: usize, T2, const T3: usize>(a0: &mut [T2; T3]) -> LvalueRef<T2> {
+    (&mut a0[T1]).bind_lvalue()
 }
 
-fn f10<const T1: usize, T2, const T3: usize>(a0: &[T2; T3]) -> &T2 {
-    &a0[T1]
+fn f10<const T1: usize, T2, const T3: usize>(a0: &[T2; T3]) -> LvalueRef<Const<T2>> {
+    (&a0[T1]).bind_lvalue_const()
 }
 
-fn f11<const T1: usize, T2, const T3: usize>(a0: &mut [T2; T3]) -> &mut T2 {
-    &mut a0[T1]
+fn f11<const T1: usize, T2, const T3: usize>(a0: &mut [T2; T3]) -> RvalueRef<T2> {
+    (&mut a0[T1]).bind_rvalue()
 }
 
-fn f12<const T1: usize, T2, const T3: usize>(a0: &[T2; T3]) -> &T2 {
-    &a0[T1]
+fn f12<const T1: usize, T2, const T3: usize>(a0: &[T2; T3]) -> RvalueRef<Const<T2>> {
+    (&a0[T1]).bind_rvalue_const()
 }

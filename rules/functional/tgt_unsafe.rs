@@ -15,10 +15,10 @@ fn f1<T1>(a0: LvalueRef<T1>) -> *mut T1 {
     a0.as_ptr()
 }
 
-fn f2<T1>(a0: *mut T1) -> *mut T1 {
-    a0
+fn f2<T1>(a0: *mut T1) -> LvalueRef<T1> {
+    ReferenceBinding::bind_lvalue(a0)
 }
 
-fn f3<T1>(a0: *mut T1) -> *mut T1 {
-    a0
+fn f3<T1>(a0: *mut T1) -> LvalueRef<T1> {
+    ReferenceBinding::bind_lvalue(a0)
 }

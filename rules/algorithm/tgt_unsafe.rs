@@ -243,23 +243,23 @@ where
     })
 }
 
-unsafe fn f16<T1: LessThanComparable>(a0: *const T1, a1: *const T1) -> *const T1 {
+unsafe fn f16<T1: LessThanComparable>(a0: *const T1, a1: *const T1) -> LvalueRef<Const<T1>> {
     let __a: *const _ = a0;
     let __b: *const _ = a1;
     if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
-        __b
+        __b.bind_lvalue_const()
     } else {
-        __a
+        __a.bind_lvalue_const()
     }
 }
 
-unsafe fn f17<T1: LessThanComparable>(a0: *const T1, a1: *const T1) -> *const T1 {
+unsafe fn f17<T1: LessThanComparable>(a0: *const T1, a1: *const T1) -> LvalueRef<Const<T1>> {
     let __a: *const _ = a0;
     let __b: *const _ = a1;
     if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
-        __b
+        __b.bind_lvalue_const()
     } else {
-        __a
+        __a.bind_lvalue_const()
     }
 }
 

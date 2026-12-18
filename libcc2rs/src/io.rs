@@ -25,9 +25,9 @@ thread_local! {
 }
 
 thread_local! {
-    static C_STDIN: Value<CFile> = Rc::new(RefCell::new(CFile::new(0)));
-    static C_STDOUT: Value<CFile> = Rc::new(RefCell::new(CFile::new(1)));
-    static C_STDERR: Value<CFile> = Rc::new(RefCell::new(CFile::new(2)));
+    pub static C_STDIN: Value<Ptr<CFile>> = Rc::new(RefCell::new(Ptr::alloc(CFile::new(0))));
+    pub static C_STDOUT: Value<Ptr<CFile>> = Rc::new(RefCell::new(Ptr::alloc(CFile::new(1))));
+    pub static C_STDERR: Value<Ptr<CFile>> = Rc::new(RefCell::new(Ptr::alloc(CFile::new(2))));
 }
 
 // Like C's `fprintf`: writes `fmt`, formatted with `va`, to `stream`.
@@ -57,15 +57,15 @@ macro_rules! printf {
 }
 
 pub fn c_stdin() -> Ptr<CFile> {
-    C_STDIN.with(AsPointer::as_pointer)
+    C_STDIN.with(|stream| stream.borrow().clone())
 }
 
 pub fn c_stdout() -> Ptr<CFile> {
-    C_STDOUT.with(AsPointer::as_pointer)
+    C_STDOUT.with(|stream| stream.borrow().clone())
 }
 
 pub fn c_stderr() -> Ptr<CFile> {
-    C_STDERR.with(AsPointer::as_pointer)
+    C_STDERR.with(|stream| stream.borrow().clone())
 }
 
 pub fn cin() -> Ptr<std::fs::File> {
@@ -176,6 +176,27 @@ pub unsafe fn c_stdout_unsafe() -> *mut libc::FILE {
 /// Returns the libc `stderr` handle.
 pub unsafe fn c_stderr_unsafe() -> *mut libc::FILE {
     unsafe { LIBC_STDERR }
+}
+
+/// # Safety
+///
+/// Returns the address of the libc variable `stdin`.
+pub unsafe fn c_stdin_var_unsafe() -> *mut *mut libc::FILE {
+    &raw mut LIBC_STDIN
+}
+
+/// # Safety
+///
+/// Returns the address of the libc variable `stdout`.
+pub unsafe fn c_stdout_var_unsafe() -> *mut *mut libc::FILE {
+    &raw mut LIBC_STDOUT
+}
+
+/// # Safety
+///
+/// Returns the address of the libc variable `stderr`.
+pub unsafe fn c_stderr_var_unsafe() -> *mut *mut libc::FILE {
+    &raw mut LIBC_STDERR
 }
 
 /// # Safety

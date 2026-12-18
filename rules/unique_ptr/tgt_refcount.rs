@@ -83,32 +83,34 @@ fn f13<T1>(a0: &mut Option<Value<Box<[T1]>>>) -> Option<Value<Box<[T1]>>> {
     a0.take()
 }
 
-fn f14<'a, T1>(
-    a0: &'a mut Option<Value<T1>>,
+fn f14<T1: ByteRepr>(
+    a0: Ptr<Option<Value<T1>>>,
     a1: &mut Option<Value<T1>>,
-) -> &'a mut Option<Value<T1>> {
-    *a0 = a1.take();
-    a0
+) -> LvalueRef<Option<Value<T1>>> {
+    let __value = a1.take();
+    a0.write(__value);
+    a0.bind_lvalue()
 }
 
-fn f15<'a, T1>(
-    a0: &'a mut Option<Value<Box<[T1]>>>,
+fn f15<T1: ByteRepr>(
+    a0: Ptr<Option<Value<Box<[T1]>>>>,
     a1: &mut Option<Value<Box<[T1]>>>,
-) -> &'a mut Option<Value<Box<[T1]>>> {
-    *a0 = a1.take();
-    a0
+) -> LvalueRef<Option<Value<Box<[T1]>>>> {
+    let __value = a1.take();
+    a0.write(__value);
+    a0.bind_lvalue()
 }
 
-fn f17<T1: ByteRepr>(a0: Option<Value<T1>>) -> Ptr<T1> {
-    a0.as_pointer()
+fn f17<T1: ByteRepr>(a0: Option<Value<T1>>) -> LvalueRef<T1> {
+    a0.as_pointer().bind_lvalue()
 }
 
 fn f18<T1: ByteRepr>(a0: Option<Value<T1>>) -> Ptr<T1> {
     a0.as_pointer()
 }
 
-fn f19<T1: ByteRepr>(a0: Option<Value<Box<[T1]>>>, a1: usize) -> Ptr<T1> {
-    a0.decay().offset(a1)
+fn f19<T1: ByteRepr>(a0: Option<Value<Box<[T1]>>>, a1: usize) -> LvalueRef<T1> {
+    a0.decay().offset(a1).bind_lvalue()
 }
 
 fn f20<T1>(a0: Option<Value<T1>>) -> bool {

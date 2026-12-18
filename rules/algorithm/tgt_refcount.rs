@@ -302,25 +302,25 @@ where
     reorder(__order, __at);
 }
 
-fn f16<T1: LessThanComparable>(a0: Ptr<T1>, a1: Ptr<T1>) -> Ptr<T1> {
+fn f16<T1: LessThanComparable>(a0: Ptr<T1>, a1: Ptr<T1>) -> LvalueRef<Const<T1>> {
     if LessThanComparable::is_less(
         a1.clone().bind_lvalue_const(),
         a0.clone().bind_lvalue_const(),
     ) {
-        a1
+        a1.bind_lvalue_const()
     } else {
-        a0
+        a0.bind_lvalue_const()
     }
 }
 
-fn f17<T1: LessThanComparable>(a0: Ptr<T1>, a1: Ptr<T1>) -> Ptr<T1> {
+fn f17<T1: LessThanComparable>(a0: Ptr<T1>, a1: Ptr<T1>) -> LvalueRef<Const<T1>> {
     if LessThanComparable::is_less(
         a0.clone().bind_lvalue_const(),
         a1.clone().bind_lvalue_const(),
     ) {
-        a1
+        a1.bind_lvalue_const()
     } else {
-        a0
+        a0.bind_lvalue_const()
     }
 }
 

@@ -41,20 +41,23 @@ fn f2<T1: CppIterator<T2>, T2: ByteRepr>(ret: Ptr<T1>, a0: RvalueRef<T1>) {
     MoveConstructible::move_constructor(ret, a0)
 }
 
-fn f3<T1: CppIterator<T2>, T2: ByteRepr>(a0: LvalueRef<T1>, a1: LvalueRef<Const<T1>>) -> Ptr<T1> {
-    CopyAssignable::copy_assign(a0, a1).as_pointer()
+fn f3<T1: CppIterator<T2>, T2: ByteRepr>(
+    a0: LvalueRef<T1>,
+    a1: LvalueRef<Const<T1>>,
+) -> LvalueRef<T1> {
+    CopyAssignable::copy_assign(a0, a1)
 }
 
-fn f4<T1: CppIterator<T2>, T2: ByteRepr>(a0: LvalueRef<T1>, a1: RvalueRef<T1>) -> Ptr<T1> {
-    MoveAssignable::move_assign(a0, a1).as_pointer()
+fn f4<T1: CppIterator<T2>, T2: ByteRepr>(a0: LvalueRef<T1>, a1: RvalueRef<T1>) -> LvalueRef<T1> {
+    MoveAssignable::move_assign(a0, a1)
 }
 
-fn f5<T1: CppIterator<T2>, T2: ByteRepr>(a0: LvalueRef<Const<T1>>) -> Ptr<T2> {
-    Indirection::indirection(a0).as_pointer()
+fn f5<T1: CppIterator<T2>, T2: ByteRepr>(a0: LvalueRef<Const<T1>>) -> LvalueRef<T2> {
+    Indirection::indirection(a0)
 }
 
-fn f6<T1: CppIterator<T2>, T2: ByteRepr>(a0: LvalueRef<T1>) -> Ptr<T1> {
-    PrefixIncrement::prefix_increment(a0).as_pointer()
+fn f6<T1: CppIterator<T2>, T2: ByteRepr>(a0: LvalueRef<T1>) -> LvalueRef<T1> {
+    PrefixIncrement::prefix_increment(a0)
 }
 
 fn f7<T1: CppIterator<T2>, T2: ByteRepr>(ret: Ptr<T1>, a0: LvalueRef<T1>) {
@@ -79,23 +82,28 @@ fn f10<T1: CppInputIterator<T2>, T2: ByteRepr>(
     NotEqualComparable::is_not_equal(a0, a1)
 }
 
-fn f11<T1: CppBidirectionalIterator<T2>, T2: ByteRepr>(a0: LvalueRef<T1>) -> Ptr<T1> {
-    PrefixDecrement::prefix_decrement(a0).as_pointer()
+fn f11<T1: CppBidirectionalIterator<T2>, T2: ByteRepr>(a0: LvalueRef<T1>) -> LvalueRef<T1> {
+    PrefixDecrement::prefix_decrement(a0)
 }
 
 fn f12<T1: CppBidirectionalIterator<T2>, T2: ByteRepr>(ret: Ptr<T1>, a0: LvalueRef<T1>) {
     PostfixDecrement::postfix_decrement(ret, a0)
 }
 
-fn f13<T1: CppRandomAccessIterator<T2>, T2: ByteRepr>(a0: LvalueRef<T1>, a1: isize) -> Ptr<T1> {
+fn f13<T1: CppRandomAccessIterator<T2>, T2: ByteRepr>(
+    a0: LvalueRef<T1>,
+    a1: isize,
+) -> LvalueRef<T1> {
     let __n: Value<isize> = Rc::new(RefCell::new(a1));
-    AdditionAssignment::addition_assignment(a0, __n.as_pointer().bind_lvalue_const()).as_pointer()
+    AdditionAssignment::addition_assignment(a0, __n.as_pointer().bind_lvalue_const())
 }
 
-fn f14<T1: CppRandomAccessIterator<T2>, T2: ByteRepr>(a0: LvalueRef<T1>, a1: isize) -> Ptr<T1> {
+fn f14<T1: CppRandomAccessIterator<T2>, T2: ByteRepr>(
+    a0: LvalueRef<T1>,
+    a1: isize,
+) -> LvalueRef<T1> {
     let __n: Value<isize> = Rc::new(RefCell::new(a1));
     SubtractionAssignment::subtraction_assignment(a0, __n.as_pointer().bind_lvalue_const())
-        .as_pointer()
 }
 
 fn f15<T1: CppRandomAccessIterator<T2>, T2: ByteRepr>(
@@ -174,12 +182,12 @@ fn f24<T1, T2: CopyConstructible + ByteRepr>(ret: Ptr<T2>, a0: LvalueRef<Const<T
     CopyConstructible::copy_constructor(ret, a0)
 }
 
-fn f25<T1: CppIterator<T2>, T2: ByteRepr>(a0: RvalueRef<T1>) -> Ptr<T1> {
-    PrefixIncrement::prefix_increment(LvalueRef::<T1>::bind(a0.as_pointer())).as_pointer()
+fn f25<T1: CppIterator<T2>, T2: ByteRepr>(a0: RvalueRef<T1>) -> LvalueRef<T1> {
+    PrefixIncrement::prefix_increment(LvalueRef::<T1>::bind(a0.as_pointer()))
 }
 
-fn f26<T1: CppBidirectionalIterator<T2>, T2: ByteRepr>(a0: RvalueRef<T1>) -> Ptr<T1> {
-    PrefixDecrement::prefix_decrement(LvalueRef::<T1>::bind(a0.as_pointer())).as_pointer()
+fn f26<T1: CppBidirectionalIterator<T2>, T2: ByteRepr>(a0: RvalueRef<T1>) -> LvalueRef<T1> {
+    PrefixDecrement::prefix_decrement(LvalueRef::<T1>::bind(a0.as_pointer()))
 }
 
 fn f27<

@@ -1,6 +1,8 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use libcc2rs::unsafe_model::*;
+
 fn t1() -> libcc2rs::StrongOrdering {
     Default::default()
 }
@@ -13,20 +15,20 @@ fn t3() -> libcc2rs::PartialOrdering {
     Default::default()
 }
 
-fn f1() -> *const libcc2rs::StrongOrdering {
-    &raw const libcc2rs::STRONG_ORDERING_LESS
+fn f1() -> LvalueRef<Const<libcc2rs::StrongOrdering>> {
+    (&raw const libcc2rs::STRONG_ORDERING_LESS).bind_lvalue_const()
 }
 
-fn f2() -> *const libcc2rs::StrongOrdering {
-    &raw const libcc2rs::STRONG_ORDERING_EQUAL
+fn f2() -> LvalueRef<Const<libcc2rs::StrongOrdering>> {
+    (&raw const libcc2rs::STRONG_ORDERING_EQUAL).bind_lvalue_const()
 }
 
-fn f3() -> *const libcc2rs::StrongOrdering {
-    &raw const libcc2rs::STRONG_ORDERING_EQUIVALENT
+fn f3() -> LvalueRef<Const<libcc2rs::StrongOrdering>> {
+    (&raw const libcc2rs::STRONG_ORDERING_EQUIVALENT).bind_lvalue_const()
 }
 
-fn f4() -> *const libcc2rs::StrongOrdering {
-    &raw const libcc2rs::STRONG_ORDERING_GREATER
+fn f4() -> LvalueRef<Const<libcc2rs::StrongOrdering>> {
+    (&raw const libcc2rs::STRONG_ORDERING_GREATER).bind_lvalue_const()
 }
 
 fn f5(a0: libcc2rs::StrongOrdering, a1: libcc2rs::StrongOrdering) -> bool {
@@ -57,32 +59,32 @@ fn f10(a0: libcc2rs::StrongOrdering, a1: i32) -> bool {
     libcc2rs::is_gteq(a0)
 }
 
-fn f11() -> *const libcc2rs::WeakOrdering {
-    &raw const libcc2rs::WEAK_ORDERING_LESS
+fn f11() -> LvalueRef<Const<libcc2rs::WeakOrdering>> {
+    (&raw const libcc2rs::WEAK_ORDERING_LESS).bind_lvalue_const()
 }
 
-fn f12() -> *const libcc2rs::WeakOrdering {
-    &raw const libcc2rs::WEAK_ORDERING_EQUIVALENT
+fn f12() -> LvalueRef<Const<libcc2rs::WeakOrdering>> {
+    (&raw const libcc2rs::WEAK_ORDERING_EQUIVALENT).bind_lvalue_const()
 }
 
-fn f13() -> *const libcc2rs::WeakOrdering {
-    &raw const libcc2rs::WEAK_ORDERING_GREATER
+fn f13() -> LvalueRef<Const<libcc2rs::WeakOrdering>> {
+    (&raw const libcc2rs::WEAK_ORDERING_GREATER).bind_lvalue_const()
 }
 
-fn f14() -> *const libcc2rs::PartialOrdering {
-    &raw const libcc2rs::PARTIAL_ORDERING_LESS
+fn f14() -> LvalueRef<Const<libcc2rs::PartialOrdering>> {
+    (&raw const libcc2rs::PARTIAL_ORDERING_LESS).bind_lvalue_const()
 }
 
-fn f15() -> *const libcc2rs::PartialOrdering {
-    &raw const libcc2rs::PARTIAL_ORDERING_EQUIVALENT
+fn f15() -> LvalueRef<Const<libcc2rs::PartialOrdering>> {
+    (&raw const libcc2rs::PARTIAL_ORDERING_EQUIVALENT).bind_lvalue_const()
 }
 
-fn f16() -> *const libcc2rs::PartialOrdering {
-    &raw const libcc2rs::PARTIAL_ORDERING_GREATER
+fn f16() -> LvalueRef<Const<libcc2rs::PartialOrdering>> {
+    (&raw const libcc2rs::PARTIAL_ORDERING_GREATER).bind_lvalue_const()
 }
 
-fn f17() -> *const libcc2rs::PartialOrdering {
-    &raw const libcc2rs::PARTIAL_ORDERING_UNORDERED
+fn f17() -> LvalueRef<Const<libcc2rs::PartialOrdering>> {
+    (&raw const libcc2rs::PARTIAL_ORDERING_UNORDERED).bind_lvalue_const()
 }
 
 fn f18(a0: libcc2rs::WeakOrdering, a1: libcc2rs::WeakOrdering) -> bool {

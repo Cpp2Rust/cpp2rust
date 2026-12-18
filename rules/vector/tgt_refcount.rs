@@ -77,8 +77,8 @@ fn f65<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<CxxVector<T1, T2>>) -> Ptr<T1> 
     CxxVector::data(a0)
 }
 
-fn f66<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<CxxVector<T1, T2>>, a1: usize) -> Ptr<T1> {
-    CxxVector::at(a0, a1)
+fn f66<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<CxxVector<T1, T2>>, a1: usize) -> LvalueRef<T1> {
+    CxxVector::at(a0, a1).bind_lvalue()
 }
 
 fn f67<
@@ -91,12 +91,12 @@ fn f67<
     Constructor::constructor(ret, (a0,))
 }
 
-fn f68<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<CxxVector<T1, T2>>) -> Ptr<T1> {
-    CxxVector::front(a0)
+fn f68<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<CxxVector<T1, T2>>) -> LvalueRef<T1> {
+    CxxVector::front(a0).bind_lvalue()
 }
 
-fn f69<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<CxxVector<T1, T2>>) -> Ptr<T1> {
-    CxxVector::back(a0)
+fn f69<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<CxxVector<T1, T2>>) -> LvalueRef<T1> {
+    CxxVector::back(a0).bind_lvalue()
 }
 
 fn f70<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> usize {
@@ -267,12 +267,17 @@ fn f97<T1: ByteRepr, T2: ByteRepr>(
     Swappable::swap(a0, a1)
 }
 
-fn f98<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<Const<CxxVector<T1, T2>>>, a1: usize) -> Ptr<T1> {
-    CxxVector::at_const(a0, a1)
+fn f98<T1: ByteRepr, T2: ByteRepr>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: usize,
+) -> LvalueRef<Const<T1>> {
+    CxxVector::at_const(a0, a1).bind_lvalue_const()
 }
 
-fn f99<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> Ptr<T1> {
-    CxxVector::back_const(a0)
+fn f99<T1: ByteRepr, T2: ByteRepr>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> LvalueRef<Const<T1>> {
+    CxxVector::back_const(a0).bind_lvalue_const()
 }
 
 fn f101<
@@ -317,11 +322,11 @@ fn f102<
 fn f103<T1: Cpp17Erasable<T2> + ByteRepr, T2: AllocatorTraits<ValueType = T1, SizeType = usize>>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: RvalueRef<CxxVector<T1, T2>>,
-) -> Ptr<CxxVector<T1, T2>>
+) -> LvalueRef<CxxVector<T1, T2>>
 where
     CxxVector<T1, T2>: MoveAssignable,
 {
-    MoveAssignable::move_assign(a0, a1).as_pointer()
+    MoveAssignable::move_assign(a0, a1)
 }
 
 fn f104<T1: ByteRepr, T2: ByteRepr>(
@@ -337,11 +342,11 @@ fn f105<
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: LvalueRef<Const<CxxVector<T1, T2>>>,
-) -> Ptr<CxxVector<T1, T2>>
+) -> LvalueRef<CxxVector<T1, T2>>
 where
     CxxVector<T1, T2>: CopyAssignable,
 {
-    CopyAssignable::copy_assign(a0, a1).as_pointer()
+    CopyAssignable::copy_assign(a0, a1)
 }
 
 fn f106<
@@ -376,10 +381,10 @@ fn f114<
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
     init: T1,
-) -> Ptr<T1> {
+) -> LvalueRef<T1> {
     let __init: Value<T1> = Rc::new(RefCell::new(init));
     object!(@guard __init);
-    CxxVector::emplace_back(a0, (RvalueRef::<T1>::bind(__init.as_pointer()),))
+    CxxVector::emplace_back(a0, (RvalueRef::<T1>::bind(__init.as_pointer()),)).bind_lvalue()
 }
 
 fn f122<
@@ -423,27 +428,33 @@ fn f118<T1: ByteRepr>(a0: LvalueRef<CxxVector<bool, T1>>, a1: usize) -> Ptr<bool
     CxxVector::element(a0, a1)
 }
 
-fn f119(a0: Ptr<bool>, a1: bool) -> Ptr<bool> {
-    a0.write(a1);
-    a0
+fn f119(a0: LvalueRef<Ptr<bool>>, a1: bool) -> LvalueRef<Ptr<bool>> {
+    let __this = a0.as_pointer();
+    __this.read().write(a1);
+    __this.bind_lvalue()
 }
 
-fn f120(a0: Ptr<bool>, a1: bool) -> Ptr<bool> {
-    a0.write(a1);
-    a0
+fn f120(a0: LvalueRef<Const<Ptr<bool>>>, a1: bool) -> LvalueRef<Const<Ptr<bool>>> {
+    let __this = a0.as_pointer();
+    __this.read().write(a1);
+    __this.bind_lvalue_const()
 }
 
-fn f121(a0: Ptr<bool>, a1: Ptr<bool>) -> Ptr<bool> {
-    a0.write(a1.read());
-    a0
+fn f121(a0: LvalueRef<Ptr<bool>>, a1: Ptr<bool>) -> LvalueRef<Ptr<bool>> {
+    let __this = a0.as_pointer();
+    __this.read().write(a1.read());
+    __this.bind_lvalue()
 }
 
-fn f123<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<CxxVector<T1, T2>>, a1: usize) -> Ptr<T1> {
-    CxxVector::element(a0, a1)
+fn f123<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<CxxVector<T1, T2>>, a1: usize) -> LvalueRef<T1> {
+    CxxVector::element(a0, a1).bind_lvalue()
 }
 
-fn f124<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<Const<CxxVector<T1, T2>>>, a1: usize) -> Ptr<T1> {
-    CxxVector::element_const(a0, a1)
+fn f124<T1: ByteRepr, T2: ByteRepr>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+    a1: usize,
+) -> LvalueRef<Const<T1>> {
+    CxxVector::element_const(a0, a1).bind_lvalue_const()
 }
 
 fn f125<T1: ByteRepr>(a0: LvalueRef<Const<CxxVector<bool, T1>>>, a1: usize) -> bool {
@@ -648,8 +659,10 @@ fn f145<T1: ByteRepr, T2: ByteRepr>(
     ret.write(CxxVector::begin_const(a0))
 }
 
-fn f146<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> Ptr<T1> {
-    CxxVector::front_const(a0)
+fn f146<T1: ByteRepr, T2: ByteRepr>(
+    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
+) -> LvalueRef<Const<T1>> {
+    CxxVector::front_const(a0).bind_lvalue_const()
 }
 
 fn f147<T1: ByteRepr, T2: AllocatorTraits<SizeType = usize>>(
@@ -715,10 +728,10 @@ fn f153<
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: ParameterObject<CxxInitializerList<T1>>,
-) -> Ptr<CxxVector<T1, T2>> {
+) -> LvalueRef<CxxVector<T1, T2>> {
     let __this = a0.as_pointer();
     CxxVector::assign_list(LvalueRef::bind(__this.clone()), a1);
-    __this
+    __this.bind_lvalue()
 }
 
 fn f154<

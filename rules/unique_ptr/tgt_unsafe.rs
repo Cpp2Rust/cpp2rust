@@ -79,22 +79,20 @@ fn f13<T1>(a0: &mut Option<Box<[T1]>>) -> Option<Box<[T1]>> {
     a0.take()
 }
 
-fn f14<'a, T1>(a0: &'a mut Option<Box<T1>>, a1: &mut Option<Box<T1>>) -> &'a mut Option<Box<T1>> {
+fn f14<T1>(a0: &mut Option<Box<T1>>, a1: &mut Option<Box<T1>>) -> LvalueRef<Option<Box<T1>>> {
     *a0 = a1.take();
-    a0
+    (&raw mut *a0).bind_lvalue()
 }
 
-fn f15<'a, T1>(
-    a0: &'a mut Option<Box<[T1]>>,
-    a1: &mut Option<Box<[T1]>>,
-) -> &'a mut Option<Box<[T1]>> {
+fn f15<T1>(a0: &mut Option<Box<[T1]>>, a1: &mut Option<Box<[T1]>>) -> LvalueRef<Option<Box<[T1]>>> {
     *a0 = a1.take();
-    a0
+    (&raw mut *a0).bind_lvalue()
 }
 
-fn f17<T1>(a0: &mut Option<Box<T1>>) -> *mut T1 {
+fn f17<T1>(a0: &mut Option<Box<T1>>) -> LvalueRef<T1> {
     a0.as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const T1 as *mut T1)
+        .bind_lvalue()
 }
 
 fn f18<T1>(a0: &mut Option<Box<T1>>) -> *mut T1 {
@@ -102,10 +100,11 @@ fn f18<T1>(a0: &mut Option<Box<T1>>) -> *mut T1 {
         .map_or(::std::ptr::null_mut(), |v| v as *const T1 as *mut T1)
 }
 
-unsafe fn f19<T1>(a0: &mut Option<Box<[T1]>>, a1: usize) -> *mut T1 {
+unsafe fn f19<T1>(a0: &mut Option<Box<[T1]>>, a1: usize) -> LvalueRef<T1> {
     a0.as_deref()
         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut T1)
         .add(a1)
+        .bind_lvalue()
 }
 
 fn f20<T1>(a0: &mut Option<Box<T1>>) -> bool {
