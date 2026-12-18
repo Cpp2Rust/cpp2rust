@@ -77,8 +77,8 @@ pub use reference::*;
 
 mod conversion;
 pub use conversion::{
-    Argument, ArgumentUnsafe, Arguments, ArgumentsUnsafe, AssignableFrom, AssignableFromUnsafe,
-    ConstructibleFrom, ConstructibleFromUnsafe, Constructor, ConstructorUnsafe,
+    AssignableFrom, AssignableFromUnsafe, ConstructibleFrom, ConstructibleFromUnsafe, Constructor,
+    ConstructorUnsafe,
 };
 
 mod initialization;
@@ -173,12 +173,8 @@ pub mod unsafe_model {
     pub use crate::AllocateHintUnsafe as AllocateHint;
     pub use crate::AllocatorTraitsUnsafe as AllocatorTraits;
     pub use crate::AllocatorsEqualUnsafe as AllocatorsEqual;
-    pub use crate::ArgumentUnsafe as Argument;
-    pub use crate::ArgumentsUnsafe as Arguments;
     pub use crate::AssignableFromUnsafe as AssignableFrom;
     pub use crate::BidirectionalIteratorUnsafe as BidirectionalIterator;
-    pub use crate::BindToUnsafe as BindTo;
-    pub use crate::BindUnsafe as Bind;
     pub use crate::BitwiseAndAssignmentUnsafe as BitwiseAndAssignment;
     pub use crate::BitwiseAndUnsafe as BitwiseAnd;
     pub use crate::BitwiseNotUnsafe as BitwiseNot;
@@ -193,6 +189,7 @@ pub mod unsafe_model {
     pub use crate::BrotliDecoderGetErrorCode_unsafe as BrotliDecoderGetErrorCode;
     pub use crate::BrotliDecoderTakeOutput_unsafe as BrotliDecoderTakeOutput;
     pub use crate::BrotliEncoderCompress_unsafe as BrotliEncoderCompress;
+    pub use crate::ByteRepr;
     pub use crate::ClassMemberAccessUnsafe as ClassMemberAccess;
     pub use crate::CommaUnsafe as Comma;
     pub use crate::ConstructibleFromUnsafe as ConstructibleFrom;
@@ -254,7 +251,6 @@ pub mod unsafe_model {
     pub use crate::ParameterObjectUnsafe as ParameterObject;
     pub use crate::PartiallyOrderedWithUnsafe as PartiallyOrderedWith;
     pub use crate::PointerToMemberUnsafe as PointerToMember;
-    pub use crate::PointerUnsafe as Pointer;
     pub use crate::PostfixDecrementUnsafe as PostfixDecrement;
     pub use crate::PostfixIncrementUnsafe as PostfixIncrement;
     pub use crate::PrefixDecrementUnsafe as PrefixDecrement;

@@ -19,29 +19,34 @@ operators!(
     logical_not = |__lhs| -> bool {
         ({
             let _a: *const S = __lhs;
-            operator_not_0(_a)
+            operator_not_0(LvalueRef::bind(_a))
         })
     },
     logical_and = |__lhs, __rhs| -> bool {
         ({
             let _a: *const S = __lhs;
-            operator_and_1(_a, __rhs)
+            operator_and_1(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
         })
     },
     logical_or = |__lhs, __rhs| -> bool {
         ({
             let _a: *const S = __lhs;
-            operator_or_2(_a, __rhs)
+            operator_or_2(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
         })
     },
 );
-pub unsafe fn operator_not_0(a: *const S) -> bool {
+pub unsafe fn operator_not_0(a: LvalueRef<Const<S>>) -> bool {
+    let a = (a.as_ptr() as *const S);
     return (((*a).v) == (0));
 }
-pub unsafe fn operator_and_1(a: *const S, b: *const S) -> bool {
+pub unsafe fn operator_and_1(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> bool {
+    let a = (a.as_ptr() as *const S);
+    let b = (b.as_ptr() as *const S);
     return (((*a).v) != (0)) && (((*b).v) != (0));
 }
-pub unsafe fn operator_or_2(a: *const S, b: *const S) -> bool {
+pub unsafe fn operator_or_2(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> bool {
+    let a = (a.as_ptr() as *const S);
+    let b = (b.as_ptr() as *const S);
     return (((*a).v) != (0)) || (((*b).v) != (0));
 }
 pub fn main() {
@@ -56,39 +61,39 @@ unsafe fn main_0() -> i32 {
     assert!(
         ({
             let _a: *const S = &f;
-            operator_not_0(_a)
+            operator_not_0(LvalueRef::bind(_a))
         })
     );
     assert!(
         (!({
             let _a: *const S = &t;
-            operator_not_0(_a)
+            operator_not_0(LvalueRef::bind(_a))
         }))
     );
     assert!(
         ({
             let _a: *const S = &t;
             let _b: *const S = &t;
-            operator_and_1(_a, _b)
+            operator_and_1(LvalueRef::bind(_a), LvalueRef::bind(_b))
         })
     );
     assert!(
         (!({
             let _a: *const S = &t;
-            operator_and_1(_a, &f)
+            operator_and_1(LvalueRef::bind(_a), LvalueRef::bind(&f))
         }))
     );
     assert!(
         ({
             let _a: *const S = &t;
-            operator_or_2(_a, &f)
+            operator_or_2(LvalueRef::bind(_a), LvalueRef::bind(&f))
         })
     );
     assert!(
         (!({
             let _a: *const S = &f;
             let _b: *const S = &f;
-            operator_or_2(_a, _b)
+            operator_or_2(LvalueRef::bind(_a), LvalueRef::bind(_b))
         }))
     );
     return 0;

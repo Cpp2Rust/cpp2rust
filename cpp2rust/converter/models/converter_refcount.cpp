@@ -893,15 +893,15 @@ bool ConverterRefCount::VisitVarDecl(clang::VarDecl *decl) {
 std::string ConverterRefCount::DestructorGuard(std::string_view name) {
   return std::format("std::mem::DropGuard::new({}.clone(), "
                      "|__p| Destructible::destroy("
-                     "BindTo::bind_lvalue(__p.as_pointer())))",
+                     "ReferenceBinding::bind_lvalue(__p.as_pointer())))",
                      name);
 }
 
 std::string ConverterRefCount::StaticDestructorCall(std::string_view name) {
-  return std::format(
-      "Destructible::destroy(BindTo::bind_lvalue({}.with(Value::clone)."
-      "as_pointer()))",
-      name);
+  return std::format("Destructible::destroy(ReferenceBinding::bind_lvalue({}."
+                     "with(Value::clone)."
+                     "as_pointer()))",
+                     name);
 }
 
 bool ConverterRefCount::ConvertIncAndDec(clang::UnaryOperator *expr) {
@@ -2033,11 +2033,13 @@ bool ConverterRefCount::VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) {
   StrCat("if !__p.is_null()");
   PushBrace not_null(*this);
   if (expr->isArrayForm()) {
-    StrCat("for __i in (0..__p.len()).rev() { "
-           "Destructible::destroy(BindTo::bind_lvalue(__p.offset(__i as "
-           "isize))); }");
+    StrCat(
+        "for __i in (0..__p.len()).rev() { "
+        "Destructible::destroy(ReferenceBinding::bind_lvalue(__p.offset(__i as "
+        "isize))); }");
   } else {
-    StrCat("Destructible::destroy(BindTo::bind_lvalue(__p.clone()));");
+    StrCat(
+        "Destructible::destroy(ReferenceBinding::bind_lvalue(__p.clone()));");
   }
   StrCat("__p.delete();");
   return false;
@@ -3582,9 +3584,9 @@ std::string
 ConverterRefCount::DestroyMembers(const clang::CXXRecordDecl *decl) {
   std::string out;
   for (auto *field : FieldsToDestroy(decl)) {
-    out += std::format(
-        "Destructible::destroy(BindTo::bind_lvalue(field_ptr!(this, {})));\n",
-        GetNamedDeclAsString(field));
+    out += std::format("Destructible::destroy(ReferenceBinding::bind_lvalue("
+                       "field_ptr!(this, {})));\n",
+                       GetNamedDeclAsString(field));
   }
   return out;
 }
@@ -3606,7 +3608,7 @@ std::string ConverterRefCount::ConvertObjectOperand(clang::Expr *expr,
 
 std::string
 ConverterRefCount::GetAssignmentTraitSignature(const RecordTrait &trait) const {
-  return std::format("fn {}(this: LvalueRef<Self>, src: {}) -> Ptr<Self>",
+  return std::format("fn {}(this: LvalueRef<Self>, src: {}) -> LvalueRef<Self>",
                      trait.method, GetCopyOrMoveSourceType(trait));
 }
 

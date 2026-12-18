@@ -132,7 +132,7 @@ impl<T: Clone> CopyClone<Value<T>> for &&Capture<'_, Value<T>> {
     }
 }
 
-impl<T> CopyClone<Ptr<T>> for &&Capture<'_, Ptr<T>> {
+impl<T: ByteRepr> CopyClone<Ptr<T>> for &&Capture<'_, Ptr<T>> {
     fn copy_capture(&self) -> Ptr<T> {
         self.0.clone()
     }
@@ -189,7 +189,7 @@ impl<T: Clone> MoveClone<Value<T>> for &Capture<'_, Value<T>> {
     }
 }
 
-impl<T> MoveClone<Ptr<T>> for &Capture<'_, Ptr<T>> {
+impl<T: ByteRepr> MoveClone<Ptr<T>> for &Capture<'_, Ptr<T>> {
     fn move_capture(&self) -> Ptr<T> {
         self.0.clone()
     }

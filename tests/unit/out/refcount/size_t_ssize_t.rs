@@ -56,9 +56,9 @@ pub fn size_t_in_rules_3() {
                         let (__lhs, __arg0) = (
                             Indirection::indirection(__out.as_pointer().bind_lvalue_const())
                                 .as_pointer(),
-                            Indirection::indirection(__first.as_pointer().bind_lvalue_const())
-                                .as_pointer(),
+                            Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
                         );
+                        let __arg0 = __arg0.as_pointer();
                         __lhs.write(((__arg0.read()) as u64));
                     };
                     PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
@@ -108,7 +108,7 @@ pub fn size_t_in_rules_3() {
     assert!((mx > mn));
     let m: Value<Map<u64, (Value<u64>, Value<u64>)>> = Rc::new(RefCell::new(Map::new()));
     let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     {
         temporary!(__tmp_4: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -176,7 +176,7 @@ pub fn size_t_in_rules_3() {
             .with_mut(|__m: &mut Map<u64, (Value<u64>, Value<u64>)>| std::mem::take(__m)),
     ));
     let _dtor_m2 = std::mem::DropGuard::new(m2.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     assert!(({ ((*m2.borrow()).len() == 2_usize) }));
     let p: Value<(Value<u64>, Value<u64>)> = Rc::new(RefCell::new((
@@ -197,15 +197,17 @@ pub fn size_t_in_rules_3() {
                 {
                     let (__return, (__arg0,)) = (
                         (p2.clone()).with(|__p| __p.0.as_pointer()),
-                        ((*__tmp_10.upgrade().deref()).0.as_pointer(),),
+                        ((*__tmp_10.upgrade().deref()).0.as_pointer().bind_rvalue(),),
                     );
+                    let __arg0 = __arg0.as_pointer();
                     __return.write(((__arg0.read()) as u64));
                 };
                 {
                     let (__return, (__arg0,)) = (
                         (p2.clone()).with(|__p| __p.1.as_pointer()),
-                        ((*__tmp_10.upgrade().deref()).1.as_pointer(),),
+                        ((*__tmp_10.upgrade().deref()).1.as_pointer().bind_rvalue(),),
                     );
+                    let __arg0 = __arg0.as_pointer();
                     __return.write(((__arg0.read()) as u64));
                 };
             }
@@ -219,25 +221,35 @@ pub fn size_t_in_rules_3() {
         {
             let (__return, (__arg0,)) = (
                 (p3.clone()).with(|__p| __p.0.as_pointer()),
-                ((*pi.borrow()).0.as_pointer(),),
+                ((*pi.borrow()).0.as_pointer().bind_lvalue_const(),),
             );
+            let __arg0 = __arg0.as_pointer();
             __return.write(((__arg0.read()) as u64));
         };
         {
             let (__return, (__arg0,)) = (
                 (p3.clone()).with(|__p| __p.1.as_pointer()),
-                ((*pi.borrow()).1.as_pointer(),),
+                ((*pi.borrow()).1.as_pointer().bind_lvalue_const(),),
             );
+            let __arg0 = __arg0.as_pointer();
             __return.write(((__arg0.read()) as u64));
         };
     });
     {
         {
-            let (__lhs, __arg0) = ((*p.borrow()).0.as_pointer(), (*pi.borrow()).0.as_pointer());
+            let (__lhs, __arg0) = (
+                (*p.borrow()).0.as_pointer(),
+                (*pi.borrow()).0.as_pointer().bind_lvalue_const(),
+            );
+            let __arg0 = __arg0.as_pointer();
             __lhs.write(((__arg0.read()) as u64));
         };
         {
-            let (__lhs, __arg0) = ((*p.borrow()).1.as_pointer(), (*pi.borrow()).1.as_pointer());
+            let (__lhs, __arg0) = (
+                (*p.borrow()).1.as_pointer(),
+                (*pi.borrow()).1.as_pointer().bind_lvalue_const(),
+            );
+            let __arg0 = __arg0.as_pointer();
             __lhs.write(((__arg0.read()) as u64));
         };
     };
@@ -254,15 +266,17 @@ pub fn size_t_in_rules_3() {
                 {
                     let (__lhs, __arg0) = (
                         (*p.borrow()).0.as_pointer(),
-                        (*__tmp_12.upgrade().deref()).0.as_pointer(),
+                        (*__tmp_12.upgrade().deref()).0.as_pointer().bind_rvalue(),
                     );
+                    let __arg0 = __arg0.as_pointer();
                     __lhs.write(((__arg0.read()) as u64));
                 };
                 {
                     let (__lhs, __arg0) = (
                         (*p.borrow()).1.as_pointer(),
-                        (*__tmp_12.upgrade().deref()).1.as_pointer(),
+                        (*__tmp_12.upgrade().deref()).1.as_pointer().bind_rvalue(),
                     );
+                    let __arg0 = __arg0.as_pointer();
                     __lhs.write(((__arg0.read()) as u64));
                 };
             }
@@ -278,13 +292,13 @@ pub fn size_t_in_rules_3() {
         (0..(3_usize)).map(|_| 0_u64).collect::<Box<[_]>>(),
     )))));
     let _dtor_ua = std::mem::DropGuard::new(ua.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     ({ (*ua.borrow()).decay().offset((1_usize)) }).write(4_u64);
     assert!(((({ (*ua.borrow()).decay().offset((1_usize)) }).read()) == 4_u64));
     let u: Value<Option<Value<u64>>> = Rc::new(RefCell::new(None));
     let _dtor_u = std::mem::DropGuard::new(u.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     (u.as_pointer()).write((Ptr::alloc((3_usize as u64))).to_owned_opt());
     let mut up: Ptr<usize> = ({ (*u.borrow()).as_pointer() }).reinterpret_cast::<usize>();
@@ -333,6 +347,7 @@ pub fn size_t_in_rules_3() {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     __return.write(((__arg0.read()) as u64));
                 },
             );
@@ -382,8 +397,9 @@ pub fn size_t_in_rules_3() {
                         let (__lhs, __arg0) = (
                             Indirection::indirection(__it.as_pointer().bind_lvalue_const())
                                 .as_pointer(),
-                            (__tmp_20.as_pointer()).clone(),
+                            (__tmp_20.as_pointer()).clone().bind_lvalue_const(),
                         );
+                        let __arg0 = __arg0.as_pointer();
                         __lhs.write((__arg0.read()));
                     };
                     PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
@@ -430,8 +446,11 @@ pub fn size_t_in_rules_3() {
                 Rc::new(RefCell::new(({ ((*k.borrow()) as u64) }))),
             )
         };
-        let (__it, __inserted) =
-            Map::emplace((m2.as_pointer()), &__tmp_23.0.as_pointer(), || __tmp_23);
+        let (__it, __inserted) = Map::emplace(
+            (m2.as_pointer()).bind_lvalue().as_pointer(),
+            &__tmp_23.0.as_pointer(),
+            || __tmp_23,
+        );
         (
             Rc::new(RefCell::new(__it)),
             Rc::new(RefCell::new(__inserted)),

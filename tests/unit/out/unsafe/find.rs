@@ -15,14 +15,17 @@ pub struct P {
     pub x: i32,
 }
 impl P {
-    pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, o: *const P) -> bool {
+    pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<P>>) -> bool {
         let this = (this.as_ptr() as *const P);
+        let o = (o.as_ptr() as *const P);
         return (((*this).x) == ((*o).x));
     }
 }
 operators!(
     P,
-    is_equal = |__lhs, __rhs| { P::operator_eq(LvalueRef::bind(&raw const (*__lhs)), __rhs,) },
+    is_equal = |__lhs, __rhs| {
+        P::operator_eq(LvalueRef::bind(&raw const (*__lhs)), LvalueRef::bind(__rhs))
+    },
 );
 pub fn main() {
     unsafe {
@@ -93,7 +96,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut m: Map<i32, (i32, f64)> = Map::new();
     let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     (*(m).subscript_move((&mut (1)), || 0_f64)) = 1_f64;
     (*(m).subscript_move((&mut (2)), || 0_f64)) = 2_f64;

@@ -110,7 +110,6 @@ enum class ReferenceMarker {
   kLvalueConst,
   kRvalue,
   kRvalueConst,
-  kParameterObject,
 };
 
 std::string_view GetBindMethod(ReferenceMarker marker);
@@ -130,6 +129,7 @@ struct TypeInfo {
   std::optional<Elems> elems;
   unsigned generic = 0;
   std::optional<ReferenceMarker> reference_marker;
+  bool is_parameter_object = false;
 
   bool is_pointer() const { return is_refcount_pointer || is_unsafe_pointer; }
 

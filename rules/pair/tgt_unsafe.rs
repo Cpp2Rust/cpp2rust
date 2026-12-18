@@ -17,15 +17,15 @@ fn t3<T1, T2>() -> T2 {
 
 unsafe fn f2<T1: CopyConstructible, T2: CopyConstructible>(
     ret: *mut (T1, T2),
-    a0: *const (T1, T2),
+    a0: LvalueRef<Const<(T1, T2)>>,
 ) {
     CopyConstructible::copy_constructor(
         &raw mut (*ret).0,
-        (&raw const (*a0).0).bind_lvalue_const(),
+        (&raw const (*a0.as_const_ptr()).0).bind_lvalue_const(),
     );
     CopyConstructible::copy_constructor(
         &raw mut (*ret).1,
-        (&raw const (*a0).1).bind_lvalue_const(),
+        (&raw const (*a0.as_const_ptr()).1).bind_lvalue_const(),
     );
 }
 fn f7<T1, T2>(a0: T1, a1: T2) -> (T1, T2) {
@@ -99,8 +99,8 @@ unsafe fn f23<
     ret: *mut (T1, T2),
     a0: &mut (T3, T4),
 ) {
-    T1::construct(&raw mut (*ret).0, (&raw mut a0.0,));
-    T2::construct(&raw mut (*ret).1, (&raw mut a0.1,));
+    T1::construct(&raw mut (*ret).0, ((&mut a0.0).bind_rvalue(),));
+    T2::construct(&raw mut (*ret).1, ((&mut a0.1).bind_rvalue(),));
 }
 
 unsafe fn f24<
@@ -112,8 +112,8 @@ unsafe fn f24<
     ret: *mut (T1, T2),
     a0: &(T3, T4),
 ) {
-    T1::construct(&raw mut (*ret).0, (&raw const a0.0,));
-    T2::construct(&raw mut (*ret).1, (&raw const a0.1,));
+    T1::construct(&raw mut (*ret).0, ((&a0.0).bind_lvalue_const(),));
+    T2::construct(&raw mut (*ret).1, ((&a0.1).bind_lvalue_const(),));
 }
 
 unsafe fn f25<
@@ -126,8 +126,8 @@ unsafe fn f25<
     a0: &'a mut (T1, T2),
     a1: &(T3, T4),
 ) -> &'a mut (T1, T2) {
-    T1::assign_from(&raw mut a0.0, &raw const a1.0);
-    T2::assign_from(&raw mut a0.1, &raw const a1.1);
+    T1::assign_from(&raw mut a0.0, (&a1.0).bind_lvalue_const());
+    T2::assign_from(&raw mut a0.1, (&a1.1).bind_lvalue_const());
     a0
 }
 
@@ -141,8 +141,8 @@ unsafe fn f26<
     a0: &'a mut (T1, T2),
     a1: &mut (T3, T4),
 ) -> &'a mut (T1, T2) {
-    T1::assign_from(&raw mut a0.0, &raw mut a1.0);
-    T2::assign_from(&raw mut a0.1, &raw mut a1.1);
+    T1::assign_from(&raw mut a0.0, (&mut a1.0).bind_rvalue());
+    T2::assign_from(&raw mut a0.1, (&mut a1.1).bind_rvalue());
     a0
 }
 
@@ -212,6 +212,6 @@ unsafe fn f34<
     ret: *mut (T1, T2),
     a0: &mut (T3, T4),
 ) {
-    T1::construct(&raw mut (*ret).0, (&raw mut a0.0,));
-    T2::construct(&raw mut (*ret).1, (&raw mut a0.1,));
+    T1::construct(&raw mut (*ret).0, ((&mut a0.0).bind_lvalue(),));
+    T2::construct(&raw mut (*ret).1, ((&mut a0.1).bind_lvalue(),));
 }

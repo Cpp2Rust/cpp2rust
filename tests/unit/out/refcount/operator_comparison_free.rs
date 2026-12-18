@@ -16,45 +16,103 @@ pub struct S {
 }
 operators!(
     S,
-    is_equal = |__lhs, __rhs| { ({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) },
-    is_not_equal = |__lhs, __rhs| { ({ operator_ne_1((__lhs).clone(), (__rhs).clone(),) }) },
-    is_less = |__lhs, __rhs| { ({ operator_lt_2((__lhs).clone(), (__rhs).clone(),) }) },
-    is_greater = |__lhs, __rhs| { ({ operator_gt_3((__lhs).clone(), (__rhs).clone(),) }) },
-    is_less_equal = |__lhs, __rhs| { ({ operator_le_4((__lhs).clone(), (__rhs).clone(),) }) },
-    is_greater_equal = |__lhs, __rhs| { ({ operator_ge_5((__lhs).clone(), (__rhs).clone(),) }) },
+    is_equal = |__lhs, __rhs| {
+        ({
+            operator_eq_0(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        ({
+            operator_ne_1(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        ({
+            operator_lt_2(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
+    is_greater = |__lhs, __rhs| {
+        ({
+            operator_gt_3(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
+    is_less_equal = |__lhs, __rhs| {
+        ({
+            operator_le_4(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
+    is_greater_equal = |__lhs, __rhs| {
+        ({
+            operator_ge_5(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
 );
 operators!(
     S,
     i32,
-    is_less = |__lhs, __rhs| { ({ operator_lt_6((__lhs).clone(), (__rhs.read()),) }) },
+    is_less =
+        |__lhs, __rhs| { ({ operator_lt_6(LvalueRef::bind((__lhs).clone()), (__rhs.read()),) }) },
 );
 operators!(
     i32,
     S,
-    is_less = |__lhs, __rhs| { ({ operator_lt_7((__lhs.read()), (__rhs).clone(),) }) },
+    is_less =
+        |__lhs, __rhs| { ({ operator_lt_7((__lhs.read()), LvalueRef::bind((__rhs).clone()),) }) },
 );
-pub fn operator_eq_0(a: Ptr<S>, b: Ptr<S>) -> bool {
+pub fn operator_eq_0(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> bool {
+    let a = a.as_pointer();
+    let b = b.as_pointer();
     return ({ a.with(|__s| __s.v) } == { b.with(|__s| __s.v) });
 }
-pub fn operator_ne_1(a: Ptr<S>, b: Ptr<S>) -> bool {
+pub fn operator_ne_1(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> bool {
+    let a = a.as_pointer();
+    let b = b.as_pointer();
     return ({ a.with(|__s| __s.v) } != { b.with(|__s| __s.v) });
 }
-pub fn operator_lt_2(a: Ptr<S>, b: Ptr<S>) -> bool {
+pub fn operator_lt_2(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> bool {
+    let a = a.as_pointer();
+    let b = b.as_pointer();
     return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
 }
-pub fn operator_gt_3(a: Ptr<S>, b: Ptr<S>) -> bool {
+pub fn operator_gt_3(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> bool {
+    let a = a.as_pointer();
+    let b = b.as_pointer();
     return ({ a.with(|__s| __s.v) } > { b.with(|__s| __s.v) });
 }
-pub fn operator_le_4(a: Ptr<S>, b: Ptr<S>) -> bool {
+pub fn operator_le_4(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> bool {
+    let a = a.as_pointer();
+    let b = b.as_pointer();
     return ({ a.with(|__s| __s.v) } <= { b.with(|__s| __s.v) });
 }
-pub fn operator_ge_5(a: Ptr<S>, b: Ptr<S>) -> bool {
+pub fn operator_ge_5(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> bool {
+    let a = a.as_pointer();
+    let b = b.as_pointer();
     return ({ a.with(|__s| __s.v) } >= { b.with(|__s| __s.v) });
 }
-pub fn operator_lt_6(a: Ptr<S>, mut b: i32) -> bool {
+pub fn operator_lt_6(a: LvalueRef<Const<S>>, mut b: i32) -> bool {
+    let a = a.as_pointer();
     return ({ a.with(|__s| __s.v) } < { b });
 }
-pub fn operator_lt_7(mut a: i32, b: Ptr<S>) -> bool {
+pub fn operator_lt_7(mut a: i32, b: LvalueRef<Const<S>>) -> bool {
+    let b = b.as_pointer();
     return ({ a } < { b.with(|__s| __s.v) });
 }
 #[derive(TypeTraits)]
@@ -124,15 +182,64 @@ fn main_0() -> i32 {
     let a: Value<S> = Rc::new(RefCell::new(S { v: 1 }));
     let b: Value<S> = Rc::new(RefCell::new(S { v: 2 }));
     let c: Value<S> = Rc::new(RefCell::new(S { v: 1 }));
-    assert!(({ operator_eq_0(a.as_pointer(), c.as_pointer(),) }));
-    assert!(({ operator_ne_1(a.as_pointer(), b.as_pointer(),) }));
-    assert!(({ operator_lt_2(a.as_pointer(), b.as_pointer(),) }));
-    assert!(({ operator_gt_3(b.as_pointer(), a.as_pointer(),) }));
-    assert!(({ operator_le_4(a.as_pointer(), c.as_pointer(),) }));
-    assert!(({ operator_ge_5(a.as_pointer(), c.as_pointer(),) }));
-    assert!((!({ operator_lt_2(b.as_pointer(), a.as_pointer(),) })));
-    assert!(({ operator_lt_6(a.as_pointer(), 5,) }));
-    assert!(({ operator_lt_7(0, a.as_pointer(),) }));
+    assert!(
+        ({
+            operator_eq_0(
+                LvalueRef::bind(a.as_pointer()),
+                LvalueRef::bind(c.as_pointer()),
+            )
+        })
+    );
+    assert!(
+        ({
+            operator_ne_1(
+                LvalueRef::bind(a.as_pointer()),
+                LvalueRef::bind(b.as_pointer()),
+            )
+        })
+    );
+    assert!(
+        ({
+            operator_lt_2(
+                LvalueRef::bind(a.as_pointer()),
+                LvalueRef::bind(b.as_pointer()),
+            )
+        })
+    );
+    assert!(
+        ({
+            operator_gt_3(
+                LvalueRef::bind(b.as_pointer()),
+                LvalueRef::bind(a.as_pointer()),
+            )
+        })
+    );
+    assert!(
+        ({
+            operator_le_4(
+                LvalueRef::bind(a.as_pointer()),
+                LvalueRef::bind(c.as_pointer()),
+            )
+        })
+    );
+    assert!(
+        ({
+            operator_ge_5(
+                LvalueRef::bind(a.as_pointer()),
+                LvalueRef::bind(c.as_pointer()),
+            )
+        })
+    );
+    assert!(
+        (!({
+            operator_lt_2(
+                LvalueRef::bind(b.as_pointer()),
+                LvalueRef::bind(a.as_pointer()),
+            )
+        }))
+    );
+    assert!(({ operator_lt_6(LvalueRef::bind(a.as_pointer()), 5,) }));
+    assert!(({ operator_lt_7(0, LvalueRef::bind(a.as_pointer()),) }));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

@@ -96,9 +96,10 @@ pub struct p4_less_than_comparable_elements_Key {
 impl p4_less_than_comparable_elements_Key {
     pub unsafe fn operator_lt(
         this: LvalueRef<Const<Self>>,
-        o: *const p4_less_than_comparable_elements_Key,
+        o: LvalueRef<Const<p4_less_than_comparable_elements_Key>>,
     ) -> bool {
         let this = (this.as_ptr() as *const p4_less_than_comparable_elements_Key);
+        let o = (o.as_ptr() as *const p4_less_than_comparable_elements_Key);
         return (((*this).v) < ((*o).v));
     }
 }
@@ -107,7 +108,7 @@ operators!(
     is_less = |__lhs, __rhs| {
         p4_less_than_comparable_elements_Key::operator_lt(
             LvalueRef::bind(&raw const (*__lhs)),
-            __rhs,
+            LvalueRef::bind(__rhs),
         )
     },
 );
@@ -207,9 +208,10 @@ pub struct p4_user_three_way_elements_Version {
 impl p4_user_three_way_elements_Version {
     pub unsafe fn operator_cmp(
         this: LvalueRef<Const<Self>>,
-        o: *const p4_user_three_way_elements_Version,
+        o: LvalueRef<Const<p4_user_three_way_elements_Version>>,
     ) -> libcc2rs::StrongOrdering {
         let this = (this.as_ptr() as *const p4_user_three_way_elements_Version);
+        let o = (o.as_ptr() as *const p4_user_three_way_elements_Version);
         if (((*this).major) < ((*o).major)) {
             return (libcc2rs::STRONG_ORDERING_LESS);
         }
@@ -220,28 +222,32 @@ impl p4_user_three_way_elements_Version {
     }
     pub unsafe fn operator_eq(
         this: LvalueRef<Const<Self>>,
-        o: *const p4_user_three_way_elements_Version,
+        o: LvalueRef<Const<p4_user_three_way_elements_Version>>,
     ) -> bool {
         let this = (this.as_ptr() as *const p4_user_three_way_elements_Version);
+        let o = (o.as_ptr() as *const p4_user_three_way_elements_Version);
         return (((*this).major) == ((*o).major));
     }
 }
 operators!(
     p4_user_three_way_elements_Version,
     is_equal = |__lhs, __rhs| {
-        p4_user_three_way_elements_Version::operator_eq(LvalueRef::bind(&raw const (*__lhs)), __rhs)
+        p4_user_three_way_elements_Version::operator_eq(
+            LvalueRef::bind(&raw const (*__lhs)),
+            LvalueRef::bind(__rhs),
+        )
     },
     is_not_equal = |__lhs, __rhs| {
         !(p4_user_three_way_elements_Version::operator_eq(
             LvalueRef::bind(&raw const (*__lhs)),
-            __rhs,
+            LvalueRef::bind(__rhs),
         ))
     },
     is_less = |__lhs, __rhs| {
         libcc2rs::is_lt(
             (p4_user_three_way_elements_Version::operator_cmp(
                 LvalueRef::bind(&raw const (*__lhs)),
-                __rhs,
+                LvalueRef::bind(__rhs),
             )),
         )
     },
@@ -249,7 +255,7 @@ operators!(
         libcc2rs::is_gt(
             (p4_user_three_way_elements_Version::operator_cmp(
                 LvalueRef::bind(&raw const (*__lhs)),
-                __rhs,
+                LvalueRef::bind(__rhs),
             )),
         )
     },
@@ -257,7 +263,7 @@ operators!(
         libcc2rs::is_lteq(
             (p4_user_three_way_elements_Version::operator_cmp(
                 LvalueRef::bind(&raw const (*__lhs)),
-                __rhs,
+                LvalueRef::bind(__rhs),
             )),
         )
     },
@@ -265,14 +271,14 @@ operators!(
         libcc2rs::is_gteq(
             (p4_user_three_way_elements_Version::operator_cmp(
                 LvalueRef::bind(&raw const (*__lhs)),
-                __rhs,
+                LvalueRef::bind(__rhs),
             )),
         )
     },
     three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
         p4_user_three_way_elements_Version::operator_cmp(
             LvalueRef::bind(&raw const (*__lhs)),
-            __rhs,
+            LvalueRef::bind(__rhs),
         )
     },
 );

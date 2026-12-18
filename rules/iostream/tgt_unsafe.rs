@@ -40,6 +40,6 @@ unsafe fn f3() -> *mut ::std::fs::File {
     libcc2rs::cin_unsafe()
 }
 
-unsafe fn f4(a0: *mut ::std::fs::File) -> i32 {
-    libcc2rs::istream_get(&mut *a0)
+unsafe fn f4(a0: LvalueRef<::std::fs::File>) -> i32 {
+    libcc2rs::istream_get(&mut *a0.as_ptr())
 }

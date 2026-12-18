@@ -110,9 +110,10 @@ pub struct p4_less_than_comparable_elements_Key {
 impl p4_less_than_comparable_elements_Key {
     pub fn operator_lt(
         this: LvalueRef<Const<Self>>,
-        o: Ptr<p4_less_than_comparable_elements_Key>,
+        o: LvalueRef<Const<p4_less_than_comparable_elements_Key>>,
     ) -> bool {
         let this = this.as_pointer();
+        let o = o.as_pointer();
         return ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) });
     }
 }
@@ -122,7 +123,7 @@ operators!(
         ({
             p4_less_than_comparable_elements_Key::operator_lt(
                 LvalueRef::bind((__lhs).clone()),
-                (__rhs).clone(),
+                LvalueRef::bind((__rhs).clone()),
             )
         })
     },
@@ -234,9 +235,10 @@ pub struct p4_user_three_way_elements_Version {
 impl p4_user_three_way_elements_Version {
     pub fn operator_cmp(
         this: LvalueRef<Const<Self>>,
-        o: Ptr<p4_user_three_way_elements_Version>,
+        o: LvalueRef<Const<p4_user_three_way_elements_Version>>,
     ) -> libcc2rs::StrongOrdering {
         let this = this.as_pointer();
+        let o = o.as_pointer();
         if ({ this.with(|__s| __s.major) } < { o.with(|__s| __s.major) }) {
             return (*libcc2rs::strong_ordering_less().upgrade().deref());
         }
@@ -247,9 +249,10 @@ impl p4_user_three_way_elements_Version {
     }
     pub fn operator_eq(
         this: LvalueRef<Const<Self>>,
-        o: Ptr<p4_user_three_way_elements_Version>,
+        o: LvalueRef<Const<p4_user_three_way_elements_Version>>,
     ) -> bool {
         let this = this.as_pointer();
+        let o = o.as_pointer();
         return ({ this.with(|__s| __s.major) } == { o.with(|__s| __s.major) });
     }
 }
@@ -259,7 +262,7 @@ operators!(
         ({
             p4_user_three_way_elements_Version::operator_eq(
                 LvalueRef::bind((__lhs).clone()),
-                (__rhs).clone(),
+                LvalueRef::bind((__rhs).clone()),
             )
         })
     },
@@ -267,7 +270,7 @@ operators!(
         !({
             p4_user_three_way_elements_Version::operator_eq(
                 LvalueRef::bind((__lhs).clone()),
-                (__rhs).clone(),
+                LvalueRef::bind((__rhs).clone()),
             )
         })
     },
@@ -276,7 +279,7 @@ operators!(
             ({
                 p4_user_three_way_elements_Version::operator_cmp(
                     LvalueRef::bind((__lhs).clone()),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         )
@@ -286,7 +289,7 @@ operators!(
             ({
                 p4_user_three_way_elements_Version::operator_cmp(
                     LvalueRef::bind((__lhs).clone()),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         )
@@ -296,7 +299,7 @@ operators!(
             ({
                 p4_user_three_way_elements_Version::operator_cmp(
                     LvalueRef::bind((__lhs).clone()),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         )
@@ -306,7 +309,7 @@ operators!(
             ({
                 p4_user_three_way_elements_Version::operator_cmp(
                     LvalueRef::bind((__lhs).clone()),
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             }),
         )
@@ -315,7 +318,7 @@ operators!(
         ({
             p4_user_three_way_elements_Version::operator_cmp(
                 LvalueRef::bind((__lhs).clone()),
-                (__rhs).clone(),
+                LvalueRef::bind((__rhs).clone()),
             )
         })
     },

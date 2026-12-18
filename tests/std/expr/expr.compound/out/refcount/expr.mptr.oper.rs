@@ -52,11 +52,11 @@ thread_local!(
         RefCell::new(p4_object_expression_sequenced_first_HasValue { value: 7 }),
     );
 );
-pub fn select_object_5() -> Ptr<p4_object_expression_sequenced_first_HasValue> {
+pub fn select_object_5() -> LvalueRef<p4_object_expression_sequenced_first_HasValue> {
     object_stamp_2.with(|rc| {
         *rc.borrow_mut() = { (*(*sequence_1.with(Value::clone).borrow_mut()).prefix_inc()) }
     });
-    return object_4.with(|v| v.as_pointer());
+    return LvalueRef::bind(object_4.with(|v| v.as_pointer()));
 }
 pub fn select_member_6() -> DataMemberPointer {
     member_stamp_3.with(|rc| {
@@ -69,7 +69,7 @@ pub fn select_member_6() -> DataMemberPointer {
 }
 pub fn test_7() {
     assert!(
-        ((({ select_object_5() })
+        (((({ select_object_5() }).as_pointer())
             .member::<i32>(({ select_member_6() }))
             .read())
             == 7)

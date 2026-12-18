@@ -6,7 +6,8 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn append_to_reference_0(s: Ptr<Vec<i8>>) {
+pub fn append_to_reference_0(s: LvalueRef<Vec<i8>>) {
+    let s = s.as_pointer();
     s.with_mut(|__b0| {
         (*__b0).pop();
         (*__b0).resize((*__b0).len() + (1_usize), ('r' as i8));
@@ -94,7 +95,7 @@ fn main_0() -> i32 {
                                                 .collect(),
                                         ));
                                         let _dtor_s = std::mem::DropGuard::new(s.clone(), |__p| {
-                                            Destructible::destroy(BindTo::bind_lvalue(
+                                            Destructible::destroy(ReferenceBinding::bind_lvalue(
                                                 __p.as_pointer(),
                                             ))
                                         });
@@ -174,7 +175,7 @@ fn main_0() -> i32 {
         __bytes
     }));
     let _dtor_unboxed = std::mem::DropGuard::new(unboxed.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     unboxed.with_mut(|__b0| {
         (*__b0).pop();
@@ -194,9 +195,9 @@ fn main_0() -> i32 {
         __bytes
     }));
     let _dtor_indirect = std::mem::DropGuard::new(indirect.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    ({ append_to_reference_0(indirect.as_pointer()) });
+    ({ append_to_reference_0(LvalueRef::bind(indirect.as_pointer())) });
     assert!(
         ({
             (Ptr::<i8>::from_string_literal(b"cr")).with_c_str(|__s| {
@@ -223,7 +224,7 @@ fn main_0() -> i32 {
         __bytes
     }));
     let _dtor_chained = std::mem::DropGuard::new(chained.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     {
         chained.with_mut(|__b0| {

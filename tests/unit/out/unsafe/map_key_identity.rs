@@ -22,20 +22,24 @@ operators!(
     is_equal = |__lhs, __rhs| {
         ({
             let _a: *const Key = __lhs;
-            operator_eq_1(_a, __rhs)
+            operator_eq_1(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
         })
     },
     is_less = |__lhs, __rhs| {
         ({
             let _a: *const Key = __lhs;
-            operator_lt_2(_a, __rhs)
+            operator_lt_2(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
         })
     },
 );
-pub unsafe fn operator_lt_2(a: *const Key, b: *const Key) -> bool {
+pub unsafe fn operator_lt_2(a: LvalueRef<Const<Key>>, b: LvalueRef<Const<Key>>) -> bool {
+    let a = (a.as_ptr() as *const Key);
+    let b = (b.as_ptr() as *const Key);
     return (((*a).order) < ((*b).order));
 }
-pub unsafe fn operator_eq_1(a: *const Key, b: *const Key) -> bool {
+pub unsafe fn operator_eq_1(a: LvalueRef<Const<Key>>, b: LvalueRef<Const<Key>>) -> bool {
+    let a = (a.as_ptr() as *const Key);
+    let b = (b.as_ptr() as *const Key);
     return (((*a).identity) == ((*b).identity));
 }
 #[repr(C)]
@@ -71,12 +75,12 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32)
         & (({
             let _a: *const Key = &distinct_a;
-            operator_eq_1(_a, &distinct_b)
+            operator_eq_1(LvalueRef::bind(_a), LvalueRef::bind(&distinct_b))
         }) as i32))
         != 0;
     let mut distinct: Map<Key, (Key, Mapped)> = Map::new();
     let _dtor_distinct = std::mem::DropGuard::new(&raw mut distinct, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     let a: *mut Mapped =
         &mut (*(distinct).subscript(&(distinct_a), || <Mapped>::default_constructed()));
@@ -152,7 +156,7 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32)
         & (({
             let _a: *const Key = &distinct_a;
-            operator_eq_1(_a, &distinct_b)
+            operator_eq_1(LvalueRef::bind(_a), LvalueRef::bind(&distinct_b))
         }) as i32))
         != 0;
     let mut distinct_count: usize = 0_usize;
@@ -195,12 +199,12 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32)
         & (!({
             let _a: *const Key = &equivalent_a;
-            operator_eq_1(_a, &equivalent_b)
+            operator_eq_1(LvalueRef::bind(_a), LvalueRef::bind(&equivalent_b))
         }) as i32))
         != 0;
     let mut equivalent: Map<Key, (Key, Mapped)> = Map::new();
     let _dtor_equivalent = std::mem::DropGuard::new(&raw mut equivalent, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     let before_equivalent: i32 =
         (*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0));
@@ -302,7 +306,7 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32)
         & (!({
             let _a: *const Key = &equivalent_a;
-            operator_eq_1(_a, &equivalent_b)
+            operator_eq_1(LvalueRef::bind(_a), LvalueRef::bind(&equivalent_b))
         }) as i32))
         != 0;
     let later_key: Key = Key {
@@ -359,7 +363,7 @@ unsafe fn main_0() -> i32 {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0));
     let mut matching: Map<Key, (Key, Mapped)> = Map::new();
     let _dtor_matching = std::mem::DropGuard::new(&raw mut matching, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     let matched: *mut Mapped =
         &mut (*(matching).subscript(&(matching_a), || <Mapped>::default_constructed()));

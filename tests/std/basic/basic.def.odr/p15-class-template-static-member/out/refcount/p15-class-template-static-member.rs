@@ -79,7 +79,7 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(BindTo::bind_lvalue(
+            Destructible::destroy(ReferenceBinding::bind_lvalue(
                 member_4.with(Value::clone).as_pointer(),
             ))
         });
@@ -100,7 +100,7 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(BindTo::bind_lvalue(
+            Destructible::destroy(ReferenceBinding::bind_lvalue(
                 member_5.with(Value::clone).as_pointer(),
             ))
         });

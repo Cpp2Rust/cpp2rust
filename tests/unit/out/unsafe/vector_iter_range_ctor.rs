@@ -132,6 +132,7 @@ unsafe fn main_0() -> i32 {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = (__arg0.as_ptr() as *mut u32);
                     __return.write((*__arg0));
                 },
             );
@@ -157,6 +158,7 @@ unsafe fn main_0() -> i32 {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = (__arg0.as_ptr() as *mut u32);
                     __return.write(((*__arg0) as u64));
                 },
             );
@@ -182,6 +184,7 @@ unsafe fn main_0() -> i32 {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = (__arg0.as_ptr() as *mut u32);
                     __return.write(((*__arg0) as i32));
                 },
             );
@@ -207,6 +210,7 @@ unsafe fn main_0() -> i32 {
                 (temporary!(__tmp_7 = (src1).as_ptr().add((src1).len()))).bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = (__arg0.as_ptr() as *const u32);
                     __return.write((*__arg0));
                 },
             );
@@ -240,6 +244,7 @@ unsafe fn main_0() -> i32 {
                 (temporary!(__tmp_10 = start.offset((len) as isize))).bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = (__arg0.as_ptr() as *const u8);
                     __return.write((*__arg0));
                 },
             );
@@ -252,7 +257,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut m: Map<i32, (i32, i32)> = Map::new();
     let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     (*(m).subscript_move((&mut (1)), || 0_i32)) = 10;
     (*(m).subscript_move((&mut (2)), || 0_i32)) = 20;
@@ -273,15 +278,22 @@ unsafe fn main_0() -> i32 {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = (__arg0.as_ptr() as *mut (i32, i32));
                     {
                         {
-                            let (__return, (__arg0,)) =
-                                (&raw mut (*(__return)).0, (&raw const (*__arg0).0,));
+                            let (__return, (__arg0,)) = (
+                                &raw mut (*(__return)).0,
+                                ((&(*__arg0).0).bind_lvalue_const(),),
+                            );
+                            let __arg0 = (__arg0.as_ptr() as *const i32);
                             __return.write((*__arg0));
                         };
                         {
-                            let (__return, (__arg0,)) =
-                                (&raw mut (*(__return)).1, (&raw const (*__arg0).1,));
+                            let (__return, (__arg0,)) = (
+                                &raw mut (*(__return)).1,
+                                ((&(*__arg0).1).bind_lvalue_const(),),
+                            );
+                            let __arg0 = (__arg0.as_ptr() as *const i32);
                             __return.write((*__arg0));
                         };
                     };
@@ -335,15 +347,22 @@ unsafe fn main_0() -> i32 {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = (__arg0.as_ptr() as *mut (i32, i32));
                     {
                         {
-                            let (__return, (__arg0,)) =
-                                (&raw mut (*(__return)).0, (&raw const (*__arg0).0,));
+                            let (__return, (__arg0,)) = (
+                                &raw mut (*(__return)).0,
+                                ((&(*__arg0).0).bind_lvalue_const(),),
+                            );
+                            let __arg0 = (__arg0.as_ptr() as *const i32);
                             __return.write((*__arg0));
                         };
                         {
-                            let (__return, (__arg0,)) =
-                                (&raw mut (*(__return)).1, (&raw const (*__arg0).1,));
+                            let (__return, (__arg0,)) = (
+                                &raw mut (*(__return)).1,
+                                ((&(*__arg0).1).bind_lvalue_const(),),
+                            );
+                            let __arg0 = (__arg0.as_ptr() as *const i32);
                             __return.write((*__arg0));
                         };
                     };
@@ -372,6 +391,7 @@ unsafe fn main_0() -> i32 {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = (__arg0.as_ptr() as *mut i32);
                     Degrees::constructor_1(__return, (*__arg0));
                 },
             );
@@ -393,6 +413,7 @@ unsafe fn main_0() -> i32 {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = (__arg0.as_ptr() as *mut Reading);
                     __return.write(Reading::to_i64(LvalueRef::bind(&raw const (*__arg0))));
                 },
             );
@@ -417,6 +438,7 @@ unsafe fn main_0() -> i32 {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = (__arg0.as_ptr() as *mut Counter);
                     Observer::constructor_1(__return, LvalueRef::bind(__arg0));
                 },
             );
@@ -442,6 +464,7 @@ unsafe fn main_0() -> i32 {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = (__arg0.as_ptr() as *const Counter);
                     Observer::constructor_2(__return, LvalueRef::bind(__arg0));
                 },
             );
@@ -475,6 +498,7 @@ unsafe fn main_0() -> i32 {
                 (&mut (counters.as_mut_ptr().offset((1) as isize))).bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = (__arg0.as_ptr() as *mut Counter);
                     Observer::constructor_1(__return, LvalueRef::bind(__arg0));
                 },
             ));
@@ -499,6 +523,7 @@ unsafe fn main_0() -> i32 {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = (__arg0.as_ptr() as *mut (i32, i32));
                     Entry::constructor_1(__return, LvalueRef::bind(__arg0));
                 },
             );
@@ -525,6 +550,7 @@ unsafe fn main_0() -> i32 {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = (__arg0.as_ptr() as *const (i32, i32));
                     Entry::constructor_2(__return, LvalueRef::bind(__arg0));
                 },
             );

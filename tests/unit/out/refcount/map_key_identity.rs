@@ -21,13 +21,31 @@ pub struct Key {
 }
 operators!(
     Key,
-    is_equal = |__lhs, __rhs| { ({ operator_eq_1((__lhs).clone(), (__rhs).clone(),) }) },
-    is_less = |__lhs, __rhs| { ({ operator_lt_2((__lhs).clone(), (__rhs).clone(),) }) },
+    is_equal = |__lhs, __rhs| {
+        ({
+            operator_eq_1(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        ({
+            operator_lt_2(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
 );
-pub fn operator_lt_2(a: Ptr<Key>, b: Ptr<Key>) -> bool {
+pub fn operator_lt_2(a: LvalueRef<Const<Key>>, b: LvalueRef<Const<Key>>) -> bool {
+    let a = a.as_pointer();
+    let b = b.as_pointer();
     return ({ a.with(|__s| __s.order) } < { b.with(|__s| __s.order) });
 }
-pub fn operator_eq_1(a: Ptr<Key>, b: Ptr<Key>) -> bool {
+pub fn operator_eq_1(a: LvalueRef<Const<Key>>, b: LvalueRef<Const<Key>>) -> bool {
+    let a = a.as_pointer();
+    let b = b.as_pointer();
     return ({ a.with(|__s| __s.identity) } == { b.with(|__s| __s.identity) });
 }
 #[derive(TypeTraits)]
@@ -60,12 +78,16 @@ fn main_0() -> i32 {
         identity: 7,
     }));
     ok = {
-        ((ok as i32) & ((operator_eq_1(distinct_a.as_pointer(), distinct_b.as_pointer())) as i32))
+        ((ok as i32)
+            & ((operator_eq_1(
+                LvalueRef::bind(distinct_a.as_pointer()),
+                LvalueRef::bind(distinct_b.as_pointer()),
+            )) as i32))
             != 0
     };
     let distinct: Value<Map<Key, (Value<Key>, Value<Mapped>)>> = Rc::new(RefCell::new(Map::new()));
     let _dtor_distinct = std::mem::DropGuard::new(distinct.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     let a: Ptr<Mapped> = ({
         (*distinct.borrow_mut()).subscript((distinct_a.as_pointer()), || {
@@ -186,7 +208,11 @@ fn main_0() -> i32 {
             != 0
     };
     ok = {
-        ((ok as i32) & ((operator_eq_1(distinct_a.as_pointer(), distinct_b.as_pointer())) as i32))
+        ((ok as i32)
+            & ((operator_eq_1(
+                LvalueRef::bind(distinct_a.as_pointer()),
+                LvalueRef::bind(distinct_b.as_pointer()),
+            )) as i32))
             != 0
     };
     let mut distinct_count: usize = 0_usize;
@@ -244,13 +270,18 @@ fn main_0() -> i32 {
     }));
     ok = {
         ((ok as i32)
-            & (!({ operator_eq_1(equivalent_a.as_pointer(), equivalent_b.as_pointer()) }) as i32))
+            & (!({
+                operator_eq_1(
+                    LvalueRef::bind(equivalent_a.as_pointer()),
+                    LvalueRef::bind(equivalent_b.as_pointer()),
+                )
+            }) as i32))
             != 0
     };
     let equivalent: Value<Map<Key, (Value<Key>, Value<Mapped>)>> =
         Rc::new(RefCell::new(Map::new()));
     let _dtor_equivalent = std::mem::DropGuard::new(equivalent.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     let mut before_equivalent: i32 = default_constructions_0.with(|rc| *rc.borrow());
     let first: Ptr<Mapped> = ({
@@ -405,7 +436,12 @@ fn main_0() -> i32 {
     }
     ok = {
         ((ok as i32)
-            & (!({ operator_eq_1(equivalent_a.as_pointer(), equivalent_b.as_pointer()) }) as i32))
+            & (!({
+                operator_eq_1(
+                    LvalueRef::bind(equivalent_a.as_pointer()),
+                    LvalueRef::bind(equivalent_b.as_pointer()),
+                )
+            }) as i32))
             != 0
     };
     let later_key: Value<Key> = Rc::new(RefCell::new(Key {
@@ -479,7 +515,7 @@ fn main_0() -> i32 {
     let mut before_matching: i32 = default_constructions_0.with(|rc| *rc.borrow());
     let matching: Value<Map<Key, (Value<Key>, Value<Mapped>)>> = Rc::new(RefCell::new(Map::new()));
     let _dtor_matching = std::mem::DropGuard::new(matching.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     let matched: Ptr<Mapped> = ({
         (*matching.borrow_mut()).subscript((matching_a.as_pointer()), || {

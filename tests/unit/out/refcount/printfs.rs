@@ -17,8 +17,9 @@ pub fn fn_0(__return: Ptr<Vec<i8>>, v: ParameterObject<Vec<i8>>) {
     });
     return;
 }
-pub fn fn2_1(v: Ptr<Vec<i8>>) -> Ptr<Vec<i8>> {
-    return (v).clone();
+pub fn fn2_1(v: LvalueRef<Const<Vec<i8>>>) -> LvalueRef<Const<Vec<i8>>> {
+    let v = v.as_pointer();
+    return LvalueRef::bind((v).clone());
 }
 pub fn log_to_2(mut out: Ptr<CFile>, mut fmt: Ptr<i8>, mut args_2: Ptr<i8>, mut args_3: i32) {
     libcc2rs::fprintf(
@@ -41,7 +42,8 @@ pub fn log_fmt_4(mut fmt: Ptr<i8>, mut v: i32) {
         &Box::<[VaArg]>::from([(v).into()]),
     );
 }
-pub fn put_5(out: Ptr<CFile>, mut s: Ptr<i8>) {
+pub fn put_5(out: LvalueRef<CFile>, mut s: Ptr<i8>) {
+    let out = out.as_pointer();
     {
         let mut __tmp_0 = { (out).clone() };
         match (s)
@@ -74,7 +76,7 @@ fn main_0() -> i32 {
         __bytes
     }));
     let _dtor_s = std::mem::DropGuard::new(s.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     printf!(b"%s\n", (s.decay()));
     {
@@ -101,7 +103,12 @@ fn main_0() -> i32 {
             .decay())
         )
     };
-    printf!(b"%s\n", (({ fn2_1(s.as_pointer(),) }).decay()));
+    printf!(
+        b"%s\n",
+        (({ fn2_1(LvalueRef::bind(s.as_pointer()),) })
+            .as_pointer()
+            .decay())
+    );
     ({
         log_to_2(
             libcc2rs::c_stdout(),
@@ -120,7 +127,12 @@ fn main_0() -> i32 {
     ({ log_fmt_4(Ptr::<i8>::from_string_literal(b"%d\n"), 6) });
     printf!(b"{} %ju %jd\n", 5_u64, (-6_i32 as i64));
     let mut fp: Ptr<CFile> = libcc2rs::c_stdout();
-    ({ put_5((fp).clone(), Ptr::<i8>::from_string_literal(b"value\n")) });
+    ({
+        put_5(
+            LvalueRef::bind((fp).clone()),
+            Ptr::<i8>::from_string_literal(b"value\n"),
+        )
+    });
     let mut bytes: Ptr<i8> = Ptr::<i8>::from_string_literal(b"\xe9\xc3\xa9");
     printf!(
         b"\xff%s|%c|%.1s|%5s\n",
@@ -133,7 +145,7 @@ fn main_0() -> i32 {
     printf!(b"no newline, ");
     ({
         put_5(
-            (fp).clone(),
+            LvalueRef::bind((fp).clone()),
             Ptr::<i8>::from_string_literal(b"then fputs\n"),
         )
     });

@@ -7,11 +7,13 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
-pub unsafe fn set_0(r: *mut i32) {
+pub unsafe fn set_0(r: LvalueRef<i32>) {
+    let r = (r.as_ptr() as *mut i32);
     (*r) = 7;
 }
-pub unsafe fn set_through_1(v: *const i32) {
-    set_0((v).cast_mut());
+pub unsafe fn set_through_1(v: LvalueRef<Const<i32>>) {
+    let v = (v.as_ptr() as *const i32);
+    set_0(LvalueRef::bind((v).cast_mut()));
 }
 pub fn main() {
     unsafe {
@@ -27,10 +29,10 @@ unsafe fn main_0() -> i32 {
     assert!(((p) == ((q).cast_const())));
     let mut v: i32 = 1;
     let cr: *const i32 = &v;
-    set_0((cr).cast_mut());
+    set_0(LvalueRef::bind((cr).cast_mut()));
     assert!(((v) == (7)));
     v = 0;
-    set_through_1(&v);
+    set_through_1(LvalueRef::bind(&v));
     assert!(((v) == (7)));
     return 0;
 }

@@ -43,7 +43,7 @@ fn main_0() -> i32 {
                 let m: Value<Map<i32, (Value<i32>, Value<CxxVector<i32>>)>> =
                     Rc::new(RefCell::new(Map::new()));
                 let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
-                    Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+                    Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
                 });
                 object!(v, (CxxVector<i32>), |v| Constructor::constructor(
                     (v.clone()),
@@ -103,7 +103,7 @@ fn main_0() -> i32 {
                                     let _ = ((__tmp_1).clone()).bind_parameter_object();
                                     (__v.as_pointer()).write(
                                         Map::emplace(
-                                            ((__tmp_0).clone()),
+                                            ((__tmp_0).clone()).bind_lvalue().as_pointer(),
                                             &__tmp_4.0.as_pointer(),
                                             || __tmp_4,
                                         )
@@ -151,7 +151,7 @@ fn main_0() -> i32 {
                                     let _ = ((__tmp_5).clone()).bind_parameter_object();
                                     (__v.as_pointer()).write(
                                         Map::emplace(
-                                            (m.as_pointer()),
+                                            (m.as_pointer()).bind_lvalue().as_pointer(),
                                             &__tmp_8.0.as_pointer(),
                                             || __tmp_8,
                                         )

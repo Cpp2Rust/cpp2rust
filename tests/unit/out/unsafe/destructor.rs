@@ -106,7 +106,7 @@ pub struct EmptyBody {
 impl Destructible for EmptyBody {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut EmptyBody);
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut (*this).s));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).s));
     }
 }
 #[repr(C)]
@@ -214,64 +214,64 @@ unsafe fn main_0() -> i32 {
     {
         let mut s: S = <S>::default();
         let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
-            Destructible::destroy(BindTo::bind_lvalue(__p))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         });
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) == (1)));
     {
         let mut s: S = <S>::default();
         let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
-            Destructible::destroy(BindTo::bind_lvalue(__p))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         });
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) == (2)));
     {
         let mut d: Defaulted = <Defaulted>::default();
         let _dtor_d = std::mem::DropGuard::new(&raw mut d, |__p| unsafe {
-            Destructible::destroy(BindTo::bind_lvalue(__p))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         });
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) == (3)));
     {
         let mut o: Outer = <Outer>::default();
         let _dtor_o = std::mem::DropGuard::new(&raw mut o, |__p| unsafe {
-            Destructible::destroy(BindTo::bind_lvalue(__p))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         });
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) == (4)));
     {
         let mut am: ArrayMember = <ArrayMember>::default();
         let _dtor_am = std::mem::DropGuard::new(&raw mut am, |__p| unsafe {
-            Destructible::destroy(BindTo::bind_lvalue(__p))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         });
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) == (7)));
     {
         let mut e: EmptyBody = <EmptyBody>::default();
         let _dtor_e = std::mem::DropGuard::new(&raw mut e, |__p| unsafe {
-            Destructible::destroy(BindTo::bind_lvalue(__p))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         });
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) == (8)));
     {
         let mut tc: Templated_char_ = <Templated_char_>::default();
         let _dtor_tc = std::mem::DropGuard::new(&raw mut tc, |__p| unsafe {
-            Destructible::destroy(BindTo::bind_lvalue(__p))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         });
         let mut ti: Templated_int_ = <Templated_int_>::default();
         let _dtor_ti = std::mem::DropGuard::new(&raw mut ti, |__p| unsafe {
-            Destructible::destroy(BindTo::bind_lvalue(__p))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         });
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) == (13)));
     {
         let mut a: Copied = Copied { v: 5 };
         let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe {
-            Destructible::destroy(BindTo::bind_lvalue(__p))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         });
         let mut b: Copied = a.clone();
         let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe {
-            Destructible::destroy(BindTo::bind_lvalue(__p))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         });
         assert!(((b.v) == (5)));
     }
@@ -285,7 +285,7 @@ unsafe fn main_0() -> i32 {
             third: Tagged { tag: 3 },
         };
         let _dtor_o = std::mem::DropGuard::new(&raw mut o, |__p| unsafe {
-            Destructible::destroy(BindTo::bind_lvalue(__p))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         });
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut order_count_2)) == (3)));
@@ -296,7 +296,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut cs: S = <S>::default();
         let _dtor_cs = std::mem::DropGuard::new(&raw mut cs, |__p| unsafe {
-            Destructible::destroy(BindTo::bind_lvalue(__p))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         });
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) == ((before) + (1))));

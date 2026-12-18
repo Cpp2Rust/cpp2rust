@@ -18,12 +18,20 @@ pub struct p1_3_not_equal_Meters {
     pub value: i32,
 }
 impl p1_3_not_equal_Meters {
-    pub fn operator_eq(this: LvalueRef<Const<Self>>, other: Ptr<p1_3_not_equal_Meters>) -> bool {
+    pub fn operator_eq(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<p1_3_not_equal_Meters>>,
+    ) -> bool {
         let this = this.as_pointer();
+        let other = other.as_pointer();
         return ({ this.with(|__s| __s.value) } == { other.with(|__s| __s.value) });
     }
-    pub fn operator_ne(this: LvalueRef<Const<Self>>, other: Ptr<p1_3_not_equal_Meters>) -> bool {
+    pub fn operator_ne(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<p1_3_not_equal_Meters>>,
+    ) -> bool {
         let this = this.as_pointer();
+        let other = other.as_pointer();
         (*not_equal_calls_0.with(Value::clone).borrow_mut()).prefix_inc();
         return ({ this.with(|__s| __s.value) } != { other.with(|__s| __s.value) });
     }
@@ -31,10 +39,20 @@ impl p1_3_not_equal_Meters {
 operators!(
     p1_3_not_equal_Meters,
     is_equal = |__lhs, __rhs| {
-        ({ p1_3_not_equal_Meters::operator_eq(LvalueRef::bind((__lhs).clone()), (__rhs).clone()) })
+        ({
+            p1_3_not_equal_Meters::operator_eq(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
     },
     is_not_equal = |__lhs, __rhs| {
-        ({ p1_3_not_equal_Meters::operator_ne(LvalueRef::bind((__lhs).clone()), (__rhs).clone()) })
+        ({
+            p1_3_not_equal_Meters::operator_ne(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
     },
 );
 pub fn test_1() {
@@ -48,7 +66,7 @@ pub fn test_1() {
         ({
             p1_3_not_equal_Meters::operator_eq(
                 LvalueRef::bind(three.as_pointer()),
-                also_three.as_pointer(),
+                LvalueRef::bind(also_three.as_pointer()),
             )
         })
     );
@@ -56,7 +74,7 @@ pub fn test_1() {
         (!({
             p1_3_not_equal_Meters::operator_ne(
                 LvalueRef::bind(three.as_pointer()),
-                also_three.as_pointer(),
+                LvalueRef::bind(also_three.as_pointer()),
             )
         }))
     );
@@ -64,7 +82,7 @@ pub fn test_1() {
         ({
             p1_3_not_equal_Meters::operator_ne(
                 LvalueRef::bind(three.as_pointer()),
-                four.as_pointer(),
+                LvalueRef::bind(four.as_pointer()),
             )
         })
     );
@@ -79,8 +97,9 @@ pub struct p1_2_reversed_operands_Meters {
     pub value: i32,
 }
 impl p1_2_reversed_operands_Meters {
-    pub fn operator_eq(this: LvalueRef<Const<Self>>, other: Ptr<i32>) -> bool {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<i32>>) -> bool {
         let this = this.as_pointer();
+        let other = other.as_pointer();
         return ({ this.with(|__s| __s.value) } == { (other.read()) });
     }
 }
@@ -91,7 +110,7 @@ operators!(
         ({
             p1_2_reversed_operands_Meters::operator_eq(
                 LvalueRef::bind((__lhs).clone()),
-                (__rhs).clone(),
+                LvalueRef::bind((__rhs).clone()),
             )
         })
     },
@@ -99,7 +118,7 @@ operators!(
         !({
             p1_2_reversed_operands_Meters::operator_eq(
                 LvalueRef::bind((__lhs).clone()),
-                (__rhs).clone(),
+                LvalueRef::bind((__rhs).clone()),
             )
         })
     },
@@ -111,7 +130,7 @@ operators!(
         ({
             p1_2_reversed_operands_Meters::operator_eq(
                 LvalueRef::bind((__rhs).clone()),
-                (__lhs).clone(),
+                LvalueRef::bind((__lhs).clone()),
             )
         })
     },
@@ -119,7 +138,7 @@ operators!(
         !({
             p1_2_reversed_operands_Meters::operator_eq(
                 LvalueRef::bind((__rhs).clone()),
-                (__lhs).clone(),
+                LvalueRef::bind((__lhs).clone()),
             )
         })
     },
@@ -134,7 +153,7 @@ pub fn test_2() {
                 temporary!(__tmp_0 = Rc::new(RefCell::new(3)));
                 p1_2_reversed_operands_Meters::operator_eq(
                     LvalueRef::bind(three.as_pointer()),
-                    __tmp_0.as_pointer(),
+                    LvalueRef::bind(__tmp_0.as_pointer()),
                 )
             })
         )
@@ -146,7 +165,7 @@ pub fn test_2() {
                 temporary!(__tmp_1 = Rc::new(RefCell::new(3)));
                 p1_2_reversed_operands_Meters::operator_eq(
                     LvalueRef::bind(three.as_pointer()),
-                    __tmp_1.as_pointer(),
+                    LvalueRef::bind(__tmp_1.as_pointer()),
                 )
             })
         )
@@ -158,7 +177,7 @@ pub fn test_2() {
                 temporary!(__tmp_2 = Rc::new(RefCell::new(4)));
                 p1_2_reversed_operands_Meters::operator_eq(
                     LvalueRef::bind(three.as_pointer()),
-                    __tmp_2.as_pointer(),
+                    LvalueRef::bind(__tmp_2.as_pointer()),
                 )
             }))
         )
@@ -170,7 +189,7 @@ pub fn test_2() {
                 temporary!(__tmp_3 = Rc::new(RefCell::new(4)));
                 p1_2_reversed_operands_Meters::operator_eq(
                     LvalueRef::bind(three.as_pointer()),
-                    __tmp_3.as_pointer(),
+                    LvalueRef::bind(__tmp_3.as_pointer()),
                 )
             }))
         )
@@ -185,8 +204,9 @@ pub struct p1_different_types_Meters {
     pub value: i32,
 }
 impl p1_different_types_Meters {
-    pub fn operator_eq(this: LvalueRef<Const<Self>>, other: Ptr<i32>) -> bool {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<i32>>) -> bool {
         let this = this.as_pointer();
+        let other = other.as_pointer();
         return ({ this.with(|__s| __s.value) } == { (other.read()) });
     }
 }
@@ -197,7 +217,7 @@ operators!(
         ({
             p1_different_types_Meters::operator_eq(
                 LvalueRef::bind((__lhs).clone()),
-                (__rhs).clone(),
+                LvalueRef::bind((__rhs).clone()),
             )
         })
     },
@@ -205,7 +225,7 @@ operators!(
         !({
             p1_different_types_Meters::operator_eq(
                 LvalueRef::bind((__lhs).clone()),
-                (__rhs).clone(),
+                LvalueRef::bind((__rhs).clone()),
             )
         })
     },
@@ -217,7 +237,7 @@ operators!(
         ({
             p1_different_types_Meters::operator_eq(
                 LvalueRef::bind((__rhs).clone()),
-                (__lhs).clone(),
+                LvalueRef::bind((__lhs).clone()),
             )
         })
     },
@@ -225,7 +245,7 @@ operators!(
         !({
             p1_different_types_Meters::operator_eq(
                 LvalueRef::bind((__rhs).clone()),
-                (__lhs).clone(),
+                LvalueRef::bind((__lhs).clone()),
             )
         })
     },
@@ -374,15 +394,24 @@ pub struct p1_not_equal_only_Code {
     pub value: i32,
 }
 impl p1_not_equal_only_Code {
-    pub fn operator_ne(this: LvalueRef<Const<Self>>, other: Ptr<p1_not_equal_only_Code>) -> bool {
+    pub fn operator_ne(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<p1_not_equal_only_Code>>,
+    ) -> bool {
         let this = this.as_pointer();
+        let other = other.as_pointer();
         return ({ this.with(|__s| __s.value) } != { other.with(|__s| __s.value) });
     }
 }
 operators!(
     p1_not_equal_only_Code,
     is_not_equal = |__lhs, __rhs| {
-        ({ p1_not_equal_only_Code::operator_ne(LvalueRef::bind((__lhs).clone()), (__rhs).clone()) })
+        ({
+            p1_not_equal_only_Code::operator_ne(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
     },
 );
 const _: () = assert!(!(false), "!std::equality_comparable<Code>");
@@ -392,11 +421,19 @@ pub fn test_4() {
     let b: Value<p1_not_equal_only_Code> =
         Rc::new(RefCell::new(p1_not_equal_only_Code { value: 2 }));
     assert!(
-        ({ p1_not_equal_only_Code::operator_ne(LvalueRef::bind(a.as_pointer()), b.as_pointer(),) })
+        ({
+            p1_not_equal_only_Code::operator_ne(
+                LvalueRef::bind(a.as_pointer()),
+                LvalueRef::bind(b.as_pointer()),
+            )
+        })
     );
     assert!(
         (!({
-            p1_not_equal_only_Code::operator_ne(LvalueRef::bind(a.as_pointer()), a.as_pointer())
+            p1_not_equal_only_Code::operator_ne(
+                LvalueRef::bind(a.as_pointer()),
+                LvalueRef::bind(a.as_pointer()),
+            )
         }))
     );
 }

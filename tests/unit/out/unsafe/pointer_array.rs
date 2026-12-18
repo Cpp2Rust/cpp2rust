@@ -14,7 +14,8 @@ use std::rc::Rc;
 pub struct StackArray {
     pub arr: [*mut i32; 3],
 }
-pub unsafe fn IncrementAll_0(s: *mut StackArray) {
+pub unsafe fn IncrementAll_0(s: LvalueRef<StackArray>) {
+    let s = (s.as_ptr() as *mut StackArray);
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (3)) {
@@ -40,7 +41,7 @@ unsafe fn main_0() -> i32 {
             (&mut x as *mut i32),
         ],
     };
-    IncrementAll_0(&mut s);
+    IncrementAll_0(LvalueRef::bind(&mut s));
     assert!(((x) == (3)));
     return 0;
 }

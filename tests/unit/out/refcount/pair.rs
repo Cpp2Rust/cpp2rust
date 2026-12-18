@@ -36,15 +36,17 @@ fn main_0() -> i32 {
                 {
                     let (__return, (__arg0,)) = (
                         (p3.clone()).with(|__p| __p.0.as_pointer()),
-                        ((*__tmp_0.upgrade().deref()).0.as_pointer(),),
+                        ((*__tmp_0.upgrade().deref()).0.as_pointer().bind_rvalue(),),
                     );
+                    let __arg0 = __arg0.as_pointer();
                     __return.write(((__arg0.read()) as f64));
                 };
                 {
                     let (__return, (__arg0,)) = (
                         (p3.clone()).with(|__p| __p.1.as_pointer()),
-                        ((*__tmp_0.upgrade().deref()).1.as_pointer(),),
+                        ((*__tmp_0.upgrade().deref()).1.as_pointer().bind_rvalue(),),
                     );
+                    let __arg0 = __arg0.as_pointer();
                     __return.write((__arg0.read()));
                 };
             }
@@ -74,15 +76,17 @@ fn main_0() -> i32 {
                 {
                     let (__lhs, __arg0) = (
                         (*__tmp_2.upgrade().deref()).0.as_pointer(),
-                        (*__tmp_3.upgrade().deref()).0.as_pointer(),
+                        (*__tmp_3.upgrade().deref()).0.as_pointer().bind_rvalue(),
                     );
+                    let __arg0 = __arg0.as_pointer();
                     __lhs.write((__arg0.read()));
                 };
                 {
                     let (__lhs, __arg0) = (
                         (*__tmp_2.upgrade().deref()).1.as_pointer(),
-                        (*__tmp_3.upgrade().deref()).1.as_pointer(),
+                        (*__tmp_3.upgrade().deref()).1.as_pointer().bind_rvalue(),
                     );
+                    let __arg0 = __arg0.as_pointer();
                     __lhs.write(((__arg0.read()) as u64));
                 };
             }
@@ -177,15 +181,17 @@ fn main_0() -> i32 {
         {
             let (__lhs, __arg0) = (
                 (*w.borrow()).0.as_pointer(),
-                (*narrow.borrow()).0.as_pointer(),
+                (*narrow.borrow()).0.as_pointer().bind_lvalue_const(),
             );
+            let __arg0 = __arg0.as_pointer();
             __lhs.write(((__arg0.read()) as i64));
         };
         {
             let (__lhs, __arg0) = (
                 (*w.borrow()).1.as_pointer(),
-                (*narrow.borrow()).1.as_pointer(),
+                (*narrow.borrow()).1.as_pointer().bind_lvalue_const(),
             );
+            let __arg0 = __arg0.as_pointer();
             __lhs.write(((__arg0.read()) as i64));
         };
     };
@@ -196,11 +202,19 @@ fn main_0() -> i32 {
     )));
     {
         {
-            let (__lhs, __arg0) = ((*w.borrow()).0.as_pointer(), (*m.borrow()).0.as_pointer());
+            let (__lhs, __arg0) = (
+                (*w.borrow()).0.as_pointer(),
+                (*m.borrow()).0.as_pointer().bind_rvalue(),
+            );
+            let __arg0 = __arg0.as_pointer();
             __lhs.write(((__arg0.read()) as i64));
         };
         {
-            let (__lhs, __arg0) = ((*w.borrow()).1.as_pointer(), (*m.borrow()).1.as_pointer());
+            let (__lhs, __arg0) = (
+                (*w.borrow()).1.as_pointer(),
+                (*m.borrow()).1.as_pointer().bind_rvalue(),
+            );
+            let __arg0 = __arg0.as_pointer();
             __lhs.write(((__arg0.read()) as i64));
         };
     };
@@ -229,15 +243,17 @@ fn main_0() -> i32 {
         {
             let (__lhs, __arg0) = (
                 (*w.borrow()).0.as_pointer(),
-                (*narrow.borrow()).0.as_pointer(),
+                (*narrow.borrow()).0.as_pointer().bind_lvalue_const(),
             );
+            let __arg0 = __arg0.as_pointer();
             __lhs.write(((__arg0.read()) as i64));
         };
         {
             let (__lhs, __arg0) = (
                 (*w.borrow()).1.as_pointer(),
-                (*narrow.borrow()).1.as_pointer(),
+                (*narrow.borrow()).1.as_pointer().bind_lvalue_const(),
             );
+            let __arg0 = __arg0.as_pointer();
             __lhs.write(((__arg0.read()) as i64));
         };
         w.as_pointer()
@@ -251,15 +267,17 @@ fn main_0() -> i32 {
         {
             let (__lhs, __arg0) = (
                 (*w.borrow()).0.as_pointer(),
-                (*narrow.borrow()).0.as_pointer(),
+                (*narrow.borrow()).0.as_pointer().bind_rvalue(),
             );
+            let __arg0 = __arg0.as_pointer();
             __lhs.write(((__arg0.read()) as i64));
         };
         {
             let (__lhs, __arg0) = (
                 (*w.borrow()).1.as_pointer(),
-                (*narrow.borrow()).1.as_pointer(),
+                (*narrow.borrow()).1.as_pointer().bind_rvalue(),
             );
+            let __arg0 = __arg0.as_pointer();
             __lhs.write(((__arg0.read()) as i64));
         };
         w.as_pointer()

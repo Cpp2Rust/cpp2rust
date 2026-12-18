@@ -114,6 +114,26 @@ impl<T: ByteRepr> FnPtrArg for crate::ParameterObject<T> {
     }
 }
 
+macro_rules! impl_fn_ptr_arg_reference {
+    ($($name:ident: $bound:path),*) => {$(
+        impl<T: $bound + 'static> FnPtrArg for crate::$name<T> {
+            fn to_repr(self) -> ArgRepr {
+                panic!("ub: calling through incompatible fn pointer type")
+            }
+            fn from_repr(_: ArgRepr) -> Self {
+                panic!("ub: calling through incompatible fn pointer type")
+            }
+        }
+    )*};
+}
+
+impl_fn_ptr_arg_reference!(
+    LvalueRef: crate::Cv,
+    RvalueRef: crate::Cv,
+    LvalueRefUnsafe: Sized,
+    RvalueRefUnsafe: Sized
+);
+
 impl FnPtrArg for AnyPtr {
     #[inline]
     fn to_repr(self) -> ArgRepr {

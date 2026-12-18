@@ -6,10 +6,14 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn operator_eq_0(x: Ptr<S>, y: Ptr<S>) -> bool {
+pub fn operator_eq_0(x: LvalueRef<Const<S>>, y: LvalueRef<Const<S>>) -> bool {
+    let x = x.as_pointer();
+    let y = y.as_pointer();
     return ({ x.with(|__s| __s.data_) } == { y.with(|__s| __s.data_) });
 }
-pub fn operator_lt_1(x: Ptr<S>, y: Ptr<S>) -> bool {
+pub fn operator_lt_1(x: LvalueRef<Const<S>>, y: LvalueRef<Const<S>>) -> bool {
+    let x = x.as_pointer();
+    let y = y.as_pointer();
     return ({ x.with(|__s| __s.data_) } < { y.with(|__s| __s.data_) });
 }
 #[derive(TypeTraits)]
@@ -30,8 +34,22 @@ impl S {
 }
 operators!(
     S,
-    is_equal = |__lhs, __rhs| { ({ operator_eq_0((__lhs).clone(), (__rhs).clone(),) }) },
-    is_less = |__lhs, __rhs| { ({ operator_lt_1((__lhs).clone(), (__rhs).clone(),) }) },
+    is_equal = |__lhs, __rhs| {
+        ({
+            operator_eq_0(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
+    is_less = |__lhs, __rhs| {
+        ({
+            operator_lt_1(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
 );
 pub fn main() {
     __cpp2rust_init_globals();
@@ -41,9 +59,30 @@ fn main_0() -> i32 {
     object!(a, S::constructor_1(1));
     object!(b, S::constructor_1(2));
     object!(c, S::constructor_1(1));
-    assert!(({ operator_eq_0(a.as_pointer(), c.as_pointer(),) }));
-    assert!(({ operator_lt_1(a.as_pointer(), b.as_pointer(),) }));
-    assert!((!({ operator_lt_1(b.as_pointer(), a.as_pointer(),) })));
+    assert!(
+        ({
+            operator_eq_0(
+                LvalueRef::bind(a.as_pointer()),
+                LvalueRef::bind(c.as_pointer()),
+            )
+        })
+    );
+    assert!(
+        ({
+            operator_lt_1(
+                LvalueRef::bind(a.as_pointer()),
+                LvalueRef::bind(b.as_pointer()),
+            )
+        })
+    );
+    assert!(
+        (!({
+            operator_lt_1(
+                LvalueRef::bind(b.as_pointer()),
+                LvalueRef::bind(a.as_pointer()),
+            )
+        }))
+    );
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

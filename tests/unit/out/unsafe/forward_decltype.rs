@@ -40,26 +40,38 @@ impl Tracked {
         (*o).v = 0;
     }
 }
-pub unsafe fn chosen_overload_0(_a0: *const Tracked) -> Overload {
+pub unsafe fn chosen_overload_0(_a0: LvalueRef<Const<Tracked>>) -> Overload {
+    let _a0 = (_a0.as_ptr() as *const Tracked);
     return Overload_kLvalueOverload;
 }
-pub unsafe fn chosen_overload_1(_a0: *mut Tracked) -> Overload {
+pub unsafe fn chosen_overload_1(_a0: RvalueRef<Tracked>) -> Overload {
+    let _a0 = (_a0.as_ptr() as *mut Tracked);
     return Overload_kRvalueOverload;
 }
-pub unsafe fn forward_by_decltype_2(x: *mut Tracked) -> Overload {
-    return chosen_overload_0(x);
+pub unsafe fn forward_by_decltype_2(x: LvalueRef<Tracked>) -> Overload {
+    let x = (x.as_ptr() as *mut Tracked);
+    return chosen_overload_0(LvalueRef::bind(x));
 }
-pub unsafe fn forward_by_decltype_3(x: *mut Tracked) -> Overload {
-    return chosen_overload_1(x);
+pub unsafe fn forward_by_decltype_3(x: RvalueRef<Tracked>) -> Overload {
+    let x = (x.as_ptr() as *mut Tracked);
+    return chosen_overload_1(RvalueRef::bind(x));
 }
-pub unsafe fn forward_abbreviated_4(x: *mut Tracked) -> Overload {
-    return chosen_overload_0(x);
+pub unsafe fn forward_abbreviated_4(x: LvalueRef<Tracked>) -> Overload {
+    let x = (x.as_ptr() as *mut Tracked);
+    return chosen_overload_0(LvalueRef::bind(x));
 }
-pub unsafe fn forward_abbreviated_5(x: *mut Tracked) -> Overload {
-    return chosen_overload_1(x);
+pub unsafe fn forward_abbreviated_5(x: RvalueRef<Tracked>) -> Overload {
+    let x = (x.as_ptr() as *mut Tracked);
+    return chosen_overload_1(RvalueRef::bind(x));
 }
-pub unsafe fn forward_abbreviated_pack_6(args_0: *mut Tracked, args_1: *mut Tracked) -> i32 {
-    return ((chosen_overload_0(args_0) as i32) + (chosen_overload_1(args_1) as i32));
+pub unsafe fn forward_abbreviated_pack_6(
+    args_0: LvalueRef<Tracked>,
+    args_1: RvalueRef<Tracked>,
+) -> i32 {
+    let args_0 = (args_0.as_ptr() as *mut Tracked);
+    let args_1 = (args_1.as_ptr() as *mut Tracked);
+    return ((chosen_overload_0(LvalueRef::bind(args_0)) as i32)
+        + (chosen_overload_1(RvalueRef::bind(args_1)) as i32));
 }
 pub fn main() {
     unsafe {
@@ -69,27 +81,33 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(a, Tracked::constructor_1(3));
-    assert!(((forward_by_decltype_2(&mut a,) as i32) == (Overload_kLvalueOverload as i32)));
+    assert!(
+        ((forward_by_decltype_2(LvalueRef::bind(&mut a),) as i32)
+            == (Overload_kLvalueOverload as i32))
+    );
     assert!(((a.v) == (3)));
     {
         temporary!(__tmp_0: Tracked = ZeroInitialization::zero_init());
         assert!(
             ((({
                 temporary!(__tmp_0, Tracked::constructor_1(&raw mut __tmp_0, 4));
-                forward_by_decltype_3(&mut __tmp_0)
+                forward_by_decltype_3(RvalueRef::bind(&mut __tmp_0))
             }) as i32)
                 == (Overload_kRvalueOverload as i32))
         )
     };
     object!(b, Tracked::constructor_1(5));
-    assert!(((forward_abbreviated_4(&mut b,) as i32) == (Overload_kLvalueOverload as i32)));
+    assert!(
+        ((forward_abbreviated_4(LvalueRef::bind(&mut b),) as i32)
+            == (Overload_kLvalueOverload as i32))
+    );
     assert!(((b.v) == (5)));
     {
         temporary!(__tmp_1: Tracked = ZeroInitialization::zero_init());
         assert!(
             ((({
                 temporary!(__tmp_1, Tracked::constructor_1(&raw mut __tmp_1, 6));
-                forward_abbreviated_5(&mut __tmp_1)
+                forward_abbreviated_5(RvalueRef::bind(&mut __tmp_1))
             }) as i32)
                 == (Overload_kRvalueOverload as i32))
         )
@@ -100,7 +118,7 @@ unsafe fn main_0() -> i32 {
         assert!(
             (({
                 temporary!(__tmp_2, Tracked::constructor_1(&raw mut __tmp_2, 8));
-                forward_abbreviated_pack_6(&mut c, &mut __tmp_2)
+                forward_abbreviated_pack_6(LvalueRef::bind(&mut c), RvalueRef::bind(&mut __tmp_2))
             }) == ((Overload_kLvalueOverload as i32) + (Overload_kRvalueOverload as i32)))
         )
     };

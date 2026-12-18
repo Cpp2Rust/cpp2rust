@@ -78,6 +78,7 @@ pub unsafe fn push_local_from_field_1(mut jpg: *mut JPEGData, mut cond: bool) {
                         .bind_parameter_object(),
                     |__dst, __src| {
                         let (__return, (__arg0,)) = (__dst, (__src,));
+                        let __arg0 = (__arg0.as_ptr() as *mut u8);
                         __return.write((*__arg0));
                     },
                 );
@@ -121,6 +122,7 @@ pub unsafe fn emplace_local_from_field_4(mut jpg: *mut JPEGData, mut cond: bool)
                             .bind_parameter_object(),
                         |__dst, __src| {
                             let (__return, (__arg0,)) = (__dst, (__src,));
+                            let __arg0 = (__arg0.as_ptr() as *mut u8);
                             __return.write((*__arg0));
                         },
                     );
@@ -131,7 +133,7 @@ pub unsafe fn emplace_local_from_field_4(mut jpg: *mut JPEGData, mut cond: bool)
                 (dest).bind_lvalue(),
                 (RvalueRef::<CxxVector<u8>>::bind(&raw mut __init),),
             );
-            Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
             &mut *__elem
         }
     };
@@ -143,7 +145,7 @@ pub unsafe fn nested_emplace_move_5(mut bw: *mut Writer) {
             ((*bw).output).bind_lvalue(),
             (RvalueRef::<Chunk>::bind(&raw mut __init),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
 }
@@ -194,7 +196,7 @@ pub unsafe fn emplace_ctor_args_7(mut pairs: *mut CxxVector<Pair>) {
             (pairs).bind_lvalue(),
             (RvalueRef::<Pair>::bind(&raw mut __init),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {
@@ -207,7 +209,7 @@ pub unsafe fn emplace_ctor_args_7(mut pairs: *mut CxxVector<Pair>) {
             (pairs).bind_lvalue(),
             (RvalueRef::<Pair>::bind(&raw mut __init),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {
@@ -220,7 +222,7 @@ pub unsafe fn emplace_ctor_args_7(mut pairs: *mut CxxVector<Pair>) {
             (pairs).bind_lvalue(),
             (RvalueRef::<Pair>::bind(&raw mut __init),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
 }
@@ -239,7 +241,7 @@ pub unsafe fn emplace_scalar_9(mut values: *mut CxxVector<i64>, mut x: i32) {
             (values).bind_lvalue(),
             (RvalueRef::<i64>::bind(&raw mut __init),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {
@@ -248,7 +250,7 @@ pub unsafe fn emplace_scalar_9(mut values: *mut CxxVector<i64>, mut x: i32) {
             (values).bind_lvalue(),
             (RvalueRef::<i64>::bind(&raw mut __init),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
 }
@@ -263,7 +265,7 @@ pub unsafe fn emplace_ref_through_ptr_10(mut pairs: *mut CxxVector<Pair>) {
             (pairs).bind_lvalue(),
             (RvalueRef::<Pair>::bind(&raw mut __init),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     (*p).second = 3;
@@ -277,19 +279,20 @@ pub unsafe fn emplace_ref_through_ptr_10(mut pairs: *mut CxxVector<Pair>) {
             (pairs).bind_lvalue(),
             (RvalueRef::<Pair>::bind(&raw mut __init),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     })
     .second += 1;
 }
-pub unsafe fn emplace_addr_11(values: *mut CxxVector<i32>) -> *mut i32 {
+pub unsafe fn emplace_addr_11(values: LvalueRef<CxxVector<i32>>) -> *mut i32 {
+    let values = (values.as_ptr() as *mut CxxVector<i32>);
     return ({
         let mut __init: i32 = 9;
         let __elem = CxxVector::emplace_back(
             (values).bind_lvalue(),
             (RvalueRef::<i32>::bind(&raw mut __init),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     });
 }
@@ -304,7 +307,7 @@ pub unsafe fn emplace_self_reads_12(
             (values).bind_lvalue(),
             (RvalueRef::<i64>::bind(&raw mut __init),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {
@@ -313,7 +316,7 @@ pub unsafe fn emplace_self_reads_12(
             (pairs).bind_lvalue(),
             (RvalueRef::<Pair>::bind(&raw mut __init),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     {
@@ -330,20 +333,21 @@ pub unsafe fn emplace_self_reads_12(
             (pairs).bind_lvalue(),
             (RvalueRef::<Pair>::bind(&raw mut __init),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
 }
-pub unsafe fn emplace_ref_self_read_13(values: *mut CxxVector<i64>) -> *mut i64 {
-    return {
+pub unsafe fn emplace_ref_self_read_13(values: LvalueRef<CxxVector<i64>>) -> LvalueRef<i64> {
+    let values = (values.as_ptr() as *mut CxxVector<i64>);
+    return LvalueRef::bind({
         let mut __init: i64 = (*CxxVector::front((values).bind_lvalue()));
         let __elem = CxxVector::emplace_back(
             (values).bind_lvalue(),
             (RvalueRef::<i64>::bind(&raw mut __init),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
-    };
+    });
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -382,6 +386,7 @@ pub unsafe fn emplace_from_element_14(mut v: *mut CxxVector<CxxVector<u8>>) {
                         (temporary!(__tmp_7 = p.offset((3) as isize))).bind_parameter_object(),
                         |__dst, __src| {
                             let (__return, (__arg0,)) = (__dst, (__src,));
+                            let __arg0 = (__arg0.as_ptr() as *mut u8);
                             __return.write((*__arg0));
                         },
                     );
@@ -392,7 +397,7 @@ pub unsafe fn emplace_from_element_14(mut v: *mut CxxVector<CxxVector<u8>>) {
                 (v).bind_lvalue(),
                 (RvalueRef::<CxxVector<u8>>::bind(&raw mut __init),),
             );
-            Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
             &mut *__elem
         }
     };
@@ -416,7 +421,7 @@ pub unsafe fn emplace_plain_15(mut v: *mut CxxVector<Plain>) {
             (v).bind_lvalue(),
             (RvalueRef::<Plain>::bind(&raw mut __init),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
 }
@@ -450,7 +455,7 @@ pub unsafe fn emplace_counted_17(mut v: *mut CxxVector<Counted>) {
             (v).bind_lvalue(),
             (RvalueRef::<Counted>::bind(&raw mut __init),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
 }
@@ -474,6 +479,7 @@ pub unsafe fn emplace_from_sibling_18(mut s: *mut Bytes) {
                         (temporary!(__tmp_9 = p.offset((3) as isize))).bind_parameter_object(),
                         |__dst, __src| {
                             let (__return, (__arg0,)) = (__dst, (__src,));
+                            let __arg0 = (__arg0.as_ptr() as *mut u8);
                             __return.write((*__arg0));
                         },
                     );
@@ -484,15 +490,16 @@ pub unsafe fn emplace_from_sibling_18(mut s: *mut Bytes) {
                 (v).bind_lvalue(),
                 (RvalueRef::<CxxVector<u8>>::bind(&raw mut __init),),
             );
-            Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+            Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
             &mut *__elem
         }
     };
 }
 pub unsafe fn push_addresses_19(
     mut dest: *mut CxxVector<*mut Chunk>,
-    chunks: *mut CxxVector<Chunk>,
+    chunks: LvalueRef<CxxVector<Chunk>>,
 ) {
+    let chunks = (chunks.as_ptr() as *mut CxxVector<Chunk>);
     {
         object!(__begin1, (RandomAccessIterator<Chunk>), |__begin1| {
             (__begin1).write(CxxVector::begin((chunks).bind_lvalue()))
@@ -624,7 +631,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut queue: Vec<Pair> = Vec::new();
     let _dtor_queue = std::mem::DropGuard::new(&raw mut queue, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     emplace_deque_8((&mut queue as *mut Vec<Pair>));
     assert!((((((queue)[0]).first) == (6)) && ((((queue)[0]).second) == (14))));
@@ -658,7 +665,7 @@ unsafe fn main_0() -> i32 {
             (&mut ints).bind_lvalue(),
             (RvalueRef::<i32>::bind(&raw mut __init),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     let r: *mut i32 = {
@@ -667,11 +674,11 @@ unsafe fn main_0() -> i32 {
             (&mut ints).bind_lvalue(),
             (RvalueRef::<i32>::bind(&raw mut __init),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     (*r) = 5;
-    let mut q: *mut i32 = emplace_addr_11(&mut ints);
+    let mut q: *mut i32 = emplace_addr_11(LvalueRef::bind(&mut ints));
     (*q) += 1;
     assert!(
         ((((CxxVector::size((&mut ints).bind_lvalue_const())) == (3_usize))
@@ -680,7 +687,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut ints_queue: Vec<i32> = Vec::new();
     let _dtor_ints_queue = std::mem::DropGuard::new(&raw mut ints_queue, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     (*(ints_queue).push_mut(2)) += 3;
     assert!((((ints_queue)[0]) == (5)));
@@ -718,14 +725,15 @@ unsafe fn main_0() -> i32 {
             (&mut self_pairs).bind_lvalue(),
             (RvalueRef::<Pair>::bind(&raw mut __init),),
         );
-        Destructible::destroy(BindTo::bind_lvalue(&raw mut __init));
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     emplace_self_reads_12(
         (&mut self_values as *mut CxxVector<i64>),
         (&mut self_pairs as *mut CxxVector<Pair>),
     );
-    (*emplace_ref_self_read_13(&mut self_values)) += 1_i64;
+    (*((emplace_ref_self_read_13(LvalueRef::bind(&mut self_values))).as_ptr() as *mut i64)) +=
+        1_i64;
     assert!(
         ((((CxxVector::size((&mut self_values).bind_lvalue_const())) == (3_usize))
             && ((*CxxVector::element((&mut self_values).bind_lvalue(), (1_usize))) == (1_i64)))
@@ -805,7 +813,10 @@ unsafe fn main_0() -> i32 {
     object!(pointers, (CxxVector<*mut Chunk>), |pointers| {
         DefaultConstructible::default_constructor((pointers))
     });
-    push_addresses_19((&mut pointers as *mut CxxVector<*mut Chunk>), &mut chunks);
+    push_addresses_19(
+        (&mut pointers as *mut CxxVector<*mut Chunk>),
+        LvalueRef::bind(&mut chunks),
+    );
     assert!(
         ((((CxxVector::size((&mut pointers).bind_lvalue_const())) == (3_usize))
             && ((*CxxVector::element((&mut pointers).bind_lvalue(), (0_usize)))

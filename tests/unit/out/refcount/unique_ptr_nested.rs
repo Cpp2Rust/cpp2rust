@@ -43,7 +43,7 @@ fn main_0() -> i32 {
             inner: Some(Rc::new(RefCell::new(Inner { x: 10, y: 20 }))),
         })))));
     let _dtor_o = std::mem::DropGuard::new(o.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     {
         field!(
@@ -60,11 +60,11 @@ fn main_0() -> i32 {
             .with(|__s| __s.y));
     let a: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(100)))));
     let _dtor_a = std::mem::DropGuard::new(a.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     let b: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(0)))));
     let _dtor_b = std::mem::DropGuard::new(b.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     ({ (*b.borrow()).as_pointer() }).write((({ (*a.borrow()).as_pointer() }).read()));
     assert!(((sum + (({ (*b.borrow()).as_pointer() }).read())) == 135));

@@ -6,7 +6,8 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-pub fn read_0(value: Ptr<i32>) -> i32 {
+pub fn read_0(value: LvalueRef<Const<i32>>) -> i32 {
+    let value = value.as_pointer();
     return (value.read());
 }
 thread_local!(
@@ -14,7 +15,7 @@ thread_local!(
         temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            read_0(
+            read_0(LvalueRef::bind(
                 ({
                     temporary!(__tmp_0 = Rc::new(RefCell::new(0)));
                     temporary!(__tmp_1 = Rc::new(RefCell::new(0)));
@@ -27,7 +28,7 @@ thread_local!(
                         (__tmp_1.as_pointer())
                     }
                 }),
-            )
+            ))
         })
     }));
 );
@@ -93,7 +94,7 @@ thread_local!(
         ({
             let __rhs = ({
                 temporary!(__tmp_6 = Rc::new(RefCell::new(5)));
-                read_0(__tmp_6.as_pointer())
+                read_0(LvalueRef::bind(__tmp_6.as_pointer()))
             });
             {
                 let __rhs = __rhs;
@@ -114,7 +115,8 @@ pub struct Item {
 pub fn read_array_7(value: Ptr<i32>) -> i32 {
     return (elem!(value, 0).read());
 }
-pub fn read_record_8(value: Ptr<Item>) -> i32 {
+pub fn read_record_8(value: LvalueRef<Const<Item>>) -> i32 {
+    let value = value.as_pointer();
     return value.with(|__s| __s.value);
 }
 thread_local!(
@@ -160,7 +162,7 @@ thread_local!(
                     },
                 }))
             );
-            read_record_8(__tmp_10.as_pointer())
+            read_record_8(LvalueRef::bind(__tmp_10.as_pointer()))
         }))
     }));
 );
@@ -283,7 +285,7 @@ thread_local!(
                     .read()),
                 }))
             );
-            read_record_8(__tmp_20.as_pointer())
+            read_record_8(LvalueRef::bind(__tmp_20.as_pointer()))
         }))
     }));
 );

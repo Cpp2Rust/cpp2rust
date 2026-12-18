@@ -159,19 +159,19 @@ inline constexpr RecordTrait kCopyAssignable{
     "copy_assign",
     "CopyAssignable",
     {"fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> "
-     "Ptr<Self>",
+     "LvalueRef<Self>",
      "this.clone()"},
     {"unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) "
-     "-> *mut Self",
+     "-> LvalueRef<Self>",
      "this"}};
 inline constexpr RecordTrait kMoveAssignable{
     "move_assign",
     "MoveAssignable",
     {"fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> "
-     "Ptr<Self>",
+     "LvalueRef<Self>",
      "this.clone()"},
     {"unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> "
-     "*mut Self",
+     "LvalueRef<Self>",
      "this"}};
 inline constexpr RecordTrait kSwappable{
     "swap",
@@ -200,8 +200,6 @@ const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method);
 const RecordTrait *GetMethodTrait(const clang::FunctionDecl *decl);
 
 bool IsConstructibleFromConstructor(const clang::FunctionDecl *decl);
-
-const clang::ParmVarDecl *GetCopyOrMoveSource(const clang::FunctionDecl *decl);
 
 enum class OperatorForm { kBinary, kUnary, kArrow, kSubscript };
 
@@ -504,8 +502,6 @@ bool IsReferenceToObject(clang::QualType type);
 // Whether the constructors of type implement Constructor, as do those with
 // parameters of type, or of references or pointers to it.
 bool ImplementsConstructor(clang::QualType type);
-
-bool UsesPointerMarker(clang::QualType type);
 
 std::optional<std::string> GetInitMethod(const clang::FunctionDecl *decl);
 

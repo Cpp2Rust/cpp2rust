@@ -80,6 +80,7 @@ unsafe fn main_0() -> i32 {
             ))
             .bind_rvalue(),
         )
+        .as_ptr()
     };
     assert!(
         ((((*Indirection::indirection((&mut r).bind_lvalue_const()).as_ptr()) == (9))

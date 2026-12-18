@@ -14,7 +14,8 @@ pub struct p4_reference_const_cast_Pair {
     #[offset(0)]
     pub x: i32,
 }
-pub fn take_0(r: Ptr<i32>) {
+pub fn take_0(r: RvalueRef<i32>) {
+    let r = r.as_pointer();
     r.write(8);
 }
 pub fn test_1() {
@@ -22,7 +23,7 @@ pub fn test_1() {
     let cr: Ptr<i32> = v.as_pointer();
     cr.write(2);
     assert!(({ ((*v.borrow()) == 2) }));
-    ({ take_0((cr).clone()) });
+    ({ take_0(RvalueRef::bind((cr).clone())) });
     assert!(({ ((*v.borrow()) == 8) }));
     let pair: Value<p4_reference_const_cast_Pair> =
         Rc::new(RefCell::new(p4_reference_const_cast_Pair { x: 1 }));

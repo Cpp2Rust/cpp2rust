@@ -16,7 +16,8 @@ pub struct StackArray {
     #[array_len(3)]
     pub arr: Box<[Ptr<i32>]>,
 }
-pub fn IncrementAll_0(s: Ptr<StackArray>) {
+pub fn IncrementAll_0(s: LvalueRef<StackArray>) {
+    let s = s.as_pointer();
     {
         let mut i: i32 = 0;
         'loop_: while (i < 3) {
@@ -38,7 +39,7 @@ fn main_0() -> i32 {
     let s: Value<StackArray> = Rc::new(RefCell::new(StackArray {
         arr: Box::<[_]>::from([(x.as_pointer()), (x.as_pointer()), (x.as_pointer())]),
     }));
-    ({ IncrementAll_0(s.as_pointer()) });
+    ({ IncrementAll_0(LvalueRef::bind(s.as_pointer())) });
     assert!(({ ((*x.borrow()) == 3) }));
     return 0;
 }

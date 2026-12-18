@@ -43,19 +43,20 @@ fn main_0() -> i32 {
         {
             let calls: Ptr<i32> = calls.as_pointer();
         },
-        |self_: Ptr<FnPtr<Generic>>, mut n: i32| -> i32 {
+        |self_: LvalueRef<FnPtr<Generic>>, mut n: i32| -> i32 {
+            let self_ = self_.as_pointer();
             calls.with_mut(|__v| __v.postfix_inc());
             if (n <= 2) {
                 return 1;
             }
             return (({
                 (*self_.upgrade().deref())
-                    .spec::<fn(Ptr<FnPtr<Generic>>, i32) -> i32>(0)
-                    .call((self_).clone(), (n - 1))
+                    .spec::<fn(LvalueRef<FnPtr<Generic>>, i32) -> i32>(0)
+                    .call(LvalueRef::bind((self_).clone()), (n - 1))
             }) + ({
                 (*self_.upgrade().deref())
-                    .spec::<fn(Ptr<FnPtr<Generic>>, i32) -> i32>(0)
-                    .call((self_).clone(), (n - 2))
+                    .spec::<fn(LvalueRef<FnPtr<Generic>>, i32) -> i32>(0)
+                    .call(LvalueRef::bind((self_).clone()), (n - 2))
             }));
         }
     )));
@@ -63,8 +64,8 @@ fn main_0() -> i32 {
         ({
             (({
                 (*fib.borrow())
-                    .spec::<fn(Ptr<FnPtr<Generic>>, i32) -> i32>(0)
-                    .call(fib.as_pointer(), 6)
+                    .spec::<fn(LvalueRef<FnPtr<Generic>>, i32) -> i32>(0)
+                    .call(LvalueRef::bind(fib.as_pointer()), 6)
             }) == 8)
         })
     );
@@ -75,22 +76,23 @@ fn main_0() -> i32 {
         {
             let depth: Ptr<i32> = depth.as_pointer();
         },
-        |self_: Ptr<FnPtr<Generic>>, mut n: i32| {
+        |self_: LvalueRef<Const<FnPtr<Generic>>>, mut n: i32| {
+            let self_ = self_.as_pointer();
             if (n == 0) {
                 return;
             }
             depth.with_mut(|__v| __v.postfix_inc());
             ({
                 (*self_.upgrade().deref())
-                    .spec::<fn(Ptr<FnPtr<Generic>>, i32)>(0)
-                    .call((self_).clone(), (n - 1))
+                    .spec::<fn(LvalueRef<Const<FnPtr<Generic>>>, i32)>(0)
+                    .call(LvalueRef::bind((self_).clone()), (n - 1))
             });
         }
     )));
     ({
         (*count_down.borrow())
-            .spec::<fn(Ptr<FnPtr<Generic>>, i32)>(0)
-            .call(count_down.as_pointer(), 4)
+            .spec::<fn(LvalueRef<Const<FnPtr<Generic>>>, i32)>(0)
+            .call(LvalueRef::bind(count_down.as_pointer()), 4)
     });
     assert!(({ ((*depth.borrow()) == 4) }));
     return 0;

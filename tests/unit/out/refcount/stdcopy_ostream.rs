@@ -17,7 +17,7 @@ fn main_0() -> i32 {
         __bytes
     }));
     let _dtor_str = std::mem::DropGuard::new(str.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     let file: Value<Box<[i8]>> = Rc::new(RefCell::new(i8::array_from_literal(
         b"test_stdcopy_ostream\xc3\xa9.txt\0",
@@ -29,7 +29,7 @@ fn main_0() -> i32 {
                 .expect("Failed to open file"),
         ));
         let _dtor_ofs = std::mem::DropGuard::new(ofs.clone(), |__p| {
-            Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
         });
         {
             temporary!(__tmp_1: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -44,7 +44,7 @@ fn main_0() -> i32 {
                     (__tmp_3.as_pointer())
                         .write(RandomAccessIterator::Vec((str.decay()).to_last()))
                 ),
-                { (ofs.as_pointer()) },
+                { (ofs.as_pointer()).bind_lvalue().as_pointer() },
             ) {
                 (__tmp_0, __tmp_2, mut __tmp_4) => {
                     let __it = ((__tmp_0).clone()).bind_parameter_object();

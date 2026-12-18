@@ -108,7 +108,7 @@ pub fn test_7() {
             RefCell::new(p1_1_condition_variable_visible_in_else_ConvertsToBool { value: 0 }),
         );
         let _dtor_condition = std::mem::DropGuard::new(condition.clone(), |__p| {
-            Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
         });
         if ({
             p1_1_condition_variable_visible_in_else_ConvertsToBool::to_bool(LvalueRef::bind(
@@ -130,7 +130,7 @@ pub fn test_7() {
             RefCell::new(p1_1_condition_variable_visible_in_else_ConvertsToBool { value: 6 }),
         );
         let _dtor_condition = std::mem::DropGuard::new(condition.clone(), |__p| {
-            Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
         });
         if ({
             p1_1_condition_variable_visible_in_else_ConvertsToBool::to_bool(LvalueRef::bind(

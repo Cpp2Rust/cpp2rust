@@ -35,7 +35,7 @@ unsafe fn main_0() -> i32 {
         __v
     }));
     let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     assert!(((a).is_some()));
     let mut p: *mut Point = match (&mut a as *mut Option<Box<dyn std::any::Any>>)
@@ -82,7 +82,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut b: Option<Box<dyn std::any::Any>> = Some(Box::new(7));
     let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     assert!(
         ((*match (&mut b as *mut Option<Box<dyn std::any::Any>>)

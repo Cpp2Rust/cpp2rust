@@ -47,47 +47,52 @@ pub fn test_2() {
     assert!(((number.read()) == 7));
     assert!(((temporary.read()) == 9));
 }
-pub fn which_3(_a0: Ptr<i32>) -> i32 {
+pub fn which_3(_a0: LvalueRef<i32>) -> i32 {
+    let _a0 = _a0.as_pointer();
     return 1;
 }
-pub fn which_4(_a0: Ptr<i32>) -> i32 {
+pub fn which_4(_a0: LvalueRef<Const<i32>>) -> i32 {
+    let _a0 = _a0.as_pointer();
     return 2;
 }
-pub fn which_5(_a0: Ptr<i32>) -> i32 {
+pub fn which_5(_a0: RvalueRef<i32>) -> i32 {
+    let _a0 = _a0.as_pointer();
     return 3;
 }
 pub fn test_6() {
     let x: Value<i32> = Rc::new(RefCell::new(0));
     let y: Value<i32> = Rc::new(RefCell::new(0));
-    assert!((({ which_3(x.as_pointer(),) }) == 1));
-    assert!((({ which_4(y.as_pointer(),) }) == 2));
+    assert!((({ which_3(LvalueRef::bind(x.as_pointer()),) }) == 1));
+    assert!((({ which_4(LvalueRef::bind(y.as_pointer()),) }) == 2));
     {
         temporary!(__tmp_4: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
                 temporary!(__tmp_4 = Rc::new(RefCell::new(5)));
-                which_5(__tmp_4.as_pointer())
+                which_5(RvalueRef::bind(__tmp_4.as_pointer()))
             }) == 3)
         )
     };
-    assert!((({ which_5(x.as_pointer(),) }) == 3));
+    assert!((({ which_5(RvalueRef::bind(x.as_pointer()),) }) == 3));
 }
-pub fn which_7(_a0: Ptr<i32>) -> i32 {
+pub fn which_7(_a0: LvalueRef<Const<i32>>) -> i32 {
+    let _a0 = _a0.as_pointer();
     return 1;
 }
-pub fn which_8(_a0: Ptr<i32>) -> i32 {
+pub fn which_8(_a0: RvalueRef<i32>) -> i32 {
+    let _a0 = _a0.as_pointer();
     return 2;
 }
 pub fn test_9() {
     let x: Value<i32> = Rc::new(RefCell::new(0));
-    assert!((({ which_7(x.as_pointer(),) }) == 1));
-    assert!((({ which_8(x.as_pointer(),) }) == 2));
+    assert!((({ which_7(LvalueRef::bind(x.as_pointer()),) }) == 1));
+    assert!((({ which_8(RvalueRef::bind(x.as_pointer()),) }) == 2));
     {
         temporary!(__tmp_5: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
                 temporary!(__tmp_5 = Rc::new(RefCell::new(3)));
-                which_8(__tmp_5.as_pointer())
+                which_8(RvalueRef::bind(__tmp_5.as_pointer()))
             }) == 2)
         )
     };

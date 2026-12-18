@@ -17,7 +17,7 @@ fn main_0() -> i32 {
         __bytes
     }));
     let _dtor_arr = std::mem::DropGuard::new(arr.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     (*arr.borrow_mut())[1_usize] = ('b' as i8);
     let mut p: Ptr<i8> = (arr.decay()).offset((1) as isize);
@@ -36,7 +36,7 @@ fn main_0() -> i32 {
         __bytes
     }));
     let _dtor_copy = std::mem::DropGuard::new(copy.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     assert!(
         ({

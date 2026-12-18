@@ -135,7 +135,8 @@ pub struct p6_2_zero_initialized_class_Outer {
 }
 pub static mut static_outer_13: std::cell::LazyCell<p6_2_zero_initialized_class_Outer> =
     std::cell::LazyCell::new(|| unsafe { <p6_2_zero_initialized_class_Outer>::default() });
-pub unsafe fn check_14(outer: *const p6_2_zero_initialized_class_Outer) {
+pub unsafe fn check_14(outer: LvalueRef<Const<p6_2_zero_initialized_class_Outer>>) {
+    let outer = (outer.as_ptr() as *const p6_2_zero_initialized_class_Outer);
     assert!((((*outer).letter as i32) == (('\0' as libc::c_char) as i32)));
     assert!((((*outer).inner.number) == (0)));
     assert!((((*outer).inner.real) == (0_f64)));
@@ -162,14 +163,16 @@ pub unsafe fn check_14(outer: *const p6_2_zero_initialized_class_Outer) {
     }
 }
 pub unsafe fn test_15() {
-    check_14(&(*std::cell::LazyCell::force_mut(&mut *&raw mut static_outer_13)));
+    check_14(LvalueRef::bind(
+        &(*std::cell::LazyCell::force_mut(&mut *&raw mut static_outer_13)),
+    ));
     let mut value_outer: p6_2_zero_initialized_class_Outer =
         <p6_2_zero_initialized_class_Outer>::default();
-    check_14(&value_outer);
+    check_14(LvalueRef::bind(&value_outer));
     let mut heap_outer: *mut p6_2_zero_initialized_class_Outer =
         (Box::leak(Box::new(<p6_2_zero_initialized_class_Outer>::default()))
             as *mut p6_2_zero_initialized_class_Outer);
-    check_14(&(*heap_outer));
+    check_14(LvalueRef::bind(&(*heap_outer)));
     {
         let __p = heap_outer;
         if !__p.is_null() {

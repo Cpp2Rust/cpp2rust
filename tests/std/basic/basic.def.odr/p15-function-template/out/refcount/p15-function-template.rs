@@ -105,7 +105,9 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(BindTo::bind_lvalue(t_5.with(Value::clone).as_pointer()))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(
+                t_5.with(Value::clone).as_pointer(),
+            ))
         });
         __static
     };
@@ -122,7 +124,9 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(BindTo::bind_lvalue(t_8.with(Value::clone).as_pointer()))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(
+                t_8.with(Value::clone).as_pointer(),
+            ))
         });
         __static
     };
@@ -139,7 +143,9 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(BindTo::bind_lvalue(t_11.with(Value::clone).as_pointer()))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(
+                t_11.with(Value::clone).as_pointer(),
+            ))
         });
         __static
     };
@@ -152,7 +158,7 @@ thread_local!(
         let __static: Value<AssertsDtorCountAtExit> =
             Rc::new(RefCell::new(AssertsDtorCountAtExit { expected: 4 }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(BindTo::bind_lvalue(
+            Destructible::destroy(ReferenceBinding::bind_lvalue(
                 check_13.with(Value::clone).as_pointer(),
             ))
         });
@@ -194,7 +200,9 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(BindTo::bind_lvalue(t_19.with(Value::clone).as_pointer()))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(
+                t_19.with(Value::clone).as_pointer(),
+            ))
         });
         __static
     };

@@ -51,7 +51,8 @@ pub fn bump_ptr_7(mut p: Ptr<i32>) {
 pub fn bump_decayed_8(a: Ptr<i32>) {
     ({ bump_ptr_7((a).clone()) });
 }
-pub fn fill_and_sum_9(a: Ptr<i32>, mut v: i32, out: Ptr<i32>) {
+pub fn fill_and_sum_9(a: Ptr<i32>, mut v: i32, out: LvalueRef<i32>) {
+    let out = out.as_pointer();
     ({ fill_3((a).clone(), v) });
     let __rhs = ({ sum_twice_4((a).clone()) });
     out.write(__rhs);
@@ -116,7 +117,7 @@ fn main_0() -> i32 {
     assert!((({ sum_2(arr.decay(),) }) == 21));
     assert!((({ sum_twice_4(arr.decay(),) }) == 42));
     let out: Value<i32> = Rc::new(RefCell::new(0));
-    ({ fill_and_sum_9(arr.decay(), 2, out.as_pointer()) });
+    ({ fill_and_sum_9(arr.decay(), 2, LvalueRef::bind(out.as_pointer())) });
     assert!(({ ((*out.borrow()) == 12) }));
     assert!(({ ((*arr.borrow())[(0) as usize] == 2) }));
     let lit: Ptr<i8> = Ptr::<i8>::from_string_literal(b"beta");

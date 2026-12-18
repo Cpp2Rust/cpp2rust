@@ -42,16 +42,20 @@ impl Tracked {
         (*o).v = 0;
     }
 }
-pub unsafe fn chosen_overload_0(_a0: *const Tracked) -> Overload {
+pub unsafe fn chosen_overload_0(_a0: LvalueRef<Const<Tracked>>) -> Overload {
+    let _a0 = (_a0.as_ptr() as *const Tracked);
     return Overload_kLvalueOverload;
 }
-pub unsafe fn chosen_overload_1(_a0: *mut Tracked) -> Overload {
+pub unsafe fn chosen_overload_1(_a0: RvalueRef<Tracked>) -> Overload {
+    let _a0 = (_a0.as_ptr() as *mut Tracked);
     return Overload_kRvalueOverload;
 }
-pub unsafe fn chosen_overload_2(_a0: *const i32) -> Overload {
+pub unsafe fn chosen_overload_2(_a0: LvalueRef<Const<i32>>) -> Overload {
+    let _a0 = (_a0.as_ptr() as *const i32);
     return Overload_kIntLvalueOverload;
 }
-pub unsafe fn chosen_overload_3(_a0: *mut i32) -> Overload {
+pub unsafe fn chosen_overload_3(_a0: RvalueRef<i32>) -> Overload {
+    let _a0 = (_a0.as_ptr() as *mut i32);
     return Overload_kIntRvalueOverload;
 }
 pub unsafe fn forward_pack_4() -> i32 {
@@ -59,30 +63,36 @@ pub unsafe fn forward_pack_4() -> i32 {
     ();
     return digits;
 }
-pub unsafe fn forward_pack_5(args: *mut Tracked) -> i32 {
+pub unsafe fn forward_pack_5(args: LvalueRef<Tracked>) -> i32 {
+    let args = (args.as_ptr() as *mut Tracked);
     let mut digits: i32 = 0;
-    digits = (((digits) * (10)) + (chosen_overload_0(args) as i32));
+    digits = (((digits) * (10)) + (chosen_overload_0(LvalueRef::bind(args)) as i32));
     return digits;
 }
-pub unsafe fn forward_pack_6(args: *mut Tracked) -> i32 {
+pub unsafe fn forward_pack_6(args: RvalueRef<Tracked>) -> i32 {
+    let args = (args.as_ptr() as *mut Tracked);
     let mut digits: i32 = 0;
-    digits = (((digits) * (10)) + (chosen_overload_1(args) as i32));
+    digits = (((digits) * (10)) + (chosen_overload_1(RvalueRef::bind(args)) as i32));
     return digits;
 }
 pub unsafe fn forward_pack_7(
-    args_0: *mut Tracked,
-    args_1: *mut Tracked,
-    args_2: *mut i32,
-    args_3: *mut i32,
+    args_0: LvalueRef<Tracked>,
+    args_1: RvalueRef<Tracked>,
+    args_2: LvalueRef<i32>,
+    args_3: RvalueRef<i32>,
 ) -> i32 {
+    let args_0 = (args_0.as_ptr() as *mut Tracked);
+    let args_1 = (args_1.as_ptr() as *mut Tracked);
+    let args_2 = (args_2.as_ptr() as *mut i32);
+    let args_3 = (args_3.as_ptr() as *mut i32);
     let mut digits: i32 = 0;
     {
-        digits = (((digits) * (10)) + (chosen_overload_0(args_0) as i32));
+        digits = (((digits) * (10)) + (chosen_overload_0(LvalueRef::bind(args_0)) as i32));
         {
-            digits = (((digits) * (10)) + (chosen_overload_1(args_1) as i32));
+            digits = (((digits) * (10)) + (chosen_overload_1(RvalueRef::bind(args_1)) as i32));
             {
-                digits = (((digits) * (10)) + (chosen_overload_2(args_2) as i32));
-                digits = (((digits) * (10)) + (chosen_overload_3(args_3) as i32))
+                digits = (((digits) * (10)) + (chosen_overload_2(LvalueRef::bind(args_2)) as i32));
+                digits = (((digits) * (10)) + (chosen_overload_3(RvalueRef::bind(args_3)) as i32))
             }
         }
     };
@@ -108,9 +118,11 @@ pub struct Pair {
 impl Pair {}
 pub unsafe fn forward_pack_into_ctor_8(
     __return: *mut Pair,
-    args_0: *mut Tracked,
-    args_1: *mut Tracked,
+    args_0: LvalueRef<Tracked>,
+    args_1: RvalueRef<Tracked>,
 ) {
+    let args_0 = (args_0.as_ptr() as *mut Tracked);
+    let args_1 = (args_1.as_ptr() as *mut Tracked);
     Pair::constructor_1_1(__return, LvalueRef::bind(args_0), RvalueRef::bind(args_1));
     return;
 }
@@ -123,14 +135,14 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     assert!(((forward_pack_4()) == (0)));
     object!(a, Tracked::constructor_1(1));
-    assert!(((forward_pack_5(&mut a,)) == (Overload_kLvalueOverload as i32)));
+    assert!(((forward_pack_5(LvalueRef::bind(&mut a),)) == (Overload_kLvalueOverload as i32)));
     assert!(((a.v) == (1)));
     {
         temporary!(__tmp_0: Tracked = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(__tmp_0, Tracked::constructor_1(&raw mut __tmp_0, 2));
-                forward_pack_6(&mut __tmp_0)
+                forward_pack_6(RvalueRef::bind(&mut __tmp_0))
             }) == (Overload_kRvalueOverload as i32))
         )
     };
@@ -142,7 +154,12 @@ unsafe fn main_0() -> i32 {
             (({
                 temporary!(__tmp_1, Tracked::constructor_1(&raw mut __tmp_1, 4));
                 temporary!(__tmp_2 = 5);
-                forward_pack_7(&mut a, &mut __tmp_1, &mut i, &mut __tmp_2)
+                forward_pack_7(
+                    LvalueRef::bind(&mut a),
+                    RvalueRef::bind(&mut __tmp_1),
+                    LvalueRef::bind(&mut i),
+                    RvalueRef::bind(&mut __tmp_2),
+                )
             }) == (1234))
         )
     };
@@ -153,7 +170,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_3: Tracked = ZeroInitialization::zero_init());
         ({
             temporary!(__tmp_3, Tracked::constructor_1(&raw mut __tmp_3, 7));
-            forward_pack_into_ctor_8(p, &mut lhs, &mut __tmp_3)
+            forward_pack_into_ctor_8(p, LvalueRef::bind(&mut lhs), RvalueRef::bind(&mut __tmp_3))
         })
     });
     assert!(((p.a.v) == (6)));

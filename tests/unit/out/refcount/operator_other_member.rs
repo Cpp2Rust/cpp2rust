@@ -37,8 +37,9 @@ impl S {
         let this = this.as_pointer();
         return ((this.with(|__s| __s.v) + a) + b);
     }
-    pub fn operator_comma(this: LvalueRef<Const<Self>>, o: Ptr<S>) -> S {
+    pub fn operator_comma(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> S {
         let this = this.as_pointer();
+        let o = o.as_pointer();
         return S {
             v: ({ (this.with(|__s| __s.v) * 10) } + { o.with(|__s| __s.v) }),
         };
@@ -85,7 +86,12 @@ operators!(
         })
     },
     comma = |__lhs, __rhs| -> S {
-        ({ S::operator_comma(LvalueRef::bind((__lhs).clone()), (__rhs).clone()) })
+        ({
+            S::operator_comma(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
     },
 );
 pub fn main() {
@@ -99,7 +105,15 @@ fn main_0() -> i32 {
     assert!((({ S::operator_call_2(LvalueRef::bind(s.as_pointer()), 1,) }) == 4));
     assert!((({ S::operator_call_3(LvalueRef::bind(s.as_pointer()), 1, 2,) }) == 6));
     assert!(
-        ({ ({ S::operator_comma(LvalueRef::bind(s.as_pointer()), t.as_pointer(),) }).v } == 34)
+        ({
+            ({
+                S::operator_comma(
+                    LvalueRef::bind(s.as_pointer()),
+                    LvalueRef::bind(t.as_pointer()),
+                )
+            })
+            .v
+        } == 34)
     );
     let mut i: i32 = ({ S::to_i32(LvalueRef::bind(s.as_pointer())) });
     assert!((i == 3));

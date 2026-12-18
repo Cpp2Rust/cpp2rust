@@ -57,7 +57,7 @@ unsafe fn main_0() -> i32 {
                 / ::std::mem::size_of::<Element>())
                 .rev()
             {
-                Destructible::destroy(BindTo::bind_lvalue(__p.add(__i)));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__p.add(__i)));
             }
             ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
                 __p,

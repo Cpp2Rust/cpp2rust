@@ -33,12 +33,14 @@ impl Access_S_ {
         let this = this.as_pointer();
         return (p.with(|__s| __s.base) + 1);
     }
-    pub fn ref_3(this: LvalueRef<Self>, r: Ptr<S>) -> i32 {
+    pub fn ref_3(this: LvalueRef<Self>, r: LvalueRef<S>) -> i32 {
         let this = this.as_pointer();
+        let r = r.as_pointer();
         return (r.with(|__s| __s.base) + 2);
     }
-    pub fn ref_4(this: LvalueRef<Self>, r: Ptr<S>) -> i32 {
+    pub fn ref_4(this: LvalueRef<Self>, r: LvalueRef<Const<S>>) -> i32 {
         let this = this.as_pointer();
+        let r = r.as_pointer();
         return (r.with(|__s| __s.base) + 3);
     }
 }
@@ -59,12 +61,14 @@ impl S {
         let this = this.as_pointer();
         return ((this.with(|__s| __s.base) + (x as i32)) + 1);
     }
-    pub fn take_6(this: LvalueRef<Const<Self>>, x: Ptr<i32>) -> i32 {
+    pub fn take_6(this: LvalueRef<Const<Self>>, x: LvalueRef<i32>) -> i32 {
         let this = this.as_pointer();
+        let x = x.as_pointer();
         return (({ this.with(|__s| __s.base) } + { (x.read()) }) + 1);
     }
-    pub fn take_7(this: LvalueRef<Const<Self>>, x: Ptr<i32>) -> i32 {
+    pub fn take_7(this: LvalueRef<Const<Self>>, x: RvalueRef<i32>) -> i32 {
         let this = this.as_pointer();
+        let x = x.as_pointer();
         return (({ this.with(|__s| __s.base) } + { (x.read()) }) + 2);
     }
     pub fn pick_8(
@@ -101,12 +105,13 @@ impl S {
     }
     pub fn combine_13(
         this: LvalueRef<Const<Self>>,
-        p: Ptr<(Value<i32>, Value<i64>)>,
+        p: LvalueRef<Const<(Value<i32>, Value<i64>)>>,
         mut f: FnPtr<fn(i32) -> i32>,
         mut q: Ptr<i32>,
         mut n: u64,
     ) -> i32 {
         let this = this.as_pointer();
+        let p = p.as_pointer();
         return ({
             ({
                 ({ this.with(|__s| __s.base) } + { ((*(*p.upgrade().deref()).1.borrow()) as i32) })
@@ -115,12 +120,13 @@ impl S {
     }
     pub fn combine_14(
         this: LvalueRef<Const<Self>>,
-        p: Ptr<(Value<i32>, Value<i32>)>,
+        p: LvalueRef<Const<(Value<i32>, Value<i32>)>>,
         mut f: FnPtr<fn(Ptr<i32>, i32)>,
         mut q: Ptr<i32>,
         mut n: u64,
     ) -> i32 {
         let this = this.as_pointer();
+        let p = p.as_pointer();
         ({ f.call((q).clone(), (n as i32)) });
         return ({ ({ this.with(|__s| __s.base) } + { (*(*p.upgrade().deref()).0.borrow()) }) }
             + { (q.read()) });
@@ -173,13 +179,23 @@ fn main_0() -> i32 {
     assert!((({ S::plain_4(LvalueRef::bind(s.as_pointer()), 1,) }) == 101));
     assert!((({ S::plain_5(LvalueRef::bind(s.as_pointer()), 1_i64,) }) == 102));
     let y: Value<i32> = Rc::new(RefCell::new(1));
-    assert!((({ S::take_6(LvalueRef::bind(s.as_pointer()), y.as_pointer(),) }) == 102));
+    assert!(
+        (({
+            S::take_6(
+                LvalueRef::bind(s.as_pointer()),
+                LvalueRef::bind(y.as_pointer()),
+            )
+        }) == 102)
+    );
     {
         temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
                 temporary!(__tmp_0 = Rc::new(RefCell::new(5)));
-                S::take_7(LvalueRef::bind(s.as_pointer()), __tmp_0.as_pointer())
+                S::take_7(
+                    LvalueRef::bind(s.as_pointer()),
+                    RvalueRef::bind(__tmp_0.as_pointer()),
+                )
             }) == 107)
         )
     };
@@ -257,7 +273,7 @@ fn main_0() -> i32 {
                 );
                 S::combine_13(
                     LvalueRef::bind(s.as_pointer()),
-                    __tmp_3.as_pointer(),
+                    LvalueRef::bind(__tmp_3.as_pointer()),
                     FnPtr::<fn(i32) -> i32>::new(twice_2),
                     (c.as_pointer()),
                     4_u64,
@@ -278,7 +294,7 @@ fn main_0() -> i32 {
                 );
                 S::combine_14(
                     LvalueRef::bind(s.as_pointer()),
-                    __tmp_4.as_pointer(),
+                    LvalueRef::bind(__tmp_4.as_pointer()),
                     FnPtr::<fn(Ptr<i32>, i32)>::new(add_1),
                     (z.as_pointer()),
                     5_u64,
@@ -292,8 +308,22 @@ fn main_0() -> i32 {
     let cr: Ptr<S> = s.as_pointer();
     assert!((({ Access_S_::get_1(LvalueRef::bind(a.as_pointer()), (s.as_pointer()),) }) == 100));
     assert!((({ Access_S_::get_2(LvalueRef::bind(a.as_pointer()), (cs).clone(),) }) == 101));
-    assert!((({ Access_S_::ref_3(LvalueRef::bind(a.as_pointer()), s.as_pointer(),) }) == 102));
-    assert!((({ Access_S_::ref_4(LvalueRef::bind(a.as_pointer()), (cr).clone(),) }) == 103));
+    assert!(
+        (({
+            Access_S_::ref_3(
+                LvalueRef::bind(a.as_pointer()),
+                LvalueRef::bind(s.as_pointer()),
+            )
+        }) == 102)
+    );
+    assert!(
+        (({
+            Access_S_::ref_4(
+                LvalueRef::bind(a.as_pointer()),
+                LvalueRef::bind((cr).clone()),
+            )
+        }) == 103)
+    );
     let mut b: Box_ = Box_ { v: 4 };
     assert!((b.v == 4));
     return 0;

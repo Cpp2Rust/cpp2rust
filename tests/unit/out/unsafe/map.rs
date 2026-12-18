@@ -10,10 +10,12 @@ use std::rc::Rc;
 pub unsafe fn foo_0(mut x: u32) {
     x = (x).wrapping_add(1_u32);
 }
-pub unsafe fn bar_1(x: *mut u32) {
+pub unsafe fn bar_1(x: LvalueRef<u32>) {
+    let x = (x.as_ptr() as *mut u32);
     (*x) = (*x).wrapping_add(1_u32);
 }
-pub unsafe fn inc_2(x: *mut i32) {
+pub unsafe fn inc_2(x: LvalueRef<i32>) {
+    let x = (x.as_ptr() as *mut i32);
     (*x).postfix_inc();
 }
 #[repr(C)]
@@ -49,7 +51,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut m: Map<i16, (i16, u32)> = Map::new();
     let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     (*(m).subscript_move((&mut (0_i16)), || 0_u32)) = 1_u32;
     (*(m).subscript_move((&mut (1_i16)), || 0_u32)) = 2_u32;
@@ -66,7 +68,9 @@ unsafe fn main_0() -> i32 {
     assert!(((*(m).subscript_move((&mut (2_i16)), || 0_u32)) == (3_u32)));
     foo_0((*(m).subscript_move((&mut (0_i16)), || 0_u32)));
     assert!(((*(m).subscript_move((&mut (0_i16)), || 0_u32)) == (1_u32)));
-    bar_1(&mut (*(m).subscript_move((&mut (2_i16)), || 0_u32)));
+    bar_1(LvalueRef::bind(
+        &mut (*(m).subscript_move((&mut (2_i16)), || 0_u32)),
+    ));
     assert!(((*(m).subscript_move((&mut (2_i16)), || 0_u32)) == (4_u32)));
     (*(m).subscript_move((&mut (0_i16)), || 0_u32)) = (*(m)
         .subscript_move((&mut (0_i16)), || 0_u32))
@@ -283,6 +287,7 @@ unsafe fn main_0() -> i32 {
             ))
             .bind_rvalue(),
         )
+        .as_ptr()
     };
     {
         temporary!(__tmp_16: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
@@ -307,7 +312,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut other_map: Map<(i32, i64), ((i32, i64), f64)> = Map::new();
     let _dtor_other_map = std::mem::DropGuard::new(&raw mut other_map, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     assert!((((other_map).len()) == (0_usize)));
     let mut key0: (i32, i64) = ((1), (1 as i64));
@@ -325,7 +330,7 @@ unsafe fn main_0() -> i32 {
     assert!((((*(m).get(&(k as i16)).expect("out of range!")).1) == (4_u32)));
     let mut m2: Map<i32, (i32, bool)> = Map::new();
     let _dtor_m2 = std::mem::DropGuard::new(&raw mut m2, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     assert!((((m2).len()) == (0_usize)));
     object!(indexes, (CxxVector<i32>), |indexes| {
@@ -401,7 +406,7 @@ unsafe fn main_0() -> i32 {
     }
     let mut m3: Map<i32, (i32, i32)> = Map::new();
     let _dtor_m3 = std::mem::DropGuard::new(&raw mut m3, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     let mut inserted: (BidirectionalIterator<(i32, i32)>, bool) = (m3).emplace(((1), (2)));
     assert!((((inserted).1) as bool));
@@ -421,13 +426,19 @@ unsafe fn main_0() -> i32 {
             match ((temporary!(__tmp_20 = ((4), (5))) as *mut (i32, i32)),) {
                 (__tmp_19,) => {
                     {
-                        let (__return, (__arg0,)) =
-                            (&raw mut (*(&raw mut __v)).0, (&raw mut (*__tmp_19).0,));
+                        let (__return, (__arg0,)) = (
+                            &raw mut (*(&raw mut __v)).0,
+                            ((&mut (*__tmp_19).0).bind_rvalue(),),
+                        );
+                        let __arg0 = (__arg0.as_ptr() as *mut i32);
                         __return.write((*__arg0));
                     };
                     {
-                        let (__return, (__arg0,)) =
-                            (&raw mut (*(&raw mut __v)).1, (&raw mut (*__tmp_19).1,));
+                        let (__return, (__arg0,)) = (
+                            &raw mut (*(&raw mut __v)).1,
+                            ((&mut (*__tmp_19).1).bind_rvalue(),),
+                        );
+                        let __arg0 = (__arg0.as_ptr() as *mut i32);
                         __return.write((*__arg0));
                     };
                 }
@@ -478,7 +489,7 @@ unsafe fn main_0() -> i32 {
     assert!((((m3).len()) == (4_usize)));
     let mut points: Map<i32, (i32, Point)> = Map::new();
     let _dtor_points = std::mem::DropGuard::new(&raw mut points, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     let mut point_new: (BidirectionalIterator<(i32, Point)>, bool) = {
         temporary!(__tmp_28: i32 = ZeroInitialization::zero_init());
@@ -536,7 +547,7 @@ unsafe fn main_0() -> i32 {
     let mut pk2: i32 = 0;
     let mut ptr_counts: Map<*mut i32, (*mut i32, i32)> = Map::new();
     let _dtor_ptr_counts = std::mem::DropGuard::new(&raw mut ptr_counts, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     let mut ptr_key: *mut i32 = (&mut pk1 as *mut i32);
     (*(ptr_counts).subscript(&(ptr_key), || 0_i32)) = 1;
@@ -553,7 +564,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut t: Map<i64, (i64, i32)> = Map::new();
         let _dtor_t = std::mem::DropGuard::new(&raw mut t, |__p| unsafe {
-            Destructible::destroy(BindTo::bind_lvalue(__p))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
         });
         (*(t).subscript_move((&mut (1_i64)), || 0_i32)) = 5;
         (*(t).subscript_move((&mut (2_i64)), || 0_i32)) += 3;
@@ -562,7 +573,9 @@ unsafe fn main_0() -> i32 {
         (*r) = 6;
         let mut p: *mut i32 = (&mut (*(t).subscript_move((&mut (2_i64)), || 0_i32)) as *mut i32);
         (*p) = 4;
-        inc_2(&mut (*(t).subscript_move((&mut (3_i64)), || 0_i32)));
+        inc_2(LvalueRef::bind(
+            &mut (*(t).subscript_move((&mut (3_i64)), || 0_i32)),
+        ));
         Swappable::swap(
             (&mut (*(t).subscript_move((&mut (1_i64)), || 0_i32))).bind_lvalue(),
             (&mut (*(t).subscript_move((&mut (2_i64)), || 0_i32))).bind_lvalue(),

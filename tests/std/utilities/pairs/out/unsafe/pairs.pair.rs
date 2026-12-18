@@ -13,7 +13,7 @@ pub unsafe fn test_0() {
         (2),
     );
     let _dtor_source = std::mem::DropGuard::new(&raw mut source, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     object!(target, ((Option<Box<i32>>, i32)), |target| {
         MoveConstructible::move_constructor(
@@ -38,11 +38,11 @@ pub unsafe fn test_0() {
 pub unsafe fn test_1() {
     let mut owner: Option<Box<i32>> = Some(Box::from_raw((Box::leak(Box::new(3)) as *mut i32)));
     let _dtor_owner = std::mem::DropGuard::new(&raw mut owner, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     let mut moved: (Option<Box<i32>>, i32) = ((cpp_move!(&mut owner)), (1));
     let _dtor_moved = std::mem::DropGuard::new(&raw mut moved, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     assert!(
         (((owner)
@@ -66,12 +66,12 @@ pub unsafe fn test_1() {
     )
     .to_vec();
     let _dtor_text = std::mem::DropGuard::new(&raw mut text, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     let mut moved_text: (Vec<libc::c_char>, i32) =
         ((std::mem::replace(&mut *&mut text, vec![0])), (2));
     let _dtor_moved_text = std::mem::DropGuard::new(&raw mut moved_text, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     assert!(
         (((moved_text).0) == {
@@ -91,7 +91,7 @@ pub unsafe fn test_1() {
     ));
     let mut copied: (CxxVector<i32>, i32) = (((values).clone()), (3));
     let _dtor_copied = std::mem::DropGuard::new(&raw mut copied, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     assert!(((CxxVector::size((&values).bind_lvalue_const())) == (2_usize)));
     assert!(
@@ -112,18 +112,26 @@ pub unsafe fn test_2() {
         (Some(Box::from_raw((Box::leak(Box::new(81)) as *mut i32)))),
     );
     let _dtor_source = std::mem::DropGuard::new(&raw mut source, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     let mut original: *mut i32 = ((source).1)
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
     object!(converted, ((i64, Option<Box<i32>>)), |converted| {
         {
-            let (__return, (__arg0,)) = (&raw mut (*(converted)).0, (&raw mut (source).0,));
+            let (__return, (__arg0,)) = (
+                &raw mut (*(converted)).0,
+                ((&mut (source).0).bind_rvalue(),),
+            );
+            let __arg0 = (__arg0.as_ptr() as *mut i32);
             __return.write(((*__arg0) as i64));
         };
         {
-            let (__return, (__arg0,)) = (&raw mut (*(converted)).1, (&raw mut (source).1,));
+            let (__return, (__arg0,)) = (
+                &raw mut (*(converted)).1,
+                ((&mut (source).1).bind_rvalue(),),
+            );
+            let __arg0 = (__arg0.as_ptr() as *mut Option<Box<i32>>);
             __return.write((*__arg0).take());
         };
     });
@@ -153,22 +161,24 @@ pub unsafe fn test_3() {
         (Some(Box::from_raw((Box::leak(Box::new(9)) as *mut i32)))),
     );
     let _dtor_source = std::mem::DropGuard::new(&raw mut source, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     let mut original: *mut i32 = ((source).1)
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
     let mut target: (i64, Option<Box<i32>>) = (0_i64, None);
     let _dtor_target = std::mem::DropGuard::new(&raw mut target, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     {
         {
-            let (__lhs, __arg0) = (&raw mut (target).0, &raw mut (source).0);
+            let (__lhs, __arg0) = (&raw mut (target).0, (&mut (source).0).bind_rvalue());
+            let __arg0 = (__arg0.as_ptr() as *mut i32);
             (*__lhs) = ((*__arg0) as i64);
         };
         {
-            let (__lhs, __arg0) = (&raw mut (target).1, &raw mut (source).1);
+            let (__lhs, __arg0) = (&raw mut (target).1, (&mut (source).1).bind_rvalue());
+            let __arg0 = (__arg0.as_ptr() as *mut Option<Box<i32>>);
             {
                 (*__lhs) = (*__arg0).take();
             };

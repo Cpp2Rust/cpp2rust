@@ -16,9 +16,18 @@ pub struct S {
 }
 operators!(
     S,
-    comma = |__lhs, __rhs| -> S { ({ operator_comma_0((__lhs).clone(), (__rhs).clone(),) }) },
+    comma = |__lhs, __rhs| -> S {
+        ({
+            operator_comma_0(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
 );
-pub fn operator_comma_0(a: Ptr<S>, b: Ptr<S>) -> S {
+pub fn operator_comma_0(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> S {
+    let a = a.as_pointer();
+    let b = b.as_pointer();
     return S {
         v: ({ (a.with(|__s| __s.v) * 10) } + { b.with(|__s| __s.v) }),
     };
@@ -36,7 +45,17 @@ pub fn main() {
 fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(S { v: 3 }));
     let t: Value<S> = Rc::new(RefCell::new(S { v: 4 }));
-    assert!(({ ({ operator_comma_0(s.as_pointer(), t.as_pointer(),) }).v } == 34));
+    assert!(
+        ({
+            ({
+                operator_comma_0(
+                    LvalueRef::bind(s.as_pointer()),
+                    LvalueRef::bind(t.as_pointer()),
+                )
+            })
+            .v
+        } == 34)
+    );
     {
         temporary!(__tmp_0: Value<S > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
@@ -44,10 +63,18 @@ fn main_0() -> i32 {
                 ({
                     temporary!(
                         __tmp_0 = Rc::new(RefCell::new(
-                            ({ operator_comma_0(s.as_pointer(), t.as_pointer(),) })
+                            ({
+                                operator_comma_0(
+                                    LvalueRef::bind(s.as_pointer()),
+                                    LvalueRef::bind(t.as_pointer()),
+                                )
+                            })
                         ))
                     );
-                    operator_comma_0(__tmp_0.as_pointer(), s.as_pointer())
+                    operator_comma_0(
+                        LvalueRef::bind(__tmp_0.as_pointer()),
+                        LvalueRef::bind(s.as_pointer()),
+                    )
                 })
                 .v
             } == 343)

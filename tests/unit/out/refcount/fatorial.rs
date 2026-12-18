@@ -12,7 +12,8 @@ pub fn fatorial_0(mut n: i32) -> i32 {
     }
     return (n * ({ fatorial_0((n - 1)) }));
 }
-pub fn fatorial_by_ref_1(n: Ptr<i32>) {
+pub fn fatorial_by_ref_1(n: LvalueRef<i32>) {
+    let n = n.as_pointer();
     if ((n.read()) == 1) {
         {
             n.with_mut(|__v| *__v = *__v * 1)
@@ -20,7 +21,7 @@ pub fn fatorial_by_ref_1(n: Ptr<i32>) {
         return;
     }
     let n_1: Value<i32> = Rc::new(RefCell::new(((n.read()) - 1)));
-    ({ fatorial_by_ref_1(n_1.as_pointer()) });
+    ({ fatorial_by_ref_1(LvalueRef::bind(n_1.as_pointer())) });
     {
         let __rhs = { (*n_1.borrow()) };
         n.with_mut(|__v| *__v = *__v * __rhs)
@@ -48,7 +49,7 @@ fn main_0() -> i32 {
     let n1: Value<i32> = Rc::new(RefCell::new(2));
     ({ fatorial_by_ptr_2((n1.as_pointer())) });
     let n: Value<i32> = Rc::new(RefCell::new(((*n1.borrow()) + 1)));
-    ({ fatorial_by_ref_1(n.as_pointer()) });
+    ({ fatorial_by_ref_1(LvalueRef::bind(n.as_pointer())) });
     assert!((({ fatorial_0({ (*n.borrow()) },) }) == 720));
     return 0;
 }

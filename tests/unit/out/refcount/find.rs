@@ -15,15 +15,22 @@ pub struct P {
     pub x: i32,
 }
 impl P {
-    pub fn operator_eq(this: LvalueRef<Const<Self>>, o: Ptr<P>) -> bool {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<P>>) -> bool {
         let this = this.as_pointer();
+        let o = o.as_pointer();
         return ({ this.with(|__s| __s.x) } == { o.with(|__s| __s.x) });
     }
 }
 operators!(
     P,
-    is_equal =
-        |__lhs, __rhs| { ({ P::operator_eq(LvalueRef::bind((__lhs).clone()), (__rhs).clone(),) }) },
+    is_equal = |__lhs, __rhs| {
+        ({
+            P::operator_eq(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
+    },
 );
 pub fn main() {
     __cpp2rust_init_globals();
@@ -100,7 +107,7 @@ fn main_0() -> i32 {
     };
     let m: Value<Map<i32, (Value<i32>, Value<f64>)>> = Rc::new(RefCell::new(Map::new()));
     let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     {
         temporary!(__tmp_6: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));

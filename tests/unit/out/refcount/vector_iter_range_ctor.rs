@@ -143,6 +143,7 @@ fn main_0() -> i32 {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     __return.write((__arg0.read()));
                 },
             );
@@ -169,6 +170,7 @@ fn main_0() -> i32 {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     __return.write(((__arg0.read()) as u64));
                 },
             );
@@ -195,6 +197,7 @@ fn main_0() -> i32 {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     __return.write(((__arg0.read()) as i32));
                 },
             );
@@ -222,6 +225,7 @@ fn main_0() -> i32 {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     __return.write((__arg0.read()));
                 },
             );
@@ -257,6 +261,7 @@ fn main_0() -> i32 {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     __return.write((__arg0.read()));
                 },
             );
@@ -270,7 +275,7 @@ fn main_0() -> i32 {
     );
     let m: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     {
         temporary!(__tmp_11: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -320,19 +325,28 @@ fn main_0() -> i32 {
                 .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     {
                         {
                             let (__return, (__arg0,)) = (
                                 (__return.clone()).with(|__p| __p.0.as_pointer()),
-                                ((*__arg0.upgrade().deref()).0.as_pointer(),),
+                                ((*__arg0.upgrade().deref())
+                                    .0
+                                    .as_pointer()
+                                    .bind_lvalue_const(),),
                             );
+                            let __arg0 = __arg0.as_pointer();
                             __return.write((__arg0.read()));
                         };
                         {
                             let (__return, (__arg0,)) = (
                                 (__return.clone()).with(|__p| __p.1.as_pointer()),
-                                ((*__arg0.upgrade().deref()).1.as_pointer(),),
+                                ((*__arg0.upgrade().deref())
+                                    .1
+                                    .as_pointer()
+                                    .bind_lvalue_const(),),
                             );
+                            let __arg0 = __arg0.as_pointer();
                             __return.write((__arg0.read()));
                         };
                     };
@@ -422,19 +436,28 @@ fn main_0() -> i32 {
                 .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     {
                         {
                             let (__return, (__arg0,)) = (
                                 (__return.clone()).with(|__p| __p.0.as_pointer()),
-                                ((*__arg0.upgrade().deref()).0.as_pointer(),),
+                                ((*__arg0.upgrade().deref())
+                                    .0
+                                    .as_pointer()
+                                    .bind_lvalue_const(),),
                             );
+                            let __arg0 = __arg0.as_pointer();
                             __return.write((__arg0.read()));
                         };
                         {
                             let (__return, (__arg0,)) = (
                                 (__return.clone()).with(|__p| __p.1.as_pointer()),
-                                ((*__arg0.upgrade().deref()).1.as_pointer(),),
+                                ((*__arg0.upgrade().deref())
+                                    .1
+                                    .as_pointer()
+                                    .bind_lvalue_const(),),
                             );
+                            let __arg0 = __arg0.as_pointer();
                             __return.write((__arg0.read()));
                         };
                     };
@@ -482,6 +505,7 @@ fn main_0() -> i32 {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     Degrees::constructor_1(__return.clone(), (__arg0.read()));
                 },
             );
@@ -512,6 +536,7 @@ fn main_0() -> i32 {
                 .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     __return.write(({ Reading::to_i64(LvalueRef::bind((__arg0).clone())) }));
                 },
             );
@@ -543,6 +568,7 @@ fn main_0() -> i32 {
                 .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     Observer::constructor_1(__return.clone(), LvalueRef::bind((__arg0).clone()));
                 },
             );
@@ -573,6 +599,7 @@ fn main_0() -> i32 {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     Observer::constructor_2(__return.clone(), LvalueRef::bind((__arg0).clone()));
                 },
             );
@@ -612,6 +639,7 @@ fn main_0() -> i32 {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     Observer::constructor_1(__return.clone(), LvalueRef::bind((__arg0).clone()));
                 },
             ));
@@ -648,6 +676,7 @@ fn main_0() -> i32 {
                 .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     Entry::constructor_1(__return.clone(), LvalueRef::bind((__arg0).clone()));
                 },
             );
@@ -692,6 +721,7 @@ fn main_0() -> i32 {
                 .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 = __arg0.as_pointer();
                     Entry::constructor_2(__return.clone(), LvalueRef::bind((__arg0).clone()));
                 },
             );

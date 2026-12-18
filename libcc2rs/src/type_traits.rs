@@ -95,7 +95,7 @@ macro_rules! scalar_types {
             [] f64,
             [T: ?Sized] *const T,
             [T: ?Sized] *mut T,
-            [T] crate::Ptr<T>,
+            [T: crate::ByteRepr] crate::Ptr<T>,
             [T: crate::fn_ptr::FnSig] crate::FnPtr<T>,
         );
     };

@@ -39,9 +39,10 @@ pub fn Neg_2(mut z1: Complex) -> Complex {
 }
 pub fn fft_3(
     __return: Ptr<Option<Value<Box<[Complex]>>>>,
-    a: Ptr<Option<Value<Box<[Complex]>>>>,
+    a: LvalueRef<Option<Value<Box<[Complex]>>>>,
     mut N: i32,
 ) {
+    let a = a.as_pointer();
     let y: Value<Option<Value<Box<[Complex]>>>> =
         Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
             (0..(N as usize))
@@ -49,7 +50,7 @@ pub fn fft_3(
                 .collect::<Box<[_]>>(),
         )))));
     let _dtor_y = std::mem::DropGuard::new(y.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     if (N == 1) {
         ({ (*y.borrow()).decay().offset((0_usize)) }).write(Complex {
@@ -66,7 +67,7 @@ pub fn fft_3(
                 .collect::<Box<[_]>>(),
         )))));
     let _dtor_w = std::mem::DropGuard::new(w.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     {
         let mut i: i32 = 0;
@@ -90,7 +91,7 @@ pub fn fft_3(
                 .collect::<Box<[_]>>(),
         )))));
     let _dtor_A0 = std::mem::DropGuard::new(A0.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     let A1: Value<Option<Value<Box<[Complex]>>>> =
         Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
@@ -99,7 +100,7 @@ pub fn fft_3(
                 .collect::<Box<[_]>>(),
         )))));
     let _dtor_A1 = std::mem::DropGuard::new(A1.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     {
         let mut i: i32 = 0;
@@ -130,10 +131,10 @@ pub fn fft_3(
         }
     }
     object!(y0, (Option<Value<Box<[Complex]>>>), |y0| ({
-        fft_3(y0.clone(), A0.as_pointer(), (N / 2))
+        fft_3(y0.clone(), LvalueRef::bind(A0.as_pointer()), (N / 2))
     }));
     object!(y1, (Option<Value<Box<[Complex]>>>), |y1| ({
-        fft_3(y1.clone(), A1.as_pointer(), (N / 2))
+        fft_3(y1.clone(), LvalueRef::bind(A1.as_pointer()), (N / 2))
     }));
     {
         let mut k: i32 = 0;
@@ -220,7 +221,7 @@ fn main_0() -> i32 {
                 .collect::<Box<[_]>>(),
         )))));
     let _dtor_a = std::mem::DropGuard::new(a.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     {
         let mut i: i32 = 0;
@@ -235,19 +236,19 @@ fn main_0() -> i32 {
         }
     }
     object!(b, (Option<Value<Box<[Complex]>>>), |b| ({
-        fft_3(b.clone(), a.as_pointer(), N)
+        fft_3(b.clone(), LvalueRef::bind(a.as_pointer()), N)
     }));
     let reals: Value<Option<Value<Box<[i32]>>>> = Rc::new(RefCell::new(Some(Rc::new(
         RefCell::new((0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>()),
     ))));
     let _dtor_reals = std::mem::DropGuard::new(reals.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     let imgs: Value<Option<Value<Box<[i32]>>>> = Rc::new(RefCell::new(Some(Rc::new(
         RefCell::new((0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>()),
     ))));
     let _dtor_imgs = std::mem::DropGuard::new(imgs.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     {
         let mut i: i32 = 0;

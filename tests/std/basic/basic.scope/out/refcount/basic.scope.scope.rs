@@ -281,9 +281,12 @@ pub struct p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjec
 }
 impl p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload {
     pub fn pick_1(
-        self_: Ptr<p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload>,
+        self_: LvalueRef<
+            p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload,
+        >,
         mut amount: i32,
     ) -> i32 {
+        let self_ = self_.as_pointer();
         (*explicit_calls_13.with(Value::clone).borrow_mut()).prefix_inc();
         return ({ self_.with(|__s| __s.base) } + { amount });
     }
@@ -314,7 +317,7 @@ pub fn test_15() {
     assert!(
         (({
             p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload::pick_1(
-                object.as_pointer(),
+                LvalueRef::bind(object.as_pointer()),
                 1,
             )
         }) == 11)

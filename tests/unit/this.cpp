@@ -1,3 +1,5 @@
+// translation-fail: refcount
+// Depends on Ptr<Const> being spelled in the converter
 #include <cassert>
 
 struct S;

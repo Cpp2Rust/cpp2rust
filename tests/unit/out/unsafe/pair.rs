@@ -25,11 +25,15 @@ unsafe fn main_0() -> i32 {
         match ((temporary!(__tmp_1 = ((5), (6))) as *mut (i32, i32)),) {
             (__tmp_0,) => {
                 {
-                    let (__return, (__arg0,)) = (&raw mut (*(p3)).0, (&raw mut (*__tmp_0).0,));
+                    let (__return, (__arg0,)) =
+                        (&raw mut (*(p3)).0, ((&mut (*__tmp_0).0).bind_rvalue(),));
+                    let __arg0 = (__arg0.as_ptr() as *mut i32);
                     __return.write(((*__arg0) as f64));
                 };
                 {
-                    let (__return, (__arg0,)) = (&raw mut (*(p3)).1, (&raw mut (*__tmp_0).1,));
+                    let (__return, (__arg0,)) =
+                        (&raw mut (*(p3)).1, ((&mut (*__tmp_0).1).bind_rvalue(),));
+                    let __arg0 = (__arg0.as_ptr() as *mut i32);
                     __return.write((*__arg0));
                 };
             }
@@ -54,11 +58,15 @@ unsafe fn main_0() -> i32 {
         ) {
             (__tmp_2, __tmp_3) => {
                 {
-                    let (__lhs, __arg0) = (&raw mut (*__tmp_2).0, &raw mut (*__tmp_3).0);
+                    let (__lhs, __arg0) =
+                        (&raw mut (*__tmp_2).0, (&mut (*__tmp_3).0).bind_rvalue());
+                    let __arg0 = (__arg0.as_ptr() as *mut *const i32);
                     (*__lhs) = (*__arg0);
                 };
                 {
-                    let (__lhs, __arg0) = (&raw mut (*__tmp_2).1, &raw mut (*__tmp_3).1);
+                    let (__lhs, __arg0) =
+                        (&raw mut (*__tmp_2).1, (&mut (*__tmp_3).1).bind_rvalue());
+                    let __arg0 = (__arg0.as_ptr() as *mut u32);
                     (*__lhs) = ((*__arg0) as u64);
                 };
             }
@@ -109,11 +117,13 @@ unsafe fn main_0() -> i32 {
     let mut pw: *mut i64 = (&mut (w).0 as *mut i64);
     {
         {
-            let (__lhs, __arg0) = (&raw mut (w).0, &raw const (narrow).0);
+            let (__lhs, __arg0) = (&raw mut (w).0, (&(narrow).0).bind_lvalue_const());
+            let __arg0 = (__arg0.as_ptr() as *const i32);
             (*__lhs) = ((*__arg0) as i64);
         };
         {
-            let (__lhs, __arg0) = (&raw mut (w).1, &raw const (narrow).1);
+            let (__lhs, __arg0) = (&raw mut (w).1, (&(narrow).1).bind_lvalue_const());
+            let __arg0 = (__arg0.as_ptr() as *const i32);
             (*__lhs) = ((*__arg0) as i64);
         };
     };
@@ -121,11 +131,13 @@ unsafe fn main_0() -> i32 {
     let mut m: (i32, i32) = ((5), (6));
     {
         {
-            let (__lhs, __arg0) = (&raw mut (w).0, &raw mut (m).0);
+            let (__lhs, __arg0) = (&raw mut (w).0, (&mut (m).0).bind_rvalue());
+            let __arg0 = (__arg0.as_ptr() as *mut i32);
             (*__lhs) = ((*__arg0) as i64);
         };
         {
-            let (__lhs, __arg0) = (&raw mut (w).1, &raw mut (m).1);
+            let (__lhs, __arg0) = (&raw mut (w).1, (&mut (m).1).bind_rvalue());
+            let __arg0 = (__arg0.as_ptr() as *mut i32);
             (*__lhs) = ((*__arg0) as i64);
         };
     };
@@ -146,11 +158,13 @@ unsafe fn main_0() -> i32 {
     assert!(((((d).0) == (8)) && (((d).1) == (4))));
     (*{
         {
-            let (__lhs, __arg0) = (&raw mut (w).0, &raw const (narrow).0);
+            let (__lhs, __arg0) = (&raw mut (w).0, (&(narrow).0).bind_lvalue_const());
+            let __arg0 = (__arg0.as_ptr() as *const i32);
             (*__lhs) = ((*__arg0) as i64);
         };
         {
-            let (__lhs, __arg0) = (&raw mut (w).1, &raw const (narrow).1);
+            let (__lhs, __arg0) = (&raw mut (w).1, (&(narrow).1).bind_lvalue_const());
+            let __arg0 = (__arg0.as_ptr() as *const i32);
             (*__lhs) = ((*__arg0) as i64);
         };
         &mut (w)
@@ -159,11 +173,13 @@ unsafe fn main_0() -> i32 {
     assert!(((((w).0) == (3_i64)) && (((w).1) == (9_i64))));
     (*{
         {
-            let (__lhs, __arg0) = (&raw mut (w).0, &raw mut (narrow).0);
+            let (__lhs, __arg0) = (&raw mut (w).0, (&mut (narrow).0).bind_rvalue());
+            let __arg0 = (__arg0.as_ptr() as *mut i32);
             (*__lhs) = ((*__arg0) as i64);
         };
         {
-            let (__lhs, __arg0) = (&raw mut (w).1, &raw mut (narrow).1);
+            let (__lhs, __arg0) = (&raw mut (w).1, (&mut (narrow).1).bind_rvalue());
+            let __arg0 = (__arg0.as_ptr() as *mut i32);
             (*__lhs) = ((*__arg0) as i64);
         };
         &mut (w)

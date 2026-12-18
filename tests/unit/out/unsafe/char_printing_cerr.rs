@@ -31,7 +31,7 @@ unsafe fn main_0() -> i32 {
     )
     .to_vec();
     let _dtor_str = std::mem::DropGuard::new(&raw mut str, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     write!((*libcc2rs::cerr_unsafe()), "{:} a", i,);
     (*libcc2rs::cerr_unsafe()).write_all(

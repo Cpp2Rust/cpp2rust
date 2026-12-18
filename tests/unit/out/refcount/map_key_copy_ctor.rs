@@ -38,15 +38,21 @@ impl Key {
         field!(this, k).write(o.with(|__s| __s.k));
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn operator_lt(this: LvalueRef<Const<Self>>, o: Ptr<Key>) -> bool {
+    pub fn operator_lt(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Key>>) -> bool {
         let this = this.as_pointer();
+        let o = o.as_pointer();
         return ({ this.with(|__s| __s.k) } < { o.with(|__s| __s.k) });
     }
 }
 operators!(
     Key,
     is_less = |__lhs, __rhs| {
-        ({ Key::operator_lt(LvalueRef::bind((__lhs).clone()), (__rhs).clone()) })
+        ({
+            Key::operator_lt(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
     },
 );
 pub fn make_key_3(__return: Ptr<Key>, mut k: i32) {
@@ -62,7 +68,7 @@ fn main_0() -> i32 {
     let mut ok: bool = true;
     let m: Value<Map<Key, (Value<Key>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     object!(a, Key::constructor_1(1));
     object!(b, Key::constructor_1(2));

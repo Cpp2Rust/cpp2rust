@@ -12,11 +12,12 @@ pub fn bump_0(mut calls: Ptr<i32>, mut delta: i32) -> i32 {
     };
     return (calls.read());
 }
-pub fn pick_1(a: Ptr<Box<[i32]>>, mut calls: Ptr<i32>) -> Ptr<Box<[i32]>> {
+pub fn pick_1(a: LvalueRef<Box<[i32]>>, mut calls: Ptr<i32>) -> LvalueRef<Box<[i32]>> {
+    let a = a.as_pointer();
     calls.with_mut(|__v| {
         __v.prefix_inc();
     });
-    return (a).clone();
+    return LvalueRef::bind((a).clone());
 }
 thread_local!(
     pub static global_calls_2: Value<i32> = Rc::new(RefCell::new(0));
@@ -29,13 +30,13 @@ thread_local!(
             _,
         >(|_| 0_i32))));
 );
-pub fn global_pick_4() -> Ptr<Box<[i32]>> {
+pub fn global_pick_4() -> LvalueRef<Box<[i32]>> {
     (*global_calls_2.with(Value::clone).borrow_mut()).prefix_inc();
-    return global_array_3.with(|v| v.as_pointer());
+    return LvalueRef::bind(global_array_3.with(|v| v.as_pointer()));
 }
 thread_local!(
     pub static global_size_5: Value<usize> =
-        Rc::new(RefCell::new(match (({ global_pick_4() }),) {
+        Rc::new(RefCell::new(match (({ global_pick_4() }).as_pointer(),) {
             (__tmp_0,) => 1,
         }));
 );
@@ -72,9 +73,10 @@ fn main_0() -> i32 {
         _,
     >(|_| 0_i32))));
     let calls: Value<i32> = Rc::new(RefCell::new(0));
-    let mut n: usize = match (({ pick_1(a.as_pointer(), (calls.as_pointer())) }),) {
-        (__tmp_1,) => 1,
-    };
+    let mut n: usize =
+        match (({ pick_1(LvalueRef::bind(a.as_pointer()), (calls.as_pointer())) }).as_pointer(),) {
+            (__tmp_1,) => 1,
+        };
     printf!(b"array n=%zu calls=%d\n", n, (*calls.borrow()));
     (*calls.borrow_mut()) = 0;
     let mut result: i64 = {

@@ -27,17 +27,18 @@ impl MyContainer_int_ {
         let this = this.as_pointer();
         return CxxVector::size((field_ptr!(this, vec_)).bind_lvalue_const());
     }
-    pub fn back_4(this: LvalueRef<Self>) -> Ptr<i32> {
+    pub fn back_4(this: LvalueRef<Self>) -> LvalueRef<i32> {
         let this = this.as_pointer();
-        return CxxVector::back((field_ptr!(this, vec_)).bind_lvalue());
+        return LvalueRef::bind(CxxVector::back((field_ptr!(this, vec_)).bind_lvalue()));
     }
     pub fn pop_back(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         CxxVector::pop_back((field_ptr!(this, vec_)).bind_lvalue());
         return;
     }
-    pub fn push_back(this: LvalueRef<Self>, item: Ptr<i32>) {
+    pub fn push_back(this: LvalueRef<Self>, item: LvalueRef<Const<i32>>) {
         let this = this.as_pointer();
+        let item = item.as_pointer();
         CxxVector::push_back(
             (field_ptr!(this, vec_)).bind_lvalue(),
             ((item).clone()).bind_lvalue_const(),
@@ -68,17 +69,18 @@ impl MyContainer_char_ {
         let this = this.as_pointer();
         return CxxVector::size((field_ptr!(this, vec_)).bind_lvalue_const());
     }
-    pub fn back_4(this: LvalueRef<Self>) -> Ptr<i8> {
+    pub fn back_4(this: LvalueRef<Self>) -> LvalueRef<i8> {
         let this = this.as_pointer();
-        return CxxVector::back((field_ptr!(this, vec_)).bind_lvalue());
+        return LvalueRef::bind(CxxVector::back((field_ptr!(this, vec_)).bind_lvalue()));
     }
     pub fn pop_back(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         CxxVector::pop_back((field_ptr!(this, vec_)).bind_lvalue());
         return;
     }
-    pub fn push_back(this: LvalueRef<Self>, item: Ptr<i8>) {
+    pub fn push_back(this: LvalueRef<Self>, item: LvalueRef<Const<i8>>) {
         let this = this.as_pointer();
+        let item = item.as_pointer();
         CxxVector::push_back(
             (field_ptr!(this, vec_)).bind_lvalue(),
             ((item).clone()).bind_lvalue_const(),
@@ -109,17 +111,18 @@ impl MyContainer_float_ {
         let this = this.as_pointer();
         return CxxVector::size((field_ptr!(this, vec_)).bind_lvalue_const());
     }
-    pub fn back_4(this: LvalueRef<Self>) -> Ptr<f32> {
+    pub fn back_4(this: LvalueRef<Self>) -> LvalueRef<f32> {
         let this = this.as_pointer();
-        return CxxVector::back((field_ptr!(this, vec_)).bind_lvalue());
+        return LvalueRef::bind(CxxVector::back((field_ptr!(this, vec_)).bind_lvalue()));
     }
     pub fn pop_back(this: LvalueRef<Self>) {
         let this = this.as_pointer();
         CxxVector::pop_back((field_ptr!(this, vec_)).bind_lvalue());
         return;
     }
-    pub fn push_back(this: LvalueRef<Self>, item: Ptr<f32>) {
+    pub fn push_back(this: LvalueRef<Self>, item: LvalueRef<Const<f32>>) {
         let this = this.as_pointer();
+        let item = item.as_pointer();
         CxxVector::push_back(
             (field_ptr!(this, vec_)).bind_lvalue(),
             ((item).clone()).bind_lvalue_const(),
@@ -332,12 +335,18 @@ fn main_0() -> i32 {
         temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             temporary!(__tmp_2 = Rc::new(RefCell::new(1)));
-            MyContainer_int_::push_back(LvalueRef::bind(imc.as_pointer()), __tmp_2.as_pointer())
+            MyContainer_int_::push_back(
+                LvalueRef::bind(imc.as_pointer()),
+                LvalueRef::bind(__tmp_2.as_pointer()),
+            )
         })
     };
     assert!(
         ((({ MyContainer_int_::size(LvalueRef::bind(imc.as_pointer()),) }) == 1_usize)
-            && ((({ MyContainer_int_::back_4(LvalueRef::bind(imc.as_pointer()),) }).read()) == 1))
+            && ((({ MyContainer_int_::back_4(LvalueRef::bind(imc.as_pointer()),) })
+                .as_pointer()
+                .read())
+                == 1))
     );
     ({ MyContainer_int_::pop_back(LvalueRef::bind(imc.as_pointer())) });
     assert!(({ MyContainer_int_::empty(LvalueRef::bind(imc.as_pointer()),) }));
@@ -347,13 +356,17 @@ fn main_0() -> i32 {
         temporary!(__tmp_3: Value<i8 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             temporary!(__tmp_3 = Rc::new(RefCell::new(('a' as i8))));
-            MyContainer_char_::push_back(LvalueRef::bind(cmc.as_pointer()), __tmp_3.as_pointer())
+            MyContainer_char_::push_back(
+                LvalueRef::bind(cmc.as_pointer()),
+                LvalueRef::bind(__tmp_3.as_pointer()),
+            )
         })
     };
     assert!(
         ((({ MyContainer_char_::size(LvalueRef::bind(cmc.as_pointer()),) }) == 1_usize)
-            && (((({ MyContainer_char_::back_4(LvalueRef::bind(cmc.as_pointer()),) }).read())
-                as i32)
+            && (((({ MyContainer_char_::back_4(LvalueRef::bind(cmc.as_pointer()),) })
+                .as_pointer()
+                .read()) as i32)
                 == (('a' as i8) as i32)))
     );
     ({ MyContainer_char_::pop_back(LvalueRef::bind(cmc.as_pointer())) });
@@ -364,13 +377,17 @@ fn main_0() -> i32 {
         temporary!(__tmp_4: Value<f32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             temporary!(__tmp_4 = Rc::new(RefCell::new((1_f64 as f32))));
-            MyContainer_float_::push_back(LvalueRef::bind(fmc.as_pointer()), __tmp_4.as_pointer())
+            MyContainer_float_::push_back(
+                LvalueRef::bind(fmc.as_pointer()),
+                LvalueRef::bind(__tmp_4.as_pointer()),
+            )
         })
     };
     assert!(
         ((({ MyContainer_float_::size(LvalueRef::bind(fmc.as_pointer()),) }) == 1_usize)
-            && (((({ MyContainer_float_::back_4(LvalueRef::bind(fmc.as_pointer()),) }).read())
-                as f64)
+            && (((({ MyContainer_float_::back_4(LvalueRef::bind(fmc.as_pointer()),) })
+                .as_pointer()
+                .read()) as f64)
                 == 1_f64))
     );
     ({ MyContainer_float_::pop_back(LvalueRef::bind(fmc.as_pointer())) });

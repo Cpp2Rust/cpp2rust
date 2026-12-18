@@ -27,13 +27,16 @@ pub struct Holder {
     pub vec_: CxxVector<i32>,
 }
 pub unsafe fn pick_0(
-    a: *mut CxxVector<i32>,
-    b: *mut CxxVector<i32>,
+    a: LvalueRef<CxxVector<i32>>,
+    b: LvalueRef<CxxVector<i32>>,
     mut first: bool,
-) -> *mut CxxVector<i32> {
-    return if first { (a) } else { (b) };
+) -> LvalueRef<CxxVector<i32>> {
+    let a = (a.as_ptr() as *mut CxxVector<i32>);
+    let b = (b.as_ptr() as *mut CxxVector<i32>);
+    return LvalueRef::bind(if first { (a) } else { (b) });
 }
-pub unsafe fn sum_1(v: *const CxxVector<i32>) -> i32 {
+pub unsafe fn sum_1(v: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
+    let v = (v.as_ptr() as *const CxxVector<i32>);
     let mut total: i32 = 0;
     {
         object!(it, (RandomAccessIterator<i32>), |it| (it)
@@ -88,11 +91,15 @@ unsafe fn main_0() -> i32 {
     assert!(((*CxxVector::back((&mut h.vec_).bind_lvalue())) == (5)));
     let mut p: *mut CxxVector<i32> = (&mut h.vec_ as *mut CxxVector<i32>);
     assert!(((*CxxVector::data((p).bind_lvalue())) == (4)));
-    (*CxxVector::front((pick_0(&mut v, &mut h.vec_, false)).bind_lvalue())) = 7;
+    (*CxxVector::front(
+        ((pick_0(LvalueRef::bind(&mut v), LvalueRef::bind(&mut h.vec_), false)).as_ptr()
+            as *mut CxxVector<i32>)
+            .bind_lvalue(),
+    )) = 7;
     assert!(((*CxxVector::element((&mut h.vec_).bind_lvalue(), (0_usize))) == (7)));
     let mut m: Map<i32, (i32, CxxVector<i32>)> = Map::new();
     let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     CxxVector::push_back_rvalue(
         (&mut (*(m).subscript_move((&mut (1)), || ZeroInitialization::zero_init()))).bind_lvalue(),
@@ -118,7 +125,7 @@ unsafe fn main_0() -> i32 {
     };
     let c: *const CxxVector<i32> = &v;
     assert!(((*CxxVector::at_const((c).bind_lvalue_const(), (2_usize))) == (3)));
-    assert!(((sum_1(&v,)) == (7)));
+    assert!(((sum_1(LvalueRef::bind(&v),)) == (7)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

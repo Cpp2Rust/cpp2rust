@@ -127,8 +127,9 @@ pub fn test_1() {
         {
             let (__return, (__arg0,)) = (
                 (converted.clone()).with(|__p| __p.0.as_pointer()),
-                ((*source.borrow()).0.as_pointer(),),
+                ((*source.borrow()).0.as_pointer().bind_lvalue_const(),),
             );
+            let __arg0 = __arg0.as_pointer();
             __return.write(
                 ({
                     p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind((__arg0).clone()))
@@ -138,8 +139,9 @@ pub fn test_1() {
         {
             let (__return, (__arg0,)) = (
                 (converted.clone()).with(|__p| __p.1.as_pointer()),
-                ((*source.borrow()).1.as_pointer(),),
+                ((*source.borrow()).1.as_pointer().bind_lvalue_const(),),
             );
+            let __arg0 = __arg0.as_pointer();
             __return.write(
                 (({
                     p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind((__arg0).clone()))
@@ -263,9 +265,9 @@ pub struct p1_conversion_function_to_reference_Holder {
     pub value: i32,
 }
 impl p1_conversion_function_to_reference_Holder {
-    pub fn to_pmuti32(this: LvalueRef<Self>) -> Ptr<i32> {
+    pub fn to_pmuti32(this: LvalueRef<Self>) -> LvalueRef<i32> {
         let this = this.as_pointer();
-        return field_ptr!(this, value);
+        return LvalueRef::bind(field_ptr!(this, value));
     }
 }
 pub fn test_4() {
@@ -275,7 +277,8 @@ pub fn test_4() {
         }));
     let ref_: Ptr<i32> = ({
         p1_conversion_function_to_reference_Holder::to_pmuti32(LvalueRef::bind(holder.as_pointer()))
-    });
+    })
+    .as_pointer();
     ref_.write(5);
     assert!(({ (*holder.borrow()).value } == 5));
 }

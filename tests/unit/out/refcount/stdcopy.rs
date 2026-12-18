@@ -40,18 +40,23 @@ pub struct Tally {
     pub mutated: bool,
 }
 impl Tally {
-    pub fn operator_assign_1(this: LvalueRef<Self>, c: Ptr<Counter>) -> Ptr<Tally> {
+    pub fn operator_assign_1(this: LvalueRef<Self>, c: LvalueRef<Counter>) -> LvalueRef<Tally> {
         let this = this.as_pointer();
+        let c = c.as_pointer();
         let __rhs = field!(c, hits).with_mut(|__v| __v.postfix_inc());
         field!(this, seen).write(__rhs);
         field!(this, mutated).write(true);
-        return (this).clone();
+        return LvalueRef::bind((this).clone());
     }
-    pub fn operator_assign_2(this: LvalueRef<Self>, c: Ptr<Counter>) -> Ptr<Tally> {
+    pub fn operator_assign_2(
+        this: LvalueRef<Self>,
+        c: LvalueRef<Const<Counter>>,
+    ) -> LvalueRef<Tally> {
         let this = this.as_pointer();
+        let c = c.as_pointer();
         field!(this, seen).write(c.with(|__s| __s.hits));
         field!(this, mutated).write(false);
-        return (this).clone();
+        return LvalueRef::bind((this).clone());
     }
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -98,9 +103,9 @@ fn main_0() -> i32 {
                         let (__lhs, __arg0) = (
                             Indirection::indirection(__out.as_pointer().bind_lvalue_const())
                                 .as_pointer(),
-                            Indirection::indirection(__first.as_pointer().bind_lvalue_const())
-                                .as_pointer(),
+                            Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
                         );
+                        let __arg0 = __arg0.as_pointer();
                         __lhs.write((__arg0.read()));
                     };
                     PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
@@ -150,9 +155,9 @@ fn main_0() -> i32 {
                         let (__lhs, __arg0) = (
                             Indirection::indirection(__out.as_pointer().bind_lvalue_const())
                                 .as_pointer(),
-                            Indirection::indirection(__first.as_pointer().bind_lvalue_const())
-                                .as_pointer(),
+                            Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
                         );
+                        let __arg0 = __arg0.as_pointer();
                         __lhs.write(((__arg0.read()) as i64));
                     };
                     PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
@@ -209,9 +214,9 @@ fn main_0() -> i32 {
                         let (__lhs, __arg0) = (
                             Indirection::indirection(__out.as_pointer().bind_lvalue_const())
                                 .as_pointer(),
-                            Indirection::indirection(__first.as_pointer().bind_lvalue_const())
-                                .as_pointer(),
+                            Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
                         );
+                        let __arg0 = __arg0.as_pointer();
                         let __rhs = {
                             let __v: Value<Degrees> =
                                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -276,9 +281,9 @@ fn main_0() -> i32 {
                         let (__lhs, __arg0) = (
                             Indirection::indirection(__out.as_pointer().bind_lvalue_const())
                                 .as_pointer(),
-                            Indirection::indirection(__first.as_pointer().bind_lvalue_const())
-                                .as_pointer(),
+                            Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
                         );
+                        let __arg0 = __arg0.as_pointer();
                         __lhs.write(((__arg0.read()) as f64));
                     };
                     PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
@@ -329,12 +334,12 @@ fn main_0() -> i32 {
                         let (__lhs, __arg0) = (
                             Indirection::indirection(__out.as_pointer().bind_lvalue_const())
                                 .as_pointer(),
-                            Indirection::indirection(__first.as_pointer().bind_lvalue_const())
-                                .as_pointer(),
+                            Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
                         );
+                        let __arg0 = __arg0.as_pointer();
                         Tally::operator_assign_1(
                             LvalueRef::bind((__lhs).clone()),
-                            (__arg0).clone(),
+                            LvalueRef::bind((__arg0).clone()),
                         );
                     };
                     PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
@@ -385,12 +390,12 @@ fn main_0() -> i32 {
                         let (__lhs, __arg0) = (
                             Indirection::indirection(__out.as_pointer().bind_lvalue_const())
                                 .as_pointer(),
-                            Indirection::indirection(__first.as_pointer().bind_lvalue_const())
-                                .as_pointer(),
+                            Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
                         );
+                        let __arg0 = __arg0.as_pointer();
                         Tally::operator_assign_2(
                             LvalueRef::bind((__lhs).clone()),
-                            (__arg0).clone(),
+                            LvalueRef::bind((__arg0).clone()),
                         );
                     };
                     PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());

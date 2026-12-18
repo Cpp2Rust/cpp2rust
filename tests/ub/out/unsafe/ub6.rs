@@ -15,12 +15,16 @@ pub struct Pair {
     pub x1: *mut i32,
     pub x2: *mut i32,
 }
-pub unsafe fn mkPair_0(x1: *mut i32, x2: *mut i32) -> Pair {
+pub unsafe fn mkPair_0(x1: LvalueRef<i32>, x2: LvalueRef<i32>) -> Pair {
+    let x1 = (x1.as_ptr() as *mut i32);
+    let x2 = (x2.as_ptr() as *mut i32);
     return Pair { x1: x1, x2: x2 };
 }
-pub unsafe fn fill_1(arr: *mut Option<Box<[*mut i32]>>, n1: *mut i32) {
+pub unsafe fn fill_1(arr: LvalueRef<Option<Box<[*mut i32]>>>, n1: LvalueRef<i32>) {
+    let arr = (arr.as_ptr() as *mut Option<Box<[*mut i32]>>);
+    let n1 = (n1.as_ptr() as *mut i32);
     let mut n2: i32 = (*n1);
-    let mut pair: Pair = mkPair_0(n1, &mut n2);
+    let mut pair: Pair = mkPair_0(LvalueRef::bind(n1), LvalueRef::bind(&mut n2));
     (*(*arr)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut *mut i32)
@@ -30,7 +34,9 @@ pub unsafe fn fill_1(arr: *mut Option<Box<[*mut i32]>>, n1: *mut i32) {
         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut *mut i32)
         .add((1_usize))) = (pair.x2);
 }
-pub unsafe fn any_2(arr: *mut Option<Box<[*mut i32]>>, n1: *mut i32) -> bool {
+pub unsafe fn any_2(arr: LvalueRef<Option<Box<[*mut i32]>>>, n1: LvalueRef<i32>) -> bool {
+    let arr = (arr.as_ptr() as *mut Option<Box<[*mut i32]>>);
+    let n1 = (n1.as_ptr() as *mut i32);
     let mut out: bool = false;
     {
         let mut i: i32 = 0;
@@ -62,9 +68,9 @@ unsafe fn main_0() -> i32 {
             .collect::<Box<[_]>>(),
     );
     let _dtor_arr = std::mem::DropGuard::new(&raw mut arr, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    fill_1(&mut arr, &mut n);
-    return (any_2(&mut arr, &mut n) as i32);
+    fill_1(LvalueRef::bind(&mut arr), LvalueRef::bind(&mut n));
+    return (any_2(LvalueRef::bind(&mut arr), LvalueRef::bind(&mut n)) as i32);
 }
 pub unsafe fn __cpp2rust_init_globals() {}

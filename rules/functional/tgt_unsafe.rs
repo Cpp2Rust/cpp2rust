@@ -1,6 +1,8 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use libcc2rs::unsafe_model::*;
+
 fn t1<T1>() -> *mut T1 {
     Default::default()
 }
@@ -9,8 +11,8 @@ fn t2<T1>() -> T1 {
     unimplemented!()
 }
 
-fn f1<T1>(a0: *mut T1) -> *mut T1 {
-    a0
+fn f1<T1>(a0: LvalueRef<T1>) -> *mut T1 {
+    a0.as_ptr()
 }
 
 fn f2<T1>(a0: *mut T1) -> *mut T1 {

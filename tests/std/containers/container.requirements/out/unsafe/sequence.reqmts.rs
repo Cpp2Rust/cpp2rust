@@ -96,6 +96,8 @@ pub unsafe fn test_0() {
                 (&mut (ratios.as_mut_ptr().offset((2) as isize))).bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 =
+                        (__arg0.as_ptr() as *mut p38_insert_range_by_conversion_function_Ratio);
                     __return.write(
                         (p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
                             &raw const (*__arg0),
@@ -158,6 +160,8 @@ pub unsafe fn test_1() {
                 (&mut (levels.as_mut_ptr().offset((2) as isize))).bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
+                    let __arg0 =
+                        (__arg0.as_ptr() as *mut p38_insert_range_best_conversion_function_Level);
                     __return.write(
                         (p38_insert_range_best_conversion_function_Level::to_i16(LvalueRef::bind(
                             &raw const (*__arg0),
@@ -485,11 +489,11 @@ impl CopyAssignable for p67_assign_fill_Element {
     unsafe fn copy_assign(
         this: LvalueRef<Self>,
         other: LvalueRef<Const<p67_assign_fill_Element>>,
-    ) -> *mut p67_assign_fill_Element {
+    ) -> LvalueRef<p67_assign_fill_Element> {
         let this = (this.as_ptr() as *mut p67_assign_fill_Element);
         let other = (other.as_ptr() as *const p67_assign_fill_Element);
         (*this).value = (*other).value;
-        return &mut (*this);
+        return LvalueRef::bind(&mut (*this));
     }
 }
 pub unsafe fn test_5() {

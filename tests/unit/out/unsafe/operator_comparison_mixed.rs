@@ -58,31 +58,31 @@ operators!(
     is_equal = |__lhs, __rhs| {
         ({
             let _a: i32 = (*__lhs);
-            operator_eq_0(_a, __rhs)
+            operator_eq_0(_a, LvalueRef::bind(__rhs))
         })
     },
     is_not_equal = |__lhs, __rhs| {
         ({
             let _a: i32 = (*__lhs);
-            operator_ne_1(_a, __rhs)
+            operator_ne_1(_a, LvalueRef::bind(__rhs))
         })
     },
     is_less = |__lhs, __rhs| {
         ({
             let _a: i32 = (*__lhs);
-            operator_lt_2(_a, __rhs)
+            operator_lt_2(_a, LvalueRef::bind(__rhs))
         })
     },
     is_greater = |__lhs, __rhs| {
         ({
             let _a: f64 = ((*__lhs) as f64);
-            operator_gt_3(_a, __rhs)
+            operator_gt_3(_a, LvalueRef::bind(__rhs))
         })
     },
     is_less_equal = |__lhs, __rhs| {
         ({
             let _a: i64 = ((*__lhs) as i64);
-            operator_le_4(_a, __rhs)
+            operator_le_4(_a, LvalueRef::bind(__rhs))
         })
     },
 );
@@ -92,7 +92,7 @@ operators!(
     is_less = |__lhs: LvalueRef<S>, __rhs: LvalueRef<Const<i32>>| {
         ({
             let _a: *mut S = __lhs;
-            operator_lt_5(_a, (*__rhs))
+            operator_lt_5(LvalueRef::bind(_a), (*__rhs))
         })
     },
 );
@@ -115,31 +115,31 @@ operators!(
     is_equal = |__lhs, __rhs| {
         ({
             let _a: i32 = ((*__lhs) as i32);
-            operator_eq_0(_a, __rhs)
+            operator_eq_0(_a, LvalueRef::bind(__rhs))
         })
     },
     is_not_equal = |__lhs, __rhs| {
         ({
             let _a: i32 = ((*__lhs) as i32);
-            operator_ne_1(_a, __rhs)
+            operator_ne_1(_a, LvalueRef::bind(__rhs))
         })
     },
     is_less = |__lhs, __rhs| {
         ({
             let _a: i32 = ((*__lhs) as i32);
-            operator_lt_2(_a, __rhs)
+            operator_lt_2(_a, LvalueRef::bind(__rhs))
         })
     },
     is_greater = |__lhs, __rhs| {
         ({
             let _a: f64 = (*__lhs);
-            operator_gt_3(_a, __rhs)
+            operator_gt_3(_a, LvalueRef::bind(__rhs))
         })
     },
     is_less_equal = |__lhs, __rhs| {
         ({
             let _a: i64 = ((*__lhs) as i64);
-            operator_le_4(_a, __rhs)
+            operator_le_4(_a, LvalueRef::bind(__rhs))
         })
     },
 );
@@ -163,31 +163,31 @@ operators!(
     is_equal = |__lhs, __rhs| {
         ({
             let _a: i32 = ((*__lhs) as i32);
-            operator_eq_0(_a, __rhs)
+            operator_eq_0(_a, LvalueRef::bind(__rhs))
         })
     },
     is_not_equal = |__lhs, __rhs| {
         ({
             let _a: i32 = ((*__lhs) as i32);
-            operator_ne_1(_a, __rhs)
+            operator_ne_1(_a, LvalueRef::bind(__rhs))
         })
     },
     is_less = |__lhs, __rhs| {
         ({
             let _a: i32 = ((*__lhs) as i32);
-            operator_lt_2(_a, __rhs)
+            operator_lt_2(_a, LvalueRef::bind(__rhs))
         })
     },
     is_greater = |__lhs, __rhs| {
         ({
             let _a: f64 = ((*__lhs) as f64);
-            operator_gt_3(_a, __rhs)
+            operator_gt_3(_a, LvalueRef::bind(__rhs))
         })
     },
     is_less_equal = |__lhs, __rhs| {
         ({
             let _a: i64 = (*__lhs);
-            operator_le_4(_a, __rhs)
+            operator_le_4(_a, LvalueRef::bind(__rhs))
         })
     },
 );
@@ -203,29 +203,36 @@ operators!(
     is_greater_equal = |__lhs, __rhs| {
         ({
             let _a: *const libc::c_char = (*__lhs);
-            operator_ge_6(_a, __rhs)
+            operator_ge_6(_a, LvalueRef::bind(__rhs))
         })
     },
 );
-pub unsafe fn operator_eq_0(mut a: i32, b: *const S) -> bool {
+pub unsafe fn operator_eq_0(mut a: i32, b: LvalueRef<Const<S>>) -> bool {
+    let b = (b.as_ptr() as *const S);
     return ((a) == ((*b).v));
 }
-pub unsafe fn operator_ne_1(mut a: i32, b: *const S) -> bool {
+pub unsafe fn operator_ne_1(mut a: i32, b: LvalueRef<Const<S>>) -> bool {
+    let b = (b.as_ptr() as *const S);
     return ((a) != ((*b).v));
 }
-pub unsafe fn operator_lt_2(mut a: i32, b: *const S) -> bool {
+pub unsafe fn operator_lt_2(mut a: i32, b: LvalueRef<Const<S>>) -> bool {
+    let b = (b.as_ptr() as *const S);
     return ((a) < ((*b).v));
 }
-pub unsafe fn operator_gt_3(mut a: f64, b: *const S) -> bool {
+pub unsafe fn operator_gt_3(mut a: f64, b: LvalueRef<Const<S>>) -> bool {
+    let b = (b.as_ptr() as *const S);
     return ((a) > ((*b).v as f64));
 }
-pub unsafe fn operator_le_4(mut a: i64, b: *const S) -> bool {
+pub unsafe fn operator_le_4(mut a: i64, b: LvalueRef<Const<S>>) -> bool {
+    let b = (b.as_ptr() as *const S);
     return ((a) <= ((*b).v as i64));
 }
-pub unsafe fn operator_ge_6(mut a: *const libc::c_char, b: *const S) -> bool {
+pub unsafe fn operator_ge_6(mut a: *const libc::c_char, b: LvalueRef<Const<S>>) -> bool {
+    let b = (b.as_ptr() as *const S);
     return ((((*a) as i32) - (('0' as libc::c_char) as i32)) >= ((*b).v));
 }
-pub unsafe fn operator_lt_5(a: *mut S, mut b: i32) -> bool {
+pub unsafe fn operator_lt_5(a: LvalueRef<S>, mut b: i32) -> bool {
+    let a = (a.as_ptr() as *mut S);
     return ((((*a).v) + (1)) < (b));
 }
 pub fn main() {
@@ -243,22 +250,22 @@ unsafe fn main_0() -> i32 {
     assert!((S::operator_gt(LvalueRef::bind(&raw const (*cs)), 4.5_f64,)));
     assert!((S::operator_le(LvalueRef::bind(&raw const (*cs)), 5_i64,)));
     assert!((S::operator_ge(LvalueRef::bind(&raw const (*cs)), c"3".as_ptr(),)));
-    assert!((operator_eq_0(5, &s,)));
-    assert!((operator_ne_1(4, &s,)));
-    assert!((operator_lt_2(4, &s,)));
-    assert!((operator_gt_3(5.5_f64, &s,)));
-    assert!((operator_le_4(5_i64, &s,)));
-    assert!((operator_ge_6(c"7".as_ptr(), &s,)));
+    assert!((operator_eq_0(5, LvalueRef::bind(&s),)));
+    assert!((operator_ne_1(4, LvalueRef::bind(&s),)));
+    assert!((operator_lt_2(4, LvalueRef::bind(&s),)));
+    assert!((operator_gt_3(5.5_f64, LvalueRef::bind(&s),)));
+    assert!((operator_le_4(5_i64, LvalueRef::bind(&s),)));
+    assert!((operator_ge_6(c"7".as_ptr(), LvalueRef::bind(&s),)));
     assert!(
         ({
             let _a: *mut S = &mut s;
-            operator_lt_5(_a, 7)
+            operator_lt_5(LvalueRef::bind(_a), 7)
         })
     );
     assert!(
         (!({
             let _a: *mut S = &mut s;
-            operator_lt_5(_a, 6)
+            operator_lt_5(LvalueRef::bind(_a), 6)
         }))
     );
     return 0;

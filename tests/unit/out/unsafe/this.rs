@@ -12,8 +12,8 @@ use std::rc::Rc;
 #[is_nothrow_move_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1, i32)]
-#[constructor(constructor_2, i32 , Pointer<S >)]
-#[constructor(constructor_3, i32 , Pointer<Const<S >>)]
+#[constructor(constructor_2, i32 , *mut S )]
+#[constructor(constructor_3, i32 , *const S )]
 pub struct S {
     pub a_: i32,
     pub self__: *mut S,
@@ -23,8 +23,7 @@ impl S {
         (&raw mut (*this).a_).write(a);
         (&raw mut (*this).self__).write(std::ptr::null_mut());
     }
-    pub unsafe fn constructor_2(this: *mut Self, mut a: i32, other: Pointer<S>) {
-        let mut other = (other.as_ptr() as *mut S);
+    pub unsafe fn constructor_2(this: *mut Self, mut a: i32, mut other: *mut S) {
         (&raw mut (*this).a_).write(a);
         (&raw mut (*this).self__).write(std::ptr::null_mut());
         if ((this) == (other)) {
@@ -33,26 +32,25 @@ impl S {
             (*this).self__ = other;
         }
     }
-    pub unsafe fn constructor_3(this: *mut Self, mut a: i32, other: Pointer<Const<S>>) {
-        let mut other = (other.as_ptr() as *const S);
+    pub unsafe fn constructor_3(this: *mut Self, mut a: i32, mut other: *const S) {
         (&raw mut (*this).a_).write(a);
         (&raw mut (*this).self__).write(std::ptr::null_mut());
         if (((this).cast_const()) == (other)) {
             (*this).self__ = std::ptr::null_mut();
         }
     }
-    pub unsafe fn returns_this_reference(this: LvalueRef<Self>) -> *mut S {
+    pub unsafe fn returns_this_reference(this: LvalueRef<Self>) -> LvalueRef<S> {
         let this = (this.as_ptr() as *mut S);
-        return &mut (*this);
+        return LvalueRef::bind(&mut (*this));
     }
     pub unsafe fn returns_this_pointer(this: LvalueRef<Self>) -> *mut S {
         let this = (this.as_ptr() as *mut S);
         return this;
     }
-    pub unsafe fn inc(this: LvalueRef<Self>) -> *mut S {
+    pub unsafe fn inc(this: LvalueRef<Self>) -> LvalueRef<S> {
         let this = (this.as_ptr() as *mut S);
         (*this).a_.postfix_inc();
-        return &mut (*this);
+        return LvalueRef::bind(&mut (*this));
     }
     pub unsafe fn set_from_this(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut S);
@@ -74,9 +72,9 @@ impl S {
         let this = (this.as_ptr() as *mut S);
         bump_0(this);
     }
-    pub unsafe fn cref(this: LvalueRef<Const<Self>>) -> *const S {
+    pub unsafe fn cref(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<S>> {
         let this = (this.as_ptr() as *const S);
-        return &(*this);
+        return LvalueRef::bind(&(*this));
     }
     pub unsafe fn is(this: LvalueRef<Const<Self>>, mut o: *const S) -> bool {
         let this = (this.as_ptr() as *const S);
@@ -143,16 +141,18 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(s, S::constructor_1(1));
-    let ref_: *mut S = S::returns_this_reference(LvalueRef::bind(&raw mut s));
+    let ref_: *mut S =
+        ((S::returns_this_reference(LvalueRef::bind(&raw mut s))).as_ptr() as *mut S);
     (*ref_).a_.postfix_inc();
     assert!(((s.a_) == (2)));
     let mut ptr: *mut S = S::returns_this_pointer(LvalueRef::bind(&raw mut s));
     (*ptr).a_.postfix_inc();
     assert!(((s.a_) == (3)));
     S::inc(LvalueRef::bind(
-        &raw mut (*S::inc(LvalueRef::bind(
-            &raw mut (*S::inc(LvalueRef::bind(&raw mut s))),
-        ))),
+        &raw mut (*((S::inc(LvalueRef::bind(
+            &raw mut (*((S::inc(LvalueRef::bind(&raw mut s))).as_ptr() as *mut S)),
+        )))
+        .as_ptr() as *mut S)),
     ));
     assert!(((s.a_) == (6)));
     S::set_from_this(LvalueRef::bind(&raw mut s));
@@ -166,7 +166,7 @@ unsafe fn main_0() -> i32 {
     assert!(((s.a_) == (9)));
     object!(d, D::constructor_1(3));
     assert!(((d.a_) == (6)));
-    let cr: *const S = S::cref(LvalueRef::bind(&raw const s));
+    let cr: *const S = ((S::cref(LvalueRef::bind(&raw const s))).as_ptr() as *const S);
     assert!((((*cr).a_) == (9)));
     object!(t, S::constructor_1(0));
     assert!(
@@ -225,13 +225,10 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((s.a_) == (other.a_)));
     assert!(((s.self__) == (other.self__)));
-    object!(u, S::constructor_2(1, Pointer::bind((&mut s as *mut S))));
+    object!(u, S::constructor_2(1, (&mut s as *mut S)));
     assert!(((u.self__) == (&mut s as *mut S)));
     object!(s_const, S::constructor_1(100));
-    object!(
-        u1,
-        S::constructor_3(1, Pointer::bind((&s_const as *const S)))
-    );
+    object!(u1, S::constructor_3(1, (&s_const as *const S)));
     assert!(((u1.self__).is_null()));
     return 0;
 }

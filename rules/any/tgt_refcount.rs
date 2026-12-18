@@ -21,7 +21,7 @@ fn f8(a0: Option<Rc<dyn std::any::Any>>) -> bool {
     a0.is_some()
 }
 
-fn f14<T1: 'static>(
+fn f14<T1: ByteRepr>(
     a0: &mut Option<Rc<dyn std::any::Any>>,
     init: cpp_type!("std::decay_t<T1>", T1),
 ) -> Ptr<T1> {
@@ -31,7 +31,7 @@ fn f14<T1: 'static>(
     __ptr
 }
 
-fn f19<T1: 'static>(a0: Ptr<Option<Rc<dyn std::any::Any>>>) -> Ptr<T1> {
+fn f19<T1: ByteRepr>(a0: Ptr<Option<Rc<dyn std::any::Any>>>) -> Ptr<T1> {
     if a0.is_null() {
         Ptr::null()
     } else {
@@ -44,6 +44,6 @@ fn f19<T1: 'static>(a0: Ptr<Option<Rc<dyn std::any::Any>>>) -> Ptr<T1> {
     }
 }
 
-fn f27<T1: 'static>(init: cpp_type!("std::decay_t<T1>", T1)) -> Option<Rc<dyn std::any::Any>> {
+fn f27<T1: ByteRepr>(init: cpp_type!("std::decay_t<T1>", T1)) -> Option<Rc<dyn std::any::Any>> {
     Some(Rc::new(RefCell::new(init)))
 }
