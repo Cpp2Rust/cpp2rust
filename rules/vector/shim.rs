@@ -500,6 +500,10 @@ impl<T: ByteRepr, A> crate::IsCopyConstructible for CxxVector<T, A> {
     type Type = crate::TrueType;
 }
 
+impl<T: ByteRepr, A> crate::Decay for CxxVector<T, A> {
+    type Type = Self;
+}
+
 impl<T: ByteRepr, A> crate::IsThreeWayComparable for CxxVector<T, A> {
     type Type = crate::TrueType;
 }
@@ -1779,6 +1783,10 @@ impl<T, A> crate::IsCopyConstructible for CxxVectorUnsafe<T, A> {
     type Type = crate::TrueType;
 }
 
+impl<T, A> crate::Decay for CxxVectorUnsafe<T, A> {
+    type Type = Self;
+}
+
 impl<T, A> crate::IsThreeWayComparable for CxxVectorUnsafe<T, A> {
     type Type = crate::TrueType;
 }
@@ -3013,6 +3021,10 @@ impl<T> crate::IsNothrowMoveConstructible for Vec<T> {
 
 impl<T: crate::IsCopyConstructible> crate::IsCopyConstructible for Vec<T> {
     type Type = T::Type;
+}
+
+impl<T> crate::Decay for Vec<T> {
+    type Type = Self;
 }
 
 impl<T: 'static> FnPtrArg for Vec<T> {

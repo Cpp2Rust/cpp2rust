@@ -120,6 +120,10 @@ impl<K: ByteRepr, T> crate::IsCopyConstructible for Map<K, T> {
     type Type = crate::TrueType;
 }
 
+impl<K: ByteRepr, T> crate::Decay for Map<K, T> {
+    type Type = Self;
+}
+
 // A map is copied by copying its keys and values, each with its copy
 // constructor.
 impl<K, V> Constructor<(LvalueRef<Const<Self>>,)> for Map<K, (Value<K>, Value<V>)>
@@ -471,6 +475,10 @@ impl<K, T> crate::IsNothrowMoveConstructible for MapUnsafe<K, T> {
 
 impl<K, T> crate::IsCopyConstructible for MapUnsafe<K, T> {
     type Type = crate::TrueType;
+}
+
+impl<K, T> crate::Decay for MapUnsafe<K, T> {
+    type Type = Self;
 }
 
 impl<K: LessThanComparableUnsafe + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe>

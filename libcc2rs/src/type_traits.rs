@@ -1,7 +1,10 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use crate::reference::{Const, LvalueRef, LvalueRefUnsafe, RvalueRef, RvalueRefUnsafe};
+use crate::rc::Ptr;
+use crate::reference::{
+    Const, Cv, CvUnsafe, LvalueRef, LvalueRefUnsafe, RvalueRef, RvalueRefUnsafe, Volatile,
+};
 use crate::reinterpret::ByteRepr;
 
 // [meta.help]
@@ -49,6 +52,12 @@ pub type Disjunction<A, B> = <A as BoolConstant>::Disjunction<B>;
 
 // [meta.trans.other]
 pub type Conditional<B, X, Y> = <B as BoolConstant>::Conditional<X, Y>;
+
+pub trait Decay {
+    type Type;
+}
+
+pub type DecayT<T> = <T as Decay>::Type;
 
 // [meta.unary.prop]
 pub trait IsNothrowMoveConstructible {
@@ -106,6 +115,30 @@ scalar_types!(impl_bool_trait!(IsNothrowMoveConstructible = TrueType));
 scalar_types!(impl_bool_trait!(IsCopyConstructible = TrueType));
 
 scalar_types!(impl_bool_trait!(IsThreeWayComparable = TrueType));
+
+macro_rules! impl_decay {
+    ($($([$($param:tt)*] $ty:ty => $decayed:ty),+ $(,)?)?; $($([$($self_param:tt)*] $self_ty:ty),+ $(,)?)?) => {
+        $($(impl<$($param)*> Decay for $ty {
+            type Type = $decayed;
+        })+)?
+        $($(impl<$($self_param)*> Decay for $self_ty {
+            type Type = $self_ty;
+        })+)?
+    };
+}
+
+scalar_types!(impl_decay!());
+
+impl_decay!(
+    [T: Decay] Const<T> => T::Type,
+    [T: Decay] Volatile<T> => T::Type,
+    [T: Cv<Object: Decay>] LvalueRef<T> => DecayT<T::Object>,
+    [T: Cv<Object: Decay>] RvalueRef<T> => DecayT<T::Object>,
+    [T: CvUnsafe<Object: Decay>] LvalueRefUnsafe<T> => DecayT<T::Object>,
+    [T: CvUnsafe<Object: Decay>] RvalueRefUnsafe<T> => DecayT<T::Object>,
+    [T] Box<[T]> => Ptr<T>,
+    [T, const N: usize] [T; N] => *mut T;
+);
 
 // [array.overview]
 impl<T: IsNothrowMoveConstructible, const N: usize> IsNothrowMoveConstructible for [T; N] {

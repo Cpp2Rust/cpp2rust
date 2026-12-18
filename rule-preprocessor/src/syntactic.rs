@@ -406,9 +406,7 @@ impl<'a> FragmentCtx<'a> {
                     });
                     return;
                 }
-                let mut access = self
-                    .builder
-                    .classify_access(token, param.is_refcount_pointer);
+                let mut access = self.builder.classify_access(token);
                 if param.is_mut_ref && self.text_buf.ends_with('*') {
                     self.text_buf.pop();
                 }
@@ -739,7 +737,7 @@ impl<'a> FnIrBuilder<'a> {
         generics
     }
 
-    fn classify_rw_from_name_ref(&self, name_ref: &ast::NameRef, is_ptr: bool) -> Access {
+    fn classify_rw_from_name_ref(&self, name_ref: &ast::NameRef) -> Access {
         name_ref
             .syntax()
             .ancestors()
@@ -772,8 +770,7 @@ impl<'a> FnIrBuilder<'a> {
                                 {
                                     return None;
                                 }
-                            // Every Ptr method takes &self.
-                            Some(if is_ptr { Access::Borrow } else { Access::Unknown })
+                            Some(Access::Unknown)
                         },
                         ast::ReturnExpr(_) => {
                             panic!("return statements are not supported in rule bodies");
@@ -809,12 +806,12 @@ impl<'a> FnIrBuilder<'a> {
             .is_some_and(|ty| matches!(ty, ast::Type::RefType(r) if r.mut_token().is_some()))
     }
 
-    fn classify_access(&self, token: &ra_ap_syntax::SyntaxToken, is_ptr: bool) -> Access {
+    fn classify_access(&self, token: &ra_ap_syntax::SyntaxToken) -> Access {
         let Some(name_ref) = token.parent().and_then(ast::NameRef::cast) else {
             // Inside a macro invocation. Phase 2 will resolve this.
             return Access::Unknown;
         };
-        self.classify_rw_from_name_ref(&name_ref, is_ptr)
+        self.classify_rw_from_name_ref(&name_ref)
     }
 
     fn trim_whitespaces(fragments: &mut Vec<BodyFragment>) {

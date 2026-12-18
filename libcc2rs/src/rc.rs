@@ -14,6 +14,7 @@ use std::{
 use crate::escape;
 use crate::field::Root;
 use crate::reinterpret::{ByteRepr, OriginalAlloc, with_scratch};
+use crate::type_traits::DecayT;
 
 pub type Value<T> = Rc<RefCell<T>>;
 
@@ -1483,20 +1484,26 @@ pub trait AsPointer<T> {
 
 // A pointer to the elements of the container that self holds, which is what
 // the container decays to, e.g., `v.decay()` for `v.as_pointer().decay()`.
-pub trait Decay<T> {
-    fn decay(&self) -> Ptr<T>;
+pub trait DecayPointer {
+    type Pointer;
+
+    fn decay(&self) -> Self::Pointer;
 }
 
-impl<T: ByteRepr> Decay<T> for Rc<RefCell<Vec<T>>> {
+impl<T: ByteRepr> DecayPointer for Rc<RefCell<Vec<T>>> {
+    type Pointer = Ptr<T>;
+
     #[inline]
     fn decay(&self) -> Ptr<T> {
         self.as_pointer().decay()
     }
 }
 
-impl<T> Decay<T> for Rc<RefCell<Box<[T]>>> {
+impl<T> DecayPointer for Rc<RefCell<Box<[T]>>> {
+    type Pointer = DecayT<Box<[T]>>;
+
     #[inline]
-    fn decay(&self) -> Ptr<T> {
+    fn decay(&self) -> Self::Pointer {
         Ptr {
             offset: 0,
             kind: PtrKind::StackArray(Rc::downgrade(self)),
@@ -1504,9 +1511,11 @@ impl<T> Decay<T> for Rc<RefCell<Box<[T]>>> {
     }
 }
 
-impl<T> Decay<T> for Option<Rc<RefCell<Box<[T]>>>> {
+impl<T> DecayPointer for Option<Rc<RefCell<Box<[T]>>>> {
+    type Pointer = DecayT<Box<[T]>>;
+
     #[inline]
-    fn decay(&self) -> Ptr<T> {
+    fn decay(&self) -> Self::Pointer {
         match self {
             None => Ptr::null(),
             Some(p) => p.decay(),

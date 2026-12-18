@@ -64,9 +64,9 @@ pub use constructor::{
 
 mod type_traits;
 pub use type_traits::{
-    BoolConstant, Conditional, Conjunction, Disjunction, FalseType, IsCopyConstructible,
-    IsNothrowMoveConstructible, IsThreeWayComparable, MoveIfNoexceptType, MoveIfNoexceptTypeUnsafe,
-    Negation, TrueType, move_if_noexcept, move_if_noexcept_unsafe,
+    BoolConstant, Conditional, Conjunction, Decay, DecayT, Disjunction, FalseType,
+    IsCopyConstructible, IsNothrowMoveConstructible, IsThreeWayComparable, MoveIfNoexceptType,
+    MoveIfNoexceptTypeUnsafe, Negation, TrueType, move_if_noexcept, move_if_noexcept_unsafe,
 };
 
 mod cmp;

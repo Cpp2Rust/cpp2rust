@@ -21,14 +21,17 @@ fn f8(a0: Option<Rc<dyn std::any::Any>>) -> bool {
     a0.is_some()
 }
 
-fn f14<T1: ByteRepr>(
+fn f14<T1: Decay>(
     a0: &mut Option<Rc<dyn std::any::Any>>,
-    init: cpp_type!("std::decay_t<T1>", T1),
-) -> Ptr<T1> {
-    let __value: Value<T1> = Rc::new(RefCell::new(init));
+    init: cpp_type!("std::decay_t<T1>", DecayT<T1>),
+) -> LvalueRef<DecayT<T1>>
+where
+    DecayT<T1>: ByteRepr,
+{
+    let __value: Value<DecayT<T1>> = Rc::new(RefCell::new(init));
     let __ptr = __value.as_pointer();
     *a0 = Some(__value);
-    __ptr
+    __ptr.bind_lvalue()
 }
 
 fn f19<T1: ByteRepr>(a0: Ptr<Option<Rc<dyn std::any::Any>>>) -> Ptr<T1> {
@@ -44,6 +47,9 @@ fn f19<T1: ByteRepr>(a0: Ptr<Option<Rc<dyn std::any::Any>>>) -> Ptr<T1> {
     }
 }
 
-fn f27<T1: ByteRepr>(init: cpp_type!("std::decay_t<T1>", T1)) -> Option<Rc<dyn std::any::Any>> {
+fn f27<T1: Decay>(init: cpp_type!("std::decay_t<T1>", DecayT<T1>)) -> Option<Rc<dyn std::any::Any>>
+where
+    DecayT<T1>: ByteRepr,
+{
     Some(Rc::new(RefCell::new(init)))
 }
