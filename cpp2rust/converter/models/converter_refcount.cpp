@@ -1697,9 +1697,13 @@ bool ConverterRefCount::VisitMemberExpr(clang::MemberExpr *expr) {
 
   bool known = Mapper::Contains(ctx_, expr);
 
-  if (known && expr->isGLValue() && IsReferredObjectType(expr->getType())) {
+  if (known && expr->isGLValue()) {
     auto str = GetMappedAsString(expr);
     if (isAddrOf()) {
+      // The rule of an array gives a pointer to its first element.
+      if (isObject() && expr->getType()->isArrayType()) {
+        object_shape_ = ObjectShape::Whole;
+      }
       EmitFresh(str);
       return false;
     }

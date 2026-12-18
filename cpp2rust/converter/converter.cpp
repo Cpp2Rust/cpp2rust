@@ -4402,7 +4402,7 @@ void Converter::SetUFCSReceiver(clang::Expr *base, bool is_arrow,
 
 void Converter::ConvertMemberExpr(clang::MemberExpr *expr) {
   if (auto mapped = GetMappedAsString(expr); !mapped.empty()) {
-    if (expr->isGLValue() && IsReferredObjectType(expr->getType()) &&
+    if (expr->isGLValue() &&
         !expr->getMemberDecl()->getType()->isReferenceType()) {
       PushParen paren(*this);
       StrCat(token::kStar, mapped);

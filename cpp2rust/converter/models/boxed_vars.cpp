@@ -99,12 +99,10 @@ bool IsTrivialAssignment(clang::CXXOperatorCallExpr *expr) {
 } // namespace
 
 const clang::Expr *GetEnclosingObject(const clang::Expr *expr) {
-  // A union member is accessed through a pointer to the union, and one of a
-  // standard class through a reference.
+  // A union member is accessed through a pointer to the union.
   if (auto *member = clang::dyn_cast<clang::MemberExpr>(expr)) {
     auto *field = clang::dyn_cast<clang::FieldDecl>(member->getMemberDecl());
-    return !member->isArrow() && field && !field->getParent()->isUnion() &&
-                   !field->getParent()->isInStdNamespace()
+    return !member->isArrow() && field && !field->getParent()->isUnion()
                ? member->getBase()
                : nullptr;
   }
@@ -406,6 +404,8 @@ private:
       if (!rule->takesAddress(ctx_, expr, i, arg) ||
           rule->takesTemporaryAddress(ctx_, expr, i, arg)) {
         AddValueUse(arg);
+      } else if (arg->isGLValue()) {
+        AddressUseVisitor(*this).Traverse(arg);
       }
     }
   }
