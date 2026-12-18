@@ -41,14 +41,11 @@ pub unsafe fn fft_3(
     a: *mut Option<Box<[Complex]>>,
     mut N: i32,
 ) {
-    let mut y: Option<Box<[Complex]>> = Some(
+    object!(y, (Option<Box<[Complex]>>), |y| Some(
         (0..(N as usize))
             .map(|_| <Complex>::default())
             .collect::<Box<[_]>>(),
-    );
-    let _dtor_y = std::mem::DropGuard::new(&raw mut y, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
-    });
+    ));
     if ((N) == (1)) {
         (*y.as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Complex)
@@ -64,17 +61,14 @@ pub unsafe fn fft_3(
                 .add(0_usize))
             .img,
         };
-        __return.write(y.take());
+        y.take();
         return;
     }
-    let mut w: Option<Box<[Complex]>> = Some(
+    object!(w, (Option<Box<[Complex]>>), |w| Some(
         (0..(N as usize))
             .map(|_| <Complex>::default())
             .collect::<Box<[_]>>(),
-    );
-    let _dtor_w = std::mem::DropGuard::new(&raw mut w, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
-    });
+    ));
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
@@ -91,22 +85,16 @@ pub unsafe fn fft_3(
             i.postfix_inc();
         }
     }
-    let mut A0: Option<Box<[Complex]>> = Some(
+    object!(A0, (Option<Box<[Complex]>>), |A0| Some(
         (0..(((N) / (2)) as usize))
             .map(|_| <Complex>::default())
             .collect::<Box<[_]>>(),
-    );
-    let _dtor_A0 = std::mem::DropGuard::new(&raw mut A0, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
-    });
-    let mut A1: Option<Box<[Complex]>> = Some(
+    ));
+    object!(A1, (Option<Box<[Complex]>>), |A1| Some(
         (0..(((N) / (2)) as usize))
             .map(|_| <Complex>::default())
             .collect::<Box<[_]>>(),
-    );
-    let _dtor_A1 = std::mem::DropGuard::new(&raw mut A1, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
-    });
+    ));
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < ((N) / (2))) {
@@ -211,7 +199,7 @@ pub unsafe fn fft_3(
             k.postfix_inc();
         }
     }
-    __return.write(y.take());
+    y.take();
     return;
 }
 pub fn main() {
@@ -222,14 +210,11 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut N: i32 = 4;
-    let mut a: Option<Box<[Complex]>> = Some(
+    object!(a, (Option<Box<[Complex]>>), |a| Some(
         (0..(N as usize))
             .map(|_| <Complex>::default())
             .collect::<Box<[_]>>(),
-    );
-    let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
-    });
+    ));
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
@@ -245,15 +230,12 @@ unsafe fn main_0() -> i32 {
         }
     }
     object!(b, (Option<Box<[Complex]>>), |b| fft_3(b, &mut a, N,));
-    let mut reals: Option<Box<[i32]>> =
-        Some((0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>());
-    let _dtor_reals = std::mem::DropGuard::new(&raw mut reals, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
-    });
-    let mut imgs: Option<Box<[i32]>> = Some((0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>());
-    let _dtor_imgs = std::mem::DropGuard::new(&raw mut imgs, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
-    });
+    object!(reals, (Option<Box<[i32]>>), |reals| Some(
+        (0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
+    ));
+    object!(imgs, (Option<Box<[i32]>>), |imgs| Some(
+        (0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
+    ));
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {

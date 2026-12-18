@@ -792,9 +792,8 @@ fn main_0() -> i32 {
         }) == (bags.decay().offset(2)))
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    let bag_map: Value<Map<Bag, (Value<Bag>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_bag_map = std::mem::DropGuard::new(bag_map.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+    object!(bag_map, (Map<Bag, (Value<Bag>, Value<i32>)>), |bag_map| {
+        Map::new()
     });
     match (CxxVector::element(
         (bag_vec.as_pointer()).bind_lvalue(),
@@ -815,18 +814,23 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_28: Value<BidirectionalIterator<(Value<Bag>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            ((*(*Indirection::indirection(
-                (temporary!(
-                    __tmp_28,
-                    (__tmp_28.as_pointer()).write(bag_map.as_pointer().with(
-                        |__m: &Map<Bag, (Value<Bag>, Value<i32>)>| {
-                            __m.find(&bags.decay().offset(2))
-                        }
+            ((*(*{
+                let __v: Value<Ptr<(Value<Bag>, Value<i32>)>> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Indirection::indirection(
+                    (temporary!(
+                        __tmp_28,
+                        (__tmp_28.as_pointer()).write(bag_map.as_pointer().with(
+                            |__m: &Map<Bag, (Value<Bag>, Value<i32>)>| {
+                                __m.find(&bags.decay().offset(2))
+                            }
+                        ))
                     ))
-                ))
-                .bind_lvalue_const()
-            )
-            .as_pointer()
+                    .bind_lvalue_const(),
+                )
+                .as_pointer();
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }
             .upgrade()
             .deref())
             .1

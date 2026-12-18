@@ -11,10 +11,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let m: Value<Map<i32, (Value<i32>, Value<f64>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
-    });
+    object!(m, (Map<i32, (Value<i32>, Value<f64>)>), |m| Map::new());
     {
         let i: Value<i32> = Rc::new(RefCell::new(0));
         let mut k: i32 = 100;

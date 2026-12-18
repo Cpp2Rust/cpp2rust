@@ -11,13 +11,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let x: Value<Vec<i8>> = Rc::new(RefCell::new({
+    object!(x, (Vec<i8>), |x| {
         let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
         __bytes.push(0);
         __bytes
-    }));
-    let _dtor_x = std::mem::DropGuard::new(x.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
     });
     {
         object!(__begin1, (RandomAccessIterator<i8>), |__begin1| (__begin1

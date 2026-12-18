@@ -14,20 +14,14 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut a: Map<i32, (i32, i32)> = Map::new();
-    let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
-    });
+    object!(a, (Map<i32, (i32, i32)>), |a| Map::new());
     (*a.subscript_move(&mut (1), || 0_i32)) = 10;
     object!(b, (Map<i32, (i32, i32)>), |b| {
         CopyConstructible::copy_constructor((b), (&raw const *&mut a).bind_lvalue_const())
     });
     (*b.subscript_move(&mut (1), || 0_i32)) = 20;
     assert!(((*a.subscript_move(&mut (1), || 0_i32)) == (10)));
-    let mut x: Map<i32, (i32, i32)> = Map::new();
-    let _dtor_x = std::mem::DropGuard::new(&raw mut x, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
-    });
+    object!(x, (Map<i32, (i32, i32)>), |x| Map::new());
     (*x.subscript_move(&mut (2), || 0_i32)) = 3;
     object!(y, (Map<i32, (i32, i32)>), |y| {
         CopyConstructible::copy_constructor((y), (&raw const *&mut x).bind_lvalue_const())

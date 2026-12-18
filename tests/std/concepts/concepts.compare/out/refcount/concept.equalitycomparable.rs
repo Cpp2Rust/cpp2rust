@@ -299,9 +299,13 @@ pub fn test_3() {
         ))
     };
     assert!(
-        (Indirection::indirection((found.as_pointer()).bind_lvalue_const())
-            .as_pointer()
-            .with(|__s| __s.value)
+        ({
+            let __v: Value<Ptr<p1_different_types_Meters>> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Indirection::indirection((found.as_pointer()).bind_lvalue_const()).as_pointer();
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }
+        .with(|__s| __s.value)
             == 2)
     );
     {

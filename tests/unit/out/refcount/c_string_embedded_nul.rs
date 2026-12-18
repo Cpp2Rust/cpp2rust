@@ -40,13 +40,10 @@ fn main_0() -> i32 {
             false => -1,
         }
     };
-    let s: Value<Vec<i8>> = Rc::new(RefCell::new({
+    object!(s, (Vec<i8>), |s| {
         let mut __bytes = buf.decay().to_c_bytes();
         __bytes.push(0);
         __bytes
-    }));
-    let _dtor_s = std::mem::DropGuard::new(s.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
     });
     printf!(b"%zu\n", ((*s.borrow()).len() - 1));
     printf!(
@@ -61,13 +58,10 @@ fn main_0() -> i32 {
         })
     );
     let mut lit: Ptr<i8> = Ptr::<i8>::from_string_literal(b"xy\0zw");
-    let t: Value<Vec<i8>> = Rc::new(RefCell::new({
+    object!(t, (Vec<i8>), |t| {
         let mut __bytes = lit.to_c_bytes();
         __bytes.push(0);
         __bytes
-    }));
-    let _dtor_t = std::mem::DropGuard::new(t.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
     });
     printf!(b"%zu\n", ((*t.borrow()).len() - 1));
     return 0;

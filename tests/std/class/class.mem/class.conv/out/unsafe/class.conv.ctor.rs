@@ -60,7 +60,7 @@ pub unsafe fn test_1() {
         p1_implicit_conversion_by_constructor_Meters::constructor_1(5)
     );
     assert!(((m.value) == (5)));
-    let mut source: (i32, i32) = (3, 4);
+    object!(source, ((i32, i32)), |source| (3, 4));
     object!(
         copied,
         ((p1_implicit_conversion_by_constructor_Meters, i64)),
@@ -81,7 +81,7 @@ pub unsafe fn test_1() {
         ((p1_implicit_conversion_by_constructor_Meters, i64)),
         |moved| {
             temporary!(__tmp_1: (i32, i32) = ZeroInitialization::zero_init());
-            match ((temporary!(__tmp_1 = (6, 7)) as *mut (i32, i32)),) {
+            match ((temporary!(__tmp_1, (6, 7)) as *mut (i32, i32)),) {
                 (__tmp_0,) => {
                     {
                         let (__return, (__arg0,)) =
@@ -125,7 +125,7 @@ pub unsafe fn test_2() {
         ((p2_explicit_constructor_Celsius, i32)),
         |converted| {
             temporary!(__tmp_3: (i32, i32) = ZeroInitialization::zero_init());
-            match ((temporary!(__tmp_3 = (5, 6)) as *mut (i32, i32)),) {
+            match ((temporary!(__tmp_3, (5, 6)) as *mut (i32, i32)),) {
                 (__tmp_2,) => {
                     {
                         let (__return, (__arg0,)) =

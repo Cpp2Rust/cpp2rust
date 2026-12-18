@@ -36,10 +36,15 @@ pub fn test_0() {
     ));
     assert!({
         let __a = libcc2rs::PartialOrdering::from(
-            (CxxVector::compare_three_way(
-                (a.as_pointer()).bind_lvalue_const(),
-                (b.as_pointer()).bind_lvalue_const(),
-            )),
+            ({
+                let __v: Value<libcc2rs::StrongOrdering> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                CxxVector::compare_three_way(
+                    (a.as_pointer()).bind_lvalue_const(),
+                    (b.as_pointer()).bind_lvalue_const(),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }),
         );
         let __b = libcc2rs::PartialOrdering::from(
             ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) }),
@@ -50,10 +55,15 @@ pub fn test_0() {
     });
     assert!({
         let __a = libcc2rs::PartialOrdering::from(
-            (CxxVector::compare_three_way(
-                (b.as_pointer()).bind_lvalue_const(),
-                (a.as_pointer()).bind_lvalue_const(),
-            )),
+            ({
+                let __v: Value<libcc2rs::StrongOrdering> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                CxxVector::compare_three_way(
+                    (b.as_pointer()).bind_lvalue_const(),
+                    (a.as_pointer()).bind_lvalue_const(),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }),
         );
         let __b = libcc2rs::PartialOrdering::from(
             ({ (*libcc2rs::strong_ordering_greater().upgrade().deref()) }),
@@ -64,10 +74,15 @@ pub fn test_0() {
     });
     assert!({
         let __a = libcc2rs::PartialOrdering::from(
-            (CxxVector::compare_three_way(
-                (a.as_pointer()).bind_lvalue_const(),
-                (a.as_pointer()).bind_lvalue_const(),
-            )),
+            ({
+                let __v: Value<libcc2rs::StrongOrdering> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                CxxVector::compare_three_way(
+                    (a.as_pointer()).bind_lvalue_const(),
+                    (a.as_pointer()).bind_lvalue_const(),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }),
         );
         let __b = libcc2rs::PartialOrdering::from(
             ({ (*libcc2rs::strong_ordering_equal().upgrade().deref()) }),
@@ -78,10 +93,15 @@ pub fn test_0() {
     });
     assert!({
         let __a = libcc2rs::PartialOrdering::from(
-            (CxxVector::compare_three_way(
-                (a.as_pointer()).bind_lvalue_const(),
-                (c.as_pointer()).bind_lvalue_const(),
-            )),
+            ({
+                let __v: Value<libcc2rs::StrongOrdering> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                CxxVector::compare_three_way(
+                    (a.as_pointer()).bind_lvalue_const(),
+                    (c.as_pointer()).bind_lvalue_const(),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }),
         );
         let __b = libcc2rs::PartialOrdering::from(
             ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) }),
@@ -152,10 +172,15 @@ pub fn test_1() {
     });
     assert!({
         let __a = libcc2rs::PartialOrdering::from(
-            (CxxVector::compare_three_way(
-                (a.as_pointer()).bind_lvalue_const(),
-                (b.as_pointer()).bind_lvalue_const(),
-            )),
+            ({
+                let __v: Value<libcc2rs::WeakOrdering> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                CxxVector::compare_three_way(
+                    (a.as_pointer()).bind_lvalue_const(),
+                    (b.as_pointer()).bind_lvalue_const(),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }),
         );
         let __b = libcc2rs::PartialOrdering::from(
             ({ (*libcc2rs::weak_ordering_less().upgrade().deref()) }),
@@ -166,10 +191,15 @@ pub fn test_1() {
     });
     assert!({
         let __a = libcc2rs::PartialOrdering::from(
-            (CxxVector::compare_three_way(
-                (b.as_pointer()).bind_lvalue_const(),
-                (a.as_pointer()).bind_lvalue_const(),
-            )),
+            ({
+                let __v: Value<libcc2rs::WeakOrdering> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                CxxVector::compare_three_way(
+                    (b.as_pointer()).bind_lvalue_const(),
+                    (a.as_pointer()).bind_lvalue_const(),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }),
         );
         let __b = libcc2rs::PartialOrdering::from(
             ({ (*libcc2rs::weak_ordering_greater().upgrade().deref()) }),
@@ -180,10 +210,15 @@ pub fn test_1() {
     });
     assert!({
         let __a = libcc2rs::PartialOrdering::from(
-            (CxxVector::compare_three_way(
-                (a.as_pointer()).bind_lvalue_const(),
-                (a.as_pointer()).bind_lvalue_const(),
-            )),
+            ({
+                let __v: Value<libcc2rs::WeakOrdering> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                CxxVector::compare_three_way(
+                    (a.as_pointer()).bind_lvalue_const(),
+                    (a.as_pointer()).bind_lvalue_const(),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }),
         );
         let __b = libcc2rs::PartialOrdering::from(
             ({ (*libcc2rs::weak_ordering_equivalent().upgrade().deref()) }),
@@ -339,10 +374,15 @@ pub fn test_2() {
     });
     assert!({
         let __a = libcc2rs::PartialOrdering::from(
-            (CxxVector::compare_three_way(
-                (a.as_pointer()).bind_lvalue_const(),
-                (b.as_pointer()).bind_lvalue_const(),
-            )),
+            ({
+                let __v: Value<libcc2rs::StrongOrdering> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                CxxVector::compare_three_way(
+                    (a.as_pointer()).bind_lvalue_const(),
+                    (b.as_pointer()).bind_lvalue_const(),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }),
         );
         let __b = libcc2rs::PartialOrdering::from(
             ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) }),
@@ -391,10 +431,15 @@ pub fn test_3() {
     ));
     assert!({
         let __a = libcc2rs::PartialOrdering::from(
-            (CxxVector::compare_three_way(
-                (a.as_pointer()).bind_lvalue_const(),
-                (b.as_pointer()).bind_lvalue_const(),
-            )),
+            ({
+                let __v: Value<libcc2rs::PartialOrdering> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                CxxVector::compare_three_way(
+                    (a.as_pointer()).bind_lvalue_const(),
+                    (b.as_pointer()).bind_lvalue_const(),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }),
         );
         let __b = libcc2rs::PartialOrdering::from(
             ({ (*libcc2rs::partial_ordering_unordered().upgrade().deref()) }),
@@ -488,10 +533,15 @@ pub fn test_4() {
     });
     assert!({
         let __a = libcc2rs::PartialOrdering::from(
-            (CxxVector::compare_three_way(
-                (a.as_pointer()).bind_lvalue_const(),
-                (b.as_pointer()).bind_lvalue_const(),
-            )),
+            ({
+                let __v: Value<libcc2rs::StrongOrdering> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                CxxVector::compare_three_way(
+                    (a.as_pointer()).bind_lvalue_const(),
+                    (b.as_pointer()).bind_lvalue_const(),
+                );
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }),
         );
         let __b = libcc2rs::PartialOrdering::from(
             ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) }),

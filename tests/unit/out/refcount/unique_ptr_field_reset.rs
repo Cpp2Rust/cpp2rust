@@ -34,7 +34,7 @@ impl Holder {
         field_ptr!(this, data).write(p.to_owned_opt());
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, data).write(None);
+        None;
         field!(this, n).write(0_i32);
     }
 }

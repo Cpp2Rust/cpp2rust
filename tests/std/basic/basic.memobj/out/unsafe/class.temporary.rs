@@ -1706,7 +1706,11 @@ pub unsafe fn test_71() {
         );
         assert!(
             ((count_4()) == (0))
-                && ((CxxInitializerList::size((&mut list).bind_lvalue_const())) == (2_usize))
+                && (({
+                    let mut __v: usize = ZeroInitialization::zero_init();
+                    CxxInitializerList::size((&mut list).bind_lvalue_const());
+                    __v
+                }) == (2_usize))
         );
     }
     assert!(

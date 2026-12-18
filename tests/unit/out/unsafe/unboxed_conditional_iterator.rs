@@ -98,21 +98,24 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                 };
                 {
                     temporary!(__tmp_4: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
-                    (*code.offset((i) as isize)) = ((match ((temporary!(
-                        __tmp_4,
-                        (&raw mut __tmp_4).write(CxxVector::begin((&mut items).bind_lvalue()))
-                    )
-                        as *const RandomAccessIterator<u32>),)
-                    {
-                        (__tmp_3,) => {
-                            let mut __r: isize = 0;
-                            Subtraction::subtraction(
-                                &raw mut __r,
-                                (&mut it).bind_lvalue_const(),
-                                (__tmp_3).bind_lvalue_const(),
-                            );
-                            __r
-                        }
+                    (*code.offset((i) as isize)) = (({
+                        let mut __v: isize = ZeroInitialization::zero_init();
+                        match ((temporary!(
+                            __tmp_4,
+                            (&raw mut __tmp_4).write(CxxVector::begin((&mut items).bind_lvalue()))
+                        ) as *const RandomAccessIterator<u32>),)
+                        {
+                            (__tmp_3,) => {
+                                let mut __r: isize = 0;
+                                Subtraction::subtraction(
+                                    &raw mut __r,
+                                    (&mut it).bind_lvalue_const(),
+                                    (__tmp_3).bind_lvalue_const(),
+                                );
+                                __r
+                            }
+                        };
+                        __v
                     }) as u32)
                 };
                 {

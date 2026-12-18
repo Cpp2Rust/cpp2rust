@@ -27,13 +27,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0(::std::env::args().len() as i32, argv.decay()));
 }
 fn main_0(argc: i32, argv: Ptr<Ptr<i8>>) -> i32 {
-    let s: Value<Vec<i8>> = Rc::new(RefCell::new({
+    object!(s, (Vec<i8>), |s| {
         let mut __bytes = (elem!(argv, 0).read()).to_c_bytes();
         __bytes.push(0);
         __bytes
-    }));
-    let _dtor_s = std::mem::DropGuard::new(s.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
     });
     assert!((argc == 1));
     assert!(({ (((*s.borrow()).len() - 1) > 0_usize) }));

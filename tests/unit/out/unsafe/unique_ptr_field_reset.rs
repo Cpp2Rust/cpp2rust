@@ -35,7 +35,7 @@ impl Holder {
         };
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).data).write(None);
+        None;
         (&raw mut (*this).n).write(0_i32);
     }
 }

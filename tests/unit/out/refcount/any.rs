@@ -28,15 +28,13 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let a: Value<Option<Rc<dyn std::any::Any>>> =
-        Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
+    object!(a, (Option<Rc<dyn std::any::Any>>), |a| Some(Rc::new(
+        RefCell::new({
             let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Point::constructor_1(__v.as_pointer(), 3, 4);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        })))));
-    let _dtor_a = std::mem::DropGuard::new(a.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
-    });
+        })
+    )));
     assert!(({ (*a.borrow()).is_some() }));
     let mut p: Ptr<Point> = {
         let mut __tmp_0 = { (a.as_pointer()) };
@@ -101,11 +99,9 @@ fn main_0() -> i32 {
         .with(|__s| __s.y)
             == 6)
     );
-    let b: Value<Option<Rc<dyn std::any::Any>>> =
-        Rc::new(RefCell::new(Some(Rc::new(RefCell::new(7)))));
-    let _dtor_b = std::mem::DropGuard::new(b.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
-    });
+    object!(b, (Option<Rc<dyn std::any::Any>>), |b| Some(Rc::new(
+        RefCell::new(7)
+    )));
     assert!(
         (({
             let mut __tmp_4 = { (b.as_pointer()) };

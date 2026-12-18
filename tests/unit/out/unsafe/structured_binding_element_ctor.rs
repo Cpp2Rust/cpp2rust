@@ -86,7 +86,7 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (before_copies)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (before_moves)));
     assert!(((__decomp_6.a.v) == (1)));
-    let mut p: (Elem, Elem) = {
+    object!(p, ((Elem, Elem)), |p| {
         temporary!(__tmp_0: Elem = ZeroInitialization::zero_init());
         temporary!(__tmp_1: Elem = ZeroInitialization::zero_init());
         (
@@ -113,7 +113,7 @@ unsafe fn main_0() -> i32 {
                 __v
             },
         )
-    };
+    });
     before_copies = (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
     object!(__decomp_7, ((Elem, Elem)), |__decomp_7| {
         CopyConstructible::copy_constructor(

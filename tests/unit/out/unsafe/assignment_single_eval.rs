@@ -1729,14 +1729,11 @@ pub unsafe fn test_stable_containers_58() {
     };
     let mut a: [u32; 2] = [10_u32, 20_u32];
     a[(k as usize)] = (a[(k as usize)]).wrapping_add((1_u32 as u32));
-    let mut s: Vec<libc::c_char> = std::slice::from_raw_parts(
+    object!(s, (Vec<libc::c_char>), |s| std::slice::from_raw_parts(
         c"ab".as_ptr(),
-        (0..).take_while(|&i| *c"ab".as_ptr().add(i) != 0).count() + 1,
+        (0..).take_while(|&i| *c"ab".as_ptr().add(i) != 0).count() + 1
     )
-    .to_vec();
-    let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
-    });
+    .to_vec());
     s[(k as usize)] = ((s[(k as usize)] as i32) + 1) as libc::c_char;
     object!(owner, (Counts_59), |owner| {
         Constructor::constructor(
@@ -1879,10 +1876,7 @@ pub unsafe fn test_stable_containers_58() {
             (*__tmp_154)
         }
     }) as u32);
-    let mut m: Map<i32, (i32, u32)> = Map::new();
-    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
-    });
+    object!(m, (Map<i32, (i32, u32)>), |m| Map::new());
     (*m.subscript(&k, || 0_u32)) = 10_u32;
     let mut mapped_value: u32 = (match ({ 1_u32 }, &mut (*m.subscript(&k, || 0_u32))) {
         (__tmp_155, __tmp_156) => {

@@ -14,62 +14,65 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut str: Vec<libc::c_char> = std::slice::from_raw_parts(
+    object!(str, (Vec<libc::c_char>), |str| std::slice::from_raw_parts(
         c"Hello, world!\n".as_ptr(),
         (0..)
             .take_while(|&i| *c"Hello, world!\n".as_ptr().add(i) != 0)
             .count()
-            + 1,
+            + 1
     )
-    .to_vec();
-    let _dtor_str = std::mem::DropGuard::new(&raw mut str, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
-    });
+    .to_vec());
     let file: [libc::c_char; 27] = std::mem::transmute(*b"test_stdcopy_ostream\xc3\xa9.txt\0");
     {
-        let mut ofs: ::std::fs::File = {
+        object!(ofs, (::std::fs::File), |ofs| {
             use ::std::os::unix::ffi::OsStrExt;
             ::std::fs::File::create(::std::ffi::OsStr::from_bytes(
                 ::std::ffi::CStr::from_ptr(file.as_ptr()).to_bytes(),
             ))
             .unwrap()
-        };
-        let _dtor_ofs = std::mem::DropGuard::new(&raw mut ofs, |__p| unsafe {
-            Destructible::destroy(BindTo::bind_lvalue(__p))
         });
         {
             temporary!(__tmp_1: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
             temporary!(__tmp_3: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
-            match (
-                (temporary!(
-                    __tmp_1,
-                    (&raw mut __tmp_1).write(RandomAccessIterator::Vec(str.as_mut_ptr()))
-                ) as *mut RandomAccessIterator<libc::c_char>),
-                (temporary!(
-                    __tmp_3,
-                    (&raw mut __tmp_3).write(RandomAccessIterator::Vec(
-                        str.as_mut_ptr().add(str.len() - 1)
-                    ))
-                ) as *mut RandomAccessIterator<libc::c_char>),
-                { &mut ofs },
-            ) {
-                (__tmp_0, __tmp_2, mut __tmp_4) => {
-                    let __it = (__tmp_0).bind_parameter_object().as_ptr();
-                    let __last = (__tmp_2).bind_parameter_object().as_ptr();
-                    let __out = &mut *__tmp_4;
-                    let mut __bytes: Vec<u8> = Vec::new();
-                    while NotEqualComparable::is_not_equal(
-                        __it.bind_lvalue_const(),
-                        __last.bind_lvalue_const(),
-                    ) {
-                        __bytes.push(
-                            *Indirection::indirection(__it.bind_lvalue_const()).as_ptr() as u8
-                        );
-                        PrefixIncrement::prefix_increment(__it.bind_lvalue());
+            {
+                let mut __v: *mut ::std::fs::File = ZeroInitialization::zero_init();
+                match (
+                    (temporary!(
+                        __tmp_1,
+                        (&raw mut __tmp_1).write(RandomAccessIterator::Vec(str.as_mut_ptr()))
+                    ) as *mut RandomAccessIterator<libc::c_char>),
+                    (temporary!(
+                        __tmp_3,
+                        (&raw mut __tmp_3).write(RandomAccessIterator::Vec(
+                            str.as_mut_ptr().add(str.len() - 1)
+                        ))
+                    ) as *mut RandomAccessIterator<libc::c_char>),
+                    {
+                        {
+                            let mut __v: *mut ::std::fs::File = ZeroInitialization::zero_init();
+                            &mut ofs;
+                            __v
+                        }
+                    },
+                ) {
+                    (__tmp_0, __tmp_2, mut __tmp_4) => {
+                        let __it = (__tmp_0).bind_parameter_object().as_ptr();
+                        let __last = (__tmp_2).bind_parameter_object().as_ptr();
+                        let __out = &mut *__tmp_4;
+                        let mut __bytes: Vec<u8> = Vec::new();
+                        while NotEqualComparable::is_not_equal(
+                            __it.bind_lvalue_const(),
+                            __last.bind_lvalue_const(),
+                        ) {
+                            __bytes
+                                .push(*Indirection::indirection(__it.bind_lvalue_const()).as_ptr()
+                                    as u8);
+                            PrefixIncrement::prefix_increment(__it.bind_lvalue());
+                        }
+                        __out.write_all(&__bytes);
+                        __tmp_4
                     }
-                    __out.write_all(&__bytes);
-                    __tmp_4
-                }
+                };
             }
         };
         write!(ofs, "{:}", 42,);

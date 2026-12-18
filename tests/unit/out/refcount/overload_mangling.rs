@@ -188,10 +188,8 @@ fn main_0() -> i32 {
         assert!(
             (({
                 temporary!(
-                    __tmp_1 = Rc::new(RefCell::new((
-                        Rc::new(RefCell::new(1)),
-                        Rc::new(RefCell::new(2))
-                    )))
+                    __tmp_1,
+                    (Rc::new(RefCell::new(1)), Rc::new(RefCell::new(2)))
                 );
                 S::pick_8(
                     LvalueRef::bind(s.as_pointer()),
@@ -205,10 +203,8 @@ fn main_0() -> i32 {
         assert!(
             (({
                 temporary!(
-                    __tmp_2 = Rc::new(RefCell::new((
-                        Rc::new(RefCell::new(1)),
-                        Rc::new(RefCell::new(2_i64))
-                    )))
+                    __tmp_2,
+                    (Rc::new(RefCell::new(1)), Rc::new(RefCell::new(2_i64)))
                 );
                 S::pick_9(
                     LvalueRef::bind(s.as_pointer()),
@@ -250,10 +246,8 @@ fn main_0() -> i32 {
         assert!(
             (({
                 temporary!(
-                    __tmp_3 = Rc::new(RefCell::new((
-                        Rc::new(RefCell::new(1)),
-                        Rc::new(RefCell::new(2_i64))
-                    )))
+                    __tmp_3,
+                    (Rc::new(RefCell::new(1)), Rc::new(RefCell::new(2_i64)))
                 );
                 S::combine_13(
                     LvalueRef::bind(s.as_pointer()),
@@ -271,10 +265,8 @@ fn main_0() -> i32 {
         assert!(
             (({
                 temporary!(
-                    __tmp_4 = Rc::new(RefCell::new((
-                        Rc::new(RefCell::new(1)),
-                        Rc::new(RefCell::new(2))
-                    )))
+                    __tmp_4,
+                    (Rc::new(RefCell::new(1)), Rc::new(RefCell::new(2)))
                 );
                 S::combine_14(
                     LvalueRef::bind(s.as_pointer()),

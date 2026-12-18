@@ -38,10 +38,7 @@ unsafe fn main_0() -> i32 {
         let mut select_receiver: i32 = 1;
         'loop_: while ((select_receiver) >= (0)) {
             'for_body: {
-                let mut m: Map<i32, (i32, CxxVector<i32>)> = Map::new();
-                let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
-                    Destructible::destroy(BindTo::bind_lvalue(__p))
-                });
+                object!(m, (Map<i32, (i32, CxxVector<i32>)>), |m| Map::new());
                 object!(v, (CxxVector<i32>), |v| Constructor::constructor(
                     (v),
                     (
@@ -83,7 +80,14 @@ unsafe fn main_0() -> i32 {
                                     )
                                 )
                                     as *mut BidirectionalIterator<(i32, CxxVector<i32>)>),
-                                { (1, (v).clone()) },
+                                {
+                                    {
+                                        let mut __v: (i32, CxxVector<i32>) =
+                                            ZeroInitialization::zero_init();
+                                        (1, (v).clone());
+                                        __v
+                                    }
+                                },
                             ) {
                                 (mut __tmp_0, __tmp_1, mut __tmp_4) => {
                                     let _ = (__tmp_1).bind_parameter_object();
@@ -117,7 +121,15 @@ unsafe fn main_0() -> i32 {
                                     )
                                 ))
                                 .bind_parameter_object();
-                                (&raw mut __v).write(m.emplace((1, (v).clone())).0)
+                                (&raw mut __v).write(
+                                    m.emplace({
+                                        let mut __v: (i32, CxxVector<i32>) =
+                                            ZeroInitialization::zero_init();
+                                        (1, (v).clone());
+                                        __v
+                                    })
+                                    .0,
+                                )
                             };
                         }
                     };

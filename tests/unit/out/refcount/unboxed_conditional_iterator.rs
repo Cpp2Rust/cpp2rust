@@ -104,21 +104,26 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                 };
                 {
                     temporary!(__tmp_4: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                    let __rhs = ((match (temporary!(
-                        __tmp_4,
-                        (__tmp_4.as_pointer())
-                            .write(CxxVector::begin((items.as_pointer()).bind_lvalue()))
-                    ),)
-                    {
-                        (__tmp_3,) => {
-                            let __r: Value<isize> = Rc::new(RefCell::new(0));
-                            Subtraction::subtraction(
-                                __r.as_pointer(),
-                                (it.as_pointer()).bind_lvalue_const(),
-                                ((__tmp_3).clone()).bind_lvalue_const(),
-                            );
-                            __r.as_pointer().read()
-                        }
+                    let __rhs = (({
+                        let __v: Value<isize> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        match (temporary!(
+                            __tmp_4,
+                            (__tmp_4.as_pointer())
+                                .write(CxxVector::begin((items.as_pointer()).bind_lvalue()))
+                        ),)
+                        {
+                            (__tmp_3,) => {
+                                let __r: Value<isize> = Rc::new(RefCell::new(0));
+                                Subtraction::subtraction(
+                                    __r.as_pointer(),
+                                    (it.as_pointer()).bind_lvalue_const(),
+                                    ((__tmp_3).clone()).bind_lvalue_const(),
+                                );
+                                __r.as_pointer().read()
+                            }
+                        };
+                        Rc::try_unwrap(__v).ok().unwrap().into_inner()
                     }) as u32);
                     elem!(code, i).write(__rhs)
                 };

@@ -286,8 +286,8 @@ impl DisjointSet {
         }
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).rank).write(None);
-        (&raw mut (*this).parent).write(None);
+        None;
+        None;
         (&raw mut (*this).n).write(0_i32);
     }
 }
@@ -305,7 +305,7 @@ pub struct Graph {
 }
 impl Graph {
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).edges).write(None);
+        None;
         (&raw mut (*this).V).write(0_i32);
         (&raw mut (*this).E).write(0_i32);
     }
@@ -316,21 +316,18 @@ pub unsafe fn MSTKruskal_2(graph: *mut Graph) -> f64 {
         let _end: i32 = (((*graph).E) - (1));
         quicksort_1(_arr, 0, _end)
     });
-    let mut set: DisjointSet = DisjointSet {
-        rank: Some(
+    object!(set, (DisjointSet), |set| {
+        Some(
             (0..((*graph).V as usize))
                 .map(|_| 0_i32)
                 .collect::<Box<[_]>>(),
-        ),
-        parent: Some(
+        );
+        Some(
             (0..((*graph).V as usize))
                 .map(|_| 0_i32)
                 .collect::<Box<[_]>>(),
-        ),
-        n: (*graph).V,
-    };
-    let _dtor_set = std::mem::DropGuard::new(&raw mut set, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        );
+        (&raw mut (*set).n).write((*graph).V);
     });
     DisjointSet::makeSet(LvalueRef::bind(&raw mut set));
     let mut total_weight: f64 = 0_f64;
@@ -377,17 +374,14 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut V: i32 = 4;
     let mut E: i32 = 5;
-    let mut graph: Graph = Graph {
-        edges: Some(
+    object!(graph, (Graph), |graph| {
+        Some(
             (0..(E as usize))
                 .map(|_| <Edge>::default())
                 .collect::<Box<[_]>>(),
-        ),
-        V: V,
-        E: E,
-    };
-    let _dtor_graph = std::mem::DropGuard::new(&raw mut graph, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+        );
+        (&raw mut (*graph).V).write(V);
+        (&raw mut (*graph).E).write(E);
     });
     (*graph
         .edges

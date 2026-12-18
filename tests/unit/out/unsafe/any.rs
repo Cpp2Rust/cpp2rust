@@ -29,14 +29,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut a: Option<Box<dyn std::any::Any>> = Some(Box::new({
+    object!(a, (Option<Box<dyn std::any::Any>>), |a| Some(Box::new({
         let mut __v: Point = ZeroInitialization::zero_init();
         Point::constructor_1(&raw mut __v, 3, 4);
         __v
-    }));
-    let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
-    });
+    })));
     assert!(a.is_some());
     let mut p: *mut Point = match (&mut a as *mut Option<Box<dyn std::any::Any>>)
         .as_mut()
@@ -80,10 +77,7 @@ unsafe fn main_0() -> i32 {
         })
         .y) == (6))
     );
-    let mut b: Option<Box<dyn std::any::Any>> = Some(Box::new(7));
-    let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
-    });
+    object!(b, (Option<Box<dyn std::any::Any>>), |b| Some(Box::new(7)));
     assert!(
         ((*match (&mut b as *mut Option<Box<dyn std::any::Any>>)
             .as_mut()

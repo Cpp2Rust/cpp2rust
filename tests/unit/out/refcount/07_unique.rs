@@ -9,7 +9,7 @@ use std::rc::{Rc, Weak};
 pub fn fn_0(__return: Ptr<Option<Value<i32>>>, u: ParameterObject<Option<Value<i32>>>) {
     let u = u.as_pointer();
     ({ (*u.upgrade().deref()).as_pointer() }).write(10);
-    __return.write(u.with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
+    u.with_mut(|__v: &mut Option<Value<i32>>| __v.take());
     return;
 }
 pub fn main() {
@@ -17,10 +17,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let f: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(8)))));
-    let _dtor_f = std::mem::DropGuard::new(f.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
-    });
+    object!(f, (Option<Value<i32>>), |f| Some(Rc::new(RefCell::new(8))));
     ({ (*f.borrow()).as_pointer() }).write(9);
     let mut f_ptr1: Ptr<i32> = ({ (*f.borrow()).as_pointer() });
     f_ptr1.write(10);
@@ -29,9 +26,8 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_0: Value<Option<Value<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            (*f.borrow_mut()) =
-                (temporary!(__tmp_0 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(9)))))))
-                    .with_mut(|__v: &mut Option<Value<i32>>| __v.take());
+            (*f.borrow_mut()) = (temporary!(__tmp_0, Some(Rc::new(RefCell::new(9)))))
+                .with_mut(|__v: &mut Option<Value<i32>>| __v.take());
         }
     };
     {
@@ -41,7 +37,7 @@ fn main_0() -> i32 {
             (*f.borrow_mut()) = (temporary!(
                 __tmp_1,
                 ({
-                    temporary!(__tmp_2 = Rc::new(RefCell::new((*f.borrow_mut()).take())));
+                    temporary!(__tmp_2, (*f.borrow_mut()).take());
                     fn_0(
                         __tmp_1.as_pointer(),
                         ParameterObject::bind(__tmp_2.as_pointer()),

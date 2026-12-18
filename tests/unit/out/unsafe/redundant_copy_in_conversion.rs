@@ -23,7 +23,12 @@ pub unsafe fn sink_0(it: ParameterObject<BidirectionalIterator<(i32, i32)>>) -> 
             .bind_lvalue_const(),
         )
     } {
-        (*Indirection::indirection((it).bind_lvalue_const()).as_ptr()).1
+        (*{
+            let mut __v: *mut (i32, i32) = ZeroInitialization::zero_init();
+            Indirection::indirection((it).bind_lvalue_const()).as_ptr();
+            __v
+        })
+        .1
     } else {
         0
     };
@@ -35,10 +40,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut m: Map<i32, (i32, i32)> = Map::new();
-    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
-    });
+    object!(m, (Map<i32, (i32, i32)>), |m| Map::new());
     (*m.subscript_move(&mut (0), || 0_i32)) = 1;
     object!(end, (BidirectionalIterator<(i32, i32)>), |end| (end)
         .write(m.end()));
@@ -112,10 +114,14 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((*Indirection::indirection((&mut const_middle).bind_lvalue_const()).as_ptr()) == (8_u32))
     );
-    assert!(Cpp17EqualityComparable::is_equal(
-        (&mut const_middle).bind_lvalue_const(),
-        (&mut middle).bind_lvalue_const()
-    ));
+    assert!({
+        let mut __v: bool = ZeroInitialization::zero_init();
+        Cpp17EqualityComparable::is_equal(
+            (&mut const_middle).bind_lvalue_const(),
+            (&mut middle).bind_lvalue_const(),
+        );
+        __v
+    });
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

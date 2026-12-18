@@ -7,10 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_0() {
-    let m: Value<Map<i32, (Value<i32>, Value<Vec<i8>>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
-    });
+    object!(m, (Map<i32, (Value<i32>, Value<Vec<i8>>)>), |m| Map::new());
     let key: Value<i32> = Rc::new(RefCell::new(1));
     assert!(
         ({
@@ -28,13 +25,18 @@ pub fn test_0() {
             .read()) as i32)
             == (('\0' as i8) as i32))
     );
-    assert!(({ ((*m.borrow()).len() == 1_usize) }));
+    assert!(
+        ({
+            ({
+                let __v: Value<usize> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                (*m.borrow()).len();
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            } == 1_usize)
+        })
+    );
 }
 pub fn test_1() {
-    let m: Value<Map<i32, (Value<i32>, Value<Vec<i8>>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
-    });
+    object!(m, (Map<i32, (Value<i32>, Value<Vec<i8>>)>), |m| Map::new());
     assert!(
         (((*match ((Rc::new(RefCell::new(1))).as_pointer(),) {
             (__tmp_0,) => {
@@ -60,7 +62,15 @@ pub fn test_1() {
                 == (('\0' as i8) as i32))
         )
     };
-    assert!(({ ((*m.borrow()).len() == 1_usize) }));
+    assert!(
+        ({
+            ({
+                let __v: Value<usize> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                (*m.borrow()).len();
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            } == 1_usize)
+        })
+    );
 }
 pub fn main() {
     __cpp2rust_init_globals();

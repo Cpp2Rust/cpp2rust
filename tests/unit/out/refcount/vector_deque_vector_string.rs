@@ -15,7 +15,12 @@ fn main_0() -> i32 {
         DefaultConstructible::default_constructor((v.clone()))
     });
     {
-        let __init: Value<Vec<CxxVector<Vec<i8>>>> = Rc::new(RefCell::new(Vec::new()));
+        let __init: Value<Vec<CxxVector<Vec<i8>>>> = Rc::new(RefCell::new({
+            let __v: Value<Vec<CxxVector<Vec<i8>>>> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Vec::new();
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
         object!(@guard __init);
         CxxVector::emplace_back(
             (v.as_pointer()).bind_lvalue(),
@@ -25,7 +30,12 @@ fn main_0() -> i32 {
         )
     };
     {
-        let __init: Value<Vec<CxxVector<Vec<i8>>>> = Rc::new(RefCell::new(Vec::new()));
+        let __init: Value<Vec<CxxVector<Vec<i8>>>> = Rc::new(RefCell::new({
+            let __v: Value<Vec<CxxVector<Vec<i8>>>> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Vec::new();
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }));
         object!(@guard __init);
         CxxVector::emplace_back(
             (v.as_pointer()).bind_lvalue(),
@@ -41,13 +51,11 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (row.as_pointer()).bind_lvalue(),
-            (temporary!(
-                __tmp_0 = Rc::new(RefCell::new({
-                    let mut __bytes = Ptr::<i8>::from_string_literal(b"a").to_c_bytes();
-                    __bytes.push(0);
-                    __bytes
-                }))
-            ))
+            (temporary!(__tmp_0, {
+                let mut __bytes = Ptr::<i8>::from_string_literal(b"a").to_c_bytes();
+                __bytes.push(0);
+                __bytes
+            }))
             .bind_rvalue(),
         )
     };
@@ -55,13 +63,11 @@ fn main_0() -> i32 {
         temporary!(__tmp_1: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (row.as_pointer()).bind_lvalue(),
-            (temporary!(
-                __tmp_1 = Rc::new(RefCell::new({
-                    let mut __bytes = Ptr::<i8>::from_string_literal(b"bc").to_c_bytes();
-                    __bytes.push(0);
-                    __bytes
-                }))
-            ))
+            (temporary!(__tmp_1, {
+                let mut __bytes = Ptr::<i8>::from_string_literal(b"bc").to_c_bytes();
+                __bytes.push(0);
+                __bytes
+            }))
             .bind_rvalue(),
         )
     };
@@ -71,13 +77,11 @@ fn main_0() -> i32 {
         temporary!(__tmp_2: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (row.as_pointer()).bind_lvalue(),
-            (temporary!(
-                __tmp_2 = Rc::new(RefCell::new({
-                    let mut __bytes = Ptr::<i8>::from_string_literal(b"def").to_c_bytes();
-                    __bytes.push(0);
-                    __bytes
-                }))
-            ))
+            (temporary!(__tmp_2, {
+                let mut __bytes = Ptr::<i8>::from_string_literal(b"def").to_c_bytes();
+                __bytes.push(0);
+                __bytes
+            }))
             .bind_rvalue(),
         )
     };
@@ -107,26 +111,24 @@ fn main_0() -> i32 {
                 }
             })
             .bind_lvalue(),
-            (temporary!(
-                __tmp_5 = Rc::new(RefCell::new({
-                    let mut r = ({
-                        (*CxxVector::element(
-                            (match (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize),) {
-                                (__tmp_6,) => __tmp_6.decay(),
-                            })
-                            .bind_lvalue(),
-                            1_usize,
-                        )
-                        .upgrade()
-                        .deref())
-                        .clone()
-                    });
-                    r.pop();
-                    Ptr::<i8>::from_string_literal(b"x").with_c_str(|__s| r.extend_from_slice(__s));
-                    r.push(0);
-                    r
-                }))
-            ))
+            (temporary!(__tmp_5, {
+                let mut r = ({
+                    (*CxxVector::element(
+                        (match (CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize),) {
+                            (__tmp_6,) => __tmp_6.decay(),
+                        })
+                        .bind_lvalue(),
+                        1_usize,
+                    )
+                    .upgrade()
+                    .deref())
+                    .clone()
+                });
+                r.pop();
+                Ptr::<i8>::from_string_literal(b"x").with_c_str(|__s| r.extend_from_slice(__s));
+                r.push(0);
+                r
+            }))
             .bind_rvalue(),
         )
     };
@@ -204,13 +206,11 @@ fn main_0() -> i32 {
                 .bind_lvalue(),
                 0_usize,
             ),
-            temporary!(
-                __tmp_16 = Rc::new(RefCell::new({
-                    let mut __bytes = Ptr::<i8>::from_string_literal(b"z").to_c_bytes();
-                    __bytes.push(0);
-                    __bytes
-                }))
-            ),
+            temporary!(__tmp_16, {
+                let mut __bytes = Ptr::<i8>::from_string_literal(b"z").to_c_bytes();
+                __bytes.push(0);
+                __bytes
+            }),
         ) {
             (__tmp_13, __tmp_15) => __tmp_13.with_mut(|__b0| {
                 (*__b0) = __tmp_15.with_mut(|__v| std::mem::replace(__v, vec![0]));
@@ -338,10 +338,7 @@ fn main_0() -> i32 {
         ) == 3_usize)
     );
     assert!((CxxVector::size((row.as_pointer()).bind_lvalue_const()) == 3_usize));
-    let d: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
-    let _dtor_d = std::mem::DropGuard::new(d.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
-    });
+    object!(d, (Vec<i32>), |d| Vec::new());
     let mut first: i32 = 1;
     let mut last: i32 = 2;
     (*d.borrow_mut()).push(first);

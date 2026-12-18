@@ -98,10 +98,7 @@ fn main_0() -> i32 {
             .bind_lvalue_const(),
         )
     };
-    let m: Value<Map<i32, (Value<i32>, Value<f64>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
-    });
+    object!(m, (Map<i32, (Value<i32>, Value<f64>)>), |m| Map::new());
     {
         temporary!(__tmp_6: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(__tmp_6 = Rc::new(RefCell::new(1))),) {

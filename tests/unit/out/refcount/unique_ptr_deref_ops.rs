@@ -11,10 +11,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let p: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(10)))));
-    let _dtor_p = std::mem::DropGuard::new(p.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
-    });
+    object!(p, (Option<Value<i32>>), |p| Some(Rc::new(RefCell::new(10))));
     {
         ({ (*p.borrow()).as_pointer() }).with_mut(|__v| *__v = *__v + 5)
     };
@@ -24,10 +21,7 @@ fn main_0() -> i32 {
     {
         ({ (*p.borrow()).as_pointer() }).with_mut(|__v| *__v = *__v * 2)
     };
-    let q: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(1)))));
-    let _dtor_q = std::mem::DropGuard::new(q.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
-    });
+    object!(q, (Option<Value<i32>>), |q| Some(Rc::new(RefCell::new(1))));
     let mut sum: i32 =
         ((({ (*p.borrow()).as_pointer() }).read()) + (({ (*q.borrow()).as_pointer() }).read()));
     assert!((sum == 25));

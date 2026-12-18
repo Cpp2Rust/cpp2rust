@@ -80,10 +80,7 @@ pub fn test_2() {
     assert!((moves_1.with(|rc| *rc.borrow()) == 0));
 }
 pub fn test_3() {
-    let src: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_src = std::mem::DropGuard::new(src.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
-    });
+    object!(src, (Map<i32, (Value<i32>, Value<i32>)>), |src| Map::new());
     {
         let k: Value<i32> = Rc::new(RefCell::new(1));
         'loop_: while ((*k.borrow()) <= 5) {

@@ -75,10 +75,7 @@ pub unsafe fn test_2() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (0)));
 }
 pub unsafe fn test_3() {
-    let mut src: Map<i32, (i32, i32)> = Map::new();
-    let _dtor_src = std::mem::DropGuard::new(&raw mut src, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
-    });
+    object!(src, (Map<i32, (i32, i32)>), |src| Map::new());
     {
         let mut k: i32 = 1;
         'loop_: while ((k) <= (5)) {

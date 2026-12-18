@@ -20,7 +20,7 @@ pub struct Holder {
 }
 impl Holder {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, val).write(None);
+        None;
     }
 }
 pub fn read_val_0(mut h: Ptr<Holder>) -> i32 {
@@ -38,9 +38,8 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_0: Value<Option<Value<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            (*h.borrow_mut()).val =
-                (temporary!(__tmp_0 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(10)))))))
-                    .with_mut(|__v: &mut Option<Value<i32>>| __v.take());
+            (*h.borrow_mut()).val = (temporary!(__tmp_0, Some(Rc::new(RefCell::new(10)))))
+                .with_mut(|__v: &mut Option<Value<i32>>| __v.take());
         }
     };
     ({ write_val_1((h.as_pointer()), 42) });

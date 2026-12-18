@@ -11,13 +11,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let arr: Value<Vec<i8>> = Rc::new(RefCell::new({
+    object!(arr, (Vec<i8>), |arr| {
         let mut __bytes = Ptr::<i8>::from_string_literal(b"foo").to_c_bytes();
         __bytes.push(0);
         __bytes
-    }));
-    let _dtor_arr = std::mem::DropGuard::new(arr.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
     });
     (*arr.borrow_mut())[1_usize] = ('b' as i8);
     let mut p: Ptr<i8> = arr.decay().offset((1) as isize);
@@ -30,13 +27,10 @@ fn main_0() -> i32 {
         })
     );
     let mut names: [Ptr<i8>; 1] = [arr.decay()];
-    let copy: Value<Vec<i8>> = Rc::new(RefCell::new({
+    object!(copy, (Vec<i8>), |copy| {
         let mut __bytes = names[(0) as usize].to_c_bytes();
         __bytes.push(0);
         __bytes
-    }));
-    let _dtor_copy = std::mem::DropGuard::new(copy.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
     });
     assert!(
         ({

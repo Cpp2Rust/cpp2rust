@@ -38,13 +38,13 @@ const _: () = assert!(true, "std::constructible_from<Meters, int>");
 const _: () = assert!(true, "std::constructible_from<int, const Ratio &>");
 const _: () = assert!(!(false), "!std::constructible_from<Meters, const Ratio &>");
 pub unsafe fn test_0() {
-    let mut source: (i32, p1_constructible_from_Ratio) = (
+    object!(source, ((i32, p1_constructible_from_Ratio)), |source| (
         2,
         (p1_constructible_from_Ratio {
             numerator: 9,
             denominator: 3,
-        }),
-    );
+        })
+    ));
     object!(
         converted,
         ((p1_constructible_from_Meters, i32)),

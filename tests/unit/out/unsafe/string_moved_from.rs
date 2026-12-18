@@ -12,7 +12,7 @@ pub unsafe fn print_moved_from_0(
     from: *const Vec<libc::c_char>,
     to: *const Vec<libc::c_char>,
 ) {
-    let mut sub: Vec<libc::c_char> = {
+    object!(sub, (Vec<libc::c_char>), |sub| {
         let __range = 0_usize
             ..::std::cmp::min(
                 0_usize + 0_usize,
@@ -21,9 +21,6 @@ pub unsafe fn print_moved_from_0(
         let mut __tmp1 = (&*(from as *const Vec<libc::c_char>))[__range].to_vec();
         __tmp1.push(0);
         __tmp1
-    };
-    let _dtor_sub = std::mem::DropGuard::new(&raw mut sub, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
     });
     libc::printf(
         c"%s: %zu %zu %d %zu %d [%s]\n".as_ptr() as *const libc::c_char,
@@ -37,16 +34,15 @@ pub unsafe fn print_moved_from_0(
     );
 }
 pub unsafe fn return_local_1(__return: *mut Vec<libc::c_char>) {
-    let mut word: Vec<libc::c_char> = std::slice::from_raw_parts(
-        c"returned local".as_ptr(),
-        (0..)
-            .take_while(|&i| *c"returned local".as_ptr().add(i) != 0)
-            .count()
-            + 1,
-    )
-    .to_vec();
-    let _dtor_word = std::mem::DropGuard::new(&raw mut word, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+    object!(word, (Vec<libc::c_char>), |word| {
+        std::slice::from_raw_parts(
+            c"returned local".as_ptr(),
+            (0..)
+                .take_while(|&i| *c"returned local".as_ptr().add(i) != 0)
+                .count()
+                + 1,
+        )
+        .to_vec()
     });
     (__return).write(std::mem::replace(&mut (word), vec![0]));
     return;
@@ -77,62 +73,54 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut empty: Vec<libc::c_char> = vec![0];
-    let _dtor_empty = std::mem::DropGuard::new(&raw mut empty, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
-    });
+    object!(empty, (Vec<libc::c_char>), |empty| vec![0]);
     object!(from_empty, (Vec<libc::c_char>), |from_empty| (from_empty)
         .write(std::mem::replace(&mut empty, vec![0])));
     print_moved_from_0(c"construct empty".as_ptr(), &empty, &from_empty);
-    let mut word: Vec<libc::c_char> = std::slice::from_raw_parts(
-        c"hello".as_ptr(),
-        (0..)
-            .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
-            .count()
-            + 1,
-    )
-    .to_vec();
-    let _dtor_word = std::mem::DropGuard::new(&raw mut word, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+    object!(word, (Vec<libc::c_char>), |word| {
+        std::slice::from_raw_parts(
+            c"hello".as_ptr(),
+            (0..)
+                .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
+                .count()
+                + 1,
+        )
+        .to_vec()
     });
     object!(from_word, (Vec<libc::c_char>), |from_word| (from_word)
         .write(std::mem::replace(&mut word, vec![0])));
     print_moved_from_0(c"construct word".as_ptr(), &word, &from_word);
-    let mut long_word: Vec<libc::c_char> = std::slice::from_raw_parts(
-        c"a string that does not fit in place".as_ptr(),
-        (0..)
-            .take_while(|&i| *c"a string that does not fit in place".as_ptr().add(i) != 0)
-            .count()
-            + 1,
-    )
-    .to_vec();
-    let _dtor_long_word = std::mem::DropGuard::new(&raw mut long_word, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+    object!(long_word, (Vec<libc::c_char>), |long_word| {
+        std::slice::from_raw_parts(
+            c"a string that does not fit in place".as_ptr(),
+            (0..)
+                .take_while(|&i| *c"a string that does not fit in place".as_ptr().add(i) != 0)
+                .count()
+                + 1,
+        )
+        .to_vec()
     });
-    let mut assigned: Vec<libc::c_char> = std::slice::from_raw_parts(
-        c"x".as_ptr(),
-        (0..).take_while(|&i| *c"x".as_ptr().add(i) != 0).count() + 1,
-    )
-    .to_vec();
-    let _dtor_assigned = std::mem::DropGuard::new(&raw mut assigned, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+    object!(assigned, (Vec<libc::c_char>), |assigned| {
+        std::slice::from_raw_parts(
+            c"x".as_ptr(),
+            (0..).take_while(|&i| *c"x".as_ptr().add(i) != 0).count() + 1,
+        )
+        .to_vec()
     });
     {
         assigned = std::mem::replace(&mut long_word, vec![0]);
     };
     print_moved_from_0(c"assign long".as_ptr(), &long_word, &assigned);
-    let mut short_word: Vec<libc::c_char> = std::slice::from_raw_parts(
-        c"ab".as_ptr(),
-        (0..).take_while(|&i| *c"ab".as_ptr().add(i) != 0).count() + 1,
-    )
-    .to_vec();
-    let _dtor_short_word = std::mem::DropGuard::new(&raw mut short_word, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+    object!(short_word, (Vec<libc::c_char>), |short_word| {
+        std::slice::from_raw_parts(
+            c"ab".as_ptr(),
+            (0..).take_while(|&i| *c"ab".as_ptr().add(i) != 0).count() + 1,
+        )
+        .to_vec()
     });
-    let mut assigned_short: Vec<libc::c_char> = vec![0];
-    let _dtor_assigned_short = std::mem::DropGuard::new(&raw mut assigned_short, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
-    });
+    object!(assigned_short, (Vec<libc::c_char>), |assigned_short| vec![
+        0
+    ]);
     {
         assigned_short = std::mem::replace(&mut short_word, vec![0]);
     };
@@ -154,7 +142,8 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: Vec<libc::c_char> = ZeroInitialization::zero_init());
         ({
             temporary!(
-                __tmp_0 = std::slice::from_raw_parts(
+                __tmp_0,
+                std::slice::from_raw_parts(
                     c"returned parameter".as_ptr(),
                     (0..)
                         .take_while(|&i| *c"returned parameter".as_ptr().add(i) != 0)
@@ -171,16 +160,15 @@ unsafe fn main_0() -> i32 {
         (local.as_ptr()),
         (parameter.as_ptr()),
     );
-    let mut source: Vec<libc::c_char> = std::slice::from_raw_parts(
-        c"returned reference".as_ptr(),
-        (0..)
-            .take_while(|&i| *c"returned reference".as_ptr().add(i) != 0)
-            .count()
-            + 1,
-    )
-    .to_vec();
-    let _dtor_source = std::mem::DropGuard::new(&raw mut source, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
+    object!(source, (Vec<libc::c_char>), |source| {
+        std::slice::from_raw_parts(
+            c"returned reference".as_ptr(),
+            (0..)
+                .take_while(|&i| *c"returned reference".as_ptr().add(i) != 0)
+                .count()
+                + 1,
+        )
+        .to_vec()
     });
     object!(reference, (Vec<libc::c_char>), |reference| {
         return_reference_3(reference, &mut source)

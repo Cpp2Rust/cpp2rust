@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn make_std_pair_0(__return: Ptr<(Value<i32>, Value<bool>)>, mut x: i32) {
-    __return.write((Rc::new(RefCell::new(x)), Rc::new(RefCell::new((x > 0)))));
+    (Rc::new(RefCell::new(x)), Rc::new(RefCell::new((x > 0))));
     return;
 }
 pub fn main() {
@@ -22,10 +22,10 @@ fn main_0() -> i32 {
     let positive: Ptr<bool> = ({ (*__decomp_1.borrow()).get_value::<1>().as_pointer() });
     assert!(((value.read()) == 5));
     assert!(((positive.read()) as bool));
-    let p: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
+    object!(p, ((Value<i32>, Value<i32>)), |p| (
         Rc::new(RefCell::new(1)),
-        Rc::new(RefCell::new(2)),
-    )));
+        Rc::new(RefCell::new(2))
+    ));
     object!(__decomp_2, ((Value<i32>, Value<i32>)), |__decomp_2| {
         CopyConstructible::copy_constructor(
             (__decomp_2.clone()).with(|__p| __p.0.as_pointer()),

@@ -18,7 +18,7 @@ unsafe fn main_0() -> i32 {
     let mut d: u32 = n;
     assert!(((d) == (17_u32)));
     let mut name: *const libc::c_char = c"dir/file.txt".as_ptr();
-    let mut p: Vec<libc::c_char> = {
+    object!(p, (Vec<libc::c_char>), |p| {
         let mut __v = ::std::ffi::CStr::from_ptr(name)
             .to_bytes()
             .iter()
@@ -26,14 +26,8 @@ unsafe fn main_0() -> i32 {
             .collect::<Vec<libc::c_char>>();
         __v.push(0);
         __v
-    };
-    let _dtor_p = std::mem::DropGuard::new(&raw mut p, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
     });
-    let mut s: Vec<libc::c_char> = p;
-    let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
-    });
+    object!(s, (Vec<libc::c_char>), |s| p);
     assert!(((s.len() - 1) == (12_usize)));
     assert!(
         s == {

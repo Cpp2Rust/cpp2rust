@@ -24,16 +24,13 @@ pub fn main() {
     }
 }
 unsafe fn main_0(mut argc: i32, mut argv: *mut *mut libc::c_char) -> i32 {
-    let mut s: Vec<libc::c_char> = {
+    object!(s, (Vec<libc::c_char>), |s| {
         let mut __tmp_0 = { (*argv.offset((0) as isize)).cast_const() };
         std::slice::from_raw_parts(
             __tmp_0,
             (0..).take_while(|&i| *__tmp_0.add(i) != 0).count() + 1,
         )
         .to_vec()
-    };
-    let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
     });
     assert!(((argc) == (1)));
     assert!(((s.len() - 1) > (0_usize)));

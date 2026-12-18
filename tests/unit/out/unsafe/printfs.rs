@@ -9,7 +9,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn fn_0(__return: *mut Vec<libc::c_char>, v: ParameterObject<Vec<libc::c_char>>) {
     let v = (v.as_ptr() as *mut Vec<libc::c_char>);
-    __return.write({
+    {
         let mut __tmp2 = (*v).clone();
         __tmp2.pop();
         __tmp2.extend_from_slice(::std::slice::from_raw_parts(
@@ -18,7 +18,7 @@ pub unsafe fn fn_0(__return: *mut Vec<libc::c_char>, v: ParameterObject<Vec<libc
         ));
         __tmp2.push(0);
         __tmp2
-    });
+    };
     return;
 }
 pub unsafe fn fn2_1(v: *const Vec<libc::c_char>) -> *const Vec<libc::c_char> {
@@ -76,17 +76,14 @@ unsafe fn main_0() -> i32 {
         (c"printf".as_ptr()),
     );
     libc::printf(c"hello world".as_ptr() as *const libc::c_char);
-    let mut s: Vec<libc::c_char> = std::slice::from_raw_parts(
+    object!(s, (Vec<libc::c_char>), |s| std::slice::from_raw_parts(
         c"a string".as_ptr(),
         (0..)
             .take_while(|&i| *c"a string".as_ptr().add(i) != 0)
             .count()
-            + 1,
+            + 1
     )
-    .to_vec();
-    let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
-    });
+    .to_vec());
     libc::printf(c"%s\n".as_ptr() as *const libc::c_char, (s.as_mut_ptr()));
     {
         temporary!(__tmp_1: Vec<libc::c_char> = ZeroInitialization::zero_init());
@@ -97,7 +94,8 @@ unsafe fn main_0() -> i32 {
                 __tmp_0,
                 ({
                     temporary!(
-                        __tmp_1 = std::slice::from_raw_parts(
+                        __tmp_1,
+                        std::slice::from_raw_parts(
                             c"foo".as_ptr(),
                             (0..).take_while(|&i| *c"foo".as_ptr().add(i) != 0).count() + 1
                         )

@@ -100,7 +100,7 @@ fn main_0() -> i32 {
     assert!((copies_0.with(|rc| *rc.borrow()) == before_copies));
     assert!((moves_1.with(|rc| *rc.borrow()) == before_moves));
     assert!(({ (*__decomp_6.borrow()).a.v } == 1));
-    let p: Value<(Value<Elem>, Value<Elem>)> = Rc::new(RefCell::new({
+    object!(p, ((Value<Elem>, Value<Elem>)), |p| {
         temporary!(__tmp_0: Value<Elem > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_1: Value<Elem > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (
@@ -127,7 +127,7 @@ fn main_0() -> i32 {
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })),
         )
-    }));
+    });
     before_copies = copies_0.with(|rc| *rc.borrow());
     object!(__decomp_7, ((Value<Elem>, Value<Elem>)), |__decomp_7| {
         CopyConstructible::copy_constructor(

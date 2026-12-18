@@ -10,11 +10,11 @@ pub fn counted_string_0(__return: Ptr<Vec<i8>>, calls: Ptr<i32>) {
     calls.with_mut(|__v| {
         __v.prefix_inc();
     });
-    __return.write({
+    {
         let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
         __bytes.push(0);
         __bytes
-    });
+    };
     return;
 }
 pub fn counted_ref_1(s: Ptr<Vec<i8>>, calls: Ptr<i32>) -> Ptr<Vec<i8>> {
@@ -28,18 +28,12 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let empty: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
-    let _dtor_empty = std::mem::DropGuard::new(empty.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
-    });
+    object!(empty, (Vec<i8>), |empty| vec![0]);
     assert!(({ (((*empty.borrow()).len() - 1) == 0_usize) }));
-    let s1: Value<Vec<i8>> = Rc::new(RefCell::new({
+    object!(s1, (Vec<i8>), |s1| {
         let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
         __bytes.push(0);
         __bytes
-    }));
-    let _dtor_s1 = std::mem::DropGuard::new(s1.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
     });
     assert!(({ (((*s1.borrow()).len() - 1) == 5_usize) }));
     assert!(({ (((*s1.borrow()).len() - 1) == ((*s1.borrow()).len() - 1)) }));
@@ -72,16 +66,11 @@ fn main_0() -> i32 {
     assert!((((elem!(p1, 2).read()) as i32) == (('l' as i8) as i32)));
     assert!((((elem!(p1, 3).read()) as i32) == (('l' as i8) as i32)));
     assert!((((elem!(p1, 4).read()) as i32) == (('o' as i8) as i32)));
-    let s2: Value<Vec<i8>> = Rc::new(RefCell::new(
-        vec![('a' as i8); (10_usize) as usize]
-            .iter()
-            .cloned()
-            .chain(std::iter::once(0))
-            .collect(),
-    ));
-    let _dtor_s2 = std::mem::DropGuard::new(s2.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
-    });
+    object!(s2, (Vec<i8>), |s2| vec![('a' as i8); (10_usize) as usize]
+        .iter()
+        .cloned()
+        .chain(std::iter::once(0))
+        .collect());
     let mut p2: Ptr<i8> = s2.decay();
     {
         let mut i: u32 = 0_u32;
@@ -113,15 +102,12 @@ fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    let s3: Value<Vec<i8>> = Rc::new(RefCell::new(s2.as_pointer().with(|__s: &Vec<i8>| {
+    object!(s3, (Vec<i8>), |s3| s2.as_pointer().with(|__s: &Vec<i8>| {
         let mut __tmp1 =
             __s[2_usize..::std::cmp::min(2_usize + 5_usize, __s.len().saturating_sub(1))].to_vec();
         __tmp1.push(0);
         __tmp1
-    })));
-    let _dtor_s3 = std::mem::DropGuard::new(s3.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
-    });
+    }));
     assert!(({ (((*s3.borrow()).len() - 1) == 5_usize) }));
     assert!(({ (((*s3.borrow()).len() - 1) == ((*s3.borrow()).len() - 1)) }));
     let mut p3: Ptr<i8> = s3.decay();
@@ -138,7 +124,7 @@ fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    let s4: Value<Vec<i8>> = Rc::new(RefCell::new({
+    object!(s4, (Vec<i8>), |s4| {
         let mut __tmp_0 = {
             Ptr::<i8>::from_string_literal(b"l").with_c_str(|__lookup| {
                 (*s1.borrow())
@@ -155,9 +141,6 @@ fn main_0() -> i32 {
             __tmp1.push(0);
             __tmp1
         })
-    }));
-    let _dtor_s4 = std::mem::DropGuard::new(s4.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
     });
     assert!(({ (((*s4.borrow()).len() - 1) == 3_usize) }));
     assert!(({ (((*s4.borrow()).len() - 1) == ((*s4.borrow()).len() - 1)) }));
@@ -175,15 +158,12 @@ fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    let s5: Value<Vec<i8>> = Rc::new(RefCell::new({
+    object!(s5, (Vec<i8>), |s5| {
         let mut r = ({ (*s1.borrow()).clone() });
         r.pop();
         Ptr::<i8>::from_string_literal(b", world").with_c_str(|__s| r.extend_from_slice(__s));
         r.push(0);
         r
-    }));
-    let _dtor_s5 = std::mem::DropGuard::new(s5.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
     });
     assert!(({ (((*s5.borrow()).len() - 1) == 12_usize) }));
     assert!(({ (((*s5.borrow()).len() - 1) == ((*s5.borrow()).len() - 1)) }));
@@ -210,15 +190,12 @@ fn main_0() -> i32 {
         ('o' as i8),
         ('o' as i8),
     ])));
-    let string: Value<Vec<i8>> = Rc::new(RefCell::new({
+    object!(string, (Vec<i8>), |string| {
         let mut __v = Vec::with_capacity(3_usize + 1);
         arr.decay()
             .with_slice(3_usize, |__s| __v.extend_from_slice(__s));
         __v.push(0);
         __v
-    }));
-    let _dtor_string = std::mem::DropGuard::new(string.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
     });
     assert!(({ (((*string.borrow()).len() - 1) == 3_usize) }));
     assert!((({ (*string.borrow())[0_usize] } as i32) == (('b' as i8) as i32)));
@@ -274,15 +251,12 @@ fn main_0() -> i32 {
     assert!((({ (*string.borrow())[1_usize] } as i32) == (('a' as i8) as i32)));
     assert!((({ (*string.borrow())[2_usize] } as i32) == (('r' as i8) as i32)));
     assert!((({ (*string.borrow())[3_usize] } as i32) == 0));
-    let result: Value<Vec<i8>> = Rc::new(RefCell::new({
+    object!(result, (Vec<i8>), |result| {
         let mut r = ({ (*string.borrow()).clone() });
         r.pop();
         Ptr::<i8>::from_string_literal(b" foo").with_c_str(|__s| r.extend_from_slice(__s));
         r.push(0);
         r
-    }));
-    let _dtor_result = std::mem::DropGuard::new(result.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
     });
     assert!(({ (((*result.borrow()).len() - 1) == 8_usize) }));
     assert!((({ (*result.borrow())[0_usize] } as i32) == (('b' as i8) as i32)));
@@ -293,49 +267,43 @@ fn main_0() -> i32 {
     assert!((({ (*result.borrow())[5_usize] } as i32) == (('f' as i8) as i32)));
     assert!((({ (*result.borrow())[6_usize] } as i32) == (('o' as i8) as i32)));
     assert!((({ (*result.borrow())[7_usize] } as i32) == (('o' as i8) as i32)));
-    let substr_0: Value<Vec<i8>> =
-        Rc::new(RefCell::new(result.as_pointer().with(|__s: &Vec<i8>| {
+    object!(substr_0, (Vec<i8>), |substr_0| result.as_pointer().with(
+        |__s: &Vec<i8>| {
             let mut __tmp1 = __s
                 [5_usize..::std::cmp::min(5_usize + 3_usize, __s.len().saturating_sub(1))]
                 .to_vec();
             __tmp1.push(0);
             __tmp1
-        })));
-    let _dtor_substr_0 = std::mem::DropGuard::new(substr_0.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
-    });
+        }
+    ));
     assert!(({ (((*substr_0.borrow()).len() - 1) == 3_usize) }));
     assert!((({ (*substr_0.borrow())[0_usize] } as i32) == (('f' as i8) as i32)));
     assert!((({ (*substr_0.borrow())[1_usize] } as i32) == (('o' as i8) as i32)));
     assert!((({ (*substr_0.borrow())[2_usize] } as i32) == (('o' as i8) as i32)));
-    let substr_1: Value<Vec<i8>> =
-        Rc::new(RefCell::new(result.as_pointer().with(|__s: &Vec<i8>| {
+    object!(substr_1, (Vec<i8>), |substr_1| result.as_pointer().with(
+        |__s: &Vec<i8>| {
             let mut __tmp1 = __s
                 [0_usize..::std::cmp::min(0_usize + 5_usize, __s.len().saturating_sub(1))]
                 .to_vec();
             __tmp1.push(0);
             __tmp1
-        })));
-    let _dtor_substr_1 = std::mem::DropGuard::new(substr_1.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
-    });
+        }
+    ));
     assert!(({ (((*substr_1.borrow()).len() - 1) == 5_usize) }));
     assert!((({ (*substr_1.borrow())[0_usize] } as i32) == (('b' as i8) as i32)));
     assert!((({ (*substr_1.borrow())[1_usize] } as i32) == (('a' as i8) as i32)));
     assert!((({ (*substr_1.borrow())[2_usize] } as i32) == (('r' as i8) as i32)));
     assert!((({ (*substr_1.borrow())[3_usize] } as i32) == 0));
     assert!((({ (*substr_1.borrow())[4_usize] } as i32) == ((' ' as i8) as i32)));
-    let substr_2: Value<Vec<i8>> =
-        Rc::new(RefCell::new(result.as_pointer().with(|__s: &Vec<i8>| {
+    object!(substr_2, (Vec<i8>), |substr_2| result.as_pointer().with(
+        |__s: &Vec<i8>| {
             let mut __tmp1 = __s
                 [0_usize..::std::cmp::min(0_usize + 15_usize, __s.len().saturating_sub(1))]
                 .to_vec();
             __tmp1.push(0);
             __tmp1
-        })));
-    let _dtor_substr_2 = std::mem::DropGuard::new(substr_2.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
-    });
+        }
+    ));
     assert!(({ (((*substr_2.borrow()).len() - 1) == 8_usize) }));
     assert!((({ (*substr_2.borrow())[0_usize] } as i32) == (('b' as i8) as i32)));
     assert!((({ (*substr_2.borrow())[1_usize] } as i32) == (('a' as i8) as i32)));
@@ -377,13 +345,10 @@ fn main_0() -> i32 {
             .unwrap_or(usize::MAX)
     });
     assert!((pos == ((-1_i64 as u64) as usize)));
-    let bytes: Value<Vec<i8>> = Rc::new(RefCell::new({
+    object!(bytes, (Vec<i8>), |bytes| {
         let mut __bytes = Ptr::<i8>::from_string_literal(b"a\xe9").to_c_bytes();
         __bytes.push(0);
         __bytes
-    }));
-    let _dtor_bytes = std::mem::DropGuard::new(bytes.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
     });
     assert!(
         ({
@@ -434,13 +399,10 @@ fn main_0() -> i32 {
         })
     };
     assert!((pos == ((-1_i64 as u64) as usize)));
-    let string_to_cast: Value<Vec<i8>> = Rc::new(RefCell::new({
+    object!(string_to_cast, (Vec<i8>), |string_to_cast| {
         let mut __bytes = Ptr::<i8>::from_string_literal(b"cast").to_c_bytes();
         __bytes.push(0);
         __bytes
-    }));
-    let _dtor_string_to_cast = std::mem::DropGuard::new(string_to_cast.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
     });
     let mut output_data: Ptr<u8> =
         (string_to_cast.decay().offset(0_usize)).reinterpret_cast::<u8>();
@@ -453,7 +415,7 @@ fn main_0() -> i32 {
     diff += 6_i64;
     assert!((diff == 3_i64));
     let mut substr_pos: usize = 1_usize;
-    let once: Value<Vec<i8>> = Rc::new(RefCell::new({
+    object!(once, (Vec<i8>), |once| {
         let mut __tmp_1 = { substr_pos.postfix_inc() };
         s1.as_pointer().with(|__s: &Vec<i8>| {
             let mut __tmp1 = __s
@@ -462,22 +424,23 @@ fn main_0() -> i32 {
             __tmp1.push(0);
             __tmp1
         })
-    }));
-    let _dtor_once = std::mem::DropGuard::new(once.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
     });
     printf!(b"position: %s %zu\n", once.decay(), substr_pos);
     let mut substr_count: usize = 2_usize;
     {
         (*once.borrow_mut()) = {
-            let mut __tmp_2 = { substr_count.postfix_inc() };
-            s1.as_pointer().with(|__s: &Vec<i8>| {
-                let mut __tmp1 = __s
-                    [1_usize..::std::cmp::min(1_usize + __tmp_2, __s.len().saturating_sub(1))]
-                    .to_vec();
-                __tmp1.push(0);
-                __tmp1
-            })
+            let __v: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            {
+                let mut __tmp_2 = { substr_count.postfix_inc() };
+                s1.as_pointer().with(|__s: &Vec<i8>| {
+                    let mut __tmp1 = __s
+                        [1_usize..::std::cmp::min(1_usize + __tmp_2, __s.len().saturating_sub(1))]
+                        .to_vec();
+                    __tmp1.push(0);
+                    __tmp1
+                })
+            };
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
     };
     printf!(b"count: %s %zu\n", once.decay(), substr_count);
@@ -485,17 +448,21 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_3: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            (*once.borrow_mut()) = temporary!(
-                __tmp_3,
-                ({ counted_string_0(__tmp_3.as_pointer(), receiver_calls.as_pointer(),) })
-            )
-            .with(|__s: &Vec<i8>| {
-                let mut __tmp1 = __s
-                    [1_usize..::std::cmp::min(1_usize + 2_usize, __s.len().saturating_sub(1))]
-                    .to_vec();
-                __tmp1.push(0);
-                __tmp1
-            });
+            (*once.borrow_mut()) = {
+                let __v: Value<Vec<i8>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                temporary!(
+                    __tmp_3,
+                    ({ counted_string_0(__tmp_3.as_pointer(), receiver_calls.as_pointer(),) })
+                )
+                .with(|__s: &Vec<i8>| {
+                    let mut __tmp1 = __s
+                        [1_usize..::std::cmp::min(1_usize + 2_usize, __s.len().saturating_sub(1))]
+                        .to_vec();
+                    __tmp1.push(0);
+                    __tmp1
+                });
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            };
         }
     };
     printf!(
@@ -504,13 +471,10 @@ fn main_0() -> i32 {
         (*receiver_calls.borrow())
     );
     let ref_calls: Value<i32> = Rc::new(RefCell::new(0));
-    let target: Value<Vec<i8>> = Rc::new(RefCell::new({
+    object!(target, (Vec<i8>), |target| {
         let mut __bytes = Ptr::<i8>::from_string_literal(b"ab").to_c_bytes();
         __bytes.push(0);
         __bytes
-    }));
-    let _dtor_target = std::mem::DropGuard::new(target.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
     });
     match (({ counted_ref_1(target.as_pointer(), ref_calls.as_pointer()) }),) {
         (__tmp_4,) => __tmp_4.with_mut(|__b0| {
@@ -537,21 +501,24 @@ fn main_0() -> i32 {
         temporary!(__tmp_6: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"copy: %s\n",
-            temporary!(__tmp_6 = Rc::new(RefCell::new((*target.borrow()).clone()))).decay()
+            temporary!(__tmp_6, (*target.borrow())).decay()
         )
     };
-    let targets: Value<Box<[Vec<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+    let targets: Value<Box<[Vec<i8>]>> = Rc::new(RefCell::new(
+        (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
+    ));
+    {
         {
             let mut __bytes = Ptr::<i8>::from_string_literal(b"cd").to_c_bytes();
             __bytes.push(0);
             __bytes
-        },
+        };
         {
             let mut __bytes = Ptr::<i8>::from_string_literal(b"ef").to_c_bytes();
             __bytes.push(0);
             __bytes
-        },
-    ])));
+        };
+    };
     let _dtor_targets = std::mem::DropGuard::new(targets.clone(), |__p| {
         Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
     });
@@ -569,10 +536,7 @@ fn main_0() -> i32 {
         targets.decay().offset(1).decay(),
         target_index
     );
-    let chained: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
-    let _dtor_chained = std::mem::DropGuard::new(chained.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
-    });
+    object!(chained, (Vec<i8>), |chained| vec![0]);
     {
         {
             ({
@@ -620,13 +584,10 @@ fn main_0() -> i32 {
             })
         })
     );
-    let self_: Value<Vec<i8>> = Rc::new(RefCell::new({
+    object!(self_, (Vec<i8>), |self_| {
         let mut __bytes = Ptr::<i8>::from_string_literal(b"ab").to_c_bytes();
         __bytes.push(0);
         __bytes
-    }));
-    let _dtor_self_ = std::mem::DropGuard::new(self_.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
     });
     let self_ptr: Value<Ptr<Vec<i8>>> = Rc::new(RefCell::new((self_.as_pointer())));
     {
@@ -682,13 +643,10 @@ fn main_0() -> i32 {
             })
         })
     );
-    let local: Value<Vec<i8>> = Rc::new(RefCell::new({
+    object!(local, (Vec<i8>), |local| {
         let mut __bytes = Ptr::<i8>::from_string_literal(b"x").to_c_bytes();
         __bytes.push(0);
         __bytes
-    }));
-    let _dtor_local = std::mem::DropGuard::new(local.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
     });
     {
         {
@@ -725,14 +683,13 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_14: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(match (temporary!(
-            __tmp_14 = Rc::new(RefCell::new(
-                (-42_i32)
-                    .format_into(&mut std::fmt::NumBuffer::new())
-                    .bytes()
-                    .map(|__b| __b as i8)
-                    .chain([0])
-                    .collect::<Vec<_>>()
-            ))
+            __tmp_14,
+            (-42_i32)
+                .format_into(&mut std::fmt::NumBuffer::new())
+                .bytes()
+                .map(|__b| __b as i8)
+                .chain([0])
+                .collect::<Vec<_>>()
         ),)
         {
             (__tmp_13,) => {
@@ -747,14 +704,13 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_16: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(match (temporary!(
-            __tmp_16 = Rc::new(RefCell::new(
-                (-9223372036854775807_i64 - 1_i64)
-                    .format_into(&mut std::fmt::NumBuffer::new())
-                    .bytes()
-                    .map(|__b| __b as i8)
-                    .chain([0])
-                    .collect::<Vec<_>>()
-            ))
+            __tmp_16,
+            (-9223372036854775807_i64 - 1_i64)
+                .format_into(&mut std::fmt::NumBuffer::new())
+                .bytes()
+                .map(|__b| __b as i8)
+                .chain([0])
+                .collect::<Vec<_>>()
         ),)
         {
             (__tmp_15,) => {
@@ -769,14 +725,13 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_18: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(match (temporary!(
-            __tmp_18 = Rc::new(RefCell::new(
-                (1_i64 << 40)
-                    .format_into(&mut std::fmt::NumBuffer::new())
-                    .bytes()
-                    .map(|__b| __b as i8)
-                    .chain([0])
-                    .collect::<Vec<_>>()
-            ))
+            __tmp_18,
+            (1_i64 << 40)
+                .format_into(&mut std::fmt::NumBuffer::new())
+                .bytes()
+                .map(|__b| __b as i8)
+                .chain([0])
+                .collect::<Vec<_>>()
         ),)
         {
             (__tmp_17,) => {
@@ -791,14 +746,13 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_20: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(match (temporary!(
-            __tmp_20 = Rc::new(RefCell::new(
-                4294967295_u32
-                    .format_into(&mut std::fmt::NumBuffer::new())
-                    .bytes()
-                    .map(|__b| __b as i8)
-                    .chain([0])
-                    .collect::<Vec<_>>()
-            ))
+            __tmp_20,
+            4294967295_u32
+                .format_into(&mut std::fmt::NumBuffer::new())
+                .bytes()
+                .map(|__b| __b as i8)
+                .chain([0])
+                .collect::<Vec<_>>()
         ),)
         {
             (__tmp_19,) => {
@@ -813,14 +767,13 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_22: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(match (temporary!(
-            __tmp_22 = Rc::new(RefCell::new(
-                18446744073709551615_u64
-                    .format_into(&mut std::fmt::NumBuffer::new())
-                    .bytes()
-                    .map(|__b| __b as i8)
-                    .chain([0])
-                    .collect::<Vec<_>>()
-            ))
+            __tmp_22,
+            18446744073709551615_u64
+                .format_into(&mut std::fmt::NumBuffer::new())
+                .bytes()
+                .map(|__b| __b as i8)
+                .chain([0])
+                .collect::<Vec<_>>()
         ),)
         {
             (__tmp_21,) => {
@@ -835,14 +788,13 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_24: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(match (temporary!(
-            __tmp_24 = Rc::new(RefCell::new(
-                0_u64
-                    .format_into(&mut std::fmt::NumBuffer::new())
-                    .bytes()
-                    .map(|__b| __b as i8)
-                    .chain([0])
-                    .collect::<Vec<_>>()
-            ))
+            __tmp_24,
+            0_u64
+                .format_into(&mut std::fmt::NumBuffer::new())
+                .bytes()
+                .map(|__b| __b as i8)
+                .chain([0])
+                .collect::<Vec<_>>()
         ),)
         {
             (__tmp_23,) => {
@@ -857,13 +809,12 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_26: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(match (temporary!(
-            __tmp_26 = Rc::new(RefCell::new(
-                libcc2rs::format_c(b"%f", &[VaArg::Double(1.5_f32 as f64)])
-                    .into_iter()
-                    .map(|__b| __b as i8)
-                    .chain([0])
-                    .collect::<Vec<_>>()
-            ))
+            __tmp_26,
+            libcc2rs::format_c(b"%f", &[VaArg::Double(1.5_f32 as f64)])
+                .into_iter()
+                .map(|__b| __b as i8)
+                .chain([0])
+                .collect::<Vec<_>>()
         ),)
         {
             (__tmp_25,) => {
@@ -878,13 +829,12 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_28: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(match (temporary!(
-            __tmp_28 = Rc::new(RefCell::new(
-                libcc2rs::format_c(b"%f", &[VaArg::Double(-0.25_f64 as f64)])
-                    .into_iter()
-                    .map(|__b| __b as i8)
-                    .chain([0])
-                    .collect::<Vec<_>>()
-            ))
+            __tmp_28,
+            libcc2rs::format_c(b"%f", &[VaArg::Double(-0.25_f64 as f64)])
+                .into_iter()
+                .map(|__b| __b as i8)
+                .chain([0])
+                .collect::<Vec<_>>()
         ),)
         {
             (__tmp_27,) => {
@@ -896,17 +846,12 @@ fn main_0() -> i32 {
             }
         })
     };
-    let label: Value<Vec<i8>> = Rc::new(RefCell::new(
-        (t0 as u64)
-            .format_into(&mut std::fmt::NumBuffer::new())
-            .bytes()
-            .map(|__b| __b as i8)
-            .chain([0])
-            .collect::<Vec<_>>(),
-    ));
-    let _dtor_label = std::mem::DropGuard::new(label.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
-    });
+    object!(label, (Vec<i8>), |label| (t0 as u64)
+        .format_into(&mut std::fmt::NumBuffer::new())
+        .bytes()
+        .map(|__b| __b as i8)
+        .chain([0])
+        .collect::<Vec<_>>());
     assert!(
         ({
             Ptr::<i8>::from_string_literal(b"5").with_c_str(|__s| {
@@ -921,14 +866,13 @@ fn main_0() -> i32 {
         temporary!(__tmp_32: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (match (temporary!(
-                __tmp_30 = Rc::new(RefCell::new(
-                    (-five)
-                        .format_into(&mut std::fmt::NumBuffer::new())
-                        .bytes()
-                        .map(|__b| __b as i8)
-                        .chain([0])
-                        .collect::<Vec<_>>()
-                ))
+                __tmp_30,
+                (-five)
+                    .format_into(&mut std::fmt::NumBuffer::new())
+                    .bytes()
+                    .map(|__b| __b as i8)
+                    .chain([0])
+                    .collect::<Vec<_>>()
             ),)
             {
                 (__tmp_29,) => {
@@ -939,14 +883,13 @@ fn main_0() -> i32 {
                     })
                 }
             }) && (match (temporary!(
-                __tmp_32 = Rc::new(RefCell::new(
-                    (!bits)
-                        .format_into(&mut std::fmt::NumBuffer::new())
-                        .bytes()
-                        .map(|__b| __b as i8)
-                        .chain([0])
-                        .collect::<Vec<_>>()
-                ))
+                __tmp_32,
+                (!bits)
+                    .format_into(&mut std::fmt::NumBuffer::new())
+                    .bytes()
+                    .map(|__b| __b as i8)
+                    .chain([0])
+                    .collect::<Vec<_>>()
             ),)
             {
                 (__tmp_31,) => {

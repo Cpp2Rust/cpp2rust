@@ -56,14 +56,11 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut n: i32 = 2;
-    let mut arr: Option<Box<[*mut i32]>> = Some(
+    object!(arr, (Option<Box<[*mut i32]>>), |arr| Some(
         (0..(n as usize))
             .map(|_| std::ptr::null_mut())
             .collect::<Box<[_]>>(),
-    );
-    let _dtor_arr = std::mem::DropGuard::new(&raw mut arr, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
-    });
+    ));
     fill_1(&mut arr, &mut n);
     return (any_2(&mut arr, &mut n) as i32);
 }

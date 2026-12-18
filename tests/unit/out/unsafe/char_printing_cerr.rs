@@ -22,14 +22,11 @@ unsafe fn main_0() -> i32 {
         )
     ));
     let mut i: i32 = 27;
-    let mut str: Vec<libc::c_char> = std::slice::from_raw_parts(
+    object!(str, (Vec<libc::c_char>), |str| std::slice::from_raw_parts(
         c"bar.".as_ptr(),
-        (0..).take_while(|&i| *c"bar.".as_ptr().add(i) != 0).count() + 1,
+        (0..).take_while(|&i| *c"bar.".as_ptr().add(i) != 0).count() + 1
     )
-    .to_vec();
-    let _dtor_str = std::mem::DropGuard::new(&raw mut str, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
-    });
+    .to_vec());
     write!((*libcc2rs::cerr_unsafe()), "{:} a", i,);
     (*libcc2rs::cerr_unsafe()).write_all(
         &([

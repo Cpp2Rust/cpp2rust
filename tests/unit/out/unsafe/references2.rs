@@ -8,10 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn change_0(p: *mut Option<Box<i32>>) {
-    let mut q: Option<Box<i32>> = Some(Box::new(7));
-    let _dtor_q = std::mem::DropGuard::new(&raw mut q, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
-    });
+    object!(q, (Option<Box<i32>>), |q| Some(Box::new(7)));
     {
         (*p) = q.take();
     };
@@ -23,10 +20,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut a: Option<Box<i32>> = Some(Box::new(5));
-    let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
-    });
+    object!(a, (Option<Box<i32>>), |a| Some(Box::new(5)));
     change_0(&mut a);
     assert!(
         ((*a.as_deref()

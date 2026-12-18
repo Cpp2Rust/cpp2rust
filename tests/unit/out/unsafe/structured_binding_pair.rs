@@ -8,7 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn make_std_pair_0(__return: *mut (i32, bool), mut x: i32) {
-    __return.write((x, ((x) > (0))));
+    (x, ((x) > (0)));
     return;
 }
 pub fn main() {
@@ -25,7 +25,7 @@ unsafe fn main_0() -> i32 {
     let positive: *mut bool = &mut *__decomp_1.get_mut::<1>();
     assert!(((*value) == (5)));
     assert!(((*positive) as bool));
-    let mut p: (i32, i32) = (1, 2);
+    object!(p, ((i32, i32)), |p| (1, 2));
     object!(__decomp_2, ((i32, i32)), |__decomp_2| {
         CopyConstructible::copy_constructor(
             &raw mut (*(__decomp_2)).0,

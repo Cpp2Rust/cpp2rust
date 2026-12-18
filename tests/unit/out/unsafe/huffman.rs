@@ -255,31 +255,32 @@ impl MinHeap {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).size).write(0_i32);
         (&raw mut (*this).capacity).write(0_i32);
-        (&raw mut (*this).arr).write(None);
+        None;
         (&raw mut (*this).next).write(0_i32);
-        (&raw mut (*this).alloc).write(None);
+        None;
     }
 }
 pub unsafe fn AllocMinHeap_1(__return: *mut Option<Box<MinHeap>>, mut capacity: i32) {
-    let mut minHeap: Option<Box<MinHeap>> = Some(Box::new(MinHeap {
-        size: 0,
-        capacity: capacity,
-        arr: Some(
-            (0..(capacity as usize))
-                .map(|_| std::ptr::null_mut())
-                .collect::<Box<[_]>>(),
-        ),
-        next: 0,
-        alloc: Some(
-            (0..10000_usize)
-                .map(|_| <MinHeapNode>::default())
-                .collect::<Box<[_]>>(),
-        ),
-    }));
-    let _dtor_minHeap = std::mem::DropGuard::new(&raw mut minHeap, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
-    });
-    __return.write(minHeap.take());
+    object!(minHeap, (Option<Box<MinHeap>>), |minHeap| Some(Box::new({
+        let mut __v: MinHeap = ZeroInitialization::zero_init();
+        {
+            (&raw mut (*&raw mut __v).size).write(0);
+            (&raw mut (*&raw mut __v).capacity).write(capacity);
+            Some(
+                (0..(capacity as usize))
+                    .map(|_| std::ptr::null_mut())
+                    .collect::<Box<[_]>>(),
+            );
+            (&raw mut (*&raw mut __v).next).write(0);
+            Some(
+                (0..10000_usize)
+                    .map(|_| <MinHeapNode>::default())
+                    .collect::<Box<[_]>>(),
+            );
+        };
+        __v
+    })));
+    minHeap.take();
     return;
 }
 pub unsafe fn Huffman_2(
@@ -337,7 +338,7 @@ pub unsafe fn Huffman_2(
             top,
         );
     }
-    __return.write(minHeap.take());
+    minHeap.take();
     return;
 }
 pub unsafe fn CollectCode_3(
@@ -418,18 +419,16 @@ pub unsafe fn HuffmanCodes_5(
             v as *const MinHeap as *mut MinHeap
         })),
     ));
-    let mut arr: Option<Box<[i32]>> = Some((0..100_usize).map(|_| 0_i32).collect::<Box<[_]>>());
-    let _dtor_arr = std::mem::DropGuard::new(&raw mut arr, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
-    });
-    let mut out: Option<Box<[i32]>> = Some((0..100_usize).map(|_| 0_i32).collect::<Box<[_]>>());
-    let _dtor_out = std::mem::DropGuard::new(&raw mut out, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
-    });
+    object!(arr, (Option<Box<[i32]>>), |arr| Some(
+        (0..100_usize).map(|_| 0_i32).collect::<Box<[_]>>(),
+    ));
+    object!(out, (Option<Box<[i32]>>), |out| Some(
+        (0..100_usize).map(|_| 0_i32).collect::<Box<[_]>>(),
+    ));
     let mut top: i32 = 0;
     let mut next: i32 = 0;
     CollectCodes_4(root, &mut arr, top, &mut out, &mut next);
-    __return.write(out.take());
+    out.take();
     return;
 }
 pub fn main() {
@@ -449,19 +448,14 @@ unsafe fn main_0() -> i32 {
         ('f' as libc::c_char),
     ];
     let mut arr2: [i32; 6] = [5, 9, 12, 13, 16, 45];
-    let mut data: Option<Box<[libc::c_char]>> = Some(
+    object!(data, (Option<Box<[libc::c_char]>>), |data| Some(
         (0..(size as usize))
             .map(|_| (0 as libc::c_char))
             .collect::<Box<[_]>>(),
-    );
-    let _dtor_data = std::mem::DropGuard::new(&raw mut data, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
-    });
-    let mut freq: Option<Box<[i32]>> =
-        Some((0..(size as usize)).map(|_| 0_i32).collect::<Box<[_]>>());
-    let _dtor_freq = std::mem::DropGuard::new(&raw mut freq, |__p| unsafe {
-        Destructible::destroy(BindTo::bind_lvalue(__p))
-    });
+    ));
+    object!(freq, (Option<Box<[i32]>>), |freq| Some(
+        (0..(size as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
+    ));
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (size)) {

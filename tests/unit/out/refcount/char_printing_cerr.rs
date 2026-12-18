@@ -21,13 +21,10 @@ fn main_0() -> i32 {
         .bind_parameter_object(),)
     ));
     let mut i: i32 = 27;
-    let str: Value<Vec<i8>> = Rc::new(RefCell::new({
+    object!(str, (Vec<i8>), |str| {
         let mut __bytes = Ptr::<i8>::from_string_literal(b"bar.").to_c_bytes();
         __bytes.push(0);
         __bytes
-    }));
-    let _dtor_str = std::mem::DropGuard::new(str.clone(), |__p| {
-        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
     });
     write!(libcc2rs::cerr(), "{:} a", i,);
     libcc2rs::cerr().write_all(
