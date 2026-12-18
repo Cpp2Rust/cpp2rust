@@ -47,10 +47,9 @@ unsafe fn main_0() -> i32 {
     };
     object!(it, (RandomAccessIterator<bool>), |it| (it)
         .write(CxxVector::begin((&mut v1).bind_lvalue())));
-    object!(r2, (*mut bool), |r2| Indirection::indirection(
-        (&mut it).bind_lvalue_const()
-    )
-    .as_ptr());
+    object!(r2, (*mut bool), |r2| (r2).write(
+        Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()
+    ));
     {
         *r2 = true;
         r2

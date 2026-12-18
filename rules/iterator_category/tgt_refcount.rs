@@ -192,3 +192,19 @@ fn f27<
 ) {
     ret.write(Cpp17EqualityComparable::is_equal(a0, a1))
 }
+
+fn f28<T1: CppIterator<T2>, T2: ByteRepr>(ret: Ptr<Ptr<T2>>, a0: LvalueRef<Const<T1>>) {
+    ret.write(Indirection::indirection(a0).as_pointer())
+}
+
+fn f29<T1: CppIterator<T2>, T2: CopyConstructible + ByteRepr>(
+    ret: Ptr<T2>,
+    a0: LvalueRef<Const<T1>>,
+) {
+    CopyConstructible::copy_constructor(
+        ret,
+        Indirection::indirection(a0)
+            .as_pointer()
+            .bind_lvalue_const(),
+    )
+}

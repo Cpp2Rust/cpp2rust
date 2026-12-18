@@ -58,10 +58,9 @@ fn main_0() -> i32 {
     };
     object!(it, (RandomAccessIterator<bool>), |it| (it.clone())
         .write(CxxVector::begin((v1.as_pointer()).bind_lvalue())));
-    object!(r2, (Ptr<bool>), |r2| Indirection::indirection(
-        (it.as_pointer()).bind_lvalue_const()
-    )
-    .as_pointer());
+    object!(r2, (Ptr<bool>), |r2| (r2.clone()).write(
+        Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer()
+    ));
     ({
         {
             (*r2.borrow()).write(true);
