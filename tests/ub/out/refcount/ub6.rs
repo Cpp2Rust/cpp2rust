@@ -73,8 +73,9 @@ fn main_0() -> i32 {
                 .map(|_| Ptr::<i32>::null())
                 .collect::<Box<[_]>>(),
         )))));
-    let _dtor_arr =
-        std::mem::DropGuard::new(arr.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_arr = std::mem::DropGuard::new(arr.clone(), |__p| {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+    });
     ({
         fill_1(
             LvalueRef::bind(arr.as_pointer()),

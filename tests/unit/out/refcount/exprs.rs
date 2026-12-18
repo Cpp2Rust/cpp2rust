@@ -27,10 +27,12 @@ pub struct Y {
     pub p: Ptr<X>,
 }
 impl Y {
-    pub fn foo(this: Ptr<Self>) -> LvalueRef<X> {
+    pub fn foo(this: LvalueRef<Self>) -> LvalueRef<X> {
+        let this = this.as_pointer();
         return LvalueRef::bind(field_ptr!(this, x));
     }
-    pub fn ptr(this: Ptr<Self>) -> Ptr<X> {
+    pub fn ptr(this: LvalueRef<Self>) -> Ptr<X> {
+        let this = this.as_pointer();
         return (field_ptr!(this, x));
     }
 }
@@ -65,12 +67,16 @@ fn main_0() -> i32 {
         p: (x.as_pointer()),
     }));
     (*y.borrow_mut()).x.x = 5;
-    field!(({ Y::foo(y.as_pointer(),) }).as_pointer(), x).write(1);
+    field!(
+        ({ Y::foo(LvalueRef::bind(y.as_pointer()),) }).as_pointer(),
+        x
+    )
+    .write(1);
     field!({ (*y.borrow()).p.clone() }, x).write(10);
     let mut p3: Ptr<Y> = (y.as_pointer());
     field!(p3.with(|__s| __s.p.clone()), x).write(100);
-    field!(({ Y::ptr(y.as_pointer(),) }), x).write(1);
-    field!(({ Y::ptr(y.as_pointer(),) }), x).write(50);
+    field!(({ Y::ptr(LvalueRef::bind(y.as_pointer()),) }), x).write(1);
+    field!(({ Y::ptr(LvalueRef::bind(y.as_pointer()),) }), x).write(50);
     assert!(({ (*x.borrow()).x } == 100));
     return 0;
 }

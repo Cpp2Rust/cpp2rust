@@ -165,10 +165,10 @@ where
     K: LessThanComparable + CopyConstructible + ZeroInitialization + ByteRepr,
     V: CopyConstructible + ZeroInitialization + ByteRepr,
 {
-    fn copy_assign(this: Ptr<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
+    fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         let map = Self::copied(src.as_pointer());
-        this.write(map);
-        LvalueRef::bind(this)
+        this.as_pointer().write(map);
+        this
     }
 }
 
@@ -503,12 +503,12 @@ impl<K: LessThanComparableUnsafe + CopyConstructibleUnsafe, V: CopyConstructible
     CopyAssignableUnsafe for MapUnsafe<K, (K, V)>
 {
     unsafe fn copy_assign(
-        this: *mut Self,
+        this: LvalueRefUnsafe<Self>,
         src: LvalueRefUnsafe<Const<Self>>,
     ) -> LvalueRefUnsafe<Self> {
         let src = src.as_const_ptr();
-        unsafe { *this = (*src).copied() };
-        LvalueRefUnsafe::bind(this)
+        unsafe { *this.as_ptr() = (*src).copied() };
+        this
     }
 }
 
@@ -709,22 +709,22 @@ crate::constructor::impl_move_by_take!(
 
 // TODO: destroy the elements; this destructor does nothing.
 impl<K: 'static, V: 'static> crate::Destructible for BTreeMap<K, V> {
-    fn destroy(_this: Ptr<Self>) {}
+    fn destroy(_this: LvalueRef<Self>) {}
 }
 
 // TODO: destroy the elements; this destructor does nothing.
 impl<K, V> crate::DestructibleUnsafe for BTreeMap<K, V> {
-    unsafe fn destroy(_this: *mut Self) {}
+    unsafe fn destroy(_this: LvalueRefUnsafe<Self>) {}
 }
 
 // TODO: destroy the elements; this destructor does nothing.
 impl<K: ByteRepr, T: ByteRepr> crate::Destructible for Map<K, T> {
-    fn destroy(_this: Ptr<Self>) {}
+    fn destroy(_this: LvalueRef<Self>) {}
 }
 
 // TODO: destroy the elements; this destructor does nothing.
 impl<K: ByteRepr, T> crate::DestructibleUnsafe for Map<K, T> {
-    unsafe fn destroy(_this: *mut Self) {}
+    unsafe fn destroy(_this: LvalueRefUnsafe<Self>) {}
 }
 
 // TODO: destroy the elements; this destructor does nothing.
@@ -732,10 +732,10 @@ impl<K, T> crate::Destructible for MapUnsafe<K, T>
 where
     Self: ByteRepr,
 {
-    fn destroy(_this: Ptr<Self>) {}
+    fn destroy(_this: LvalueRef<Self>) {}
 }
 
 // TODO: destroy the elements; this destructor does nothing.
 impl<K, T> crate::DestructibleUnsafe for MapUnsafe<K, T> {
-    unsafe fn destroy(_this: *mut Self) {}
+    unsafe fn destroy(_this: LvalueRefUnsafe<Self>) {}
 }

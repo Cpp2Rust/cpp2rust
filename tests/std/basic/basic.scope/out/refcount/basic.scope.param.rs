@@ -22,7 +22,8 @@ impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
         assert!((amount == 14));
         assert!((this.with(|__s| __s.amount) == 5));
     }
-    pub fn add(this: Ptr<Self>, mut amount: i32) -> i32 {
+    pub fn add(this: LvalueRef<Const<Self>>, mut amount: i32) -> i32 {
+        let this = this.as_pointer();
         return (this.with(|__s| __s.amount) + amount);
     }
 }
@@ -35,7 +36,7 @@ pub fn test_0() {
     assert!(
         (({
             p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::add(
-                object.as_pointer(),
+                LvalueRef::bind(object.as_pointer()),
                 20,
             )
         }) == 25)

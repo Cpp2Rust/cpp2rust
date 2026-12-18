@@ -15,7 +15,9 @@ pub static mut g_0: std::cell::LazyCell<CxxVector<u8>> = std::cell::LazyCell::ne
             __v
         };
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut g_0))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(
+                std::cell::LazyCell::force_mut(&mut *&raw mut g_0),
+            ))
         });
         __static
     }
@@ -39,7 +41,9 @@ unsafe fn main_0() -> i32 {
         Constructor::constructor((__p), (3_usize,));
         __p
     }));
-    let _dtor_v = std::mem::DropGuard::new(&raw mut v, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_v = std::mem::DropGuard::new(&raw mut v, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     (*CxxVector::element(
         (v.as_deref().map_or(::std::ptr::null_mut(), |v| {
             v as *const CxxVector<u8> as *mut CxxVector<u8>

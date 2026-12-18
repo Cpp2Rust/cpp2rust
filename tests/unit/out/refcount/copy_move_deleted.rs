@@ -27,7 +27,8 @@ impl NoCopy {
     }
 }
 impl MoveAssignable for NoCopy {
-    fn move_assign(this: Ptr<Self>, o: RvalueRef<NoCopy>) -> LvalueRef<NoCopy> {
+    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<NoCopy>) -> LvalueRef<NoCopy> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(0);
@@ -53,7 +54,8 @@ impl PrivateCopy {
     }
 }
 impl MoveAssignable for PrivateCopy {
-    fn move_assign(this: Ptr<Self>, o: RvalueRef<PrivateCopy>) -> LvalueRef<PrivateCopy> {
+    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<PrivateCopy>) -> LvalueRef<PrivateCopy> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(0);
@@ -170,7 +172,7 @@ fn main_0() -> i32 {
     return 0;
 }
 impl CopyAssignable for PrivateCopy {
-    fn copy_assign(this: Ptr<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
+    fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("PrivateCopy::copy_assign is never defined")
     }
 }

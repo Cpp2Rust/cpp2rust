@@ -19,7 +19,8 @@ pub struct Counted {
     pub v: i32,
 }
 impl Destructible for Counted {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut Counted);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)).postfix_inc();
     }
 }
@@ -66,7 +67,7 @@ pub unsafe fn test_3() {
         __p
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (0)));
-    Destructible::destroy((p).bind_lvalue().as_ptr());
+    Destructible::destroy((p).bind_lvalue());
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (4)));
     c_free((p as *mut ::libc::c_void));
 }

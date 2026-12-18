@@ -46,7 +46,11 @@ pub struct p1_erase_records_Item {
     pub payload: i32,
 }
 impl p1_erase_records_Item {
-    pub fn operator_eq(this: Ptr<Self>, other: LvalueRef<Const<p1_erase_records_Item>>) -> bool {
+    pub fn operator_eq(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<p1_erase_records_Item>>,
+    ) -> bool {
+        let this = this.as_pointer();
         let other = other.as_pointer();
         return ({ this.with(|__s| __s.key) } == { other.with(|__s| __s.key) });
     }
@@ -54,10 +58,20 @@ impl p1_erase_records_Item {
 operators!(
     p1_erase_records_Item,
     is_equal = |__lhs, __rhs| {
-        ({ p1_erase_records_Item::operator_eq((__lhs).clone(), LvalueRef::bind((__rhs).clone())) })
+        ({
+            p1_erase_records_Item::operator_eq(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
     },
     is_not_equal = |__lhs, __rhs| {
-        !({ p1_erase_records_Item::operator_eq((__lhs).clone(), LvalueRef::bind((__rhs).clone())) })
+        !({
+            p1_erase_records_Item::operator_eq(
+                LvalueRef::bind((__lhs).clone()),
+                LvalueRef::bind((__rhs).clone()),
+            )
+        })
     },
 );
 pub fn test_1() {

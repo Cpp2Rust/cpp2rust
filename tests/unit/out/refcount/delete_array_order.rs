@@ -20,7 +20,8 @@ pub struct Element {
     pub value: i64,
 }
 impl Destructible for Element {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         printf!(
             b"%ld:%ld ",
             this.with(|__s| __s.id),
@@ -51,7 +52,7 @@ fn main_0() -> i32 {
         let __p = a;
         if !__p.is_null() {
             for __i in (0..__p.len()).rev() {
-                Destructible::destroy(__p.offset(__i as isize));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__p.offset(__i as isize)));
             }
             __p.delete();
         }

@@ -56,7 +56,8 @@ impl LifetimeTracked {
         field!(this, uses).write(0);
         (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn use_(this: Ptr<Self>) {
+    pub fn use_(this: LvalueRef<Const<Self>>) {
+        let this = this.as_pointer();
         field!(this, uses).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -64,7 +65,8 @@ impl LifetimeTracked {
     }
 }
 impl Destructible for LifetimeTracked {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -80,7 +82,8 @@ pub struct AssertsDtorCountAtExit {
     pub expected: i32,
 }
 impl Destructible for AssertsDtorCountAtExit {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         assert!((dtorCount_2.with(|rc| *rc.borrow()) == this.with(|__s| __s.expected)));
     }
 }
@@ -90,14 +93,17 @@ impl Destructible for AssertsDtorCountAtExit {
 #[byte_size(1)]
 pub struct X {}
 impl X {
-    pub fn h(this: Ptr<Self>, mut cond: bool, mut p: FnPtr<fn()>) {
+    pub fn h(this: LvalueRef<Self>, mut cond: bool, mut p: FnPtr<fn()>) {
+        let this = this.as_pointer();
         if cond {
             ({
                 X::h(
-                    this.clone(),
+                    LvalueRef::bind(this.clone()),
                     false,
                     FnPtr::<fn()>::new(|| {
-                        ({ LifetimeTracked::use_(local_4.with(|v| v.as_pointer())) });
+                        ({
+                            LifetimeTracked::use_(LvalueRef::bind(local_4.with(|v| v.as_pointer())))
+                        });
                     }),
                 )
             });
@@ -115,7 +121,9 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(local_4.with(Value::clone).as_pointer())
+            Destructible::destroy(ReferenceBinding::bind_lvalue(
+                local_4.with(Value::clone).as_pointer(),
+            ))
         });
         __static
     };
@@ -125,7 +133,9 @@ thread_local!(
         let __static: Value<AssertsDtorCountAtExit> =
             Rc::new(RefCell::new(AssertsDtorCountAtExit { expected: 1 }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(check_5.with(Value::clone).as_pointer())
+            Destructible::destroy(ReferenceBinding::bind_lvalue(
+                check_5.with(Value::clone).as_pointer(),
+            ))
         });
         __static
     };
@@ -139,10 +149,10 @@ fn main_0() -> i32 {
     let x: Value<X> = Rc::new(RefCell::new(<X>::default()));
     ({
         X::h(
-            x.as_pointer(),
+            LvalueRef::bind(x.as_pointer()),
             true,
             FnPtr::<fn()>::new(|| {
-                ({ LifetimeTracked::use_(local_4.with(|v| v.as_pointer())) });
+                ({ LifetimeTracked::use_(LvalueRef::bind(local_4.with(|v| v.as_pointer()))) });
             }),
         )
     });
@@ -157,10 +167,10 @@ pub fn b_call_6() {
     let x: Value<X> = Rc::new(RefCell::new(<X>::default()));
     ({
         X::h(
-            x.as_pointer(),
+            LvalueRef::bind(x.as_pointer()),
             true,
             FnPtr::<fn()>::new(|| {
-                ({ LifetimeTracked::use_(local_4.with(|v| v.as_pointer())) });
+                ({ LifetimeTracked::use_(LvalueRef::bind(local_4.with(|v| v.as_pointer()))) });
             }),
         )
     });

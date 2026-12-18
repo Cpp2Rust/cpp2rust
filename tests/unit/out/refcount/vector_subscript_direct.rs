@@ -17,7 +17,8 @@ pub struct Point {
     pub y: i32,
 }
 impl Point {
-    pub fn sum(this: Ptr<Self>) -> i32 {
+    pub fn sum(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = this.as_pointer();
         return (this.with(|__s| __s.x) + this.with(|__s| __s.y));
     }
 }
@@ -144,10 +145,10 @@ fn main_0() -> i32 {
     );
     assert!(
         (({
-            Point::sum(CxxVector::element(
+            Point::sum(LvalueRef::bind(CxxVector::element(
                 (field_ptr!(h.as_pointer(), points)).bind_lvalue(),
                 0_usize,
-            ))
+            )))
         }) == 6)
     );
     let mut hp: Ptr<Holder> = (h.as_pointer());

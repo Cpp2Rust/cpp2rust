@@ -336,9 +336,10 @@ impl p5_erase_range_counts_Element {
 }
 impl CopyAssignable for p5_erase_range_counts_Element {
     fn copy_assign(
-        this: Ptr<Self>,
+        this: LvalueRef<Self>,
         other: LvalueRef<Const<p5_erase_range_counts_Element>>,
     ) -> LvalueRef<p5_erase_range_counts_Element> {
+        let this = this.as_pointer();
         let other = other.as_pointer();
         field!(this, value).write(other.with(|__s| __s.value));
         (*assignments_5.with(Value::clone).borrow_mut()).prefix_inc();
@@ -346,7 +347,8 @@ impl CopyAssignable for p5_erase_range_counts_Element {
     }
 }
 impl Destructible for p5_erase_range_counts_Element {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         (*destructions_4.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }

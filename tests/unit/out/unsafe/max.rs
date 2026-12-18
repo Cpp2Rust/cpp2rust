@@ -161,7 +161,7 @@ unsafe fn main_0() -> i32 {
                             .as_ptr()
                             .bind_lvalue_const(),
                     ) {
-                        CopyAssignable::copy_assign((max), __it.bind_lvalue_const());
+                        CopyAssignable::copy_assign((max).bind_lvalue(), __it.bind_lvalue_const());
                     }
                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                 }

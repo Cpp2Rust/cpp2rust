@@ -49,8 +49,9 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let m: Value<Map<i16, (Value<i16>, Value<u32>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_m =
-        std::mem::DropGuard::new(m.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+    });
     {
         temporary!(__tmp_1: Value<i16 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(__tmp_1 = Rc::new(RefCell::new(0_i16))),) {
@@ -624,7 +625,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_62: Value<BidirectionalIterator<(Value<i16>, Value<u32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_61: Value<BidirectionalIterator<(Value<i16>, Value<u32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         MoveAssignable::move_assign(
-            (next.as_pointer()).bind_lvalue().as_pointer(),
+            (next.as_pointer()).bind_lvalue(),
             (temporary!(
                 __tmp_61,
                 (__tmp_61.as_pointer()).write(
@@ -690,7 +691,7 @@ fn main_0() -> i32 {
         Map<(Value<i32>, Value<i64>), (Value<(Value<i32>, Value<i64>)>, Value<f64>)>,
     > = Rc::new(RefCell::new(Map::new()));
     let _dtor_other_map = std::mem::DropGuard::new(other_map.clone(), |__p| {
-        Destructible::destroy(__p.as_pointer())
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     assert!(({ ((*other_map.borrow()).len() == 0_usize) }));
     let key0: Value<(Value<i32>, Value<i64>)> = Rc::new(RefCell::new((
@@ -751,8 +752,9 @@ fn main_0() -> i32 {
             == 4_u32)
     );
     let m2: Value<Map<i32, (Value<i32>, Value<bool>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_m2 =
-        std::mem::DropGuard::new(m2.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_m2 = std::mem::DropGuard::new(m2.clone(), |__p| {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+    });
     assert!(({ ((*m2.borrow()).len() == 0_usize) }));
     object!(indexes, (CxxVector<i32>), |indexes| {
         DefaultConstructible::default_constructor((indexes.clone()))
@@ -848,8 +850,9 @@ fn main_0() -> i32 {
         }
     }
     let m3: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_m3 =
-        std::mem::DropGuard::new(m3.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_m3 = std::mem::DropGuard::new(m3.clone(), |__p| {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+    });
     let inserted: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
         Value<bool>,
@@ -1099,7 +1102,7 @@ fn main_0() -> i32 {
     assert!(({ ((*m3.borrow()).len() == 4_usize) }));
     let points: Value<Map<i32, (Value<i32>, Value<Point>)>> = Rc::new(RefCell::new(Map::new()));
     let _dtor_points = std::mem::DropGuard::new(points.clone(), |__p| {
-        Destructible::destroy(__p.as_pointer())
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     let point_new: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<Point>)>>,
@@ -1268,7 +1271,7 @@ fn main_0() -> i32 {
     let ptr_counts: Value<Map<Ptr<i32>, (Value<Ptr<i32>>, Value<i32>)>> =
         Rc::new(RefCell::new(Map::new()));
     let _dtor_ptr_counts = std::mem::DropGuard::new(ptr_counts.clone(), |__p| {
-        Destructible::destroy(__p.as_pointer())
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     let ptr_key: Value<Ptr<i32>> = Rc::new(RefCell::new((pk1.as_pointer())));
     ({ (*ptr_counts.borrow_mut()).subscript(ptr_key.as_pointer(), || 0_i32) }).write(1);
@@ -1310,8 +1313,9 @@ fn main_0() -> i32 {
     assert!(({ ((*pk1.borrow()) == 0) && ((*pk2.borrow()) == 0) }));
     {
         let t: Value<Map<i64, (Value<i64>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
-        let _dtor_t =
-            std::mem::DropGuard::new(t.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+        let _dtor_t = std::mem::DropGuard::new(t.clone(), |__p| {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+        });
         {
             temporary!(__tmp_100: Value<i64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             match (temporary!(__tmp_100 = Rc::new(RefCell::new(1_i64))),) {

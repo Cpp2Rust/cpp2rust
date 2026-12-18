@@ -38,7 +38,7 @@ impl<T: ByteRepr> Constructor<()> for CxxAllocator<T> {
 }
 
 impl<T: ByteRepr> Destructible for CxxAllocator<T> {
-    fn destroy(_: Ptr<Self>) {}
+    fn destroy(_: LvalueRef<Self>) {}
 }
 
 impl<T: ByteRepr> Constructor<(RvalueRef<Self>,)> for CxxAllocator<T> {
@@ -78,8 +78,8 @@ impl<T: ByteRepr> NotEqualComparable for CxxAllocator<T> {
 }
 
 impl<T: ByteRepr> MoveAssignable for CxxAllocator<T> {
-    fn move_assign(this: Ptr<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
-        LvalueRef::bind(this)
+    fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> LvalueRef<Self> {
+        this
     }
 }
 
@@ -130,7 +130,7 @@ impl<T> ConstructorUnsafe<()> for CxxAllocatorUnsafe<T> {
 }
 
 impl<T> DestructibleUnsafe for CxxAllocatorUnsafe<T> {
-    unsafe fn destroy(_: *mut Self) {}
+    unsafe fn destroy(_: LvalueRefUnsafe<Self>) {}
 }
 
 impl<T> ConstructorUnsafe<(RvalueRefUnsafe<Self>,)> for CxxAllocatorUnsafe<T> {
@@ -181,8 +181,11 @@ impl<T: 'static> NotEqualComparableUnsafe for CxxAllocatorUnsafe<T> {
 }
 
 impl<T> MoveAssignableUnsafe for CxxAllocatorUnsafe<T> {
-    unsafe fn move_assign(this: *mut Self, _: RvalueRefUnsafe<Self>) -> LvalueRefUnsafe<Self> {
-        LvalueRefUnsafe::bind(this)
+    unsafe fn move_assign(
+        this: LvalueRefUnsafe<Self>,
+        _: RvalueRefUnsafe<Self>,
+    ) -> LvalueRefUnsafe<Self> {
+        this
     }
 }
 

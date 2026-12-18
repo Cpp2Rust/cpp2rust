@@ -11,8 +11,9 @@ pub fn All_0(arr: LvalueRef<Option<Value<Box<[i32]>>>>, mut N: i32, mut element:
     let all: Value<Option<Value<Box<[i32]>>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
         (0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
     )))));
-    let _dtor_all =
-        std::mem::DropGuard::new(all.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_all = std::mem::DropGuard::new(all.clone(), |__p| {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+    });
     {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
@@ -44,8 +45,9 @@ fn main_0() -> i32 {
     let arr: Value<Option<Value<Box<[i32]>>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
         (0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
     )))));
-    let _dtor_arr =
-        std::mem::DropGuard::new(arr.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_arr = std::mem::DropGuard::new(arr.clone(), |__p| {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+    });
     ({ All_0(LvalueRef::bind(arr.as_pointer()), N, 1) });
     {
         temporary!(__tmp_0: Value<Option<Value<Box<[i32]>>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));

@@ -31,7 +31,8 @@ pub struct p1_constructible_from_Ratio {
     pub denominator: i32,
 }
 impl p1_constructible_from_Ratio {
-    pub fn to_i32(this: Ptr<Self>) -> i32 {
+    pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = this.as_pointer();
         return (this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator));
     }
 }
@@ -66,7 +67,9 @@ pub fn test_0() {
                     ((*source.borrow()).1.as_pointer().bind_lvalue(),),
                 );
                 let __arg0 = __arg0.as_pointer();
-                __return.write(({ p1_constructible_from_Ratio::to_i32((__arg0).clone()) }));
+                __return.write(
+                    ({ p1_constructible_from_Ratio::to_i32(LvalueRef::bind((__arg0).clone())) }),
+                );
             };
         }
     );

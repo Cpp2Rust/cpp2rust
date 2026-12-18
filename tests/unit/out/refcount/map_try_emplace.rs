@@ -97,7 +97,9 @@ thread_local!(
     pub static global_map_6: Value<Map<i32, (Value<i32>, Value<i32>)>> = {
         let __static: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(global_map_6.with(Value::clone).as_pointer())
+            Destructible::destroy(ReferenceBinding::bind_lvalue(
+                global_map_6.with(Value::clone).as_pointer(),
+            ))
         });
         __static
     };
@@ -193,7 +195,11 @@ fn main_0() -> i32 {
                                                     let _dtor_m = std::mem::DropGuard::new(
                                                         m.clone(),
                                                         |__p| {
-                                                            Destructible::destroy(__p.as_pointer())
+                                                            Destructible::destroy(
+                                                                ReferenceBinding::bind_lvalue(
+                                                                    __p.as_pointer(),
+                                                                ),
+                                                            )
                                                         },
                                                     );
                                                     let mut size: i32 = 0;
@@ -380,8 +386,9 @@ fn main_0() -> i32 {
         }
     }
     let items: Value<Map<i32, (Value<i32>, Value<Item>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_items =
-        std::mem::DropGuard::new(items.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_items = std::mem::DropGuard::new(items.clone(), |__p| {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+    });
     let key: Value<i32> = Rc::new(RefCell::new(0));
     {
         temporary!(__tmp_8: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -616,8 +623,9 @@ fn main_0() -> i32 {
             != 0
     };
     let refs: Value<Map<i32, (Value<i32>, Value<RefItem>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_refs =
-        std::mem::DropGuard::new(refs.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_refs = std::mem::DropGuard::new(refs.clone(), |__p| {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+    });
     (*key.borrow_mut()) = 0;
     let counter: Value<i32> = Rc::new(RefCell::new(0));
     {

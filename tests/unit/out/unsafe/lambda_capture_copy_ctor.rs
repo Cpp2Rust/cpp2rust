@@ -60,7 +60,8 @@ impl Dropped {
     }
 }
 impl Destructible for Dropped {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut Dropped);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut drops_0)).postfix_inc();
     }
 }
@@ -147,11 +148,13 @@ unsafe fn main_0() -> i32 {
             },
             || {}
         );
-        let _dtor_m =
-            std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
+        let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        });
         let mut m2: FnPtr<fn()> = m.move_from();
-        let _dtor_m2 =
-            std::mem::DropGuard::new(&raw mut m2, |__p| unsafe { Destructible::destroy(__p) });
+        let _dtor_m2 = std::mem::DropGuard::new(&raw mut m2, |__p| unsafe {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        });
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut drops_0)) == (2)));
     {
@@ -161,11 +164,13 @@ unsafe fn main_0() -> i32 {
             },
             || {}
         );
-        let _dtor_k =
-            std::mem::DropGuard::new(&raw mut k, |__p| unsafe { Destructible::destroy(__p) });
+        let _dtor_k = std::mem::DropGuard::new(&raw mut k, |__p| unsafe {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        });
         let mut k2: FnPtr<fn()> = k.copy_from();
-        let _dtor_k2 =
-            std::mem::DropGuard::new(&raw mut k2, |__p| unsafe { Destructible::destroy(__p) });
+        let _dtor_k2 = std::mem::DropGuard::new(&raw mut k2, |__p| unsafe {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        });
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut drops_0)) == (4)));
     {
@@ -175,16 +180,18 @@ unsafe fn main_0() -> i32 {
             },
             || {}
         );
-        let _dtor_inner =
-            std::mem::DropGuard::new(&raw mut inner, |__p| unsafe { Destructible::destroy(__p) });
+        let _dtor_inner = std::mem::DropGuard::new(&raw mut inner, |__p| unsafe {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        });
         let mut outer: FnPtr<fn()> = lambda!(
             {
                 let inner: FnPtr<fn()> = inner.copy_from();
             },
             || {}
         );
-        let _dtor_outer =
-            std::mem::DropGuard::new(&raw mut outer, |__p| unsafe { Destructible::destroy(__p) });
+        let _dtor_outer = std::mem::DropGuard::new(&raw mut outer, |__p| unsafe {
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+        });
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut drops_0)) == (6)));
     return 0;

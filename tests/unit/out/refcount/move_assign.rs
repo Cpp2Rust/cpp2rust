@@ -27,7 +27,8 @@ impl MoveOnly {
     }
 }
 impl MoveAssignable for MoveOnly {
-    fn move_assign(this: Ptr<Self>, o: RvalueRef<MoveOnly>) -> LvalueRef<MoveOnly> {
+    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<MoveOnly>) -> LvalueRef<MoveOnly> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         if (this == (o)) {
             return LvalueRef::bind((this).clone());
@@ -49,17 +50,19 @@ impl ConstMoveAssign {
         this.write(<Self as Default>::default());
     }
     pub fn operator_assign_2(
-        this: Ptr<Self>,
+        this: LvalueRef<Self>,
         o: RvalueRef<ConstMoveAssign>,
     ) -> LvalueRef<ConstMoveAssign> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, mark).write((o.with(|__s| __s.mark) + 1));
         return LvalueRef::bind((this).clone());
     }
     pub fn operator_assign_3(
-        this: Ptr<Self>,
+        this: LvalueRef<Self>,
         o: RvalueRef<Const<ConstMoveAssign>>,
     ) -> LvalueRef<ConstMoveAssign> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, mark).write((o.with(|__s| __s.mark) + 10));
         return LvalueRef::bind((this).clone());
@@ -135,8 +138,14 @@ fn main_0() -> i32 {
     let m1: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::default()));
     let m2: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::default()));
     let cm: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::default()));
-    ConstMoveAssign::operator_assign_2(m1.as_pointer(), RvalueRef::bind(m.as_pointer()));
-    ConstMoveAssign::operator_assign_3(m2.as_pointer(), RvalueRef::bind(cm.as_pointer()));
+    ConstMoveAssign::operator_assign_2(
+        LvalueRef::bind(m1.as_pointer()),
+        RvalueRef::bind(m.as_pointer()),
+    );
+    ConstMoveAssign::operator_assign_3(
+        LvalueRef::bind(m2.as_pointer()),
+        RvalueRef::bind(cm.as_pointer()),
+    );
     assert!(({ (*m1.borrow()).mark } == 1));
     assert!(({ (*m2.borrow()).mark } == 10));
     return 0;

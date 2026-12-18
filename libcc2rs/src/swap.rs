@@ -167,17 +167,15 @@ pub fn swap_by_move<T>(this: crate::LvalueRef<T>, other: crate::LvalueRef<T>)
 where
     T: MoveConstructible + MoveAssignable + Destructible + ZeroInitialization,
 {
-    let this = this.as_pointer();
-    let other = other.as_pointer();
     let storage: Value<T> = Rc::new(RefCell::new(T::zero_init()));
     let tmp = AsPointer::<T>::as_pointer(&storage);
     <T as crate::Constructor<(crate::RvalueRef<T>,)>>::constructor(
         tmp.clone(),
-        (crate::RvalueRef::bind(this.clone()),),
+        (crate::RvalueRef::bind(this.as_pointer()),),
     );
-    T::move_assign(this, crate::RvalueRef::bind(other.clone()));
-    T::move_assign(other.clone(), crate::RvalueRef::bind(tmp.clone()));
-    T::destroy(tmp.clone());
+    T::move_assign(this, crate::RvalueRef::bind(other.as_pointer()));
+    T::move_assign(other, crate::RvalueRef::bind(tmp.clone()));
+    T::destroy(crate::LvalueRef::bind(tmp.clone()));
 }
 
 /// # Safety
@@ -188,16 +186,14 @@ pub unsafe fn swap_by_move_unsafe<T>(
 ) where
     T: MoveConstructibleUnsafe + MoveAssignableUnsafe + DestructibleUnsafe,
 {
-    let this = this.as_ptr();
-    let other = other.as_ptr();
     let mut tmp = MaybeUninit::<T>::uninit();
     unsafe {
         <T as crate::ConstructorUnsafe<(crate::RvalueRefUnsafe<T>,)>>::constructor(
             tmp.as_mut_ptr(),
-            (crate::RvalueRefUnsafe::bind(this),),
+            (crate::RvalueRefUnsafe::bind(this.as_ptr()),),
         );
-        MoveAssignableUnsafe::move_assign(this, crate::RvalueRefUnsafe::bind(other));
+        MoveAssignableUnsafe::move_assign(this, crate::RvalueRefUnsafe::bind(other.as_ptr()));
         MoveAssignableUnsafe::move_assign(other, crate::RvalueRefUnsafe::bind(tmp.as_mut_ptr()));
-        DestructibleUnsafe::destroy(tmp.as_mut_ptr());
+        T::destroy(crate::LvalueRefUnsafe::bind(tmp.as_mut_ptr()));
     }
 }

@@ -64,7 +64,8 @@ pub struct p9_static_member_hides_namespace_variable_HasStaticStep {
     pub total: i32,
 }
 impl p9_static_member_hides_namespace_variable_HasStaticStep {
-    pub fn advance(this: Ptr<Self>, mut amount: i32) -> i32 {
+    pub fn advance(this: LvalueRef<Self>, mut amount: i32) -> i32 {
+        let this = this.as_pointer();
         {
             field!(this, total).with_mut(|__v| *__v = *__v + amount)
         };
@@ -86,7 +87,7 @@ pub fn test_11() {
     assert!(
         (({
             p9_static_member_hides_namespace_variable_HasStaticStep::advance(
-                object.as_pointer(),
+                LvalueRef::bind(object.as_pointer()),
                 step_10.with(|rc| *rc.borrow()),
             )
         }) == 5)
@@ -95,14 +96,17 @@ pub fn test_11() {
     assert!(
         (({
             p9_static_member_hides_namespace_variable_HasStaticStep::advance(
-                object.as_pointer(),
+                LvalueRef::bind(object.as_pointer()),
                 step_10.with(|rc| *rc.borrow()),
             )
         }) == 11)
     );
     assert!(
         (({
-            p9_static_member_hides_namespace_variable_HasStaticStep::advance(object.as_pointer(), 2)
+            p9_static_member_hides_namespace_variable_HasStaticStep::advance(
+                LvalueRef::bind(object.as_pointer()),
+                2,
+            )
         }) == 13)
     );
     assert!((step_9.with(|rc| *rc.borrow()) == 100));
@@ -153,7 +157,8 @@ impl p9_evaluated_each_time_called_Account {
     fn twice(mut value: i32) -> i32 {
         return (2 * value);
     }
-    pub fn deposit(this: Ptr<Self>, mut amount: i32) -> i32 {
+    pub fn deposit(this: LvalueRef<Self>, mut amount: i32) -> i32 {
+        let this = this.as_pointer();
         {
             field!(this, balance).with_mut(|__v| *__v = *__v + amount)
         };
@@ -200,7 +205,7 @@ pub fn test_17() {
     assert!(
         (({
             p9_evaluated_each_time_called_Account::deposit(
-                account.as_pointer(),
+                LvalueRef::bind(account.as_pointer()),
                 (({
                     p9_evaluated_each_time_called_Account::twice(base_15.with(|rc| *rc.borrow()))
                 }) + (anon_16_kBonus as i32)),
@@ -211,14 +216,18 @@ pub fn test_17() {
     assert!(
         (({
             p9_evaluated_each_time_called_Account::deposit(
-                account.as_pointer(),
+                LvalueRef::bind(account.as_pointer()),
                 (({
                     p9_evaluated_each_time_called_Account::twice(base_15.with(|rc| *rc.borrow()))
                 }) + (anon_16_kBonus as i32)),
             )
         }) == 32)
     );
-    assert!((({ p9_evaluated_each_time_called_Account::deposit(account.as_pointer(), 3,) }) == 35));
+    assert!(
+        (({
+            p9_evaluated_each_time_called_Account::deposit(LvalueRef::bind(account.as_pointer()), 3)
+        }) == 35)
+    );
 }
 pub fn add_18(mut a: i32, mut b: i32) -> i32 {
     return (a + b);

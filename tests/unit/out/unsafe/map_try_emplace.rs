@@ -87,7 +87,9 @@ pub static mut global_map_6: std::cell::LazyCell<Map<i32, (i32, i32)>> =
         {
             let __static: Map<i32, (i32, i32)> = Map::new();
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut global_map_6))
+                Destructible::destroy(ReferenceBinding::bind_lvalue(
+                    std::cell::LazyCell::force_mut(&mut *&raw mut global_map_6),
+                ))
             });
             __static
         }
@@ -155,7 +157,11 @@ unsafe fn main_0() -> i32 {
                                                     let mut m: Map<i32, (i32, i32)> = Map::new();
                                                     let _dtor_m = std::mem::DropGuard::new(
                                                         &raw mut m,
-                                                        |__p| unsafe { Destructible::destroy(__p) },
+                                                        |__p| unsafe {
+                                                            Destructible::destroy(
+                                                                ReferenceBinding::bind_lvalue(__p),
+                                                            )
+                                                        },
                                                     );
                                                     let mut size: i32 = 0;
                                                     {
@@ -271,8 +277,9 @@ unsafe fn main_0() -> i32 {
         }
     }
     let mut items: Map<i32, (i32, Item)> = Map::new();
-    let _dtor_items =
-        std::mem::DropGuard::new(&raw mut items, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_items = std::mem::DropGuard::new(&raw mut items, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     let mut key: i32 = 0;
     {
         temporary!(__tmp_8: i32 = ZeroInitialization::zero_init());
@@ -396,8 +403,9 @@ unsafe fn main_0() -> i32 {
             && ((source.value) == (-1_i32))) as i32))
         != 0;
     let mut refs: Map<i32, (i32, RefItem)> = Map::new();
-    let _dtor_refs =
-        std::mem::DropGuard::new(&raw mut refs, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_refs = std::mem::DropGuard::new(&raw mut refs, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     key = 0;
     let mut counter: i32 = 0;
     {

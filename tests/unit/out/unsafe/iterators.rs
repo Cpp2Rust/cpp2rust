@@ -22,7 +22,9 @@ unsafe fn main_0() -> i32 {
             + 1,
     )
     .to_vec();
-    let _dtor_x = std::mem::DropGuard::new(&raw mut x, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_x = std::mem::DropGuard::new(&raw mut x, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     {
         object!(__begin1, (RandomAccessIterator<libc::c_char>), |__begin1| {
             (__begin1).write(RandomAccessIterator::Vec(x.as_mut_ptr()))

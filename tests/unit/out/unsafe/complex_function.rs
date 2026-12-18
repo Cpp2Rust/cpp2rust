@@ -32,7 +32,8 @@ pub struct X2 {
     pub v: *mut X1,
 }
 impl X2 {
-    pub unsafe fn get(this: *mut Self) -> LvalueRef<X1> {
+    pub unsafe fn get(this: LvalueRef<Self>) -> LvalueRef<X1> {
+        let this = (this.as_ptr() as *mut X2);
         return LvalueRef::bind((*this).v);
     }
 }
@@ -44,7 +45,8 @@ pub struct X3 {
     pub v: *mut X2,
 }
 impl X3 {
-    pub unsafe fn get(this: *mut Self) -> *mut X2 {
+    pub unsafe fn get(this: LvalueRef<Self>) -> *mut X2 {
+        let this = (this.as_ptr() as *mut X3);
         return (*this).v;
     }
 }
@@ -56,7 +58,8 @@ pub struct X4 {
     pub v: X3,
 }
 impl X4 {
-    pub unsafe fn get(this: *mut Self) -> LvalueRef<X3> {
+    pub unsafe fn get(this: LvalueRef<Self>) -> LvalueRef<X3> {
+        let this = (this.as_ptr() as *mut X4);
         return LvalueRef::bind(&mut (*this).v);
     }
 }
@@ -91,31 +94,52 @@ unsafe fn main_0() -> i32 {
     };
     let mut d: X4 = X4 { v: c };
     (*(*d.v.v).v).v = 0;
-    (*((X2::get(&raw mut (*X3::get(&raw mut (*((X4::get(&raw mut d)).as_ptr() as *mut X3))))))
-        .as_ptr() as *mut X1))
+    (*((X2::get(LvalueRef::bind(
+        &raw mut (*X3::get(LvalueRef::bind(
+            &raw mut (*((X4::get(LvalueRef::bind(&raw mut d))).as_ptr() as *mut X3)),
+        ))),
+    )))
+    .as_ptr() as *mut X1))
         .v = 0;
     d.v.v = (&mut b as *mut X2);
-    let r4: *const i32 =
-        &(*((X2::get(&raw mut (*X3::get(&raw mut (*((X4::get(&raw mut d)).as_ptr() as *mut X3))))))
-            .as_ptr() as *mut X1))
-            .v;
-    let r5: *mut X1 =
-        ((X2::get(&raw mut (*X3::get(&raw mut (*((X4::get(&raw mut d)).as_ptr() as *mut X3))))))
-            .as_ptr() as *mut X1);
-    let mut p: *mut X2 = X3::get(&raw mut (*((X4::get(&raw mut d)).as_ptr() as *mut X3)));
-    let r6: *mut X3 = ((X4::get(&raw mut d)).as_ptr() as *mut X3);
+    let r4: *const i32 = &(*((X2::get(LvalueRef::bind(
+        &raw mut (*X3::get(LvalueRef::bind(
+            &raw mut (*((X4::get(LvalueRef::bind(&raw mut d))).as_ptr() as *mut X3)),
+        ))),
+    )))
+    .as_ptr() as *mut X1))
+        .v;
+    let r5: *mut X1 = ((X2::get(LvalueRef::bind(
+        &raw mut (*X3::get(LvalueRef::bind(
+            &raw mut (*((X4::get(LvalueRef::bind(&raw mut d))).as_ptr() as *mut X3)),
+        ))),
+    )))
+    .as_ptr() as *mut X1);
+    let mut p: *mut X2 = X3::get(LvalueRef::bind(
+        &raw mut (*((X4::get(LvalueRef::bind(&raw mut d))).as_ptr() as *mut X3)),
+    ));
+    let r6: *mut X3 = ((X4::get(LvalueRef::bind(&raw mut d))).as_ptr() as *mut X3);
     let r7: *mut X3 = &mut d.v;
-    let r8: *mut i32 = &mut (*((X2::get(&raw mut (*X3::get(&raw mut d.v)))).as_ptr() as *mut X1)).v;
-    let mut x5: i32 =
-        (*((X2::get(&raw mut (*X3::get(&raw mut (*((X4::get(&raw mut d)).as_ptr() as *mut X3))))))
-            .as_ptr() as *mut X1))
-            .v;
+    let r8: *mut i32 = &mut (*((X2::get(LvalueRef::bind(
+        &raw mut (*X3::get(LvalueRef::bind(&raw mut d.v))),
+    )))
+    .as_ptr() as *mut X1))
+        .v;
+    let mut x5: i32 = (*((X2::get(LvalueRef::bind(
+        &raw mut (*X3::get(LvalueRef::bind(
+            &raw mut (*((X4::get(LvalueRef::bind(&raw mut d))).as_ptr() as *mut X3)),
+        ))),
+    )))
+    .as_ptr() as *mut X1))
+        .v;
     (*((bar_2(LvalueRef::bind(&mut x1))).as_ptr() as *mut i32)) += 10;
     (*((bar_2(LvalueRef::bind(&mut x1))).as_ptr() as *mut i32)).postfix_inc();
     let mut bar_out: i32 = (*((bar_2(LvalueRef::bind(
-        &mut (*((X2::get(
-            &raw mut (*X3::get(&raw mut (*((X4::get(&raw mut d)).as_ptr() as *mut X3)))),
-        ))
+        &mut (*((X2::get(LvalueRef::bind(
+            &raw mut (*X3::get(LvalueRef::bind(
+                &raw mut (*((X4::get(LvalueRef::bind(&raw mut d))).as_ptr() as *mut X3)),
+            ))),
+        )))
         .as_ptr() as *mut X1))
             .v,
     )))
@@ -125,35 +149,43 @@ unsafe fn main_0() -> i32 {
     bar_inc = (*((bar_2(LvalueRef::bind(&mut x1))).as_ptr() as *mut i32)).postfix_inc();
     bar_inc = (((*((bar_2(LvalueRef::bind(&mut x1))).as_ptr() as *mut i32)) + (foo_0(x4))) + (1));
     (*((bar_2(LvalueRef::bind(
-        &mut (*((X2::get(
-            &raw mut (*X3::get(&raw mut (*((X4::get(&raw mut d)).as_ptr() as *mut X3)))),
-        ))
+        &mut (*((X2::get(LvalueRef::bind(
+            &raw mut (*X3::get(LvalueRef::bind(
+                &raw mut (*((X4::get(LvalueRef::bind(&raw mut d))).as_ptr() as *mut X3)),
+            ))),
+        )))
         .as_ptr() as *mut X1))
             .v,
     )))
     .as_ptr() as *mut i32)) += 10;
     (*((bar_2(LvalueRef::bind(
-        &mut (*((X2::get(
-            &raw mut (*X3::get(&raw mut (*((X4::get(&raw mut d)).as_ptr() as *mut X3)))),
-        ))
+        &mut (*((X2::get(LvalueRef::bind(
+            &raw mut (*X3::get(LvalueRef::bind(
+                &raw mut (*((X4::get(LvalueRef::bind(&raw mut d))).as_ptr() as *mut X3)),
+            ))),
+        )))
         .as_ptr() as *mut X1))
             .v,
     )))
     .as_ptr() as *mut i32))
         .postfix_inc();
     let mut bar_inc2: i32 = (*(*((bar_2(LvalueRef::bind(
-        &mut (*((X2::get(
-            &raw mut (*X3::get(&raw mut (*((X4::get(&raw mut d)).as_ptr() as *mut X3)))),
-        ))
+        &mut (*((X2::get(LvalueRef::bind(
+            &raw mut (*X3::get(LvalueRef::bind(
+                &raw mut (*((X4::get(LvalueRef::bind(&raw mut d))).as_ptr() as *mut X3)),
+            ))),
+        )))
         .as_ptr() as *mut X1))
             .v,
     )))
     .as_ptr() as *mut i32))
         .prefix_inc());
     bar_inc2 = (*((bar_2(LvalueRef::bind(
-        &mut (*((X2::get(
-            &raw mut (*X3::get(&raw mut (*((X4::get(&raw mut d)).as_ptr() as *mut X3)))),
-        ))
+        &mut (*((X2::get(LvalueRef::bind(
+            &raw mut (*X3::get(LvalueRef::bind(
+                &raw mut (*((X4::get(LvalueRef::bind(&raw mut d))).as_ptr() as *mut X3)),
+            ))),
+        )))
         .as_ptr() as *mut X1))
             .v,
     )))
@@ -162,68 +194,86 @@ unsafe fn main_0() -> i32 {
     (*ptr_1((&mut x1 as *mut i32))).prefix_inc();
     (*ptr_1((&mut x1 as *mut i32))) += 1;
     (*ptr_1(
-        (&mut (*((X2::get(
-            &raw mut (*X3::get(&raw mut (*((X4::get(&raw mut d)).as_ptr() as *mut X3)))),
-        ))
+        (&mut (*((X2::get(LvalueRef::bind(
+            &raw mut (*X3::get(LvalueRef::bind(
+                &raw mut (*((X4::get(LvalueRef::bind(&raw mut d))).as_ptr() as *mut X3)),
+            ))),
+        )))
         .as_ptr() as *mut X1))
             .v as *mut i32),
     ))
     .prefix_inc();
     (*ptr_1(
-        (&mut (*((X2::get(
-            &raw mut (*X3::get(&raw mut (*((X4::get(&raw mut d)).as_ptr() as *mut X3)))),
-        ))
+        (&mut (*((X2::get(LvalueRef::bind(
+            &raw mut (*X3::get(LvalueRef::bind(
+                &raw mut (*((X4::get(LvalueRef::bind(&raw mut d))).as_ptr() as *mut X3)),
+            ))),
+        )))
         .as_ptr() as *mut X1))
             .v as *mut i32),
     )) += 1;
     (*(&mut (*ptr_1(
-        (&mut (*((X2::get(
-            &raw mut (*X3::get(&raw mut (*((X4::get(&raw mut d)).as_ptr() as *mut X3)))),
-        ))
+        (&mut (*((X2::get(LvalueRef::bind(
+            &raw mut (*X3::get(LvalueRef::bind(
+                &raw mut (*((X4::get(LvalueRef::bind(&raw mut d))).as_ptr() as *mut X3)),
+            ))),
+        )))
         .as_ptr() as *mut X1))
             .v as *mut i32),
     )) as *mut i32)) += 1;
     let mut ptr1: i32 = (*ptr_1(
-        (&mut (*((X2::get(
-            &raw mut (*X3::get(&raw mut (*((X4::get(&raw mut d)).as_ptr() as *mut X3)))),
-        ))
+        (&mut (*((X2::get(LvalueRef::bind(
+            &raw mut (*X3::get(LvalueRef::bind(
+                &raw mut (*((X4::get(LvalueRef::bind(&raw mut d))).as_ptr() as *mut X3)),
+            ))),
+        )))
         .as_ptr() as *mut X1))
             .v as *mut i32),
     ))
     .postfix_inc();
     let ptr2: *mut i32 = &mut (*ptr_1(
-        (&mut (*((X2::get(
-            &raw mut (*X3::get(&raw mut (*((X4::get(&raw mut d)).as_ptr() as *mut X3)))),
-        ))
+        (&mut (*((X2::get(LvalueRef::bind(
+            &raw mut (*X3::get(LvalueRef::bind(
+                &raw mut (*((X4::get(LvalueRef::bind(&raw mut d))).as_ptr() as *mut X3)),
+            ))),
+        )))
         .as_ptr() as *mut X1))
             .v as *mut i32),
     ));
     let mut ptr3: *mut i32 = (&mut (*ptr_1(
-        (&mut (*((X2::get(
-            &raw mut (*X3::get(&raw mut (*((X4::get(&raw mut d)).as_ptr() as *mut X3)))),
-        ))
+        (&mut (*((X2::get(LvalueRef::bind(
+            &raw mut (*X3::get(LvalueRef::bind(
+                &raw mut (*((X4::get(LvalueRef::bind(&raw mut d))).as_ptr() as *mut X3)),
+            ))),
+        )))
         .as_ptr() as *mut X1))
             .v as *mut i32),
     )) as *mut i32);
     let mut vptr: i32 = (*ptr_1(
-        (&mut (*((X2::get(
-            &raw mut (*X3::get(&raw mut (*((X4::get(&raw mut d)).as_ptr() as *mut X3)))),
-        ))
+        (&mut (*((X2::get(LvalueRef::bind(
+            &raw mut (*X3::get(LvalueRef::bind(
+                &raw mut (*((X4::get(LvalueRef::bind(&raw mut d))).as_ptr() as *mut X3)),
+            ))),
+        )))
         .as_ptr() as *mut X1))
             .v as *mut i32),
     ));
     let mut pref: *mut i32 = ((bar_2(LvalueRef::bind(
-        &mut (*((X2::get(
-            &raw mut (*X3::get(&raw mut (*((X4::get(&raw mut d)).as_ptr() as *mut X3)))),
-        ))
+        &mut (*((X2::get(LvalueRef::bind(
+            &raw mut (*X3::get(LvalueRef::bind(
+                &raw mut (*((X4::get(LvalueRef::bind(&raw mut d))).as_ptr() as *mut X3)),
+            ))),
+        )))
         .as_ptr() as *mut X1))
             .v,
     )))
     .as_ptr() as *mut i32);
     (*((bar_2(LvalueRef::bind(
-        &mut (*((X2::get(
-            &raw mut (*X3::get(&raw mut (*((X4::get(&raw mut d)).as_ptr() as *mut X3)))),
-        ))
+        &mut (*((X2::get(LvalueRef::bind(
+            &raw mut (*X3::get(LvalueRef::bind(
+                &raw mut (*((X4::get(LvalueRef::bind(&raw mut d))).as_ptr() as *mut X3)),
+            ))),
+        )))
         .as_ptr() as *mut X1))
             .v,
     )))
@@ -231,23 +281,29 @@ unsafe fn main_0() -> i32 {
         .postfix_inc();
     assert!(
         ((((*ptr_1(
-            (&mut (*((X2::get(
-                &raw mut (*X3::get(&raw mut (*((X4::get(&raw mut d,)).as_ptr() as *mut X3)),)),
-            ))
+            (&mut (*((X2::get(LvalueRef::bind(
+                &raw mut (*X3::get(LvalueRef::bind(
+                    &raw mut (*((X4::get(LvalueRef::bind(&raw mut d),)).as_ptr() as *mut X3))
+                ),))
+            ),))
             .as_ptr() as *mut X1))
                 .v as *mut i32),
         )) + (*((bar_2(LvalueRef::bind(
-            &mut (*((X2::get(
-                &raw mut (*X3::get(&raw mut (*((X4::get(&raw mut d,)).as_ptr() as *mut X3)),)),
-            ))
+            &mut (*((X2::get(LvalueRef::bind(
+                &raw mut (*X3::get(LvalueRef::bind(
+                    &raw mut (*((X4::get(LvalueRef::bind(&raw mut d),)).as_ptr() as *mut X3))
+                ),))
+            ),))
             .as_ptr() as *mut X1))
                 .v
         ),))
         .as_ptr() as *mut i32)))
             + (foo_0(
-                (*((X2::get(
-                    &raw mut (*X3::get(&raw mut (*((X4::get(&raw mut d,)).as_ptr() as *mut X3)),)),
-                ))
+                (*((X2::get(LvalueRef::bind(
+                    &raw mut (*X3::get(LvalueRef::bind(
+                        &raw mut (*((X4::get(LvalueRef::bind(&raw mut d),)).as_ptr() as *mut X3))
+                    ),))
+                ),))
                 .as_ptr() as *mut X1))
                     .v,
             )))

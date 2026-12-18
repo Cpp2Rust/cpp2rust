@@ -19,9 +19,10 @@ pub struct p1_defaulted_three_way_Version {
 }
 impl p1_defaulted_three_way_Version {
     pub fn operator_cmp(
-        this: Ptr<Self>,
+        this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<p1_defaulted_three_way_Version>>,
     ) -> libcc2rs::StrongOrdering {
+        let this = this.as_pointer();
         let _a0 = _a0.as_pointer();
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
@@ -44,9 +45,10 @@ impl p1_defaulted_three_way_Version {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
     pub fn operator_eq(
-        this: Ptr<Self>,
+        this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<p1_defaulted_three_way_Version>>,
     ) -> bool {
+        let this = this.as_pointer();
         let _a0 = _a0.as_pointer();
         return ({ this.with(|__s| __s.major) } == { _a0.with(|__s| __s.major) })
             && ({ this.with(|__s| __s.minor) } == { _a0.with(|__s| __s.minor) });
@@ -57,7 +59,7 @@ operators!(
     is_equal = |__lhs, __rhs| {
         ({
             p1_defaulted_three_way_Version::operator_eq(
-                (__lhs).clone(),
+                LvalueRef::bind((__lhs).clone()),
                 LvalueRef::bind((__rhs).clone()),
             )
         })
@@ -65,7 +67,7 @@ operators!(
     is_not_equal = |__lhs, __rhs| {
         !({
             p1_defaulted_three_way_Version::operator_eq(
-                (__lhs).clone(),
+                LvalueRef::bind((__lhs).clone()),
                 LvalueRef::bind((__rhs).clone()),
             )
         })
@@ -74,7 +76,7 @@ operators!(
         libcc2rs::is_lt(
             ({
                 p1_defaulted_three_way_Version::operator_cmp(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                     LvalueRef::bind((__rhs).clone()),
                 )
             }),
@@ -84,7 +86,7 @@ operators!(
         libcc2rs::is_gt(
             ({
                 p1_defaulted_three_way_Version::operator_cmp(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                     LvalueRef::bind((__rhs).clone()),
                 )
             }),
@@ -94,7 +96,7 @@ operators!(
         libcc2rs::is_lteq(
             ({
                 p1_defaulted_three_way_Version::operator_cmp(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                     LvalueRef::bind((__rhs).clone()),
                 )
             }),
@@ -104,7 +106,7 @@ operators!(
         libcc2rs::is_gteq(
             ({
                 p1_defaulted_three_way_Version::operator_cmp(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                     LvalueRef::bind((__rhs).clone()),
                 )
             }),
@@ -113,7 +115,7 @@ operators!(
     three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
         ({
             p1_defaulted_three_way_Version::operator_cmp(
-                (__lhs).clone(),
+                LvalueRef::bind((__lhs).clone()),
                 LvalueRef::bind((__rhs).clone()),
             )
         })
@@ -138,7 +140,7 @@ pub fn test_0() {
     let order: Value<libcc2rs::StrongOrdering> = Rc::new(RefCell::new(
         ({
             p1_defaulted_three_way_Version::operator_cmp(
-                old_version.as_pointer(),
+                LvalueRef::bind(old_version.as_pointer()),
                 LvalueRef::bind(new_version.as_pointer()),
             )
         }),
@@ -147,7 +149,7 @@ pub fn test_0() {
     assert!(libcc2rs::is_gt(
         ({
             p1_defaulted_three_way_Version::operator_cmp(
-                new_version.as_pointer(),
+                LvalueRef::bind(new_version.as_pointer()),
                 LvalueRef::bind(old_version.as_pointer()),
             )
         })
@@ -155,7 +157,7 @@ pub fn test_0() {
     assert!(libcc2rs::is_eq(
         ({
             p1_defaulted_three_way_Version::operator_cmp(
-                old_version.as_pointer(),
+                LvalueRef::bind(old_version.as_pointer()),
                 LvalueRef::bind(old_version.as_pointer()),
             )
         })
@@ -163,7 +165,7 @@ pub fn test_0() {
     assert!(
         ({
             p1_defaulted_three_way_Version::operator_eq(
-                old_version.as_pointer(),
+                LvalueRef::bind(old_version.as_pointer()),
                 LvalueRef::bind(old_version.as_pointer()),
             )
         })
@@ -171,7 +173,7 @@ pub fn test_0() {
     assert!(libcc2rs::is_lt(
         ({
             p1_defaulted_three_way_Version::operator_cmp(
-                old_version.as_pointer(),
+                LvalueRef::bind(old_version.as_pointer()),
                 LvalueRef::bind(new_version.as_pointer()),
             )
         })
@@ -179,7 +181,7 @@ pub fn test_0() {
     assert!(libcc2rs::is_gteq(
         ({
             p1_defaulted_three_way_Version::operator_cmp(
-                new_version.as_pointer(),
+                LvalueRef::bind(new_version.as_pointer()),
                 LvalueRef::bind(old_version.as_pointer()),
             )
         })
@@ -199,16 +201,18 @@ pub struct p1_user_written_three_way_Money {
 }
 impl p1_user_written_three_way_Money {
     pub fn operator_eq(
-        this: Ptr<Self>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_user_written_three_way_Money>>,
     ) -> bool {
+        let this = this.as_pointer();
         let other = other.as_pointer();
         return ({ this.with(|__s| __s.cents) } == { other.with(|__s| __s.cents) });
     }
     pub fn operator_cmp(
-        this: Ptr<Self>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_user_written_three_way_Money>>,
     ) -> libcc2rs::StrongOrdering {
+        let this = this.as_pointer();
         let other = other.as_pointer();
         (*three_way_calls_1.with(Value::clone).borrow_mut()).prefix_inc();
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
@@ -222,7 +226,7 @@ operators!(
     is_equal = |__lhs, __rhs| {
         ({
             p1_user_written_three_way_Money::operator_eq(
-                (__lhs).clone(),
+                LvalueRef::bind((__lhs).clone()),
                 LvalueRef::bind((__rhs).clone()),
             )
         })
@@ -230,7 +234,7 @@ operators!(
     is_not_equal = |__lhs, __rhs| {
         !({
             p1_user_written_three_way_Money::operator_eq(
-                (__lhs).clone(),
+                LvalueRef::bind((__lhs).clone()),
                 LvalueRef::bind((__rhs).clone()),
             )
         })
@@ -239,7 +243,7 @@ operators!(
         libcc2rs::is_lt(
             ({
                 p1_user_written_three_way_Money::operator_cmp(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                     LvalueRef::bind((__rhs).clone()),
                 )
             }),
@@ -249,7 +253,7 @@ operators!(
         libcc2rs::is_gt(
             ({
                 p1_user_written_three_way_Money::operator_cmp(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                     LvalueRef::bind((__rhs).clone()),
                 )
             }),
@@ -259,7 +263,7 @@ operators!(
         libcc2rs::is_lteq(
             ({
                 p1_user_written_three_way_Money::operator_cmp(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                     LvalueRef::bind((__rhs).clone()),
                 )
             }),
@@ -269,7 +273,7 @@ operators!(
         libcc2rs::is_gteq(
             ({
                 p1_user_written_three_way_Money::operator_cmp(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                     LvalueRef::bind((__rhs).clone()),
                 )
             }),
@@ -278,7 +282,7 @@ operators!(
     three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
         ({
             p1_user_written_three_way_Money::operator_cmp(
-                (__lhs).clone(),
+                LvalueRef::bind((__lhs).clone()),
                 LvalueRef::bind((__rhs).clone()),
             )
         })
@@ -293,7 +297,7 @@ pub fn test_2() {
     assert!(libcc2rs::is_lt(
         ({
             p1_user_written_three_way_Money::operator_cmp(
-                small.as_pointer(),
+                LvalueRef::bind(small.as_pointer()),
                 LvalueRef::bind(large.as_pointer()),
             )
         })
@@ -301,7 +305,7 @@ pub fn test_2() {
     assert!(libcc2rs::is_lt(
         ({
             p1_user_written_three_way_Money::operator_cmp(
-                small.as_pointer(),
+                LvalueRef::bind(small.as_pointer()),
                 LvalueRef::bind(large.as_pointer()),
             )
         })
@@ -309,7 +313,7 @@ pub fn test_2() {
     assert!(libcc2rs::is_gt(
         ({
             p1_user_written_three_way_Money::operator_cmp(
-                large.as_pointer(),
+                LvalueRef::bind(large.as_pointer()),
                 LvalueRef::bind(small.as_pointer()),
             )
         })
@@ -317,7 +321,7 @@ pub fn test_2() {
     assert!(libcc2rs::is_lteq(
         ({
             p1_user_written_three_way_Money::operator_cmp(
-                small.as_pointer(),
+                LvalueRef::bind(small.as_pointer()),
                 LvalueRef::bind(small.as_pointer()),
             )
         })
@@ -325,7 +329,7 @@ pub fn test_2() {
     assert!(libcc2rs::is_gteq(
         ({
             p1_user_written_three_way_Money::operator_cmp(
-                large.as_pointer(),
+                LvalueRef::bind(large.as_pointer()),
                 LvalueRef::bind(small.as_pointer()),
             )
         })
@@ -334,7 +338,7 @@ pub fn test_2() {
     assert!(
         ({
             p1_user_written_three_way_Money::operator_eq(
-                small.as_pointer(),
+                LvalueRef::bind(small.as_pointer()),
                 LvalueRef::bind(small.as_pointer()),
             )
         })
@@ -352,16 +356,18 @@ pub struct p1_weaker_category_Temperature {
 }
 impl p1_weaker_category_Temperature {
     pub fn operator_eq(
-        this: Ptr<Self>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_weaker_category_Temperature>>,
     ) -> bool {
+        let this = this.as_pointer();
         let other = other.as_pointer();
         return ({ this.with(|__s| __s.degrees) } == { other.with(|__s| __s.degrees) });
     }
     pub fn operator_cmp(
-        this: Ptr<Self>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_weaker_category_Temperature>>,
     ) -> libcc2rs::PartialOrdering {
+        let this = this.as_pointer();
         let other = other.as_pointer();
         return libcc2rs::PartialOrdering::from(std::cmp::PartialOrd::partial_cmp(
             &(this.with(|__s| __s.degrees)),
@@ -374,7 +380,7 @@ operators!(
     is_equal = |__lhs, __rhs| {
         ({
             p1_weaker_category_Temperature::operator_eq(
-                (__lhs).clone(),
+                LvalueRef::bind((__lhs).clone()),
                 LvalueRef::bind((__rhs).clone()),
             )
         })
@@ -382,7 +388,7 @@ operators!(
     is_not_equal = |__lhs, __rhs| {
         !({
             p1_weaker_category_Temperature::operator_eq(
-                (__lhs).clone(),
+                LvalueRef::bind((__lhs).clone()),
                 LvalueRef::bind((__rhs).clone()),
             )
         })
@@ -391,7 +397,7 @@ operators!(
         libcc2rs::is_lt(
             ({
                 p1_weaker_category_Temperature::operator_cmp(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                     LvalueRef::bind((__rhs).clone()),
                 )
             }),
@@ -401,7 +407,7 @@ operators!(
         libcc2rs::is_gt(
             ({
                 p1_weaker_category_Temperature::operator_cmp(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                     LvalueRef::bind((__rhs).clone()),
                 )
             }),
@@ -411,7 +417,7 @@ operators!(
         libcc2rs::is_lteq(
             ({
                 p1_weaker_category_Temperature::operator_cmp(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                     LvalueRef::bind((__rhs).clone()),
                 )
             }),
@@ -421,7 +427,7 @@ operators!(
         libcc2rs::is_gteq(
             ({
                 p1_weaker_category_Temperature::operator_cmp(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                     LvalueRef::bind((__rhs).clone()),
                 )
             }),
@@ -430,7 +436,7 @@ operators!(
     three_way = |__lhs, __rhs| -> libcc2rs::PartialOrdering {
         ({
             p1_weaker_category_Temperature::operator_cmp(
-                (__lhs).clone(),
+                LvalueRef::bind((__lhs).clone()),
                 LvalueRef::bind((__rhs).clone()),
             )
         })
@@ -453,7 +459,7 @@ pub fn test_3() {
     let order: Value<libcc2rs::PartialOrdering> = Rc::new(RefCell::new(
         ({
             p1_weaker_category_Temperature::operator_cmp(
-                cold.as_pointer(),
+                LvalueRef::bind(cold.as_pointer()),
                 LvalueRef::bind(warm.as_pointer()),
             )
         }),
@@ -462,7 +468,7 @@ pub fn test_3() {
     assert!(libcc2rs::is_lt(
         ({
             p1_weaker_category_Temperature::operator_cmp(
-                cold.as_pointer(),
+                LvalueRef::bind(cold.as_pointer()),
                 LvalueRef::bind(warm.as_pointer()),
             )
         })
@@ -470,7 +476,7 @@ pub fn test_3() {
     assert!(libcc2rs::is_gteq(
         ({
             p1_weaker_category_Temperature::operator_cmp(
-                warm.as_pointer(),
+                LvalueRef::bind(warm.as_pointer()),
                 LvalueRef::bind(cold.as_pointer()),
             )
         })
@@ -486,9 +492,10 @@ pub struct p1_three_way_without_equality_Rank {
 }
 impl p1_three_way_without_equality_Rank {
     pub fn operator_cmp(
-        this: Ptr<Self>,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_three_way_without_equality_Rank>>,
     ) -> libcc2rs::StrongOrdering {
+        let this = this.as_pointer();
         let other = other.as_pointer();
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
             &(this.with(|__s| __s.value)),
@@ -502,7 +509,7 @@ operators!(
         libcc2rs::is_lt(
             ({
                 p1_three_way_without_equality_Rank::operator_cmp(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                     LvalueRef::bind((__rhs).clone()),
                 )
             }),
@@ -512,7 +519,7 @@ operators!(
         libcc2rs::is_gt(
             ({
                 p1_three_way_without_equality_Rank::operator_cmp(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                     LvalueRef::bind((__rhs).clone()),
                 )
             }),
@@ -522,7 +529,7 @@ operators!(
         libcc2rs::is_lteq(
             ({
                 p1_three_way_without_equality_Rank::operator_cmp(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                     LvalueRef::bind((__rhs).clone()),
                 )
             }),
@@ -532,7 +539,7 @@ operators!(
         libcc2rs::is_gteq(
             ({
                 p1_three_way_without_equality_Rank::operator_cmp(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                     LvalueRef::bind((__rhs).clone()),
                 )
             }),
@@ -552,7 +559,7 @@ pub fn test_4() {
     assert!(libcc2rs::is_lt(
         ({
             p1_three_way_without_equality_Rank::operator_cmp(
-                low.as_pointer(),
+                LvalueRef::bind(low.as_pointer()),
                 LvalueRef::bind(high.as_pointer()),
             )
         })
@@ -560,7 +567,7 @@ pub fn test_4() {
     assert!(libcc2rs::is_lt(
         ({
             p1_three_way_without_equality_Rank::operator_cmp(
-                low.as_pointer(),
+                LvalueRef::bind(low.as_pointer()),
                 LvalueRef::bind(high.as_pointer()),
             )
         })
@@ -568,7 +575,7 @@ pub fn test_4() {
     assert!(libcc2rs::is_gteq(
         ({
             p1_three_way_without_equality_Rank::operator_cmp(
-                high.as_pointer(),
+                LvalueRef::bind(high.as_pointer()),
                 LvalueRef::bind(low.as_pointer()),
             )
         })

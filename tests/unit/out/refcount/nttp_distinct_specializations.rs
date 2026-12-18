@@ -17,7 +17,8 @@ pub struct S_2_ {
     pub w: i32,
 }
 impl S_2_ {
-    pub fn get(this: Ptr<Self>) -> i32 {
+    pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = this.as_pointer();
         return (this.with(|__s| __s.v) - this.with(|__s| __s.w));
     }
 }
@@ -30,7 +31,8 @@ pub struct S_1_ {
     pub v: i32,
 }
 impl S_1_ {
-    pub fn get(this: Ptr<Self>) -> i32 {
+    pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = this.as_pointer();
         return (this.with(|__s| __s.v) * 1);
     }
 }
@@ -43,7 +45,8 @@ pub struct S_3_ {
     pub v: i32,
 }
 impl S_3_ {
-    pub fn get(this: Ptr<Self>) -> i32 {
+    pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = this.as_pointer();
         return (this.with(|__s| __s.v) * 3);
     }
 }
@@ -82,9 +85,9 @@ fn main_0() -> i32 {
     let s1: Value<S_1_> = Rc::new(RefCell::new(S_1_ { v: 5 }));
     let s2: Value<S_2_> = Rc::new(RefCell::new(S_2_ { v: 5, w: 1 }));
     let s3: Value<S_3_> = Rc::new(RefCell::new(S_3_ { v: 5 }));
-    assert!((({ S_1_::get(s1.as_pointer(),) }) == 5));
-    assert!((({ S_2_::get(s2.as_pointer(),) }) == 4));
-    assert!((({ S_3_::get(s3.as_pointer(),) }) == 15));
+    assert!((({ S_1_::get(LvalueRef::bind(s1.as_pointer()),) }) == 5));
+    assert!((({ S_2_::get(LvalueRef::bind(s2.as_pointer()),) }) == 4));
+    assert!((({ S_3_::get(LvalueRef::bind(s3.as_pointer()),) }) == 15));
     assert!((({ scale_0(7,) }) == 7));
     assert!((({ scale_2(7,) }) == 5));
     assert!((({ scale_1(7,) }) == 21));

@@ -125,7 +125,8 @@ pub struct DisjointSet {
     pub n: i32,
 }
 impl DisjointSet {
-    pub fn makeSet(this: Ptr<Self>) {
+    pub fn makeSet(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         {
             let mut i: i32 = 0;
             'loop_: while (i < this.with(|__s| __s.n)) {
@@ -143,7 +144,8 @@ impl DisjointSet {
             }
         }
     }
-    pub fn find(this: Ptr<Self>, mut x: i32) -> i32 {
+    pub fn find(this: LvalueRef<Self>, mut x: i32) -> i32 {
+        let this = this.as_pointer();
         if ((this
             .with(|__s| __s.parent.clone())
             .decay()
@@ -153,7 +155,7 @@ impl DisjointSet {
         {
             let __rhs = ({
                 DisjointSet::find(
-                    this.clone(),
+                    LvalueRef::bind(this.clone()),
                     (this
                         .with(|__s| __s.parent.clone())
                         .decay()
@@ -172,9 +174,10 @@ impl DisjointSet {
             .offset((x as usize))
             .read());
     }
-    pub fn merge(this: Ptr<Self>, mut x: i32, mut y: i32) {
-        let mut xset: i32 = ({ DisjointSet::find(this.clone(), x) });
-        let mut yset: i32 = ({ DisjointSet::find(this.clone(), y) });
+    pub fn merge(this: LvalueRef<Self>, mut x: i32, mut y: i32) {
+        let this = this.as_pointer();
+        let mut xset: i32 = ({ DisjointSet::find(LvalueRef::bind(this.clone()), x) });
+        let mut yset: i32 = ({ DisjointSet::find(LvalueRef::bind(this.clone()), y) });
         if (xset == yset) {
             return;
         }
@@ -277,9 +280,10 @@ pub fn MSTKruskal_2(graph: LvalueRef<Graph>) -> f64 {
         ))),
         n: graph.with(|__s| __s.V),
     }));
-    let _dtor_set =
-        std::mem::DropGuard::new(set.clone(), |__p| Destructible::destroy(__p.as_pointer()));
-    ({ DisjointSet::makeSet(set.as_pointer()) });
+    let _dtor_set = std::mem::DropGuard::new(set.clone(), |__p| {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+    });
+    ({ DisjointSet::makeSet(LvalueRef::bind(set.as_pointer())) });
     let mut total_weight: f64 = 0_f64;
     {
         let mut i: i32 = 0;
@@ -300,10 +304,10 @@ pub fn MSTKruskal_2(graph: LvalueRef<Graph>) -> f64 {
                     .decay()
                     .offset((i as usize))
                     .with(|__s| __s.weight);
-                if (({ DisjointSet::find(set.as_pointer(), x) })
-                    != ({ DisjointSet::find(set.as_pointer(), y) }))
+                if (({ DisjointSet::find(LvalueRef::bind(set.as_pointer()), x) })
+                    != ({ DisjointSet::find(LvalueRef::bind(set.as_pointer()), y) }))
                 {
-                    ({ DisjointSet::merge(set.as_pointer(), x, y) });
+                    ({ DisjointSet::merge(LvalueRef::bind(set.as_pointer()), x, y) });
                     total_weight += w;
                 }
             }
@@ -328,8 +332,9 @@ fn main_0() -> i32 {
         V: V,
         E: E,
     }));
-    let _dtor_graph =
-        std::mem::DropGuard::new(graph.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_graph = std::mem::DropGuard::new(graph.clone(), |__p| {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+    });
     { (*graph.borrow()).edges.clone() }
         .decay()
         .offset(0_usize)

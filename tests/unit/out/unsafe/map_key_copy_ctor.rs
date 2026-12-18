@@ -32,14 +32,17 @@ impl Key {
         (&raw mut (*this).k).write((*o).k);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }
-    pub unsafe fn operator_lt(this: *const Self, o: LvalueRef<Const<Key>>) -> bool {
+    pub unsafe fn operator_lt(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Key>>) -> bool {
+        let this = (this.as_ptr() as *const Key);
         let o = (o.as_ptr() as *const Key);
         return (((*this).k) < ((*o).k));
     }
 }
 operators!(
     Key,
-    is_less = |__lhs, __rhs| { Key::operator_lt(&raw const (*__lhs), LvalueRef::bind(__rhs),) },
+    is_less = |__lhs, __rhs| {
+        Key::operator_lt(LvalueRef::bind(&raw const (*__lhs)), LvalueRef::bind(__rhs))
+    },
 );
 pub unsafe fn make_key_3(__return: *mut Key, mut k: i32) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_2)).prefix_inc();
@@ -55,7 +58,9 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut ok: bool = true;
     let mut m: Map<Key, (Key, i32)> = Map::new();
-    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     object!(a, Key::constructor_1(1));
     object!(b, Key::constructor_1(2));
     object!(c, Key::constructor_1(3));

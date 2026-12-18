@@ -103,14 +103,14 @@ unsafe fn f25<'a, T1, T2>(
 where
     Map<T1, (T1, T2)>: MoveAssignable,
 {
-    &mut *MoveAssignable::move_assign(a0.as_ptr(), a1).as_ptr()
+    &mut *MoveAssignable::move_assign(a0, a1).as_ptr()
 }
 
 unsafe fn f26<'a, T1: LessThanComparable + CopyConstructible, T2: CopyConstructible>(
     a0: &'a mut Map<T1, (T1, T2)>,
     a1: LvalueRef<Const<Map<T1, (T1, T2)>>>,
 ) -> &'a mut Map<T1, (T1, T2)> {
-    CopyAssignable::copy_assign(&raw mut *a0, a1);
+    CopyAssignable::copy_assign(LvalueRef::bind(&raw mut *a0), a1);
     a0
 }
 

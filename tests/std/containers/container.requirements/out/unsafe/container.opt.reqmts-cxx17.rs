@@ -56,15 +56,20 @@ pub struct ordering_Key {
     pub v: i32,
 }
 impl ordering_Key {
-    pub unsafe fn operator_lt(this: *const Self, o: LvalueRef<Const<ordering_Key>>) -> bool {
+    pub unsafe fn operator_lt(
+        this: LvalueRef<Const<Self>>,
+        o: LvalueRef<Const<ordering_Key>>,
+    ) -> bool {
+        let this = (this.as_ptr() as *const ordering_Key);
         let o = (o.as_ptr() as *const ordering_Key);
         return (((*this).v) < ((*o).v));
     }
 }
 operators!(
     ordering_Key,
-    is_less =
-        |__lhs, __rhs| { ordering_Key::operator_lt(&raw const (*__lhs), LvalueRef::bind(__rhs),) },
+    is_less = |__lhs, __rhs| {
+        ordering_Key::operator_lt(LvalueRef::bind(&raw const (*__lhs)), LvalueRef::bind(__rhs))
+    },
 );
 pub unsafe fn test_1() {
     object!(a, (CxxVector<ordering_Key>), |a| Constructor::constructor(

@@ -322,7 +322,7 @@ unsafe fn f103<
 where
     CxxVector<T1, T2>: MoveAssignable,
 {
-    &mut *MoveAssignable::move_assign(a0.as_ptr(), a1).as_ptr()
+    &mut *MoveAssignable::move_assign(a0, a1).as_ptr()
 }
 
 unsafe fn f104<T1, T2>(
@@ -343,7 +343,7 @@ unsafe fn f105<
 where
     CxxVector<T1, T2>: CopyAssignable,
 {
-    &mut *CopyAssignable::copy_assign(a0.as_ptr(), a1).as_ptr()
+    &mut *CopyAssignable::copy_assign(a0, a1).as_ptr()
 }
 
 unsafe fn f106<
@@ -382,7 +382,7 @@ unsafe fn f114<
 ) -> &'a mut T1 {
     let mut __init: T1 = init;
     let __elem = CxxVector::emplace_back(a0, (RvalueRef::<T1>::bind(&raw mut __init),));
-    Destructible::destroy(&raw mut __init);
+    Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
     &mut *__elem
 }
 
@@ -395,7 +395,7 @@ unsafe fn f122<
 ) {
     let mut __init: T1 = init;
     CxxVector::push_back_rvalue(a0, RvalueRef::<T1>::bind(&raw mut __init));
-    Destructible::destroy(&raw mut __init);
+    Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
 }
 
 unsafe fn f115<
@@ -728,5 +728,5 @@ unsafe fn f154<
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
 ) {
-    Destructible::destroy(a0.as_ptr())
+    Destructible::destroy(a0)
 }

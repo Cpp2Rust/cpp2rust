@@ -126,7 +126,8 @@ impl Owner {
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }))));
     }
-    pub fn value(this: Ptr<Self>) -> LvalueRef<Const<i32>> {
+    pub fn value(this: LvalueRef<Self>) -> LvalueRef<Const<i32>> {
+        let this = this.as_pointer();
         return LvalueRef::bind(field_ptr!(this.with(|__s| __s.ptr.clone()).as_pointer(), n));
     }
 }
@@ -183,7 +184,9 @@ thread_local!(
     pub static global_values_7: Value<Map<i32, (Value<i32>, Value<i32>)>> = {
         let __static: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(global_values_7.with(Value::clone).as_pointer())
+            Destructible::destroy(ReferenceBinding::bind_lvalue(
+                global_values_7.with(Value::clone).as_pointer(),
+            ))
         });
         __static
     };
@@ -399,8 +402,9 @@ fn main_0() -> i32 {
         })
     );
     let m: Value<Map<i32, (Value<i32>, Value<Item>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_m =
-        std::mem::DropGuard::new(m.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+    });
     let key: Value<i32> = Rc::new(RefCell::new(0));
     let counter: Value<i32> = Rc::new(RefCell::new(0));
     {
@@ -927,7 +931,7 @@ fn main_0() -> i32 {
     assert!(({ ((*counter.borrow()) == 17) && (made_0.with(|rc| *rc.borrow()) == 4) }));
     let unsigned_map: Value<Map<i32, (Value<i32>, Value<u32>)>> = Rc::new(RefCell::new(Map::new()));
     let _dtor_unsigned_map = std::mem::DropGuard::new(unsigned_map.clone(), |__p| {
-        Destructible::destroy(__p.as_pointer())
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     let n: Value<u32> = Rc::new(RefCell::new(!0_u32));
     let wrapped: Value<(
@@ -1021,7 +1025,7 @@ fn main_0() -> i32 {
     );
     let changed: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     let _dtor_changed = std::mem::DropGuard::new(changed.clone(), |__p| {
-        Destructible::destroy(__p.as_pointer())
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     ({ (*changed.borrow_mut()).subscript(key.as_pointer(), || 0_i32) }).write(10);
     let effects: Value<i32> = Rc::new(RefCell::new(0));
@@ -1124,7 +1128,7 @@ fn main_0() -> i32 {
     let pointers: Value<Map<i32, (Value<i32>, Value<Ptr<i32>>)>> =
         Rc::new(RefCell::new(Map::new()));
     let _dtor_pointers = std::mem::DropGuard::new(pointers.clone(), |__p| {
-        Destructible::destroy(__p.as_pointer())
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     let p: Value<Ptr<i32>> = Rc::new(RefCell::new(array.decay()));
     let pointer: Value<(
@@ -1179,7 +1183,7 @@ fn main_0() -> i32 {
                 let values: Value<Map<i32, (Value<i32>, Value<i32>)>> =
                     Rc::new(RefCell::new(Map::new()));
                 let _dtor_values = std::mem::DropGuard::new(values.clone(), |__p| {
-                    Destructible::destroy(__p.as_pointer())
+                    Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
                 });
                 let keys: Value<Box<[i32]>> =
                     Rc::new(RefCell::new(Box::<[_]>::from([0, 1, 2, 3, 4, 5])));
@@ -1450,7 +1454,9 @@ fn main_0() -> i32 {
                                 Rc::new(RefCell::new(Map::new()));
                             let _dtor_selected =
                                 std::mem::DropGuard::new(selected.clone(), |__p| {
-                                    Destructible::destroy(__p.as_pointer())
+                                    Destructible::destroy(ReferenceBinding::bind_lvalue(
+                                        __p.as_pointer(),
+                                    ))
                                 });
                             let keys: Value<Box<[i32]>> =
                                 Rc::new(RefCell::new(Box::<[_]>::from([0, 1, 2])));
@@ -1764,7 +1770,7 @@ fn main_0() -> i32 {
                 let values: Value<Map<i32, (Value<i32>, Value<i32>)>> =
                     Rc::new(RefCell::new(Map::new()));
                 let _dtor_values = std::mem::DropGuard::new(values.clone(), |__p| {
-                    Destructible::destroy(__p.as_pointer())
+                    Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
                 });
                 let keys: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([0, 1, 2])));
                 if (hit != 0) {
@@ -1928,7 +1934,9 @@ fn main_0() -> i32 {
                                 Rc::new(RefCell::new(Map::new()));
                             let _dtor_references =
                                 std::mem::DropGuard::new(references.clone(), |__p| {
-                                    Destructible::destroy(__p.as_pointer())
+                                    Destructible::destroy(ReferenceBinding::bind_lvalue(
+                                        __p.as_pointer(),
+                                    ))
                                 });
                             let ordinary: Value<i32> = Rc::new(RefCell::new(9));
                             if (hit != 0) {
@@ -2047,7 +2055,9 @@ fn main_0() -> i32 {
                             let arrays: Value<Map<i32, (Value<i32>, Value<Held>)>> =
                                 Rc::new(RefCell::new(Map::new()));
                             let _dtor_arrays = std::mem::DropGuard::new(arrays.clone(), |__p| {
-                                Destructible::destroy(__p.as_pointer())
+                                Destructible::destroy(ReferenceBinding::bind_lvalue(
+                                    __p.as_pointer(),
+                                ))
                             });
                             let ordinary_array: Value<Box<[i32]>> =
                                 Rc::new(RefCell::new(Box::<[_]>::from([9, 10])));
@@ -2182,7 +2192,7 @@ fn main_0() -> i32 {
                 let values: Value<Map<i32, (Value<i32>, Value<i32>)>> =
                     Rc::new(RefCell::new(Map::new()));
                 let _dtor_values = std::mem::DropGuard::new(values.clone(), |__p| {
-                    Destructible::destroy(__p.as_pointer())
+                    Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
                 });
                 let keys: Value<Box<[i32]>> =
                     Rc::new(RefCell::new(Box::<[_]>::from([0, 1, 2, 3, 4, 5])));
@@ -2496,7 +2506,9 @@ fn main_0() -> i32 {
                                 Rc::new(RefCell::new(Map::new()));
                             let _dtor_references =
                                 std::mem::DropGuard::new(references.clone(), |__p| {
-                                    Destructible::destroy(__p.as_pointer())
+                                    Destructible::destroy(ReferenceBinding::bind_lvalue(
+                                        __p.as_pointer(),
+                                    ))
                                 });
                             let ordinary: Value<i32> = Rc::new(RefCell::new(9));
                             if (hit != 0) {
@@ -2643,16 +2655,18 @@ fn main_0() -> i32 {
                             let owners: Value<Map<i32, (Value<i32>, Value<Held>)>> =
                                 Rc::new(RefCell::new(Map::new()));
                             let _dtor_owners = std::mem::DropGuard::new(owners.clone(), |__p| {
-                                Destructible::destroy(__p.as_pointer())
+                                Destructible::destroy(ReferenceBinding::bind_lvalue(
+                                    __p.as_pointer(),
+                                ))
                             });
                             {
                                 temporary!(__tmp_141: Value<Owner > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                 {
                                     match (({
-                                        Owner::value(temporary!(
+                                        Owner::value(LvalueRef::bind(temporary!(
                                             __tmp_141,
                                             Owner::constructor_1(__tmp_141.as_pointer())
-                                        ))
+                                        )))
                                     })
                                     .as_pointer(),)
                                     {
@@ -2718,7 +2732,7 @@ fn main_0() -> i32 {
         >,
     > = Rc::new(RefCell::new(Map::new()));
     let _dtor_move_only = std::mem::DropGuard::new(move_only.clone(), |__p| {
-        Destructible::destroy(__p.as_pointer())
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     let move_new: Value<(
         Value<
@@ -2839,15 +2853,16 @@ fn main_0() -> i32 {
     );
     let strings: Value<Map<i32, (Value<i32>, Value<Vec<i8>>)>> = Rc::new(RefCell::new(Map::new()));
     let _dtor_strings = std::mem::DropGuard::new(strings.clone(), |__p| {
-        Destructible::destroy(__p.as_pointer())
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     let text: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = Ptr::<i8>::from_string_literal(b"value").to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
-    let _dtor_text =
-        std::mem::DropGuard::new(text.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_text = std::mem::DropGuard::new(text.clone(), |__p| {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+    });
     {
         let (__it, __inserted) = Map::emplace(
             (strings.as_pointer()).bind_lvalue().as_pointer(),

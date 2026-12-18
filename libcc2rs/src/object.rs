@@ -71,7 +71,7 @@ impl<'a, T: Destructible> DestroyGuard<'a, T> {
 impl<T: Destructible> Drop for DestroyGuard<'_, T> {
     #[inline(always)]
     fn drop(&mut self) {
-        T::destroy(self.0.as_pointer())
+        T::destroy(crate::LvalueRef::bind(self.0.as_pointer()))
     }
 }
 
@@ -87,7 +87,7 @@ impl<T: DestructibleUnsafe> DestroyGuardUnsafe<T> {
 impl<T: DestructibleUnsafe> Drop for DestroyGuardUnsafe<T> {
     #[inline(always)]
     fn drop(&mut self) {
-        unsafe { DestructibleUnsafe::destroy(self.0) }
+        unsafe { T::destroy(crate::LvalueRefUnsafe::bind(self.0)) }
     }
 }
 

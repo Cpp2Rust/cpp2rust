@@ -65,12 +65,14 @@ impl Buffer {
     }
 }
 impl Destructible for Buffer {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         (*alive_0.with(Value::clone).borrow_mut()).prefix_dec();
     }
 }
 impl CopyAssignable for Buffer {
-    fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<Buffer>>) -> LvalueRef<Buffer> {
+    fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Buffer>>) -> LvalueRef<Buffer> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         if (this == (o)) {
             return LvalueRef::bind((this).clone());

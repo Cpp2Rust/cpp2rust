@@ -38,7 +38,8 @@ impl Guard_1 {
     }
 }
 impl Destructible for Guard_1 {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut Guard_1);
         if (*this).active {}
     }
 }

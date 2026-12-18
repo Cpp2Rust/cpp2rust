@@ -43,7 +43,9 @@ impl Explicit {
     }
 }
 impl Destructible for Explicit {
-    unsafe fn destroy(this: *mut Self) {}
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut Explicit);
+    }
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -86,9 +88,10 @@ impl DefaultCopyUserMove {
 }
 impl MoveAssignable for DefaultCopyUserMove {
     unsafe fn move_assign(
-        this: *mut Self,
+        this: LvalueRef<Self>,
         o: RvalueRef<DefaultCopyUserMove>,
     ) -> LvalueRef<DefaultCopyUserMove> {
+        let this = (this.as_ptr() as *mut DefaultCopyUserMove);
         let o = (o.as_ptr() as *mut DefaultCopyUserMove);
         (*this).v = (*o).v;
         (*o).v = 0;
@@ -117,9 +120,10 @@ impl UserCopyDefaultMove {
 }
 impl CopyAssignable for UserCopyDefaultMove {
     unsafe fn copy_assign(
-        this: *mut Self,
+        this: LvalueRef<Self>,
         o: LvalueRef<Const<UserCopyDefaultMove>>,
     ) -> LvalueRef<UserCopyDefaultMove> {
+        let this = (this.as_ptr() as *mut UserCopyDefaultMove);
         let o = (o.as_ptr() as *const UserCopyDefaultMove);
         (*this).v = (((*o).v) + (100));
         return LvalueRef::bind(&mut (*this));
@@ -227,14 +231,19 @@ impl SeesThis {
     }
 }
 impl CopyAssignable for SeesThis {
-    unsafe fn copy_assign(this: *mut Self, _a0: LvalueRef<Const<SeesThis>>) -> LvalueRef<SeesThis> {
+    unsafe fn copy_assign(
+        this: LvalueRef<Self>,
+        _a0: LvalueRef<Const<SeesThis>>,
+    ) -> LvalueRef<SeesThis> {
+        let this = (this.as_ptr() as *mut SeesThis);
         let _a0 = (_a0.as_ptr() as *const SeesThis);
         (*this).self_ = this;
         return LvalueRef::bind(&mut (*this));
     }
 }
 impl MoveAssignable for SeesThis {
-    unsafe fn move_assign(this: *mut Self, _a0: RvalueRef<SeesThis>) -> LvalueRef<SeesThis> {
+    unsafe fn move_assign(this: LvalueRef<Self>, _a0: RvalueRef<SeesThis>) -> LvalueRef<SeesThis> {
+        let this = (this.as_ptr() as *mut SeesThis);
         let _a0 = (_a0.as_ptr() as *mut SeesThis);
         (*this).self_ = this;
         return LvalueRef::bind(&mut (*this));
@@ -283,7 +292,11 @@ impl Counted_int_ {
     }
 }
 impl MoveAssignable for Counted_int_ {
-    unsafe fn move_assign(this: *mut Self, o: RvalueRef<Counted_int_>) -> LvalueRef<Counted_int_> {
+    unsafe fn move_assign(
+        this: LvalueRef<Self>,
+        o: RvalueRef<Counted_int_>,
+    ) -> LvalueRef<Counted_int_> {
+        let this = (this.as_ptr() as *mut Counted_int_);
         let o = (o.as_ptr() as *mut Counted_int_);
         (*this).v = (*o).v;
         (*this).moves = (((*o).moves) + (1));
@@ -342,18 +355,20 @@ impl CtorSeesThis {
 }
 impl CopyAssignable for CtorSeesThis {
     unsafe fn copy_assign(
-        this: *mut Self,
+        this: LvalueRef<Self>,
         _a0: LvalueRef<Const<CtorSeesThis>>,
     ) -> LvalueRef<CtorSeesThis> {
+        let this = (this.as_ptr() as *mut CtorSeesThis);
         let _a0 = (_a0.as_ptr() as *const CtorSeesThis);
         return LvalueRef::bind(&mut (*this));
     }
 }
 impl MoveAssignable for CtorSeesThis {
     unsafe fn move_assign(
-        this: *mut Self,
+        this: LvalueRef<Self>,
         _a0: RvalueRef<CtorSeesThis>,
     ) -> LvalueRef<CtorSeesThis> {
+        let this = (this.as_ptr() as *mut CtorSeesThis);
         let _a0 = (_a0.as_ptr() as *mut CtorSeesThis);
         return LvalueRef::bind(&mut (*this));
     }
@@ -441,9 +456,10 @@ impl OutOfLineAssign {
 }
 impl CopyAssignable for OutOfLineAssign {
     unsafe fn copy_assign(
-        this: *mut Self,
+        this: LvalueRef<Self>,
         _a0: LvalueRef<Const<OutOfLineAssign>>,
     ) -> LvalueRef<OutOfLineAssign> {
+        let this = (this.as_ptr() as *mut OutOfLineAssign);
         let _a0 = (_a0.as_ptr() as *const OutOfLineAssign);
         ({
             let _arg0: *const SeesThis = &(*_a0).s;
@@ -451,7 +467,7 @@ impl CopyAssignable for OutOfLineAssign {
         });
         (*this).v = (*_a0).v;
         &mut *CopyAssignable::copy_assign(
-            (&mut (*this).w).bind_lvalue().as_ptr(),
+            (&mut (*this).w).bind_lvalue(),
             (&(*_a0).w).bind_lvalue_const(),
         )
         .as_ptr();
@@ -460,9 +476,10 @@ impl CopyAssignable for OutOfLineAssign {
 }
 impl MoveAssignable for OutOfLineAssign {
     unsafe fn move_assign(
-        this: *mut Self,
+        this: LvalueRef<Self>,
         _a0: RvalueRef<OutOfLineAssign>,
     ) -> LvalueRef<OutOfLineAssign> {
+        let this = (this.as_ptr() as *mut OutOfLineAssign);
         let _a0 = (_a0.as_ptr() as *mut OutOfLineAssign);
         ({
             let _arg0: *mut SeesThis = &mut (*_a0).s;
@@ -470,7 +487,7 @@ impl MoveAssignable for OutOfLineAssign {
         });
         (*this).v = (*_a0).v;
         &mut *MoveAssignable::move_assign(
-            (&mut (*this).w).bind_lvalue().as_ptr(),
+            (&mut (*this).w).bind_lvalue(),
             (&mut (*_a0).w).bind_rvalue(),
         )
         .as_ptr();
@@ -486,11 +503,17 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(a, Explicit::constructor_1(1));
     let mut b: Explicit = a.clone();
-    let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     let mut c: Explicit = a.clone();
-    let _dtor_c = std::mem::DropGuard::new(&raw mut c, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_c = std::mem::DropGuard::new(&raw mut c, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     let mut d: Explicit = a.clone();
-    let _dtor_d = std::mem::DropGuard::new(&raw mut d, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_d = std::mem::DropGuard::new(&raw mut d, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     assert!(
         ((same_0(LvalueRef::bind(&b), LvalueRef::bind(&a),))
             && (same_0(LvalueRef::bind(&c), LvalueRef::bind(&a),)))
@@ -605,7 +628,7 @@ unsafe fn main_0() -> i32 {
             (&mut bufs).bind_lvalue(),
             (RvalueRef::<Buffer>::bind(&raw mut __init),),
         );
-        Destructible::destroy(&raw mut __init);
+        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         &mut *__elem
     };
     assert!(
@@ -682,8 +705,9 @@ unsafe fn main_0() -> i32 {
         );
     });
     let mut c2: Copyable = c1.clone();
-    let _dtor_c2 =
-        std::mem::DropGuard::new(&raw mut c2, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_c2 = std::mem::DropGuard::new(&raw mut c2, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     object!(c3, (Copyable), |c3| {
         <Copyable as MoveConstructible>::move_constructor(c3, RvalueRef::bind(&mut c1))
     });

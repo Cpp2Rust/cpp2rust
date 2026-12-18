@@ -29,8 +29,9 @@ fn main_0() -> i32 {
             x: 3,
             y: 4,
         })))));
-    let _dtor_p =
-        std::mem::DropGuard::new(p.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_p = std::mem::DropGuard::new(p.clone(), |__p| {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+    });
     {
         field!(({ (*p.borrow()).as_pointer() }), x).with_mut(|__v| *__v = *__v + 10)
     };

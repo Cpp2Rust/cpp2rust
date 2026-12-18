@@ -14,7 +14,9 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(g_0.with(Value::clone).as_pointer())
+            Destructible::destroy(ReferenceBinding::bind_lvalue(
+                g_0.with(Value::clone).as_pointer(),
+            ))
         });
         __static
     };
@@ -36,8 +38,9 @@ fn main_0() -> i32 {
         }
         .to_owned_opt(),
     ));
-    let _dtor_v =
-        std::mem::DropGuard::new(v.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_v = std::mem::DropGuard::new(v.clone(), |__p| {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+    });
     CxxVector::element(({ (*v.borrow()).as_pointer() }).bind_lvalue(), 2_usize).write(5_u8);
     assert!(
         (((CxxVector::element((({ get_1() }).as_pointer()).bind_lvalue(), 1_usize).read()) as i32)

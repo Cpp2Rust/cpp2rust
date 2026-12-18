@@ -56,7 +56,8 @@ impl LifetimeTracked {
         field!(this, uses).write(0);
         (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn use_(this: Ptr<Self>) {
+    pub fn use_(this: LvalueRef<Const<Self>>) {
+        let this = this.as_pointer();
         field!(this, uses).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -64,7 +65,8 @@ impl LifetimeTracked {
     }
 }
 impl Destructible for LifetimeTracked {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -89,12 +91,14 @@ pub struct p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
     pub value: i32,
 }
 impl p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
-    pub fn to_i32(this: Ptr<Self>) -> i32 {
+    pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = this.as_pointer();
         return this.with(|__s| __s.value);
     }
 }
 impl Destructible for p2_condition_variable_lives_for_whole_statement_ConvertsToInt {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         (*dtorCount_6.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -104,13 +108,13 @@ operators!(
         ({
             ({
                 p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                 )
             })
         } == {
             ({
                 p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             })
         })
@@ -119,13 +123,13 @@ operators!(
         ({
             ({
                 p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                 )
             })
         } != {
             ({
                 p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             })
         })
@@ -134,13 +138,13 @@ operators!(
         ({
             ({
                 p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                 )
             })
         } < {
             ({
                 p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             })
         })
@@ -149,13 +153,13 @@ operators!(
         ({
             ({
                 p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                 )
             })
         } > {
             ({
                 p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             })
         })
@@ -164,13 +168,13 @@ operators!(
         ({
             ({
                 p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                 )
             })
         } <= {
             ({
                 p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             })
         })
@@ -179,13 +183,13 @@ operators!(
         ({
             ({
                 p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                 )
             })
         } >= {
             ({
                 p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                    (__rhs).clone(),
+                    LvalueRef::bind((__rhs).clone()),
                 )
             })
         })
@@ -198,13 +202,13 @@ pub fn test_7() {
                 p2_condition_variable_lives_for_whole_statement_ConvertsToInt { value: 2 },
             ));
         let _dtor_selector = std::mem::DropGuard::new(selector.clone(), |__p| {
-            Destructible::destroy(__p.as_pointer())
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
         });
         'switch: {
             match {
                 ({
                     p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-                        selector.as_pointer(),
+                        LvalueRef::bind(selector.as_pointer()),
                     )
                 })
             } {
@@ -241,7 +245,7 @@ pub fn test_10() {
             match { selector } {
                 __v if __v == 2 => {
                     (*matching_case_runs_8.with(Value::clone).borrow_mut()).prefix_inc();
-                    ({ LifetimeTracked::use_(guard.as_pointer()) });
+                    ({ LifetimeTracked::use_(LvalueRef::bind(guard.as_pointer())) });
                     assert!(({ (*guard.borrow()).uses } == 1));
                     assert!((selector == 2));
                     assert!((dtorCount_2.with(|rc| *rc.borrow()) == 0));

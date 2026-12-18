@@ -21,7 +21,8 @@ pub struct Counter {
     pub x: i32,
 }
 impl Destructible for Counter {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut Counter);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtors_0)) += 1;
     }
 }
@@ -36,7 +37,8 @@ pub struct Reader {
     pub x: i32,
 }
 impl Destructible for Reader {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut Reader);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut sum_1)) += (*this).x;
     }
 }
@@ -73,7 +75,7 @@ unsafe fn main_0() -> i32 {
     {
         let __p = c1;
         if !__p.is_null() {
-            Destructible::destroy(__p);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p))
         }
     };
@@ -85,7 +87,7 @@ unsafe fn main_0() -> i32 {
                 / ::std::mem::size_of::<Counter>())
                 .rev()
             {
-                Destructible::destroy(__p.add(__i));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__p.add(__i)));
             }
             ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
                 __p,
@@ -98,7 +100,7 @@ unsafe fn main_0() -> i32 {
     {
         let __p = r1;
         if !__p.is_null() {
-            Destructible::destroy(__p);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p))
         }
     };
@@ -110,7 +112,7 @@ unsafe fn main_0() -> i32 {
                 / ::std::mem::size_of::<Reader>())
                 .rev()
             {
-                Destructible::destroy(__p.add(__i));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__p.add(__i)));
             }
             ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
                 __p,
@@ -123,7 +125,7 @@ unsafe fn main_0() -> i32 {
     {
         let __p = w1;
         if !__p.is_null() {
-            Destructible::destroy(__p);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p))
         }
     };
@@ -135,7 +137,7 @@ unsafe fn main_0() -> i32 {
                 / ::std::mem::size_of::<Wrapper>())
                 .rev()
             {
-                Destructible::destroy(__p.add(__i));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__p.add(__i)));
             }
             ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
                 __p,
@@ -147,7 +149,7 @@ unsafe fn main_0() -> i32 {
     {
         let __p = get_null_3();
         if !__p.is_null() {
-            Destructible::destroy(__p);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p))
         }
     };
@@ -158,7 +160,7 @@ unsafe fn main_0() -> i32 {
                 / ::std::mem::size_of::<Reader>())
                 .rev()
             {
-                Destructible::destroy(__p.add(__i));
+                Destructible::destroy(ReferenceBinding::bind_lvalue(__p.add(__i)));
             }
             ::std::mem::drop(Box::from_raw(::std::slice::from_raw_parts_mut(
                 __p,
@@ -174,7 +176,7 @@ unsafe fn main_0() -> i32 {
     {
         let __p = live_c;
         if !__p.is_null() {
-            Destructible::destroy(__p);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p))
         }
     };
@@ -182,7 +184,7 @@ unsafe fn main_0() -> i32 {
     {
         let __p = live_r;
         if !__p.is_null() {
-            Destructible::destroy(__p);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p))
         }
     };
@@ -192,7 +194,7 @@ unsafe fn main_0() -> i32 {
     {
         let __p = live_w;
         if !__p.is_null() {
-            Destructible::destroy(__p);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(__p));
             ::std::mem::drop(Box::from_raw(__p))
         }
     };

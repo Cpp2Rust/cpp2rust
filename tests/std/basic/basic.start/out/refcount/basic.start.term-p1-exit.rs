@@ -24,7 +24,8 @@ impl Tracker {
     }
 }
 impl Destructible for Tracker {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         printf!(b"destroy %d\n", this.with(|__s| __s.tag));
     }
 }
@@ -36,7 +37,9 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(global_0.with(Value::clone).as_pointer())
+            Destructible::destroy(ReferenceBinding::bind_lvalue(
+                global_0.with(Value::clone).as_pointer(),
+            ))
         });
         __static
     };
@@ -56,7 +59,9 @@ thread_local!(
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(local_static_2.with(Value::clone).as_pointer())
+            Destructible::destroy(ReferenceBinding::bind_lvalue(
+                local_static_2.with(Value::clone).as_pointer(),
+            ))
         });
         __static
     };

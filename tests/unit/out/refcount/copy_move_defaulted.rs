@@ -49,7 +49,9 @@ impl Explicit {
     }
 }
 impl Destructible for Explicit {
-    fn destroy(this: Ptr<Self>) {}
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
+    }
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -99,9 +101,10 @@ impl DefaultCopyUserMove {
 }
 impl MoveAssignable for DefaultCopyUserMove {
     fn move_assign(
-        this: Ptr<Self>,
+        this: LvalueRef<Self>,
         o: RvalueRef<DefaultCopyUserMove>,
     ) -> LvalueRef<DefaultCopyUserMove> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(0);
@@ -131,9 +134,10 @@ impl UserCopyDefaultMove {
 }
 impl CopyAssignable for UserCopyDefaultMove {
     fn copy_assign(
-        this: Ptr<Self>,
+        this: LvalueRef<Self>,
         o: LvalueRef<Const<UserCopyDefaultMove>>,
     ) -> LvalueRef<UserCopyDefaultMove> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write((o.with(|__s| __s.v) + 100));
         return LvalueRef::bind((this).clone());
@@ -272,14 +276,16 @@ impl SeesThis {
     }
 }
 impl CopyAssignable for SeesThis {
-    fn copy_assign(this: Ptr<Self>, _a0: LvalueRef<Const<SeesThis>>) -> LvalueRef<SeesThis> {
+    fn copy_assign(this: LvalueRef<Self>, _a0: LvalueRef<Const<SeesThis>>) -> LvalueRef<SeesThis> {
+        let this = this.as_pointer();
         let _a0 = _a0.as_pointer();
         field!(this, self_).write((this).clone());
         return LvalueRef::bind((this).clone());
     }
 }
 impl MoveAssignable for SeesThis {
-    fn move_assign(this: Ptr<Self>, _a0: RvalueRef<SeesThis>) -> LvalueRef<SeesThis> {
+    fn move_assign(this: LvalueRef<Self>, _a0: RvalueRef<SeesThis>) -> LvalueRef<SeesThis> {
+        let this = this.as_pointer();
         let _a0 = _a0.as_pointer();
         field!(this, self_).write((this).clone());
         return LvalueRef::bind((this).clone());
@@ -334,7 +340,8 @@ impl Counted_int_ {
     }
 }
 impl MoveAssignable for Counted_int_ {
-    fn move_assign(this: Ptr<Self>, o: RvalueRef<Counted_int_>) -> LvalueRef<Counted_int_> {
+    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Counted_int_>) -> LvalueRef<Counted_int_> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(this, moves).write((o.with(|__s| __s.moves) + 1));
@@ -400,15 +407,17 @@ impl CtorSeesThis {
 }
 impl CopyAssignable for CtorSeesThis {
     fn copy_assign(
-        this: Ptr<Self>,
+        this: LvalueRef<Self>,
         _a0: LvalueRef<Const<CtorSeesThis>>,
     ) -> LvalueRef<CtorSeesThis> {
+        let this = this.as_pointer();
         let _a0 = _a0.as_pointer();
         return LvalueRef::bind((this).clone());
     }
 }
 impl MoveAssignable for CtorSeesThis {
-    fn move_assign(this: Ptr<Self>, _a0: RvalueRef<CtorSeesThis>) -> LvalueRef<CtorSeesThis> {
+    fn move_assign(this: LvalueRef<Self>, _a0: RvalueRef<CtorSeesThis>) -> LvalueRef<CtorSeesThis> {
+        let this = this.as_pointer();
         let _a0 = _a0.as_pointer();
         return LvalueRef::bind((this).clone());
     }
@@ -512,14 +521,15 @@ impl OutOfLineAssign {
 }
 impl CopyAssignable for OutOfLineAssign {
     fn copy_assign(
-        this: Ptr<Self>,
+        this: LvalueRef<Self>,
         _a0: LvalueRef<Const<OutOfLineAssign>>,
     ) -> LvalueRef<OutOfLineAssign> {
+        let this = this.as_pointer();
         let _a0 = _a0.as_pointer();
         assign!(*field_ptr!(this, s) = *field_ptr!(_a0, s));
         field!(this, v).write(_a0.with(|__s| __s.v));
         CopyAssignable::copy_assign(
-            (field_ptr!(this, w)).bind_lvalue().as_pointer(),
+            (field_ptr!(this, w)).bind_lvalue(),
             (field_ptr!(_a0, w)).bind_lvalue_const(),
         )
         .as_pointer();
@@ -527,12 +537,16 @@ impl CopyAssignable for OutOfLineAssign {
     }
 }
 impl MoveAssignable for OutOfLineAssign {
-    fn move_assign(this: Ptr<Self>, _a0: RvalueRef<OutOfLineAssign>) -> LvalueRef<OutOfLineAssign> {
+    fn move_assign(
+        this: LvalueRef<Self>,
+        _a0: RvalueRef<OutOfLineAssign>,
+    ) -> LvalueRef<OutOfLineAssign> {
+        let this = this.as_pointer();
         let _a0 = _a0.as_pointer();
         assign!(*field_ptr!(this, s) = RvalueRef(*field_ptr!(_a0, s)));
         field!(this, v).write({ (*_a0.upgrade().deref()).v });
         MoveAssignable::move_assign(
-            (field_ptr!(this, w)).bind_lvalue().as_pointer(),
+            (field_ptr!(this, w)).bind_lvalue(),
             (field_ptr!(_a0, w)).bind_rvalue(),
         )
         .as_pointer();
@@ -546,14 +560,17 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(a, Explicit::constructor_1(1));
     let b: Value<Explicit> = Rc::new(RefCell::new((*a.borrow()).clone()));
-    let _dtor_b =
-        std::mem::DropGuard::new(b.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_b = std::mem::DropGuard::new(b.clone(), |__p| {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+    });
     let c: Value<Explicit> = Rc::new(RefCell::new((*a.borrow()).clone()));
-    let _dtor_c =
-        std::mem::DropGuard::new(c.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_c = std::mem::DropGuard::new(c.clone(), |__p| {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+    });
     let d: Value<Explicit> = Rc::new(RefCell::new((*a.borrow()).clone()));
-    let _dtor_d =
-        std::mem::DropGuard::new(d.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_d = std::mem::DropGuard::new(d.clone(), |__p| {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+    });
     assert!(
         (({
             same_0(
@@ -796,8 +813,9 @@ fn main_0() -> i32 {
         );
     });
     let c2: Value<Copyable> = Rc::new(RefCell::new((*c1.borrow()).clone()));
-    let _dtor_c2 =
-        std::mem::DropGuard::new(c2.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_c2 = std::mem::DropGuard::new(c2.clone(), |__p| {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+    });
     object!(c3, (Copyable), |c3| {
         <Copyable as MoveConstructible>::move_constructor(
             c3.clone(),

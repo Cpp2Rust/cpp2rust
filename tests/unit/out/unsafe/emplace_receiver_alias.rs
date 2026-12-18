@@ -85,7 +85,7 @@ unsafe fn main_0() -> i32 {
                 (__tmp_1).bind_lvalue(),
                 RvalueRef::<CxxVector<i32>>::bind(&raw mut __init),
             );
-            Destructible::destroy(&raw mut __init);
+            Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
         }
     };
     libc::printf(

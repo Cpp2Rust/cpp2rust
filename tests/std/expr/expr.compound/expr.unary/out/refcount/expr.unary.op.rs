@@ -84,10 +84,12 @@ pub struct p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMemb
     pub value: i32,
 }
 impl p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember {
-    pub fn parenthesized(this: Ptr<Self>) -> Ptr<i32> {
+    pub fn parenthesized(this: LvalueRef<Self>) -> Ptr<i32> {
+        let this = this.as_pointer();
         return (field_ptr!(this, value));
     }
-    pub fn unqualified(this: Ptr<Self>) -> Ptr<i32> {
+    pub fn unqualified(this: LvalueRef<Self>) -> Ptr<i32> {
+        let this = this.as_pointer();
         return (field_ptr!(this, value));
     }
 }
@@ -102,7 +104,7 @@ pub fn test_4() {
         ));
     let mut p: Ptr<i32> = ({
         p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember::parenthesized(
-            first.as_pointer(),
+            LvalueRef::bind(first.as_pointer()),
         )
     });
     assert!(({ (p).clone() } == { (field_ptr!(first.as_pointer(), value)) }));
@@ -111,7 +113,7 @@ pub fn test_4() {
     assert!(({ (*second.borrow()).value } == 4));
     let mut q: Ptr<i32> = ({
         p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember::unqualified(
-            second.as_pointer(),
+            LvalueRef::bind(second.as_pointer()),
         )
     });
     assert!(({ (q).clone() } == { (field_ptr!(second.as_pointer(), value)) }));

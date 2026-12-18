@@ -47,7 +47,9 @@ pub unsafe fn fft_3(
             .map(|_| <Complex>::default())
             .collect::<Box<[_]>>(),
     );
-    let _dtor_y = std::mem::DropGuard::new(&raw mut y, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_y = std::mem::DropGuard::new(&raw mut y, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     if ((N) == (1)) {
         (*y.as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Complex)
@@ -71,7 +73,9 @@ pub unsafe fn fft_3(
             .map(|_| <Complex>::default())
             .collect::<Box<[_]>>(),
     );
-    let _dtor_w = std::mem::DropGuard::new(&raw mut w, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_w = std::mem::DropGuard::new(&raw mut w, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
@@ -93,15 +97,17 @@ pub unsafe fn fft_3(
             .map(|_| <Complex>::default())
             .collect::<Box<[_]>>(),
     );
-    let _dtor_A0 =
-        std::mem::DropGuard::new(&raw mut A0, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_A0 = std::mem::DropGuard::new(&raw mut A0, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     let mut A1: Option<Box<[Complex]>> = Some(
         (0..(((N) / (2)) as usize))
             .map(|_| <Complex>::default())
             .collect::<Box<[_]>>(),
     );
-    let _dtor_A1 =
-        std::mem::DropGuard::new(&raw mut A1, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_A1 = std::mem::DropGuard::new(&raw mut A1, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < ((N) / (2))) {
@@ -222,7 +228,9 @@ unsafe fn main_0() -> i32 {
             .map(|_| <Complex>::default())
             .collect::<Box<[_]>>(),
     );
-    let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
@@ -244,11 +252,13 @@ unsafe fn main_0() -> i32 {
     ));
     let mut reals: Option<Box<[i32]>> =
         Some((0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>());
-    let _dtor_reals =
-        std::mem::DropGuard::new(&raw mut reals, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_reals = std::mem::DropGuard::new(&raw mut reals, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     let mut imgs: Option<Box<[i32]>> = Some((0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>());
-    let _dtor_imgs =
-        std::mem::DropGuard::new(&raw mut imgs, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_imgs = std::mem::DropGuard::new(&raw mut imgs, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {

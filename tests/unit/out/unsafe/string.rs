@@ -39,8 +39,9 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut empty: Vec<libc::c_char> = vec![0];
-    let _dtor_empty =
-        std::mem::DropGuard::new(&raw mut empty, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_empty = std::mem::DropGuard::new(&raw mut empty, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     assert!(((empty.len() - 1) == (0_usize)));
     let mut s1: Vec<libc::c_char> = std::slice::from_raw_parts(
         c"hello".as_ptr(),
@@ -50,8 +51,9 @@ unsafe fn main_0() -> i32 {
             + 1,
     )
     .to_vec();
-    let _dtor_s1 =
-        std::mem::DropGuard::new(&raw mut s1, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_s1 = std::mem::DropGuard::new(&raw mut s1, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     assert!(((s1.len() - 1) == (5_usize)));
     assert!(((s1.len() - 1) == (s1.len() - 1)));
     assert!(((s1[(0_usize)] as i32) == (('h' as libc::c_char) as i32)));
@@ -106,8 +108,9 @@ unsafe fn main_0() -> i32 {
         .cloned()
         .chain(std::iter::once(0))
         .collect();
-    let _dtor_s2 =
-        std::mem::DropGuard::new(&raw mut s2, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_s2 = std::mem::DropGuard::new(&raw mut s2, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     let mut p2: *const libc::c_char = (s2.as_mut_ptr()).cast_const();
     {
         let mut i: u32 = 0_u32;
@@ -149,8 +152,9 @@ unsafe fn main_0() -> i32 {
         __tmp1.push(0);
         __tmp1
     };
-    let _dtor_s3 =
-        std::mem::DropGuard::new(&raw mut s3, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_s3 = std::mem::DropGuard::new(&raw mut s3, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     assert!(((s3.len() - 1) == (5_usize)));
     assert!(((s3.len() - 1) == (s3.len() - 1)));
     let mut p3: *const libc::c_char = (s3.as_mut_ptr()).cast_const();
@@ -181,8 +185,9 @@ unsafe fn main_0() -> i32 {
         __tmp1.push(0);
         __tmp1
     };
-    let _dtor_s4 =
-        std::mem::DropGuard::new(&raw mut s4, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_s4 = std::mem::DropGuard::new(&raw mut s4, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     assert!(((s4.len() - 1) == (3_usize)));
     assert!(((s4.len() - 1) == (s4.len() - 1)));
     let mut p4: *const libc::c_char = (s4.as_mut_ptr()).cast_const();
@@ -207,8 +212,9 @@ unsafe fn main_0() -> i32 {
         __tmp2.push(0);
         __tmp2
     };
-    let _dtor_s5 =
-        std::mem::DropGuard::new(&raw mut s5, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_s5 = std::mem::DropGuard::new(&raw mut s5, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     assert!(((s5.len() - 1) == (12_usize)));
     assert!(((s5.len() - 1) == (s5.len() - 1)));
     let mut p5: *const libc::c_char = (s5.as_mut_ptr()).cast_const();
@@ -237,8 +243,9 @@ unsafe fn main_0() -> i32 {
             .copied()
             .chain(std::iter::once(0))
             .collect();
-    let _dtor_string =
-        std::mem::DropGuard::new(&raw mut string, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_string = std::mem::DropGuard::new(&raw mut string, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     assert!(((string.len() - 1) == (3_usize)));
     assert!(((string[(0_usize)] as i32) == (('b' as libc::c_char) as i32)));
     assert!(((string[(1_usize)] as i32) == (('a' as libc::c_char) as i32)));
@@ -307,8 +314,9 @@ unsafe fn main_0() -> i32 {
         __tmp2.push(0);
         __tmp2
     };
-    let _dtor_result =
-        std::mem::DropGuard::new(&raw mut result, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_result = std::mem::DropGuard::new(&raw mut result, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     assert!(((result.len() - 1) == (8_usize)));
     assert!(((result[(0_usize)] as i32) == (('b' as libc::c_char) as i32)));
     assert!(((result[(1_usize)] as i32) == (('a' as libc::c_char) as i32)));
@@ -329,7 +337,7 @@ unsafe fn main_0() -> i32 {
         __tmp1
     };
     let _dtor_substr_0 = std::mem::DropGuard::new(&raw mut substr_0, |__p| unsafe {
-        Destructible::destroy(__p)
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     assert!(((substr_0.len() - 1) == (3_usize)));
     assert!(((substr_0[(0_usize)] as i32) == (('f' as libc::c_char) as i32)));
@@ -346,7 +354,7 @@ unsafe fn main_0() -> i32 {
         __tmp1
     };
     let _dtor_substr_1 = std::mem::DropGuard::new(&raw mut substr_1, |__p| unsafe {
-        Destructible::destroy(__p)
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     assert!(((substr_1.len() - 1) == (5_usize)));
     assert!(((substr_1[(0_usize)] as i32) == (('b' as libc::c_char) as i32)));
@@ -365,7 +373,7 @@ unsafe fn main_0() -> i32 {
         __tmp1
     };
     let _dtor_substr_2 = std::mem::DropGuard::new(&raw mut substr_2, |__p| unsafe {
-        Destructible::destroy(__p)
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     assert!(((substr_2.len() - 1) == (8_usize)));
     assert!(((substr_2[(0_usize)] as i32) == (('b' as libc::c_char) as i32)));
@@ -420,8 +428,9 @@ unsafe fn main_0() -> i32 {
             + 1,
     )
     .to_vec();
-    let _dtor_bytes =
-        std::mem::DropGuard::new(&raw mut bytes, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_bytes = std::mem::DropGuard::new(&raw mut bytes, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     assert!(
         ((match bytes.iter().rposition(|&c| {
             ::std::ffi::CStr::from_ptr(c"\xe9".as_ptr())
@@ -472,7 +481,7 @@ unsafe fn main_0() -> i32 {
     )
     .to_vec();
     let _dtor_string_to_cast = std::mem::DropGuard::new(&raw mut string_to_cast, |__p| unsafe {
-        Destructible::destroy(__p)
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     let mut output_data: *mut u8 =
         ((&mut string_to_cast[(0_usize)] as *mut libc::c_char) as *mut libc::c_char as *mut u8);
@@ -496,8 +505,9 @@ unsafe fn main_0() -> i32 {
         __tmp1.push(0);
         __tmp1
     };
-    let _dtor_once =
-        std::mem::DropGuard::new(&raw mut once, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_once = std::mem::DropGuard::new(&raw mut once, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     libc::printf(
         c"position: %s %zu\n".as_ptr() as *const libc::c_char,
         (once.as_ptr()),
@@ -554,8 +564,9 @@ unsafe fn main_0() -> i32 {
         (0..).take_while(|&i| *c"ab".as_ptr().add(i) != 0).count() + 1,
     )
     .to_vec();
-    let _dtor_target =
-        std::mem::DropGuard::new(&raw mut target, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_target = std::mem::DropGuard::new(&raw mut target, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     match ((((counted_ref_1(
         LvalueRef::bind(&mut target),
         LvalueRef::bind(&mut ref_calls),
@@ -606,7 +617,7 @@ unsafe fn main_0() -> i32 {
         .to_vec(),
     ];
     let _dtor_targets = std::mem::DropGuard::new(&raw mut targets, |__p| unsafe {
-        Destructible::destroy(__p)
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     let mut target_index: i32 = 0;
     match ((&mut targets[(target_index.postfix_inc()) as usize] as *mut Vec<libc::c_char>),) {
@@ -624,7 +635,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut chained: Vec<libc::c_char> = vec![0];
     let _dtor_chained = std::mem::DropGuard::new(&raw mut chained, |__p| unsafe {
-        Destructible::destroy(__p)
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     {
         {
@@ -687,8 +698,9 @@ unsafe fn main_0() -> i32 {
         (0..).take_while(|&i| *c"ab".as_ptr().add(i) != 0).count() + 1,
     )
     .to_vec();
-    let _dtor_self_ =
-        std::mem::DropGuard::new(&raw mut self_, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_self_ = std::mem::DropGuard::new(&raw mut self_, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     let mut self_ptr: *mut Vec<libc::c_char> = (&mut self_ as *mut Vec<libc::c_char>);
     {
         self_.splice(
@@ -758,8 +770,9 @@ unsafe fn main_0() -> i32 {
         (0..).take_while(|&i| *c"x".as_ptr().add(i) != 0).count() + 1,
     )
     .to_vec();
-    let _dtor_local =
-        std::mem::DropGuard::new(&raw mut local, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_local = std::mem::DropGuard::new(&raw mut local, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     {
         {
             local.splice(
@@ -966,8 +979,9 @@ unsafe fn main_0() -> i32 {
         .map(|__b| __b as libc::c_char)
         .chain([0])
         .collect::<Vec<_>>();
-    let _dtor_label =
-        std::mem::DropGuard::new(&raw mut label, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_label = std::mem::DropGuard::new(&raw mut label, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
     assert!(
         label == {
             std::slice::from_raw_parts(

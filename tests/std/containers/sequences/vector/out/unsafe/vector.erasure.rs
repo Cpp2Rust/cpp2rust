@@ -40,9 +40,10 @@ pub struct p1_erase_records_Item {
 }
 impl p1_erase_records_Item {
     pub unsafe fn operator_eq(
-        this: *const Self,
+        this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_erase_records_Item>>,
     ) -> bool {
+        let this = (this.as_ptr() as *const p1_erase_records_Item);
         let other = (other.as_ptr() as *const p1_erase_records_Item);
         return (((*this).key) == ((*other).key));
     }
@@ -50,10 +51,16 @@ impl p1_erase_records_Item {
 operators!(
     p1_erase_records_Item,
     is_equal = |__lhs, __rhs| {
-        p1_erase_records_Item::operator_eq(&raw const (*__lhs), LvalueRef::bind(__rhs))
+        p1_erase_records_Item::operator_eq(
+            LvalueRef::bind(&raw const (*__lhs)),
+            LvalueRef::bind(__rhs),
+        )
     },
     is_not_equal = |__lhs, __rhs| {
-        !(p1_erase_records_Item::operator_eq(&raw const (*__lhs), LvalueRef::bind(__rhs)))
+        !(p1_erase_records_Item::operator_eq(
+            LvalueRef::bind(&raw const (*__lhs)),
+            LvalueRef::bind(__rhs),
+        ))
     },
 );
 pub unsafe fn test_1() {

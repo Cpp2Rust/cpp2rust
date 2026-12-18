@@ -32,8 +32,9 @@ fn main_0(argc: i32, argv: Ptr<Ptr<i8>>) -> i32 {
         __bytes.push(0);
         __bytes
     }));
-    let _dtor_s =
-        std::mem::DropGuard::new(s.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_s = std::mem::DropGuard::new(s.clone(), |__p| {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
+    });
     assert!((argc == 1));
     assert!(({ (((*s.borrow()).len() - 1) > 0_usize) }));
     assert!(({ ((argc + ((((*s.borrow()).len() - 1) > 0_usize) as i32)) == 2) }));

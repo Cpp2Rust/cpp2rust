@@ -24,7 +24,8 @@ impl Tracker {
     }
 }
 impl Destructible for Tracker {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut Tracker);
         libc::printf(
             c"destroy %d\n".as_ptr() as *const libc::c_char,
             ((*this).tag),
@@ -39,7 +40,9 @@ pub static mut global_0: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new
             __v
         };
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut global_0))
+            Destructible::destroy(ReferenceBinding::bind_lvalue(
+                std::cell::LazyCell::force_mut(&mut *&raw mut global_0),
+            ))
         });
         __static
     }
@@ -60,8 +63,8 @@ static mut local_static_2: std::cell::LazyCell<Tracker> = std::cell::LazyCell::n
             __v
         };
         libcc2rs::register_static_destructor(|| {
-            Destructible::destroy(std::cell::LazyCell::force_mut(
-                &mut *&raw mut local_static_2,
+            Destructible::destroy(ReferenceBinding::bind_lvalue(
+                std::cell::LazyCell::force_mut(&mut *&raw mut local_static_2),
             ))
         });
         __static

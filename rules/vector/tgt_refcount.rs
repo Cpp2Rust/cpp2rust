@@ -321,7 +321,7 @@ fn f103<T1: Cpp17Erasable<T2> + ByteRepr, T2: AllocatorTraits<ValueType = T1, Si
 where
     CxxVector<T1, T2>: MoveAssignable,
 {
-    MoveAssignable::move_assign(a0.as_pointer(), a1).as_pointer()
+    MoveAssignable::move_assign(a0, a1).as_pointer()
 }
 
 fn f104<T1: ByteRepr, T2: ByteRepr>(
@@ -341,7 +341,7 @@ fn f105<
 where
     CxxVector<T1, T2>: CopyAssignable,
 {
-    CopyAssignable::copy_assign(a0.as_pointer(), a1).as_pointer()
+    CopyAssignable::copy_assign(a0, a1).as_pointer()
 }
 
 fn f106<
@@ -727,5 +727,5 @@ fn f154<
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
 ) {
-    Destructible::destroy(a0.as_pointer())
+    Destructible::destroy(a0)
 }

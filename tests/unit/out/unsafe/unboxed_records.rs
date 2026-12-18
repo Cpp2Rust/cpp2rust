@@ -35,7 +35,8 @@ pub struct Counter {
     pub n: i32,
 }
 impl Counter {
-    pub unsafe fn inc(this: *mut Self) {
+    pub unsafe fn inc(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut Counter);
         (*this).n.prefix_inc();
     }
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -112,7 +113,7 @@ unsafe fn main_0() -> i32 {
     set_0((&mut field_addr.b as *mut i32), 7);
     assert!(((field_addr.b) == (7)));
     let mut counter: Counter = <Counter>::default();
-    Counter::inc(&raw mut counter);
+    Counter::inc(LvalueRef::bind(&raw mut counter));
     assert!(((counter.n) == (1)));
     return 0;
 }
