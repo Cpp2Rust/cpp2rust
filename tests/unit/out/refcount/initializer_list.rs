@@ -26,9 +26,7 @@ pub fn f_0(bytes: ParameterObject<CxxInitializerList<i32>>) -> usize {
         };
         __p
     };
-    object!(n, (usize), |n| (n.clone()).write(CxxInitializerList::size(
-        ((bytes).clone()).bind_lvalue_const()
-    )));
+    let mut n: usize = CxxInitializerList::size(((bytes).clone()).bind_lvalue_const());
     {
         let __p = buf;
         if !__p.is_null() {
@@ -36,7 +34,7 @@ pub fn f_0(bytes: ParameterObject<CxxInitializerList<i32>>) -> usize {
             __p.delete();
         }
     };
-    return (*n.borrow());
+    return n;
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -80,15 +78,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_3 = Rc::new(RefCell::new(Box::<[_]>::from([7, 8,])))).decay(),
         2,
     )));
-    assert!(
-        ({
-            let __v: Value<usize> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            (__v.as_pointer()).write(CxxInitializerList::size(
-                (l.as_pointer()).bind_lvalue_const(),
-            ));
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        } == 2_usize)
-    );
+    assert!((CxxInitializerList::size((l.as_pointer()).bind_lvalue_const()) == 2_usize));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

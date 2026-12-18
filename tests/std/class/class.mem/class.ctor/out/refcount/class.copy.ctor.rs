@@ -63,24 +63,8 @@ pub fn test_3() {
     object!(moved, (CxxInitializerList<i32>), |moved| {
         MoveConstructible::move_constructor((moved.clone()), (source.as_pointer()).bind_rvalue())
     });
-    assert!(
-        ({
-            let __v: Value<usize> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            (__v.as_pointer()).write(CxxInitializerList::size(
-                (moved.as_pointer()).bind_lvalue_const(),
-            ));
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        } == 3_usize)
-    );
-    assert!(
-        ({
-            let __v: Value<usize> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            (__v.as_pointer()).write(CxxInitializerList::size(
-                (source.as_pointer()).bind_lvalue_const(),
-            ));
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        } == 3_usize)
-    );
+    assert!((CxxInitializerList::size((moved.as_pointer()).bind_lvalue_const()) == 3_usize));
+    assert!((CxxInitializerList::size((source.as_pointer()).bind_lvalue_const()) == 3_usize));
     object!(values, (CxxVector<i32>), |values| Constructor::constructor(
         (values.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(

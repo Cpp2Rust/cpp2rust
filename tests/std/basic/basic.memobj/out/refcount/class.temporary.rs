@@ -1806,13 +1806,7 @@ pub fn test_71() {
             )));
         assert!(
             (({ count_4() }) == 0)
-                && ({
-                    let __v: Value<usize> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    (__v.as_pointer()).write(CxxInitializerList::size(
-                        (list.as_pointer()).bind_lvalue_const(),
-                    ));
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                } == 2_usize)
+                && (CxxInitializerList::size((list.as_pointer()).bind_lvalue_const()) == 2_usize)
         );
     }
     assert!(

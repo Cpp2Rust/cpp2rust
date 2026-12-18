@@ -55,20 +55,8 @@ pub unsafe fn test_3() {
     object!(moved, (CxxInitializerList<i32>), |moved| {
         MoveConstructible::move_constructor((moved), (&mut source).bind_rvalue())
     });
-    assert!(
-        (({
-            let mut __v: usize = ZeroInitialization::zero_init();
-            (&raw mut __v).write(CxxInitializerList::size((&mut moved).bind_lvalue_const()));
-            __v
-        }) == (3_usize))
-    );
-    assert!(
-        (({
-            let mut __v: usize = ZeroInitialization::zero_init();
-            (&raw mut __v).write(CxxInitializerList::size((&mut source).bind_lvalue_const()));
-            __v
-        }) == (3_usize))
-    );
+    assert!(((CxxInitializerList::size((&mut moved).bind_lvalue_const())) == (3_usize)));
+    assert!(((CxxInitializerList::size((&mut source).bind_lvalue_const())) == (3_usize)));
     object!(values, (CxxVector<i32>), |values| Constructor::constructor(
         (values),
         (

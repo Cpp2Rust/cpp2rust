@@ -11,8 +11,8 @@ fn t2() -> usize {
     0_usize
 }
 
-unsafe fn f1<T1>(ret: *mut usize, a0: LvalueRef<Const<CxxInitializerList<T1>>>) {
-    ret.write(CxxInitializerList::size(a0))
+unsafe fn f1<T1>(a0: LvalueRef<Const<CxxInitializerList<T1>>>) -> usize {
+    CxxInitializerList::size(a0)
 }
 
 fn f2<T1, const T2: usize>(a0: *const T1) -> CxxInitializerList<T1> {
