@@ -3255,15 +3255,21 @@ impl VectorBoolReferenceUnsafe {
         Self { element }
     }
 
+    /// # Safety
+    /// `this` refers to a live object, whose element is alive.
     pub unsafe fn operator_bool(this: LvalueRefUnsafe<Const<Self>>) -> bool {
         unsafe { (*this.as_const_ptr()).element.read() }
     }
 
+    /// # Safety
+    /// `this` refers to a live object, whose element is alive.
     pub unsafe fn assign(this: LvalueRefUnsafe<Self>, value: bool) -> LvalueRefUnsafe<Self> {
         unsafe { (*this.as_ptr()).element.write(value) };
         this
     }
 
+    /// # Safety
+    /// `this` refers to a live object, whose element is alive.
     pub unsafe fn assign_const(
         this: LvalueRefUnsafe<Const<Self>>,
         value: bool,
@@ -3272,6 +3278,8 @@ impl VectorBoolReferenceUnsafe {
         this
     }
 
+    /// # Safety
+    /// `this` refers to a live object, whose element is alive.
     pub unsafe fn flip(this: LvalueRefUnsafe<Self>) {
         unsafe {
             let element = (*this.as_ptr()).element;
