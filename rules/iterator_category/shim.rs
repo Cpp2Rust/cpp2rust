@@ -291,6 +291,8 @@ macro_rules! step_operators {
     };
 }
 
+pub(crate) use step_operators;
+
 macro_rules! step_operators_unsafe {
     (increment $($rest:tt)*) => {
         step_operators_unsafe!(@impl prefix_increment postfix_increment $($rest)*);
@@ -319,6 +321,8 @@ macro_rules! step_operators_unsafe {
         );
     };
 }
+
+pub(crate) use step_operators_unsafe;
 
 macro_rules! bidirectional_operators {
     ($ty:ty, |$it:ident| deref: $deref:expr, next: $next:expr, prev: $prev:expr) => {
@@ -397,6 +401,8 @@ macro_rules! iterator_copy_move {
     };
 }
 
+pub(crate) use iterator_copy_move;
+
 macro_rules! iterator_copy_move_unsafe {
     ($ty:ty, |$src:ident| $copy:expr) => {
         impl<T> crate::ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for $ty {
@@ -446,6 +452,8 @@ macro_rules! iterator_copy_move_unsafe {
         }
     };
 }
+
+pub(crate) use iterator_copy_move_unsafe;
 
 pub enum BidirectionalIterator<T> {
     Map(Value<MapNode<T>>),

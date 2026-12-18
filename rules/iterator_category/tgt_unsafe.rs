@@ -3,6 +3,10 @@
 
 use libcc2rs::unsafe_model::*;
 
+fn t1<T1, T2>() -> VectorBoolIterator<T2> {
+    VectorBoolIterator::default()
+}
+
 fn t4<T1>() -> BidirectionalIterator<T1> {
     BidirectionalIterator::default()
 }
@@ -165,8 +169,11 @@ unsafe fn f23<T1: CppRandomAccessIterator<T2>, T2>(
     GreaterEqualComparable::is_greater_equal(a0, a1)
 }
 
-unsafe fn f24<T1, T2: CopyConstructible>(ret: *mut T2, a0: LvalueRef<Const<T2>>) {
-    CopyConstructible::copy_constructor(ret, a0)
+unsafe fn f24<T1: Constructor<(LvalueRef<Const<T2>>,)>, T2>(
+    ret: *mut T1,
+    a0: LvalueRef<Const<T2>>,
+) {
+    Constructor::constructor(ret, (a0,))
 }
 
 unsafe fn f25<T1: CppIterator<T2>, T2>(a0: RvalueRef<T1>) -> LvalueRef<T1> {
@@ -188,22 +195,6 @@ unsafe fn f27<
     Cpp17EqualityComparable::is_equal(a0, a1)
 }
 
-unsafe fn f28<T1: CppIterator<T2> + Indirection<IndirectionResult = LvalueRef<T2>>, T2>(
-    ret: *mut *mut T2,
-    a0: LvalueRef<Const<T1>>,
-) {
-    ret.write(Indirection::indirection(a0).as_ptr())
-}
-
-unsafe fn f29<
-    T1: CppIterator<T2> + Indirection<IndirectionResult = LvalueRef<T2>>,
-    T2: CopyConstructible,
->(
-    ret: *mut T2,
-    a0: LvalueRef<Const<T1>>,
-) {
-    CopyConstructible::copy_constructor(
-        ret,
-        Indirection::indirection(a0).as_ptr().bind_lvalue_const(),
-    )
+unsafe fn f28<T1: CppIterator<T2>, T2>(ret: *mut IndirectionResult<T1>, a0: LvalueRef<Const<T1>>) {
+    ret.write(Indirection::indirection(a0))
 }

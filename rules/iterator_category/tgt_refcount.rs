@@ -5,6 +5,10 @@ use libcc2rs::*;
 use std::cell::RefCell;
 use std::rc::Rc;
 
+fn t1<T1, T2>() -> VectorBoolIterator<T2> {
+    VectorBoolIterator::default()
+}
+
 fn t4<T1>() -> BidirectionalIterator<T1> {
     BidirectionalIterator::default()
 }
@@ -182,8 +186,11 @@ fn f23<T1: CppRandomAccessIterator<T2>, T2: ByteRepr>(
     GreaterEqualComparable::is_greater_equal(a0, a1)
 }
 
-fn f24<T1, T2: CopyConstructible + ByteRepr>(ret: Ptr<T2>, a0: LvalueRef<Const<T2>>) {
-    CopyConstructible::copy_constructor(ret, a0)
+fn f24<T1: Constructor<(LvalueRef<Const<T2>>,)>, T2: ByteRepr>(
+    ret: Ptr<T1>,
+    a0: LvalueRef<Const<T2>>,
+) {
+    Constructor::constructor(ret, (a0,))
 }
 
 fn f25<T1: CppIterator<T2>, T2: ByteRepr>(a0: RvalueRef<T1>) -> LvalueRef<T1> {
@@ -205,24 +212,9 @@ fn f27<
     Cpp17EqualityComparable::is_equal(a0, a1)
 }
 
-fn f28<T1: CppIterator<T2> + Indirection<IndirectionResult = LvalueRef<T2>>, T2: ByteRepr>(
-    ret: Ptr<Ptr<T2>>,
-    a0: LvalueRef<Const<T1>>,
-) {
-    ret.write(Indirection::indirection(a0).as_pointer())
-}
-
-fn f29<
-    T1: CppIterator<T2> + Indirection<IndirectionResult = LvalueRef<T2>>,
-    T2: CopyConstructible + ByteRepr,
->(
-    ret: Ptr<T2>,
-    a0: LvalueRef<Const<T1>>,
-) {
-    CopyConstructible::copy_constructor(
-        ret,
-        Indirection::indirection(a0)
-            .as_pointer()
-            .bind_lvalue_const(),
-    )
+fn f28<T1: CppIterator<T2>, T2: ByteRepr>(ret: Ptr<IndirectionResult<T1>>, a0: LvalueRef<Const<T1>>)
+where
+    IndirectionResult<T1>: ByteRepr,
+{
+    ret.write(Indirection::indirection(a0))
 }

@@ -287,6 +287,8 @@ pub mod unsafe_model {
     pub use crate::UnaryMinusUnsafe as UnaryMinus;
     pub use crate::UnaryPlusUnsafe as UnaryPlus;
     pub use crate::ValueInitializationUnsafe as ValueInitialization;
+    pub use crate::VectorBoolIteratorUnsafe as VectorBoolIterator;
+    pub use crate::VectorBoolReferenceUnsafe as VectorBoolReference;
     pub use crate::WeaklyEqualityComparableWithUnsafe as WeaklyEqualityComparableWith;
     pub use crate::ZeroInitializationUnsafe as ZeroInitialization;
     pub use crate::assign_unsafe as assign;

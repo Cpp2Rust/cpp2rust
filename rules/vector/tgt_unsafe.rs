@@ -19,16 +19,16 @@ unsafe fn t11<T1>() -> CxxVector<T1> {
     ZeroInitialization::zero_init()
 }
 
-fn t6<T1>() -> *mut bool {
-    ::std::ptr::null_mut()
+fn t6<T1>() -> VectorBoolReference {
+    VectorBoolReference::default()
 }
 
 fn t13<T1>() -> *mut T1 {
     ::std::ptr::null_mut()
 }
 
-fn t15<T1>() -> *mut bool {
-    ::std::ptr::null_mut()
+fn t15<T1>() -> VectorBoolReference {
+    VectorBoolReference::default()
 }
 
 fn t16<T1>() -> bool {
@@ -51,8 +51,8 @@ unsafe fn f40<T1>(a0: Vec<T1>) -> *const T1 {
     a0.as_ptr().add(a0.len())
 }
 
-unsafe fn f47(a0: *mut bool) -> bool {
-    *a0
+unsafe fn f47(a0: LvalueRef<Const<VectorBoolReference>>) -> bool {
+    VectorBoolReference::operator_bool(a0)
 }
 
 unsafe fn f60<
@@ -420,30 +420,30 @@ unsafe fn f116<
     ret.write(CxxVector::insert_list(a0, a1, a2))
 }
 
-fn f117(a0: *mut bool) -> *mut bool {
-    a0
+unsafe fn f117(ret: *mut VectorBoolReference, a0: LvalueRef<Const<VectorBoolReference>>) {
+    CopyConstructible::copy_constructor(ret, a0)
 }
 
-unsafe fn f118<T1>(a0: LvalueRef<CxxVector<bool, T1>>, a1: usize) -> *mut bool {
-    CxxVector::element(a0, a1)
+unsafe fn f118<T1>(ret: *mut VectorBoolReference, a0: LvalueRef<CxxVector<bool, T1>>, a1: usize) {
+    ret.write(VectorBoolReference::new(CxxVector::element(a0, a1)))
 }
 
-unsafe fn f119(a0: LvalueRef<*mut bool>, a1: bool) -> LvalueRef<*mut bool> {
-    let __this = a0.as_ptr();
-    **__this = a1;
-    __this.bind_lvalue()
+unsafe fn f119(a0: LvalueRef<VectorBoolReference>, a1: bool) -> LvalueRef<VectorBoolReference> {
+    VectorBoolReference::assign(a0, a1)
 }
 
-unsafe fn f120(a0: LvalueRef<Const<*mut bool>>, a1: bool) -> LvalueRef<Const<*mut bool>> {
-    let __this = a0.as_const_ptr();
-    **__this = a1;
-    __this.bind_lvalue_const()
+unsafe fn f120(
+    a0: LvalueRef<Const<VectorBoolReference>>,
+    a1: bool,
+) -> LvalueRef<Const<VectorBoolReference>> {
+    VectorBoolReference::assign_const(a0, a1)
 }
 
-unsafe fn f121(a0: LvalueRef<*mut bool>, a1: *mut bool) -> LvalueRef<*mut bool> {
-    let __this = a0.as_ptr();
-    **__this = *a1;
-    __this.bind_lvalue()
+unsafe fn f121(
+    a0: LvalueRef<VectorBoolReference>,
+    a1: LvalueRef<Const<VectorBoolReference>>,
+) -> LvalueRef<VectorBoolReference> {
+    CopyAssignable::copy_assign(a0, a1)
 }
 
 unsafe fn f123<T1, T2>(a0: LvalueRef<CxxVector<T1, T2>>, a1: usize) -> LvalueRef<T1> {
@@ -728,4 +728,48 @@ unsafe fn f154<
     a0: LvalueRef<CxxVector<T1, T2>>,
 ) {
     Destructible::destroy(a0)
+}
+
+unsafe fn f155<T1>(
+    ret: *mut VectorBoolIterator<VectorBoolReference>,
+    a0: LvalueRef<CxxVector<bool, T1>>,
+) {
+    ret.write(VectorBoolIterator::from_vector_iterator(CxxVector::begin(
+        a0,
+    )))
+}
+
+unsafe fn f156<T1>(ret: *mut VectorBoolIterator<bool>, a0: LvalueRef<Const<CxxVector<bool, T1>>>) {
+    ret.write(VectorBoolIterator::from_vector_iterator(
+        CxxVector::begin_const(a0),
+    ))
+}
+
+unsafe fn f157<T1>(
+    ret: *mut VectorBoolIterator<VectorBoolReference>,
+    a0: LvalueRef<CxxVector<bool, T1>>,
+) {
+    ret.write(VectorBoolIterator::from_vector_iterator(CxxVector::end(a0)))
+}
+
+unsafe fn f158<T1>(ret: *mut VectorBoolIterator<bool>, a0: LvalueRef<Const<CxxVector<bool, T1>>>) {
+    ret.write(VectorBoolIterator::from_vector_iterator(
+        CxxVector::end_const(a0),
+    ))
+}
+
+unsafe fn f159<T1>(ret: *mut VectorBoolIterator<bool>, a0: LvalueRef<Const<CxxVector<bool, T1>>>) {
+    ret.write(VectorBoolIterator::from_vector_iterator(
+        CxxVector::begin_const(a0),
+    ))
+}
+
+unsafe fn f160<T1>(ret: *mut VectorBoolIterator<bool>, a0: LvalueRef<Const<CxxVector<bool, T1>>>) {
+    ret.write(VectorBoolIterator::from_vector_iterator(
+        CxxVector::end_const(a0),
+    ))
+}
+
+unsafe fn f161(a0: LvalueRef<VectorBoolReference>) {
+    VectorBoolReference::flip(a0)
 }
