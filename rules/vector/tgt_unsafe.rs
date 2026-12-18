@@ -423,8 +423,8 @@ unsafe fn f116<
     ret.write(CxxVector::insert_list(a0, a1, a2))
 }
 
-fn f117(a0: *mut bool) -> *mut bool {
-    a0
+unsafe fn f117(ret: *mut *mut bool, a0: *mut bool) {
+    ret.write(a0)
 }
 
 unsafe fn f118<T1>(ret: *mut *mut bool, a0: LvalueRef<CxxVector<bool, T1>>, a1: usize) {

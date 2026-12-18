@@ -32,7 +32,7 @@ unsafe fn main_0() -> i32 {
     };
     object!(r, (*mut bool), |r| (r)
         .write(CxxVector::element((&mut v).bind_lvalue(), (0_usize))));
-    object!(copy, (*mut bool), |copy| (r));
+    object!(copy, (*mut bool), |copy| (copy).write((r)));
     assert!((*(copy)));
     return 0;
 }

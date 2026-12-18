@@ -39,7 +39,8 @@ fn main_0() -> i32 {
         (v.as_pointer()).bind_lvalue(),
         (0_usize)
     )));
-    object!(copy, (Ptr<bool>), |copy| ({ (*r.borrow()).clone() }));
+    object!(copy, (Ptr<bool>), |copy| (copy.clone())
+        .write(({ (*r.borrow()).clone() })));
     assert!(({ (*copy.borrow()).read() }));
     return 0;
 }
