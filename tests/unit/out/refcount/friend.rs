@@ -73,7 +73,7 @@ fn main_0() -> i32 {
     let c: Value<V> = Rc::new(RefCell::new(V { x: 4 }));
     assert!((({ get_0(a.as_pointer(),) }) == 3));
     assert!(({ operator_eq_1(a.as_pointer(), b.as_pointer(),) }));
-    assert!(!({ operator_eq_1(a.as_pointer(), c.as_pointer(),) }));
+    assert!((!({ operator_eq_1(a.as_pointer(), c.as_pointer(),) })));
     assert!((({ scaled_2(c.as_pointer(), 2,) }) == 8));
     assert!((({ scaled_3(c.as_pointer(), 1.5_f64,) }) == 6_f64));
     let wi: Value<W_int_> = Rc::new(RefCell::new(W_int_ { x: 5 }));

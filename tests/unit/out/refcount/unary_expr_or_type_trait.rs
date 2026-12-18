@@ -40,10 +40,10 @@ fn main_0() -> i32 {
     assert!((16usize == 16_usize));
     assert!((({ pack_size_0() }) == 0_u64));
     assert!((({ pack_size_1(1, 2_f64,) }) == 4_u64));
-    assert!(true);
-    assert!(!(false));
+    assert!((true));
+    assert!((!(false)));
     let mut may: bool = false;
-    assert!(!(may));
+    assert!((!(may)));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

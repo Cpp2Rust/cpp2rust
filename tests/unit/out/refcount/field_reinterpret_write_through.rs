@@ -1061,22 +1061,22 @@ pub fn check_struct_3(mut s: Ptr<S>) {
     let twelve: Value<i32> = Rc::new(RefCell::new(12));
     {
         let mut __tmp_0 = { (field_ptr!(s, x)).to_any() };
-        __tmp_0.memcpy(
-            &(twelve.as_pointer()).to_any(),
-            ::std::mem::size_of::<i32>(),
+        (__tmp_0).memcpy(
+            &((twelve.as_pointer()).to_any()),
+            (::std::mem::size_of::<i32>()),
         );
-        (__tmp_0).clone()
+        ((__tmp_0).clone())
     };
     assert!((s.with(|__s| __s.x) == 12));
     {
         let mut __tmp_1 = { (field_ptr!(field_ptr!(s, in_), b)).to_any() };
-        __tmp_1.memset((51) as u8, ::std::mem::size_of::<i32>());
-        (__tmp_1).clone()
+        (__tmp_1).memset((51) as u8, (::std::mem::size_of::<i32>()));
+        ((__tmp_1).clone())
     };
     {
         let mut __tmp_2 = { (field_ptr!(s, x)).to_any() };
-        __tmp_2.memset((19) as u8, ::std::mem::size_of::<i32>());
-        (__tmp_2).clone()
+        (__tmp_2).memset((19) as u8, (::std::mem::size_of::<i32>()));
+        ((__tmp_2).clone())
     };
     ({ check_final_2((s).clone()) });
 }
@@ -1088,8 +1088,8 @@ fn main_0() -> i32 {
     let local: Value<S> = <Value<S>>::default();
     {
         let mut __tmp_3 = { (local.as_pointer()).to_any() };
-        __tmp_3.memset((0) as u8, 40usize);
-        (__tmp_3).clone()
+        (__tmp_3).memset((0) as u8, (40usize));
+        ((__tmp_3).clone())
     };
     ({ check_struct_3((local.as_pointer())) });
     let arr: Value<Box<[S]>> = Rc::new(RefCell::new(
@@ -1097,8 +1097,8 @@ fn main_0() -> i32 {
     ));
     {
         let mut __tmp_4 = { (arr.decay()).to_any() };
-        __tmp_4.memset((0) as u8, 80usize);
-        (__tmp_4).clone()
+        (__tmp_4).memset((0) as u8, (80usize));
+        ((__tmp_4).clone())
     };
     ({ check_struct_3((arr.decay().offset(1))) });
     assert!(
@@ -1110,16 +1110,16 @@ fn main_0() -> i32 {
             )
         }) != 0)
     );
-    let mut heap: Ptr<S> = libcc2rs::c_calloc(1_usize, 40usize).reinterpret_cast::<S>();
+    let mut heap: Ptr<S> = libcc2rs::c_calloc((1_usize), (40usize)).reinterpret_cast::<S>();
     assert!((!((heap).is_null())));
     ({ check_struct_3((heap).clone()) });
-    libcc2rs::c_free((heap).to_any());
-    let mut raw_: Ptr<u8> = libcc2rs::c_malloc(40usize).reinterpret_cast::<u8>();
+    libcc2rs::c_free(((heap).to_any()));
+    let mut raw_: Ptr<u8> = libcc2rs::c_malloc((40usize)).reinterpret_cast::<u8>();
     assert!((!((raw_).is_null())));
     {
         let mut __tmp_5 = { (raw_).to_any() };
-        __tmp_5.memset((0) as u8, 40usize);
-        (__tmp_5).clone()
+        (__tmp_5).memset((0) as u8, (40usize));
+        ((__tmp_5).clone())
     };
     let mut view: Ptr<S> = raw_.reinterpret_cast::<S>();
     ({ check_struct_3((view).clone()) });
@@ -1137,7 +1137,7 @@ fn main_0() -> i32 {
     );
     array_elem!(view, bytes, 3).write(17_u8);
     assert!((((elem!(raw_, (12_usize as usize).wrapping_add(3_usize)).read()) as i32) == 17));
-    libcc2rs::c_free((raw_).to_any());
+    libcc2rs::c_free(((raw_).to_any()));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

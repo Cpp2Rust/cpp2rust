@@ -14,7 +14,7 @@ pub fn receiver_0(
     calls.with_mut(|__v| {
         __v.prefix_inc();
     });
-    CxxVector::element(((v).clone()).bind_lvalue(), 2_usize).write(9);
+    CxxVector::element(((v).clone()).bind_lvalue(), (2_usize)).write(9);
     return m;
 }
 pub fn hint_1(
@@ -26,9 +26,9 @@ pub fn hint_1(
     calls.with_mut(|__v| {
         __v.prefix_inc();
     });
-    CxxVector::element(((v).clone()).bind_lvalue(), 2_usize).write(7);
+    CxxVector::element(((v).clone()).bind_lvalue(), (2_usize)).write(7);
     (__return.clone())
-        .write(m.with(|__m: &Map<i32, (Value<i32>, Value<CxxVector<i32>>)>| __m.end()));
+        .write((m).with(|__m: &Map<i32, (Value<i32>, Value<CxxVector<i32>>)>| __m.end()));
     return;
 }
 pub fn main() {
@@ -48,7 +48,7 @@ fn main_0() -> i32 {
                 object!(v, (CxxVector<i32>), |v| Constructor::constructor(
                     (v.clone()),
                     (((Rc::new(RefCell::new(CxxInitializerList::new(
-                        (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay(),
+                        ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay()),
                         3
                     ))))
                     .as_pointer())
@@ -94,7 +94,7 @@ fn main_0() -> i32 {
                                 ),
                                 {
                                     (
-                                        Rc::new(RefCell::new(1)),
+                                        Rc::new(RefCell::new((1))),
                                         Rc::new(RefCell::new(({ (*v.borrow()).clone() }))),
                                     )
                                 },
@@ -103,7 +103,7 @@ fn main_0() -> i32 {
                                     let _ = ((__tmp_1).clone()).bind_parameter_object();
                                     (__v.as_pointer()).write(
                                         Map::emplace(
-                                            (__tmp_0).clone(),
+                                            ((__tmp_0).clone()),
                                             &__tmp_4.0.as_pointer(),
                                             || __tmp_4,
                                         )
@@ -142,7 +142,7 @@ fn main_0() -> i32 {
                                 ),
                                 {
                                     (
-                                        Rc::new(RefCell::new(1)),
+                                        Rc::new(RefCell::new((1))),
                                         Rc::new(RefCell::new(({ (*v.borrow()).clone() }))),
                                     )
                                 },
@@ -151,7 +151,7 @@ fn main_0() -> i32 {
                                     let _ = ((__tmp_5).clone()).bind_parameter_object();
                                     (__v.as_pointer()).write(
                                         Map::emplace(
-                                            m.as_pointer(),
+                                            (m.as_pointer()),
                                             &__tmp_8.0.as_pointer(),
                                             || __tmp_8,
                                         )
@@ -163,7 +163,7 @@ fn main_0() -> i32 {
                     };
                 }
                 let inserted: Ptr<CxxVector<i32>> = (*m.borrow())
-                    .get(&(Rc::new(RefCell::new(1))).as_pointer())
+                    .get(&((Rc::new(RefCell::new(1))).as_pointer()))
                     .expect("out of range!")
                     .borrow()
                     .1
@@ -172,8 +172,8 @@ fn main_0() -> i32 {
                     b"receiver=%d hint=%d source=%d inserted=%d\n",
                     (*a.borrow()),
                     (*b.borrow()),
-                    (CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).read()),
-                    (CxxVector::element_const(((inserted).clone()).bind_lvalue_const(), 2_usize)
+                    (CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize)).read()),
+                    (CxxVector::element_const(((inserted).clone()).bind_lvalue_const(), (2_usize))
                         .read())
                 );
             }

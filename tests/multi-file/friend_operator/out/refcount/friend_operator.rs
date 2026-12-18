@@ -26,9 +26,9 @@ fn main_0() -> i32 {
     let s3: Value<S> = Rc::new(RefCell::new(S { a: 1, b: 3 }));
     assert!(({ operator_eq_0(s1.as_pointer(), s2.as_pointer(),) }));
     assert!(({ operator_ne_1(s1.as_pointer(), s3.as_pointer(),) }));
-    assert!(!({ operator_eq_0(s1.as_pointer(), s3.as_pointer(),) }));
+    assert!((!({ operator_eq_0(s1.as_pointer(), s3.as_pointer(),) })));
     assert!(({ operator_lt_2(s1.as_pointer(), s3.as_pointer(),) }));
-    assert!(!({ operator_lt_2(s3.as_pointer(), s1.as_pointer(),) }));
+    assert!((!({ operator_lt_2(s3.as_pointer(), s1.as_pointer(),) })));
     assert!((({ compare_3(s1.as_pointer(), s3.as_pointer(),) }) == -1_i32));
     assert!((({ compare_3(s3.as_pointer(), s1.as_pointer(),) }) == 1));
     assert!((({ compare_3(s1.as_pointer(), s2.as_pointer(),) }) == 0));

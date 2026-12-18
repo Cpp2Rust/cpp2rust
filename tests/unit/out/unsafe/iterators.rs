@@ -15,9 +15,9 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut x: Vec<libc::c_char> = std::slice::from_raw_parts(
-        c"hello".as_ptr(),
+        (c"hello".as_ptr()),
         (0..)
-            .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
+            .take_while(|&i| *(c"hello".as_ptr()).add(i) != 0)
             .count()
             + 1,
     )
@@ -27,10 +27,12 @@ unsafe fn main_0() -> i32 {
     });
     {
         object!(__begin1, (RandomAccessIterator<libc::c_char>), |__begin1| {
-            (__begin1).write(RandomAccessIterator::Vec(x.as_mut_ptr()))
+            (__begin1).write(RandomAccessIterator::Vec((x).as_mut_ptr()))
         });
         object!(__end1, (RandomAccessIterator<libc::c_char>), |__end1| {
-            (__end1).write(RandomAccessIterator::Vec(x.as_mut_ptr().add(x.len() - 1)))
+            (__end1).write(RandomAccessIterator::Vec(
+                (x).as_mut_ptr().add((x).len() - 1),
+            ))
         });
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),
@@ -43,10 +45,12 @@ unsafe fn main_0() -> i32 {
     }
     {
         object!(__begin1, (RandomAccessIterator<libc::c_char>), |__begin1| {
-            (__begin1).write(RandomAccessIterator::Vec(x.as_mut_ptr()))
+            (__begin1).write(RandomAccessIterator::Vec((x).as_mut_ptr()))
         });
         object!(__end1, (RandomAccessIterator<libc::c_char>), |__end1| {
-            (__end1).write(RandomAccessIterator::Vec(x.as_mut_ptr().add(x.len() - 1)))
+            (__end1).write(RandomAccessIterator::Vec(
+                (x).as_mut_ptr().add((x).len() - 1),
+            ))
         });
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),
@@ -59,10 +63,12 @@ unsafe fn main_0() -> i32 {
     }
     {
         object!(__begin1, (RandomAccessIterator<libc::c_char>), |__begin1| {
-            (__begin1).write(RandomAccessIterator::Vec(x.as_mut_ptr()))
+            (__begin1).write(RandomAccessIterator::Vec((x).as_mut_ptr()))
         });
         object!(__end1, (RandomAccessIterator<libc::c_char>), |__end1| {
-            (__end1).write(RandomAccessIterator::Vec(x.as_mut_ptr().add(x.len() - 1)))
+            (__end1).write(RandomAccessIterator::Vec(
+                (x).as_mut_ptr().add((x).len() - 1),
+            ))
         });
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),

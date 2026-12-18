@@ -17,14 +17,14 @@ fn main_0() -> i32 {
     let a1: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
     let mut vptr1: AnyPtr = {
         let mut __tmp_0 = { (a1.decay().offset(0)).to_any() };
-        let __base = (a1.decay()).to_any().reinterpret_cast::<u8>();
+        let __base = ((a1.decay()).to_any()).reinterpret_cast::<u8>();
         let mut __lo: isize = 0;
-        let mut __hi: isize = 1_usize as isize - 1;
+        let mut __hi: isize = (1_usize) as isize - 1;
         let mut __found = AnyPtr::default();
         while __lo <= __hi && __found.is_null() {
             let __mid = __lo + (__hi - __lo) / 2;
-            let __elem = __base.offset(__mid as usize * ::std::mem::size_of::<i32>());
-            let __r = int_cmp_0(__tmp_0.clone(), __elem.to_any());
+            let __elem = __base.offset(__mid as usize * (::std::mem::size_of::<i32>()));
+            let __r = (int_cmp_0)((__tmp_0).clone(), __elem.to_any());
             if __r == 0 {
                 __found = __elem.to_any();
             } else if __r < 0 {

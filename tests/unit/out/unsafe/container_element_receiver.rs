@@ -55,7 +55,7 @@ pub unsafe fn sum_1(v: *const CxxVector<i32>) -> i32 {
             PrefixIncrement::prefix_increment((&mut it).bind_lvalue()).as_ptr();
         }
     }
-    return ((total) + (*CxxVector::at_const((v).bind_lvalue_const(), 0_usize)));
+    return ((total) + (*CxxVector::at_const((v).bind_lvalue_const(), (0_usize))));
 }
 pub fn main() {
     unsafe {
@@ -83,19 +83,19 @@ unsafe fn main_0() -> i32 {
     });
     assert!(((*CxxVector::data((h.ref_).bind_lvalue())) == (1)));
     (*CxxVector::front((h.ref_).bind_lvalue())) = 9;
-    assert!(((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)) == (9)));
+    assert!(((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))) == (9)));
     (*CxxVector::front((h.ref_).bind_lvalue())) = 1;
     assert!(((*CxxVector::back((&mut h.vec_).bind_lvalue())) == (5)));
     let mut p: *mut CxxVector<i32> = (&mut h.vec_ as *mut CxxVector<i32>);
     assert!(((*CxxVector::data((p).bind_lvalue())) == (4)));
     (*CxxVector::front((pick_0(&mut v, &mut h.vec_, false)).bind_lvalue())) = 7;
-    assert!(((*CxxVector::element((&mut h.vec_).bind_lvalue(), 0_usize)) == (7)));
+    assert!(((*CxxVector::element((&mut h.vec_).bind_lvalue(), (0_usize))) == (7)));
     let mut m: Map<i32, (i32, CxxVector<i32>)> = Map::new();
     let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
         Destructible::destroy(BindTo::bind_lvalue(__p))
     });
     CxxVector::push_back_rvalue(
-        (&mut (*m.subscript_move(&mut (1), || ZeroInitialization::zero_init()))).bind_lvalue(),
+        (&mut (*(m).subscript_move((&mut (1)), || ZeroInitialization::zero_init()))).bind_lvalue(),
         (&mut (8)).bind_rvalue(),
     );
     {
@@ -105,7 +105,8 @@ unsafe fn main_0() -> i32 {
                 (temporary!(
                     __tmp_1,
                     (&raw mut __tmp_1).write(CxxVector::begin(
-                        (&mut (*m.subscript_move(&mut (1), || ZeroInitialization::zero_init())))
+                        (&mut (*(m)
+                            .subscript_move((&mut (1)), || ZeroInitialization::zero_init())))
                             .bind_lvalue()
                     ))
                 ))
@@ -116,7 +117,7 @@ unsafe fn main_0() -> i32 {
         )
     };
     let c: *const CxxVector<i32> = &v;
-    assert!(((*CxxVector::at_const((c).bind_lvalue_const(), 2_usize)) == (3)));
+    assert!(((*CxxVector::at_const((c).bind_lvalue_const(), (2_usize))) == (3)));
     assert!(((sum_1(&v,)) == (7)));
     return 0;
 }

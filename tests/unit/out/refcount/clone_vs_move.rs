@@ -190,7 +190,7 @@ fn main_0() -> i32 {
                         (m1.as_pointer()).bind_lvalue(),
                         (temporary!(
                             __tmp_0,
-                            Constructor::constructor((__tmp_0.as_pointer()), (10_usize,))
+                            Constructor::constructor((__tmp_0.as_pointer()), ((10_usize),))
                         ))
                         .bind_rvalue(),
                     )
@@ -337,13 +337,13 @@ fn main_0() -> i32 {
         'loop_: while ((*i.borrow()) < N) {
             'for_body: {
                 let __rhs = (*i.borrow());
-                ({ (*map1.borrow_mut()).subscript(i.as_pointer(), || 0_i32) }).write(__rhs);
+                ({ (*map1.borrow_mut()).subscript((i.as_pointer()), || 0_i32) }).write(__rhs);
             }
             (*i.borrow_mut()).prefix_inc();
         }
     }
     object!(map2, (Map<i32, (Value<i32>, Value<i32>)>), |map2| {
-        CopyConstructible::copy_constructor((map2.clone()), map1.as_pointer().bind_lvalue_const())
+        CopyConstructible::copy_constructor((map2.clone()), (map1.as_pointer()).bind_lvalue_const())
     });
     {
         let i: Value<i32> = Rc::new(RefCell::new(0));
@@ -351,11 +351,11 @@ fn main_0() -> i32 {
             'for_body: {
                 assert!(
                     ({
-                        ((({ (*map2.borrow_mut()).subscript(i.as_pointer(), || 0_i32) }).read())
+                        ((({ (*map2.borrow_mut()).subscript((i.as_pointer()), || 0_i32) }).read())
                             == (*i.borrow()))
                     })
                 );
-                ({ (*map2.borrow_mut()).subscript(i.as_pointer(), || 0_i32) }).with_mut(|__v| {
+                ({ (*map2.borrow_mut()).subscript((i.as_pointer()), || 0_i32) }).with_mut(|__v| {
                     __v.prefix_inc();
                 });
             }
@@ -368,13 +368,13 @@ fn main_0() -> i32 {
             'for_body: {
                 assert!(
                     ({
-                        ((({ (*map1.borrow_mut()).subscript(i.as_pointer(), || 0_i32) }).read())
+                        ((({ (*map1.borrow_mut()).subscript((i.as_pointer()), || 0_i32) }).read())
                             == (*i.borrow()))
                     })
                 );
                 assert!(
                     ({
-                        ((({ (*map2.borrow_mut()).subscript(i.as_pointer(), || 0_i32) }).read())
+                        ((({ (*map2.borrow_mut()).subscript((i.as_pointer()), || 0_i32) }).read())
                             == ((*i.borrow()) + 1))
                     })
                 );
@@ -383,8 +383,8 @@ fn main_0() -> i32 {
         }
     }
     let pair1: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(1)),
-        Rc::new(RefCell::new(2)),
+        Rc::new(RefCell::new((1))),
+        Rc::new(RefCell::new((2))),
     )));
     object!(pair2, ((Value<i32>, Value<i32>)), |pair2| {
         CopyConstructible::copy_constructor(
@@ -403,12 +403,15 @@ fn main_0() -> i32 {
     assert!(({ ((*(*pair1.borrow()).0.borrow()) == 1) }));
     assert!(({ ((*(*pair1.borrow()).1.borrow()) == 2) }));
     let pair3: Value<(Value<CxxVector<i32>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new({
-            let __v: Value<CxxVector<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Constructor::constructor((__v.as_pointer()), (0_usize,));
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        })),
-        Rc::new(RefCell::new(0)),
+        Rc::new(RefCell::new(
+            ({
+                let __v: Value<CxxVector<i32>> =
+                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                Constructor::constructor((__v.as_pointer()), ((0_usize),));
+                Rc::try_unwrap(__v).ok().unwrap().into_inner()
+            }),
+        )),
+        Rc::new(RefCell::new((0))),
     )));
     let _dtor_pair3 = std::mem::DropGuard::new(pair3.clone(), |__p| {
         Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))

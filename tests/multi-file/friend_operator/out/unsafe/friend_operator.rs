@@ -38,10 +38,10 @@ unsafe fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             let _x: *const S = &s1;
             operator_eq_0(_x, &s3)
-        })
+        }))
     );
     assert!(
         ({
@@ -50,10 +50,10 @@ unsafe fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             let _x: *const S = &s3;
             operator_lt_2(_x, &s1)
-        })
+        }))
     );
     assert!(((compare_3(&s1, &s3,)) == (-1_i32)));
     assert!(((compare_3(&s3, &s1,)) == (1)));

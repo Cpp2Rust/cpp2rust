@@ -11,7 +11,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    assert!(!(false));
+    assert!((!(false)));
     assert!((1 == 1));
     return 0;
 }

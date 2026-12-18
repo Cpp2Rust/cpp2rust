@@ -219,7 +219,7 @@ pub unsafe fn test_6() {
     assert!(((grid_copy.grid[(1) as usize][(0) as usize].value) == (105)));
     {
         temporary!(__tmp_2: p14_array_member_copied_elementwise_WithArray = ZeroInitialization::zero_init());
-        assert!(( ( (*temporary!(__tmp_2, <p14_array_member_copied_elementwise_WithArray as CopyConstructible>::copy_constructor(&raw mut __tmp_2, LvalueRef::bind(& source )) ) ) . items [ ( 1 ) as usize ] . value ) == ( 102 ) ) )
+        assert!((( ( (*temporary!(__tmp_2, <p14_array_member_copied_elementwise_WithArray as CopyConstructible>::copy_constructor(&raw mut __tmp_2, LvalueRef::bind(& source )) ) ) . items [ ( 1 ) as usize ] . value ) == ( 102 ) ) ))
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_4)) == (8)));
 }

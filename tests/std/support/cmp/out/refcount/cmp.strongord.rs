@@ -13,9 +13,9 @@ pub fn test_0() {
     assert!(({ (l).clone() } == { (libcc2rs::strong_ordering_less()) }));
     assert!(({ (e).clone() } == { (libcc2rs::strong_ordering_equal()) }));
     assert!(({ (g).clone() } == { (libcc2rs::strong_ordering_greater()) }));
-    assert!(libcc2rs::is_lt(({ (*l.upgrade().deref()) })));
-    assert!(libcc2rs::is_eq(({ (*e.upgrade().deref()) })));
-    assert!(libcc2rs::is_gt(({ (*g.upgrade().deref()) })));
+    assert!((libcc2rs::is_lt(({ (*l.upgrade().deref()) }))));
+    assert!((libcc2rs::is_eq(({ (*e.upgrade().deref()) }))));
+    assert!((libcc2rs::is_gt(({ (*g.upgrade().deref()) }))));
 }
 pub fn main() {
     __cpp2rust_init_globals();

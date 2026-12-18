@@ -72,39 +72,39 @@ fn main_0() -> i32 {
     let mut p1: Ptr<i32> = (x1.as_pointer());
     let mut p2: Ptr<i32> = (x2.as_pointer());
     let mut r1: i32 = (if LessThanComparable::is_less(
-        x1.as_pointer().clone().bind_lvalue_const(),
-        x2.as_pointer().clone().bind_lvalue_const(),
+        (x1.as_pointer()).clone().bind_lvalue_const(),
+        (x2.as_pointer()).clone().bind_lvalue_const(),
     ) {
-        x2.as_pointer()
+        (x2.as_pointer())
     } else {
-        x1.as_pointer()
+        (x1.as_pointer())
     }
     .read());
     let mut r2: i32 = (if LessThanComparable::is_less(
-        x4.as_pointer().clone().bind_lvalue_const(),
-        x3.as_pointer().clone().bind_lvalue_const(),
+        (x4.as_pointer()).clone().bind_lvalue_const(),
+        (x3.as_pointer()).clone().bind_lvalue_const(),
     ) {
-        x4.as_pointer()
+        (x4.as_pointer())
     } else {
-        x3.as_pointer()
+        (x3.as_pointer())
     }
     .read());
     let mut r3: i32 = (if LessThanComparable::is_less(
-        (p1).clone().clone().bind_lvalue_const(),
-        x2.as_pointer().clone().bind_lvalue_const(),
+        ((p1).clone()).clone().bind_lvalue_const(),
+        (x2.as_pointer()).clone().bind_lvalue_const(),
     ) {
-        x2.as_pointer()
+        (x2.as_pointer())
     } else {
-        (p1).clone()
+        ((p1).clone())
     }
     .read());
     let mut r4: i32 = (if LessThanComparable::is_less(
-        x3.as_pointer().clone().bind_lvalue_const(),
-        (p2).clone().clone().bind_lvalue_const(),
+        (x3.as_pointer()).clone().bind_lvalue_const(),
+        ((p2).clone()).clone().bind_lvalue_const(),
     ) {
-        x3.as_pointer()
+        (x3.as_pointer())
     } else {
-        (p2).clone()
+        ((p2).clone())
     }
     .read());
     let mut r5: i32 = {
@@ -116,12 +116,12 @@ fn main_0() -> i32 {
         ) {
             (__tmp_0, __tmp_2) => {
                 if LessThanComparable::is_less(
-                    (__tmp_0).clone().clone().bind_lvalue_const(),
-                    (__tmp_2).clone().clone().bind_lvalue_const(),
+                    ((__tmp_0).clone()).clone().bind_lvalue_const(),
+                    ((__tmp_2).clone()).clone().bind_lvalue_const(),
                 ) {
-                    (__tmp_2).clone()
+                    ((__tmp_2).clone())
                 } else {
-                    (__tmp_0).clone()
+                    ((__tmp_0).clone())
                 }
             }
         }
@@ -171,38 +171,38 @@ fn main_0() -> i32 {
     });
     assert!(({ ({ (*max.borrow()).clone() } == { values.decay().offset((1) as isize) }) }));
     assert!(
-        ((match (({ pick_3(0,) }), ({ pick_3(1,) }),) {
+        (((match (({ pick_3(0,) }), ({ pick_3(1,) }),) {
             (__tmp_6, __tmp_7) => {
                 if LessThanComparable::is_less(
-                    (__tmp_6).clone().clone().bind_lvalue_const(),
-                    (__tmp_7).clone().clone().bind_lvalue_const(),
+                    ((__tmp_6).clone()).clone().bind_lvalue_const(),
+                    ((__tmp_7).clone()).clone().bind_lvalue_const(),
                 ) {
-                    (__tmp_7).clone()
+                    ((__tmp_7).clone())
                 } else {
-                    (__tmp_6).clone()
+                    ((__tmp_6).clone())
                 }
             }
         }
         .read())
             == 2)
-            && (calls_0.with(|rc| *rc.borrow()) == 2)
+            && (calls_0.with(|rc| *rc.borrow()) == 2))
     );
     assert!(
-        ((match (({ pick_3(1,) }), ({ pick_3(0,) }),) {
+        (((match (({ pick_3(1,) }), ({ pick_3(0,) }),) {
             (__tmp_8, __tmp_9) => {
                 if LessThanComparable::is_less(
-                    (__tmp_9).clone().clone().bind_lvalue_const(),
-                    (__tmp_8).clone().clone().bind_lvalue_const(),
+                    ((__tmp_9).clone()).clone().bind_lvalue_const(),
+                    ((__tmp_8).clone()).clone().bind_lvalue_const(),
                 ) {
-                    (__tmp_9).clone()
+                    ((__tmp_9).clone())
                 } else {
-                    (__tmp_8).clone()
+                    ((__tmp_8).clone())
                 }
             }
         }
         .read())
             == 1)
-            && (calls_0.with(|rc| *rc.borrow()) == 4)
+            && (calls_0.with(|rc| *rc.borrow()) == 4))
     );
     calls_0.with(|rc| *rc.borrow_mut() = 0);
     {
@@ -211,18 +211,18 @@ fn main_0() -> i32 {
         temporary!(__tmp_15: Value<Bag > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_17: Value<Bag > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (match (
+            ((match (
                 temporary!(__tmp_11, ({ make_5(__tmp_11.as_pointer(), 1,) })),
                 temporary!(__tmp_13, ({ make_5(__tmp_13.as_pointer(), 2,) })),
             ) {
                 (__tmp_10, __tmp_12) => {
                     if LessThanComparable::is_less(
-                        (__tmp_10).clone().clone().bind_lvalue_const(),
-                        (__tmp_12).clone().clone().bind_lvalue_const(),
+                        ((__tmp_10).clone()).clone().bind_lvalue_const(),
+                        ((__tmp_12).clone()).clone().bind_lvalue_const(),
                     ) {
-                        (__tmp_12).clone()
+                        ((__tmp_12).clone())
                     } else {
-                        (__tmp_10).clone()
+                        ((__tmp_10).clone())
                     }
                 }
             }
@@ -234,17 +234,17 @@ fn main_0() -> i32 {
                 ) {
                     (__tmp_14, __tmp_16) => {
                         if LessThanComparable::is_less(
-                            (__tmp_16).clone().clone().bind_lvalue_const(),
-                            (__tmp_14).clone().clone().bind_lvalue_const(),
+                            ((__tmp_16).clone()).clone().bind_lvalue_const(),
+                            ((__tmp_14).clone()).clone().bind_lvalue_const(),
                         ) {
-                            (__tmp_16).clone()
+                            ((__tmp_16).clone())
                         } else {
-                            (__tmp_14).clone()
+                            ((__tmp_14).clone())
                         }
                     }
                 }
                 .with(|__s| __s.n)
-                    == 1)
+                    == 1))
         )
     };
     assert!((calls_0.with(|rc| *rc.borrow()) == 0));
@@ -264,12 +264,12 @@ fn main_0() -> i32 {
                         {
                             (__tmp_18,) => {
                                 if LessThanComparable::is_less(
-                                    __tmp_20.as_pointer().clone().bind_lvalue_const(),
-                                    (__tmp_18).clone().clone().bind_lvalue_const(),
+                                    (__tmp_20.as_pointer()).clone().bind_lvalue_const(),
+                                    ((__tmp_18).clone()).clone().bind_lvalue_const(),
                                 ) {
-                                    (__tmp_18).clone()
+                                    ((__tmp_18).clone())
                                 } else {
-                                    __tmp_20.as_pointer()
+                                    (__tmp_20.as_pointer())
                                 }
                             }
                         }
@@ -280,7 +280,7 @@ fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    assert!((largest == 6_usize) && (calls_0.with(|rc| *rc.borrow()) == 3));
+    assert!(((largest == 6_usize) && (calls_0.with(|rc| *rc.borrow()) == 3)));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

@@ -31,7 +31,7 @@ pub struct Holder {
 impl Holder {
     pub fn set(this: LvalueRef<Self>, mut p: Ptr<Data>) {
         let this = this.as_pointer();
-        field_ptr!(this, data).write(p.to_owned_opt());
+        (field_ptr!(this, data)).write((p).to_owned_opt());
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, data).write(None);
@@ -57,37 +57,39 @@ fn main_0() -> i32 {
     object!(h, Holder::constructor_1());
     (*h.borrow_mut()).n = 1;
     let mut hp: Ptr<Holder> = (h.as_pointer());
-    field_ptr!(hp, data).write(Ptr::alloc(Data { v: 3 }).to_owned_opt());
+    (field_ptr!(hp, data)).write((Ptr::alloc(Data { v: 3 })).to_owned_opt());
     assert!(
-        ({ (*h.borrow()).data.clone() }
+        (({ (*h.borrow()).data.clone() })
             .as_pointer()
             .with(|__s| __s.v)
             == 3)
     );
     ({ Holder::set(LvalueRef::bind(h.as_pointer()), Ptr::alloc(Data { v: 4 })) });
     assert!(
-        (hp.with(|__s| __s.data.clone())
+        ((hp.with(|__s| __s.data.clone()))
             .as_pointer()
             .with(|__s| __s.v)
             == 4)
     );
     {
         let __rhs = hp.with(|__s| __s.n);
-        field!(hp.with(|__s| __s.data.clone()).as_pointer(), v).with_mut(|__v| *__v = *__v + __rhs)
+        field!((hp.with(|__s| __s.data.clone())).as_pointer(), v)
+            .with_mut(|__v| *__v = *__v + __rhs)
     };
     assert!(
-        ({ (*h.borrow()).data.clone() }
+        (({ (*h.borrow()).data.clone() })
             .as_pointer()
             .with(|__s| __s.v)
             == 5)
     );
-    field_ptr!(({ pick_holder_1((hp).clone(),) }), data).write(({ make_data_2(6) }).to_owned_opt());
+    (field_ptr!(({ pick_holder_1((hp).clone(),) }), data))
+        .write(({ make_data_2(6) }).to_owned_opt());
     assert!(
-        (trace_0.with(|rc| *rc.borrow()) == 12)
-            && ({ (*h.borrow()).data.clone() }
+        ((trace_0.with(|rc| *rc.borrow()) == 12)
+            && (({ (*h.borrow()).data.clone() })
                 .as_pointer()
                 .with(|__s| __s.v)
-                == 6)
+                == 6))
     );
     return 0;
 }

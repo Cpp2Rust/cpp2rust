@@ -123,7 +123,7 @@ unsafe fn main_0() -> i32 {
             }
         });
     assert!((fresh.call(3, 1,) as bool));
-    assert!(!(fresh.call(1, 3,)));
+    assert!((!(fresh.call(1, 3,))));
     let mut assigned: FnPtr<fn(i32, i32) -> bool> =
         FnPtr::<fn(i32, i32) -> bool>::new(|mut a: i32, mut b: i32| -> bool {
             unsafe {

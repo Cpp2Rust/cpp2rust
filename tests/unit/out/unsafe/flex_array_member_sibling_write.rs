@@ -34,32 +34,32 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut s: *mut S = (c_calloc(
-        1_usize,
-        (::std::mem::size_of::<S>() as usize).wrapping_add(8_usize),
+        (1_usize),
+        ((::std::mem::size_of::<S>() as usize).wrapping_add(8_usize)),
     ) as *mut S);
     assert!((!((s).is_null())));
     {
         let mut __tmp_0 = { ((*s).name.as_mut_ptr() as *mut ::libc::c_void) };
-        if 8_usize != 0 {
+        if (8_usize) != 0 {
             ::std::ptr::copy_nonoverlapping(
                 (c"abcdefg".as_ptr().cast_mut() as *const ::libc::c_void),
-                __tmp_0,
-                8_usize,
+                (__tmp_0),
+                (8_usize),
             )
         }
-        __tmp_0
+        (__tmp_0)
     };
     (*s).n = 5;
     assert!((((*s).n) == (5)));
     assert!(
         ((libc::strcmp(
-            ((*s).name.as_mut_ptr()).cast_const(),
-            (c"abcdefg".as_ptr().cast_mut()).cast_const()
+            (((*s).name.as_mut_ptr()).cast_const()),
+            ((c"abcdefg".as_ptr().cast_mut()).cast_const())
         )) == (0))
     );
     c_free((s as *mut ::libc::c_void));
     let mut t: *mut T = (c_malloc(
-        (::std::mem::size_of::<T>() as usize).wrapping_add((::std::mem::size_of::<E>() as usize)),
+        ((::std::mem::size_of::<T>() as usize).wrapping_add((::std::mem::size_of::<E>() as usize))),
     ) as *mut T);
     assert!((!((t).is_null())));
     (*t).n = 2;

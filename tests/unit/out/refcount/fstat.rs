@@ -17,7 +17,7 @@ fn main_0() -> i32 {
             Some(__m) => nix::sys::stat::Mode::from_bits_truncate(i32::get(__m) as ::libc::mode_t),
             None => nix::sys::stat::Mode::empty(),
         };
-        match path.with_c_bytes(|__path| {
+        match (path).with_c_bytes(|__path| {
             nix::fcntl::open(
                 __path,
                 nix::fcntl::OFlag::from_bits_retain(
@@ -35,11 +35,10 @@ fn main_0() -> i32 {
     };
     assert!((fd >= 0));
     assert!(
-        (match FdRegistry::with_fd(fd, |__fd| {
-            (Ptr::<i8>::from_string_literal(b"hello"))
-                .to_any()
+        (match FdRegistry::with_fd((fd), |__fd| {
+            ((Ptr::<i8>::from_string_literal(b"hello")).to_any())
                 .reinterpret_cast::<u8>()
-                .with_slice(5_usize, |__buf| nix::unistd::write(__fd, __buf))
+                .with_slice((5_usize), |__buf| nix::unistd::write(__fd, __buf))
         }) {
             Ok(__n) => __n as isize,
             Err(__e) => {
@@ -52,9 +51,9 @@ fn main_0() -> i32 {
     assert!(
         ({
             let mut __tmp_0 = { (st.as_pointer()) };
-            match FdRegistry::with_fd(fd, |__fd| nix::sys::stat::fstat(__fd)) {
+            match FdRegistry::with_fd((fd), |__fd| nix::sys::stat::fstat(__fd)) {
                 Ok(__s) => {
-                    __tmp_0.with_mut(|__st| *__st = Stat::from_libc(&__s));
+                    (__tmp_0).with_mut(|__st| *__st = Stat::from_libc(&__s));
                     0
                 }
                 Err(__e) => {
@@ -65,9 +64,9 @@ fn main_0() -> i32 {
         } == 0)
     );
     assert!(({ (*st.borrow()).st_size } == (5 as ::libc::off_t)));
-    assert!((FdRegistry::close(fd) == 0));
+    assert!((FdRegistry::close((fd)) == 0));
     assert!(
-        (match path.with_c_bytes(|__path| nix::unistd::unlink(__path)) {
+        (match (path).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
             Ok(()) => 0,
             Err(__e) => {
                 libcc2rs::cpp2rust_errno().write(__e as i32);

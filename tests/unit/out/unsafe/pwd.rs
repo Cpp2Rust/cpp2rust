@@ -8,10 +8,10 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn test_getpwuid_0() {
-    let mut pw: *mut ::libc::passwd = libc::getpwuid(libc::geteuid());
+    let mut pw: *mut ::libc::passwd = libc::getpwuid((libc::geteuid()));
     assert!((!((pw).is_null())));
     assert!((((*pw).pw_uid) == (libc::geteuid())));
-    assert!(((libc::strlen(((*pw).pw_name).cast_const())) > (0_usize)));
+    assert!(((libc::strlen((((*pw).pw_name).cast_const()))) > (0_usize)));
     assert!((!(((*pw).pw_dir).is_null())));
     libc::printf(
         (c"%s\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
@@ -30,19 +30,19 @@ pub unsafe fn test_getpwuid_r_2() {
     let mut result: *mut ::libc::passwd = std::ptr::null_mut();
     assert!(
         ((libc::getpwuid_r(
-            libc::geteuid(),
+            (libc::geteuid()),
             (&mut pw as *mut ::libc::passwd),
-            buf.as_mut_ptr(),
-            ::std::mem::size_of::<[libc::c_char; 4096]>(),
+            (buf.as_mut_ptr()),
+            (::std::mem::size_of::<[libc::c_char; 4096]>()),
             (&mut result as *mut *mut ::libc::passwd)
         )) == (0))
     );
     assert!(((result) == (&mut pw as *mut ::libc::passwd)));
     assert!(((pw.pw_uid) == (libc::geteuid())));
-    assert!(((libc::strlen((pw.pw_name).cast_const())) > (0_usize)));
-    let mut pw2: *mut ::libc::passwd = libc::getpwuid(libc::geteuid());
+    assert!(((libc::strlen(((pw.pw_name).cast_const()))) > (0_usize)));
+    let mut pw2: *mut ::libc::passwd = libc::getpwuid((libc::geteuid()));
     assert!((!((pw2).is_null())));
-    assert!(((libc::strcmp((pw.pw_name).cast_const(), ((*pw2).pw_name).cast_const())) == (0)));
+    assert!(((libc::strcmp(((pw.pw_name).cast_const()), (((*pw2).pw_name).cast_const()))) == (0)));
     libc::printf(
         (c"%s\n".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
         (pw.pw_name),
@@ -54,10 +54,10 @@ pub unsafe fn test_getpwuid_r_erange_3() {
     let mut result: *mut ::libc::passwd = std::ptr::null_mut();
     assert!(
         ((libc::getpwuid_r(
-            libc::geteuid(),
+            (libc::geteuid()),
             (&mut pw as *mut ::libc::passwd),
-            tiny.as_mut_ptr(),
-            ::std::mem::size_of::<[libc::c_char; 1]>(),
+            (tiny.as_mut_ptr()),
+            (::std::mem::size_of::<[libc::c_char; 1]>()),
             (&mut result as *mut *mut ::libc::passwd)
         )) == (libc::ERANGE))
     );

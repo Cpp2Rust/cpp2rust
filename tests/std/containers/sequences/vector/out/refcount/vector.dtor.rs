@@ -48,7 +48,7 @@ pub fn test_1() {
     {
         object!(v, (CxxVector<Counted>), |v| Constructor::constructor(
             (v.clone()),
-            (3_usize,)
+            ((3_usize),)
         ));
         assert!((destroyed_0.with(|rc| *rc.borrow()) == 0));
     }
@@ -57,7 +57,7 @@ pub fn test_1() {
 pub fn test_2() {
     {
         object!(h, (Holder), |h| {
-            Constructor::constructor((field_ptr!(h.clone(), items)), (2_usize,));
+            Constructor::constructor((field_ptr!(h.clone(), items)), ((2_usize),));
         });
         destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     }
@@ -67,13 +67,13 @@ pub fn test_3() {
     destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     let mut p: Ptr<CxxVector<Counted>> = {
         let __p = Ptr::alloc(<CxxVector<Counted>>::zero_init());
-        Constructor::constructor((__p.clone()), (4_usize,));
+        Constructor::constructor((__p.clone()), ((4_usize),));
         __p
     };
     assert!((destroyed_0.with(|rc| *rc.borrow()) == 0));
     Destructible::destroy(((p).clone()).bind_lvalue());
     assert!((destroyed_0.with(|rc| *rc.borrow()) == 4));
-    libcc2rs::c_free((p).to_any());
+    libcc2rs::c_free(((p).to_any()));
 }
 pub fn main() {
     __cpp2rust_init_globals();

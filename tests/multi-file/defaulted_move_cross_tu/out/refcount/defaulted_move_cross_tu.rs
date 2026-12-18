@@ -75,7 +75,7 @@ fn main_0() -> i32 {
         Constructor::constructor(
             (field_ptr!(t.clone(), v)),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                (Rc::new(RefCell::new(Box::<[_]>::from([1, 2])))).decay(),
+                ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2])))).decay()),
                 2,
             ))))
             .as_pointer())
@@ -93,19 +93,15 @@ pub fn shuffle_1(mut x: i32) -> i32 {
         b.clone(),
         RvalueRef::bind(a.as_pointer())
     ));
-    assert!(CxxVector::empty(
-        (field_ptr!(a.as_pointer(), v)).bind_lvalue_const()
-    ));
+    assert!((CxxVector::empty((field_ptr!(a.as_pointer(), v)).bind_lvalue_const())));
     object!(c, S::constructor_1(1));
     assign!(c = RvalueRef(b));
-    assert!(CxxVector::empty(
-        (field_ptr!(b.as_pointer(), v)).bind_lvalue_const()
-    ));
+    assert!((CxxVector::empty((field_ptr!(b.as_pointer(), v)).bind_lvalue_const())));
     object!(t, (T), |t| {
         Constructor::constructor(
             (field_ptr!(t.clone(), v)),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                (Rc::new(RefCell::new(Box::<[_]>::from([1])))).decay(),
+                ((Rc::new(RefCell::new(Box::<[_]>::from([1])))).decay()),
                 1,
             ))))
             .as_pointer())
@@ -119,9 +115,9 @@ pub fn shuffle_1(mut x: i32) -> i32 {
     object!(w, T::constructor_1());
     assign!(w = RvalueRef(u));
     assert!(
-        ((({ T::size(LvalueRef::bind(t.as_pointer()),) }) == 0)
+        (((({ T::size(LvalueRef::bind(t.as_pointer()),) }) == 0)
             && (({ T::size(LvalueRef::bind(u.as_pointer()),) }) == 0))
-            && (({ T::size(LvalueRef::bind(w.as_pointer()),) }) == 1)
+            && (({ T::size(LvalueRef::bind(w.as_pointer()),) }) == 1))
     );
     return ({ sum_0(c.as_pointer()) });
 }

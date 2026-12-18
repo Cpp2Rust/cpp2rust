@@ -45,21 +45,21 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut t: S = S { v: 1 };
     let mut f: S = S { v: 0 };
-    assert!(S::operator_not(LvalueRef::bind(&raw const f),));
-    assert!(!(S::operator_not(LvalueRef::bind(&raw const t),)));
+    assert!((S::operator_not(LvalueRef::bind(&raw const f),)));
+    assert!((!(S::operator_not(LvalueRef::bind(&raw const t),))));
     assert!(
         ({
             let _o: *const S = &t;
             S::operator_and(LvalueRef::bind(&raw const t), _o)
         })
     );
-    assert!(!(S::operator_and(LvalueRef::bind(&raw const t), &f,)));
-    assert!(S::operator_or(LvalueRef::bind(&raw const t), &f,));
+    assert!((!(S::operator_and(LvalueRef::bind(&raw const t), &f,))));
+    assert!((S::operator_or(LvalueRef::bind(&raw const t), &f,)));
     assert!(
-        !({
+        (!({
             let _o: *const S = &f;
             S::operator_or(LvalueRef::bind(&raw const f), _o)
-        })
+        }))
     );
     return 0;
 }

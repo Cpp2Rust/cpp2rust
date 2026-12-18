@@ -64,7 +64,7 @@ unsafe fn main_0() -> i32 {
     let mut fbig: f32 = f32::INFINITY;
     assert!(((fbig) > (3.4028235e+38_f32)));
     assert!(((((((xwc) + (xc8 as i32)) + (xc16 as i32)) as u32).wrapping_add(xc32)) == (266_u32)));
-    assert!((std::ptr::null_mut::<::libc::c_void>()).is_null());
+    assert!(((std::ptr::null_mut::<::libc::c_void>()).is_null()));
     let mut ip: *mut i32 = std::ptr::null_mut();
     assert!(
         ((::std::mem::size_of::<*mut i32>()) == (::std::mem::size_of::<*mut ::libc::c_void>()))

@@ -33,7 +33,7 @@ unsafe fn main_0() -> i32 {
     let mut fn1: Option<unsafe fn(*mut ::libc::c_void, usize, usize, *mut ::libc::FILE) -> usize> =
         Some(c_fread);
     assert!(((fn1) == (Some(c_fread))));
-    assert!(!((fn1).is_none()));
+    assert!((!((fn1).is_none())));
     let mut fn2: Option<unsafe fn(*mut libc::c_char, usize, usize, *mut ::libc::c_void) -> usize> =
         std::mem::transmute::<
             Option<unsafe fn(*mut ::libc::c_void, usize, usize, *mut ::libc::FILE) -> usize>,
@@ -58,22 +58,22 @@ unsafe fn main_0() -> i32 {
     let mut __do_while = true;
     'loop_: while __do_while || (false) {
         __do_while = false;
-        let mut stream: *mut ::libc::FILE = libc::fopen(c"/dev/zero".as_ptr(), c"rb".as_ptr());
-        assert!(!((stream).is_null()));
+        let mut stream: *mut ::libc::FILE = libc::fopen((c"/dev/zero".as_ptr()), (c"rb".as_ptr()));
+        assert!((!((stream).is_null())));
         let mut buf: [libc::c_char; 16] = [(0 as libc::c_char); 16];
         {
             let mut __tmp_0 = { (buf.as_mut_ptr() as *mut ::libc::c_void) };
-            let byte_0 = __tmp_0 as *mut u8;
-            for offset in 0..::std::mem::size_of::<[libc::c_char; 16]>() {
+            let byte_0 = (__tmp_0) as *mut u8;
+            for offset in 0..(::std::mem::size_of::<[libc::c_char; 16]>()) {
                 *byte_0.offset(offset as isize) = (('X' as libc::c_char) as i32) as u8;
             }
-            __tmp_0
+            (__tmp_0)
         };
         let mut n: usize = c_fread(
             (buf.as_mut_ptr() as *mut ::libc::c_void),
-            1_usize,
-            10_usize,
-            stream,
+            (1_usize),
+            (10_usize),
+            (stream),
         );
         assert!(((n) == (10_usize)));
         {
@@ -94,21 +94,21 @@ unsafe fn main_0() -> i32 {
                 i.prefix_inc();
             }
         }
-        libc::fclose(stream);
+        libc::fclose((stream));
     }
     let mut __do_while = true;
     'loop_: while __do_while || (false) {
         __do_while = false;
-        let mut stream: *mut ::libc::FILE = libc::fopen(c"/dev/zero".as_ptr(), c"rb".as_ptr());
-        assert!(!((stream).is_null()));
+        let mut stream: *mut ::libc::FILE = libc::fopen((c"/dev/zero".as_ptr()), (c"rb".as_ptr()));
+        assert!((!((stream).is_null())));
         let mut buf: [libc::c_char; 16] = [(0 as libc::c_char); 16];
         {
             let mut __tmp_1 = { (buf.as_mut_ptr() as *mut ::libc::c_void) };
-            let byte_0 = __tmp_1 as *mut u8;
-            for offset in 0..::std::mem::size_of::<[libc::c_char; 16]>() {
+            let byte_0 = (__tmp_1) as *mut u8;
+            for offset in 0..(::std::mem::size_of::<[libc::c_char; 16]>()) {
                 *byte_0.offset(offset as isize) = (('X' as libc::c_char) as i32) as u8;
             }
-            __tmp_1
+            (__tmp_1)
         };
         let mut n: usize = (fn1).unwrap()(
             (buf.as_mut_ptr() as *mut ::libc::c_void),
@@ -135,13 +135,13 @@ unsafe fn main_0() -> i32 {
                 i.prefix_inc();
             }
         }
-        libc::fclose(stream);
+        libc::fclose((stream));
     }
     let mut gn1: Option<
         unsafe fn(*const ::libc::c_void, usize, usize, *mut ::libc::FILE) -> usize,
     > = Some(c_fwrite);
     assert!(((gn1) == (Some(c_fwrite))));
-    assert!(!((gn1).is_none()));
+    assert!((!((gn1).is_none())));
     let mut gn2: Option<
         unsafe fn(*const libc::c_char, usize, usize, *mut ::libc::c_void) -> usize,
     > = std::mem::transmute::<
@@ -166,39 +166,39 @@ unsafe fn main_0() -> i32 {
     let mut __do_while = true;
     'loop_: while __do_while || (false) {
         __do_while = false;
-        let mut stream: *mut ::libc::FILE = libc::fopen(c"/dev/null".as_ptr(), c"wb".as_ptr());
-        assert!(!((stream).is_null()));
+        let mut stream: *mut ::libc::FILE = libc::fopen((c"/dev/null".as_ptr()), (c"wb".as_ptr()));
+        assert!((!((stream).is_null())));
         let mut buf: [libc::c_char; 10] = [(0 as libc::c_char); 10];
         {
             let mut __tmp_2 = { (buf.as_mut_ptr() as *mut ::libc::c_void) };
-            let byte_0 = __tmp_2 as *mut u8;
-            for offset in 0..::std::mem::size_of::<[libc::c_char; 10]>() {
+            let byte_0 = (__tmp_2) as *mut u8;
+            for offset in 0..(::std::mem::size_of::<[libc::c_char; 10]>()) {
                 *byte_0.offset(offset as isize) = (('Y' as libc::c_char) as i32) as u8;
             }
-            __tmp_2
+            (__tmp_2)
         };
         let mut n: usize = c_fwrite(
             (buf.as_mut_ptr() as *const ::libc::c_void),
-            1_usize,
-            10_usize,
-            stream,
+            (1_usize),
+            (10_usize),
+            (stream),
         );
         assert!(((n) == (10_usize)));
-        libc::fclose(stream);
+        libc::fclose((stream));
     }
     let mut __do_while = true;
     'loop_: while __do_while || (false) {
         __do_while = false;
-        let mut stream: *mut ::libc::FILE = libc::fopen(c"/dev/null".as_ptr(), c"wb".as_ptr());
-        assert!(!((stream).is_null()));
+        let mut stream: *mut ::libc::FILE = libc::fopen((c"/dev/null".as_ptr()), (c"wb".as_ptr()));
+        assert!((!((stream).is_null())));
         let mut buf: [libc::c_char; 10] = [(0 as libc::c_char); 10];
         {
             let mut __tmp_3 = { (buf.as_mut_ptr() as *mut ::libc::c_void) };
-            let byte_0 = __tmp_3 as *mut u8;
-            for offset in 0..::std::mem::size_of::<[libc::c_char; 10]>() {
+            let byte_0 = (__tmp_3) as *mut u8;
+            for offset in 0..(::std::mem::size_of::<[libc::c_char; 10]>()) {
                 *byte_0.offset(offset as isize) = (('Y' as libc::c_char) as i32) as u8;
             }
-            __tmp_3
+            (__tmp_3)
         };
         let mut n: usize = (gn1).unwrap()(
             (buf.as_mut_ptr() as *const ::libc::c_void),
@@ -207,7 +207,7 @@ unsafe fn main_0() -> i32 {
             stream,
         );
         assert!(((n) == (10_usize)));
-        libc::fclose(stream);
+        libc::fclose((stream));
     }
     return 0;
 }

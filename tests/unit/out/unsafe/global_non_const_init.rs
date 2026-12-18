@@ -58,8 +58,11 @@ pub static mut str_9: std::cell::LazyCell<Vec<libc::c_char>> =
     std::cell::LazyCell::new(|| unsafe {
         {
             let __static: Vec<libc::c_char> = std::slice::from_raw_parts(
-                c"abc".as_ptr(),
-                (0..).take_while(|&i| *c"abc".as_ptr().add(i) != 0).count() + 1,
+                (c"abc".as_ptr()),
+                (0..)
+                    .take_while(|&i| *(c"abc".as_ptr()).add(i) != 0)
+                    .count()
+                    + 1,
             )
             .to_vec();
             libcc2rs::register_static_destructor(|| {
@@ -140,13 +143,16 @@ unsafe fn main_0() -> i32 {
     assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut default_ctor_7)).v) == (2)));
     assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut arg_ctor_8)).v) == (7)));
     assert!(
-        (*std::cell::LazyCell::force_mut(&mut *&raw mut str_9)) == {
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut str_9)) == {
             std::slice::from_raw_parts(
-                c"abc".as_ptr(),
-                (0..).take_while(|&i| *c"abc".as_ptr().add(i) != 0).count() + 1,
+                (c"abc".as_ptr()),
+                (0..)
+                    .take_while(|&i| *(c"abc".as_ptr()).add(i) != 0)
+                    .count()
+                    + 1,
             )
             .to_vec()
-        }
+        })
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut member_10)) == (3)));
     assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut inline_member_11)).v) == (5)));

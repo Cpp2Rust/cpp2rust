@@ -117,7 +117,7 @@ fn main_0() -> i32 {
     });
     ();
     ({ unused_noncopyable_param_5(g.as_pointer()) });
-    assert!((({ (*g.borrow()).value.clone() }.as_pointer().read()) == 9));
+    assert!(((({ (*g.borrow()).value.clone() }).as_pointer().read()) == 9));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

@@ -117,10 +117,12 @@ fn main_0() -> i32 {
     t.coords[(0) as usize] = 0;
     t.points[(0) as usize].x = 0;
     assert!(
-        ((array_elem!(s.as_pointer(), coords, 0).read()) == 10)
-            && (array_elem!(s.as_pointer(), points, 0).with(|__s| __s.x) == 1)
+        (((array_elem!(s.as_pointer(), coords, 0).read()) == 10)
+            && (array_elem!(s.as_pointer(), points, 0).with(|__s| __s.x) == 1))
     );
-    assert!(((t.coords[(1) as usize] == 21) && (t.points[(2) as usize].y == 60)) && (t.tail == 99));
+    assert!(
+        (((t.coords[(1) as usize] == 21) && (t.points[(2) as usize].y == 60)) && (t.tail == 99))
+    );
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

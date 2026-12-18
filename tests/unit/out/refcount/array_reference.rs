@@ -186,19 +186,19 @@ fn main_0() -> i32 {
     );
     let key: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([0, 4, 5, 6])));
     assert!(
-        ((key.decay().offset(1)).to_any().memcmp(
-            &(kTable_14.with(|v| v.decay()).offset(1).decay()).to_any(),
-            ::std::mem::size_of::<[i32; 3]>()
+        (((key.decay().offset(1)).to_any()).memcmp(
+            &((kTable_14.with(|v| v.decay()).offset(1).decay()).to_any()),
+            (::std::mem::size_of::<[i32; 3]>())
         ) == 0)
     );
     assert!(
-        ((key.decay().offset(1)).to_any().memcmp(
-            &(kTable_14.with(|v| v.decay()).offset(0).decay()).to_any(),
-            ::std::mem::size_of::<[i32; 3]>()
+        (((key.decay().offset(1)).to_any()).memcmp(
+            &((kTable_14.with(|v| v.decay()).offset(0).decay()).to_any()),
+            (::std::mem::size_of::<[i32; 3]>())
         ) != 0)
     );
     assert!(
-        (({
+        ((({
             let __idx0 = (1) as usize;
             let __idx1 = (2) as usize;
             kTable_14.with(|rc| rc.borrow()[__idx0][__idx1])
@@ -207,7 +207,7 @@ fn main_0() -> i32 {
                 let __idx0 = (0) as usize;
                 let __idx1 = (1) as usize;
                 kTable_14.with(|rc| rc.borrow()[__idx0][__idx1])
-            }) == 2)
+            }) == 2))
     );
     return 0;
 }

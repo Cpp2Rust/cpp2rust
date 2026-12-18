@@ -23,7 +23,7 @@ unsafe fn main_0() -> i32 {
             (&mut v).bind_lvalue(),
             (temporary!(
                 __tmp_0,
-                Constructor::constructor((&raw mut __tmp_0), (10_usize,))
+                Constructor::constructor((&raw mut __tmp_0), ((10_usize),))
             ))
             .bind_rvalue(),
         )

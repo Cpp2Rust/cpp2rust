@@ -51,11 +51,11 @@ fn main_0() -> i32 {
         'loop_: while (i < 4) {
             'for_body: {
                 assert!(
-                    ({
+                    (({
                         let __idx0 = (i) as usize;
                         arr_of_ptr_3.with(|rc| rc.borrow()[__idx0].clone())
                     })
-                    .is_null()
+                    .is_null())
                 );
             }
             i.prefix_inc();
@@ -67,11 +67,11 @@ fn main_0() -> i32 {
         'loop_: while (i < 3) {
             'for_body: {
                 assert!(
-                    ({
+                    (({
                         let __idx0 = (i) as usize;
                         const_arr_of_ptr_5.with(|rc| rc.borrow()[__idx0].clone())
                     })
-                    .is_null()
+                    .is_null())
                 );
             }
             i.prefix_inc();
