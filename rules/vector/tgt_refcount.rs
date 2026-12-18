@@ -417,8 +417,8 @@ fn f116<
     ret.write(CxxVector::insert_list(a0, a1, a2))
 }
 
-fn f117(a0: LvalueRef<Const<Ptr<bool>>>) -> Ptr<bool> {
-    a0.as_pointer().read()
+fn f117(a0: Ptr<bool>) -> Ptr<bool> {
+    a0
 }
 
 fn f118<T1: 'static>(ret: Ptr<Ptr<bool>>, a0: LvalueRef<CxxVector<bool, T1>>, a1: usize) {

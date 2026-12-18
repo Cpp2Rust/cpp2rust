@@ -45,6 +45,15 @@ impl<T: ?Sized> crate::DestructibleUnsafe for Option<Box<T>> {
     unsafe fn destroy(_this: LvalueRefUnsafe<Self>) {}
 }
 
+impl<T> Constructor<()> for Option<Value<T>>
+where
+    Self: ByteRepr,
+{
+    fn constructor(this: Ptr<Self>, _: ()) {
+        this.write(None);
+    }
+}
+
 impl<T> Constructor<(RvalueRef<Self>,)> for Option<Value<T>>
 where
     Self: ByteRepr,
@@ -63,6 +72,12 @@ where
         let value = src.as_pointer().with_mut(Option::take);
         this.as_pointer().with_mut(|dst| *dst = value);
         this.as_pointer()
+    }
+}
+
+impl<T: ?Sized> ConstructorUnsafe<()> for Option<Box<T>> {
+    unsafe fn constructor(this: *mut Self, _: ()) {
+        unsafe { this.write(None) }
     }
 }
 

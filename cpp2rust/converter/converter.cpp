@@ -7329,6 +7329,9 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
   if (borrows_ && tgt_ir->return_type.is_pointer() &&
       llvm::none_of(all_args,
                     [&](clang::Expr *arg) { return CreatesTemporary(arg); })) {
+    if (IsPassThroughRule(expr)) {
+      result = MakeFresh(std::move(result));
+    }
     result = std::format("({{ {} }})", result);
     borrows_ = false;
   }
