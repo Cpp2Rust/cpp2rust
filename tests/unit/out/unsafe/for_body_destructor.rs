@@ -18,12 +18,14 @@ pub struct Guard {
     pub digit: i32,
 }
 impl Guard {
-    pub unsafe fn to_bool(this: *const Self) -> bool {
+    pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
+        let this = (this.as_ptr() as *const Guard);
         return (((*this).digit) != (0));
     }
 }
 impl Destructible for Guard {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut Guard);
         libc::printf(c"%d ".as_ptr() as *const libc::c_char, ((*this).digit));
     }
 }
@@ -45,11 +47,11 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 let mut first: Guard = Guard { digit: 1 };
                 let _dtor_first = std::mem::DropGuard::new(&raw mut first, |__p| unsafe {
-                    Destructible::destroy(__p)
+                    Destructible::destroy(BindTo::bind_lvalue(__p))
                 });
                 let mut second: Guard = Guard { digit: 2 };
                 let _dtor_second = std::mem::DropGuard::new(&raw mut second, |__p| unsafe {
-                    Destructible::destroy(__p)
+                    Destructible::destroy(BindTo::bind_lvalue(__p))
                 });
                 if ((i) == (0)) {
                     break 'for_body;
@@ -65,7 +67,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 let mut g: Guard = Guard { digit: 3 };
                 let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe {
-                    Destructible::destroy(__p)
+                    Destructible::destroy(BindTo::bind_lvalue(__p))
                 });
                 break 'loop_;
             }
@@ -79,7 +81,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 let mut outer: Guard = Guard { digit: 4 };
                 let _dtor_outer = std::mem::DropGuard::new(&raw mut outer, |__p| unsafe {
-                    Destructible::destroy(__p)
+                    Destructible::destroy(BindTo::bind_lvalue(__p))
                 });
                 {
                     let mut j: i32 = 0;
@@ -88,7 +90,7 @@ unsafe fn main_0() -> i32 {
                             let mut inner: Guard = Guard { digit: 5 };
                             let _dtor_inner =
                                 std::mem::DropGuard::new(&raw mut inner, |__p| unsafe {
-                                    Destructible::destroy(__p)
+                                    Destructible::destroy(BindTo::bind_lvalue(__p))
                                 });
                             if ((j) == (0)) {
                                 break 'for_body;
@@ -110,13 +112,13 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 let mut outer: Guard = Guard { digit: 4 };
                 let _dtor_outer = std::mem::DropGuard::new(&raw mut outer, |__p| unsafe {
-                    Destructible::destroy(__p)
+                    Destructible::destroy(BindTo::bind_lvalue(__p))
                 });
                 let mut j: i32 = 0;
                 'loop_: while ((*j.prefix_inc()) < (3)) {
                     let mut inner: Guard = Guard { digit: 5 };
                     let _dtor_inner = std::mem::DropGuard::new(&raw mut inner, |__p| unsafe {
-                        Destructible::destroy(__p)
+                        Destructible::destroy(BindTo::bind_lvalue(__p))
                     });
                     if ((j) == (1)) {
                         continue 'loop_;
@@ -128,7 +130,7 @@ unsafe fn main_0() -> i32 {
                     __do_while = false;
                     let mut inner: Guard = Guard { digit: 6 };
                     let _dtor_inner = std::mem::DropGuard::new(&raw mut inner, |__p| unsafe {
-                        Destructible::destroy(__p)
+                        Destructible::destroy(BindTo::bind_lvalue(__p))
                     });
                     continue 'loop_;
                 }
@@ -143,7 +145,7 @@ unsafe fn main_0() -> i32 {
                         let mut value: i32 = (*__begin2);
                         let mut inner: Guard = Guard { digit: value };
                         let _dtor_inner = std::mem::DropGuard::new(&raw mut inner, |__p| unsafe {
-                            Destructible::destroy(__p)
+                            Destructible::destroy(BindTo::bind_lvalue(__p))
                         });
                         if ((value) == (1)) {
                             continue 'loop_;
@@ -162,15 +164,15 @@ unsafe fn main_0() -> i32 {
         'loop_: loop {
             let mut condition: Guard = Guard { digit: i };
             let _dtor_condition = std::mem::DropGuard::new(&raw mut condition, |__p| unsafe {
-                Destructible::destroy(__p)
+                Destructible::destroy(BindTo::bind_lvalue(__p))
             });
-            if !(Guard::to_bool(&raw const condition)) {
+            if !(Guard::to_bool(LvalueRef::bind(&raw const condition))) {
                 break;
             }
             'for_body: {
                 let mut body: Guard = Guard { digit: 4 };
                 let _dtor_body = std::mem::DropGuard::new(&raw mut body, |__p| unsafe {
-                    Destructible::destroy(__p)
+                    Destructible::destroy(BindTo::bind_lvalue(__p))
                 });
                 if ((i) == (2)) {
                     break 'for_body;
@@ -186,13 +188,14 @@ unsafe fn main_0() -> i32 {
     let mut i: i32 = 0;
     {
         let mut init: Guard = Guard { digit: 5 };
-        let _dtor_init =
-            std::mem::DropGuard::new(&raw mut init, |__p| unsafe { Destructible::destroy(__p) });
+        let _dtor_init = std::mem::DropGuard::new(&raw mut init, |__p| unsafe {
+            Destructible::destroy(BindTo::bind_lvalue(__p))
+        });
         'loop_: while ((i) < (2)) {
             'for_body: {
                 let mut body: Guard = Guard { digit: 6 };
                 let _dtor_body = std::mem::DropGuard::new(&raw mut body, |__p| unsafe {
-                    Destructible::destroy(__p)
+                    Destructible::destroy(BindTo::bind_lvalue(__p))
                 });
             }
             step_0(&mut i);
@@ -205,8 +208,9 @@ unsafe fn main_0() -> i32 {
             let mut g: Guard = Guard {
                 digit: (*j.prefix_inc()),
             };
-            let _dtor_g =
-                std::mem::DropGuard::new(&raw mut g, |__p| unsafe { Destructible::destroy(__p) });
+            let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe {
+                Destructible::destroy(BindTo::bind_lvalue(__p))
+            });
             continue 'loop_;
         }
     }

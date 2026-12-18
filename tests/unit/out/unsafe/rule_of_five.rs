@@ -70,12 +70,14 @@ impl Buffer {
     }
 }
 impl Destructible for Buffer {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut Buffer);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)).prefix_dec();
     }
 }
 impl CopyAssignable for Buffer {
-    unsafe fn copy_assign(this: *mut Self, o: LvalueRef<Const<Buffer>>) -> *mut Buffer {
+    unsafe fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Buffer>>) -> *mut Buffer {
+        let this = (this.as_ptr() as *mut Buffer);
         let o = (o.as_ptr() as *const Buffer);
         if (((this).cast_const()) == (o)) {
             return &mut (*this);
@@ -95,7 +97,8 @@ impl CopyAssignable for Buffer {
     }
 }
 impl MoveAssignable for Buffer {
-    unsafe fn move_assign(this: *mut Self, o: RvalueRef<Buffer>) -> *mut Buffer {
+    unsafe fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Buffer>) -> *mut Buffer {
+        let this = (this.as_ptr() as *mut Buffer);
         let o = (o.as_ptr() as *mut Buffer);
         if ((this) == (o)) {
             return &mut (*this);

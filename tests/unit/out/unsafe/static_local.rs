@@ -22,8 +22,11 @@ pub unsafe fn from_local_class_6() -> i32 {
     return {
         temporary!(__tmp_0: S_8 = ZeroInitialization::zero_init());
         temporary!(__tmp_1: S_8 = ZeroInitialization::zero_init());
-        ((S_8::get(&(*(temporary!(__tmp_0 = <S_8>::default())))))
-            + (S_8::get(&(*(temporary!(__tmp_1 = <S_8>::default()))))))
+        ((S_8::get(LvalueRef::bind(
+            &(*(temporary!(__tmp_0 = <S_8>::default()))),
+        ))) + (S_8::get(LvalueRef::bind(
+            &(*(temporary!(__tmp_1 = <S_8>::default()))),
+        ))))
     };
 }
 static mut x_7: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 3 });
@@ -33,7 +36,8 @@ static mut x_7: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct S_8 {}
 impl S_8 {
-    pub unsafe fn get(this: *const Self) -> i32 {
+    pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = (this.as_ptr() as *const S_8);
         return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut x_7)).prefix_inc());
     }
 }

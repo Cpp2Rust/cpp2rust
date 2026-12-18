@@ -350,18 +350,21 @@ macro_rules! iterator_copy_move {
         }
 
         impl<T: 'static> CopyAssignable for $ty {
-            fn copy_assign(this: Ptr<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
+            fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> Ptr<Self> {
                 let value = src.as_pointer().with(|$src: &Self| $copy);
-                this.with_mut(|dst| *dst = value);
-                this
+                this.as_pointer().with_mut(|dst| *dst = value);
+                this.as_pointer()
             }
         }
 
         impl<T: 'static> crate::MoveAssignable for $ty {
-            fn move_assign(this: Ptr<Self>, src: crate::RvalueRef<Self>) -> Ptr<Self> {
+            fn move_assign(
+                this: crate::LvalueRef<Self>,
+                src: crate::RvalueRef<Self>,
+            ) -> crate::Ptr<Self> {
                 let value = src.as_pointer().with(|$src: &Self| $copy);
-                this.with_mut(|dst| *dst = value);
-                this
+                this.as_pointer().with_mut(|dst| *dst = value);
+                this.as_pointer()
             }
         }
 
@@ -372,8 +375,8 @@ macro_rules! iterator_copy_move {
             }
         }
 
-        impl<T> Destructible for $ty {
-            fn destroy(_this: Ptr<Self>) {}
+        impl<T: 'static> Destructible for $ty {
+            fn destroy(_this: LvalueRef<Self>) {}
         }
     };
 }
@@ -395,18 +398,24 @@ macro_rules! iterator_copy_move_unsafe {
         }
 
         impl<T> CopyAssignableUnsafe for $ty {
-            unsafe fn copy_assign(this: *mut Self, src: LvalueRefUnsafe<Const<Self>>) -> *mut Self {
+            unsafe fn copy_assign(
+                this: LvalueRefUnsafe<Self>,
+                src: LvalueRefUnsafe<Const<Self>>,
+            ) -> *mut Self {
                 let $src: &Self = unsafe { &*src.as_const_ptr() };
-                unsafe { *this = $copy };
-                this
+                unsafe { *this.as_ptr() = $copy };
+                this.as_ptr()
             }
         }
 
         impl<T> crate::MoveAssignableUnsafe for $ty {
-            unsafe fn move_assign(this: *mut Self, src: crate::RvalueRefUnsafe<Self>) -> *mut Self {
+            unsafe fn move_assign(
+                this: crate::LvalueRefUnsafe<Self>,
+                src: crate::RvalueRefUnsafe<Self>,
+            ) -> *mut Self {
                 let $src: &Self = unsafe { &*src.as_ptr() };
-                unsafe { *this = $copy };
-                this
+                unsafe { *this.as_ptr() = $copy };
+                this.as_ptr()
             }
         }
 
@@ -417,7 +426,7 @@ macro_rules! iterator_copy_move_unsafe {
         }
 
         impl<T> DestructibleUnsafe for $ty {
-            unsafe fn destroy(_this: *mut Self) {}
+            unsafe fn destroy(_this: LvalueRefUnsafe<Self>) {}
         }
     };
 }

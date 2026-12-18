@@ -23,9 +23,9 @@ pub struct Alloc_int__std_integral_constant_bool__false___std_integral_constant_
 {
     pub id: i32,
 }
-impl Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ { pub unsafe fn constructor_1 ( this: *mut Self , ) { this.write(<Self as Default>::default()); } pub unsafe fn allocate ( this: *mut Self , mut n : usize , ) -> *mut i32 { (*std::cell::LazyCell::force_mut(&mut *&raw mut allocations_0)) [ ( ( * this ) . id ) as usize ] .prefix_inc() ;
+impl Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ { pub unsafe fn constructor_1 ( this: *mut Self , ) { this.write(<Self as Default>::default()); } pub unsafe fn allocate ( this: LvalueRef<Self> , mut n : usize , ) -> *mut i32 { let this = (this.as_ptr() as *mut Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ ); (*std::cell::LazyCell::force_mut(&mut *&raw mut allocations_0)) [ ( ( * this ) . id ) as usize ] .prefix_inc() ;
 return Box::leak((0..n ).map(|_| 0_i32).collect::<Box<[i32 ]>>()) .as_mut_ptr() ;
-} pub unsafe fn deallocate ( this: *mut Self , mut p : *mut i32 , mut n : usize , ) { (*std::cell::LazyCell::force_mut(&mut *&raw mut deallocations_1)) [ ( ( * this ) . id ) as usize ] .prefix_inc() ;
+} pub unsafe fn deallocate ( this: LvalueRef<Self> , mut p : *mut i32 , mut n : usize , ) { let this = (this.as_ptr() as *mut Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ ); (*std::cell::LazyCell::force_mut(&mut *&raw mut deallocations_1)) [ ( ( * this ) . id ) as usize ] .prefix_inc() ;
 { let __p = p ;
 if !__p.is_null() { ::std::mem::drop(Box::from_raw(
           ::std::slice::from_raw_parts_mut(__p,
@@ -46,9 +46,9 @@ pub struct Alloc_int__std_integral_constant_bool__true___std_integral_constant_b
 {
     pub id: i32,
 }
-impl Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ { pub unsafe fn constructor_1 ( this: *mut Self , ) { this.write(<Self as Default>::default()); } pub unsafe fn allocate ( this: *mut Self , mut n : usize , ) -> *mut i32 { (*std::cell::LazyCell::force_mut(&mut *&raw mut allocations_0)) [ ( ( * this ) . id ) as usize ] .prefix_inc() ;
+impl Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ { pub unsafe fn constructor_1 ( this: *mut Self , ) { this.write(<Self as Default>::default()); } pub unsafe fn allocate ( this: LvalueRef<Self> , mut n : usize , ) -> *mut i32 { let this = (this.as_ptr() as *mut Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ ); (*std::cell::LazyCell::force_mut(&mut *&raw mut allocations_0)) [ ( ( * this ) . id ) as usize ] .prefix_inc() ;
 return Box::leak((0..n ).map(|_| 0_i32).collect::<Box<[i32 ]>>()) .as_mut_ptr() ;
-} pub unsafe fn deallocate ( this: *mut Self , mut p : *mut i32 , mut n : usize , ) { (*std::cell::LazyCell::force_mut(&mut *&raw mut deallocations_1)) [ ( ( * this ) . id ) as usize ] .prefix_inc() ;
+} pub unsafe fn deallocate ( this: LvalueRef<Self> , mut p : *mut i32 , mut n : usize , ) { let this = (this.as_ptr() as *mut Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ ); (*std::cell::LazyCell::force_mut(&mut *&raw mut deallocations_1)) [ ( ( * this ) . id ) as usize ] .prefix_inc() ;
 { let __p = p ;
 if !__p.is_null() { ::std::mem::drop(Box::from_raw(
           ::std::slice::from_raw_parts_mut(__p,
@@ -69,9 +69,9 @@ pub struct Alloc_int__std_integral_constant_bool__false___std_integral_constant_
 {
     pub id: i32,
 }
-impl Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ { pub unsafe fn constructor_1 ( this: *mut Self , ) { this.write(<Self as Default>::default()); } pub unsafe fn allocate ( this: *mut Self , mut n : usize , ) -> *mut i32 { (*std::cell::LazyCell::force_mut(&mut *&raw mut allocations_0)) [ ( ( * this ) . id ) as usize ] .prefix_inc() ;
+impl Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ { pub unsafe fn constructor_1 ( this: *mut Self , ) { this.write(<Self as Default>::default()); } pub unsafe fn allocate ( this: LvalueRef<Self> , mut n : usize , ) -> *mut i32 { let this = (this.as_ptr() as *mut Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ ); (*std::cell::LazyCell::force_mut(&mut *&raw mut allocations_0)) [ ( ( * this ) . id ) as usize ] .prefix_inc() ;
 return Box::leak((0..n ).map(|_| 0_i32).collect::<Box<[i32 ]>>()) .as_mut_ptr() ;
-} pub unsafe fn deallocate ( this: *mut Self , mut p : *mut i32 , mut n : usize , ) { (*std::cell::LazyCell::force_mut(&mut *&raw mut deallocations_1)) [ ( ( * this ) . id ) as usize ] .prefix_inc() ;
+} pub unsafe fn deallocate ( this: LvalueRef<Self> , mut p : *mut i32 , mut n : usize , ) { let this = (this.as_ptr() as *mut Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ ); (*std::cell::LazyCell::force_mut(&mut *&raw mut deallocations_1)) [ ( ( * this ) . id ) as usize ] .prefix_inc() ;
 { let __p = p ;
 if !__p.is_null() { ::std::mem::drop(Box::from_raw(
           ::std::slice::from_raw_parts_mut(__p,
@@ -162,13 +162,7 @@ pub unsafe fn test_9() {
     object!(b, (CxxVector<i32, Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |b| DefaultConstructible::default_constructor((b)) );
     CxxVector::push_back_rvalue((&mut b).bind_lvalue(), (&mut (2)).bind_rvalue());
     CxxVector::push_back_rvalue((&mut b).bind_lvalue(), (&mut (3)).bind_rvalue());
-    {
-        CopyAssignable::copy_assign(
-            (&mut a).bind_lvalue().as_ptr(),
-            (&mut b).bind_lvalue_const(),
-        );
-        &mut *(&mut a).bind_lvalue().as_ptr()
-    };
+    &mut *CopyAssignable::copy_assign((&mut a).bind_lvalue(), (&mut b).bind_lvalue_const());
     assert!(
         ((*CxxVector::element((&mut a).bind_lvalue(), 0_usize)) == (2))
             && ((*CxxVector::element((&mut a).bind_lvalue(), 1_usize)) == (3))
@@ -191,13 +185,7 @@ pub unsafe fn test_10() {
     object!(b, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__> ), |b| DefaultConstructible::default_constructor((b)) );
     CxxVector::push_back_rvalue((&mut b).bind_lvalue(), (&mut (2)).bind_rvalue());
     CxxVector::push_back_rvalue((&mut b).bind_lvalue(), (&mut (3)).bind_rvalue());
-    {
-        CopyAssignable::copy_assign(
-            (&mut a).bind_lvalue().as_ptr(),
-            (&mut b).bind_lvalue_const(),
-        );
-        &mut *(&mut a).bind_lvalue().as_ptr()
-    };
+    &mut *CopyAssignable::copy_assign((&mut a).bind_lvalue(), (&mut b).bind_lvalue_const());
     assert!(
         ((*CxxVector::element((&mut a).bind_lvalue(), 0_usize)) == (2))
             && ((*CxxVector::element((&mut a).bind_lvalue(), 1_usize)) == (3))
@@ -220,10 +208,7 @@ pub unsafe fn test_11() {
     object!(b, (CxxVector<i32, Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__> ), |b| DefaultConstructible::default_constructor((b)) );
     CxxVector::push_back_rvalue((&mut b).bind_lvalue(), (&mut (2)).bind_rvalue());
     let mut p: *mut i32 = CxxVector::data((&mut b).bind_lvalue());
-    {
-        MoveAssignable::move_assign((&mut a).bind_lvalue().as_ptr(), (&mut b).bind_rvalue());
-        &mut *(&mut a).bind_lvalue().as_ptr()
-    };
+    &mut *MoveAssignable::move_assign((&mut a).bind_lvalue(), (&mut b).bind_rvalue());
     assert!(((CxxVector::data((&mut a).bind_lvalue())) == (p)));
     assert!(((*CxxVector::element((&mut a).bind_lvalue(), 0_usize)) == (2)));
     assert!(

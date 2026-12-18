@@ -18,16 +18,20 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn f_1(this: *mut Self) -> Overload {
+    pub unsafe fn f_1(this: LvalueRef<Self>) -> Overload {
+        let this = (this.as_ptr() as *mut S);
         return Overload_kMutableOverload;
     }
-    pub unsafe fn f_2(this: *const Self) -> Overload {
+    pub unsafe fn f_2(this: LvalueRef<Const<Self>>) -> Overload {
+        let this = (this.as_ptr() as *const S);
         return Overload_kConstOverload;
     }
-    pub unsafe fn value_ref_3(this: *mut Self) -> *mut i32 {
+    pub unsafe fn value_ref_3(this: LvalueRef<Self>) -> *mut i32 {
+        let this = (this.as_ptr() as *mut S);
         return &mut (*this).v;
     }
-    pub unsafe fn value_ref_4(this: *const Self) -> *const i32 {
+    pub unsafe fn value_ref_4(this: LvalueRef<Const<Self>>) -> *const i32 {
+        let this = (this.as_ptr() as *const S);
         return &(*this).v;
     }
 }
@@ -45,20 +49,24 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut s: S = S { v: 7 };
-    assert!(((S::f_1(&raw mut s,) as i32) == (Overload_kMutableOverload as i32)));
-    assert!(((S::f_2(&raw const s,) as i32) == (Overload_kConstOverload as i32)));
+    assert!(((S::f_1(LvalueRef::bind(&raw mut s),) as i32) == (Overload_kMutableOverload as i32)));
+    assert!(((S::f_2(LvalueRef::bind(&raw const s),) as i32) == (Overload_kConstOverload as i32)));
     assert!(((g_0(&mut s,) as i32) == (Overload_kMutableOverload as i32)));
     assert!(((g_1(&s,) as i32) == (Overload_kConstOverload as i32)));
-    (*S::value_ref_3(&raw mut s)) = 9;
+    (*S::value_ref_3(LvalueRef::bind(&raw mut s))) = 9;
     assert!(((s.v) == (9)));
-    assert!(((*S::value_ref_4(&raw const s,)) == (9)));
+    assert!(((*S::value_ref_4(LvalueRef::bind(&raw const s),)) == (9)));
     let cs: *const S = &s;
-    assert!(((S::f_2(&raw const (*cs),) as i32) == (Overload_kConstOverload as i32)));
+    assert!(
+        ((S::f_2(LvalueRef::bind(&raw const (*cs)),) as i32) == (Overload_kConstOverload as i32))
+    );
     assert!((((*cs).v) == (9)));
     let mut p: *mut S = (&mut s as *mut S);
     (*p).v = 11;
     assert!(((s.v) == (11)));
-    assert!(((S::f_1(&raw mut (*p),) as i32) == (Overload_kMutableOverload as i32)));
+    assert!(
+        ((S::f_1(LvalueRef::bind(&raw mut (*p)),) as i32) == (Overload_kMutableOverload as i32))
+    );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -48,13 +48,13 @@ fn guard(name: &Ident, is_unsafe: bool) -> TokenStream2 {
     if is_unsafe {
         quote! {
             ::std::mem::DropGuard::new(&raw mut #name, |__p| unsafe {
-                ::libcc2rs::DestructibleUnsafe::destroy(__p)
+                ::libcc2rs::DestructibleUnsafe::destroy(::libcc2rs::BindToUnsafe::bind_lvalue(__p))
             })
         }
     } else {
         quote! {
             ::std::mem::DropGuard::new(#name.clone(), |__p| {
-                ::libcc2rs::Destructible::destroy(__p.as_pointer())
+                ::libcc2rs::Destructible::destroy(::libcc2rs::BindTo::bind_lvalue(__p.as_pointer()))
             })
         }
     }

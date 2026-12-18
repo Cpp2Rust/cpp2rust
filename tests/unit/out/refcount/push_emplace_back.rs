@@ -719,8 +719,9 @@ fn main_0() -> i32 {
                 == 10)
     );
     let queue: Value<Vec<Pair>> = Rc::new(RefCell::new(Vec::new()));
-    let _dtor_queue =
-        std::mem::DropGuard::new(queue.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_queue = std::mem::DropGuard::new(queue.clone(), |__p| {
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+    });
     ({ emplace_deque_8((queue.as_pointer())) });
     assert!(
         (queue.decay().with(|__s| __s.first) == 6) && (queue.decay().with(|__s| __s.second) == 14)
@@ -779,7 +780,7 @@ fn main_0() -> i32 {
     );
     let ints_queue: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
     let _dtor_ints_queue = std::mem::DropGuard::new(ints_queue.clone(), |__p| {
-        Destructible::destroy(__p.as_pointer())
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
     });
     {
         {

@@ -743,6 +743,9 @@ void ConverterRefCount::EmitByteSizeAttr(const clang::RecordDecl *decl) {
 
 std::string
 ConverterRefCount::GetSelfMaybeWithMut(const clang::CXXMethodDecl *decl) {
+  if (TakesReferenceReceiver(decl)) {
+    return Converter::GetSelfMaybeWithMut(decl);
+  }
   if (GetRecordTrait(decl)) {
     return "this: Ptr<Self>";
   }
@@ -889,13 +892,16 @@ bool ConverterRefCount::VisitVarDecl(clang::VarDecl *decl) {
 
 std::string ConverterRefCount::DestructorGuard(std::string_view name) {
   return std::format("std::mem::DropGuard::new({}.clone(), "
-                     "|__p| Destructible::destroy(__p.as_pointer()))",
+                     "|__p| Destructible::destroy("
+                     "BindTo::bind_lvalue(__p.as_pointer())))",
                      name);
 }
 
 std::string ConverterRefCount::StaticDestructorCall(std::string_view name) {
   return std::format(
-      "Destructible::destroy({}.with(Value::clone).as_pointer())", name);
+      "Destructible::destroy(BindTo::bind_lvalue({}.with(Value::clone)."
+      "as_pointer()))",
+      name);
 }
 
 bool ConverterRefCount::ConvertIncAndDec(clang::UnaryOperator *expr) {
@@ -2028,9 +2034,10 @@ bool ConverterRefCount::VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) {
   PushBrace not_null(*this);
   if (expr->isArrayForm()) {
     StrCat("for __i in (0..__p.len()).rev() { "
-           "Destructible::destroy(__p.offset(__i as isize)); }");
+           "Destructible::destroy(BindTo::bind_lvalue(__p.offset(__i as "
+           "isize))); }");
   } else {
-    StrCat("Destructible::destroy(__p.clone());");
+    StrCat("Destructible::destroy(BindTo::bind_lvalue(__p.clone()));");
   }
   StrCat("__p.delete();");
   return false;
@@ -3535,7 +3542,7 @@ bool ConverterRefCount::ThisIsRustPtr() const {
 
 void ConverterRefCount::SetUFCSReceiver(clang::Expr *base, bool is_arrow,
                                         const clang::CXXMethodDecl *method) {
-  if (!IsMethodOnPtr(method)) {
+  if (!TakesReferenceReceiver(method)) {
     Converter::SetUFCSReceiver(base, is_arrow, method);
     return;
   }
@@ -3575,8 +3582,9 @@ std::string
 ConverterRefCount::DestroyMembers(const clang::CXXRecordDecl *decl) {
   std::string out;
   for (auto *field : FieldsToDestroy(decl)) {
-    out += std::format("Destructible::destroy(field_ptr!(this, {}));\n",
-                       GetNamedDeclAsString(field));
+    out += std::format(
+        "Destructible::destroy(BindTo::bind_lvalue(field_ptr!(this, {})));\n",
+        GetNamedDeclAsString(field));
   }
   return out;
 }
@@ -3598,7 +3606,7 @@ std::string ConverterRefCount::ConvertObjectOperand(clang::Expr *expr,
 
 std::string
 ConverterRefCount::GetAssignmentTraitSignature(const RecordTrait &trait) const {
-  return std::format("fn {}(this: Ptr<Self>, src: {}) -> Ptr<Self>",
+  return std::format("fn {}(this: LvalueRef<Self>, src: {}) -> Ptr<Self>",
                      trait.method, GetCopyOrMoveSourceType(trait));
 }
 

@@ -43,40 +43,41 @@ pub struct p1_convertible_to_Ratio {
     pub denominator: i32,
 }
 impl p1_convertible_to_Ratio {
-    pub unsafe fn to_i32(this: *const Self) -> i32 {
+    pub unsafe fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = (this.as_ptr() as *const p1_convertible_to_Ratio);
         return (((*this).numerator) / ((*this).denominator));
     }
 }
 operators!(
     p1_convertible_to_Ratio,
     is_equal = |__lhs, __rhs| {
-        ((p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)))
-            == (p1_convertible_to_Ratio::to_i32(&raw const (*__rhs))))
+        ((p1_convertible_to_Ratio::to_i32(LvalueRef::bind(&raw const (*__lhs))))
+            == (p1_convertible_to_Ratio::to_i32(LvalueRef::bind(&raw const (*__rhs)))))
     },
     is_not_equal = |__lhs, __rhs| {
-        ((p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)))
-            != (p1_convertible_to_Ratio::to_i32(&raw const (*__rhs))))
+        ((p1_convertible_to_Ratio::to_i32(LvalueRef::bind(&raw const (*__lhs))))
+            != (p1_convertible_to_Ratio::to_i32(LvalueRef::bind(&raw const (*__rhs)))))
     },
     is_less = |__lhs, __rhs| {
-        ((p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)))
-            < (p1_convertible_to_Ratio::to_i32(&raw const (*__rhs))))
+        ((p1_convertible_to_Ratio::to_i32(LvalueRef::bind(&raw const (*__lhs))))
+            < (p1_convertible_to_Ratio::to_i32(LvalueRef::bind(&raw const (*__rhs)))))
     },
     is_greater = |__lhs, __rhs| {
-        ((p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)))
-            > (p1_convertible_to_Ratio::to_i32(&raw const (*__rhs))))
+        ((p1_convertible_to_Ratio::to_i32(LvalueRef::bind(&raw const (*__lhs))))
+            > (p1_convertible_to_Ratio::to_i32(LvalueRef::bind(&raw const (*__rhs)))))
     },
     is_less_equal = |__lhs, __rhs| {
-        ((p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)))
-            <= (p1_convertible_to_Ratio::to_i32(&raw const (*__rhs))))
+        ((p1_convertible_to_Ratio::to_i32(LvalueRef::bind(&raw const (*__lhs))))
+            <= (p1_convertible_to_Ratio::to_i32(LvalueRef::bind(&raw const (*__rhs)))))
     },
     is_greater_equal = |__lhs, __rhs| {
-        ((p1_convertible_to_Ratio::to_i32(&raw const (*__lhs)))
-            >= (p1_convertible_to_Ratio::to_i32(&raw const (*__rhs))))
+        ((p1_convertible_to_Ratio::to_i32(LvalueRef::bind(&raw const (*__lhs))))
+            >= (p1_convertible_to_Ratio::to_i32(LvalueRef::bind(&raw const (*__rhs)))))
     },
     three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
         libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &(p1_convertible_to_Ratio::to_i32(&raw const (*__lhs))),
-            &(p1_convertible_to_Ratio::to_i32(&raw const (*__rhs))),
+            &(p1_convertible_to_Ratio::to_i32(LvalueRef::bind(&raw const (*__lhs)))),
+            &(p1_convertible_to_Ratio::to_i32(LvalueRef::bind(&raw const (*__rhs)))),
         ))
     },
 );
@@ -97,7 +98,7 @@ pub unsafe fn test_1() {
         numerator: 8,
         denominator: 4,
     };
-    let mut value: i32 = p1_convertible_to_Ratio::to_i32(&raw const ratio);
+    let mut value: i32 = p1_convertible_to_Ratio::to_i32(LvalueRef::bind(&raw const ratio));
     assert!(((value) == (2)));
     object!(converted, ((p1_convertible_to_Meters, i32)), |converted| {
         temporary!(__tmp_1: (i32, p1_convertible_to_Ratio) = ZeroInitialization::zero_init());
@@ -120,7 +121,7 @@ pub unsafe fn test_1() {
                 {
                     let (__return, (__arg0,)) =
                         (&raw mut (*(converted)).1, (&raw mut (*__tmp_0).1,));
-                    __return.write(p1_convertible_to_Ratio::to_i32(&(*__arg0)));
+                    __return.write(p1_convertible_to_Ratio::to_i32(LvalueRef::bind(&(*__arg0))));
                 };
             }
         }

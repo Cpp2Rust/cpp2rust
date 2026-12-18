@@ -59,7 +59,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_3: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_2: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         MoveAssignable::move_assign(
-            (r.as_pointer()).bind_lvalue().as_pointer(),
+            (r.as_pointer()).bind_lvalue(),
             (temporary!(
                 __tmp_2,
                 (__tmp_2.as_pointer()).write(CxxVector::insert_rvalue(

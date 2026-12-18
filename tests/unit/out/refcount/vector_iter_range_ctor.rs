@@ -29,29 +29,42 @@ pub struct Reading {
     pub raw_: i32,
 }
 impl Reading {
-    pub fn to_i64(this: Ptr<Self>) -> i64 {
+    pub fn to_i64(this: LvalueRef<Const<Self>>) -> i64 {
+        let this = this.as_pointer();
         return ((this.with(|__s| __s.raw_) as i64) * 10_i64);
     }
 }
 operators!(
     Reading,
     is_equal = |__lhs, __rhs| {
-        ({ ({ Reading::to_i64((__lhs).clone()) }) } == { ({ Reading::to_i64((__rhs).clone()) }) })
+        ({ ({ Reading::to_i64(LvalueRef::bind((__lhs).clone())) }) } == {
+            ({ Reading::to_i64(LvalueRef::bind((__rhs).clone())) })
+        })
     },
     is_not_equal = |__lhs, __rhs| {
-        ({ ({ Reading::to_i64((__lhs).clone()) }) } != { ({ Reading::to_i64((__rhs).clone()) }) })
+        ({ ({ Reading::to_i64(LvalueRef::bind((__lhs).clone())) }) } != {
+            ({ Reading::to_i64(LvalueRef::bind((__rhs).clone())) })
+        })
     },
     is_less = |__lhs, __rhs| {
-        ({ ({ Reading::to_i64((__lhs).clone()) }) } < { ({ Reading::to_i64((__rhs).clone()) }) })
+        ({ ({ Reading::to_i64(LvalueRef::bind((__lhs).clone())) }) } < {
+            ({ Reading::to_i64(LvalueRef::bind((__rhs).clone())) })
+        })
     },
     is_greater = |__lhs, __rhs| {
-        ({ ({ Reading::to_i64((__lhs).clone()) }) } > { ({ Reading::to_i64((__rhs).clone()) }) })
+        ({ ({ Reading::to_i64(LvalueRef::bind((__lhs).clone())) }) } > {
+            ({ Reading::to_i64(LvalueRef::bind((__rhs).clone())) })
+        })
     },
     is_less_equal = |__lhs, __rhs| {
-        ({ ({ Reading::to_i64((__lhs).clone()) }) } <= { ({ Reading::to_i64((__rhs).clone()) }) })
+        ({ ({ Reading::to_i64(LvalueRef::bind((__lhs).clone())) }) } <= {
+            ({ Reading::to_i64(LvalueRef::bind((__rhs).clone())) })
+        })
     },
     is_greater_equal = |__lhs, __rhs| {
-        ({ ({ Reading::to_i64((__lhs).clone()) }) } >= { ({ Reading::to_i64((__rhs).clone()) }) })
+        ({ ({ Reading::to_i64(LvalueRef::bind((__lhs).clone())) }) } >= {
+            ({ Reading::to_i64(LvalueRef::bind((__rhs).clone())) })
+        })
     },
 );
 #[derive(TypeTraits)]
@@ -256,8 +269,9 @@ fn main_0() -> i32 {
                 == 50)
     );
     let m: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_m =
-        std::mem::DropGuard::new(m.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+    });
     {
         temporary!(__tmp_11: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(__tmp_11 = Rc::new(RefCell::new(1))),) {
@@ -500,7 +514,7 @@ fn main_0() -> i32 {
                 .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
-                    __return.write(({ Reading::to_i64((__arg0).clone()) }));
+                    __return.write(({ Reading::to_i64(LvalueRef::bind((__arg0).clone())) }));
                 },
             );
         }

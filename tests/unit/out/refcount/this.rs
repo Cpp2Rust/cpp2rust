@@ -43,41 +43,53 @@ impl S {
             field!(this, self__).write(Ptr::<S>::null());
         }
     }
-    pub fn returns_this_reference(this: Ptr<Self>) -> Ptr<S> {
+    pub fn returns_this_reference(this: LvalueRef<Self>) -> Ptr<S> {
+        let this = this.as_pointer();
         return (this).clone();
     }
-    pub fn returns_this_pointer(this: Ptr<Self>) -> Ptr<S> {
+    pub fn returns_this_pointer(this: LvalueRef<Self>) -> Ptr<S> {
+        let this = this.as_pointer();
         return (this).clone();
     }
-    pub fn inc(this: Ptr<Self>) -> Ptr<S> {
+    pub fn inc(this: LvalueRef<Self>) -> Ptr<S> {
+        let this = this.as_pointer();
         field!(this, a_).with_mut(|__v| __v.postfix_inc());
         return (this).clone();
     }
-    pub fn set_from_this(this: Ptr<Self>) {
+    pub fn set_from_this(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         field!(this, a_).write((this.with(|__s| __s.a_) + 1));
     }
-    pub fn get(this: Ptr<Self>) -> i32 {
+    pub fn get(this: LvalueRef<Self>) -> i32 {
+        let this = this.as_pointer();
         return this.with(|__s| __s.a_);
     }
-    pub fn twice(this: Ptr<Self>) -> i32 {
-        return (({ S::get(this.clone()) }) * 2);
+    pub fn twice(this: LvalueRef<Self>) -> i32 {
+        let this = this.as_pointer();
+        return (({ S::get(LvalueRef::bind(this.clone())) }) * 2);
     }
-    pub fn link(this: Ptr<Self>) {
+    pub fn link(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         field!(this, self__).write((this).clone());
     }
-    pub fn bump_me(this: Ptr<Self>) {
+    pub fn bump_me(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         ({ bump_0((this).clone()) });
     }
-    pub fn cref(this: Ptr<Self>) -> Ptr<S> {
+    pub fn cref(this: LvalueRef<Const<Self>>) -> Ptr<S> {
+        let this = this.as_pointer();
         return (this).clone();
     }
-    pub fn is(this: Ptr<Self>, mut o: Ptr<S>) -> bool {
+    pub fn is(this: LvalueRef<Const<Self>>, mut o: Ptr<S>) -> bool {
+        let this = this.as_pointer();
         return (o == this);
     }
-    pub fn destroy(this: Ptr<Self>) {
+    pub fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         this.delete();
     }
-    pub fn reset(this: Ptr<Self>) {
+    pub fn reset(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         let __rhs = {
             let __v: Value<S> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             S::constructor_1(__v.as_pointer(), 0);
@@ -85,7 +97,8 @@ impl S {
         };
         this.write(__rhs);
     }
-    pub fn copy_if_different_const(this: Ptr<Self>, mut other: Ptr<S>) -> bool {
+    pub fn copy_if_different_const(this: LvalueRef<Self>, mut other: Ptr<S>) -> bool {
+        let this = this.as_pointer();
         if (this == other) {
             return false;
         }
@@ -93,7 +106,8 @@ impl S {
         field!(this, self__).write(other.with(|__s| __s.self__.clone()));
         return true;
     }
-    pub fn copy_if_different(this: Ptr<Self>, mut other: Ptr<S>) -> bool {
+    pub fn copy_if_different(this: LvalueRef<Self>, mut other: Ptr<S>) -> bool {
+        let this = this.as_pointer();
         if (this == other) {
             return false;
         }
@@ -128,36 +142,44 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(s, S::constructor_1(1));
-    let ref_: Ptr<S> = ({ S::returns_this_reference(s.as_pointer()) });
+    let ref_: Ptr<S> = ({ S::returns_this_reference(LvalueRef::bind(s.as_pointer())) });
     field!(ref_, a_).with_mut(|__v| __v.postfix_inc());
     assert!(({ (*s.borrow()).a_ } == 2));
-    let mut ptr: Ptr<S> = ({ S::returns_this_pointer(s.as_pointer()) });
+    let mut ptr: Ptr<S> = ({ S::returns_this_pointer(LvalueRef::bind(s.as_pointer())) });
     field!(ptr, a_).with_mut(|__v| __v.postfix_inc());
     assert!(({ (*s.borrow()).a_ } == 3));
-    ({ S::inc(({ S::inc(({ S::inc(s.as_pointer()) })) })) });
+    ({
+        S::inc(LvalueRef::bind(
+            ({
+                S::inc(LvalueRef::bind(
+                    ({ S::inc(LvalueRef::bind(s.as_pointer())) }),
+                ))
+            }),
+        ))
+    });
     assert!(({ (*s.borrow()).a_ } == 6));
-    ({ S::set_from_this(s.as_pointer()) });
+    ({ S::set_from_this(LvalueRef::bind(s.as_pointer())) });
     assert!(({ (*s.borrow()).a_ } == 7));
-    assert!((({ S::twice(s.as_pointer(),) }) == 14));
-    ({ S::link(s.as_pointer()) });
+    assert!((({ S::twice(LvalueRef::bind(s.as_pointer()),) }) == 14));
+    ({ S::link(LvalueRef::bind(s.as_pointer())) });
     assert!(({ { (*s.borrow()).self__.clone() } } == { (s.as_pointer()) }));
     field!({ (*s.borrow()).self__.clone() }, a_).with_mut(|__v| __v.postfix_inc());
     assert!(({ (*s.borrow()).a_ } == 8));
-    ({ S::bump_me(s.as_pointer()) });
+    ({ S::bump_me(LvalueRef::bind(s.as_pointer())) });
     assert!(({ (*s.borrow()).a_ } == 9));
     object!(d, D::constructor_1(3));
     assert!(({ (*d.borrow()).a_ } == 6));
-    let cr: Ptr<S> = ({ S::cref(s.as_pointer()) });
+    let cr: Ptr<S> = ({ S::cref(LvalueRef::bind(s.as_pointer())) });
     assert!((cr.with(|__s| __s.a_) == 9));
     object!(t, S::constructor_1(0));
-    assert!(({ S::is(s.as_pointer(), (s.as_pointer()),) }));
-    assert!(!({ S::is(s.as_pointer(), (t.as_pointer()),) }));
+    assert!(({ S::is(LvalueRef::bind(s.as_pointer()), (s.as_pointer()),) }));
+    assert!(!({ S::is(LvalueRef::bind(s.as_pointer()), (t.as_pointer()),) }));
     let mut p: Ptr<S> = {
         let __p = Ptr::alloc(<S>::zero_init());
         S::constructor_1(__p.clone(), 1);
         __p
     };
-    let mut q: Ptr<S> = ({ S::returns_this_pointer((p).clone()) });
+    let mut q: Ptr<S> = ({ S::returns_this_pointer(LvalueRef::bind((p).clone())) });
     field!(q, a_).with_mut(|__v| __v.postfix_inc());
     assert!((p.with(|__s| __s.a_) == 2));
     p.delete();
@@ -166,20 +188,23 @@ fn main_0() -> i32 {
         S::constructor_1(__p.clone(), 5);
         __p
     };
-    ({ S::destroy((h).clone()) });
-    ({ S::reset(s.as_pointer()) });
+    ({ S::destroy(LvalueRef::bind((h).clone())) });
+    ({ S::reset(LvalueRef::bind(s.as_pointer())) });
     assert!(({ (*s.borrow()).a_ } == 0));
     assert!(({ (*s.borrow()).self__.clone() }).is_null());
     assert!(
-        ((({ S::copy_if_different(s.as_pointer(), (s.as_pointer()),) }) as i32) == (false as i32))
+        ((({ S::copy_if_different(LvalueRef::bind(s.as_pointer()), (s.as_pointer()),) }) as i32)
+            == (false as i32))
     );
     assert!(
-        ((({ S::copy_if_different_const(s.as_pointer(), (s.as_pointer()),) }) as i32)
+        ((({ S::copy_if_different_const(LvalueRef::bind(s.as_pointer()), (s.as_pointer()),) })
+            as i32)
             == (false as i32))
     );
     object!(other, S::constructor_1(22));
     assert!(
-        ((({ S::copy_if_different(s.as_pointer(), (other.as_pointer()),) }) as i32)
+        ((({ S::copy_if_different(LvalueRef::bind(s.as_pointer()), (other.as_pointer()),) })
+            as i32)
             == (true as i32))
     );
     assert!(({ (*s.borrow()).a_ } == { (*other.borrow()).a_ }));

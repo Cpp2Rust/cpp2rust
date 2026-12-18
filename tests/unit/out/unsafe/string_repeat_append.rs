@@ -94,7 +94,7 @@ unsafe fn main_0() -> i32 {
                                                 .collect();
                                         let _dtor_s =
                                             std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
-                                                Destructible::destroy(__p)
+                                                Destructible::destroy(BindTo::bind_lvalue(__p))
                                             });
                                         {
                                             let mut i: usize = 0_usize;
@@ -169,7 +169,7 @@ unsafe fn main_0() -> i32 {
     )
     .to_vec();
     let _dtor_unboxed = std::mem::DropGuard::new(&raw mut unboxed, |__p| unsafe {
-        Destructible::destroy(__p)
+        Destructible::destroy(BindTo::bind_lvalue(__p))
     });
     {
         unboxed.splice(
@@ -192,7 +192,7 @@ unsafe fn main_0() -> i32 {
     )
     .to_vec();
     let _dtor_indirect = std::mem::DropGuard::new(&raw mut indirect, |__p| unsafe {
-        Destructible::destroy(__p)
+        Destructible::destroy(BindTo::bind_lvalue(__p))
     });
     append_to_reference_0(&mut indirect);
     assert!(
@@ -226,7 +226,7 @@ unsafe fn main_0() -> i32 {
     )
     .to_vec();
     let _dtor_chained = std::mem::DropGuard::new(&raw mut chained, |__p| unsafe {
-        Destructible::destroy(__p)
+        Destructible::destroy(BindTo::bind_lvalue(__p))
     });
     {
         {

@@ -28,29 +28,36 @@ pub struct Reading {
     pub raw_: i32,
 }
 impl Reading {
-    pub unsafe fn to_i64(this: *const Self) -> i64 {
+    pub unsafe fn to_i64(this: LvalueRef<Const<Self>>) -> i64 {
+        let this = (this.as_ptr() as *const Reading);
         return (((*this).raw_ as i64) * (10_i64));
     }
 }
 operators!(
     Reading,
     is_equal = |__lhs, __rhs| {
-        ((Reading::to_i64(&raw const (*__lhs))) == (Reading::to_i64(&raw const (*__rhs))))
+        ((Reading::to_i64(LvalueRef::bind(&raw const (*__lhs))))
+            == (Reading::to_i64(LvalueRef::bind(&raw const (*__rhs)))))
     },
     is_not_equal = |__lhs, __rhs| {
-        ((Reading::to_i64(&raw const (*__lhs))) != (Reading::to_i64(&raw const (*__rhs))))
+        ((Reading::to_i64(LvalueRef::bind(&raw const (*__lhs))))
+            != (Reading::to_i64(LvalueRef::bind(&raw const (*__rhs)))))
     },
     is_less = |__lhs, __rhs| {
-        ((Reading::to_i64(&raw const (*__lhs))) < (Reading::to_i64(&raw const (*__rhs))))
+        ((Reading::to_i64(LvalueRef::bind(&raw const (*__lhs))))
+            < (Reading::to_i64(LvalueRef::bind(&raw const (*__rhs)))))
     },
     is_greater = |__lhs, __rhs| {
-        ((Reading::to_i64(&raw const (*__lhs))) > (Reading::to_i64(&raw const (*__rhs))))
+        ((Reading::to_i64(LvalueRef::bind(&raw const (*__lhs))))
+            > (Reading::to_i64(LvalueRef::bind(&raw const (*__rhs)))))
     },
     is_less_equal = |__lhs, __rhs| {
-        ((Reading::to_i64(&raw const (*__lhs))) <= (Reading::to_i64(&raw const (*__rhs))))
+        ((Reading::to_i64(LvalueRef::bind(&raw const (*__lhs))))
+            <= (Reading::to_i64(LvalueRef::bind(&raw const (*__rhs)))))
     },
     is_greater_equal = |__lhs, __rhs| {
-        ((Reading::to_i64(&raw const (*__lhs))) >= (Reading::to_i64(&raw const (*__rhs))))
+        ((Reading::to_i64(LvalueRef::bind(&raw const (*__lhs))))
+            >= (Reading::to_i64(LvalueRef::bind(&raw const (*__rhs)))))
     },
 );
 #[repr(C)]
@@ -244,7 +251,9 @@ unsafe fn main_0() -> i32 {
             && (((*CxxVector::element((&mut v5).bind_lvalue(), 4_usize)) as i32) == (50))
     );
     let mut m: Map<i32, (i32, i32)> = Map::new();
-    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
+        Destructible::destroy(BindTo::bind_lvalue(__p))
+    });
     (*m.subscript_move(&mut (1), || 0_i32)) = 10;
     (*m.subscript_move(&mut (2), || 0_i32)) = 20;
     (*m.subscript_move(&mut (3), || 0_i32)) = 30;
@@ -382,7 +391,7 @@ unsafe fn main_0() -> i32 {
                     .bind_parameter_object(),
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
-                    __return.write(Reading::to_i64(&raw const (*__arg0)));
+                    __return.write(Reading::to_i64(LvalueRef::bind(&raw const (*__arg0))));
                 },
             );
         }

@@ -81,8 +81,9 @@ pub fn test_2() {
 }
 pub fn test_3() {
     let src: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_src =
-        std::mem::DropGuard::new(src.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_src = std::mem::DropGuard::new(src.clone(), |__p| {
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+    });
     {
         let k: Value<i32> = Rc::new(RefCell::new(1));
         'loop_: while ((*k.borrow()) <= 5) {
@@ -148,45 +149,74 @@ pub struct p10_input_iterators_Input {
     pub p: Ptr<i32>,
 }
 impl p10_input_iterators_Input {
-    pub fn operator_deref(this: Ptr<Self>) -> Ptr<i32> {
+    pub fn operator_deref(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
+        let this = this.as_pointer();
         return this.with(|__s| __s.p.clone());
     }
-    pub fn operator_inc_2(this: Ptr<Self>) -> Ptr<p10_input_iterators_Input> {
+    pub fn operator_inc_2(this: LvalueRef<Self>) -> Ptr<p10_input_iterators_Input> {
+        let this = this.as_pointer();
         field!(this, p).with_mut(|__v| {
             __v.prefix_inc();
         });
         return (this).clone();
     }
-    pub fn operator_post_inc_3(this: Ptr<Self>, mut _a0: i32) -> p10_input_iterators_Input {
+    pub fn operator_post_inc_3(this: LvalueRef<Self>, mut _a0: i32) -> p10_input_iterators_Input {
+        let this = this.as_pointer();
         let mut old: p10_input_iterators_Input = (*this.upgrade().deref()).clone();
         field!(this, p).with_mut(|__v| {
             __v.prefix_inc();
         });
         return old;
     }
-    pub fn operator_eq(this: Ptr<Self>, other: Ptr<p10_input_iterators_Input>) -> bool {
+    pub fn operator_eq(
+        this: LvalueRef<Const<Self>>,
+        other: Ptr<p10_input_iterators_Input>,
+    ) -> bool {
+        let this = this.as_pointer();
         return ({ this.with(|__s| __s.p.clone()) } == { other.with(|__s| __s.p.clone()) });
     }
-    pub fn operator_ne(this: Ptr<Self>, other: Ptr<p10_input_iterators_Input>) -> bool {
+    pub fn operator_ne(
+        this: LvalueRef<Const<Self>>,
+        other: Ptr<p10_input_iterators_Input>,
+    ) -> bool {
+        let this = this.as_pointer();
         return ({ this.with(|__s| __s.p.clone()) } != { other.with(|__s| __s.p.clone()) });
     }
 }
 operators!(
     p10_input_iterators_Input,
     is_equal = |__lhs, __rhs| {
-        ({ p10_input_iterators_Input::operator_eq((__lhs).clone(), (__rhs).clone()) })
+        ({
+            p10_input_iterators_Input::operator_eq(
+                LvalueRef::bind((__lhs).clone()),
+                (__rhs).clone(),
+            )
+        })
     },
     is_not_equal = |__lhs, __rhs| {
-        ({ p10_input_iterators_Input::operator_ne((__lhs).clone(), (__rhs).clone()) })
+        ({
+            p10_input_iterators_Input::operator_ne(
+                LvalueRef::bind((__lhs).clone()),
+                (__rhs).clone(),
+            )
+        })
     },
     indirection = |__lhs| -> LvalueRef<i32> {
-        (LvalueRef::bind(({ p10_input_iterators_Input::operator_deref((__lhs).clone()) })))
+        (LvalueRef::bind(
+            ({ p10_input_iterators_Input::operator_deref(LvalueRef::bind((__lhs).clone())) }),
+        ))
     },
     prefix_increment = |__lhs| -> LvalueRef<p10_input_iterators_Input> {
-        (LvalueRef::bind(({ p10_input_iterators_Input::operator_inc_2((__lhs).clone()) })))
+        (LvalueRef::bind(
+            ({ p10_input_iterators_Input::operator_inc_2(LvalueRef::bind((__lhs).clone())) }),
+        ))
     },
     postfix_increment = |__return, __lhs| -> p10_input_iterators_Input {
-        __return.write(({ p10_input_iterators_Input::operator_post_inc_3((__lhs).clone(), 0) }));
+        __return.write(
+            ({
+                p10_input_iterators_Input::operator_post_inc_3(LvalueRef::bind((__lhs).clone()), 0)
+            }),
+        );
     },
 );
 impl IteratorTraits for p10_input_iterators_Input {
@@ -270,20 +300,23 @@ impl p10_non_trivial_input_iterators_Input {
         field!(this, p).write(other.with(|__s| __s.p.clone()));
         (*live_5.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn operator_deref(this: Ptr<Self>) -> Ptr<i32> {
+    pub fn operator_deref(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
+        let this = this.as_pointer();
         return this.with(|__s| __s.p.clone());
     }
-    pub fn operator_inc_6(this: Ptr<Self>) -> Ptr<p10_non_trivial_input_iterators_Input> {
+    pub fn operator_inc_6(this: LvalueRef<Self>) -> Ptr<p10_non_trivial_input_iterators_Input> {
+        let this = this.as_pointer();
         field!(this, p).with_mut(|__v| {
             __v.prefix_inc();
         });
         return (this).clone();
     }
     pub fn operator_post_inc_7(
-        this: Ptr<Self>,
+        this: LvalueRef<Self>,
         __return: Ptr<p10_non_trivial_input_iterators_Input>,
         mut _a0: i32,
     ) {
+        let this = this.as_pointer();
         object!(
             old,
             p10_non_trivial_input_iterators_Input::constructor_2(LvalueRef::bind((this).clone()))
@@ -297,39 +330,66 @@ impl p10_non_trivial_input_iterators_Input {
         );
         return;
     }
-    pub fn operator_eq(this: Ptr<Self>, other: Ptr<p10_non_trivial_input_iterators_Input>) -> bool {
+    pub fn operator_eq(
+        this: LvalueRef<Const<Self>>,
+        other: Ptr<p10_non_trivial_input_iterators_Input>,
+    ) -> bool {
+        let this = this.as_pointer();
         return ({ this.with(|__s| __s.p.clone()) } == { other.with(|__s| __s.p.clone()) });
     }
-    pub fn operator_ne(this: Ptr<Self>, other: Ptr<p10_non_trivial_input_iterators_Input>) -> bool {
+    pub fn operator_ne(
+        this: LvalueRef<Const<Self>>,
+        other: Ptr<p10_non_trivial_input_iterators_Input>,
+    ) -> bool {
+        let this = this.as_pointer();
         return ({ this.with(|__s| __s.p.clone()) } != { other.with(|__s| __s.p.clone()) });
     }
 }
 impl Destructible for p10_non_trivial_input_iterators_Input {
-    fn destroy(this: Ptr<Self>) {
+    fn destroy(this: LvalueRef<Self>) {
+        let this = this.as_pointer();
         (*live_5.with(Value::clone).borrow_mut()).prefix_dec();
     }
 }
 operators!(
     p10_non_trivial_input_iterators_Input,
     is_equal = |__lhs, __rhs| {
-        ({ p10_non_trivial_input_iterators_Input::operator_eq((__lhs).clone(), (__rhs).clone()) })
+        ({
+            p10_non_trivial_input_iterators_Input::operator_eq(
+                LvalueRef::bind((__lhs).clone()),
+                (__rhs).clone(),
+            )
+        })
     },
     is_not_equal = |__lhs, __rhs| {
-        ({ p10_non_trivial_input_iterators_Input::operator_ne((__lhs).clone(), (__rhs).clone()) })
+        ({
+            p10_non_trivial_input_iterators_Input::operator_ne(
+                LvalueRef::bind((__lhs).clone()),
+                (__rhs).clone(),
+            )
+        })
     },
     indirection = |__lhs| -> LvalueRef<i32> {
         (LvalueRef::bind(
-            ({ p10_non_trivial_input_iterators_Input::operator_deref((__lhs).clone()) }),
+            ({
+                p10_non_trivial_input_iterators_Input::operator_deref(LvalueRef::bind(
+                    (__lhs).clone(),
+                ))
+            }),
         ))
     },
     prefix_increment = |__lhs| -> LvalueRef<p10_non_trivial_input_iterators_Input> {
         (LvalueRef::bind(
-            ({ p10_non_trivial_input_iterators_Input::operator_inc_6((__lhs).clone()) }),
+            ({
+                p10_non_trivial_input_iterators_Input::operator_inc_6(LvalueRef::bind(
+                    (__lhs).clone(),
+                ))
+            }),
         ))
     },
     postfix_increment = |__return, __lhs| -> p10_non_trivial_input_iterators_Input {
         p10_non_trivial_input_iterators_Input::operator_post_inc_7(
-            (__lhs).clone(),
+            LvalueRef::bind((__lhs).clone()),
             __return.clone(),
             0,
         );

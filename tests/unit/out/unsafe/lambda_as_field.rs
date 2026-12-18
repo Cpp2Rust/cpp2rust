@@ -18,7 +18,8 @@ pub struct Guard__lambda_at_lambda_as_field_cpp_34_13__ {
     pub f: FnPtr<fn()>,
 }
 impl Destructible for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut Guard__lambda_at_lambda_as_field_cpp_34_13__);
         (*this).f.call();
     }
 }
@@ -30,7 +31,8 @@ pub struct Guard__lambda_at_lambda_as_field_cpp_45_13__ {
     pub f: FnPtr<fn()>,
 }
 impl Destructible for Guard__lambda_at_lambda_as_field_cpp_45_13__ {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut Guard__lambda_at_lambda_as_field_cpp_45_13__);
         (*this).f.call();
     }
 }
@@ -43,7 +45,8 @@ pub struct Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     pub calls: i32,
 }
 impl Holder__lambda_at_lambda_as_field_cpp_39_12__ {
-    pub unsafe fn call(this: *mut Self, mut x: i32) -> i32 {
+    pub unsafe fn call(this: LvalueRef<Self>, mut x: i32) -> i32 {
+        let this = (this.as_ptr() as *mut Holder__lambda_at_lambda_as_field_cpp_39_12__);
         (*this).calls.postfix_inc();
         return (*this).f.call(x);
     }
@@ -57,7 +60,8 @@ pub struct Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     pub calls: i32,
 }
 impl Holder__lambda_at_lambda_as_field_cpp_51_12__ {
-    pub unsafe fn call(this: *mut Self, mut x: i32) -> i32 {
+    pub unsafe fn call(this: LvalueRef<Self>, mut x: i32) -> i32 {
+        let this = (this.as_ptr() as *mut Holder__lambda_at_lambda_as_field_cpp_51_12__);
         (*this).calls.postfix_inc();
         return (*this).f.call(x);
     }
@@ -118,8 +122,9 @@ unsafe fn main_0() -> i32 {
                     (*std::cell::LazyCell::force_mut(&mut *&raw mut count_2)).postfix_inc();
                 }),
             };
-        let _dtor_g =
-            std::mem::DropGuard::new(&raw mut g, |__p| unsafe { Destructible::destroy(__p) });
+        let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe {
+            Destructible::destroy(BindTo::bind_lvalue(__p))
+        });
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut count_2)) == (0)));
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut count_2)) == (1)));
@@ -132,7 +137,10 @@ unsafe fn main_0() -> i32 {
             }),
             calls: 0,
         };
-    assert!(((Holder__lambda_at_lambda_as_field_cpp_39_12__::call(&raw mut n, 2,)) == (3)));
+    assert!(
+        ((Holder__lambda_at_lambda_as_field_cpp_39_12__::call(LvalueRef::bind(&raw mut n), 2,))
+            == (3))
+    );
     assert!(((n.calls) == (1)));
     let mut cleaned: i32 = 0;
     {
@@ -147,8 +155,9 @@ unsafe fn main_0() -> i32 {
                     }
                 ),
             };
-        let _dtor_g =
-            std::mem::DropGuard::new(&raw mut g, |__p| unsafe { Destructible::destroy(__p) });
+        let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe {
+            Destructible::destroy(BindTo::bind_lvalue(__p))
+        });
         assert!(((cleaned) == (0)));
     }
     assert!(((cleaned) == (1)));
@@ -166,8 +175,14 @@ unsafe fn main_0() -> i32 {
             calls: 0,
         };
     factor = 100;
-    assert!(((Holder__lambda_at_lambda_as_field_cpp_51_12__::call(&raw mut h, 2,)) == (6)));
-    assert!(((Holder__lambda_at_lambda_as_field_cpp_51_12__::call(&raw mut h, 5,)) == (15)));
+    assert!(
+        ((Holder__lambda_at_lambda_as_field_cpp_51_12__::call(LvalueRef::bind(&raw mut h), 2,))
+            == (6))
+    );
+    assert!(
+        ((Holder__lambda_at_lambda_as_field_cpp_51_12__::call(LvalueRef::bind(&raw mut h), 5,))
+            == (15))
+    );
     assert!(((h.calls) == (2)));
     let mut w: FnPtr<fn(i32) -> i32> = wrap_0(lambda!(
         {

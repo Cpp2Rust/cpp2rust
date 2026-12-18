@@ -15,13 +15,16 @@ pub struct Lt {
     pub v: i32,
 }
 impl Lt {
-    pub fn operator_lt(this: Ptr<Self>, o: Ptr<Lt>) -> bool {
+    pub fn operator_lt(this: LvalueRef<Const<Self>>, o: Ptr<Lt>) -> bool {
+        let this = this.as_pointer();
         return ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) });
     }
 }
 operators!(
     Lt,
-    is_less = |__lhs, __rhs| { ({ Lt::operator_lt((__lhs).clone(), (__rhs).clone(),) }) },
+    is_less = |__lhs, __rhs| {
+        ({ Lt::operator_lt(LvalueRef::bind((__lhs).clone()), (__rhs).clone()) })
+    },
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -32,14 +35,19 @@ pub struct Eq {
     pub v: i32,
 }
 impl Eq {
-    pub fn operator_eq(this: Ptr<Self>, o: Ptr<Eq>) -> bool {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, o: Ptr<Eq>) -> bool {
+        let this = this.as_pointer();
         return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
     }
 }
 operators!(
     Eq,
-    is_equal = |__lhs, __rhs| { ({ Eq::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
-    is_not_equal = |__lhs, __rhs| { !({ Eq::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_equal = |__lhs, __rhs| {
+        ({ Eq::operator_eq(LvalueRef::bind((__lhs).clone()), (__rhs).clone()) })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !({ Eq::operator_eq(LvalueRef::bind((__lhs).clone()), (__rhs).clone()) })
+    },
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -51,34 +59,44 @@ pub struct Cmp {
     pub v: i32,
 }
 impl Cmp {
-    pub fn operator_cmp(this: Ptr<Self>, o: Ptr<Cmp>) -> libcc2rs::StrongOrdering {
+    pub fn operator_cmp(this: LvalueRef<Const<Self>>, o: Ptr<Cmp>) -> libcc2rs::StrongOrdering {
+        let this = this.as_pointer();
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
             &(this.with(|__s| __s.v)),
             &(o.with(|__s| __s.v)),
         ));
     }
-    pub fn operator_eq(this: Ptr<Self>, o: Ptr<Cmp>) -> bool {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, o: Ptr<Cmp>) -> bool {
+        let this = this.as_pointer();
         return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
     }
 }
 operators!(
     Cmp,
-    is_equal = |__lhs, __rhs| { ({ Cmp::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
-    is_not_equal = |__lhs, __rhs| { !({ Cmp::operator_eq((__lhs).clone(), (__rhs).clone(),) }) },
+    is_equal = |__lhs, __rhs| {
+        ({ Cmp::operator_eq(LvalueRef::bind((__lhs).clone()), (__rhs).clone()) })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        !({ Cmp::operator_eq(LvalueRef::bind((__lhs).clone()), (__rhs).clone()) })
+    },
     is_less = |__lhs, __rhs| {
-        libcc2rs::is_lt(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+        libcc2rs::is_lt(({ Cmp::operator_cmp(LvalueRef::bind((__lhs).clone()), (__rhs).clone()) }))
     },
     is_greater = |__lhs, __rhs| {
-        libcc2rs::is_gt(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+        libcc2rs::is_gt(({ Cmp::operator_cmp(LvalueRef::bind((__lhs).clone()), (__rhs).clone()) }))
     },
     is_less_equal = |__lhs, __rhs| {
-        libcc2rs::is_lteq(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+        libcc2rs::is_lteq(
+            ({ Cmp::operator_cmp(LvalueRef::bind((__lhs).clone()), (__rhs).clone()) }),
+        )
     },
     is_greater_equal = |__lhs, __rhs| {
-        libcc2rs::is_gteq(({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) }))
+        libcc2rs::is_gteq(
+            ({ Cmp::operator_cmp(LvalueRef::bind((__lhs).clone()), (__rhs).clone()) }),
+        )
     },
     three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        ({ Cmp::operator_cmp((__lhs).clone(), (__rhs).clone()) })
+        ({ Cmp::operator_cmp(LvalueRef::bind((__lhs).clone()), (__rhs).clone()) })
     },
 );
 #[derive(TypeTraits)]
@@ -473,8 +491,9 @@ fn main_0() -> i32 {
         )
     };
     let m: Value<Map<Lt, (Value<Lt>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_m =
-        std::mem::DropGuard::new(m.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+    });
     {
         temporary!(__tmp_20: Value<Lt > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(__tmp_20 = Rc::new(RefCell::new(Lt { v: 2 }))),) {

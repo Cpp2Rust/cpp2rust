@@ -15,22 +15,28 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub fn operator_not(this: Ptr<Self>) -> bool {
+    pub fn operator_not(this: LvalueRef<Const<Self>>) -> bool {
+        let this = this.as_pointer();
         return (this.with(|__s| __s.v) == 0);
     }
-    pub fn operator_and(this: Ptr<Self>, o: Ptr<S>) -> bool {
+    pub fn operator_and(this: LvalueRef<Const<Self>>, o: Ptr<S>) -> bool {
+        let this = this.as_pointer();
         return (this.with(|__s| __s.v) != 0) && (o.with(|__s| __s.v) != 0);
     }
-    pub fn operator_or(this: Ptr<Self>, o: Ptr<S>) -> bool {
+    pub fn operator_or(this: LvalueRef<Const<Self>>, o: Ptr<S>) -> bool {
+        let this = this.as_pointer();
         return (this.with(|__s| __s.v) != 0) || (o.with(|__s| __s.v) != 0);
     }
 }
 operators!(
     S,
-    logical_not = |__lhs| -> bool { ({ S::operator_not((__lhs).clone(),) }) },
-    logical_and =
-        |__lhs, __rhs| -> bool { ({ S::operator_and((__lhs).clone(), (__rhs).clone(),) }) },
-    logical_or = |__lhs, __rhs| -> bool { ({ S::operator_or((__lhs).clone(), (__rhs).clone(),) }) },
+    logical_not = |__lhs| -> bool { ({ S::operator_not(LvalueRef::bind((__lhs).clone()),) }) },
+    logical_and = |__lhs, __rhs| -> bool {
+        ({ S::operator_and(LvalueRef::bind((__lhs).clone()), (__rhs).clone()) })
+    },
+    logical_or = |__lhs, __rhs| -> bool {
+        ({ S::operator_or(LvalueRef::bind((__lhs).clone()), (__rhs).clone()) })
+    },
 );
 pub fn main() {
     __cpp2rust_init_globals();
@@ -39,12 +45,12 @@ pub fn main() {
 fn main_0() -> i32 {
     let t: Value<S> = Rc::new(RefCell::new(S { v: 1 }));
     let f: Value<S> = Rc::new(RefCell::new(S { v: 0 }));
-    assert!(({ S::operator_not(f.as_pointer(),) }));
-    assert!(!({ S::operator_not(t.as_pointer(),) }));
-    assert!(({ S::operator_and(t.as_pointer(), t.as_pointer(),) }));
-    assert!(!({ S::operator_and(t.as_pointer(), f.as_pointer(),) }));
-    assert!(({ S::operator_or(t.as_pointer(), f.as_pointer(),) }));
-    assert!(!({ S::operator_or(f.as_pointer(), f.as_pointer(),) }));
+    assert!(({ S::operator_not(LvalueRef::bind(f.as_pointer()),) }));
+    assert!(!({ S::operator_not(LvalueRef::bind(t.as_pointer()),) }));
+    assert!(({ S::operator_and(LvalueRef::bind(t.as_pointer()), t.as_pointer(),) }));
+    assert!(!({ S::operator_and(LvalueRef::bind(t.as_pointer()), f.as_pointer(),) }));
+    assert!(({ S::operator_or(LvalueRef::bind(t.as_pointer()), f.as_pointer(),) }));
+    assert!(!({ S::operator_or(LvalueRef::bind(f.as_pointer()), f.as_pointer(),) }));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

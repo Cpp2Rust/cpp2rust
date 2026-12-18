@@ -15,35 +15,54 @@ pub struct p38_insert_range_by_conversion_function_Ratio {
     pub num: i32,
 }
 impl p38_insert_range_by_conversion_function_Ratio {
-    pub unsafe fn to_i32(this: *const Self) -> i32 {
+    pub unsafe fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = (this.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
         return (*this).num;
     }
 }
 operators!(
     p38_insert_range_by_conversion_function_Ratio,
     is_equal = |__lhs, __rhs| {
-        ((p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
-            == (p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
+        ((p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
+            &raw const (*__lhs),
+        ))) == (p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
+            &raw const (*__rhs),
+        ))))
     },
     is_not_equal = |__lhs, __rhs| {
-        ((p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
-            != (p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
+        ((p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
+            &raw const (*__lhs),
+        ))) != (p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
+            &raw const (*__rhs),
+        ))))
     },
     is_less = |__lhs, __rhs| {
-        ((p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
-            < (p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
+        ((p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
+            &raw const (*__lhs),
+        ))) < (p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
+            &raw const (*__rhs),
+        ))))
     },
     is_greater = |__lhs, __rhs| {
-        ((p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
-            > (p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
+        ((p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
+            &raw const (*__lhs),
+        ))) > (p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
+            &raw const (*__rhs),
+        ))))
     },
     is_less_equal = |__lhs, __rhs| {
-        ((p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
-            <= (p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
+        ((p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
+            &raw const (*__lhs),
+        ))) <= (p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
+            &raw const (*__rhs),
+        ))))
     },
     is_greater_equal = |__lhs, __rhs| {
-        ((p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__lhs)))
-            >= (p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__rhs))))
+        ((p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
+            &raw const (*__lhs),
+        ))) >= (p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
+            &raw const (*__rhs),
+        ))))
     },
 );
 pub unsafe fn test_0() {
@@ -78,8 +97,9 @@ pub unsafe fn test_0() {
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
                     __return.write(
-                        (p38_insert_range_by_conversion_function_Ratio::to_i32(&raw const (*__arg0))
-                            as i64),
+                        (p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
+                            &raw const (*__arg0),
+                        )) as i64),
                     );
                 },
             ));
@@ -98,10 +118,12 @@ pub struct p38_insert_range_best_conversion_function_Level {
     pub raw_: i32,
 }
 impl p38_insert_range_best_conversion_function_Level {
-    pub unsafe fn to_i16(this: *const Self) -> i16 {
+    pub unsafe fn to_i16(this: LvalueRef<Const<Self>>) -> i16 {
+        let this = (this.as_ptr() as *const p38_insert_range_best_conversion_function_Level);
         return ((*this).raw_ as i16);
     }
-    pub unsafe fn to_i64(this: *const Self) -> i64 {
+    pub unsafe fn to_i64(this: LvalueRef<Const<Self>>) -> i64 {
+        let this = (this.as_ptr() as *const p38_insert_range_best_conversion_function_Level);
         return (((*this).raw_ as i64) * (100_i64));
     }
 }
@@ -137,9 +159,9 @@ pub unsafe fn test_1() {
                 |__dst, __src| {
                     let (__return, (__arg0,)) = (__dst, (__src,));
                     __return.write(
-                        (p38_insert_range_best_conversion_function_Level::to_i16(
+                        (p38_insert_range_best_conversion_function_Level::to_i16(LvalueRef::bind(
                             &raw const (*__arg0),
-                        ) as i32),
+                        )) as i32),
                     );
                 },
             ));
@@ -461,9 +483,10 @@ impl p67_assign_fill_Element {
 }
 impl CopyAssignable for p67_assign_fill_Element {
     unsafe fn copy_assign(
-        this: *mut Self,
+        this: LvalueRef<Self>,
         other: LvalueRef<Const<p67_assign_fill_Element>>,
     ) -> *mut p67_assign_fill_Element {
+        let this = (this.as_ptr() as *mut p67_assign_fill_Element);
         let other = (other.as_ptr() as *const p67_assign_fill_Element);
         (*this).value = (*other).value;
         return &mut (*this);

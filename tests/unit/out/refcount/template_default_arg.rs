@@ -87,7 +87,8 @@ impl S_NoDefault_ {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
         field!(this, v).write(v);
     }
-    pub fn get(this: Ptr<Self>, mut t: NoDefault) -> i32 {
+    pub fn get(this: LvalueRef<Const<Self>>, mut t: NoDefault) -> i32 {
+        let this = this.as_pointer();
         return (this.with(|__s| __s.v) + t.v);
     }
 }
@@ -143,7 +144,7 @@ fn main_0() -> i32 {
     object!(s, S_NoDefault_::constructor_1(1));
     assert!(
         (({
-            S_NoDefault_::get(s.as_pointer(), {
+            S_NoDefault_::get(LvalueRef::bind(s.as_pointer()), {
                 let __v: Value<NoDefault> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 NoDefault::constructor_1(__v.as_pointer(), 4);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()

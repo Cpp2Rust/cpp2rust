@@ -35,15 +35,18 @@ impl Tracked {
         (&raw mut (*this).id).write(id);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_2)).prefix_inc();
     }
-    pub unsafe fn get(this: *const Self) -> i32 {
+    pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = (this.as_ptr() as *const Tracked);
         return (*this).id;
     }
-    pub unsafe fn bump(this: *mut Self) -> i32 {
+    pub unsafe fn bump(this: LvalueRef<Self>) -> i32 {
+        let this = (this.as_ptr() as *mut Tracked);
         return (*(*this).id.prefix_inc());
     }
 }
 impl Destructible for Tracked {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut Tracked);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut destructions_1)).postfix_inc())
                 as usize] = (*this).id;
@@ -77,13 +80,15 @@ pub struct Source {
     pub id: i32,
 }
 impl Source {
-    pub unsafe fn to_Tracked(this: *const Self, __return: *mut Tracked) {
+    pub unsafe fn to_Tracked(this: LvalueRef<Const<Self>>, __return: *mut Tracked) {
+        let this = (this.as_ptr() as *const Source);
         Tracked::constructor_1(__return, (*this).id);
         return;
     }
 }
 impl Destructible for Source {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut Source);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut destructions_1)).postfix_inc())
                 as usize] = -(*this).id;
@@ -98,11 +103,11 @@ operators!(
             ({
                 temporary!(
                     __tmp_0,
-                    Source::to_Tracked(&raw const (*__lhs), &raw mut __tmp_0,)
+                    Source::to_Tracked(LvalueRef::bind(&raw const (*__lhs)), &raw mut __tmp_0,)
                 );
                 temporary!(
                     __tmp_1,
-                    Source::to_Tracked(&raw const (*__rhs), &raw mut __tmp_1,)
+                    Source::to_Tracked(LvalueRef::bind(&raw const (*__rhs)), &raw mut __tmp_1,)
                 );
                 operator_lt_5(&mut __tmp_0, &mut __tmp_1)
             })
@@ -115,11 +120,11 @@ operators!(
             ({
                 temporary!(
                     __tmp_2,
-                    Source::to_Tracked(&raw const (*__lhs), &raw mut __tmp_2,)
+                    Source::to_Tracked(LvalueRef::bind(&raw const (*__lhs)), &raw mut __tmp_2,)
                 );
                 temporary!(
                     __tmp_3,
-                    Source::to_Tracked(&raw const (*__rhs), &raw mut __tmp_3,)
+                    Source::to_Tracked(LvalueRef::bind(&raw const (*__rhs)), &raw mut __tmp_3,)
                 );
                 operator_add_6(&mut __tmp_2, &mut __tmp_3)
             })
@@ -137,7 +142,8 @@ pub struct Plain {
     pub id: i32,
 }
 impl Destructible for Plain {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut Plain);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut destructions_1)).postfix_inc())
                 as usize] = (*this).id;
@@ -253,7 +259,9 @@ pub unsafe fn test_15() {
     assert!(((id) == (1)) && ((count_4()) == (1)));
     let mut alive: bool = {
         temporary!(__tmp_9: Tracked = ZeroInitialization::zero_init());
-        ((Tracked::get(&(*(temporary!(__tmp_9, make_7(&raw mut __tmp_9, 2,)))))) == (2))
+        ((Tracked::get(LvalueRef::bind(
+            &(*(temporary!(__tmp_9, make_7(&raw mut __tmp_9, 2,)))),
+        ))) == (2))
             && ((count_4()) == (1))
     };
     assert!(alive);
@@ -264,7 +272,9 @@ pub unsafe fn test_15() {
     );
     let mut bumped: i32 = {
         temporary!(__tmp_10: Tracked = ZeroInitialization::zero_init());
-        Tracked::bump(&mut (*(temporary!(__tmp_10, make_7(&raw mut __tmp_10, 3,)))))
+        Tracked::bump(LvalueRef::bind(
+            &mut (*(temporary!(__tmp_10, make_7(&raw mut __tmp_10, 3,)))),
+        ))
     };
     assert!(
         (((bumped) == (4)) && ((count_4()) == (3)))
@@ -490,14 +500,15 @@ impl p4_pointer_into_argument_temporary_Text {
             }
         };
     }
-    pub unsafe fn data(this: *const Self) -> *const libc::c_char {
+    pub unsafe fn data(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
+        let this = (this.as_ptr() as *const p4_pointer_into_argument_temporary_Text);
         return CxxVector::data_const((&(*this).chars).bind_lvalue_const());
     }
 }
 pub unsafe fn data_of_23(
     text: *const p4_pointer_into_argument_temporary_Text,
 ) -> *const libc::c_char {
-    return p4_pointer_into_argument_temporary_Text::data(&raw const (*text));
+    return p4_pointer_into_argument_temporary_Text::data(LvalueRef::bind(&raw const (*text)));
 }
 pub unsafe fn make_24(__return: *mut p4_pointer_into_argument_temporary_Text) {
     p4_pointer_into_argument_temporary_Text::constructor_1(
@@ -559,19 +570,21 @@ impl p4_pointer_into_conditional_temporary_Text {
     pub unsafe fn constructor_1(this: *mut Self, mut first: libc::c_char) {
         (&raw mut (*this).chars).write([first, (0 as libc::c_char)]);
     }
-    pub unsafe fn data(this: *const Self) -> *const libc::c_char {
+    pub unsafe fn data(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
+        let this = (this.as_ptr() as *const p4_pointer_into_conditional_temporary_Text);
         return (*this).chars.as_ptr();
     }
 }
 impl Destructible for p4_pointer_into_conditional_temporary_Text {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut p4_pointer_into_conditional_temporary_Text);
         (*this).chars[(0) as usize] = (0 as libc::c_char);
     }
 }
 pub unsafe fn data_of_27(
     text: *const p4_pointer_into_conditional_temporary_Text,
 ) -> *const libc::c_char {
-    return p4_pointer_into_conditional_temporary_Text::data(&raw const (*text));
+    return p4_pointer_into_conditional_temporary_Text::data(LvalueRef::bind(&raw const (*text)));
 }
 pub unsafe fn make_28(
     __return: *mut p4_pointer_into_conditional_temporary_Text,
@@ -1218,7 +1231,8 @@ pub unsafe fn test_52(mut flag: bool) {
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p4_member_function_and_pointer_arguments_Receiver {}
 impl p4_member_function_and_pointer_arguments_Receiver {
-    pub unsafe fn id_of(this: *const Self, tracked: *const Tracked) -> i32 {
+    pub unsafe fn id_of(this: LvalueRef<Const<Self>>, tracked: *const Tracked) -> i32 {
+        let this = (this.as_ptr() as *const p4_member_function_and_pointer_arguments_Receiver);
         return (*tracked).id;
     }
 }
@@ -1231,7 +1245,7 @@ pub unsafe fn test_53() {
         (({
             temporary!(__tmp_70, Tracked::constructor_1(&raw mut __tmp_70, 1));
             p4_member_function_and_pointer_arguments_Receiver::id_of(
-                &raw const receiver,
+                LvalueRef::bind(&raw const receiver),
                 &mut __tmp_70,
             )
         }) == (1))
@@ -1336,7 +1350,7 @@ pub unsafe fn test_61() {
             temporary!(
                 __tmp_75,
                 Source::to_Tracked(
-                    &(*(temporary!(__tmp_76 = Source { id: 1 }))),
+                    LvalueRef::bind(&(*(temporary!(__tmp_76 = Source { id: 1 })))),
                     &raw mut __tmp_75,
                 )
             );
@@ -1451,7 +1465,8 @@ pub struct p4_contextual_conversion_Truthy {
     pub tracked: Tracked,
 }
 impl p4_contextual_conversion_Truthy {
-    pub unsafe fn to_bool(this: *const Self) -> bool {
+    pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
+        let this = (this.as_ptr() as *const p4_contextual_conversion_Truthy);
         return ((count_4()) == (0));
     }
 }
@@ -1459,11 +1474,11 @@ pub unsafe fn test_65() {
     reset_3();
     if {
         temporary!(__tmp_81: p4_contextual_conversion_Truthy = ZeroInitialization::zero_init());
-        p4_contextual_conversion_Truthy::to_bool(
+        p4_contextual_conversion_Truthy::to_bool(LvalueRef::bind(
             &(*(temporary!(__tmp_81, {
                 Tracked::constructor_1(&raw mut (*&raw mut __tmp_81).tracked, 1);
             }))),
-        )
+        ))
     } {
         assert!(((count_4()) == (1)));
     } else {
@@ -1787,7 +1802,7 @@ pub unsafe fn test_76() {
             temporary!(
                 __tmp_100,
                 Source::to_Tracked(
-                    &(*(temporary!(__tmp_101 = Source { id: 1 }))),
+                    LvalueRef::bind(&(*(temporary!(__tmp_101 = Source { id: 1 })))),
                     &raw mut __tmp_100,
                 )
             )
@@ -2048,7 +2063,8 @@ pub struct p7_range_initializer_Holder {
     pub values: [i32; 2],
 }
 impl p7_range_initializer_Holder {
-    pub unsafe fn self_(this: *const Self) -> *const p7_range_initializer_Holder {
+    pub unsafe fn self_(this: LvalueRef<Const<Self>>) -> *const p7_range_initializer_Holder {
+        let this = (this.as_ptr() as *const p7_range_initializer_Holder);
         return &(*this);
     }
 }
@@ -2057,12 +2073,12 @@ pub unsafe fn test_88() {
     let mut sum: i32 = 0;
     {
         temporary!(__tmp_124: p7_range_initializer_Holder = ZeroInitialization::zero_init());
-        let __range1: *const [i32; 2] = &(*p7_range_initializer_Holder::self_(
+        let __range1: *const [i32; 2] = &(*p7_range_initializer_Holder::self_(LvalueRef::bind(
             &(*(temporary!(__tmp_124, {
                 Tracked::constructor_1(&raw mut (*&raw mut __tmp_124).tracked, 1);
                 (&raw mut (*&raw mut __tmp_124).values).write([2, 3]);
             }))),
-        ))
+        )))
         .values;
         let mut __begin1: *const i32 = (*__range1).as_ptr();
         let mut __end1: *const i32 = (*__range1).as_ptr().offset((2_i64) as isize);
@@ -2298,7 +2314,8 @@ impl p8_extended_order_with_statics_Static {
     }
 }
 impl Destructible for p8_extended_order_with_statics_Static {
-    unsafe fn destroy(this: *mut Self) {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut p8_extended_order_with_statics_Static);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut order_98))
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut next_99)).postfix_inc()) as usize] =
             (*this).id;
@@ -2327,7 +2344,9 @@ pub static mut first_100: std::cell::LazyCell<p8_extended_order_with_statics_Sta
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut first_100))
+                Destructible::destroy(BindTo::bind_lvalue(std::cell::LazyCell::force_mut(
+                    &mut *&raw mut first_100,
+                )))
             });
             __static
         }
@@ -2342,7 +2361,9 @@ static mut __tmp_134: std::cell::LazyCell<p8_extended_order_with_statics_Static>
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_134))
+                Destructible::destroy(BindTo::bind_lvalue(std::cell::LazyCell::force_mut(
+                    &mut *&raw mut __tmp_134,
+                )))
             });
             __static
         }
@@ -2361,7 +2382,9 @@ pub static mut last_102: std::cell::LazyCell<p8_extended_order_with_statics_Stat
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut last_102))
+                Destructible::destroy(BindTo::bind_lvalue(std::cell::LazyCell::force_mut(
+                    &mut *&raw mut last_102,
+                )))
             });
             __static
         }
@@ -2388,7 +2411,9 @@ static mut __tmp_135: std::cell::LazyCell<p8_extended_order_with_statics_Static>
                 __v
             };
             libcc2rs::register_static_destructor(|| {
-                Destructible::destroy(std::cell::LazyCell::force_mut(&mut *&raw mut __tmp_135))
+                Destructible::destroy(BindTo::bind_lvalue(std::cell::LazyCell::force_mut(
+                    &mut *&raw mut __tmp_135,
+                )))
             });
             __static
         }

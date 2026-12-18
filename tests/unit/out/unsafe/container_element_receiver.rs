@@ -91,7 +91,9 @@ unsafe fn main_0() -> i32 {
     (*CxxVector::front((pick_0(&mut v, &mut h.vec_, false)).bind_lvalue())) = 7;
     assert!(((*CxxVector::element((&mut h.vec_).bind_lvalue(), 0_usize)) == (7)));
     let mut m: Map<i32, (i32, CxxVector<i32>)> = Map::new();
-    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe { Destructible::destroy(__p) });
+    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
+        Destructible::destroy(BindTo::bind_lvalue(__p))
+    });
     CxxVector::push_back_rvalue(
         (&mut (*m.subscript_move(&mut (1), || ZeroInitialization::zero_init()))).bind_lvalue(),
         (&mut (8)).bind_rvalue(),

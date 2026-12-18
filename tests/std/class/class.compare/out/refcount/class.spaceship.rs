@@ -21,9 +21,10 @@ pub struct p1_memberwise_in_declaration_order_Date {
 }
 impl p1_memberwise_in_declaration_order_Date {
     pub fn operator_cmp(
-        this: Ptr<Self>,
+        this: LvalueRef<Const<Self>>,
         _a0: Ptr<p1_memberwise_in_declaration_order_Date>,
     ) -> libcc2rs::StrongOrdering {
+        let this = this.as_pointer();
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
@@ -53,7 +54,11 @@ impl p1_memberwise_in_declaration_order_Date {
         }
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
-    pub fn operator_eq(this: Ptr<Self>, _a0: Ptr<p1_memberwise_in_declaration_order_Date>) -> bool {
+    pub fn operator_eq(
+        this: LvalueRef<Const<Self>>,
+        _a0: Ptr<p1_memberwise_in_declaration_order_Date>,
+    ) -> bool {
+        let this = this.as_pointer();
         return ({ this.with(|__s| __s.year) } == { _a0.with(|__s| __s.year) })
             && (({ this.with(|__s| __s.month) } == { _a0.with(|__s| __s.month) })
                 && ({ this.with(|__s| __s.day) } == { _a0.with(|__s| __s.day) }));
@@ -62,18 +67,26 @@ impl p1_memberwise_in_declaration_order_Date {
 operators!(
     p1_memberwise_in_declaration_order_Date,
     is_equal = |__lhs, __rhs| {
-        ({ p1_memberwise_in_declaration_order_Date::operator_eq((__lhs).clone(), (__rhs).clone()) })
+        ({
+            p1_memberwise_in_declaration_order_Date::operator_eq(
+                LvalueRef::bind((__lhs).clone()),
+                (__rhs).clone(),
+            )
+        })
     },
     is_not_equal = |__lhs, __rhs| {
         !({
-            p1_memberwise_in_declaration_order_Date::operator_eq((__lhs).clone(), (__rhs).clone())
+            p1_memberwise_in_declaration_order_Date::operator_eq(
+                LvalueRef::bind((__lhs).clone()),
+                (__rhs).clone(),
+            )
         })
     },
     is_less = |__lhs, __rhs| {
         libcc2rs::is_lt(
             ({
                 p1_memberwise_in_declaration_order_Date::operator_cmp(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                     (__rhs).clone(),
                 )
             }),
@@ -83,7 +96,7 @@ operators!(
         libcc2rs::is_gt(
             ({
                 p1_memberwise_in_declaration_order_Date::operator_cmp(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                     (__rhs).clone(),
                 )
             }),
@@ -93,7 +106,7 @@ operators!(
         libcc2rs::is_lteq(
             ({
                 p1_memberwise_in_declaration_order_Date::operator_cmp(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                     (__rhs).clone(),
                 )
             }),
@@ -103,7 +116,7 @@ operators!(
         libcc2rs::is_gteq(
             ({
                 p1_memberwise_in_declaration_order_Date::operator_cmp(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                     (__rhs).clone(),
                 )
             }),
@@ -111,7 +124,10 @@ operators!(
     },
     three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
         ({
-            p1_memberwise_in_declaration_order_Date::operator_cmp((__lhs).clone(), (__rhs).clone())
+            p1_memberwise_in_declaration_order_Date::operator_cmp(
+                LvalueRef::bind((__lhs).clone()),
+                (__rhs).clone(),
+            )
         })
     },
 );
@@ -137,7 +153,7 @@ pub fn test_0() {
     assert!(libcc2rs::is_lt(
         ({
             p1_memberwise_in_declaration_order_Date::operator_cmp(
-                earlier.as_pointer(),
+                LvalueRef::bind(earlier.as_pointer()),
                 later_day.as_pointer(),
             )
         })
@@ -145,7 +161,7 @@ pub fn test_0() {
     assert!(libcc2rs::is_gt(
         ({
             p1_memberwise_in_declaration_order_Date::operator_cmp(
-                later_year.as_pointer(),
+                LvalueRef::bind(later_year.as_pointer()),
                 later_day.as_pointer(),
             )
         })
@@ -153,7 +169,7 @@ pub fn test_0() {
     assert!(libcc2rs::is_eq(
         ({
             p1_memberwise_in_declaration_order_Date::operator_cmp(
-                earlier.as_pointer(),
+                LvalueRef::bind(earlier.as_pointer()),
                 earlier.as_pointer(),
             )
         })
@@ -161,7 +177,7 @@ pub fn test_0() {
     assert!(libcc2rs::is_lt(
         ({
             p1_memberwise_in_declaration_order_Date::operator_cmp(
-                earlier.as_pointer(),
+                LvalueRef::bind(earlier.as_pointer()),
                 later_day.as_pointer(),
             )
         })
@@ -169,7 +185,7 @@ pub fn test_0() {
     assert!(libcc2rs::is_gt(
         ({
             p1_memberwise_in_declaration_order_Date::operator_cmp(
-                later_year.as_pointer(),
+                LvalueRef::bind(later_year.as_pointer()),
                 earlier.as_pointer(),
             )
         })
@@ -177,7 +193,7 @@ pub fn test_0() {
     assert!(libcc2rs::is_lteq(
         ({
             p1_memberwise_in_declaration_order_Date::operator_cmp(
-                earlier.as_pointer(),
+                LvalueRef::bind(earlier.as_pointer()),
                 earlier.as_pointer(),
             )
         })
@@ -185,7 +201,7 @@ pub fn test_0() {
     assert!(libcc2rs::is_gteq(
         ({
             p1_memberwise_in_declaration_order_Date::operator_cmp(
-                later_year.as_pointer(),
+                LvalueRef::bind(later_year.as_pointer()),
                 later_day.as_pointer(),
             )
         })
@@ -193,7 +209,7 @@ pub fn test_0() {
     assert!(
         ({
             p1_memberwise_in_declaration_order_Date::operator_eq(
-                earlier.as_pointer(),
+                LvalueRef::bind(earlier.as_pointer()),
                 earlier.as_pointer(),
             )
         })
@@ -201,7 +217,7 @@ pub fn test_0() {
     assert!(
         !({
             p1_memberwise_in_declaration_order_Date::operator_eq(
-                earlier.as_pointer(),
+                LvalueRef::bind(earlier.as_pointer()),
                 later_day.as_pointer(),
             )
         })
@@ -220,9 +236,10 @@ pub struct p2_common_comparison_category_Reading {
 }
 impl p2_common_comparison_category_Reading {
     pub fn operator_cmp(
-        this: Ptr<Self>,
+        this: LvalueRef<Const<Self>>,
         _a0: Ptr<p2_common_comparison_category_Reading>,
     ) -> libcc2rs::PartialOrdering {
+        let this = this.as_pointer();
         {
             let cmp: Value<libcc2rs::PartialOrdering> =
                 Rc::new(RefCell::new(libcc2rs::PartialOrdering::from(
@@ -250,7 +267,11 @@ impl p2_common_comparison_category_Reading {
             ({ (*libcc2rs::strong_ordering_equal().upgrade().deref()) }),
         );
     }
-    pub fn operator_eq(this: Ptr<Self>, _a0: Ptr<p2_common_comparison_category_Reading>) -> bool {
+    pub fn operator_eq(
+        this: LvalueRef<Const<Self>>,
+        _a0: Ptr<p2_common_comparison_category_Reading>,
+    ) -> bool {
+        let this = this.as_pointer();
         return ({ this.with(|__s| __s.sensor) } == { _a0.with(|__s| __s.sensor) })
             && ({ this.with(|__s| __s.value) } == { _a0.with(|__s| __s.value) });
     }
@@ -258,16 +279,26 @@ impl p2_common_comparison_category_Reading {
 operators!(
     p2_common_comparison_category_Reading,
     is_equal = |__lhs, __rhs| {
-        ({ p2_common_comparison_category_Reading::operator_eq((__lhs).clone(), (__rhs).clone()) })
+        ({
+            p2_common_comparison_category_Reading::operator_eq(
+                LvalueRef::bind((__lhs).clone()),
+                (__rhs).clone(),
+            )
+        })
     },
     is_not_equal = |__lhs, __rhs| {
-        !({ p2_common_comparison_category_Reading::operator_eq((__lhs).clone(), (__rhs).clone()) })
+        !({
+            p2_common_comparison_category_Reading::operator_eq(
+                LvalueRef::bind((__lhs).clone()),
+                (__rhs).clone(),
+            )
+        })
     },
     is_less = |__lhs, __rhs| {
         libcc2rs::is_lt(
             ({
                 p2_common_comparison_category_Reading::operator_cmp(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                     (__rhs).clone(),
                 )
             }),
@@ -277,7 +308,7 @@ operators!(
         libcc2rs::is_gt(
             ({
                 p2_common_comparison_category_Reading::operator_cmp(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                     (__rhs).clone(),
                 )
             }),
@@ -287,7 +318,7 @@ operators!(
         libcc2rs::is_lteq(
             ({
                 p2_common_comparison_category_Reading::operator_cmp(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                     (__rhs).clone(),
                 )
             }),
@@ -297,14 +328,19 @@ operators!(
         libcc2rs::is_gteq(
             ({
                 p2_common_comparison_category_Reading::operator_cmp(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                     (__rhs).clone(),
                 )
             }),
         )
     },
     three_way = |__lhs, __rhs| -> libcc2rs::PartialOrdering {
-        ({ p2_common_comparison_category_Reading::operator_cmp((__lhs).clone(), (__rhs).clone()) })
+        ({
+            p2_common_comparison_category_Reading::operator_cmp(
+                LvalueRef::bind((__lhs).clone()),
+                (__rhs).clone(),
+            )
+        })
     },
 );
 pub fn test_1() {
@@ -320,28 +356,43 @@ pub fn test_1() {
         }));
     let order: Value<libcc2rs::PartialOrdering> = Rc::new(RefCell::new(
         ({
-            p2_common_comparison_category_Reading::operator_cmp(low.as_pointer(), high.as_pointer())
+            p2_common_comparison_category_Reading::operator_cmp(
+                LvalueRef::bind(low.as_pointer()),
+                high.as_pointer(),
+            )
         }),
     ));
     assert!(libcc2rs::is_lt(({ (*order.borrow()) })));
     assert!(libcc2rs::is_lt(
         ({
-            p2_common_comparison_category_Reading::operator_cmp(low.as_pointer(), high.as_pointer())
+            p2_common_comparison_category_Reading::operator_cmp(
+                LvalueRef::bind(low.as_pointer()),
+                high.as_pointer(),
+            )
         })
     ));
     assert!(libcc2rs::is_gt(
         ({
-            p2_common_comparison_category_Reading::operator_cmp(high.as_pointer(), low.as_pointer())
+            p2_common_comparison_category_Reading::operator_cmp(
+                LvalueRef::bind(high.as_pointer()),
+                low.as_pointer(),
+            )
         })
     ));
     assert!(libcc2rs::is_lteq(
         ({
-            p2_common_comparison_category_Reading::operator_cmp(low.as_pointer(), low.as_pointer())
+            p2_common_comparison_category_Reading::operator_cmp(
+                LvalueRef::bind(low.as_pointer()),
+                low.as_pointer(),
+            )
         })
     ));
     assert!(libcc2rs::is_gteq(
         ({
-            p2_common_comparison_category_Reading::operator_cmp(high.as_pointer(), low.as_pointer())
+            p2_common_comparison_category_Reading::operator_cmp(
+                LvalueRef::bind(high.as_pointer()),
+                low.as_pointer(),
+            )
         })
     ));
 }
@@ -357,9 +408,10 @@ pub struct weak_ordering_from_user_operator_Fraction {
 }
 impl weak_ordering_from_user_operator_Fraction {
     pub fn operator_cmp(
-        this: Ptr<Self>,
+        this: LvalueRef<Const<Self>>,
         other: Ptr<weak_ordering_from_user_operator_Fraction>,
     ) -> libcc2rs::WeakOrdering {
+        let this = this.as_pointer();
         return libcc2rs::WeakOrdering::from(libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
             &({ this.with(|__s| __s.numerator) } * { other.with(|__s| __s.denominator) }),
             &({ other.with(|__s| __s.numerator) } * { this.with(|__s| __s.denominator) }),
@@ -372,7 +424,7 @@ operators!(
         libcc2rs::is_lt(
             ({
                 weak_ordering_from_user_operator_Fraction::operator_cmp(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                     (__rhs).clone(),
                 )
             }),
@@ -382,7 +434,7 @@ operators!(
         libcc2rs::is_gt(
             ({
                 weak_ordering_from_user_operator_Fraction::operator_cmp(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                     (__rhs).clone(),
                 )
             }),
@@ -392,7 +444,7 @@ operators!(
         libcc2rs::is_lteq(
             ({
                 weak_ordering_from_user_operator_Fraction::operator_cmp(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                     (__rhs).clone(),
                 )
             }),
@@ -402,7 +454,7 @@ operators!(
         libcc2rs::is_gteq(
             ({
                 weak_ordering_from_user_operator_Fraction::operator_cmp(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                     (__rhs).clone(),
                 )
             }),
@@ -428,7 +480,7 @@ pub fn test_2() {
     assert!(libcc2rs::is_eq(
         ({
             weak_ordering_from_user_operator_Fraction::operator_cmp(
-                half.as_pointer(),
+                LvalueRef::bind(half.as_pointer()),
                 two_quarters.as_pointer(),
             )
         })
@@ -436,7 +488,7 @@ pub fn test_2() {
     assert!(libcc2rs::is_lt(
         ({
             weak_ordering_from_user_operator_Fraction::operator_cmp(
-                third.as_pointer(),
+                LvalueRef::bind(third.as_pointer()),
                 half.as_pointer(),
             )
         })
@@ -444,7 +496,7 @@ pub fn test_2() {
     assert!(libcc2rs::is_lt(
         ({
             weak_ordering_from_user_operator_Fraction::operator_cmp(
-                third.as_pointer(),
+                LvalueRef::bind(third.as_pointer()),
                 half.as_pointer(),
             )
         })
@@ -452,7 +504,7 @@ pub fn test_2() {
     assert!(libcc2rs::is_gt(
         ({
             weak_ordering_from_user_operator_Fraction::operator_cmp(
-                half.as_pointer(),
+                LvalueRef::bind(half.as_pointer()),
                 third.as_pointer(),
             )
         })
@@ -460,7 +512,7 @@ pub fn test_2() {
     assert!(libcc2rs::is_lteq(
         ({
             weak_ordering_from_user_operator_Fraction::operator_cmp(
-                half.as_pointer(),
+                LvalueRef::bind(half.as_pointer()),
                 two_quarters.as_pointer(),
             )
         })
@@ -468,7 +520,7 @@ pub fn test_2() {
     assert!(libcc2rs::is_gteq(
         ({
             weak_ordering_from_user_operator_Fraction::operator_cmp(
-                half.as_pointer(),
+                LvalueRef::bind(half.as_pointer()),
                 two_quarters.as_pointer(),
             )
         })
@@ -510,9 +562,10 @@ pub struct partial_ordering_from_user_operator_Interval {
 }
 impl partial_ordering_from_user_operator_Interval {
     pub fn operator_cmp(
-        this: Ptr<Self>,
+        this: LvalueRef<Const<Self>>,
         other: Ptr<partial_ordering_from_user_operator_Interval>,
     ) -> libcc2rs::PartialOrdering {
+        let this = this.as_pointer();
         if ({ this.with(|__s| __s.high) } < { other.with(|__s| __s.low) }) {
             return (*libcc2rs::partial_ordering_less().upgrade().deref());
         }
@@ -533,7 +586,7 @@ operators!(
         libcc2rs::is_lt(
             ({
                 partial_ordering_from_user_operator_Interval::operator_cmp(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                     (__rhs).clone(),
                 )
             }),
@@ -543,7 +596,7 @@ operators!(
         libcc2rs::is_gt(
             ({
                 partial_ordering_from_user_operator_Interval::operator_cmp(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                     (__rhs).clone(),
                 )
             }),
@@ -553,7 +606,7 @@ operators!(
         libcc2rs::is_lteq(
             ({
                 partial_ordering_from_user_operator_Interval::operator_cmp(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                     (__rhs).clone(),
                 )
             }),
@@ -563,7 +616,7 @@ operators!(
         libcc2rs::is_gteq(
             ({
                 partial_ordering_from_user_operator_Interval::operator_cmp(
-                    (__lhs).clone(),
+                    LvalueRef::bind((__lhs).clone()),
                     (__rhs).clone(),
                 )
             }),
@@ -589,7 +642,7 @@ pub fn test_3() {
     assert!(libcc2rs::is_lt(
         ({
             partial_ordering_from_user_operator_Interval::operator_cmp(
-                early.as_pointer(),
+                LvalueRef::bind(early.as_pointer()),
                 late.as_pointer(),
             )
         })
@@ -597,7 +650,7 @@ pub fn test_3() {
     assert!(libcc2rs::is_gt(
         ({
             partial_ordering_from_user_operator_Interval::operator_cmp(
-                late.as_pointer(),
+                LvalueRef::bind(late.as_pointer()),
                 early.as_pointer(),
             )
         })
@@ -605,7 +658,7 @@ pub fn test_3() {
     assert!(libcc2rs::is_lteq(
         ({
             partial_ordering_from_user_operator_Interval::operator_cmp(
-                early.as_pointer(),
+                LvalueRef::bind(early.as_pointer()),
                 early.as_pointer(),
             )
         })
@@ -614,7 +667,7 @@ pub fn test_3() {
         !(libcc2rs::is_lt(
             ({
                 partial_ordering_from_user_operator_Interval::operator_cmp(
-                    early.as_pointer(),
+                    LvalueRef::bind(early.as_pointer()),
                     overlapping.as_pointer(),
                 )
             })
@@ -624,7 +677,7 @@ pub fn test_3() {
         !(libcc2rs::is_gt(
             ({
                 partial_ordering_from_user_operator_Interval::operator_cmp(
-                    early.as_pointer(),
+                    LvalueRef::bind(early.as_pointer()),
                     overlapping.as_pointer(),
                 )
             })
@@ -634,7 +687,7 @@ pub fn test_3() {
         !(libcc2rs::is_lteq(
             ({
                 partial_ordering_from_user_operator_Interval::operator_cmp(
-                    early.as_pointer(),
+                    LvalueRef::bind(early.as_pointer()),
                     overlapping.as_pointer(),
                 )
             })
@@ -644,7 +697,7 @@ pub fn test_3() {
         !(libcc2rs::is_gteq(
             ({
                 partial_ordering_from_user_operator_Interval::operator_cmp(
-                    early.as_pointer(),
+                    LvalueRef::bind(early.as_pointer()),
                     overlapping.as_pointer(),
                 )
             })
@@ -654,7 +707,7 @@ pub fn test_3() {
         let __a = libcc2rs::PartialOrdering::from(
             ({
                 partial_ordering_from_user_operator_Interval::operator_cmp(
-                    early.as_pointer(),
+                    LvalueRef::bind(early.as_pointer()),
                     overlapping.as_pointer(),
                 )
             }),

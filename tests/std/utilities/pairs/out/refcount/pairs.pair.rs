@@ -12,7 +12,7 @@ pub fn test_0() {
         Rc::new(RefCell::new(2)),
     )));
     let _dtor_source = std::mem::DropGuard::new(source.clone(), |__p| {
-        Destructible::destroy(__p.as_pointer())
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
     });
     object!(
         target,
@@ -35,14 +35,16 @@ pub fn test_0() {
 }
 pub fn test_1() {
     let owner: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Ptr::alloc(3).to_owned_opt()));
-    let _dtor_owner =
-        std::mem::DropGuard::new(owner.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_owner = std::mem::DropGuard::new(owner.clone(), |__p| {
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+    });
     let moved: Value<(Value<Option<Value<i32>>>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(cpp_move!(owner.as_pointer()))),
         Rc::new(RefCell::new(1)),
     )));
-    let _dtor_moved =
-        std::mem::DropGuard::new(moved.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_moved = std::mem::DropGuard::new(moved.clone(), |__p| {
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+    });
     assert!(({ (*owner.borrow()).as_pointer() }).is_null());
     assert!(((({ (*(*moved.borrow()).0.borrow()).as_pointer() }).read()) == 3));
     assert!(({ ((*(*moved.borrow()).1.borrow()) == 1) }));
@@ -51,8 +53,9 @@ pub fn test_1() {
         __bytes.push(0);
         __bytes
     }));
-    let _dtor_text =
-        std::mem::DropGuard::new(text.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_text = std::mem::DropGuard::new(text.clone(), |__p| {
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+    });
     let moved_text: Value<(Value<Vec<i8>>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(
             text.as_pointer()
@@ -61,7 +64,7 @@ pub fn test_1() {
         Rc::new(RefCell::new(2)),
     )));
     let _dtor_moved_text = std::mem::DropGuard::new(moved_text.clone(), |__p| {
-        Destructible::destroy(__p.as_pointer())
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
     });
     assert!(
         ({
@@ -84,7 +87,7 @@ pub fn test_1() {
         Rc::new(RefCell::new(3)),
     )));
     let _dtor_copied = std::mem::DropGuard::new(copied.clone(), |__p| {
-        Destructible::destroy(__p.as_pointer())
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
     });
     assert!((CxxVector::size((values.as_pointer()).bind_lvalue_const()) == 2_usize));
     assert!(
@@ -116,7 +119,7 @@ pub fn test_2() {
         Rc::new(RefCell::new(Ptr::alloc(81).to_owned_opt())),
     )));
     let _dtor_source = std::mem::DropGuard::new(source.clone(), |__p| {
-        Destructible::destroy(__p.as_pointer())
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
     });
     let mut original: Ptr<i32> = ({ (*(*source.borrow()).1.borrow()).as_pointer() });
     object!(
@@ -150,7 +153,7 @@ pub fn test_3() {
         Rc::new(RefCell::new(Ptr::alloc(9).to_owned_opt())),
     )));
     let _dtor_source = std::mem::DropGuard::new(source.clone(), |__p| {
-        Destructible::destroy(__p.as_pointer())
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
     });
     let mut original: Ptr<i32> = ({ (*(*source.borrow()).1.borrow()).as_pointer() });
     let target: Value<(Value<i64>, Value<Option<Value<i32>>>)> = Rc::new(RefCell::new((
@@ -158,7 +161,7 @@ pub fn test_3() {
         Rc::new(RefCell::new(None)),
     )));
     let _dtor_target = std::mem::DropGuard::new(target.clone(), |__p| {
-        Destructible::destroy(__p.as_pointer())
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
     });
     {
         {

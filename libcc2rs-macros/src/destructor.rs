@@ -17,8 +17,8 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
     let destroy = if is_unsafe {
         quote! {
             impl #impl_generics ::libcc2rs::DestructibleUnsafe for #name #ty_generics #where_clause {
-                unsafe fn destroy(this: *mut Self) {
-                    #(unsafe { ::libcc2rs::DestructibleUnsafe::destroy(&raw mut (*this).#destroyed) };)*
+                unsafe fn destroy(this: ::libcc2rs::LvalueRefUnsafe<Self>) {
+                    #(unsafe { ::libcc2rs::DestructibleUnsafe::destroy(::libcc2rs::BindToUnsafe::bind_lvalue(&raw mut (*this.as_ptr()).#destroyed)) };)*
                 }
             }
         }
@@ -30,8 +30,8 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
         };
         quote! {
             impl #impl_generics ::libcc2rs::Destructible for #name #ty_generics #where_clause {
-                fn destroy(#this: ::libcc2rs::Ptr<Self>) {
-                    #(::libcc2rs::Destructible::destroy(::libcc2rs::field_ptr!(this, #destroyed));)*
+                fn destroy(#this: ::libcc2rs::LvalueRef<Self>) {
+                    #(::libcc2rs::Destructible::destroy(::libcc2rs::BindTo::bind_lvalue(::libcc2rs::field_ptr!(this.as_pointer(), #destroyed)));)*
                 }
             }
         }

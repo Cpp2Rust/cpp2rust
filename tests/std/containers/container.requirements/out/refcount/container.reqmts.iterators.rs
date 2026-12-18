@@ -48,7 +48,7 @@ pub fn test_1() {
     object!(it, (RandomAccessIterator<i32>), |it| (it.clone())
         .write(CxxVector::begin((src.as_pointer()).bind_lvalue())));
     MoveAssignable::move_assign(
-        (dst.as_pointer()).bind_lvalue().as_pointer(),
+        (dst.as_pointer()).bind_lvalue(),
         (src.as_pointer()).bind_rvalue(),
     );
     assert!(

@@ -28,10 +28,12 @@ impl StructWithCtor {
             __v.prefix_dec();
         });
     }
-    pub fn x1(this: Ptr<Self>) -> Ptr<i32> {
+    pub fn x1(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
+        let this = this.as_pointer();
         return field_ptr!(this, x1_);
     }
-    pub fn x2(this: Ptr<Self>) -> Ptr<i32> {
+    pub fn x2(this: LvalueRef<Const<Self>>) -> Ptr<i32> {
+        let this = this.as_pointer();
         return field_ptr!(this, x2_);
     }
 }
@@ -80,8 +82,11 @@ fn main_0() -> i32 {
     let x: Value<i32> = Rc::new(RefCell::new(3));
     assert!(
         (((({ foo_0(x.as_pointer(),) }).read()) == 3)
-            && ((({ StructWithCtor::x1(struct_with_ctor.as_pointer(),) }).read()) == 2))
-            && ((({ StructWithCtor::x2(struct_with_ctor.as_pointer(),) }).read()) == 1)
+            && ((({ StructWithCtor::x1(LvalueRef::bind(struct_with_ctor.as_pointer()),) })
+                .read())
+                == 2))
+            && ((({ StructWithCtor::x2(LvalueRef::bind(struct_with_ctor.as_pointer()),) }).read())
+                == 1)
     );
     object!(p, Ptr_::constructor_1());
     assert!(({ (*p.borrow()).v1.v } == 11));

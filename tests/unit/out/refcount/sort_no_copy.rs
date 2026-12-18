@@ -39,7 +39,8 @@ impl Tracked {
     }
 }
 impl CopyAssignable for Tracked {
-    fn copy_assign(this: Ptr<Self>, o: LvalueRef<Const<Tracked>>) -> Ptr<Tracked> {
+    fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Tracked>>) -> Ptr<Tracked> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
@@ -47,7 +48,8 @@ impl CopyAssignable for Tracked {
     }
 }
 impl MoveAssignable for Tracked {
-    fn move_assign(this: Ptr<Self>, o: RvalueRef<Tracked>) -> Ptr<Tracked> {
+    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Tracked>) -> Ptr<Tracked> {
+        let this = this.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         return (this).clone();
@@ -455,8 +457,9 @@ fn main_0() -> i32 {
     for __tmp_11 in 0..3 {
         Bag::constructor_1(bags.as_pointer().decay().offset(__tmp_11));
     }
-    let _dtor_bags =
-        std::mem::DropGuard::new(bags.clone(), |__p| Destructible::destroy(__p.as_pointer()));
+    let _dtor_bags = std::mem::DropGuard::new(bags.clone(), |__p| {
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
+    });
     {
         let __init: Value<Tracked> = Rc::new(RefCell::new({
             let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -739,7 +742,7 @@ fn main_0() -> i32 {
                                 .bind_lvalue_const(),
                         ) {
                             CopyAssignable::copy_assign(
-                                __best.as_pointer(),
+                                __best.as_pointer().bind_lvalue(),
                                 __it.as_pointer().bind_lvalue_const(),
                             );
                         }
@@ -791,7 +794,7 @@ fn main_0() -> i32 {
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let bag_map: Value<Map<Bag, (Value<Bag>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     let _dtor_bag_map = std::mem::DropGuard::new(bag_map.clone(), |__p| {
-        Destructible::destroy(__p.as_pointer())
+        Destructible::destroy(BindTo::bind_lvalue(__p.as_pointer()))
     });
     match (CxxVector::element(
         (bag_vec.as_pointer()).bind_lvalue(),

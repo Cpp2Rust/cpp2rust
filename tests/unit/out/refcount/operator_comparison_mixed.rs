@@ -15,34 +15,46 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub fn operator_eq(this: Ptr<Self>, mut o: i32) -> bool {
+    pub fn operator_eq(this: LvalueRef<Const<Self>>, mut o: i32) -> bool {
+        let this = this.as_pointer();
         return (this.with(|__s| __s.v) == o);
     }
-    pub fn operator_ne(this: Ptr<Self>, mut o: i32) -> bool {
+    pub fn operator_ne(this: LvalueRef<Const<Self>>, mut o: i32) -> bool {
+        let this = this.as_pointer();
         return (this.with(|__s| __s.v) != o);
     }
-    pub fn operator_lt(this: Ptr<Self>, mut o: i32) -> bool {
+    pub fn operator_lt(this: LvalueRef<Const<Self>>, mut o: i32) -> bool {
+        let this = this.as_pointer();
         return (this.with(|__s| __s.v) < o);
     }
-    pub fn operator_gt(this: Ptr<Self>, mut o: f64) -> bool {
+    pub fn operator_gt(this: LvalueRef<Const<Self>>, mut o: f64) -> bool {
+        let this = this.as_pointer();
         return ((this.with(|__s| __s.v) as f64) > o);
     }
-    pub fn operator_le(this: Ptr<Self>, mut o: i64) -> bool {
+    pub fn operator_le(this: LvalueRef<Const<Self>>, mut o: i64) -> bool {
+        let this = this.as_pointer();
         return ((this.with(|__s| __s.v) as i64) <= o);
     }
-    pub fn operator_ge(this: Ptr<Self>, mut o: Ptr<i8>) -> bool {
+    pub fn operator_ge(this: LvalueRef<Const<Self>>, mut o: Ptr<i8>) -> bool {
+        let this = this.as_pointer();
         return ({ this.with(|__s| __s.v) } >= { (((o.read()) as i32) - (('0' as i8) as i32)) });
     }
 }
 operators!(
     S,
     i32,
-    is_equal = |__lhs, __rhs| { ({ S::operator_eq((__lhs).clone(), (__rhs.read()),) }) },
-    is_not_equal = |__lhs, __rhs| { ({ S::operator_ne((__lhs).clone(), (__rhs.read()),) }) },
-    is_less = |__lhs, __rhs| { ({ S::operator_lt((__lhs).clone(), (__rhs.read()),) }) },
-    is_greater = |__lhs, __rhs| { ({ S::operator_gt((__lhs).clone(), ((__rhs.read()) as f64),) }) },
-    is_less_equal =
-        |__lhs, __rhs| { ({ S::operator_le((__lhs).clone(), ((__rhs.read()) as i64),) }) },
+    is_equal =
+        |__lhs, __rhs| { ({ S::operator_eq(LvalueRef::bind((__lhs).clone()), (__rhs.read()),) }) },
+    is_not_equal =
+        |__lhs, __rhs| { ({ S::operator_ne(LvalueRef::bind((__lhs).clone()), (__rhs.read()),) }) },
+    is_less =
+        |__lhs, __rhs| { ({ S::operator_lt(LvalueRef::bind((__lhs).clone()), (__rhs.read()),) }) },
+    is_greater = |__lhs, __rhs| {
+        ({ S::operator_gt(LvalueRef::bind((__lhs).clone()), ((__rhs.read()) as f64)) })
+    },
+    is_less_equal = |__lhs, __rhs| {
+        ({ S::operator_le(LvalueRef::bind((__lhs).clone()), ((__rhs.read()) as i64)) })
+    },
 );
 operators!(
     i32,
@@ -64,13 +76,20 @@ operators!(
 operators!(
     S,
     f64,
-    is_equal = |__lhs, __rhs| { ({ S::operator_eq((__lhs).clone(), ((__rhs.read()) as i32),) }) },
-    is_not_equal =
-        |__lhs, __rhs| { ({ S::operator_ne((__lhs).clone(), ((__rhs.read()) as i32),) }) },
-    is_less = |__lhs, __rhs| { ({ S::operator_lt((__lhs).clone(), ((__rhs.read()) as i32),) }) },
-    is_greater = |__lhs, __rhs| { ({ S::operator_gt((__lhs).clone(), (__rhs.read()),) }) },
-    is_less_equal =
-        |__lhs, __rhs| { ({ S::operator_le((__lhs).clone(), ((__rhs.read()) as i64),) }) },
+    is_equal = |__lhs, __rhs| {
+        ({ S::operator_eq(LvalueRef::bind((__lhs).clone()), ((__rhs.read()) as i32)) })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        ({ S::operator_ne(LvalueRef::bind((__lhs).clone()), ((__rhs.read()) as i32)) })
+    },
+    is_less = |__lhs, __rhs| {
+        ({ S::operator_lt(LvalueRef::bind((__lhs).clone()), ((__rhs.read()) as i32)) })
+    },
+    is_greater =
+        |__lhs, __rhs| { ({ S::operator_gt(LvalueRef::bind((__lhs).clone()), (__rhs.read()),) }) },
+    is_less_equal = |__lhs, __rhs| {
+        ({ S::operator_le(LvalueRef::bind((__lhs).clone()), ((__rhs.read()) as i64)) })
+    },
 );
 operators!(
     f64,
@@ -86,12 +105,20 @@ operators!(
 operators!(
     S,
     i64,
-    is_equal = |__lhs, __rhs| { ({ S::operator_eq((__lhs).clone(), ((__rhs.read()) as i32),) }) },
-    is_not_equal =
-        |__lhs, __rhs| { ({ S::operator_ne((__lhs).clone(), ((__rhs.read()) as i32),) }) },
-    is_less = |__lhs, __rhs| { ({ S::operator_lt((__lhs).clone(), ((__rhs.read()) as i32),) }) },
-    is_greater = |__lhs, __rhs| { ({ S::operator_gt((__lhs).clone(), ((__rhs.read()) as f64),) }) },
-    is_less_equal = |__lhs, __rhs| { ({ S::operator_le((__lhs).clone(), (__rhs.read()),) }) },
+    is_equal = |__lhs, __rhs| {
+        ({ S::operator_eq(LvalueRef::bind((__lhs).clone()), ((__rhs.read()) as i32)) })
+    },
+    is_not_equal = |__lhs, __rhs| {
+        ({ S::operator_ne(LvalueRef::bind((__lhs).clone()), ((__rhs.read()) as i32)) })
+    },
+    is_less = |__lhs, __rhs| {
+        ({ S::operator_lt(LvalueRef::bind((__lhs).clone()), ((__rhs.read()) as i32)) })
+    },
+    is_greater = |__lhs, __rhs| {
+        ({ S::operator_gt(LvalueRef::bind((__lhs).clone()), ((__rhs.read()) as f64)) })
+    },
+    is_less_equal =
+        |__lhs, __rhs| { ({ S::operator_le(LvalueRef::bind((__lhs).clone()), (__rhs.read()),) }) },
 );
 operators!(
     i64,
@@ -106,7 +133,8 @@ operators!(
 operators!(
     S,
     Ptr<i8>,
-    is_greater_equal = |__lhs, __rhs| { ({ S::operator_ge((__lhs).clone(), (__rhs.read()),) }) },
+    is_greater_equal =
+        |__lhs, __rhs| { ({ S::operator_ge(LvalueRef::bind((__lhs).clone()), (__rhs.read()),) }) },
 );
 operators!(
     Ptr<i8>,
@@ -141,12 +169,19 @@ pub fn main() {
 fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(S { v: 5 }));
     let cs: Ptr<S> = s.as_pointer();
-    assert!(({ S::operator_eq((cs).clone(), 5,) }));
-    assert!(({ S::operator_ne((cs).clone(), 4,) }));
-    assert!(({ S::operator_lt((cs).clone(), 6,) }));
-    assert!(({ S::operator_gt((cs).clone(), 4.5_f64,) }));
-    assert!(({ S::operator_le((cs).clone(), 5_i64,) }));
-    assert!(({ S::operator_ge((cs).clone(), Ptr::<i8>::from_string_literal(b"3"),) }));
+    assert!(({ S::operator_eq(LvalueRef::bind((cs).clone()), 5,) }));
+    assert!(({ S::operator_ne(LvalueRef::bind((cs).clone()), 4,) }));
+    assert!(({ S::operator_lt(LvalueRef::bind((cs).clone()), 6,) }));
+    assert!(({ S::operator_gt(LvalueRef::bind((cs).clone()), 4.5_f64,) }));
+    assert!(({ S::operator_le(LvalueRef::bind((cs).clone()), 5_i64,) }));
+    assert!(
+        ({
+            S::operator_ge(
+                LvalueRef::bind((cs).clone()),
+                Ptr::<i8>::from_string_literal(b"3"),
+            )
+        })
+    );
     assert!(({ operator_eq_0(5, s.as_pointer(),) }));
     assert!(({ operator_ne_1(4, s.as_pointer(),) }));
     assert!(({ operator_lt_2(4, s.as_pointer(),) }));
