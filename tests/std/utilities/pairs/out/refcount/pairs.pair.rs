@@ -300,7 +300,7 @@ pub fn test_3() {
                     (__tmp_0,) => {
                         let __value = __arg0.with_mut(|__v: &mut Option<Value<i32>>| __v.take());
                         __tmp_0.write(__value);
-                        __tmp_0.bind_lvalue()
+                        (__tmp_0).clone().bind_lvalue()
                     }
                 };
             };

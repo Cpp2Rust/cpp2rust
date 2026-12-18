@@ -71,7 +71,7 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Value<SafePointer>>>)
                 {
                     let __value = (*x2.borrow_mut()).take();
                     __tmp_0.write(__value);
-                    __tmp_0.bind_lvalue()
+                    (__tmp_0).clone().bind_lvalue()
                 }
             })
         }
@@ -90,7 +90,7 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Value<SafePointer>>>)
                 {
                     let __value = (*x1.borrow_mut()).take();
                     __tmp_1.write(__value);
-                    __tmp_1.bind_lvalue()
+                    (__tmp_1).clone().bind_lvalue()
                 }
             })
         }
@@ -129,7 +129,7 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Value<SafePointer>>>)
                 {
                     let __value = (*x3.borrow_mut()).take();
                     __tmp_2.write(__value);
-                    __tmp_2.bind_lvalue()
+                    (__tmp_2).clone().bind_lvalue()
                 }
             })
         }

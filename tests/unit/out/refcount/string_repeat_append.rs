@@ -16,7 +16,7 @@ pub fn append_to_reference_0(s: LvalueRef<Vec<i8>>) {
             __v.resize(__v.len() + __count, __c);
             __v.push(0);
         });
-        s.bind_lvalue()
+        (s).clone().bind_lvalue()
     };
 }
 pub fn main() {
@@ -229,7 +229,7 @@ fn main_0() -> i32 {
             __v.resize(__v.len() + __count, __c);
             __v.push(0);
         });
-        pointer.bind_lvalue()
+        (pointer).clone().bind_lvalue()
     };
     assert!(
         ({
@@ -266,7 +266,7 @@ fn main_0() -> i32 {
                 __v.resize(__v.len() + __count, __c);
                 __v.push(0);
             });
-            __tmp_0.bind_lvalue()
+            (__tmp_0).clone().bind_lvalue()
         }
     };
     assert!(

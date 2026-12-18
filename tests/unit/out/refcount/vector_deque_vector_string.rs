@@ -237,7 +237,7 @@ fn main_0() -> i32 {
         ) {
             (__tmp_9, __tmp_10) => {
                 __tmp_9.write(__tmp_10.with_mut(|__v| std::mem::replace(__v, vec![0])));
-                __tmp_9.bind_lvalue()
+                (__tmp_9).clone().bind_lvalue()
             }
         }
     };

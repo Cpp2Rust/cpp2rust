@@ -78,10 +78,10 @@ fn main_0() -> i32 {
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
         };
-        let __value: Value<Point> = Rc::new(RefCell::new(__tmp_2));
+        let __value: Value<DecayT<Point>> = Rc::new(RefCell::new(__tmp_2));
         let __ptr = __value.as_pointer();
         (*a.borrow_mut()) = Some(__value);
-        __ptr
+        __ptr.bind_lvalue()
     })
     .as_pointer();
     assert!((q.with(|__s| __s.x) == 5));

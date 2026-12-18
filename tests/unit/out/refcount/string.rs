@@ -616,7 +616,7 @@ fn main_0() -> i32 {
                 __v.extend_from_slice(&__bytes);
                 __v.push(0);
             });
-            __tmp_9.bind_lvalue()
+            (__tmp_9).clone().bind_lvalue()
         }
     })
     .as_pointer(),)
@@ -630,7 +630,7 @@ fn main_0() -> i32 {
                 let __end = std::cmp::min(__start + __count, __v.len().saturating_sub(1));
                 __v.splice(__start..__end, __bytes);
             });
-            __tmp_8.bind_lvalue()
+            (__tmp_8).clone().bind_lvalue()
         }
     };
     assert!(
@@ -658,7 +658,7 @@ fn main_0() -> i32 {
                 __v.extend_from_slice(&__bytes);
                 __v.push(0);
             });
-            __tmp_10.bind_lvalue()
+            (__tmp_10).clone().bind_lvalue()
         }
     };
     assert!(
@@ -695,7 +695,7 @@ fn main_0() -> i32 {
             __v.resize(__v.len() + __count, __c);
             __v.push(0);
         });
-        self_ptr.bind_lvalue()
+        (self_ptr).clone().bind_lvalue()
     };
     assert!(
         ({
@@ -712,7 +712,7 @@ fn main_0() -> i32 {
             __v.resize(__v.len() + __count, __c);
             __v.push(0);
         });
-        self_ptr.bind_lvalue()
+        (self_ptr).clone().bind_lvalue()
     })
     .as_pointer(),)
     {
@@ -724,7 +724,7 @@ fn main_0() -> i32 {
                 __v.resize(__v.len() + __count, __c);
                 __v.push(0);
             });
-            __tmp_11.bind_lvalue()
+            (__tmp_11).clone().bind_lvalue()
         }
     };
     let self_ref: Ptr<Vec<i8>> = ({
@@ -746,7 +746,7 @@ fn main_0() -> i32 {
             __v.resize(__v.len() + __count, __c);
             __v.push(0);
         });
-        self_ref.bind_lvalue()
+        (self_ref).clone().bind_lvalue()
     };
     assert!(
         ({
@@ -783,7 +783,7 @@ fn main_0() -> i32 {
                 __v.resize(__v.len() + __count, __c);
                 __v.push(0);
             });
-            __tmp_12.bind_lvalue()
+            (__tmp_12).clone().bind_lvalue()
         }
     };
     {

@@ -125,7 +125,7 @@ fn main_0() -> i32 {
                             let __arg0 = __arg0.as_pointer();
                             __lhs.write(((__arg0.read()) as u64));
                         };
-                        __tmp_2.bind_lvalue()
+                        (__tmp_2).clone().bind_lvalue()
                     }
                 })
             }

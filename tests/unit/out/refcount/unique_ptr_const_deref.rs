@@ -47,7 +47,7 @@ fn main_0() -> i32 {
                     (temporary!(__tmp_1 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(10)))))))
                         .with_mut(|__v: &mut Option<Value<i32>>| __v.take());
                 __tmp_0.write(__value);
-                __tmp_0.bind_lvalue()
+                (__tmp_0).clone().bind_lvalue()
             }
         }
     };

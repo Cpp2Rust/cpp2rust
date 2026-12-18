@@ -37,7 +37,7 @@ pub fn matalloc_0(
                             let __value =
                                 __tmp_1.with_mut(|__v: &mut Option<Value<Box<[i32]>>>| __v.take());
                             __tmp_0.write(__value);
-                            __tmp_0.bind_lvalue()
+                            (__tmp_0).clone().bind_lvalue()
                         }
                     }
                 };

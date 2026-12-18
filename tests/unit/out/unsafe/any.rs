@@ -66,7 +66,11 @@ unsafe fn main_0() -> i32 {
             Point::constructor_1(&raw mut __v, 5, 6);
             __v
         }));
-        a.as_mut().unwrap().downcast_mut::<Point>().unwrap()
+        a.as_mut()
+            .unwrap()
+            .downcast_mut::<DecayT<Point>>()
+            .unwrap()
+            .bind_lvalue()
     })
     .as_ptr() as *mut Point);
     assert!((((*q).x) == (5)));
