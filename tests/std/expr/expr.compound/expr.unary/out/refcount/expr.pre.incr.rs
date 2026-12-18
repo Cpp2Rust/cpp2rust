@@ -58,7 +58,7 @@ pub fn test_0() {
         Rc::new(RefCell::new(p1_result_is_updated_operand_Counter { n: 0 }));
     let mut pc: Ptr<p1_result_is_updated_operand_Counter> = (c.as_pointer());
     let mut v: i32 = { (*c.borrow_mut()).n.prefix_inc().clone() };
-    assert!((v == 1) && (pc.with(|__s| __s.n) == 1));
+    assert!(((v == 1) && (pc.with(|__s| __s.n) == 1)));
     (*(*c.borrow_mut()).n.prefix_inc()) = 4;
     assert!((pc.with(|__s| __s.n) == 4));
     let mut sum: i32 = 0;
@@ -71,7 +71,7 @@ pub fn test_0() {
             k.prefix_inc();
         }
     }
-    assert!((sum == 30) && (y == 11));
+    assert!(((sum == 30) && (y == 11)));
 }
 pub fn test_1() {
     let counter: Value<u32> = Rc::new(RefCell::new(0_u32));
@@ -103,7 +103,7 @@ pub fn test_1() {
     let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
     let mut p: Ptr<i32> = a.decay().offset((2) as isize);
     let mut n: Ptr<i32> = (*p.prefix_dec()).clone();
-    assert!(((n.read()) == 2) && ({ (n).clone() } == { (p).clone() }));
+    assert!((((n.read()) == 2) && ({ (n).clone() } == { (p).clone() })));
 }
 thread_local!(
     pub static global_2: Value<i32> = Rc::new(RefCell::new(0));
@@ -139,8 +139,8 @@ pub fn test_3() {
         Rc::new(RefCell::new(p1_operand_kinds_Pair { n: 1, d: 2_f64 }));
     let mut pp: Ptr<p1_operand_kinds_Pair> = (pair.as_pointer());
     assert!(
-        (field!(pp, n).with_mut(|__v| __v.prefix_inc().clone()) == 2)
-            && ({ (*pair.borrow()).n } == 2)
+        ((field!(pp, n).with_mut(|__v| __v.prefix_inc().clone()) == 2)
+            && ({ (*pair.borrow()).n } == 2))
     );
     (*pair.borrow_mut()).d.prefix_inc();
     assert!(({ (*pair.borrow()).d } == 3_f64));

@@ -66,14 +66,14 @@ pub unsafe fn test_1() {
     object!(converted, ((i32, i64)), |converted| {
         <i32 as ConstructibleFrom<_>>::construct(
             &raw mut (*(converted)).0,
-            ((&raw const source.0).bind_lvalue_const(),),
+            ((&raw const (source).0).bind_lvalue_const(),),
         );
         <i64 as ConstructibleFrom<_>>::construct(
             &raw mut (*(converted)).1,
-            ((&raw const source.1).bind_lvalue_const(),),
+            ((&raw const (source).1).bind_lvalue_const(),),
         );
     });
-    assert!(((converted.0) == (4)) && ((converted.1) == (2_i64)));
+    assert!(((((converted).0) == (4)) && (((converted).1) == (2_i64))));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -93,13 +93,11 @@ pub unsafe fn test_2() {
         p2_explicit_conversion_function_Flag { value: 1 };
     let mut off: p2_explicit_conversion_function_Flag =
         p2_explicit_conversion_function_Flag { value: 0 };
-    assert!(p2_explicit_conversion_function_Flag::to_bool(
-        LvalueRef::bind(&raw const on),
-    ));
-    assert!(!(p2_explicit_conversion_function_Flag::to_bool(LvalueRef::bind(&raw const off),)));
+    assert!((p2_explicit_conversion_function_Flag::to_bool(LvalueRef::bind(&raw const on),)));
+    assert!((!(p2_explicit_conversion_function_Flag::to_bool(LvalueRef::bind(&raw const off),))));
     let mut cast: bool =
         p2_explicit_conversion_function_Flag::to_bool(LvalueRef::bind(&raw const on));
-    assert!(cast);
+    assert!((cast));
 }
 #[repr(C)]
 #[derive(

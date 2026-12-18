@@ -15,16 +15,16 @@ fn main_0() -> i32 {
     let mut p: Ptr<i32> = (storage.as_pointer());
     let mut np: Ptr<i32> = Ptr::<i32>::null();
     if !(p).is_null() {
-        assert!(true);
+        assert!((true));
     }
     if !(!(p).is_null()) {
-        assert!(false);
+        assert!((false));
     }
     if !(np).is_null() {
-        assert!(false);
+        assert!((false));
     }
     if !(!(np).is_null()) {
-        assert!(true);
+        assert!((true));
     }
     let mut iter: Ptr<i32> = (p).clone();
     let mut iters: i32 = 0;
@@ -43,8 +43,8 @@ fn main_0() -> i32 {
     assert!((t6 == 1));
     let mut b2: bool = !(p).is_null();
     let mut b3: bool = !(np).is_null();
-    assert!(b2);
-    assert!(!(b3));
+    assert!((b2));
+    assert!((!(b3)));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

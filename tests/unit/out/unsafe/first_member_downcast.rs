@@ -25,7 +25,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut d: *mut derived = (c_malloc(::std::mem::size_of::<derived>()) as *mut derived);
+    let mut d: *mut derived = (c_malloc((::std::mem::size_of::<derived>())) as *mut derived);
     assert!((!((d).is_null())));
     (*d).head.kind = 3;
     (*d).value = 7_usize;

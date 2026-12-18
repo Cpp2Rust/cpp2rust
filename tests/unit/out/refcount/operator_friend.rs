@@ -122,34 +122,33 @@ fn main_0() -> i32 {
     let d2: Value<Defaulted> = Rc::new(RefCell::new(Defaulted { a: 1, b: 2 }));
     let d3: Value<Defaulted> = Rc::new(RefCell::new(Defaulted { a: 1, b: 3 }));
     assert!(({ operator_eq_0(d1.as_pointer(), d2.as_pointer(),) }));
-    assert!(!({ operator_eq_0(d1.as_pointer(), d3.as_pointer(),) }));
-    assert!(!({ operator_eq_0(d1.as_pointer(), d3.as_pointer(),) }));
+    assert!((!({ operator_eq_0(d1.as_pointer(), d3.as_pointer(),) })));
+    assert!((!({ operator_eq_0(d1.as_pointer(), d3.as_pointer(),) })));
     let o1: Value<DefaultedOrd> = Rc::new(RefCell::new(DefaultedOrd { a: 1 }));
     let o2: Value<DefaultedOrd> = Rc::new(RefCell::new(DefaultedOrd { a: 2 }));
-    assert!(libcc2rs::is_lt(
-        ({ operator_cmp_1(o1.as_pointer(), o2.as_pointer(),) })
-    ));
-    assert!(libcc2rs::is_gt(
-        ({ operator_cmp_1(o2.as_pointer(), o1.as_pointer(),) })
-    ));
+    assert!((libcc2rs::is_lt(({ operator_cmp_1(o1.as_pointer(), o2.as_pointer(),) }))));
+    assert!((libcc2rs::is_gt(({ operator_cmp_1(o2.as_pointer(), o1.as_pointer(),) }))));
     assert!(({ operator_eq_2(o1.as_pointer(), o1.as_pointer(),) }));
-    assert!({
-        let __a =
-            libcc2rs::PartialOrdering::from(({ operator_cmp_1(o1.as_pointer(), o2.as_pointer()) }));
-        let __b = libcc2rs::PartialOrdering::from(
-            ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) }),
-        );
-        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
-            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
-            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
-    });
+    assert!(
+        ({
+            let __a = libcc2rs::PartialOrdering::from(
+                ({ operator_cmp_1(o1.as_pointer(), o2.as_pointer()) }),
+            );
+            let __b = libcc2rs::PartialOrdering::from(
+                ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) }),
+            );
+            libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+                && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+                && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+        })
+    );
     let i1: Value<Inline> = Rc::new(RefCell::new(Inline { a: 1 }));
     let i2: Value<Inline> = Rc::new(RefCell::new(Inline { a: 2 }));
     let i3: Value<Inline> = Rc::new(RefCell::new(Inline { a: 1 }));
     assert!(({ operator_eq_3(i1.as_pointer(), i3.as_pointer(),) }));
-    assert!(!({ operator_eq_3(i1.as_pointer(), i2.as_pointer(),) }));
+    assert!((!({ operator_eq_3(i1.as_pointer(), i2.as_pointer(),) })));
     assert!(({ operator_lt_4(i1.as_pointer(), i2.as_pointer(),) }));
-    assert!(!({ operator_lt_4(i2.as_pointer(), i1.as_pointer(),) }));
+    assert!((!({ operator_lt_4(i2.as_pointer(), i1.as_pointer(),) })));
     {
         temporary!(__tmp_0: Value<Inline > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_1: Value<Inline > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -170,23 +169,23 @@ fn main_0() -> i32 {
     let f3: Value<OutOfLine> = Rc::new(RefCell::new(OutOfLine { a: 5 }));
     assert!(({ operator_eq_6(f1.as_pointer(), f2.as_pointer(),) }));
     assert!(({ operator_ne_7(f1.as_pointer(), f3.as_pointer(),) }));
-    assert!(!({ operator_eq_6(f1.as_pointer(), f3.as_pointer(),) }));
+    assert!((!({ operator_eq_6(f1.as_pointer(), f3.as_pointer(),) })));
     let t1: Value<Tmpl_int_> = Rc::new(RefCell::new(Tmpl_int_ { v: 1 }));
     let t2: Value<Tmpl_int_> = Rc::new(RefCell::new(Tmpl_int_ { v: 2 }));
     let t3: Value<Tmpl_int_> = Rc::new(RefCell::new(Tmpl_int_ { v: 1 }));
     assert!(({ operator_eq_8(t1.as_pointer(), t3.as_pointer(),) }));
-    assert!(!({ operator_eq_8(t1.as_pointer(), t2.as_pointer(),) }));
+    assert!((!({ operator_eq_8(t1.as_pointer(), t2.as_pointer(),) })));
     assert!(({ operator_lt_9(t1.as_pointer(), t2.as_pointer(),) }));
     let u1: Value<Tmpl_long_> = Rc::new(RefCell::new(Tmpl_long_ { v: 1_i64 }));
     let u2: Value<Tmpl_long_> = Rc::new(RefCell::new(Tmpl_long_ { v: 2_i64 }));
     assert!(({ operator_eq_10(t1.as_pointer(), u1.as_pointer(),) }));
-    assert!(!({ operator_eq_10(t1.as_pointer(), u2.as_pointer(),) }));
+    assert!((!({ operator_eq_10(t1.as_pointer(), u2.as_pointer(),) })));
     let v1: Value<TmplDefaulted_int_> = Rc::new(RefCell::new(TmplDefaulted_int_ { v: 7 }));
     let v2: Value<TmplDefaulted_int_> = Rc::new(RefCell::new(TmplDefaulted_int_ { v: 7 }));
     let v3: Value<TmplDefaulted_int_> = Rc::new(RefCell::new(TmplDefaulted_int_ { v: 8 }));
     assert!(({ operator_eq_11(v1.as_pointer(), v2.as_pointer(),) }));
-    assert!(!({ operator_eq_11(v1.as_pointer(), v3.as_pointer(),) }));
-    assert!(!({ operator_eq_11(v1.as_pointer(), v3.as_pointer(),) }));
+    assert!((!({ operator_eq_11(v1.as_pointer(), v3.as_pointer(),) })));
+    assert!((!({ operator_eq_11(v1.as_pointer(), v3.as_pointer(),) })));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

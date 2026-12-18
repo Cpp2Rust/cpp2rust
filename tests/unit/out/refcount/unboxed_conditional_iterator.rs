@@ -78,7 +78,7 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                             __last.as_pointer().bind_lvalue_const(),
                         ) && !Cpp17EqualityComparable::is_equal(
                             Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
-                            sigma.offset((i) as isize).clone().bind_lvalue_const(),
+                            (sigma.offset((i) as isize)).clone().bind_lvalue_const(),
                         ) {
                             PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                         }
@@ -90,15 +90,17 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                 });
                 {
                     temporary!(__tmp_2: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                    assert!(NotEqualComparable::is_not_equal(
-                        (it.as_pointer()).bind_lvalue_const(),
-                        (temporary!(
-                            __tmp_2,
-                            (__tmp_2.as_pointer())
-                                .write(CxxVector::end((items.as_pointer()).bind_lvalue()))
+                    assert!(
+                        (NotEqualComparable::is_not_equal(
+                            (it.as_pointer()).bind_lvalue_const(),
+                            (temporary!(
+                                __tmp_2,
+                                (__tmp_2.as_pointer())
+                                    .write(CxxVector::end((items.as_pointer()).bind_lvalue()))
+                            ))
+                            .bind_lvalue_const()
                         ))
-                        .bind_lvalue_const()
-                    ))
+                    )
                 };
                 {
                     temporary!(__tmp_4: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -197,7 +199,7 @@ fn main_0() -> i32 {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay(),
+            ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay()),
             3
         ))))
         .as_pointer())

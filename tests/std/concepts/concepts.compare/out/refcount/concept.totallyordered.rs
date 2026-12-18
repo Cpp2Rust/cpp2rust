@@ -113,12 +113,12 @@ pub fn test_3() {
         })
     );
     assert!(
-        !({
+        (!({
             p1_each_relation_is_an_operator_Score::operator_ge(
                 LvalueRef::bind(low.as_pointer()),
                 high.as_pointer(),
             )
-        })
+        }))
     );
     assert!((greater_calls_0.with(|rc| *rc.borrow()) == 1));
     assert!((less_equal_calls_1.with(|rc| *rc.borrow()) == 2));
@@ -157,48 +157,8 @@ pub fn test_4() {
         Rc::new(RefCell::new(p1_relations_from_three_way_Level { depth: 1 }));
     let deep: Value<p1_relations_from_three_way_Level> =
         Rc::new(RefCell::new(p1_relations_from_three_way_Level { depth: 5 }));
-    assert!(libcc2rs::is_lt(
-        ({
-            p1_relations_from_three_way_Level::operator_cmp(
-                LvalueRef::bind(shallow.as_pointer()),
-                deep.as_pointer(),
-            )
-        })
-    ));
-    assert!(libcc2rs::is_gt(
-        ({
-            p1_relations_from_three_way_Level::operator_cmp(
-                LvalueRef::bind(deep.as_pointer()),
-                shallow.as_pointer(),
-            )
-        })
-    ));
-    assert!(libcc2rs::is_lteq(
-        ({
-            p1_relations_from_three_way_Level::operator_cmp(
-                LvalueRef::bind(shallow.as_pointer()),
-                deep.as_pointer(),
-            )
-        })
-    ));
-    assert!(libcc2rs::is_lteq(
-        ({
-            p1_relations_from_three_way_Level::operator_cmp(
-                LvalueRef::bind(shallow.as_pointer()),
-                shallow.as_pointer(),
-            )
-        })
-    ));
-    assert!(libcc2rs::is_gteq(
-        ({
-            p1_relations_from_three_way_Level::operator_cmp(
-                LvalueRef::bind(deep.as_pointer()),
-                shallow.as_pointer(),
-            )
-        })
-    ));
     assert!(
-        !(libcc2rs::is_gteq(
+        (libcc2rs::is_lt(
             ({
                 p1_relations_from_three_way_Level::operator_cmp(
                     LvalueRef::bind(shallow.as_pointer()),
@@ -206,6 +166,56 @@ pub fn test_4() {
                 )
             })
         ))
+    );
+    assert!(
+        (libcc2rs::is_gt(
+            ({
+                p1_relations_from_three_way_Level::operator_cmp(
+                    LvalueRef::bind(deep.as_pointer()),
+                    shallow.as_pointer(),
+                )
+            })
+        ))
+    );
+    assert!(
+        (libcc2rs::is_lteq(
+            ({
+                p1_relations_from_three_way_Level::operator_cmp(
+                    LvalueRef::bind(shallow.as_pointer()),
+                    deep.as_pointer(),
+                )
+            })
+        ))
+    );
+    assert!(
+        (libcc2rs::is_lteq(
+            ({
+                p1_relations_from_three_way_Level::operator_cmp(
+                    LvalueRef::bind(shallow.as_pointer()),
+                    shallow.as_pointer(),
+                )
+            })
+        ))
+    );
+    assert!(
+        (libcc2rs::is_gteq(
+            ({
+                p1_relations_from_three_way_Level::operator_cmp(
+                    LvalueRef::bind(deep.as_pointer()),
+                    shallow.as_pointer(),
+                )
+            })
+        ))
+    );
+    assert!(
+        (!(libcc2rs::is_gteq(
+            ({
+                p1_relations_from_three_way_Level::operator_cmp(
+                    LvalueRef::bind(shallow.as_pointer()),
+                    deep.as_pointer(),
+                )
+            })
+        )))
     );
 }
 thread_local!(
@@ -257,22 +267,26 @@ pub fn test_6() {
         })
     );
     assert!((greater_calls_5.with(|rc| *rc.borrow()) == 1));
-    assert!(libcc2rs::is_lt(
-        ({
-            p1_operator_preferred_over_three_way_Level::operator_cmp(
-                LvalueRef::bind(shallow.as_pointer()),
-                deep.as_pointer(),
-            )
-        })
-    ));
-    assert!(libcc2rs::is_gteq(
-        ({
-            p1_operator_preferred_over_three_way_Level::operator_cmp(
-                LvalueRef::bind(deep.as_pointer()),
-                shallow.as_pointer(),
-            )
-        })
-    ));
+    assert!(
+        (libcc2rs::is_lt(
+            ({
+                p1_operator_preferred_over_three_way_Level::operator_cmp(
+                    LvalueRef::bind(shallow.as_pointer()),
+                    deep.as_pointer(),
+                )
+            })
+        ))
+    );
+    assert!(
+        (libcc2rs::is_gteq(
+            ({
+                p1_operator_preferred_over_three_way_Level::operator_cmp(
+                    LvalueRef::bind(deep.as_pointer()),
+                    shallow.as_pointer(),
+                )
+            })
+        ))
+    );
     assert!((greater_calls_5.with(|rc| *rc.borrow()) == 1));
 }
 #[derive(TypeTraits)]
@@ -314,12 +328,12 @@ pub fn test_7() {
         })
     );
     assert!(
-        !({
+        (!({
             p1_some_relations_Deadline::operator_gt(
                 LvalueRef::bind(early.as_pointer()),
                 late.as_pointer(),
             )
-        })
+        }))
     );
     assert!(
         ({
@@ -377,13 +391,13 @@ pub fn test_8() {
     {
         temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            !({
+            (!({
                 temporary!(__tmp_1 = Rc::new(RefCell::new(-10_i32)));
                 p1_one_direction_with_other_type_Temperature::operator_lt(
                     LvalueRef::bind(cold.as_pointer()),
                     __tmp_1.as_pointer(),
                 )
-            })
+            }))
         )
     };
     {
@@ -401,13 +415,13 @@ pub fn test_8() {
     {
         temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            !({
+            (!({
                 temporary!(__tmp_3 = Rc::new(RefCell::new(0)));
                 p1_one_direction_with_other_type_Temperature::operator_ge(
                     LvalueRef::bind(cold.as_pointer()),
                     __tmp_3.as_pointer(),
                 )
-            })
+            }))
         )
     };
 }

@@ -37,19 +37,19 @@ pub fn test_2() {
     assert!(({ (via_ptr == 3) && ((*x.borrow()) == 4) }));
     let mut u: u32 = !0_u32;
     let mut before: u32 = u.postfix_inc();
-    assert!((before == !0_u32) && (u == 0_u32));
+    assert!(((before == !0_u32) && (u == 0_u32)));
     let mut c: i8 = ('a' as i8);
     let mut c_old: i8 = c.postfix_inc();
-    assert!(((c_old as i32) == (('a' as i8) as i32)) && ((c as i32) == (('b' as i8) as i32)));
+    assert!((((c_old as i32) == (('a' as i8) as i32)) && ((c as i32) == (('b' as i8) as i32))));
     let mut d: f64 = 1.5_f64;
     let mut d_old: f64 = d.postfix_inc();
-    assert!((d_old == 1.5_f64) && (d == 2.5_f64));
+    assert!(((d_old == 1.5_f64) && (d == 2.5_f64)));
     let mut g_old: i32 = (*global_counter_0.with(Value::clone).borrow_mut()).postfix_inc();
-    assert!((g_old == 10) && (global_counter_0.with(|rc| *rc.borrow()) == 11));
+    assert!(((g_old == 10) && (global_counter_0.with(|rc| *rc.borrow()) == 11)));
     let pt: Value<Point> = Rc::new(RefCell::new(Point { x: 1, y: 0.5_f64 }));
     let mut pp: Ptr<Point> = (pt.as_pointer());
     let mut field_old: i32 = field!(pp, x).with_mut(|__v| __v.postfix_inc());
-    assert!((field_old == 1) && ({ (*pt.borrow()).x } == 2));
+    assert!(((field_old == 1) && ({ (*pt.borrow()).x } == 2)));
     (*pt.borrow_mut()).y.postfix_inc();
     assert!(({ (*pt.borrow()).y } == 1.5_f64));
     let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
@@ -58,7 +58,7 @@ pub fn test_2() {
     assert!(({ ((elem_old == 1) && ((*a.borrow())[(0) as usize] == 2)) && (i == 1) }));
     let mut p: Ptr<i32> = a.decay();
     let mut first: i32 = (p.postfix_inc().read());
-    assert!((first == 2) && ({ (p).clone() } == { a.decay().offset((1) as isize) }));
+    assert!(((first == 2) && ({ (p).clone() } == { a.decay().offset((1) as isize) })));
     p.postfix_inc().write(7);
     assert!(
         ({
@@ -96,27 +96,27 @@ pub fn test_3() {
     'loop_: while (n.postfix_dec() != 0) {
         iterations.prefix_inc();
     }
-    assert!((iterations == 3) && (n == -1_i32));
+    assert!(((iterations == 3) && (n == -1_i32)));
     let mut u: u32 = 0_u32;
     let mut u_old: u32 = u.postfix_dec();
-    assert!((u_old == 0_u32) && (u == !0_u32));
+    assert!(((u_old == 0_u32) && (u == !0_u32)));
     let mut d: f64 = 0.5_f64;
     let mut d_old: f64 = d.postfix_dec();
-    assert!((d_old == 0.5_f64) && (d == -0.5_f64));
+    assert!(((d_old == 0.5_f64) && (d == -0.5_f64)));
     let mut g_old: i32 = (*global_counter_0.with(Value::clone).borrow_mut()).postfix_dec();
-    assert!((g_old == 11) && (global_counter_0.with(|rc| *rc.borrow()) == 10));
+    assert!(((g_old == 11) && (global_counter_0.with(|rc| *rc.borrow()) == 10)));
     let pt: Value<Point> = Rc::new(RefCell::new(Point { x: 5, y: 2_f64 }));
     let mut pp: Ptr<Point> = (pt.as_pointer());
     let mut field_old: i32 = field!(pp, x).with_mut(|__v| __v.postfix_dec());
-    assert!((field_old == 5) && ({ (*pt.borrow()).x } == 4));
+    assert!(((field_old == 5) && ({ (*pt.borrow()).x } == 4)));
     let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
     let mut p: Ptr<i32> = a.decay().offset((2) as isize);
     let mut last: i32 = (p.postfix_dec().read());
-    assert!((last == 3) && ({ (p).clone() } == { a.decay().offset((1) as isize) }));
+    assert!(((last == 3) && ({ (p).clone() } == { a.decay().offset((1) as isize) })));
     let mut q: Ptr<i32> = p.postfix_dec();
     assert!(
-        ({ (q).clone() } == { a.decay().offset((1) as isize) })
-            && ({ (p).clone() } == { a.decay() })
+        (({ (q).clone() } == { a.decay().offset((1) as isize) })
+            && ({ (p).clone() } == { a.decay() }))
     );
 }
 pub fn main() {

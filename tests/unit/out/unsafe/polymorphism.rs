@@ -49,7 +49,7 @@ unsafe fn main_0() -> i32 {
     object!(cat, Cat::constructor_1());
     animal = (&mut cat as *mut Cat);
     let mut eat2: bool = (*(animal).cast_const()).bark();
-    assert!((eat1) && (!(eat2)));
+    assert!(((eat1) && (!(eat2))));
     return 0;
 }
 unsafe impl Animal for Cat {

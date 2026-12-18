@@ -75,9 +75,9 @@ fn main_0() -> i32 {
             __order.sort_by(|&__x, &__y| {
                 let __a = __at(__x);
                 let __b = __at(__y);
-                if Compare_0.call(__a.clone(), __b.clone()) {
+                if (Compare_0).call(__a.clone(), __b.clone()) {
                     std::cmp::Ordering::Less
-                } else if Compare_0.call(__b, __a) {
+                } else if (Compare_0).call(__b, __a) {
                     std::cmp::Ordering::Greater
                 } else {
                     std::cmp::Ordering::Equal
@@ -86,9 +86,15 @@ fn main_0() -> i32 {
             reorder(__order, __at);
         }
     };
-    assert!((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.key) == 1));
-    assert!((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.key) == 2));
-    assert!((CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).with(|__s| __s.key) == 3));
+    assert!(
+        (CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.key) == 1)
+    );
+    assert!(
+        (CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).with(|__s| __s.key) == 2)
+    );
+    assert!(
+        (CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize)).with(|__s| __s.key) == 3)
+    );
     {
         temporary!(__tmp_2: Value<RandomAccessIterator<Item> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_3: Value<RandomAccessIterator<Item> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -122,9 +128,9 @@ fn main_0() -> i32 {
             __order.sort_by(|&__x, &__y| {
                 let __a = __at(__x);
                 let __b = __at(__y);
-                if CompareDesc_1.call(__a.clone(), __b.clone()) {
+                if (CompareDesc_1).call(__a.clone(), __b.clone()) {
                     std::cmp::Ordering::Less
-                } else if CompareDesc_1.call(__b, __a) {
+                } else if (CompareDesc_1).call(__b, __a) {
                     std::cmp::Ordering::Greater
                 } else {
                     std::cmp::Ordering::Equal
@@ -133,14 +139,20 @@ fn main_0() -> i32 {
             reorder(__order, __at);
         }
     };
-    assert!((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.key) == 3));
-    assert!((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).with(|__s| __s.key) == 2));
-    assert!((CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).with(|__s| __s.key) == 1));
+    assert!(
+        (CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.key) == 3)
+    );
+    assert!(
+        (CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).with(|__s| __s.key) == 2)
+    );
+    assert!(
+        (CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize)).with(|__s| __s.key) == 1)
+    );
     assert!(
         ({
             (Compare_0)(
-                CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize),
-                CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize),
+                CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize)),
+                CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)),
             )
         })
     );

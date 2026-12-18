@@ -11,8 +11,8 @@ pub fn test_time_0() {
     {
         Ok(__ts) => {
             let __s = __ts.tv_sec();
-            if !Ptr::<::libc::time_t>::null().is_null() {
-                Ptr::<::libc::time_t>::null().write(__s);
+            if !(Ptr::<::libc::time_t>::null()).is_null() {
+                (Ptr::<::libc::time_t>::null()).write(__s);
             }
             __s
         }
@@ -27,8 +27,8 @@ pub fn test_time_0() {
         match nix::time::clock_gettime(nix::time::ClockId::CLOCK_REALTIME) {
             Ok(__ts) => {
                 let __s = __ts.tv_sec();
-                if !__tmp_0.is_null() {
-                    __tmp_0.write(__s);
+                if !(__tmp_0).is_null() {
+                    (__tmp_0).write(__s);
                 }
                 __s
             }
@@ -51,8 +51,8 @@ pub fn print_tm_1(t: ::libc::time_t) {
             match jiff::Timestamp::from_second((t.as_pointer()).read()) {
                 Ok(__ts) => {
                     let __dt = __ts.to_zoned(jiff::tz::TimeZone::UTC);
-                    __tmp_1.with_mut(|__tm| *__tm = Tm::from_zoned(&__dt));
-                    (__tmp_1).clone()
+                    (__tmp_1).with_mut(|__tm| *__tm = Tm::from_zoned(&__dt));
+                    ((__tmp_1).clone())
                 }
                 Err(_) => {
                     libcc2rs::cpp2rust_errno().write(::libc::EOVERFLOW);
@@ -100,12 +100,12 @@ pub fn print_local_tm_3(t: ::libc::time_t) {
                     let __dt = __ts.to_zoned(jiff::tz::TimeZone::system());
                     let __info = __dt.time_zone().to_offset_info(__ts);
                     let __isdst = if __info.dst().is_dst() { 1 } else { 0 };
-                    __tmp_2.with_mut(|__tm| {
+                    (__tmp_2).with_mut(|__tm| {
                         *__tm = Tm::from_zoned(&__dt);
                         __tm.tm_isdst = __isdst;
                         __tm.tm_zone = Ptr::alloc_c_str(__info.abbreviation().as_bytes());
                     });
-                    (__tmp_2).clone()
+                    ((__tmp_2).clone())
                 }
                 Err(_) => {
                     libcc2rs::cpp2rust_errno().write(::libc::EOVERFLOW);
@@ -146,8 +146,8 @@ pub fn test_strftime_5() {
             match jiff::Timestamp::from_second((t.as_pointer()).read()) {
                 Ok(__ts) => {
                     let __dt = __ts.to_zoned(jiff::tz::TimeZone::UTC);
-                    __tmp_3.with_mut(|__tm| *__tm = Tm::from_zoned(&__dt));
-                    (__tmp_3).clone()
+                    (__tmp_3).with_mut(|__tm| *__tm = Tm::from_zoned(&__dt));
+                    ((__tmp_3).clone())
                 }
                 Err(_) => {
                     libcc2rs::cpp2rust_errno().write(::libc::EOVERFLOW);
@@ -164,7 +164,7 @@ pub fn test_strftime_5() {
             let __dt = (tm.as_pointer()).with(|__tm| __tm.to_civil());
             let __text = match __dt {
                 Ok(__d) => {
-                    Ptr::<i8>::from_string_literal(b"%Y-%m-%d %H:%M:%S").with_c_bytes(|__fmt| {
+                    (Ptr::<i8>::from_string_literal(b"%Y-%m-%d %H:%M:%S")).with_c_bytes(|__fmt| {
                         __fmt
                             .utf8_chunks()
                             .map(|__c| {
@@ -177,11 +177,11 @@ pub fn test_strftime_5() {
                 }
                 Err(_) => Vec::new(),
             };
-            if __text.is_empty() || __text.len() + 1 > ::std::mem::size_of::<[i8; 64]>() {
+            if __text.is_empty() || __text.len() + 1 > (::std::mem::size_of::<[i8; 64]>()) {
                 0
             } else {
-                __tmp_4.write_c_bytes(&__text);
-                elem!(__tmp_4, __text.len()).write(0);
+                (__tmp_4).write_c_bytes(&__text);
+                elem!((__tmp_4), __text.len()).write(0);
                 __text.len()
             }
         } > 0_usize)
@@ -193,7 +193,7 @@ pub fn test_strftime_5() {
             let __dt = (tm.as_pointer()).with(|__tm| __tm.to_civil());
             let __text = match __dt {
                 Ok(__d) => {
-                    Ptr::<i8>::from_string_literal(b"%a, %d %b %Y %T").with_c_bytes(|__fmt| {
+                    (Ptr::<i8>::from_string_literal(b"%a, %d %b %Y %T")).with_c_bytes(|__fmt| {
                         __fmt
                             .utf8_chunks()
                             .map(|__c| {
@@ -206,11 +206,11 @@ pub fn test_strftime_5() {
                 }
                 Err(_) => Vec::new(),
             };
-            if __text.is_empty() || __text.len() + 1 > ::std::mem::size_of::<[i8; 64]>() {
+            if __text.is_empty() || __text.len() + 1 > (::std::mem::size_of::<[i8; 64]>()) {
                 0
             } else {
-                __tmp_5.write_c_bytes(&__text);
-                elem!(__tmp_5, __text.len()).write(0);
+                (__tmp_5).write_c_bytes(&__text);
+                elem!((__tmp_5), __text.len()).write(0);
                 __text.len()
             }
         } > 0_usize)
@@ -221,23 +221,25 @@ pub fn test_strftime_5() {
             let mut __tmp_6 = { buf.decay() };
             let __dt = (tm.as_pointer()).with(|__tm| __tm.to_civil());
             let __text = match __dt {
-                Ok(__d) => Ptr::<i8>::from_string_literal(b"day %j 100%%").with_c_bytes(|__fmt| {
-                    __fmt
-                        .utf8_chunks()
-                        .map(|__c| {
-                            jiff::fmt::strtime::format(__c.valid(), __d)
-                                .map(|__s| [__s.as_bytes(), __c.invalid()].concat())
-                        })
-                        .collect::<Result<Vec<_>, _>>()
-                        .map_or(Vec::new(), |__v| __v.concat())
-                }),
+                Ok(__d) => {
+                    (Ptr::<i8>::from_string_literal(b"day %j 100%%")).with_c_bytes(|__fmt| {
+                        __fmt
+                            .utf8_chunks()
+                            .map(|__c| {
+                                jiff::fmt::strtime::format(__c.valid(), __d)
+                                    .map(|__s| [__s.as_bytes(), __c.invalid()].concat())
+                            })
+                            .collect::<Result<Vec<_>, _>>()
+                            .map_or(Vec::new(), |__v| __v.concat())
+                    })
+                }
                 Err(_) => Vec::new(),
             };
-            if __text.is_empty() || __text.len() + 1 > ::std::mem::size_of::<[i8; 64]>() {
+            if __text.is_empty() || __text.len() + 1 > (::std::mem::size_of::<[i8; 64]>()) {
                 0
             } else {
-                __tmp_6.write_c_bytes(&__text);
-                elem!(__tmp_6, __text.len()).write(0);
+                (__tmp_6).write_c_bytes(&__text);
+                elem!((__tmp_6), __text.len()).write(0);
                 __text.len()
             }
         } > 0_usize)
@@ -248,7 +250,7 @@ pub fn test_strftime_5() {
             let mut __tmp_7 = { buf.decay() };
             let __dt = (tm.as_pointer()).with(|__tm| __tm.to_civil());
             let __text = match __dt {
-                Ok(__d) => Ptr::<i8>::from_string_literal(b"%e").with_c_bytes(|__fmt| {
+                Ok(__d) => (Ptr::<i8>::from_string_literal(b"%e")).with_c_bytes(|__fmt| {
                     __fmt
                         .utf8_chunks()
                         .map(|__c| {
@@ -260,11 +262,11 @@ pub fn test_strftime_5() {
                 }),
                 Err(_) => Vec::new(),
             };
-            if __text.is_empty() || __text.len() + 1 > ::std::mem::size_of::<[i8; 64]>() {
+            if __text.is_empty() || __text.len() + 1 > (::std::mem::size_of::<[i8; 64]>()) {
                 0
             } else {
-                __tmp_7.write_c_bytes(&__text);
-                elem!(__tmp_7, __text.len()).write(0);
+                (__tmp_7).write_c_bytes(&__text);
+                elem!((__tmp_7), __text.len()).write(0);
                 __text.len()
             }
         } > 0_usize)
@@ -276,7 +278,7 @@ pub fn test_strftime_5() {
             let __dt = (tm.as_pointer()).with(|__tm| __tm.to_civil());
             let __text = match __dt {
                 Ok(__d) => {
-                    Ptr::<i8>::from_string_literal(b"\xff%Y\xc3\xa9").with_c_bytes(|__fmt| {
+                    (Ptr::<i8>::from_string_literal(b"\xff%Y\xc3\xa9")).with_c_bytes(|__fmt| {
                         __fmt
                             .utf8_chunks()
                             .map(|__c| {
@@ -289,20 +291,20 @@ pub fn test_strftime_5() {
                 }
                 Err(_) => Vec::new(),
             };
-            if __text.is_empty() || __text.len() + 1 > ::std::mem::size_of::<[i8; 64]>() {
+            if __text.is_empty() || __text.len() + 1 > (::std::mem::size_of::<[i8; 64]>()) {
                 0
             } else {
-                __tmp_8.write_c_bytes(&__text);
-                elem!(__tmp_8, __text.len()).write(0);
+                (__tmp_8).write_c_bytes(&__text);
+                elem!((__tmp_8), __text.len()).write(0);
                 __text.len()
             }
         } == 7_usize)
     );
     assert!(
         ({
-            let mut __it1 = buf.decay().to_c_string_iterator();
+            let mut __it1 = (buf.decay()).to_c_string_iterator();
             let mut __it2 =
-                Ptr::<i8>::from_string_literal(b"\xff2024\xc3\xa9").to_c_string_iterator();
+                (Ptr::<i8>::from_string_literal(b"\xff2024\xc3\xa9")).to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
                 let __c2 = __it2.next();
@@ -322,7 +324,7 @@ pub fn test_strftime_5() {
             let mut __tmp_9 = { small.decay() };
             let __dt = (tm.as_pointer()).with(|__tm| __tm.to_civil());
             let __text = match __dt {
-                Ok(__d) => Ptr::<i8>::from_string_literal(b"%Y-%m-%d").with_c_bytes(|__fmt| {
+                Ok(__d) => (Ptr::<i8>::from_string_literal(b"%Y-%m-%d")).with_c_bytes(|__fmt| {
                     __fmt
                         .utf8_chunks()
                         .map(|__c| {
@@ -334,11 +336,11 @@ pub fn test_strftime_5() {
                 }),
                 Err(_) => Vec::new(),
             };
-            if __text.is_empty() || __text.len() + 1 > ::std::mem::size_of::<[i8; 4]>() {
+            if __text.is_empty() || __text.len() + 1 > (::std::mem::size_of::<[i8; 4]>()) {
                 0
             } else {
-                __tmp_9.write_c_bytes(&__text);
-                elem!(__tmp_9, __text.len()).write(0);
+                (__tmp_9).write_c_bytes(&__text);
+                elem!((__tmp_9), __text.len()).write(0);
                 __text.len()
             }
         } == 0_usize)

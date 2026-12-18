@@ -11,7 +11,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    return if (FdRegistry::close(1234) == -1_i32) {
+    return if (FdRegistry::close((1234)) == -1_i32) {
         0
     } else {
         1

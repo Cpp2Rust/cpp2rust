@@ -19,12 +19,12 @@ thread_local!(
                     temporary!(__tmp_0 = Rc::new(RefCell::new(0)));
                     temporary!(__tmp_1 = Rc::new(RefCell::new(0)));
                     if LessThanComparable::is_less(
-                        __tmp_0.as_pointer().clone().bind_lvalue_const(),
-                        __tmp_1.as_pointer().clone().bind_lvalue_const(),
+                        (__tmp_0.as_pointer()).clone().bind_lvalue_const(),
+                        (__tmp_1.as_pointer()).clone().bind_lvalue_const(),
                     ) {
-                        __tmp_0.as_pointer()
+                        (__tmp_0.as_pointer())
                     } else {
-                        __tmp_1.as_pointer()
+                        (__tmp_1.as_pointer())
                     }
                 }),
             )
@@ -47,12 +47,12 @@ thread_local!(
                     temporary!(__tmp_2 = Rc::new(RefCell::new(6)));
                     temporary!(__tmp_3 = Rc::new(RefCell::new(5)));
                     (if LessThanComparable::is_less(
-                        __tmp_2.as_pointer().clone().bind_lvalue_const(),
-                        __tmp_3.as_pointer().clone().bind_lvalue_const(),
+                        (__tmp_2.as_pointer()).clone().bind_lvalue_const(),
+                        (__tmp_3.as_pointer()).clone().bind_lvalue_const(),
                     ) {
-                        __tmp_2.as_pointer()
+                        (__tmp_2.as_pointer())
                     } else {
-                        __tmp_3.as_pointer()
+                        (__tmp_3.as_pointer())
                     }
                     .read())
                 };
@@ -72,12 +72,12 @@ thread_local!(
                     temporary!(__tmp_4 = Rc::new(RefCell::new(1)));
                     temporary!(__tmp_5 = Rc::new(RefCell::new(2)));
                     (if LessThanComparable::is_less(
-                        __tmp_4.as_pointer().clone().bind_lvalue_const(),
-                        __tmp_5.as_pointer().clone().bind_lvalue_const(),
+                        (__tmp_4.as_pointer()).clone().bind_lvalue_const(),
+                        (__tmp_5.as_pointer()).clone().bind_lvalue_const(),
                     ) {
-                        __tmp_5.as_pointer()
+                        (__tmp_5.as_pointer())
                     } else {
-                        __tmp_4.as_pointer()
+                        (__tmp_4.as_pointer())
                     }
                     .read())
                 };
@@ -131,12 +131,12 @@ thread_local!(
                     temporary!(__tmp_8 = Rc::new(RefCell::new(4)));
                     temporary!(__tmp_9 = Rc::new(RefCell::new(3)));
                     (if LessThanComparable::is_less(
-                        __tmp_8.as_pointer().clone().bind_lvalue_const(),
-                        __tmp_9.as_pointer().clone().bind_lvalue_const(),
+                        (__tmp_8.as_pointer()).clone().bind_lvalue_const(),
+                        (__tmp_9.as_pointer()).clone().bind_lvalue_const(),
                     ) {
-                        __tmp_8.as_pointer()
+                        (__tmp_8.as_pointer())
                     } else {
-                        __tmp_9.as_pointer()
+                        (__tmp_9.as_pointer())
                     }
                     .read())
                 },])))
@@ -149,12 +149,12 @@ thread_local!(
                         temporary!(__tmp_11 = Rc::new(RefCell::new(5)));
                         temporary!(__tmp_12 = Rc::new(RefCell::new(6)));
                         (if LessThanComparable::is_less(
-                            __tmp_11.as_pointer().clone().bind_lvalue_const(),
-                            __tmp_12.as_pointer().clone().bind_lvalue_const(),
+                            (__tmp_11.as_pointer()).clone().bind_lvalue_const(),
+                            (__tmp_12.as_pointer()).clone().bind_lvalue_const(),
                         ) {
-                            __tmp_12.as_pointer()
+                            (__tmp_12.as_pointer())
                         } else {
-                            __tmp_11.as_pointer()
+                            (__tmp_11.as_pointer())
                         }
                         .read())
                     },
@@ -179,12 +179,14 @@ thread_local!(
                     __tmp_13 = Rc::new(RefCell::new((right_11.with(|rc| *rc.borrow()) as u64)))
                 );
                 (if LessThanComparable::is_less(
-                    __tmp_13.as_pointer().clone().bind_lvalue_const(),
-                    left_10.with(|v| v.as_pointer()).clone().bind_lvalue_const(),
+                    (__tmp_13.as_pointer()).clone().bind_lvalue_const(),
+                    (left_10.with(|v| v.as_pointer()))
+                        .clone()
+                        .bind_lvalue_const(),
                 ) {
-                    __tmp_13.as_pointer()
+                    (__tmp_13.as_pointer())
                 } else {
-                    left_10.with(|v| v.as_pointer())
+                    (left_10.with(|v| v.as_pointer()))
                 }
                 .read())
             }) as usize),
@@ -203,12 +205,14 @@ thread_local!(
                     __tmp_14 = Rc::new(RefCell::new((right_11.with(|rc| *rc.borrow()) as u64)))
                 );
                 (if LessThanComparable::is_less(
-                    left_10.with(|v| v.as_pointer()).clone().bind_lvalue_const(),
-                    __tmp_14.as_pointer().clone().bind_lvalue_const(),
+                    (left_10.with(|v| v.as_pointer()))
+                        .clone()
+                        .bind_lvalue_const(),
+                    (__tmp_14.as_pointer()).clone().bind_lvalue_const(),
                 ) {
-                    __tmp_14.as_pointer()
+                    (__tmp_14.as_pointer())
                 } else {
-                    left_10.with(|v| v.as_pointer())
+                    (left_10.with(|v| v.as_pointer()))
                 }
                 .read())
             }) as usize),
@@ -246,12 +250,12 @@ thread_local!(
                 ) {
                     (__tmp_16, __tmp_18) => {
                         if LessThanComparable::is_less(
-                            (__tmp_16).clone().clone().bind_lvalue_const(),
-                            (__tmp_18).clone().clone().bind_lvalue_const(),
+                            ((__tmp_16).clone()).clone().bind_lvalue_const(),
+                            ((__tmp_18).clone()).clone().bind_lvalue_const(),
                         ) {
-                            (__tmp_18).clone()
+                            ((__tmp_18).clone())
                         } else {
-                            (__tmp_16).clone()
+                            ((__tmp_16).clone())
                         }
                     }
                 }
@@ -267,12 +271,12 @@ thread_local!(
                     ) {
                         (__tmp_21, __tmp_23) => {
                             if LessThanComparable::is_less(
-                                (__tmp_23).clone().clone().bind_lvalue_const(),
-                                (__tmp_21).clone().clone().bind_lvalue_const(),
+                                ((__tmp_23).clone()).clone().bind_lvalue_const(),
+                                ((__tmp_21).clone()).clone().bind_lvalue_const(),
                             ) {
-                                (__tmp_23).clone()
+                                ((__tmp_23).clone())
                             } else {
-                                (__tmp_21).clone()
+                                ((__tmp_21).clone())
                             }
                         }
                     }

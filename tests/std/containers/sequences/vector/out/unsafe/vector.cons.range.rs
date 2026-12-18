@@ -63,9 +63,9 @@ pub unsafe fn test_2() {
         }
     });
     assert!(
-        (((CxxVector::size((&mut v).bind_lvalue_const())) == (5_usize))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).v) == (1)))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), 4_usize)).v) == (5))
+        ((((CxxVector::size((&mut v).bind_lvalue_const())) == (5_usize))
+            && (((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))).v) == (1)))
+            && (((*CxxVector::element((&mut v).bind_lvalue(), (4_usize))).v) == (5)))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_0)) == (5)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (0)));
@@ -79,7 +79,7 @@ pub unsafe fn test_3() {
         let mut k: i32 = 1;
         'loop_: while ((k) <= (5)) {
             'for_body: {
-                (*src.subscript(&k, || 0_i32)) = ((k) * (10));
+                (*(src).subscript(&(k), || 0_i32)) = ((k) * (10));
             }
             k.prefix_inc();
         }
@@ -95,16 +95,17 @@ pub unsafe fn test_3() {
             CxxVector::<Foo, CxxAllocator<Foo>>::insert_iterators(
                 (v).bind_lvalue(),
                 ParameterObject::bind(&raw mut __pos),
-                (temporary!(__tmp_2, (&raw mut __tmp_2).write(src.begin())))
+                (temporary!(__tmp_2, (&raw mut __tmp_2).write((src).begin())))
                     .bind_parameter_object(),
-                (temporary!(__tmp_3, (&raw mut __tmp_3).write(src.end()))).bind_parameter_object(),
+                (temporary!(__tmp_3, (&raw mut __tmp_3).write((src).end())))
+                    .bind_parameter_object(),
             );
         }
     });
     assert!(
-        (((CxxVector::size((&mut v).bind_lvalue_const())) == (5_usize))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).v) == (10)))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), 4_usize)).v) == (50))
+        ((((CxxVector::size((&mut v).bind_lvalue_const())) == (5_usize))
+            && (((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))).v) == (10)))
+            && (((*CxxVector::element((&mut v).bind_lvalue(), (4_usize))).v) == (50)))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_0)) == (5)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (0)));
@@ -185,9 +186,9 @@ pub unsafe fn test_4() {
         }
     });
     assert!(
-        (((CxxVector::size((&mut v).bind_lvalue_const())) == (5_usize))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).v) == (1)))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), 4_usize)).v) == (5))
+        ((((CxxVector::size((&mut v).bind_lvalue_const())) == (5_usize))
+            && (((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))).v) == (1)))
+            && (((*CxxVector::element((&mut v).bind_lvalue(), (4_usize))).v) == (5)))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_0)) == (5)));
 }
@@ -317,12 +318,13 @@ pub unsafe fn test_6() {
         }
     });
     assert!(
-        (((CxxVector::size((&mut v).bind_lvalue_const())) == (3_usize))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)).v) == (1)))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), 2_usize)).v) == (3))
+        ((((CxxVector::size((&mut v).bind_lvalue_const())) == (3_usize))
+            && (((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))).v) == (1)))
+            && (((*CxxVector::element((&mut v).bind_lvalue(), (2_usize))).v) == (3)))
     );
     assert!(
-        ((first.p) == (src.as_mut_ptr())) && ((last.p) == (src.as_mut_ptr().offset((3) as isize)))
+        (((first.p) == (src.as_mut_ptr()))
+            && ((last.p) == (src.as_mut_ptr().offset((3) as isize))))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut live_5)) == (2)));
 }

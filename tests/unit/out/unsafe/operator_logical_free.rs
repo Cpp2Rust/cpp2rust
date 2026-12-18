@@ -39,10 +39,10 @@ unsafe fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             let _a: *const S = &t;
             operator_not_0(_a)
-        })
+        }))
     );
     assert!(
         ({
@@ -52,10 +52,10 @@ unsafe fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             let _a: *const S = &t;
             operator_and_1(_a, &f)
-        })
+        }))
     );
     assert!(
         ({
@@ -64,11 +64,11 @@ unsafe fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             let _a: *const S = &f;
             let _b: *const S = &f;
             operator_or_2(_a, _b)
-        })
+        }))
     );
     return 0;
 }

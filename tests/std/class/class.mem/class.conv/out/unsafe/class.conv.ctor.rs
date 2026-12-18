@@ -60,30 +60,30 @@ pub unsafe fn test_1() {
         p1_implicit_conversion_by_constructor_Meters::constructor_1(5)
     );
     assert!(((m.value) == (5)));
-    let mut source: (i32, i32) = (3, 4);
+    let mut source: (i32, i32) = ((3), (4));
     object!(
         copied,
         ((p1_implicit_conversion_by_constructor_Meters, i64)),
         |copied| {
             <p1_implicit_conversion_by_constructor_Meters as ConstructibleFrom<_>>::construct(
                 &raw mut (*(copied)).0,
-                ((&raw const source.0).bind_lvalue_const(),),
+                ((&raw const (source).0).bind_lvalue_const(),),
             );
             <i64 as ConstructibleFrom<_>>::construct(
                 &raw mut (*(copied)).1,
-                ((&raw const source.1).bind_lvalue_const(),),
+                ((&raw const (source).1).bind_lvalue_const(),),
             );
         }
     );
-    assert!(((copied.0.value) == (3)) && ((copied.1) == (4_i64)));
+    assert!(((((copied).0.value) == (3)) && (((copied).1) == (4_i64))));
     object!(
         moved,
         ((p1_implicit_conversion_by_constructor_Meters, i64)),
         |moved| {
             temporary!(__tmp_1: (i32, i32) = ZeroInitialization::zero_init());
-            match ((temporary!(__tmp_1 = (6, 7)) as *mut (i32, i32)),) {
+            match ((temporary!(__tmp_1 = ((6), (7))) as *mut (i32, i32)),) {
                 (__tmp_0,) => {
-                    <p1_implicit_conversion_by_constructor_Meters  as ConstructibleFrom<_>>::construct(&raw mut (*(moved)).0, ((&raw mut ( * __tmp_0 ) .0).bind_rvalue(),));
+                    <p1_implicit_conversion_by_constructor_Meters  as ConstructibleFrom<_>>::construct(&raw mut (*(moved)).0, ((&raw mut (( * __tmp_0 ) ).0).bind_rvalue(),));
                     <i64 as ConstructibleFrom<_>>::construct(
                         &raw mut (*(moved)).1,
                         ((&raw mut (*__tmp_0).1).bind_rvalue(),),
@@ -92,7 +92,7 @@ pub unsafe fn test_1() {
             }
         }
     );
-    assert!(((moved.0.value) == (6)) && ((moved.1) == (7_i64)));
+    assert!(((((moved).0.value) == (6)) && (((moved).1) == (7_i64))));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -117,7 +117,7 @@ pub unsafe fn test_2() {
         ((p2_explicit_constructor_Celsius, i32)),
         |converted| {
             temporary!(__tmp_3: (i32, i32) = ZeroInitialization::zero_init());
-            match ((temporary!(__tmp_3 = (5, 6)) as *mut (i32, i32)),) {
+            match ((temporary!(__tmp_3 = ((5), (6))) as *mut (i32, i32)),) {
                 (__tmp_2,) => {
                     <p2_explicit_constructor_Celsius as ConstructibleFrom<_>>::construct(
                         &raw mut (*(converted)).0,
@@ -131,7 +131,7 @@ pub unsafe fn test_2() {
             }
         }
     );
-    assert!(((converted.0.degrees) == (5)) && ((converted.1) == (6)));
+    assert!(((((converted).0.degrees) == (5)) && (((converted).1) == (6))));
 }
 #[repr(C)]
 #[derive(TypeTraits)]

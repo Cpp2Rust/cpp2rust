@@ -14,12 +14,12 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut a: *mut i32 = ((c_malloc(::std::mem::size_of::<i32>())) as *mut i32);
+    let mut a: *mut i32 = ((c_malloc((::std::mem::size_of::<i32>()))) as *mut i32);
     (*a) = 42;
     assert!(((*a) == (42)));
     c_free((a as *mut ::libc::c_void));
     let mut arr: *mut i32 =
-        ((c_malloc((::std::mem::size_of::<i32>() as usize).wrapping_mul(2_usize))) as *mut i32);
+        ((c_malloc(((::std::mem::size_of::<i32>() as usize).wrapping_mul(2_usize)))) as *mut i32);
     (*arr.offset((0) as isize)) = 0;
     (*arr.offset((1) as isize)) = 1;
     assert!((((*arr.offset((0) as isize)) + (*arr.offset((1) as isize))) == (1)));

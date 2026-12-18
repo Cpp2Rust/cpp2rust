@@ -112,7 +112,7 @@ fn main_0() -> i32 {
         Constructor::constructor(
             (widened.clone()),
             (
-                3_usize,
+                (3_usize),
                 ((Rc::new(RefCell::new(0_i64))).as_pointer()).bind_lvalue_const(),
             ),
         )
@@ -156,16 +156,16 @@ fn main_0() -> i32 {
         }
     };
     assert!(
-        ((CxxVector::element((widened.as_pointer()).bind_lvalue(), 0_usize).read()) == 1_i64)
-            && ((CxxVector::element((widened.as_pointer()).bind_lvalue(), 2_usize).read())
-                == 3_i64)
+        (((CxxVector::element((widened.as_pointer()).bind_lvalue(), (0_usize)).read()) == 1_i64)
+            && ((CxxVector::element((widened.as_pointer()).bind_lvalue(), (2_usize)).read())
+                == 3_i64))
     );
     object!(constructed, (CxxVector<Degrees>), |constructed| {
         temporary!(__tmp_6: Value<Degrees > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::constructor(
             (constructed.clone()),
             (
-                3_usize,
+                (3_usize),
                 (temporary!(__tmp_6, Degrees::constructor_1(__tmp_6.as_pointer(), 0)))
                     .bind_lvalue_const(),
             ),
@@ -210,19 +210,19 @@ fn main_0() -> i32 {
         }
     };
     assert!(
-        (CxxVector::element((constructed.as_pointer()).bind_lvalue(), 0_usize)
+        ((CxxVector::element((constructed.as_pointer()).bind_lvalue(), (0_usize))
             .with(|__s| __s.value)
             == 1)
-            && (CxxVector::element((constructed.as_pointer()).bind_lvalue(), 2_usize)
+            && (CxxVector::element((constructed.as_pointer()).bind_lvalue(), (2_usize))
                 .with(|__s| __s.value)
-                == 3)
+                == 3))
     );
     let wide: Value<Box<[i64]>> = Rc::new(RefCell::new(Box::<[_]>::from([7_i64, 8_i64])));
     object!(floating, (CxxVector<f64>), |floating| {
         Constructor::constructor(
             (floating.clone()),
             (
-                2_usize,
+                (2_usize),
                 ((Rc::new(RefCell::new(0_f64))).as_pointer()).bind_lvalue_const(),
             ),
         )
@@ -265,13 +265,15 @@ fn main_0() -> i32 {
             };
         }
     };
-    assert!(((CxxVector::element((floating.as_pointer()).bind_lvalue(), 1_usize).read()) == 8_f64));
+    assert!(
+        ((CxxVector::element((floating.as_pointer()).bind_lvalue(), (1_usize)).read()) == 8_f64)
+    );
     let counters: Value<Box<[Counter]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Counter { hits: 1 },
         Counter { hits: 2 },
     ])));
     object!(tallies, (CxxVector<Tally>), |tallies| {
-        Constructor::constructor((tallies.clone()), (2_usize,))
+        Constructor::constructor((tallies.clone()), ((2_usize),))
     });
     {
         temporary!(__tmp_13: Value<Ptr< Counter > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -312,12 +314,12 @@ fn main_0() -> i32 {
         }
     };
     assert!(
-        ((CxxVector::element((tallies.as_pointer()).bind_lvalue(), 0_usize)
+        (((CxxVector::element((tallies.as_pointer()).bind_lvalue(), (0_usize))
             .with(|__s| __s.mutated))
-            && (CxxVector::element((tallies.as_pointer()).bind_lvalue(), 1_usize)
+            && (CxxVector::element((tallies.as_pointer()).bind_lvalue(), (1_usize))
                 .with(|__s| __s.seen)
                 == 2))
-            && ({ (*counters.borrow())[(1) as usize].hits } == 3)
+            && ({ (*counters.borrow())[(1) as usize].hits } == 3))
     );
     let mut const_counters: Ptr<Counter> = counters.decay();
     {
@@ -360,12 +362,12 @@ fn main_0() -> i32 {
         }
     };
     assert!(
-        ((!(CxxVector::element((tallies.as_pointer()).bind_lvalue(), 0_usize)
+        (((!(CxxVector::element((tallies.as_pointer()).bind_lvalue(), (0_usize))
             .with(|__s| __s.mutated)))
-            && (CxxVector::element((tallies.as_pointer()).bind_lvalue(), 1_usize)
+            && (CxxVector::element((tallies.as_pointer()).bind_lvalue(), (1_usize))
                 .with(|__s| __s.seen)
                 == 3))
-            && ({ (*counters.borrow())[(1) as usize].hits } == 3)
+            && ({ (*counters.borrow())[(1) as usize].hits } == 3))
     );
     return 0;
 }

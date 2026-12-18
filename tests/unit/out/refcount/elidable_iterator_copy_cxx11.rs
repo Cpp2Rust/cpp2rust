@@ -43,7 +43,7 @@ fn main_0() -> i32 {
                     __last.as_pointer().bind_lvalue_const(),
                 ) && !Cpp17EqualityComparable::is_equal(
                     Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
-                    (__tmp_0).clone().clone().bind_lvalue_const(),
+                    ((__tmp_0).clone()).clone().bind_lvalue_const(),
                 ) {
                     PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                 }
@@ -53,14 +53,16 @@ fn main_0() -> i32 {
     });
     {
         temporary!(__tmp_4: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(NotEqualComparable::is_not_equal(
-            (it.as_pointer()).bind_lvalue_const(),
-            (temporary!(
-                __tmp_4,
-                (__tmp_4.as_pointer()).write(CxxVector::end((v.as_pointer()).bind_lvalue()))
+        assert!(
+            (NotEqualComparable::is_not_equal(
+                (it.as_pointer()).bind_lvalue_const(),
+                (temporary!(
+                    __tmp_4,
+                    (__tmp_4.as_pointer()).write(CxxVector::end((v.as_pointer()).bind_lvalue()))
+                ))
+                .bind_lvalue_const()
             ))
-            .bind_lvalue_const()
-        ))
+        )
     };
     assert!(
         (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
@@ -139,8 +141,8 @@ fn main_0() -> i32 {
         }
     };
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).read()) == 4)
-            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).read()) == 7)
+        (((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).read()) == 4)
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).read()) == 7))
     );
     return 0;
 }

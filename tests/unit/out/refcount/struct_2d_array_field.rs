@@ -44,11 +44,11 @@ fn main_0() -> i32 {
     assert!(({ (*T1_0.with(Value::clone).borrow()).count } == 1_usize));
     assert!(
         ({
-            let mut __it1 = array_field_ptr!(T1_0.with(|v| v.as_pointer()), rows)
+            let mut __it1 = (array_field_ptr!(T1_0.with(|v| v.as_pointer()), rows)
                 .offset(0)
-                .decay()
-                .to_c_string_iterator();
-            let mut __it2 = Ptr::<i8>::from_string_literal(b"alpha").to_c_string_iterator();
+                .decay())
+            .to_c_string_iterator();
+            let mut __it2 = (Ptr::<i8>::from_string_literal(b"alpha")).to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
                 let __c2 = __it2.next();
@@ -70,11 +70,11 @@ fn main_0() -> i32 {
     assert!(({ (*T2_1.with(Value::clone).borrow()).count } == 2_usize));
     assert!(
         ({
-            let mut __it1 = array_field_ptr!(T2_1.with(|v| v.as_pointer()), rows)
+            let mut __it1 = (array_field_ptr!(T2_1.with(|v| v.as_pointer()), rows)
                 .offset(0)
-                .decay()
-                .to_c_string_iterator();
-            let mut __it2 = Ptr::<i8>::from_string_literal(b"alpha").to_c_string_iterator();
+                .decay())
+            .to_c_string_iterator();
+            let mut __it2 = (Ptr::<i8>::from_string_literal(b"alpha")).to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
                 let __c2 = __it2.next();
@@ -89,11 +89,11 @@ fn main_0() -> i32 {
     );
     assert!(
         ({
-            let mut __it1 = array_field_ptr!(T2_1.with(|v| v.as_pointer()), rows)
+            let mut __it1 = (array_field_ptr!(T2_1.with(|v| v.as_pointer()), rows)
                 .offset(1)
-                .decay()
-                .to_c_string_iterator();
-            let mut __it2 = Ptr::<i8>::from_string_literal(b"beta").to_c_string_iterator();
+                .decay())
+            .to_c_string_iterator();
+            let mut __it2 = (Ptr::<i8>::from_string_literal(b"beta")).to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
                 let __c2 = __it2.next();
@@ -122,11 +122,9 @@ fn main_0() -> i32 {
     }));
     assert!(
         ({
-            let mut __it1 = array_field_ptr!(local.as_pointer(), rows)
-                .offset(2)
-                .decay()
+            let mut __it1 = (array_field_ptr!(local.as_pointer(), rows).offset(2).decay())
                 .to_c_string_iterator();
-            let mut __it2 = Ptr::<i8>::from_string_literal(b"three").to_c_string_iterator();
+            let mut __it2 = (Ptr::<i8>::from_string_literal(b"three")).to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
                 let __c2 = __it2.next();
@@ -142,11 +140,9 @@ fn main_0() -> i32 {
     (*local.borrow_mut()).rows[(1) as usize][(0) as usize] = (('T' as i32) as i8);
     assert!(
         ({
-            let mut __it1 = array_field_ptr!(local.as_pointer(), rows)
-                .offset(1)
-                .decay()
+            let mut __it1 = (array_field_ptr!(local.as_pointer(), rows).offset(1).decay())
                 .to_c_string_iterator();
-            let mut __it2 = Ptr::<i8>::from_string_literal(b"Two").to_c_string_iterator();
+            let mut __it2 = (Ptr::<i8>::from_string_literal(b"Two")).to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
                 let __c2 = __it2.next();
@@ -161,11 +157,9 @@ fn main_0() -> i32 {
     );
     assert!(
         ({
-            let mut __it1 = array_field_ptr!(local.as_pointer(), rows)
-                .offset(0)
-                .decay()
+            let mut __it1 = (array_field_ptr!(local.as_pointer(), rows).offset(0).decay())
                 .to_c_string_iterator();
-            let mut __it2 = Ptr::<i8>::from_string_literal(b"one").to_c_string_iterator();
+            let mut __it2 = (Ptr::<i8>::from_string_literal(b"one")).to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
                 let __c2 = __it2.next();
@@ -184,19 +178,17 @@ fn main_0() -> i32 {
     let copy: Value<table> = <Value<table>>::default();
     {
         let mut __tmp_0 = { (array_field_ptr!(copy.as_pointer(), rows)).to_any() };
-        __tmp_0.memcpy(
-            &(array_field_ptr!(local.as_pointer(), rows)).to_any(),
-            ::std::mem::size_of::<[[i8; 10]; 3]>(),
+        (__tmp_0).memcpy(
+            &((array_field_ptr!(local.as_pointer(), rows)).to_any()),
+            (::std::mem::size_of::<[[i8; 10]; 3]>()),
         );
-        (__tmp_0).clone()
+        ((__tmp_0).clone())
     };
     assert!(
         (({
-            let mut __it1 = array_field_ptr!(copy.as_pointer(), rows)
-                .offset(1)
-                .decay()
+            let mut __it1 = (array_field_ptr!(copy.as_pointer(), rows).offset(1).decay())
                 .to_c_string_iterator();
-            let mut __it2 = Ptr::<i8>::from_string_literal(b"Two").to_c_string_iterator();
+            let mut __it2 = (Ptr::<i8>::from_string_literal(b"Two")).to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
                 let __c2 = __it2.next();
@@ -209,11 +201,9 @@ fn main_0() -> i32 {
             }
         } == 0)
             && ({
-                let mut __it1 = array_field_ptr!(copy.as_pointer(), rows)
-                    .offset(2)
-                    .decay()
+                let mut __it1 = (array_field_ptr!(copy.as_pointer(), rows).offset(2).decay())
                     .to_c_string_iterator();
-                let mut __it2 = Ptr::<i8>::from_string_literal(b"three").to_c_string_iterator();
+                let mut __it2 = (Ptr::<i8>::from_string_literal(b"three")).to_c_string_iterator();
                 loop {
                     let __c1 = __it1.next();
                     let __c2 = __it2.next();
@@ -245,11 +235,11 @@ fn main_0() -> i32 {
     ));
     {
         let mut __tmp_1 = { (other.decay()).to_any() };
-        __tmp_1.memcpy(
-            &(grid.decay()).to_any(),
-            ::std::mem::size_of::<[[i8; 3]; 2]>(),
+        (__tmp_1).memcpy(
+            &((grid.decay()).to_any()),
+            (::std::mem::size_of::<[[i8; 3]; 2]>()),
         );
-        (__tmp_1).clone()
+        ((__tmp_1).clone())
     };
     assert!(
         ({

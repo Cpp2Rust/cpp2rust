@@ -98,7 +98,7 @@ fn main_0() -> i32 {
         Constructor::constructor(
             (field_ptr!(h.clone(), xs)),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                (Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])))).decay(),
+                ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])))).decay()),
                 3,
             ))))
             .as_pointer())
@@ -107,7 +107,7 @@ fn main_0() -> i32 {
         Constructor::constructor(
             (field_ptr!(h.clone(), ys)),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                (Rc::new(RefCell::new(Box::<[_]>::from([4, 5])))).decay(),
+                ((Rc::new(RefCell::new(Box::<[_]>::from([4, 5])))).decay()),
                 2,
             ))))
             .as_pointer())
@@ -126,7 +126,7 @@ fn main_0() -> i32 {
     assert!(
         ((CxxVector::element(
             (field_ptr!(__decomp_3.as_pointer(), xs)).bind_lvalue(),
-            2_usize
+            (2_usize)
         )
         .read())
             == 3)
@@ -134,17 +134,13 @@ fn main_0() -> i32 {
     assert!(
         ((CxxVector::element(
             (field_ptr!(__decomp_3.as_pointer(), ys)).bind_lvalue(),
-            0_usize
+            (0_usize)
         )
         .read())
             == 4)
     );
-    assert!(CxxVector::empty(
-        (field_ptr!(h.as_pointer(), xs)).bind_lvalue_const()
-    ));
-    assert!(CxxVector::empty(
-        (field_ptr!(h.as_pointer(), ys)).bind_lvalue_const()
-    ));
+    assert!((CxxVector::empty((field_ptr!(h.as_pointer(), xs)).bind_lvalue_const())));
+    assert!((CxxVector::empty((field_ptr!(h.as_pointer(), ys)).bind_lvalue_const())));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {

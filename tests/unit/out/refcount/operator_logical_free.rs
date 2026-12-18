@@ -31,11 +31,11 @@ fn main_0() -> i32 {
     let t: Value<S> = Rc::new(RefCell::new(S { v: 1 }));
     let f: Value<S> = Rc::new(RefCell::new(S { v: 0 }));
     assert!(({ operator_not_0(f.as_pointer(),) }));
-    assert!(!({ operator_not_0(t.as_pointer(),) }));
+    assert!((!({ operator_not_0(t.as_pointer(),) })));
     assert!(({ operator_and_1(t.as_pointer(), t.as_pointer(),) }));
-    assert!(!({ operator_and_1(t.as_pointer(), f.as_pointer(),) }));
+    assert!((!({ operator_and_1(t.as_pointer(), f.as_pointer(),) })));
     assert!(({ operator_or_2(t.as_pointer(), f.as_pointer(),) }));
-    assert!(!({ operator_or_2(f.as_pointer(), f.as_pointer(),) }));
+    assert!((!({ operator_or_2(f.as_pointer(), f.as_pointer(),) })));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

@@ -52,17 +52,15 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(__tmp_2 = Rc::new(RefCell::new(0))),) {
-            (__tmp_1,) => ({ (*m.borrow_mut()).subscript_move(__tmp_1, || 0_i32) }),
+            (__tmp_1,) => ({ (*m.borrow_mut()).subscript_move((__tmp_1), || 0_i32) }),
         }
         .write(1)
     };
     object!(
         end,
         (BidirectionalIterator<(Value<i32>, Value<i32>)>),
-        |end| (end.clone()).write(
-            m.as_pointer()
-                .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end())
-        )
+        |end| (end.clone())
+            .write((m.as_pointer()).with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end()))
     );
     object!(
         it0,
@@ -70,11 +68,9 @@ fn main_0() -> i32 {
         |it0| {
             temporary!(__tmp_4: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             match (temporary!(__tmp_4 = Rc::new(RefCell::new(0))),) {
-                (__tmp_3,) => {
-                    (it0.clone()).write(m.as_pointer().with(
-                        |__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.find(&(__tmp_3).clone()),
-                    ))
-                }
+                (__tmp_3,) => (it0.clone()).write((m.as_pointer()).with(
+                    |__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.find(&((__tmp_3).clone())),
+                )),
             }
         }
     );
@@ -129,7 +125,7 @@ fn main_0() -> i32 {
     object!(values, (CxxVector<u32>), |values| Constructor::constructor(
         (values.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
-            (Rc::new(RefCell::new(Box::<[_]>::from([7_u32, 8_u32, 9_u32,])))).decay(),
+            ((Rc::new(RefCell::new(Box::<[_]>::from([7_u32, 8_u32, 9_u32,])))).decay()),
             3
         ))))
         .as_pointer())
@@ -138,7 +134,7 @@ fn main_0() -> i32 {
     object!(middle, (RandomAccessIterator<u32>), |middle| {
         temporary!(__tmp_7: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            let __n: Value<isize> = Rc::new(RefCell::new(1_isize));
+            let __n: Value<isize> = Rc::new(RefCell::new((1_isize)));
             Addition::addition(
                 (middle.clone()),
                 (temporary!(
@@ -163,10 +159,12 @@ fn main_0() -> i32 {
             .read())
             == 8_u32)
     );
-    assert!(Cpp17EqualityComparable::is_equal(
-        (const_middle.as_pointer()).bind_lvalue_const(),
-        (middle.as_pointer()).bind_lvalue_const()
-    ));
+    assert!(
+        (Cpp17EqualityComparable::is_equal(
+            (const_middle.as_pointer()).bind_lvalue_const(),
+            (middle.as_pointer()).bind_lvalue_const()
+        ))
+    );
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

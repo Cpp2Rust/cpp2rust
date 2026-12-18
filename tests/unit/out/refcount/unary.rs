@@ -36,7 +36,7 @@ fn main_0() -> i32 {
     let mut w2: i128 = (*wide.prefix_inc());
     let mut w3: i128 = wide.postfix_dec();
     let mut w4: i128 = (*wide.prefix_dec());
-    assert!((((w1 == 5_i128) && (w2 == 7_i128)) && (w3 == 7_i128)) && (w4 == 5_i128));
+    assert!(((((w1 == 5_i128) && (w2 == 7_i128)) && (w3 == 7_i128)) && (w4 == 5_i128)));
     let mut uwide: u128 = 0_u128;
     uwide.prefix_dec();
     uwide.postfix_inc();

@@ -43,31 +43,22 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut a: S = S { v: 1 };
     let mut b: S = S { v: 2 };
-    assert!(libcc2rs::is_lt(S::operator_cmp(
-        LvalueRef::bind(&raw const a),
-        &b,
-    )));
-    assert!(libcc2rs::is_gt(S::operator_cmp(
-        LvalueRef::bind(&raw const b),
-        &a,
-    )));
-    assert!(libcc2rs::is_lteq(S::operator_cmp(
-        LvalueRef::bind(&raw const a),
-        &b,
-    )));
-    assert!(libcc2rs::is_gteq(S::operator_cmp(
-        LvalueRef::bind(&raw const b),
-        &a,
-    )));
-    assert!(!(S::operator_eq(LvalueRef::bind(&raw const a), &b,)));
-    assert!({
-        let __a =
-            libcc2rs::PartialOrdering::from((S::operator_cmp(LvalueRef::bind(&raw const a), &b)));
-        let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_LESS));
-        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
-            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
-            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
-    });
+    assert!((libcc2rs::is_lt((S::operator_cmp(LvalueRef::bind(&raw const a), &b,)))));
+    assert!((libcc2rs::is_gt((S::operator_cmp(LvalueRef::bind(&raw const b), &a,)))));
+    assert!((libcc2rs::is_lteq((S::operator_cmp(LvalueRef::bind(&raw const a), &b,)))));
+    assert!((libcc2rs::is_gteq((S::operator_cmp(LvalueRef::bind(&raw const b), &a,)))));
+    assert!((!(S::operator_eq(LvalueRef::bind(&raw const a), &b,))));
+    assert!(
+        ({
+            let __a = libcc2rs::PartialOrdering::from(
+                (S::operator_cmp(LvalueRef::bind(&raw const a), &b)),
+            );
+            let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_LESS));
+            libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+                && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+                && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+        })
+    );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

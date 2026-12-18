@@ -47,19 +47,15 @@ fn main_0() -> i32 {
     });
     {
         field!(
-            ({ (*o.borrow()).as_pointer() })
-                .with(|__s| __s.inner.clone())
-                .as_pointer(),
+            (({ (*o.borrow()).as_pointer() }).with(|__s| __s.inner.clone())).as_pointer(),
             x
         )
         .with_mut(|__v| *__v = *__v + 5)
     };
-    let mut sum: i32 = (({ (*o.borrow()).as_pointer() })
-        .with(|__s| __s.inner.clone())
+    let mut sum: i32 = ((({ (*o.borrow()).as_pointer() }).with(|__s| __s.inner.clone()))
         .as_pointer()
         .with(|__s| __s.x)
-        + ({ (*o.borrow()).as_pointer() })
-            .with(|__s| __s.inner.clone())
+        + (({ (*o.borrow()).as_pointer() }).with(|__s| __s.inner.clone()))
             .as_pointer()
             .with(|__s| __s.y));
     let a: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(100)))));

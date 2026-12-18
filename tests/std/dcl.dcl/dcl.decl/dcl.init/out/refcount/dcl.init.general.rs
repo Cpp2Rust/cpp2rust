@@ -30,7 +30,7 @@ thread_local!(
         Rc::new(RefCell::new(DataMemberPointer::null()));
 );
 pub fn test_1() {
-    assert!((static_pm_0.with(|rc| *rc.borrow())).is_null());
+    assert!(((static_pm_0.with(|rc| *rc.borrow())).is_null()));
     assert!(
         (static_pm_0.with(|rc| *rc.borrow())
             != DataMemberPointer::from_offset(offset_of_field!(
@@ -39,7 +39,7 @@ pub fn test_1() {
             ) as isize))
     );
     let mut value_initialized: DataMemberPointer = DataMemberPointer::null();
-    assert!((value_initialized).is_null());
+    assert!(((value_initialized).is_null()));
     assert!(
         (value_initialized
             != DataMemberPointer::from_offset(offset_of_field!(
@@ -49,7 +49,7 @@ pub fn test_1() {
     );
     let mut holder: p6_1_zero_initialized_pointer_to_member_HoldsSelector =
         <p6_1_zero_initialized_pointer_to_member_HoldsSelector>::default();
-    assert!((holder.selector).is_null());
+    assert!(((holder.selector).is_null()));
     assert!(
         (holder.selector
             != DataMemberPointer::from_offset(offset_of_field!(
@@ -93,7 +93,7 @@ pub fn next_count_10() -> i32 {
 pub fn test_12() {
     assert!((static_int_2.with(|rc| *rc.borrow()) == 0));
     assert!((static_double_3.with(|rc| *rc.borrow()) == 0_f64));
-    assert!(!(static_bool_4.with(|rc| *rc.borrow())));
+    assert!((!(static_bool_4.with(|rc| *rc.borrow()))));
     assert!(((static_char_5.with(|rc| *rc.borrow()) as i32) == (('\0' as i8) as i32)));
     assert!(({ (*static_pointer_6.with(Value::clone).borrow()).is_null() }));
     assert!(
@@ -109,7 +109,7 @@ pub fn test_12() {
     let mut value_pointer: Ptr<i32> = Ptr::<i32>::null();
     assert!((value_int == 0));
     assert!((value_double == 0_f64));
-    assert!((value_pointer).is_null());
+    assert!(((value_pointer).is_null()));
     let mut heap_int: Ptr<i32> = Ptr::alloc(0_i32);
     assert!(((heap_int.read()) == 0));
     heap_int.delete();
@@ -157,7 +157,7 @@ pub fn check_14(outer: Ptr<p6_2_zero_initialized_class_Outer>) {
     assert!(((outer.with(|__s| __s.letter) as i32) == (('\0' as i8) as i32)));
     assert!((outer.with(|__s| __s.inner.number) == 0));
     assert!((outer.with(|__s| __s.inner.real) == 0_f64));
-    assert!((outer.with(|__s| __s.inner.pointer.clone())).is_null());
+    assert!(((outer.with(|__s| __s.inner.pointer.clone())).is_null()));
     {
         let mut i: i32 = 0;
         'loop_: while (i < 3) {
@@ -173,7 +173,9 @@ pub fn check_14(outer: Ptr<p6_2_zero_initialized_class_Outer>) {
             'for_body: {
                 assert!((array_elem!(outer, inners, i).with(|__s| __s.number) == 0));
                 assert!((array_elem!(outer, inners, i).with(|__s| __s.real) == 0_f64));
-                assert!((array_elem!(outer, inners, i).with(|__s| __s.pointer.clone())).is_null());
+                assert!(
+                    ((array_elem!(outer, inners, i).with(|__s| __s.pointer.clone())).is_null())
+                );
             }
             i.prefix_inc();
         }

@@ -27,11 +27,11 @@ pub fn test_0() {
         Rc::new(RefCell::new((0..8).map(|_| 0_u8).collect::<Box<[u8]>>()));
     {
         let mut __tmp_0 = { (bytes.decay()).to_any() };
-        __tmp_0.memcpy(
-            &(pm.as_pointer()).to_any(),
-            ::std::mem::size_of::<DataMemberPointer>(),
+        (__tmp_0).memcpy(
+            &((pm.as_pointer()).to_any()),
+            (::std::mem::size_of::<DataMemberPointer>()),
         );
-        (__tmp_0).clone()
+        ((__tmp_0).clone())
     };
     (*pm.borrow_mut()) = DataMemberPointer::from_offset(offset_of_field!(
         p2_pointer_to_data_member_bytes_round_trip_HasTwoInts,
@@ -39,11 +39,11 @@ pub fn test_0() {
     ) as isize);
     {
         let mut __tmp_1 = { (pm.as_pointer()).to_any() };
-        __tmp_1.memcpy(
-            &(bytes.decay()).to_any(),
-            ::std::mem::size_of::<DataMemberPointer>(),
+        (__tmp_1).memcpy(
+            &((bytes.decay()).to_any()),
+            (::std::mem::size_of::<DataMemberPointer>()),
         );
-        (__tmp_1).clone()
+        ((__tmp_1).clone())
     };
     assert!(
         ({
@@ -64,11 +64,11 @@ pub fn test_0() {
     let null_pm: Value<DataMemberPointer> = Rc::new(RefCell::new(DataMemberPointer::null()));
     {
         let mut __tmp_2 = { (bytes.decay()).to_any() };
-        __tmp_2.memcpy(
-            &(null_pm.as_pointer()).to_any(),
-            ::std::mem::size_of::<DataMemberPointer>(),
+        (__tmp_2).memcpy(
+            &((null_pm.as_pointer()).to_any()),
+            (::std::mem::size_of::<DataMemberPointer>()),
         );
-        (__tmp_2).clone()
+        ((__tmp_2).clone())
     };
     (*null_pm.borrow_mut()) = DataMemberPointer::from_offset(offset_of_field!(
         p2_pointer_to_data_member_bytes_round_trip_HasTwoInts,
@@ -76,11 +76,11 @@ pub fn test_0() {
     ) as isize);
     {
         let mut __tmp_3 = { (null_pm.as_pointer()).to_any() };
-        __tmp_3.memcpy(
-            &(bytes.decay()).to_any(),
-            ::std::mem::size_of::<DataMemberPointer>(),
+        (__tmp_3).memcpy(
+            &((bytes.decay()).to_any()),
+            (::std::mem::size_of::<DataMemberPointer>()),
         );
-        (__tmp_3).clone()
+        ((__tmp_3).clone())
     };
     assert!(({ (*null_pm.borrow()).is_null() }));
 }
@@ -109,11 +109,11 @@ pub fn test_1() {
     ));
     {
         let mut __tmp_4 = { (destination.as_pointer()).to_any() };
-        __tmp_4.memcpy(
-            &(source.as_pointer()).to_any(),
-            ::std::mem::size_of::<DataMemberPointer>(),
+        (__tmp_4).memcpy(
+            &((source.as_pointer()).to_any()),
+            (::std::mem::size_of::<DataMemberPointer>()),
         );
-        (__tmp_4).clone()
+        ((__tmp_4).clone())
     };
     assert!(({ ((*destination.borrow()) == (*source.borrow())) }));
     let obj: Value<p3_pointer_to_data_member_bytes_copied_to_other_object_HasTwoInts> =
@@ -134,11 +134,11 @@ pub fn test_1() {
     let null_source: Value<DataMemberPointer> = Rc::new(RefCell::new(DataMemberPointer::null()));
     {
         let mut __tmp_5 = { (destination.as_pointer()).to_any() };
-        __tmp_5.memcpy(
-            &(null_source.as_pointer()).to_any(),
-            ::std::mem::size_of::<DataMemberPointer>(),
+        (__tmp_5).memcpy(
+            &((null_source.as_pointer()).to_any()),
+            (::std::mem::size_of::<DataMemberPointer>()),
         );
-        (__tmp_5).clone()
+        ((__tmp_5).clone())
     };
     assert!(({ (*destination.borrow()).is_null() }));
 }

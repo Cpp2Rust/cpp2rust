@@ -52,7 +52,7 @@ fn main_0() -> i32 {
     assert!(
         ((CxxVector::element(
             (field_ptr!(arr.decay().offset(1), data)).bind_lvalue(),
-            0_usize
+            (0_usize)
         )
         .read())
             == 42)

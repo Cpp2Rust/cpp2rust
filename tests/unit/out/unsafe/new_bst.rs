@@ -78,7 +78,7 @@ unsafe fn main_0() -> i32 {
         && (((*find_0(root, 4)).value) == (4)))
         && ((find_0(root, 5)).is_null());
     del_2(root);
-    assert!(out);
+    assert!((out));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

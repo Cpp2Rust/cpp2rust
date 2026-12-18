@@ -37,15 +37,11 @@ pub unsafe fn test_1() {
     let mut three: p1_3_not_equal_Meters = p1_3_not_equal_Meters { value: 3 };
     let mut also_three: p1_3_not_equal_Meters = p1_3_not_equal_Meters { value: 3 };
     let mut four: p1_3_not_equal_Meters = p1_3_not_equal_Meters { value: 4 };
-    assert!(p1_3_not_equal_Meters::operator_eq(
-        LvalueRef::bind(&raw const three),
-        &also_three,
-    ));
-    assert!(!(p1_3_not_equal_Meters::operator_ne(LvalueRef::bind(&raw const three), &also_three,)));
-    assert!(p1_3_not_equal_Meters::operator_ne(
-        LvalueRef::bind(&raw const three),
-        &four,
-    ));
+    assert!((p1_3_not_equal_Meters::operator_eq(LvalueRef::bind(&raw const three), &also_three,)));
+    assert!(
+        (!(p1_3_not_equal_Meters::operator_ne(LvalueRef::bind(&raw const three), &also_three,)))
+    );
+    assert!((p1_3_not_equal_Meters::operator_ne(LvalueRef::bind(&raw const three), &four,)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut not_equal_calls_0)) == (2)));
 }
 #[repr(C)]
@@ -90,25 +86,25 @@ pub unsafe fn test_2() {
     {
         temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
         assert!(
-            !({
+            (!({
                 temporary!(__tmp_2 = 4);
                 p1_2_reversed_operands_Meters::operator_eq(
                     LvalueRef::bind(&raw const three),
                     &mut __tmp_2,
                 )
-            })
+            }))
         )
     };
     {
         temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
         assert!(
-            !({
+            (!({
                 temporary!(__tmp_3 = 4);
                 p1_2_reversed_operands_Meters::operator_eq(
                     LvalueRef::bind(&raw const three),
                     &mut __tmp_3,
                 )
-            })
+            }))
         )
     };
 }
@@ -177,14 +173,16 @@ pub unsafe fn test_3() {
     );
     {
         temporary!(__tmp_8: RandomAccessIterator<p1_different_types_Meters> = ZeroInitialization::zero_init());
-        assert!(NotEqualComparable::is_not_equal(
-            (&mut found).bind_lvalue_const(),
-            (temporary!(
-                __tmp_8,
-                (&raw mut __tmp_8).write(CxxVector::end((&mut lengths).bind_lvalue()))
+        assert!(
+            (NotEqualComparable::is_not_equal(
+                (&mut found).bind_lvalue_const(),
+                (temporary!(
+                    __tmp_8,
+                    (&raw mut __tmp_8).write(CxxVector::end((&mut lengths).bind_lvalue()))
+                ))
+                .bind_lvalue_const()
             ))
-            .bind_lvalue_const()
-        ))
+        )
     };
     assert!(
         (((*Indirection::indirection((&mut found).bind_lvalue_const()).as_ptr()).value) == (2))
@@ -194,50 +192,52 @@ pub unsafe fn test_3() {
         temporary!(__tmp_12: RandomAccessIterator<p1_different_types_Meters> = ZeroInitialization::zero_init());
         temporary!(__tmp_9: RandomAccessIterator<p1_different_types_Meters> = ZeroInitialization::zero_init());
         temporary!(__tmp_13: RandomAccessIterator<p1_different_types_Meters> = ZeroInitialization::zero_init());
-        assert!(Cpp17EqualityComparable::is_equal(
-            (temporary!(
-                __tmp_9,
-                match ((&mut (7) as *const i32),) {
-                    (__tmp_10,) => {
-                        {
-                            let __it = (temporary!(
-                                __tmp_11,
-                                (&raw mut __tmp_11)
-                                    .write(CxxVector::begin((&mut lengths).bind_lvalue()))
-                            ))
-                            .bind_parameter_object()
-                            .as_ptr();
-                            let __last = (temporary!(
-                                __tmp_12,
-                                (&raw mut __tmp_12)
-                                    .write(CxxVector::end((&mut lengths).bind_lvalue()))
-                            ))
-                            .bind_parameter_object()
-                            .as_ptr();
-                            while NotEqualComparable::is_not_equal(
-                                __it.bind_lvalue_const(),
-                                __last.bind_lvalue_const(),
-                            ) && !Cpp17EqualityComparable::is_equal(
-                                Indirection::indirection(__it.bind_lvalue_const()),
-                                (&(*__tmp_10)).bind_lvalue_const(),
-                            ) {
-                                PrefixIncrement::prefix_increment(__it.bind_lvalue());
+        assert!(
+            (Cpp17EqualityComparable::is_equal(
+                (temporary!(
+                    __tmp_9,
+                    match ((&mut (7) as *const i32),) {
+                        (__tmp_10,) => {
+                            {
+                                let __it = (temporary!(
+                                    __tmp_11,
+                                    (&raw mut __tmp_11)
+                                        .write(CxxVector::begin((&mut lengths).bind_lvalue()))
+                                ))
+                                .bind_parameter_object()
+                                .as_ptr();
+                                let __last = (temporary!(
+                                    __tmp_12,
+                                    (&raw mut __tmp_12)
+                                        .write(CxxVector::end((&mut lengths).bind_lvalue()))
+                                ))
+                                .bind_parameter_object()
+                                .as_ptr();
+                                while NotEqualComparable::is_not_equal(
+                                    __it.bind_lvalue_const(),
+                                    __last.bind_lvalue_const(),
+                                ) && !Cpp17EqualityComparable::is_equal(
+                                    Indirection::indirection(__it.bind_lvalue_const()),
+                                    (&(*__tmp_10)).bind_lvalue_const(),
+                                ) {
+                                    PrefixIncrement::prefix_increment(__it.bind_lvalue());
+                                }
+                                MoveConstructible::move_constructor(
+                                    (&raw mut __tmp_9),
+                                    __it.bind_rvalue(),
+                                );
                             }
-                            MoveConstructible::move_constructor(
-                                (&raw mut __tmp_9),
-                                __it.bind_rvalue(),
-                            );
                         }
                     }
-                }
+                ))
+                .bind_lvalue_const(),
+                (temporary!(
+                    __tmp_13,
+                    (&raw mut __tmp_13).write(CxxVector::end((&mut lengths).bind_lvalue()))
+                ))
+                .bind_lvalue_const()
             ))
-            .bind_lvalue_const(),
-            (temporary!(
-                __tmp_13,
-                (&raw mut __tmp_13).write(CxxVector::end((&mut lengths).bind_lvalue()))
-            ))
-            .bind_lvalue_const()
-        ))
+        )
     };
 }
 #[repr(C)]
@@ -260,15 +260,12 @@ const _: () = assert!(!(false), "!std::equality_comparable<Code>");
 pub unsafe fn test_4() {
     let mut a: p1_not_equal_only_Code = p1_not_equal_only_Code { value: 1 };
     let mut b: p1_not_equal_only_Code = p1_not_equal_only_Code { value: 2 };
-    assert!(p1_not_equal_only_Code::operator_ne(
-        LvalueRef::bind(&raw const a),
-        &b,
-    ));
+    assert!((p1_not_equal_only_Code::operator_ne(LvalueRef::bind(&raw const a), &b,)));
     assert!(
-        !({
+        (!({
             let _other: *const p1_not_equal_only_Code = &a;
             p1_not_equal_only_Code::operator_ne(LvalueRef::bind(&raw const a), _other)
-        })
+        }))
     );
 }
 pub fn main() {

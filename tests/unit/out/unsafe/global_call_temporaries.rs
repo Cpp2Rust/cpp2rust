@@ -18,8 +18,8 @@ pub static mut selected_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|
             temporary!(__tmp_0 = 0);
             temporary!(__tmp_1 = 0);
             {
-                let __a: *const _ = &mut __tmp_0;
-                let __b: *const _ = &mut __tmp_1;
+                let __a: *const _ = (&mut __tmp_0);
+                let __b: *const _ = (&mut __tmp_1);
                 if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
                     __b
                 } else {
@@ -40,8 +40,8 @@ pub static mut assigned_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|
                 temporary!(__tmp_2 = 5);
                 temporary!(__tmp_3 = 6);
                 (*{
-                    let __a: *const _ = &mut __tmp_2;
-                    let __b: *const _ = &mut __tmp_3;
+                    let __a: *const _ = (&mut __tmp_2);
+                    let __b: *const _ = (&mut __tmp_3);
                     if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                     {
                         __b
@@ -63,8 +63,8 @@ pub static mut accumulated_5: std::cell::LazyCell<i32> = std::cell::LazyCell::ne
                 temporary!(__tmp_4 = 1);
                 temporary!(__tmp_5 = 2);
                 (*{
-                    let __a: *const _ = &mut __tmp_4;
-                    let __b: *const _ = &mut __tmp_5;
+                    let __a: *const _ = (&mut __tmp_4);
+                    let __b: *const _ = (&mut __tmp_5);
                     if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const())
                     {
                         __b
@@ -117,8 +117,8 @@ pub static mut aggregate_selected_9: std::cell::LazyCell<i32> =
                         temporary!(__tmp_8 = 3);
                         temporary!(__tmp_9 = 4);
                         (*{
-                            let __a: *const _ = &mut __tmp_8;
-                            let __b: *const _ = &mut __tmp_9;
+                            let __a: *const _ = (&mut __tmp_8);
+                            let __b: *const _ = (&mut __tmp_9);
                             if LessThanComparable::is_less(
                                 __b.bind_lvalue_const(),
                                 __a.bind_lvalue_const(),
@@ -138,8 +138,8 @@ pub static mut aggregate_selected_9: std::cell::LazyCell<i32> =
                             temporary!(__tmp_11 = 5);
                             temporary!(__tmp_12 = 6);
                             (*{
-                                let __a: *const _ = &mut __tmp_11;
-                                let __b: *const _ = &mut __tmp_12;
+                                let __a: *const _ = (&mut __tmp_11);
+                                let __b: *const _ = (&mut __tmp_12);
                                 if LessThanComparable::is_less(
                                     __a.bind_lvalue_const(),
                                     __b.bind_lvalue_const(),
@@ -169,8 +169,8 @@ pub static mut mapped_selected_12: std::cell::LazyCell<usize> =
                 );
                 (*{
                     let __a: *const _ =
-                        &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut left_10));
-                    let __b: *const _ = &mut __tmp_13;
+                        (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut left_10)));
+                    let __b: *const _ = (&mut __tmp_13);
                     if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                     {
                         __b
@@ -192,8 +192,9 @@ static mut value_14: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| un
                 __tmp_14 = ((*std::cell::LazyCell::force_mut(&mut *&raw mut right_11)) as u64)
             );
             (*{
-                let __a: *const _ = &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut left_10));
-                let __b: *const _ = &mut __tmp_14;
+                let __a: *const _ =
+                    (&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut left_10)));
+                let __b: *const _ = (&mut __tmp_14);
                 if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                     __b
                 } else {
@@ -234,8 +235,8 @@ static mut aggregate_static_15: std::cell::LazyCell<i32> = std::cell::LazyCell::
                     temporary!(__tmp_16 = 7);
                     temporary!(__tmp_17 = 8);
                     (*{
-                        let __a: *const _ = &mut __tmp_16;
-                        let __b: *const _ = &mut __tmp_17;
+                        let __a: *const _ = (&mut __tmp_16);
+                        let __b: *const _ = (&mut __tmp_17);
                         if LessThanComparable::is_less(
                             __a.bind_lvalue_const(),
                             __b.bind_lvalue_const(),
@@ -255,8 +256,8 @@ static mut aggregate_static_15: std::cell::LazyCell<i32> = std::cell::LazyCell::
                         temporary!(__tmp_19 = 9);
                         temporary!(__tmp_20 = 10);
                         (*{
-                            let __a: *const _ = &mut __tmp_19;
-                            let __b: *const _ = &mut __tmp_20;
+                            let __a: *const _ = (&mut __tmp_19);
+                            let __b: *const _ = (&mut __tmp_20);
                             if LessThanComparable::is_less(
                                 __b.bind_lvalue_const(),
                                 __a.bind_lvalue_const(),

@@ -41,23 +41,23 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let mut s: Ptr<S> = libcc2rs::c_calloc(1_usize, (8usize as usize).wrapping_add(8_usize))
+    let mut s: Ptr<S> = libcc2rs::c_calloc((1_usize), ((8usize as usize).wrapping_add(8_usize)))
         .reinterpret_cast::<S>();
     assert!((!((s).is_null())));
     {
         let mut __tmp_0 = { (array_field_ptr!(s, name)).to_any() };
-        __tmp_0.memcpy(
-            &(Ptr::<i8>::from_string_literal(b"abcdefg")).to_any(),
-            8_usize,
+        (__tmp_0).memcpy(
+            &((Ptr::<i8>::from_string_literal(b"abcdefg")).to_any()),
+            (8_usize),
         );
-        (__tmp_0).clone()
+        ((__tmp_0).clone())
     };
     field!(s, n).write(5);
     assert!((s.with(|__s| __s.n) == 5));
     assert!(
         ({
-            let mut __it1 = array_field_ptr!(s, name).to_c_string_iterator();
-            let mut __it2 = Ptr::<i8>::from_string_literal(b"abcdefg").to_c_string_iterator();
+            let mut __it1 = (array_field_ptr!(s, name)).to_c_string_iterator();
+            let mut __it2 = (Ptr::<i8>::from_string_literal(b"abcdefg")).to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
                 let __c2 = __it2.next();
@@ -70,8 +70,8 @@ fn main_0() -> i32 {
             }
         } == 0)
     );
-    libcc2rs::c_free((s).to_any());
-    let mut t: Ptr<T> = libcc2rs::c_malloc((16usize as usize).wrapping_add((8usize as usize)))
+    libcc2rs::c_free(((s).to_any()));
+    let mut t: Ptr<T> = libcc2rs::c_malloc(((16usize as usize).wrapping_add((8usize as usize))))
         .reinterpret_cast::<T>();
     assert!((!((t).is_null())));
     field!(t, n).write(2);
@@ -92,7 +92,7 @@ fn main_0() -> i32 {
             && (array_elem!(t, a, 1).with(|__s| __s.w) == 20))
     );
     assert!(((t.with(|__s| __s.n) == 3) && (t.with(|__s| __s.cap) == 4)));
-    libcc2rs::c_free((t).to_any());
+    libcc2rs::c_free(((t).to_any()));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

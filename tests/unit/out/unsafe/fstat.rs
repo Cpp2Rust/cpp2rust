@@ -24,16 +24,16 @@ unsafe fn main_0() -> i32 {
     assert!(((fd) >= (0)));
     assert!(
         ((libc::write(
-            fd,
+            (fd),
             (c"hello".as_ptr().cast_mut() as *const ::libc::c_void),
-            5_usize
+            (5_usize)
         )) == (5_isize))
     );
     let mut st: ::libc::stat = std::mem::zeroed();
-    assert!(((libc::fstat(fd, (&mut st as *mut ::libc::stat))) == (0)));
+    assert!(((libc::fstat((fd), (&mut st as *mut ::libc::stat))) == (0)));
     assert!(((st.st_size) == (5 as ::libc::off_t)));
-    assert!(((libc::close(fd)) == (0)));
-    assert!(((libc::unlink(path)) == (0)));
+    assert!(((libc::close((fd))) == (0)));
+    assert!(((libc::unlink((path))) == (0)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

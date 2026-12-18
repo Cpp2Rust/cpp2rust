@@ -294,7 +294,7 @@ fn main_0() -> i32 {
     object!(d, Counted::constructor_2(LvalueRef::bind(a.as_pointer())));
     assert!((copies_0.with(|rc| *rc.borrow()) == 3));
     assert!(
-        (({ (*b.borrow()).v } == 1) && ({ (*c.borrow()).v } == 1)) && ({ (*d.borrow()).v } == 1)
+        ((({ (*b.borrow()).v } == 1) && ({ (*c.borrow()).v } == 1)) && ({ (*d.borrow()).v } == 1))
     );
     {
         temporary!(__tmp_0: Value<Counted > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -333,9 +333,9 @@ fn main_0() -> i32 {
         )
     });
     assert!(
-        (({ (*hold2.borrow()).c.v } == 8)
+        ((({ (*hold2.borrow()).c.v } == 8)
             && (array_elem!(hold2.as_pointer(), arr, 0).with(|__s| __s.v) == 9))
-            && (array_elem!(hold2.as_pointer(), arr, 1).with(|__s| __s.v) == 10)
+            && (array_elem!(hold2.as_pointer(), arr, 1).with(|__s| __s.v) == 10))
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 9));
     object!(vec_, (CxxVector<Counted>), |vec_| {
@@ -346,12 +346,12 @@ fn main_0() -> i32 {
         (a.as_pointer()).bind_lvalue_const(),
     );
     assert!(
-        (CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) == 1)
+        (CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.v) == 1)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 10));
     object!(i1, Ignored::constructor_1(1));
     object!(i2, Ignored::constructor_2(LvalueRef::bind(i1.as_pointer())));
-    assert!(({ (*i1.borrow()).v } == 1) && ({ (*i2.borrow()).v } == -1_i32));
+    assert!((({ (*i1.borrow()).v } == 1) && ({ (*i2.borrow()).v } == -1_i32)));
     assert!((copies_0.with(|rc| *rc.borrow()) == 11));
     object!(o, (Owner), |o| {
         Box_int_::constructor_1(field_ptr!(o.clone(), box_), 3);
@@ -392,7 +392,9 @@ fn main_0() -> i32 {
             LvalueRef::bind(der.as_pointer()),
         )
     });
-    assert!(({ (*der2.borrow()).c.v } == 20) && (copies_0.with(|rc| *rc.borrow()) == (before + 1)));
+    assert!(
+        (({ (*der2.borrow()).c.v } == 20) && (copies_0.with(|rc| *rc.borrow()) == (before + 1)))
+    );
     object!(range, (CxxVector<Counted>), |range| {
         temporary!(__tmp_1: Value<RandomAccessIterator<Counted> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_2: Value<RandomAccessIterator<Counted> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -418,13 +420,14 @@ fn main_0() -> i32 {
         }
     });
     assert!(
-        (CxxVector::element((range.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) == 1)
-            && (copies_0.with(|rc| *rc.borrow()) == (before + 2))
+        ((CxxVector::element((range.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.v)
+            == 1)
+            && (copies_0.with(|rc| *rc.borrow()) == (before + 2)))
     );
     object!(selfs, (CxxVector<SelfPtr>), |selfs| {
         DefaultConstructible::default_constructor((selfs.clone()))
     });
-    CxxVector::reserve((selfs.as_pointer()).bind_lvalue(), 2_usize);
+    CxxVector::reserve((selfs.as_pointer()).bind_lvalue(), (2_usize));
     {
         temporary!(__tmp_3: Value<SelfPtr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
@@ -438,19 +441,19 @@ fn main_0() -> i32 {
         (self_src.as_pointer()).bind_lvalue_const(),
     );
     assert!(
-        ({
-            CxxVector::element((selfs.as_pointer()).bind_lvalue(), 0_usize)
+        (({
+            CxxVector::element((selfs.as_pointer()).bind_lvalue(), (0_usize))
                 .with(|__s| __s.self_.clone())
-        } == { (CxxVector::element((selfs.as_pointer()).bind_lvalue(), 0_usize)) })
+        } == { (CxxVector::element((selfs.as_pointer()).bind_lvalue(), (0_usize))) })
             && ({
-                CxxVector::element((selfs.as_pointer()).bind_lvalue(), 1_usize)
+                CxxVector::element((selfs.as_pointer()).bind_lvalue(), (1_usize))
                     .with(|__s| __s.self_.clone())
-            } == { (CxxVector::element((selfs.as_pointer()).bind_lvalue(), 1_usize)) })
+            } == { (CxxVector::element((selfs.as_pointer()).bind_lvalue(), (1_usize))) }))
     );
     object!(temps, (CxxVector<Counted>), |temps| {
         DefaultConstructible::default_constructor((temps.clone()))
     });
-    CxxVector::reserve((temps.as_pointer()).bind_lvalue(), 1_usize);
+    CxxVector::reserve((temps.as_pointer()).bind_lvalue(), (1_usize));
     {
         temporary!(__tmp_4: Value<Counted > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
@@ -459,8 +462,9 @@ fn main_0() -> i32 {
         )
     };
     assert!(
-        (CxxVector::element((temps.as_pointer()).bind_lvalue(), 0_usize).with(|__s| __s.v) == 30)
-            && (copies_0.with(|rc| *rc.borrow()) == (before + 3))
+        ((CxxVector::element((temps.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.v)
+            == 30)
+            && (copies_0.with(|rc| *rc.borrow()) == (before + 3)))
     );
     return 0;
 }

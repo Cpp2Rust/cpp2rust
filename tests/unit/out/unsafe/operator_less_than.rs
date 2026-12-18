@@ -31,7 +31,7 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut pair1: Pair = Pair { x: 1, y: 2 };
     let mut pair2: Pair = Pair { x: 1, y: 3 };
-    assert!(Pair::operator_lt(LvalueRef::bind(&raw mut pair1), &pair2,));
+    assert!((Pair::operator_lt(LvalueRef::bind(&raw mut pair1), &pair2,)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

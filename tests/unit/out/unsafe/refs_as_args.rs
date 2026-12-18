@@ -75,12 +75,12 @@ unsafe fn main_0() -> i32 {
     store_3(y);
     assert!(((y) == (2)));
     assert!(
-        (({
+        ((({
             let _a: *mut i32 = &mut y;
             let _b: i32 = y;
             twice_4(_a, _b)
         }) == (4))
-            && ((y) == (4))
+            && ((y) == (4)))
     );
     return 0;
 }

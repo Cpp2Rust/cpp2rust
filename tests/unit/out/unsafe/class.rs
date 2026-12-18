@@ -155,8 +155,8 @@ unsafe fn main_0() -> i32 {
     assert!(((Counter::Get(LvalueRef::bind(&raw const c1),)) == (3)));
     assert!(((Counter::Get(LvalueRef::bind(&raw const c2),)) == (3)));
     assert!(((Counter::Get(LvalueRef::bind(&raw const (*pc)),)) == (3)));
-    assert!(Counter::operator_eq(LvalueRef::bind(&raw const c1), &c2,));
-    assert!(Counter::operator_eq(LvalueRef::bind(&raw const c2), &c1,));
+    assert!((Counter::operator_eq(LvalueRef::bind(&raw const c1), &c2,)));
+    assert!((Counter::operator_eq(LvalueRef::bind(&raw const c2), &c1,)));
     assert!(((c1.calls) == (3)));
     assert!(((c2.calls) == (2)));
     let mut t: Tally = Tally { calls: 0 };

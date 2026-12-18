@@ -29,54 +29,62 @@ pub unsafe fn test_0() {
                 .bind_parameter_object(),
         )
     ));
-    assert!({
-        let __a = libcc2rs::PartialOrdering::from(
-            (CxxVector::compare_three_way(
-                (&mut a).bind_lvalue_const(),
-                (&mut b).bind_lvalue_const(),
-            )),
-        );
-        let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_LESS));
-        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
-            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
-            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
-    });
-    assert!({
-        let __a = libcc2rs::PartialOrdering::from(
-            (CxxVector::compare_three_way(
-                (&mut b).bind_lvalue_const(),
-                (&mut a).bind_lvalue_const(),
-            )),
-        );
-        let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_GREATER));
-        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
-            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
-            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
-    });
-    assert!({
-        let __a = libcc2rs::PartialOrdering::from(
-            (CxxVector::compare_three_way(
-                (&mut a).bind_lvalue_const(),
-                (&mut a).bind_lvalue_const(),
-            )),
-        );
-        let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_EQUAL));
-        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
-            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
-            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
-    });
-    assert!({
-        let __a = libcc2rs::PartialOrdering::from(
-            (CxxVector::compare_three_way(
-                (&mut a).bind_lvalue_const(),
-                (&mut c).bind_lvalue_const(),
-            )),
-        );
-        let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_LESS));
-        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
-            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
-            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
-    });
+    assert!(
+        ({
+            let __a = libcc2rs::PartialOrdering::from(
+                (CxxVector::compare_three_way(
+                    (&mut a).bind_lvalue_const(),
+                    (&mut b).bind_lvalue_const(),
+                )),
+            );
+            let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_LESS));
+            libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+                && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+                && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+        })
+    );
+    assert!(
+        ({
+            let __a = libcc2rs::PartialOrdering::from(
+                (CxxVector::compare_three_way(
+                    (&mut b).bind_lvalue_const(),
+                    (&mut a).bind_lvalue_const(),
+                )),
+            );
+            let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_GREATER));
+            libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+                && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+                && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+        })
+    );
+    assert!(
+        ({
+            let __a = libcc2rs::PartialOrdering::from(
+                (CxxVector::compare_three_way(
+                    (&mut a).bind_lvalue_const(),
+                    (&mut a).bind_lvalue_const(),
+                )),
+            );
+            let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_EQUAL));
+            libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+                && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+                && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+        })
+    );
+    assert!(
+        ({
+            let __a = libcc2rs::PartialOrdering::from(
+                (CxxVector::compare_three_way(
+                    (&mut a).bind_lvalue_const(),
+                    (&mut c).bind_lvalue_const(),
+                )),
+            );
+            let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_LESS));
+            libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+                && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+                && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+        })
+    );
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -121,44 +129,50 @@ pub unsafe fn test_1() {
                 .bind_parameter_object(),),
         )
     });
-    assert!({
-        let __a = libcc2rs::PartialOrdering::from(
-            (CxxVector::compare_three_way(
-                (&mut a).bind_lvalue_const(),
-                (&mut b).bind_lvalue_const(),
-            )),
-        );
-        let __b = libcc2rs::PartialOrdering::from((libcc2rs::WEAK_ORDERING_LESS));
-        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
-            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
-            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
-    });
-    assert!({
-        let __a = libcc2rs::PartialOrdering::from(
-            (CxxVector::compare_three_way(
-                (&mut b).bind_lvalue_const(),
-                (&mut a).bind_lvalue_const(),
-            )),
-        );
-        let __b = libcc2rs::PartialOrdering::from((libcc2rs::WEAK_ORDERING_GREATER));
-        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
-            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
-            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
-    });
-    assert!({
-        let __a = libcc2rs::PartialOrdering::from(
-            (CxxVector::compare_three_way(
-                (&mut a).bind_lvalue_const(),
-                (&mut a).bind_lvalue_const(),
-            )),
-        );
-        let __b = libcc2rs::PartialOrdering::from((libcc2rs::WEAK_ORDERING_EQUIVALENT));
-        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
-            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
-            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
-    });
     assert!(
-        (((is_lt(CxxVector::compare_three_way(
+        ({
+            let __a = libcc2rs::PartialOrdering::from(
+                (CxxVector::compare_three_way(
+                    (&mut a).bind_lvalue_const(),
+                    (&mut b).bind_lvalue_const(),
+                )),
+            );
+            let __b = libcc2rs::PartialOrdering::from((libcc2rs::WEAK_ORDERING_LESS));
+            libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+                && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+                && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+        })
+    );
+    assert!(
+        ({
+            let __a = libcc2rs::PartialOrdering::from(
+                (CxxVector::compare_three_way(
+                    (&mut b).bind_lvalue_const(),
+                    (&mut a).bind_lvalue_const(),
+                )),
+            );
+            let __b = libcc2rs::PartialOrdering::from((libcc2rs::WEAK_ORDERING_GREATER));
+            libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+                && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+                && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+        })
+    );
+    assert!(
+        ({
+            let __a = libcc2rs::PartialOrdering::from(
+                (CxxVector::compare_three_way(
+                    (&mut a).bind_lvalue_const(),
+                    (&mut a).bind_lvalue_const(),
+                )),
+            );
+            let __b = libcc2rs::PartialOrdering::from((libcc2rs::WEAK_ORDERING_EQUIVALENT));
+            libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+                && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+                && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+        })
+    );
+    assert!(
+        ((((is_lt(CxxVector::compare_three_way(
             (&mut a).bind_lvalue_const(),
             (&mut b).bind_lvalue_const()
         ))) && (is_gt(CxxVector::compare_three_way(
@@ -170,7 +184,7 @@ pub unsafe fn test_1() {
         )))) && (is_gteq(CxxVector::compare_three_way(
             (&mut a).bind_lvalue_const(),
             (&mut a).bind_lvalue_const()
-        )))
+        ))))
     );
 }
 #[repr(C)]
@@ -230,20 +244,22 @@ pub unsafe fn test_2() {
                 .bind_parameter_object(),),
         )
     });
-    assert!({
-        let __a = libcc2rs::PartialOrdering::from(
-            (CxxVector::compare_three_way(
-                (&mut a).bind_lvalue_const(),
-                (&mut b).bind_lvalue_const(),
-            )),
-        );
-        let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_LESS));
-        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
-            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
-            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
-    });
     assert!(
-        ((!Cpp17EqualityComparable::is_equal(
+        ({
+            let __a = libcc2rs::PartialOrdering::from(
+                (CxxVector::compare_three_way(
+                    (&mut a).bind_lvalue_const(),
+                    (&mut b).bind_lvalue_const(),
+                )),
+            );
+            let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_LESS));
+            libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+                && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+                && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+        })
+    );
+    assert!(
+        (((!Cpp17EqualityComparable::is_equal(
             (&mut a).bind_lvalue_const(),
             (&mut b).bind_lvalue_const()
         )) && (is_lt(CxxVector::compare_three_way(
@@ -252,7 +268,7 @@ pub unsafe fn test_2() {
         )))) && (is_gt(CxxVector::compare_three_way(
             (&mut b).bind_lvalue_const(),
             (&mut a).bind_lvalue_const()
-        )))
+        ))))
     );
 }
 pub unsafe fn test_3() {
@@ -276,20 +292,22 @@ pub unsafe fn test_3() {
                 .bind_parameter_object(),
         )
     ));
-    assert!({
-        let __a = libcc2rs::PartialOrdering::from(
-            (CxxVector::compare_three_way(
-                (&mut a).bind_lvalue_const(),
-                (&mut b).bind_lvalue_const(),
-            )),
-        );
-        let __b = libcc2rs::PartialOrdering::from((libcc2rs::PARTIAL_ORDERING_UNORDERED));
-        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
-            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
-            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
-    });
     assert!(
-        (((!(is_lt(CxxVector::compare_three_way(
+        ({
+            let __a = libcc2rs::PartialOrdering::from(
+                (CxxVector::compare_three_way(
+                    (&mut a).bind_lvalue_const(),
+                    (&mut b).bind_lvalue_const(),
+                )),
+            );
+            let __b = libcc2rs::PartialOrdering::from((libcc2rs::PARTIAL_ORDERING_UNORDERED));
+            libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+                && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+                && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+        })
+    );
+    assert!(
+        ((((!(is_lt(CxxVector::compare_three_way(
             (&mut a).bind_lvalue_const(),
             (&mut b).bind_lvalue_const()
         )))) && (!(is_gt(CxxVector::compare_three_way(
@@ -303,7 +321,7 @@ pub unsafe fn test_3() {
             && (!(is_gteq(CxxVector::compare_three_way(
                 (&mut a).bind_lvalue_const(),
                 (&mut b).bind_lvalue_const()
-            ))))
+            )))))
     );
 }
 pub unsafe fn test_4() {
@@ -359,26 +377,28 @@ pub unsafe fn test_4() {
                 .bind_parameter_object(),),
         )
     });
-    assert!({
-        let __a = libcc2rs::PartialOrdering::from(
-            (CxxVector::compare_three_way(
-                (&mut a).bind_lvalue_const(),
-                (&mut b).bind_lvalue_const(),
-            )),
-        );
-        let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_LESS));
-        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
-            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
-            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
-    });
     assert!(
-        (is_lt(CxxVector::compare_three_way(
+        ({
+            let __a = libcc2rs::PartialOrdering::from(
+                (CxxVector::compare_three_way(
+                    (&mut a).bind_lvalue_const(),
+                    (&mut b).bind_lvalue_const(),
+                )),
+            );
+            let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_LESS));
+            libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+                && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+                && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+        })
+    );
+    assert!(
+        ((is_lt(CxxVector::compare_three_way(
             (&mut a).bind_lvalue_const(),
             (&mut b).bind_lvalue_const()
         ))) && (!Cpp17EqualityComparable::is_equal(
             (&mut a).bind_lvalue_const(),
             (&mut b).bind_lvalue_const()
-        ))
+        )))
     );
 }
 pub fn main() {
@@ -433,10 +453,9 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
     unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = (a.as_ptr() as *const Self);
         let b = (b.as_ptr() as *const Self);
-        __return.write(libcc2rs::is_lt(Self::operator_cmp(
-            LvalueRef::bind(&raw const (*a)),
-            b,
-        )));
+        __return.write(libcc2rs::is_lt(
+            (Self::operator_cmp(LvalueRef::bind(&raw const (*a)), b)),
+        ));
     }
 }
 impl GreaterThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -446,10 +465,9 @@ impl GreaterThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
     unsafe fn greater(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = (a.as_ptr() as *const Self);
         let b = (b.as_ptr() as *const Self);
-        __return.write(libcc2rs::is_gt(Self::operator_cmp(
-            LvalueRef::bind(&raw const (*a)),
-            b,
-        )));
+        __return.write(libcc2rs::is_gt(
+            (Self::operator_cmp(LvalueRef::bind(&raw const (*a)), b)),
+        ));
     }
 }
 impl LessEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -463,10 +481,9 @@ impl LessEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
     ) {
         let a = (a.as_ptr() as *const Self);
         let b = (b.as_ptr() as *const Self);
-        __return.write(libcc2rs::is_lteq(Self::operator_cmp(
-            LvalueRef::bind(&raw const (*a)),
-            b,
-        )));
+        __return.write(libcc2rs::is_lteq(
+            (Self::operator_cmp(LvalueRef::bind(&raw const (*a)), b)),
+        ));
     }
 }
 impl GreaterEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -480,10 +497,9 @@ impl GreaterEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>
     ) {
         let a = (a.as_ptr() as *const Self);
         let b = (b.as_ptr() as *const Self);
-        __return.write(libcc2rs::is_gteq(Self::operator_cmp(
-            LvalueRef::bind(&raw const (*a)),
-            b,
-        )));
+        __return.write(libcc2rs::is_gteq(
+            (Self::operator_cmp(LvalueRef::bind(&raw const (*a)), b)),
+        ));
     }
 }
 impl NotEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>

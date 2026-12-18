@@ -113,10 +113,10 @@ unsafe fn main_0() -> i32 {
     let mut length: usize = {
         temporary!(__tmp_3: Outer = ZeroInitialization::zero_init());
         libc::strlen(
-            ((*(temporary!(__tmp_3, make_0(&raw mut __tmp_3, &mut calls,))))
+            (((*(temporary!(__tmp_3, make_0(&raw mut __tmp_3, &mut calls,))))
                 .name
                 .as_mut_ptr())
-            .cast_const(),
+            .cast_const()),
         )
     };
     let mut aggregate: i32 = {

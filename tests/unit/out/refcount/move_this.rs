@@ -86,7 +86,7 @@ fn main_0() -> i32 {
             })
         ))
     );
-    assert!(({ (*b.borrow()).v } == 8) && ({ (*b0.borrow()).v } == 0));
+    assert!((({ (*b.borrow()).v } == 8) && ({ (*b0.borrow()).v } == 0)));
     object!(c, (Chain), |c| {
         temporary!(__tmp_0: Value<Chain > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
@@ -103,7 +103,7 @@ fn main_0() -> i32 {
     object!(d, (Chain), |d| ({
         Chain::copy(LvalueRef::bind(c.as_pointer()), d.clone())
     }));
-    assert!(({ (*d.borrow()).v } == 111) && ({ (*c.borrow()).v } == 11));
+    assert!((({ (*d.borrow()).v } == 111) && ({ (*c.borrow()).v } == 11)));
     object!(g, Chain::constructor_1(20));
     {
         temporary!(__tmp_1: Value<Chain > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -124,7 +124,7 @@ fn main_0() -> i32 {
     object!(f, (Chain), |f| ({
         Chain::take(RvalueRef::bind(e.as_pointer()), f.clone())
     }));
-    assert!(({ (*f.borrow()).v } == 31) && ({ (*e.borrow()).v } == 0));
+    assert!((({ (*f.borrow()).v } == 31) && ({ (*e.borrow()).v } == 0)));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

@@ -25,7 +25,7 @@ pub unsafe fn operator_cmp_1(
     {
         let mut cmp: libcc2rs::StrongOrdering =
             libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*_a0).a), &((*_a1).a)));
-        if !(libcc2rs::is_eq(cmp)) {
+        if !(libcc2rs::is_eq((cmp))) {
             return cmp;
         }
     }
@@ -129,31 +129,35 @@ unsafe fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             let _arg0: *const Defaulted = &d1;
             operator_eq_0(_arg0, &d3)
-        })
+        }))
     );
     assert!(
-        !({
+        (!({
             let _arg0: *const Defaulted = &d1;
             operator_eq_0(_arg0, &d3)
-        })
+        }))
     );
     let mut o1: DefaultedOrd = DefaultedOrd { a: 1 };
     let mut o2: DefaultedOrd = DefaultedOrd { a: 2 };
-    assert!(libcc2rs::is_lt(
-        ({
-            let _arg0: *const DefaultedOrd = &o1;
-            operator_cmp_1(_arg0, &o2)
-        })
-    ));
-    assert!(libcc2rs::is_gt(
-        ({
-            let _arg0: *const DefaultedOrd = &o2;
-            operator_cmp_1(_arg0, &o1)
-        })
-    ));
+    assert!(
+        (libcc2rs::is_lt(
+            ({
+                let _arg0: *const DefaultedOrd = &o1;
+                operator_cmp_1(_arg0, &o2)
+            })
+        ))
+    );
+    assert!(
+        (libcc2rs::is_gt(
+            ({
+                let _arg0: *const DefaultedOrd = &o2;
+                operator_cmp_1(_arg0, &o1)
+            })
+        ))
+    );
     assert!(
         ({
             let _arg0: *const DefaultedOrd = &o1;
@@ -161,18 +165,20 @@ unsafe fn main_0() -> i32 {
             operator_eq_2(_arg0, _arg1)
         })
     );
-    assert!({
-        let __a = libcc2rs::PartialOrdering::from(
-            ({
-                let _arg0: *const DefaultedOrd = &o1;
-                operator_cmp_1(_arg0, &o2)
-            }),
-        );
-        let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_LESS));
-        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
-            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
-            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
-    });
+    assert!(
+        ({
+            let __a = libcc2rs::PartialOrdering::from(
+                ({
+                    let _arg0: *const DefaultedOrd = &o1;
+                    operator_cmp_1(_arg0, &o2)
+                }),
+            );
+            let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_LESS));
+            libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+                && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+                && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+        })
+    );
     let mut i1: Inline = Inline { a: 1 };
     let mut i2: Inline = Inline { a: 2 };
     let mut i3: Inline = Inline { a: 1 };
@@ -183,10 +189,10 @@ unsafe fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             let _x: *const Inline = &i1;
             operator_eq_3(_x, &i2)
-        })
+        }))
     );
     assert!(
         ({
@@ -195,10 +201,10 @@ unsafe fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             let _x: *const Inline = &i2;
             operator_lt_4(_x, &i1)
-        })
+        }))
     );
     {
         temporary!(__tmp_0: Inline = ZeroInitialization::zero_init());
@@ -232,10 +238,10 @@ unsafe fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             let _x: *const OutOfLine = &f1;
             operator_eq_6(_x, &f3)
-        })
+        }))
     );
     let mut t1: Tmpl_int_ = Tmpl_int_ { v: 1 };
     let mut t2: Tmpl_int_ = Tmpl_int_ { v: 2 };
@@ -247,10 +253,10 @@ unsafe fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             let _x: *const Tmpl_int_ = &t1;
             operator_eq_8(_x, &t2)
-        })
+        }))
     );
     assert!(
         ({
@@ -267,10 +273,10 @@ unsafe fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             let _x: *const Tmpl_int_ = &t1;
             operator_eq_10(_x, &u2)
-        })
+        }))
     );
     let mut v1: TmplDefaulted_int_ = TmplDefaulted_int_ { v: 7 };
     let mut v2: TmplDefaulted_int_ = TmplDefaulted_int_ { v: 7 };
@@ -282,16 +288,16 @@ unsafe fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             let _arg0: *const TmplDefaulted_int_ = &v1;
             operator_eq_11(_arg0, &v3)
-        })
+        }))
     );
     assert!(
-        !({
+        (!({
             let _arg0: *const TmplDefaulted_int_ = &v1;
             operator_eq_11(_arg0, &v3)
-        })
+        }))
     );
     return 0;
 }

@@ -17,26 +17,26 @@ unsafe fn main_0() -> i32 {
     object!(v, (CxxVector<CxxVector<i32>>), |v| {
         DefaultConstructible::default_constructor((v))
     });
-    CxxVector::resize((&mut v).bind_lvalue(), 2_usize);
+    CxxVector::resize((&mut v).bind_lvalue(), (2_usize));
     CxxVector::resize(
-        (&mut *CxxVector::element((&mut v).bind_lvalue(), 0_usize)).bind_lvalue(),
-        2_usize,
+        (&mut *CxxVector::element((&mut v).bind_lvalue(), (0_usize))).bind_lvalue(),
+        (2_usize),
     );
     CxxVector::resize(
-        (&mut *CxxVector::element((&mut v).bind_lvalue(), 1_usize)).bind_lvalue(),
-        1_usize,
+        (&mut *CxxVector::element((&mut v).bind_lvalue(), (1_usize))).bind_lvalue(),
+        (1_usize),
     );
     (*CxxVector::element(
-        (&mut *CxxVector::element((&mut v).bind_lvalue(), 0_usize)).bind_lvalue(),
-        0_usize,
+        (&mut *CxxVector::element((&mut v).bind_lvalue(), (0_usize))).bind_lvalue(),
+        (0_usize),
     )) = 1;
     (*CxxVector::element(
-        (&mut *CxxVector::element((&mut v).bind_lvalue(), 0_usize)).bind_lvalue(),
-        1_usize,
+        (&mut *CxxVector::element((&mut v).bind_lvalue(), (0_usize))).bind_lvalue(),
+        (1_usize),
     )) = 5;
     (*CxxVector::element(
-        (&mut *CxxVector::element((&mut v).bind_lvalue(), 1_usize)).bind_lvalue(),
-        0_usize,
+        (&mut *CxxVector::element((&mut v).bind_lvalue(), (1_usize))).bind_lvalue(),
+        (0_usize),
     )) = 6;
     {
         object!(

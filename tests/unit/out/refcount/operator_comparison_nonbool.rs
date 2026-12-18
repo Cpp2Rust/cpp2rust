@@ -220,8 +220,8 @@ fn main_0() -> i32 {
         }
     };
     assert!(
-        (({ (*xs.borrow())[(0) as usize].v } == 1) && ({ (*xs.borrow())[(1) as usize].v } == 2))
-            && ({ (*xs.borrow())[(2) as usize].v } == 3)
+        ((({ (*xs.borrow())[(0) as usize].v } == 1) && ({ (*xs.borrow())[(1) as usize].v } == 2))
+            && ({ (*xs.borrow())[(2) as usize].v } == 3))
     );
     let p: Value<Custom> = Rc::new(RefCell::new(Custom { v: 5 }));
     let q: Value<Custom> = Rc::new(RefCell::new(Custom { v: 2 }));
@@ -268,8 +268,8 @@ fn main_0() -> i32 {
         }
     };
     assert!(
-        (({ (*ms.borrow())[(0) as usize].v } == 4) && ({ (*ms.borrow())[(1) as usize].v } == 5))
-            && ({ (*ms.borrow())[(2) as usize].v } == 6)
+        ((({ (*ms.borrow())[(0) as usize].v } == 4) && ({ (*ms.borrow())[(1) as usize].v } == 5))
+            && ({ (*ms.borrow())[(2) as usize].v } == 6))
     );
     assert!(
         (({ Mixed::operator_lt(LvalueRef::bind(ms.decay().offset(0)), ms.decay().offset(1),) })
@@ -290,15 +290,15 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_5: Value<MyBool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            !({
+            (!({
                 MyBool::to_bool(LvalueRef::bind(temporary!(
                     __tmp_5 = Rc::new(RefCell::new(({ operator_lt_7(b2, b1,) })))
                 )))
-            })
+            }))
         )
     };
     let mut lt: MyBool = ({ operator_lt_7(b1, b2) });
-    assert!(lt.value);
+    assert!((lt.value));
     let bs: Value<Box<[Boolish]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Boolish { v: 3 },
         Boolish { v: 1 },
@@ -334,8 +334,8 @@ fn main_0() -> i32 {
         }
     };
     assert!(
-        (({ (*bs.borrow())[(0) as usize].v } == 1) && ({ (*bs.borrow())[(1) as usize].v } == 2))
-            && ({ (*bs.borrow())[(2) as usize].v } == 3)
+        ((({ (*bs.borrow())[(0) as usize].v } == 1) && ({ (*bs.borrow())[(1) as usize].v } == 2))
+            && ({ (*bs.borrow())[(2) as usize].v } == 3))
     );
     let ri1: Value<RefInt> = Rc::new(RefCell::new(RefInt { v: 1 }));
     let ri2: Value<RefInt> = Rc::new(RefCell::new(RefInt { v: 2 }));
@@ -369,7 +369,7 @@ fn main_0() -> i32 {
                         __last.as_pointer().bind_lvalue_const(),
                     ) && !Cpp17EqualityComparable::is_equal(
                         Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
-                        ri2.as_pointer().clone().bind_lvalue_const(),
+                        (ri2.as_pointer()).clone().bind_lvalue_const(),
                     ) {
                         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                     }

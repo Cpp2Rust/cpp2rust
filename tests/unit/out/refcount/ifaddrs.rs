@@ -25,7 +25,7 @@ fn main_0() -> i32 {
                         __node.ifa_next = __next;
                         __next = Ptr::alloc(__node);
                     }
-                    __tmp_0.write(__next);
+                    (__tmp_0).write(__next);
                     0
                 }
                 Err(__e) => {
@@ -57,9 +57,8 @@ fn main_0() -> i32 {
                 .reinterpret_cast::<libcc2rs::SockaddrIn>();
             let lo_be: Value<Box<[u8]>> =
                 Rc::new(RefCell::new(Box::<[_]>::from([127_u8, 0_u8, 0_u8, 1_u8])));
-            if ((field_ptr!(sin, sin_addr))
-                .to_any()
-                .memcmp(&(lo_be.decay()).to_any(), 4_usize)
+            if (((field_ptr!(sin, sin_addr)).to_any())
+                .memcmp(&((lo_be.decay()).to_any()), (4_usize))
                 == 0)
             {
                 found_loopback = 1;
@@ -71,14 +70,12 @@ fn main_0() -> i32 {
                 let mask_be: Value<Box<[u8]>> =
                     Rc::new(RefCell::new(Box::<[_]>::from([255_u8, 0_u8, 0_u8, 0_u8])));
                 assert!(
-                    ((field_ptr!(mask, sin_addr))
-                        .to_any()
-                        .memcmp(&(mask_be.decay()).to_any(), 4_usize)
+                    (((field_ptr!(mask, sin_addr)).to_any())
+                        .memcmp(&((mask_be.decay()).to_any()), (4_usize))
                         == 0)
                 );
                 assert!(
-                    (match ifa
-                        .with(|__s| __s.ifa_name.clone())
+                    (match (ifa.with(|__s| __s.ifa_name.clone()))
                         .with_c_bytes(nix::net::if_::if_nametoindex)
                     {
                         Ok(__i) => __i,
@@ -107,7 +104,7 @@ fn main_0() -> i32 {
         }
     };
     assert!(
-        (match Ptr::<i8>::from_string_literal(b"cpp2rust_no_such_if")
+        (match (Ptr::<i8>::from_string_literal(b"cpp2rust_no_such_if"))
             .with_c_bytes(nix::net::if_::if_nametoindex)
         {
             Ok(__i) => __i,
