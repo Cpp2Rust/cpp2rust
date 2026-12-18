@@ -14,11 +14,13 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(arr, (Vec<libc::c_char>), |arr| std::slice::from_raw_parts(
-        c"foo".as_ptr(),
-        (0..).take_while(|&i| *c"foo".as_ptr().add(i) != 0).count() + 1
-    )
-    .to_vec());
+    object!(arr, (Vec<libc::c_char>), |arr| (arr).write(
+        std::slice::from_raw_parts(
+            c"foo".as_ptr(),
+            (0..).take_while(|&i| *c"foo".as_ptr().add(i) != 0).count() + 1
+        )
+        .to_vec(),
+    ));
     arr[(1_usize)] = ('b' as libc::c_char);
     let mut p: *const libc::c_char = arr.as_ptr().offset((1) as isize);
     assert!((((*p) as i32) == (('b' as libc::c_char) as i32)));
@@ -34,11 +36,13 @@ unsafe fn main_0() -> i32 {
     let mut names: [*mut libc::c_char; 1] = [arr.as_mut_ptr()];
     object!(copy, (Vec<libc::c_char>), |copy| {
         let mut __tmp_0 = { (names[(0) as usize]).cast_const() };
-        std::slice::from_raw_parts(
-            __tmp_0,
-            (0..).take_while(|&i| *__tmp_0.add(i) != 0).count() + 1,
+        (copy).write(
+            std::slice::from_raw_parts(
+                __tmp_0,
+                (0..).take_while(|&i| *__tmp_0.add(i) != 0).count() + 1,
+            )
+            .to_vec(),
         )
-        .to_vec()
     });
     assert!(
         copy == {

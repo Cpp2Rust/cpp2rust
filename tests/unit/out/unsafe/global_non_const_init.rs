@@ -59,11 +59,13 @@ pub static mut str_9: std::cell::LazyCell<Vec<libc::c_char>> =
         {
             let __static: Vec<libc::c_char> = {
                 let mut __v: Vec<libc::c_char> = ZeroInitialization::zero_init();
-                std::slice::from_raw_parts(
-                    c"abc".as_ptr(),
-                    (0..).take_while(|&i| *c"abc".as_ptr().add(i) != 0).count() + 1,
-                )
-                .to_vec();
+                (&raw mut __v).write(
+                    std::slice::from_raw_parts(
+                        c"abc".as_ptr(),
+                        (0..).take_while(|&i| *c"abc".as_ptr().add(i) != 0).count() + 1,
+                    )
+                    .to_vec(),
+                );
                 __v
             };
             libcc2rs::register_static_destructor(|| {

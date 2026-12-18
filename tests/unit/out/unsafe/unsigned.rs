@@ -18,7 +18,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((x) == ({
             let mut __v: u32 = ZeroInitialization::zero_init();
-            <u32>::MAX;
+            (&raw mut __v).write(NumericLimits::max());
             __v
         }))
     );
@@ -32,24 +32,24 @@ unsafe fn main_0() -> i32 {
     assert!(
         (({
             let mut __v: u32 = ZeroInitialization::zero_init();
-            0_u32.isolate_highest_one();
+            (&raw mut __v).write(0_u32.isolate_highest_one());
             __v
         }) == (0_u32))
             && (({
                 let mut __v: u32 = ZeroInitialization::zero_init();
-                100_u32.isolate_highest_one();
+                (&raw mut __v).write(100_u32.isolate_highest_one());
                 __v
             }) == (64_u32))
     );
     assert!(
         (({
             let mut __v: u32 = ZeroInitialization::zero_init();
-            0_u32.next_power_of_two();
+            (&raw mut __v).write(0_u32.next_power_of_two());
             __v
         }) == (1_u32))
             && (({
                 let mut __v: u32 = ZeroInitialization::zero_init();
-                100_u32.next_power_of_two();
+                (&raw mut __v).write(100_u32.next_power_of_two());
                 __v
             }) == (128_u32))
     );
@@ -58,13 +58,13 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((({
             let mut __v: u8 = ZeroInitialization::zero_init();
-            byte.rotate_left(1 as u32);
+            (&raw mut __v).write(byte.rotate_left(1 as u32));
             __v
         }) as i32)
             == (3))
             && ((({
                 let mut __v: u8 = ZeroInitialization::zero_init();
-                byte.rotate_left(-1_i32 as u32);
+                (&raw mut __v).write(byte.rotate_left(-1_i32 as u32));
                 __v
             }) as i32)
                 == (192))
@@ -72,13 +72,13 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((({
             let mut __v: u8 = ZeroInitialization::zero_init();
-            byte.rotate_right(1 as u32);
+            (&raw mut __v).write(byte.rotate_right(1 as u32));
             __v
         }) as i32)
             == (192))
             && ((({
                 let mut __v: u8 = ZeroInitialization::zero_init();
-                byte.rotate_right(9 as u32);
+                (&raw mut __v).write(byte.rotate_right(9 as u32));
                 __v
             }) as i32)
                 == (192))
@@ -90,11 +90,12 @@ unsafe fn main_0() -> i32 {
             && ((((wide) >> (4)).trailing_ones() as i32) == (4))
     );
     assert!(((wide.count_ones() as i32) == (4)) && ((0_u64.leading_zeros() as i32) == (64)));
-    object!(floor_byte, (u8), |floor_byte| byte.isolate_highest_one());
-    object!(ceil_wide, (u64), |ceil_wide| (wide)
-        .wrapping_add(1_u64)
-        .next_power_of_two());
-    object!(rot_wide, (u64), |rot_wide| wide.rotate_left(60 as u32));
+    object!(floor_byte, (u8), |floor_byte| (floor_byte)
+        .write(byte.isolate_highest_one()));
+    object!(ceil_wide, (u64), |ceil_wide| (ceil_wide)
+        .write((wide).wrapping_add(1_u64).next_power_of_two()));
+    object!(rot_wide, (u64), |rot_wide| (rot_wide)
+        .write(wide.rotate_left(60 as u32)));
     assert!(
         (((floor_byte as i32) == (128)) && ((ceil_wide) == (256_u64))) && ((rot_wide) == (15_u64))
     );
@@ -104,14 +105,14 @@ unsafe fn main_0() -> i32 {
         ((ul.bit_width() as i32) == (41))
             && (({
                 let mut __v: u64 = ZeroInitialization::zero_init();
-                ul.isolate_highest_one();
+                (&raw mut __v).write(ul.isolate_highest_one());
                 __v
             }) == ((1_u64) << (40)))
     );
     assert!(
         (({
             let mut __v: u64 = ZeroInitialization::zero_init();
-            ul.rotate_right(1 as u32);
+            (&raw mut __v).write(ul.rotate_right(1 as u32));
             __v
         }) == (((1_u64) << (39)) | ((1_u64) << (63))))
     );

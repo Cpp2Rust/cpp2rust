@@ -427,8 +427,8 @@ fn f117(a0: *mut bool) -> *mut bool {
     a0
 }
 
-unsafe fn f118<T1>(a0: LvalueRef<CxxVector<bool, T1>>, a1: usize) -> *mut bool {
-    CxxVector::element(a0, a1)
+unsafe fn f118<T1>(ret: *mut *mut bool, a0: LvalueRef<CxxVector<bool, T1>>, a1: usize) {
+    ret.write(CxxVector::element(a0, a1))
 }
 
 unsafe fn f119(a0: *mut bool, a1: bool) -> *mut bool {
@@ -548,13 +548,13 @@ where
 }
 
 unsafe fn f137<T1: IsThreeWayComparable, T2>(
+    ret: *mut SynthThreeWayResult<T1>,
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
     a1: LvalueRef<Const<CxxVector<T1, T2>>>,
-) -> SynthThreeWayResult<T1>
-where
+) where
     T1::Type: SynthThreeWay<T1>,
 {
-    CxxVector::compare_three_way(a0, a1)
+    ret.write(CxxVector::compare_three_way(a0, a1))
 }
 
 unsafe fn f138<T1, T2: CopyConstructible>(ret: *mut CxxVector<T1, T2>, a0: LvalueRef<Const<T2>>) {

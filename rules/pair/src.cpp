@@ -110,3 +110,7 @@ const typename std::tuple_element<T1, std::pair<T2, T3>>::type &&
 f27(const std::pair<T2, T3> &&a0) {
   return std::get<T1>(std::move(a0));
 }
+
+template <typename T1, typename T2> std::pair<T1, T2> f35() {
+  return std::pair<T1, T2>();
+}

@@ -14,15 +14,15 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(p1, ((f64, i32)), |p1| ((1 as f64), 2));
+    object!(p1, ((f64, i32)), |p1| (p1).write(((1 as f64), 2)));
     assert!(((p1.0) == (1_f64)));
     assert!(((p1.1) == (2)));
-    object!(p2, ((f64, i32)), |p2| ((3 as f64), 4));
+    object!(p2, ((f64, i32)), |p2| (p2).write(((3 as f64), 4)));
     assert!(((p2.0) == (3_f64)));
     assert!(((p2.1) == (4)));
     object!(p3, ((f64, i32)), |p3| {
         temporary!(__tmp_1: (i32, i32) = ZeroInitialization::zero_init());
-        match ((temporary!(__tmp_1, (5, 6)) as *mut (i32, i32)),) {
+        match ((temporary!(__tmp_1, (&raw mut __tmp_1).write((5, 6))) as *mut (i32, i32)),) {
             (__tmp_0,) => {
                 {
                     let (__return, (__arg0,)) = (&raw mut (*(p3)).0, (&raw mut (*__tmp_0).0,));
@@ -49,7 +49,10 @@ unsafe fn main_0() -> i32 {
         match (
             (&mut *CxxVector::element((&mut const_ptr_pairs).bind_lvalue(), 0_usize)
                 as *mut (*const i32, u64)),
-            (temporary!(__tmp_4, (arr.as_ptr().offset((1) as isize), n)) as *mut (*const i32, u32)),
+            (temporary!(
+                __tmp_4,
+                (&raw mut __tmp_4).write((arr.as_ptr().offset((1) as isize), n))
+            ) as *mut (*const i32, u32)),
         ) {
             (__tmp_2, __tmp_3) => {
                 {
@@ -68,8 +71,8 @@ unsafe fn main_0() -> i32 {
             && (((*CxxVector::element((&mut const_ptr_pairs).bind_lvalue(), 0_usize)).1)
                 == (2_u64))
     );
-    object!(p, ((i32, i32)), |p| (1, 2));
-    object!(q, ((i32, i32)), |q| (3, 4));
+    object!(p, ((i32, i32)), |p| (p).write((1, 2)));
+    object!(q, ((i32, i32)), |q| (q).write((3, 4)));
     let mut f: *mut i32 = (&mut p.0 as *mut i32);
     {
         assign!(p.0 = (*&mut q).0);
@@ -82,7 +85,7 @@ unsafe fn main_0() -> i32 {
         assign!(p.1 = (*alias).1);
     };
     assert!(((*f) == (3)));
-    object!(a, ((i32, i32)), |a| (1, 2));
+    object!(a, ((i32, i32)), |a| (a).write((1, 2)));
     let mut pa: *mut i32 = (&mut a.0 as *mut i32);
     object!(b, ((i32, i32)), |b| {
         MoveConstructible::move_constructor(&raw mut (*(b)).0, (&raw mut a.0).bind_rvalue());
@@ -91,8 +94,8 @@ unsafe fn main_0() -> i32 {
     (*pa) = 9;
     assert!(((b.0) == (1)));
     assert!(((a.0) == (9)));
-    object!(d, ((i32, i32)), |d| (1, 2));
-    object!(s, ((i32, i32)), |s| (3, 4));
+    object!(d, ((i32, i32)), |d| (d).write((1, 2)));
+    object!(s, ((i32, i32)), |s| (s).write((3, 4)));
     let mut pd: *mut i32 = (&mut d.0 as *mut i32);
     let mut ps: *mut i32 = (&mut s.0 as *mut i32);
     {
@@ -103,8 +106,8 @@ unsafe fn main_0() -> i32 {
     (*ps) = 5;
     assert!(((d.0) == (3)));
     assert!(((s.0) == (5)));
-    object!(w, ((i64, i64)), |w| ((1 as i64), (2 as i64)));
-    object!(narrow, ((i32, i32)), |narrow| (3, 4));
+    object!(w, ((i64, i64)), |w| (w).write(((1 as i64), (2 as i64))));
+    object!(narrow, ((i32, i32)), |narrow| (narrow).write((3, 4)));
     let mut pw: *mut i64 = (&mut w.0 as *mut i64);
     {
         {
@@ -117,7 +120,7 @@ unsafe fn main_0() -> i32 {
         };
     };
     assert!(((*pw) == (3_i64)));
-    object!(m, ((i32, i32)), |m| (5, 6));
+    object!(m, ((i32, i32)), |m| (m).write((5, 6)));
     {
         {
             let (__lhs, __arg0) = (&raw mut w.0, &raw mut m.0);

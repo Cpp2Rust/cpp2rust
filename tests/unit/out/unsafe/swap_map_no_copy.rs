@@ -251,7 +251,7 @@ pub struct Owner {
 }
 impl Owner {
     pub unsafe fn constructor_1(this: *mut Self) {
-        None;
+        (&raw mut (*this).p).write(None);
     }
 }
 pub fn main() {
@@ -266,7 +266,7 @@ unsafe fn main_0() -> i32 {
     Swappable::swap((&mut a).bind_lvalue(), (&mut b).bind_lvalue());
     assert!(((a.v) == (2)) && ((b.v) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    object!(m1, (Map<i32, (i32, Tracked)>), |m1| Map::new());
+    object!(m1, (Map<i32, (i32, Tracked)>), |m1| (m1).write(Map::new()));
     {
         temporary!(__tmp_0: Tracked = ZeroInitialization::zero_init());
         ({
@@ -287,7 +287,7 @@ unsafe fn main_0() -> i32 {
             )
         })
     };
-    object!(m2, (Map<i32, (i32, Tracked)>), |m2| Map::new());
+    object!(m2, (Map<i32, (i32, Tracked)>), |m2| (m2).write(Map::new()));
     {
         temporary!(__tmp_2: Tracked = ZeroInitialization::zero_init());
         ({
@@ -312,7 +312,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         (({
             let mut __v: usize = ZeroInitialization::zero_init();
-            m1.len();
+            (&raw mut __v).write(m1.len());
             __v
         }) == (1_usize))
             && (((*m1.subscript_move(&mut (3), || <Tracked>::default_constructed())).v) == (30))
@@ -320,7 +320,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((({
             let mut __v: usize = ZeroInitialization::zero_init();
-            m2.len();
+            (&raw mut __v).write(m2.len());
             __v
         }) == (2_usize))
             && (((*m2.subscript_move(&mut (1), || <Tracked>::default_constructed())).v) == (20)))
@@ -513,7 +513,7 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut maps: [Map<i32, (i32, Tracked)>; 2] = ZeroInitialization::zero_init();
     for __tmp_3 in 0..2 {
-        Map::new();
+        (&raw mut (*&raw mut maps)[__tmp_3]).write(Map::new());
     }
     let _dtor_maps = std::mem::DropGuard::new(&raw mut maps, |__p| unsafe {
         Destructible::destroy(BindTo::bind_lvalue(__p))
@@ -547,7 +547,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         (({
             let mut __v: usize = ZeroInitialization::zero_init();
-            maps[(0) as usize].len();
+            (&raw mut __v).write(maps[(0) as usize].len());
             __v
         }) == (1_usize))
             && (((*maps[(0) as usize]
@@ -557,7 +557,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         (({
             let mut __v: usize = ZeroInitialization::zero_init();
-            maps[(1) as usize].len();
+            (&raw mut __v).write(maps[(1) as usize].len());
             __v
         }) == (1_usize))
             && (((*maps[(1) as usize]
@@ -631,10 +631,10 @@ unsafe fn main_0() -> i32 {
     assert!(swapped_once_6());
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     object!(o1, (Owner), |o1| {
-        Some(Box::new(1));
+        (&raw mut (*o1).p).write(Some(Box::new(1)));
     });
     object!(o2, (Owner), |o2| {
-        Some(Box::new(2));
+        (&raw mut (*o2).p).write(Some(Box::new(2)));
     });
     Swappable::swap((&mut o1).bind_lvalue(), (&mut o2).bind_lvalue());
     assert!(

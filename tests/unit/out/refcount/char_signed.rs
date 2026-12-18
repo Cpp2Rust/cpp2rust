@@ -61,7 +61,7 @@ fn main_0() -> i32 {
     object!(s, (Vec<i8>), |s| {
         let mut __bytes = Ptr::<i8>::from_string_literal(b"\xfe!").to_c_bytes();
         __bytes.push(0);
-        __bytes
+        (s.clone()).write(__bytes)
     });
     printf!(
         b"%d %d\n",

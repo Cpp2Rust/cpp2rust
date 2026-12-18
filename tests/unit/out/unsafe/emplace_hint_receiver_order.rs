@@ -38,7 +38,8 @@ unsafe fn main_0() -> i32 {
         let mut select_receiver: i32 = 1;
         'loop_: while ((select_receiver) >= (0)) {
             'for_body: {
-                object!(m, (Map<i32, (i32, CxxVector<i32>)>), |m| Map::new());
+                object!(m, (Map<i32, (i32, CxxVector<i32>)>), |m| (m)
+                    .write(Map::new()));
                 object!(v, (CxxVector<i32>), |v| Constructor::constructor(
                     (v),
                     (
@@ -84,7 +85,7 @@ unsafe fn main_0() -> i32 {
                                     {
                                         let mut __v: (i32, CxxVector<i32>) =
                                             ZeroInitialization::zero_init();
-                                        (1, (v).clone());
+                                        (&raw mut __v).write((1, (v).clone()));
                                         __v
                                     }
                                 },
@@ -125,7 +126,7 @@ unsafe fn main_0() -> i32 {
                                     m.emplace({
                                         let mut __v: (i32, CxxVector<i32>) =
                                             ZeroInitialization::zero_init();
-                                        (1, (v).clone());
+                                        (&raw mut __v).write((1, (v).clone()));
                                         __v
                                     })
                                     .0,

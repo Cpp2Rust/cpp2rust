@@ -60,3 +60,7 @@ where
 {
     MoveConstructible::move_constructor(ret, a0.bind_rvalue())
 }
+
+fn f14<T1: ByteRepr>(ret: Ptr<Vec<T1>>) {
+    ret.write(Vec::new())
+}

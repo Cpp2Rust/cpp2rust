@@ -11,7 +11,8 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(m, (Map<i32, (Value<i32>, Value<f64>)>), |m| Map::new());
+    object!(m, (Map<i32, (Value<i32>, Value<f64>)>), |m| (m.clone())
+        .write(Map::new()));
     {
         let i: Value<i32> = Rc::new(RefCell::new(0));
         let mut k: i32 = 100;

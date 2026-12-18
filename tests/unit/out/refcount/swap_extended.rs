@@ -63,10 +63,12 @@ fn main_0() -> i32 {
             (Ptr::alloc(10)).offset((0) as isize),
         )
     });
-    object!(j, (Option<Value<i32>>), |j| Ptr::alloc(11).to_owned_opt());
+    object!(j, (Option<Value<i32>>), |j| (j.clone())
+        .write(Ptr::alloc(11).to_owned_opt()));
     let mut k: Ptr<i32> = ({ (*j.borrow()).as_pointer() });
     write!(libcc2rs::cout(), "{:}\n", (k.read()),);
-    object!(l, (Option<Value<i32>>), |l| Some(Rc::new(RefCell::new(11))));
+    object!(l, (Option<Value<i32>>), |l| (l.clone())
+        .write(Some(Rc::new(RefCell::new(11)))));
     let mut m: Ptr<i32> = ({ (*l.borrow()).as_pointer() });
     write!(libcc2rs::cout(), "{:}\n", (m.read()),);
     assert!(({ ((*c.borrow()) == 2) }));

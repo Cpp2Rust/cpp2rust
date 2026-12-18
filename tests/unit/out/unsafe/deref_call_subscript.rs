@@ -33,11 +33,13 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     (*CxxVector::element((get_1()).bind_lvalue(), 1_usize)) = 4_u8;
-    object!(v, (Option<Box<CxxVector<u8>>>), |v| Some(Box::from_raw({
-        let __p: *mut CxxVector<u8> = Box::leak(Box::new(<CxxVector<u8>>::zero_init()));
-        Constructor::constructor((__p), (3_usize,));
-        __p
-    })));
+    object!(v, (Option<Box<CxxVector<u8>>>), |v| (v).write(Some(
+        Box::from_raw({
+            let __p: *mut CxxVector<u8> = Box::leak(Box::new(<CxxVector<u8>>::zero_init()));
+            Constructor::constructor((__p), (3_usize,));
+            __p
+        })
+    )));
     (*CxxVector::element(
         (v.as_deref().map_or(::std::ptr::null_mut(), |v| {
             v as *const CxxVector<u8> as *mut CxxVector<u8>

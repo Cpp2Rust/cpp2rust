@@ -417,8 +417,12 @@ fn f116<
     ret.write(CxxVector::insert_list(a0, a1, a2))
 }
 
-fn f118<T1: 'static>(a0: LvalueRef<CxxVector<bool, T1>>, a1: usize) -> Ptr<bool> {
-    CxxVector::element(a0, a1)
+fn f117(a0: LvalueRef<Const<Ptr<bool>>>) -> Ptr<bool> {
+    a0.as_pointer().read()
+}
+
+fn f118<T1: 'static>(ret: Ptr<Ptr<bool>>, a0: LvalueRef<CxxVector<bool, T1>>, a1: usize) {
+    ret.write(CxxVector::element(a0, a1))
 }
 
 fn f119(a0: Ptr<bool>, a1: bool) -> Ptr<bool> {
@@ -538,13 +542,14 @@ where
 }
 
 fn f137<T1: IsThreeWayComparable + ByteRepr + 'static, T2: 'static>(
+    ret: Ptr<SynthThreeWayResult<T1>>,
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
     a1: LvalueRef<Const<CxxVector<T1, T2>>>,
-) -> SynthThreeWayResult<T1>
-where
+) where
     T1::Type: SynthThreeWay<T1>,
+    SynthThreeWayResult<T1>: ByteRepr,
 {
-    CxxVector::compare_three_way(a0, a1)
+    ret.write(CxxVector::compare_three_way(a0, a1))
 }
 
 fn f138<T1: 'static, T2: CopyConstructible>(ret: Ptr<CxxVector<T1, T2>>, a0: LvalueRef<Const<T2>>) {

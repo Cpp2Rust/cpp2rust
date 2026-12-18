@@ -14,7 +14,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(p, ((f64, i32)), |p| (1.5_f64, 2));
+    object!(p, ((f64, i32)), |p| (p).write((1.5_f64, 2)));
     let mut first: f64 = (*p.get_mut::<0>());
     let mut second: i32 = (*p.get_mut::<1>());
     let ref_: *mut i32 = &mut *p.get_mut::<1>();

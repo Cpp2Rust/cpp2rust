@@ -9,8 +9,8 @@ fn t1() -> Option<Rc<dyn std::any::Any>> {
     None
 }
 
-fn f1() -> Option<Rc<dyn std::any::Any>> {
-    None
+fn f1(ret: Ptr<Option<Rc<dyn std::any::Any>>>) {
+    ret.write(None)
 }
 
 fn f6(a0: &mut Option<Rc<dyn std::any::Any>>) {
@@ -44,6 +44,9 @@ fn f19<T1: 'static>(a0: Ptr<Option<Rc<dyn std::any::Any>>>) -> Ptr<T1> {
     }
 }
 
-fn f27<T1: 'static>(init: cpp_type!("std::decay_t<T1>", T1)) -> Option<Rc<dyn std::any::Any>> {
-    Some(Rc::new(RefCell::new(init)))
+fn f27<T1: 'static>(
+    ret: Ptr<Option<Rc<dyn std::any::Any>>>,
+    init: cpp_type!("std::decay_t<T1>", T1),
+) {
+    ret.write(Some(Rc::new(RefCell::new(init))))
 }

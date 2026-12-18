@@ -114,7 +114,8 @@ fn main_0() -> i32 {
             (({
                 temporary!(
                     __tmp_1,
-                    (Rc::new(RefCell::new(1)), Rc::new(RefCell::new(2)))
+                    (__tmp_1.as_pointer())
+                        .write((Rc::new(RefCell::new(1)), Rc::new(RefCell::new(2))))
                 );
                 pf.call(ParameterObject::bind(__tmp_1.as_pointer()))
             }) == 3)
@@ -129,7 +130,7 @@ fn main_0() -> i32 {
                 temporary!(__tmp_2, {
                     let mut __bytes = Ptr::<i8>::from_string_literal(b"abc").to_c_bytes();
                     __bytes.push(0);
-                    __bytes
+                    (__tmp_2.as_pointer()).write(__bytes)
                 });
                 sf.call(ParameterObject::bind(__tmp_2.as_pointer()))
             }) == 3_usize)

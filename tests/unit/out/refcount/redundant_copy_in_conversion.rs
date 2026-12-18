@@ -33,7 +33,8 @@ pub fn sink_0(it: ParameterObject<BidirectionalIterator<(Value<i32>, Value<i32>)
         (*(*{
             let __v: Value<Ptr<(Value<i32>, Value<i32>)>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Indirection::indirection(((it).clone()).bind_lvalue_const()).as_pointer();
+            (__v.as_pointer())
+                .write(Indirection::indirection(((it).clone()).bind_lvalue_const()).as_pointer());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }
         .upgrade()
@@ -49,7 +50,8 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(m, (Map<i32, (Value<i32>, Value<i32>)>), |m| Map::new());
+    object!(m, (Map<i32, (Value<i32>, Value<i32>)>), |m| (m.clone())
+        .write(Map::new()));
     {
         temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(__tmp_2 = Rc::new(RefCell::new(0))),) {
@@ -166,10 +168,10 @@ fn main_0() -> i32 {
     );
     assert!({
         let __v: Value<bool> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        Cpp17EqualityComparable::is_equal(
+        (__v.as_pointer()).write(Cpp17EqualityComparable::is_equal(
             (const_middle.as_pointer()).bind_lvalue_const(),
             (middle.as_pointer()).bind_lvalue_const(),
-        );
+        ));
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     });
     return 0;

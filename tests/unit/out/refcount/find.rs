@@ -98,7 +98,8 @@ fn main_0() -> i32 {
             .bind_lvalue_const(),
         )
     };
-    object!(m, (Map<i32, (Value<i32>, Value<f64>)>), |m| Map::new());
+    object!(m, (Map<i32, (Value<i32>, Value<f64>)>), |m| (m.clone())
+        .write(Map::new()));
     {
         temporary!(__tmp_6: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(__tmp_6 = Rc::new(RefCell::new(1))),) {

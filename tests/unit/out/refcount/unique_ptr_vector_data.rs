@@ -14,12 +14,14 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, (Option<Value<CxxVector<u8>>>), |v| {
-        let __p = Ptr::alloc(<CxxVector<u8>>::zero_init());
-        Constructor::constructor((__p.clone()), (3_usize,));
-        __p
-    }
-    .to_owned_opt());
+    object!(v, (Option<Value<CxxVector<u8>>>), |v| (v.clone()).write(
+        {
+            let __p = Ptr::alloc(<CxxVector<u8>>::zero_init());
+            Constructor::constructor((__p.clone()), (3_usize,));
+            __p
+        }
+        .to_owned_opt()
+    ));
     let mut p: Ptr<u8> = CxxVector::data(({ (*v.borrow()).as_pointer() }).bind_lvalue());
     elem!(p, 2).write(1_u8);
     elem!(({ first_0(v.as_pointer(),) }), 0).write(5_u8);

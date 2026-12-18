@@ -224,8 +224,8 @@ impl DisjointSet {
         }
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        None;
-        None;
+        (field_ptr!(this, rank)).write(None);
+        (field_ptr!(this, parent)).write(None);
         field!(this, n).write(0_i32);
     }
 }
@@ -247,7 +247,7 @@ pub struct Graph {
 }
 impl Graph {
     pub fn constructor_1(this: Ptr<Self>) {
-        None;
+        (field_ptr!(this, edges)).write(None);
         field!(this, V).write(0_i32);
         field!(this, E).write(0_i32);
     }
@@ -255,16 +255,16 @@ impl Graph {
 pub fn MSTKruskal_2(graph: Ptr<Graph>) -> f64 {
     ({ quicksort_1(field_ptr!(graph, edges), 0, (graph.with(|__s| __s.E) - 1)) });
     object!(set, (DisjointSet), |set| {
-        Some(Rc::new(RefCell::new(
+        (field_ptr!(set.clone(), rank)).write(Some(Rc::new(RefCell::new(
             (0..(graph.with(|__s| __s.V) as usize))
                 .map(|_| 0_i32)
                 .collect::<Box<[_]>>(),
-        )));
-        Some(Rc::new(RefCell::new(
+        ))));
+        (field_ptr!(set.clone(), parent)).write(Some(Rc::new(RefCell::new(
             (0..(graph.with(|__s| __s.V) as usize))
                 .map(|_| 0_i32)
                 .collect::<Box<[_]>>(),
-        )));
+        ))));
         (field_ptr!(set.clone(), n)).write(graph.with(|__s| __s.V));
     });
     ({ DisjointSet::makeSet(LvalueRef::bind(set.as_pointer())) });
@@ -308,11 +308,11 @@ fn main_0() -> i32 {
     let mut V: i32 = 4;
     let mut E: i32 = 5;
     object!(graph, (Graph), |graph| {
-        Some(Rc::new(RefCell::new(
+        (field_ptr!(graph.clone(), edges)).write(Some(Rc::new(RefCell::new(
             (0..(E as usize))
                 .map(|_| <Edge>::default())
                 .collect::<Box<[_]>>(),
-        )));
+        ))));
         (field_ptr!(graph.clone(), V)).write(V);
         (field_ptr!(graph.clone(), E)).write(E);
     });

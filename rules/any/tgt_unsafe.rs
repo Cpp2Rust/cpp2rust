@@ -7,8 +7,8 @@ fn t1() -> Option<Box<dyn std::any::Any>> {
     None
 }
 
-fn f1() -> Option<Box<dyn std::any::Any>> {
-    None
+unsafe fn f1(ret: *mut Option<Box<dyn std::any::Any>>) {
+    ret.write(None)
 }
 
 fn f6(a0: &mut Option<Box<dyn std::any::Any>>) {
@@ -38,6 +38,9 @@ unsafe fn f19<T1: 'static>(a0: *mut Option<Box<dyn std::any::Any>>) -> *mut T1 {
     }
 }
 
-fn f27<T1: 'static>(init: cpp_type!("std::decay_t<T1>", T1)) -> Option<Box<dyn std::any::Any>> {
-    Some(Box::new(init))
+unsafe fn f27<T1: 'static>(
+    ret: *mut Option<Box<dyn std::any::Any>>,
+    init: cpp_type!("std::decay_t<T1>", T1),
+) {
+    ret.write(Some(Box::new(init)))
 }

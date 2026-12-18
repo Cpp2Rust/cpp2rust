@@ -30,7 +30,7 @@ fn main_0(argc: i32, argv: Ptr<Ptr<i8>>) -> i32 {
     object!(s, (Vec<i8>), |s| {
         let mut __bytes = (elem!(argv, 0).read()).to_c_bytes();
         __bytes.push(0);
-        __bytes
+        (s.clone()).write(__bytes)
     });
     assert!((argc == 1));
     assert!(({ (((*s.borrow()).len() - 1) > 0_usize) }));

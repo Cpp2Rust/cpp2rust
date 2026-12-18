@@ -61,8 +61,8 @@ fn f7<T1: CppIterator<T2>, T2: ByteRepr>(ret: Ptr<T1>, a0: LvalueRef<T1>) {
     PostfixIncrement::postfix_increment(ret, a0)
 }
 
-fn f8<T1: CppInputIterator<T2>, T2: ByteRepr>(a0: LvalueRef<Const<T1>>) -> Ptr<T2> {
-    Indirection::indirection(a0).as_pointer()
+fn f8<T1: CppInputIterator<T2>, T2: ByteRepr>(ret: Ptr<Ptr<T2>>, a0: LvalueRef<Const<T1>>) {
+    ret.write(Indirection::indirection(a0).as_pointer())
 }
 
 fn f9<T1: CppInputIterator<T2>, T2: ByteRepr>(
@@ -126,12 +126,11 @@ fn f17<T1: CppRandomAccessIterator<T2>, T2: ByteRepr>(
 }
 
 fn f18<T1: CppRandomAccessIterator<T2>, T2: ByteRepr>(
+    ret: Ptr<isize>,
     a0: LvalueRef<Const<T1>>,
     a1: LvalueRef<Const<T1>>,
-) -> isize {
-    let __r: Value<isize> = Rc::new(RefCell::new(0));
-    Subtraction::subtraction(__r.as_pointer(), a0, a1);
-    __r.as_pointer().read()
+) {
+    Subtraction::subtraction(ret, a0, a1)
 }
 
 fn f19<T1: CppRandomAccessIterator<T2>, T2: ByteRepr>(
@@ -187,8 +186,9 @@ fn f27<
     T2: CppInputIterator<T3>,
     T3: ByteRepr,
 >(
+    ret: Ptr<bool>,
     a0: LvalueRef<Const<T1>>,
     a1: LvalueRef<Const<T2>>,
-) -> bool {
-    Cpp17EqualityComparable::is_equal(a0, a1)
+) {
+    ret.write(Cpp17EqualityComparable::is_equal(a0, a1))
 }

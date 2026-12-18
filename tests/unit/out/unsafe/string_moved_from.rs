@@ -20,7 +20,7 @@ pub unsafe fn print_moved_from_0(
             );
         let mut __tmp1 = (&*(from as *const Vec<libc::c_char>))[__range].to_vec();
         __tmp1.push(0);
-        __tmp1
+        (sub).write(__tmp1)
     });
     libc::printf(
         c"%s: %zu %zu %d %zu %d [%s]\n".as_ptr() as *const libc::c_char,
@@ -34,16 +34,16 @@ pub unsafe fn print_moved_from_0(
     );
 }
 pub unsafe fn return_local_1(__return: *mut Vec<libc::c_char>) {
-    object!(word, (Vec<libc::c_char>), |word| {
+    object!(word, (Vec<libc::c_char>), |word| (word).write(
         std::slice::from_raw_parts(
             c"returned local".as_ptr(),
             (0..)
                 .take_while(|&i| *c"returned local".as_ptr().add(i) != 0)
                 .count()
-                + 1,
+                + 1
         )
-        .to_vec()
-    });
+        .to_vec(),
+    ));
     (__return).write(std::mem::replace(&mut (word), vec![0]));
     return;
 }
@@ -73,54 +73,56 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(empty, (Vec<libc::c_char>), |empty| vec![0]);
+    object!(empty, (Vec<libc::c_char>), |empty| (empty).write(vec![0]));
     object!(from_empty, (Vec<libc::c_char>), |from_empty| (from_empty)
         .write(std::mem::replace(&mut empty, vec![0])));
     print_moved_from_0(c"construct empty".as_ptr(), &empty, &from_empty);
-    object!(word, (Vec<libc::c_char>), |word| {
+    object!(word, (Vec<libc::c_char>), |word| (word).write(
         std::slice::from_raw_parts(
             c"hello".as_ptr(),
             (0..)
                 .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
                 .count()
-                + 1,
+                + 1
         )
-        .to_vec()
-    });
+        .to_vec(),
+    ));
     object!(from_word, (Vec<libc::c_char>), |from_word| (from_word)
         .write(std::mem::replace(&mut word, vec![0])));
     print_moved_from_0(c"construct word".as_ptr(), &word, &from_word);
-    object!(long_word, (Vec<libc::c_char>), |long_word| {
-        std::slice::from_raw_parts(
-            c"a string that does not fit in place".as_ptr(),
-            (0..)
-                .take_while(|&i| *c"a string that does not fit in place".as_ptr().add(i) != 0)
-                .count()
-                + 1,
-        )
-        .to_vec()
-    });
-    object!(assigned, (Vec<libc::c_char>), |assigned| {
+    object!(long_word, (Vec<libc::c_char>), |long_word| (long_word)
+        .write(
+            std::slice::from_raw_parts(
+                c"a string that does not fit in place".as_ptr(),
+                (0..)
+                    .take_while(|&i| *c"a string that does not fit in place".as_ptr().add(i) != 0)
+                    .count()
+                    + 1
+            )
+            .to_vec(),
+        ));
+    object!(assigned, (Vec<libc::c_char>), |assigned| (assigned).write(
         std::slice::from_raw_parts(
             c"x".as_ptr(),
-            (0..).take_while(|&i| *c"x".as_ptr().add(i) != 0).count() + 1,
+            (0..).take_while(|&i| *c"x".as_ptr().add(i) != 0).count() + 1
         )
-        .to_vec()
-    });
+        .to_vec(),
+    ));
     {
         assigned = std::mem::replace(&mut long_word, vec![0]);
     };
     print_moved_from_0(c"assign long".as_ptr(), &long_word, &assigned);
-    object!(short_word, (Vec<libc::c_char>), |short_word| {
-        std::slice::from_raw_parts(
-            c"ab".as_ptr(),
-            (0..).take_while(|&i| *c"ab".as_ptr().add(i) != 0).count() + 1,
-        )
-        .to_vec()
+    object!(short_word, (Vec<libc::c_char>), |short_word| (short_word)
+        .write(
+            std::slice::from_raw_parts(
+                c"ab".as_ptr(),
+                (0..).take_while(|&i| *c"ab".as_ptr().add(i) != 0).count() + 1
+            )
+            .to_vec(),
+        ));
+    object!(assigned_short, (Vec<libc::c_char>), |assigned_short| {
+        (assigned_short).write(vec![0])
     });
-    object!(assigned_short, (Vec<libc::c_char>), |assigned_short| vec![
-        0
-    ]);
     {
         assigned_short = std::mem::replace(&mut short_word, vec![0]);
     };
@@ -143,14 +145,16 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_0,
-                std::slice::from_raw_parts(
-                    c"returned parameter".as_ptr(),
-                    (0..)
-                        .take_while(|&i| *c"returned parameter".as_ptr().add(i) != 0)
-                        .count()
-                        + 1
+                (&raw mut __tmp_0).write(
+                    std::slice::from_raw_parts(
+                        c"returned parameter".as_ptr(),
+                        (0..)
+                            .take_while(|&i| *c"returned parameter".as_ptr().add(i) != 0)
+                            .count()
+                            + 1
+                    )
+                    .to_vec(),
                 )
-                .to_vec()
             );
             return_parameter_2(parameter, ParameterObject::bind(&mut __tmp_0))
         })
@@ -160,16 +164,16 @@ unsafe fn main_0() -> i32 {
         (local.as_ptr()),
         (parameter.as_ptr()),
     );
-    object!(source, (Vec<libc::c_char>), |source| {
+    object!(source, (Vec<libc::c_char>), |source| (source).write(
         std::slice::from_raw_parts(
             c"returned reference".as_ptr(),
             (0..)
                 .take_while(|&i| *c"returned reference".as_ptr().add(i) != 0)
                 .count()
-                + 1,
+                + 1
         )
-        .to_vec()
-    });
+        .to_vec(),
+    ));
     object!(reference, (Vec<libc::c_char>), |reference| {
         return_reference_3(reference, &mut source)
     });

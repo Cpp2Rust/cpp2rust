@@ -46,7 +46,8 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(m, (Map<i16, (Value<i16>, Value<u32>)>), |m| Map::new());
+    object!(m, (Map<i16, (Value<i16>, Value<u32>)>), |m| (m.clone())
+        .write(Map::new()));
     {
         temporary!(__tmp_1: Value<i16 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(__tmp_1 = Rc::new(RefCell::new(0_i16))),) {
@@ -72,7 +73,7 @@ fn main_0() -> i32 {
         ({
             ({
                 let __v: Value<usize> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (*m.borrow()).len();
+                (__v.as_pointer()).write((*m.borrow()).len());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             } == 3_usize)
         })
@@ -116,7 +117,7 @@ fn main_0() -> i32 {
         ({
             ({
                 let __v: Value<usize> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (*m.borrow()).len();
+                (__v.as_pointer()).write((*m.borrow()).len());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             } == 3_usize)
         })
@@ -267,7 +268,9 @@ fn main_0() -> i32 {
         (*(*{
             let __v: Value<Ptr<(Value<i16>, Value<u32>)>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer();
+            (__v.as_pointer()).write(
+                Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer(),
+            );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }
         .upgrade()
@@ -295,7 +298,9 @@ fn main_0() -> i32 {
         (*(*{
             let __v: Value<Ptr<(Value<i16>, Value<u32>)>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Indirection::indirection((const_it.as_pointer()).bind_lvalue_const()).as_pointer();
+            (__v.as_pointer()).write(
+                Indirection::indirection((const_it.as_pointer()).bind_lvalue_const()).as_pointer(),
+            );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }
         .upgrade()
@@ -323,7 +328,9 @@ fn main_0() -> i32 {
         (*(*{
             let __v: Value<Ptr<(Value<i16>, Value<u32>)>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer();
+            (__v.as_pointer()).write(
+                Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer(),
+            );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }
         .upgrade()
@@ -359,7 +366,9 @@ fn main_0() -> i32 {
         (*(*{
             let __v: Value<Ptr<(Value<i16>, Value<u32>)>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Indirection::indirection((const_it.as_pointer()).bind_lvalue_const()).as_pointer();
+            (__v.as_pointer()).write(
+                Indirection::indirection((const_it.as_pointer()).bind_lvalue_const()).as_pointer(),
+            );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }
         .upgrade()
@@ -390,7 +399,8 @@ fn main_0() -> i32 {
     let mut p: Ptr<u32> = ((*{
         let __v: Value<Ptr<(Value<i16>, Value<u32>)>> =
             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        Indirection::indirection((it4.as_pointer()).bind_lvalue_const()).as_pointer();
+        (__v.as_pointer())
+            .write(Indirection::indirection((it4.as_pointer()).bind_lvalue_const()).as_pointer());
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
     }
     .upgrade()
@@ -412,7 +422,9 @@ fn main_0() -> i32 {
             ((*(*{
                 let __v: Value<Ptr<(Value<i16>, Value<u32>)>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Indirection::indirection((it4.as_pointer()).bind_lvalue_const()).as_pointer();
+                (__v.as_pointer()).write(
+                    Indirection::indirection((it4.as_pointer()).bind_lvalue_const()).as_pointer(),
+                );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
             .upgrade()
@@ -441,7 +453,9 @@ fn main_0() -> i32 {
             ((*(*{
                 let __v: Value<Ptr<(Value<i16>, Value<u32>)>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Indirection::indirection((it4.as_pointer()).bind_lvalue_const()).as_pointer();
+                (__v.as_pointer()).write(
+                    Indirection::indirection((it4.as_pointer()).bind_lvalue_const()).as_pointer(),
+                );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
             .upgrade()
@@ -492,7 +506,7 @@ fn main_0() -> i32 {
         ({
             ({
                 let __v: Value<usize> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (*r.upgrade().deref()).len();
+                (__v.as_pointer()).write((*r.upgrade().deref()).len());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             } == 4_usize)
         })
@@ -547,7 +561,7 @@ fn main_0() -> i32 {
         ({
             ({
                 let __v: Value<usize> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (*r.upgrade().deref()).len();
+                (__v.as_pointer()).write((*r.upgrade().deref()).len());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             } == 3_usize)
         })
@@ -604,7 +618,7 @@ fn main_0() -> i32 {
         ({
             ({
                 let __v: Value<usize> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (*r.upgrade().deref()).len();
+                (__v.as_pointer()).write((*r.upgrade().deref()).len());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             } == 6_usize)
         })
@@ -626,7 +640,7 @@ fn main_0() -> i32 {
         ({
             ({
                 let __v: Value<usize> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (*r.upgrade().deref()).len();
+                (__v.as_pointer()).write((*r.upgrade().deref()).len());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             } == 5_usize)
         })
@@ -733,7 +747,7 @@ fn main_0() -> i32 {
         ({
             ({
                 let __v: Value<usize> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (*r.upgrade().deref()).len();
+                (__v.as_pointer()).write((*r.upgrade().deref()).len());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             } == 3_usize)
         })
@@ -768,21 +782,22 @@ fn main_0() -> i32 {
     object!(
         other_map,
         (Map<(Value<i32>, Value<i64>), (Value<(Value<i32>, Value<i64>)>, Value<f64>)>),
-        |other_map| Map::new()
+        |other_map| (other_map.clone()).write(Map::new())
     );
     assert!(
         ({
             ({
                 let __v: Value<usize> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (*other_map.borrow()).len();
+                (__v.as_pointer()).write((*other_map.borrow()).len());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             } == 0_usize)
         })
     );
-    object!(key0, ((Value<i32>, Value<i64>)), |key0| (
-        Rc::new(RefCell::new(1)),
-        Rc::new(RefCell::new((1 as i64)))
-    ));
+    object!(key0, ((Value<i32>, Value<i64>)), |key0| (key0.clone())
+        .write((
+            Rc::new(RefCell::new(1)),
+            Rc::new(RefCell::new((1 as i64)))
+        )));
     let mut value: f64 = 2_f64;
     match (key0.as_pointer(),) {
         (__tmp_67,) => ({ (*other_map.borrow_mut()).subscript(__tmp_67, || 0_f64) }),
@@ -796,7 +811,7 @@ fn main_0() -> i32 {
         ({
             ({
                 let __v: Value<usize> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (*other_map.borrow()).len();
+                (__v.as_pointer()).write((*other_map.borrow()).len());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             } == 1_usize)
         })
@@ -814,7 +829,7 @@ fn main_0() -> i32 {
         ({
             ({
                 let __v: Value<usize> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (*m.borrow()).len();
+                (__v.as_pointer()).write((*m.borrow()).len());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             } == 3_usize)
         })
@@ -852,12 +867,13 @@ fn main_0() -> i32 {
             .read())
             == 4_u32)
     );
-    object!(m2, (Map<i32, (Value<i32>, Value<bool>)>), |m2| Map::new());
+    object!(m2, (Map<i32, (Value<i32>, Value<bool>)>), |m2| (m2.clone())
+        .write(Map::new()));
     assert!(
         ({
             ({
                 let __v: Value<usize> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (*m2.borrow()).len();
+                (__v.as_pointer()).write((*m2.borrow()).len());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             } == 0_usize)
         })
@@ -921,7 +937,7 @@ fn main_0() -> i32 {
         ({
             ({
                 let __v: Value<usize> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (*m2.borrow()).len();
+                (__v.as_pointer()).write((*m2.borrow()).len());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             } == CxxVector::size((indexes.as_pointer()).bind_lvalue_const()))
         })
@@ -961,7 +977,8 @@ fn main_0() -> i32 {
             last = (*(*pair.upgrade().deref()).0.borrow());
         }
     }
-    object!(m3, (Map<i32, (Value<i32>, Value<i32>)>), |m3| Map::new());
+    object!(m3, (Map<i32, (Value<i32>, Value<i32>)>), |m3| (m3.clone())
+        .write(Map::new()));
     object!(
         inserted,
         (
@@ -975,16 +992,16 @@ fn main_0() -> i32 {
                 {
                     let __v: Value<(Value<i32>, Value<i32>)> =
                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    (Rc::new(RefCell::new(1)), Rc::new(RefCell::new(2)));
+                    (__v.as_pointer()).write((Rc::new(RefCell::new(1)), Rc::new(RefCell::new(2))));
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }
             };
             let (__it, __inserted) =
                 Map::emplace(m3.as_pointer(), &__tmp_71.0.as_pointer(), || __tmp_71);
-            (
+            (inserted.clone()).write((
                 Rc::new(RefCell::new(__it)),
                 Rc::new(RefCell::new(__inserted)),
-            )
+            ))
         }
     );
     assert!(({ ((*(*inserted.borrow()).1.borrow()) as bool) }));
@@ -993,10 +1010,12 @@ fn main_0() -> i32 {
             ((*(*{
                 let __v: Value<Ptr<(Value<i32>, Value<i32>)>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Indirection::indirection(
-                    ({ (*inserted.borrow()).0.as_pointer() }).bind_lvalue_const(),
-                )
-                .as_pointer();
+                (__v.as_pointer()).write(
+                    Indirection::indirection(
+                        ({ (*inserted.borrow()).0.as_pointer() }).bind_lvalue_const(),
+                    )
+                    .as_pointer(),
+                );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
             .upgrade()
@@ -1019,16 +1038,16 @@ fn main_0() -> i32 {
                 {
                     let __v: Value<(Value<i32>, Value<i32>)> =
                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    (Rc::new(RefCell::new(1)), Rc::new(RefCell::new(3)));
+                    (__v.as_pointer()).write((Rc::new(RefCell::new(1)), Rc::new(RefCell::new(3))));
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }
             };
             let (__it, __inserted) =
                 Map::emplace(m3.as_pointer(), &__tmp_72.0.as_pointer(), || __tmp_72);
-            (
+            (not_inserted.clone()).write((
                 Rc::new(RefCell::new(__it)),
                 Rc::new(RefCell::new(__inserted)),
-            )
+            ))
         }
     );
     assert!(({ !(*(*not_inserted.borrow()).1.borrow()) }));
@@ -1037,10 +1056,12 @@ fn main_0() -> i32 {
             ((*(*{
                 let __v: Value<Ptr<(Value<i32>, Value<i32>)>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Indirection::indirection(
-                    ({ (*not_inserted.borrow()).0.as_pointer() }).bind_lvalue_const(),
-                )
-                .as_pointer();
+                (__v.as_pointer()).write(
+                    Indirection::indirection(
+                        ({ (*not_inserted.borrow()).0.as_pointer() }).bind_lvalue_const(),
+                    )
+                    .as_pointer(),
+                );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
             .upgrade()
@@ -1064,7 +1085,8 @@ fn main_0() -> i32 {
                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                         match (temporary!(
                             __tmp_74,
-                            (Rc::new(RefCell::new(4)), Rc::new(RefCell::new(5)))
+                            (__tmp_74.as_pointer())
+                                .write((Rc::new(RefCell::new(4)), Rc::new(RefCell::new(5))))
                         ),)
                         {
                             (__tmp_73,) => {
@@ -1089,10 +1111,10 @@ fn main_0() -> i32 {
                 };
                 let (__it, __inserted) =
                     Map::emplace(m3.as_pointer(), &__tmp_75.0.as_pointer(), || __tmp_75);
-                (
+                (__v.as_pointer()).write((
                     Rc::new(RefCell::new(__it)),
                     Rc::new(RefCell::new(__inserted)),
-                )
+                ))
             };
         }
     };
@@ -1100,7 +1122,7 @@ fn main_0() -> i32 {
         ({
             ({
                 let __v: Value<usize> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (*m3.borrow()).len();
+                (__v.as_pointer()).write((*m3.borrow()).len());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             } == 2_usize)
         })
@@ -1148,7 +1170,8 @@ fn main_0() -> i32 {
                     {
                         let __v: Value<(Value<i32>, Value<i32>)> =
                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        (Rc::new(RefCell::new(6)), Rc::new(RefCell::new(7)));
+                        (__v.as_pointer())
+                            .write((Rc::new(RefCell::new(6)), Rc::new(RefCell::new(7))));
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
                     }
                 },
@@ -1167,7 +1190,10 @@ fn main_0() -> i32 {
             ((*(*{
                 let __v: Value<Ptr<(Value<i32>, Value<i32>)>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Indirection::indirection((hinted.as_pointer()).bind_lvalue_const()).as_pointer();
+                (__v.as_pointer()).write(
+                    Indirection::indirection((hinted.as_pointer()).bind_lvalue_const())
+                        .as_pointer(),
+                );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
             .upgrade()
@@ -1197,10 +1223,10 @@ fn main_0() -> i32 {
                                 Rc::new(RefCell::new((__tmp_82.read()))),
                             )
                         });
-                    (
+                    (tried.clone()).write((
                         Rc::new(RefCell::new(__it)),
                         Rc::new(RefCell::new(__inserted)),
-                    )
+                    ))
                 }
             }
         }
@@ -1211,10 +1237,12 @@ fn main_0() -> i32 {
             ((*(*{
                 let __v: Value<Ptr<(Value<i32>, Value<i32>)>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Indirection::indirection(
-                    ({ (*tried.borrow()).0.as_pointer() }).bind_lvalue_const(),
-                )
-                .as_pointer();
+                (__v.as_pointer()).write(
+                    Indirection::indirection(
+                        ({ (*tried.borrow()).0.as_pointer() }).bind_lvalue_const(),
+                    )
+                    .as_pointer(),
+                );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
             .upgrade()
@@ -1244,10 +1272,10 @@ fn main_0() -> i32 {
                                 Rc::new(RefCell::new((__tmp_84.read()))),
                             )
                         });
-                    (
+                    (tried_new.clone()).write((
                         Rc::new(RefCell::new(__it)),
                         Rc::new(RefCell::new(__inserted)),
-                    )
+                    ))
                 }
             }
         }
@@ -1266,13 +1294,13 @@ fn main_0() -> i32 {
         ({
             ({
                 let __v: Value<usize> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (*m3.borrow()).len();
+                (__v.as_pointer()).write((*m3.borrow()).len());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             } == 4_usize)
         })
     );
     object!(points, (Map<i32, (Value<i32>, Value<Point>)>), |points| {
-        Map::new()
+        (points.clone()).write(Map::new())
     });
     object!(
         point_new,
@@ -1306,10 +1334,10 @@ fn main_0() -> i32 {
                                 })),
                             )
                         });
-                    (
+                    (point_new.clone()).write((
                         Rc::new(RefCell::new(__it)),
                         Rc::new(RefCell::new(__inserted)),
-                    )
+                    ))
                 }
             }
         }
@@ -1349,7 +1377,7 @@ fn main_0() -> i32 {
                 {
                     let __v: Value<(Value<i32>, Value<Point>)> =
                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    (
+                    (__v.as_pointer()).write((
                         Rc::new(RefCell::new(({ (*key8.borrow()) }))),
                         Rc::new(RefCell::new({
                             let __v: Value<Point> =
@@ -1357,16 +1385,16 @@ fn main_0() -> i32 {
                             Point::constructor_2(__v.as_pointer(), 5, 6);
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
                         })),
-                    );
+                    ));
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }
             };
             let (__it, __inserted) =
                 Map::emplace(points.as_pointer(), &__tmp_93.0.as_pointer(), || __tmp_93);
-            (
+            (__v.as_pointer()).write((
                 Rc::new(RefCell::new(__it)),
                 Rc::new(RefCell::new(__inserted)),
-            )
+            ))
         };
     };
     assert!(
@@ -1397,7 +1425,7 @@ fn main_0() -> i32 {
         ({
             ({
                 let __v: Value<usize> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (*points.borrow()).len();
+                (__v.as_pointer()).write((*points.borrow()).len());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             } == 2_usize)
         })
@@ -1418,7 +1446,10 @@ fn main_0() -> i32 {
                 && ((*(*{
                     let __v: Value<Ptr<(Value<i32>, Value<i32>)>> =
                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    Indirection::indirection((mi.as_pointer()).bind_lvalue_const()).as_pointer();
+                    (__v.as_pointer()).write(
+                        Indirection::indirection((mi.as_pointer()).bind_lvalue_const())
+                            .as_pointer(),
+                    );
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }
                 .upgrade()
@@ -1436,7 +1467,10 @@ fn main_0() -> i32 {
                 && ((*(*{
                     let __v: Value<Ptr<(Value<i32>, Value<i32>)>> =
                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    Indirection::indirection((mi.as_pointer()).bind_lvalue_const()).as_pointer();
+                    (__v.as_pointer()).write(
+                        Indirection::indirection((mi.as_pointer()).bind_lvalue_const())
+                            .as_pointer(),
+                    );
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }
                 .upgrade()
@@ -1457,7 +1491,7 @@ fn main_0() -> i32 {
         ({
             ((((((({
                 let __v: Value<usize> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (*m.borrow()).len();
+                (__v.as_pointer()).write((*m.borrow()).len());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })
             .wrapping_add((x1 as usize)))
@@ -1474,7 +1508,7 @@ fn main_0() -> i32 {
     object!(
         ptr_counts,
         (Map<Ptr<i32>, (Value<Ptr<i32>>, Value<i32>)>),
-        |ptr_counts| Map::new()
+        |ptr_counts| (ptr_counts.clone()).write(Map::new())
     );
     let ptr_key: Value<Ptr<i32>> = Rc::new(RefCell::new((pk1.as_pointer())));
     ({ (*ptr_counts.borrow_mut()).subscript(ptr_key.as_pointer(), || 0_i32) }).write(1);
@@ -1488,7 +1522,7 @@ fn main_0() -> i32 {
         ({
             ({
                 let __v: Value<usize> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (*ptr_counts.borrow()).len();
+                (__v.as_pointer()).write((*ptr_counts.borrow()).len());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             } == 2_usize)
         })
@@ -1523,7 +1557,8 @@ fn main_0() -> i32 {
     );
     assert!(({ ((*pk1.borrow()) == 0) && ((*pk2.borrow()) == 0) }));
     {
-        object!(t, (Map<i64, (Value<i64>, Value<i32>)>), |t| Map::new());
+        object!(t, (Map<i64, (Value<i64>, Value<i32>)>), |t| (t.clone())
+            .write(Map::new()));
         {
             temporary!(__tmp_100: Value<i64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             match (temporary!(__tmp_100 = Rc::new(RefCell::new(1_i64))),) {

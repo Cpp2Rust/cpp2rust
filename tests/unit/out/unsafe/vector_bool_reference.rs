@@ -21,16 +21,14 @@ unsafe fn main_0() -> i32 {
                 .bind_parameter_object(),
         )
     ));
-    object!(r1, (*mut bool), |r1| CxxVector::element(
-        (&mut v1).bind_lvalue(),
-        0_usize
-    ));
+    object!(r1, (*mut bool), |r1| (r1)
+        .write(CxxVector::element((&mut v1).bind_lvalue(), 0_usize)));
     {
         temporary!(__tmp_0: *mut bool = ZeroInitialization::zero_init());
         assert!(
             (*(*temporary!(
                 __tmp_0,
-                CxxVector::element((&mut v1).bind_lvalue(), 0_usize)
+                (&raw mut __tmp_0).write(CxxVector::element((&mut v1).bind_lvalue(), 0_usize))
             ))) && (*r1)
         )
     };
@@ -43,7 +41,7 @@ unsafe fn main_0() -> i32 {
         assert!(
             !(*(*temporary!(
                 __tmp_1,
-                CxxVector::element((&mut v1).bind_lvalue(), 0_usize)
+                (&raw mut __tmp_1).write(CxxVector::element((&mut v1).bind_lvalue(), 0_usize))
             )))
         )
     };
@@ -62,7 +60,7 @@ unsafe fn main_0() -> i32 {
         assert!(
             *(*temporary!(
                 __tmp_2,
-                CxxVector::element((&mut v1).bind_lvalue(), 0_usize)
+                (&raw mut __tmp_2).write(CxxVector::element((&mut v1).bind_lvalue(), 0_usize))
             ))
         )
     };
@@ -70,7 +68,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_4: *mut bool = ZeroInitialization::zero_init());
         match ((temporary!(
             __tmp_4,
-            CxxVector::element((&mut v1).bind_lvalue(), 0_usize)
+            (&raw mut __tmp_4).write(CxxVector::element((&mut v1).bind_lvalue(), 0_usize))
         ) as *mut *mut bool),)
         {
             (__tmp_3,) => {
@@ -84,7 +82,7 @@ unsafe fn main_0() -> i32 {
         assert!(
             !(*(*temporary!(
                 __tmp_5,
-                CxxVector::element((&mut v1).bind_lvalue(), 0_usize)
+                (&raw mut __tmp_5).write(CxxVector::element((&mut v1).bind_lvalue(), 0_usize))
             )))
         )
     };
@@ -101,7 +99,10 @@ unsafe fn main_0() -> i32 {
             temporary!(__tmp_7: *mut bool = ZeroInitialization::zero_init());
             *match ((temporary!(
                 __tmp_7,
-                CxxVector::element((&mut v).bind_lvalue(), (i.postfix_inc() as usize))
+                (&raw mut __tmp_7).write(CxxVector::element(
+                    (&mut v).bind_lvalue(),
+                    (i.postfix_inc() as usize)
+                ))
             ) as *mut *mut bool),)
             {
                 (__tmp_6,) => {

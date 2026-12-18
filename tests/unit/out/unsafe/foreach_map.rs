@@ -14,7 +14,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(m, (Map<i32, (i32, f64)>), |m| Map::new());
+    object!(m, (Map<i32, (i32, f64)>), |m| (m).write(Map::new()));
     {
         let mut i: i32 = 0;
         let mut k: i32 = 100;

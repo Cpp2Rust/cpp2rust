@@ -19,22 +19,22 @@ fn t4<T1>() -> *mut T1 {
     ::std::ptr::null_mut()
 }
 
-fn f1<T1: CppArray<T2>, T2: DefaultConstructible>(a0: usize) -> Option<Box<[T2]>> {
-    Some(
+unsafe fn f1<T1: CppArray<T2>, T2: DefaultConstructible>(ret: *mut Option<Box<[T2]>>, a0: usize) {
+    ret.write(Some(
         (0..a0)
             .map(|_| <T2>::default_constructed())
             .collect::<Box<[_]>>(),
-    )
+    ))
 }
 fn f2<T1>(a0: &mut Option<Box<T1>>) -> *mut T1 {
     a0.as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut T1)
 }
-unsafe fn f3<T1>(a0: *mut T1) -> Option<Box<T1>> {
-    Some(Box::from_raw(a0))
+unsafe fn f3<T1>(ret: *mut Option<Box<T1>>, a0: *mut T1) {
+    ret.write(Some(Box::from_raw(a0)))
 }
-unsafe fn f4<T1>(a0: *mut T1) -> Option<Box<T1>> {
-    Some(Box::from_raw(a0))
+unsafe fn f4<T1>(ret: *mut Option<Box<T1>>, a0: *mut T1) {
+    ret.write(Some(Box::from_raw(a0)))
 }
 unsafe fn f5<T1>(a0: &mut Option<Box<T1>>, a1: *mut T1) {
     *a0 = if a1.is_null() {
@@ -51,8 +51,8 @@ fn f7<T1>(a0: &mut Option<Box<[T1]>>) -> *mut T1 {
         .map_or(::std::ptr::null_mut(), |s| s.as_mut_ptr())
 }
 
-fn f8<T1>(init: T1) -> Option<Box<T1>> {
-    Some(Box::new(init))
+unsafe fn f8<T1>(ret: *mut Option<Box<T1>>, init: T1) {
+    ret.write(Some(Box::new(init)))
 }
 
 fn f9<T1>(a0: &mut Option<Box<[T1]>>) {
@@ -63,20 +63,20 @@ fn f16<T1>(a0: &mut Option<Box<T1>>) {
     *a0 = None
 }
 
-fn f10<T1>() -> Option<Box<T1>> {
-    None
+unsafe fn f10<T1>(ret: *mut Option<Box<T1>>) {
+    ret.write(None)
 }
 
-fn f11<T1>() -> Option<Box<[T1]>> {
-    None
+unsafe fn f11<T1>(ret: *mut Option<Box<[T1]>>) {
+    ret.write(None)
 }
 
-fn f12<T1>(a0: &mut Option<Box<T1>>) -> Option<Box<T1>> {
-    a0.take()
+unsafe fn f12<T1>(ret: *mut Option<Box<T1>>, a0: &mut Option<Box<T1>>) {
+    ret.write(a0.take())
 }
 
-fn f13<T1>(a0: &mut Option<Box<[T1]>>) -> Option<Box<[T1]>> {
-    a0.take()
+unsafe fn f13<T1>(ret: *mut Option<Box<[T1]>>, a0: &mut Option<Box<[T1]>>) {
+    ret.write(a0.take())
 }
 
 fn f14<'a, T1>(a0: &'a mut Option<Box<T1>>, a1: &mut Option<Box<T1>>) -> &'a mut Option<Box<T1>> {

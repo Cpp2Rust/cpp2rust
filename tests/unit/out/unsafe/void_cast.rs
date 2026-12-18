@@ -50,7 +50,7 @@ pub struct NonCopyable {
 }
 impl NonCopyable {
     pub unsafe fn constructor_1(this: *mut Self) {
-        None;
+        (&raw mut (*this).value).write(None);
     }
 }
 pub unsafe fn unused_noncopyable_param_5(x: *const NonCopyable) {}
@@ -107,7 +107,7 @@ unsafe fn main_0() -> i32 {
     unused_ref_param_1(&nt);
     unused_ptr_param_2((&mut nt as *mut NonTrivial).cast_const());
     object!(g, (NonCopyable), |g| {
-        Some(Box::new(9));
+        (&raw mut (*g).value).write(Some(Box::new(9)));
     });
     ();
     unused_noncopyable_param_5(&g);

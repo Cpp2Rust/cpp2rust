@@ -20,16 +20,16 @@ fn main_0() -> i32 {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(r1, (Ptr<bool>), |r1| CxxVector::element(
-        (v1.as_pointer()).bind_lvalue(),
-        0_usize
+    object!(r1, (Ptr<bool>), |r1| (r1.clone()).write(
+        CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize)
     ));
     {
         temporary!(__tmp_0: Value<Ptr<bool> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ((*temporary!(
                 __tmp_0,
-                CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize)
+                (__tmp_0.as_pointer())
+                    .write(CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize))
             )
             .upgrade()
             .deref())
@@ -48,7 +48,8 @@ fn main_0() -> i32 {
         assert!(
             !((*temporary!(
                 __tmp_1,
-                CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize)
+                (__tmp_1.as_pointer())
+                    .write(CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize))
             )
             .upgrade()
             .deref())
@@ -72,7 +73,8 @@ fn main_0() -> i32 {
         assert!(
             (*temporary!(
                 __tmp_2,
-                CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize)
+                (__tmp_2.as_pointer())
+                    .write(CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize))
             )
             .upgrade()
             .deref())
@@ -83,7 +85,8 @@ fn main_0() -> i32 {
         temporary!(__tmp_4: Value<Ptr<bool> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(
             __tmp_4,
-            CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize)
+            (__tmp_4.as_pointer())
+                .write(CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize))
         ),)
         {
             (__tmp_3,) => {
@@ -101,7 +104,8 @@ fn main_0() -> i32 {
         assert!(
             !((*temporary!(
                 __tmp_5,
-                CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize)
+                (__tmp_5.as_pointer())
+                    .write(CxxVector::element((v1.as_pointer()).bind_lvalue(), 0_usize))
             )
             .upgrade()
             .deref())
@@ -123,7 +127,10 @@ fn main_0() -> i32 {
             temporary!(__tmp_7: Value<Ptr<bool> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             match (temporary!(
                 __tmp_7,
-                CxxVector::element((v.as_pointer()).bind_lvalue(), (i.postfix_inc() as usize))
+                (__tmp_7.as_pointer()).write(CxxVector::element(
+                    (v.as_pointer()).bind_lvalue(),
+                    (i.postfix_inc() as usize)
+                ))
             ),)
             {
                 (__tmp_6,) => {

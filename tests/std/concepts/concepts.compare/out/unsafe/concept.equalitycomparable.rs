@@ -240,7 +240,8 @@ pub unsafe fn test_3() {
     assert!(
         (((*{
             let mut __v: *mut p1_different_types_Meters = ZeroInitialization::zero_init();
-            Indirection::indirection((&mut found).bind_lvalue_const()).as_ptr();
+            (&raw mut __v)
+                .write(Indirection::indirection((&mut found).bind_lvalue_const()).as_ptr());
             __v
         })
         .value)

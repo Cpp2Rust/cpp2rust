@@ -43,7 +43,7 @@ fn main_0() -> i32 {
     object!(s, (Vec<i8>), |s| {
         let mut __bytes = buf.decay().to_c_bytes();
         __bytes.push(0);
-        __bytes
+        (s.clone()).write(__bytes)
     });
     printf!(b"%zu\n", ((*s.borrow()).len() - 1));
     printf!(
@@ -61,7 +61,7 @@ fn main_0() -> i32 {
     object!(t, (Vec<i8>), |t| {
         let mut __bytes = lit.to_c_bytes();
         __bytes.push(0);
-        __bytes
+        (t.clone()).write(__bytes)
     });
     printf!(b"%zu\n", ((*t.borrow()).len() - 1));
     return 0;

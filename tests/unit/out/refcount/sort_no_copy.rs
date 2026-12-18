@@ -793,7 +793,7 @@ fn main_0() -> i32 {
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     object!(bag_map, (Map<Bag, (Value<Bag>, Value<i32>)>), |bag_map| {
-        Map::new()
+        (bag_map.clone()).write(Map::new())
     });
     match (CxxVector::element(
         (bag_vec.as_pointer()).bind_lvalue(),
@@ -817,18 +817,20 @@ fn main_0() -> i32 {
             ((*(*{
                 let __v: Value<Ptr<(Value<Bag>, Value<i32>)>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Indirection::indirection(
-                    (temporary!(
-                        __tmp_28,
-                        (__tmp_28.as_pointer()).write(bag_map.as_pointer().with(
-                            |__m: &Map<Bag, (Value<Bag>, Value<i32>)>| {
-                                __m.find(&bags.decay().offset(2))
-                            }
+                (__v.as_pointer()).write(
+                    Indirection::indirection(
+                        (temporary!(
+                            __tmp_28,
+                            (__tmp_28.as_pointer()).write(bag_map.as_pointer().with(
+                                |__m: &Map<Bag, (Value<Bag>, Value<i32>)>| {
+                                    __m.find(&bags.decay().offset(2))
+                                }
+                            ))
                         ))
-                    ))
-                    .bind_lvalue_const(),
-                )
-                .as_pointer();
+                        .bind_lvalue_const(),
+                    )
+                    .as_pointer(),
+                );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
             .upgrade()

@@ -2128,7 +2128,7 @@ pub fn test_stable_containers_58() {
     object!(s, (Vec<i8>), |s| {
         let mut __bytes = Ptr::<i8>::from_string_literal(b"ab").to_c_bytes();
         __bytes.push(0);
-        __bytes
+        (s.clone()).write(__bytes)
     });
     (*s.borrow_mut())[((*k.borrow()) as usize)] =
         { (({ (*s.borrow())[((*k.borrow()) as usize)] } as i32) + 1) as i8 };
@@ -2331,7 +2331,8 @@ pub fn test_stable_containers_58() {
             }),
         }
     }) as u32);
-    object!(m, (Map<i32, (Value<i32>, Value<u32>)>), |m| Map::new());
+    object!(m, (Map<i32, (Value<i32>, Value<u32>)>), |m| (m.clone())
+        .write(Map::new()));
     ({ (*m.borrow_mut()).subscript(k.as_pointer(), || 0_u32) }).write(10_u32);
     let mut mapped_value: u32 = ({
         match ({ 1_u32 }, {

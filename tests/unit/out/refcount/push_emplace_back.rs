@@ -718,7 +718,8 @@ fn main_0() -> i32 {
                 .with(|__s| __s.second)
                 == 10)
     );
-    object!(queue, (Vec<Pair>), |queue| Vec::new());
+    object!(queue, (Vec<Pair>), |queue| (queue.clone())
+        .write(Vec::new()));
     ({ emplace_deque_8((queue.as_pointer())) });
     assert!(
         (queue.decay().with(|__s| __s.first) == 6) && (queue.decay().with(|__s| __s.second) == 14)
@@ -775,7 +776,8 @@ fn main_0() -> i32 {
             && ((CxxVector::element((ints.as_pointer()).bind_lvalue(), 1_usize).read()) == 5))
             && ((CxxVector::element((ints.as_pointer()).bind_lvalue(), 2_usize).read()) == 10)
     );
-    object!(ints_queue, (Vec<i32>), |ints_queue| Vec::new());
+    object!(ints_queue, (Vec<i32>), |ints_queue| (ints_queue.clone())
+        .write(Vec::new()));
     {
         {
             (*ints_queue.borrow_mut()).push(2);

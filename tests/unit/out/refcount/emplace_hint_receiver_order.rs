@@ -40,9 +40,9 @@ fn main_0() -> i32 {
         let mut select_receiver: i32 = 1;
         'loop_: while (select_receiver >= 0) {
             'for_body: {
-                object!(m, (Map<i32, (Value<i32>, Value<CxxVector<i32>>)>), |m| {
-                    Map::new()
-                });
+                object!(m, (Map<i32, (Value<i32>, Value<CxxVector<i32>>)>), |m| (m
+                    .clone())
+                .write(Map::new()));
                 object!(v, (CxxVector<i32>), |v| Constructor::constructor(
                     (v.clone()),
                     (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -94,10 +94,10 @@ fn main_0() -> i32 {
                                     {
                                         let __v: Value<(Value<i32>, Value<CxxVector<i32>>)> =
                                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                        (
+                                        (__v.as_pointer()).write((
                                             Rc::new(RefCell::new(1)),
                                             Rc::new(RefCell::new(({ (*v.borrow()).clone() }))),
-                                        );
+                                        ));
                                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
                                     }
                                 },
@@ -147,10 +147,10 @@ fn main_0() -> i32 {
                                     {
                                         let __v: Value<(Value<i32>, Value<CxxVector<i32>>)> =
                                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                        (
+                                        (__v.as_pointer()).write((
                                             Rc::new(RefCell::new(1)),
                                             Rc::new(RefCell::new(({ (*v.borrow()).clone() }))),
-                                        );
+                                        ));
                                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
                                     }
                                 },

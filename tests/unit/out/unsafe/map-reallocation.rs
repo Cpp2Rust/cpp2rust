@@ -16,20 +16,20 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let N: i32 = 10000;
     let sentinel: i32 = ((N) / (2));
-    object!(m, (Map<i32, (i32, i32)>), |m| Map::new());
+    object!(m, (Map<i32, (i32, i32)>), |m| (m).write(Map::new()));
     (*m.subscript(&sentinel, || 0_i32)) = sentinel;
     object!(it, (BidirectionalIterator<(i32, i32)>), |it| (it)
         .write(m.find(&sentinel)));
     let mut p: *mut i32 = (&mut (*{
         let mut __v: *mut (i32, i32) = ZeroInitialization::zero_init();
-        Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr();
+        (&raw mut __v).write(Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr());
         __v
     })
     .1 as *mut i32);
     assert!(
         (((*{
             let mut __v: *mut (i32, i32) = ZeroInitialization::zero_init();
-            Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr();
+            (&raw mut __v).write(Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr());
             __v
         })
         .1) == (sentinel))
@@ -60,7 +60,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         (((*{
             let mut __v: *mut (i32, i32) = ZeroInitialization::zero_init();
-            Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr();
+            (&raw mut __v).write(Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr());
             __v
         })
         .1) != (0))
@@ -70,7 +70,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         (((*{
             let mut __v: *mut (i32, i32) = ZeroInitialization::zero_init();
-            Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr();
+            (&raw mut __v).write(Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr());
             __v
         })
         .1) == (sentinel))
@@ -82,7 +82,7 @@ unsafe fn main_0() -> i32 {
     );
     (*{
         let mut __v: *mut (i32, i32) = ZeroInitialization::zero_init();
-        Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr();
+        (&raw mut __v).write(Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr());
         __v
     })
     .1 = 57005;
@@ -91,7 +91,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         (({
             let mut __v: usize = ZeroInitialization::zero_init();
-            m.len();
+            (&raw mut __v).write(m.len());
             __v
         }) == ((((N) + (1)) as u32) as usize))
     );

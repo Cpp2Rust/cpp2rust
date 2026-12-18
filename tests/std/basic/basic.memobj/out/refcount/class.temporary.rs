@@ -1808,7 +1808,9 @@ pub fn test_71() {
             (({ count_4() }) == 0)
                 && ({
                     let __v: Value<usize> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    CxxInitializerList::size((list.as_pointer()).bind_lvalue_const());
+                    (__v.as_pointer()).write(CxxInitializerList::size(
+                        (list.as_pointer()).bind_lvalue_const(),
+                    ));
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 } == 2_usize)
         );

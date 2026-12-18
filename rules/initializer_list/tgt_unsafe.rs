@@ -11,8 +11,8 @@ fn t2() -> usize {
     0_usize
 }
 
-unsafe fn f1<T1>(a0: LvalueRef<Const<CxxInitializerList<T1>>>) -> usize {
-    CxxInitializerList::size(a0)
+unsafe fn f1<T1>(ret: *mut usize, a0: LvalueRef<Const<CxxInitializerList<T1>>>) {
+    ret.write(CxxInitializerList::size(a0))
 }
 
 fn f2<T1, const T2: usize>(a0: *const T1) -> CxxInitializerList<T1> {
@@ -25,4 +25,12 @@ unsafe fn f3<T1>(a0: LvalueRef<Const<CxxInitializerList<T1>>>) -> *const T1 {
 
 unsafe fn f4<T1>(a0: LvalueRef<Const<CxxInitializerList<T1>>>) -> *const T1 {
     CxxInitializerList::end(a0)
+}
+
+unsafe fn f5<T1>(ret: *mut CxxInitializerList<T1>, a0: LvalueRef<Const<CxxInitializerList<T1>>>) {
+    CopyConstructible::copy_constructor(ret, a0)
+}
+
+unsafe fn f6<T1>(ret: *mut CxxInitializerList<T1>, a0: RvalueRef<CxxInitializerList<T1>>) {
+    MoveConstructible::move_constructor(ret, a0)
 }

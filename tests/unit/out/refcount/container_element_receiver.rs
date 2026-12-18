@@ -109,9 +109,9 @@ fn main_0() -> i32 {
         ((CxxVector::element((field_ptr!(h.as_pointer(), vec_)).bind_lvalue(), 0_usize).read())
             == 7)
     );
-    object!(m, (Map<i32, (Value<i32>, Value<CxxVector<i32>>)>), |m| {
-        Map::new()
-    });
+    object!(m, (Map<i32, (Value<i32>, Value<CxxVector<i32>>)>), |m| (m
+        .clone())
+    .write(Map::new()));
     CxxVector::push_back_rvalue(
         (match ((Rc::new(RefCell::new(1))).as_pointer(),) {
             (__tmp_1,) => {

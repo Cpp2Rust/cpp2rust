@@ -103,7 +103,7 @@ fn main_0() -> i32 {
     object!(p, ((Value<Elem>, Value<Elem>)), |p| {
         temporary!(__tmp_0: Value<Elem > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_1: Value<Elem > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        (
+        (p.clone()).write((
             Rc::new(RefCell::new({
                 let __v: Value<Elem> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 Elem::constructor_3(
@@ -126,7 +126,7 @@ fn main_0() -> i32 {
                 );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })),
-        )
+        ))
     });
     before_copies = copies_0.with(|rc| *rc.borrow());
     object!(__decomp_7, ((Value<Elem>, Value<Elem>)), |__decomp_7| {

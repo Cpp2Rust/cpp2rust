@@ -17,7 +17,7 @@ pub unsafe fn fn_0(__return: *mut Vec<libc::c_char>, v: ParameterObject<Vec<libc
             (0..).position(|i| *c" str".as_ptr().add(i) == 0).unwrap(),
         ));
         __tmp2.push(0);
-        __tmp2
+        (__return).write(__tmp2)
     };
     return;
 }
@@ -76,14 +76,16 @@ unsafe fn main_0() -> i32 {
         (c"printf".as_ptr()),
     );
     libc::printf(c"hello world".as_ptr() as *const libc::c_char);
-    object!(s, (Vec<libc::c_char>), |s| std::slice::from_raw_parts(
-        c"a string".as_ptr(),
-        (0..)
-            .take_while(|&i| *c"a string".as_ptr().add(i) != 0)
-            .count()
-            + 1
-    )
-    .to_vec());
+    object!(s, (Vec<libc::c_char>), |s| (s).write(
+        std::slice::from_raw_parts(
+            c"a string".as_ptr(),
+            (0..)
+                .take_while(|&i| *c"a string".as_ptr().add(i) != 0)
+                .count()
+                + 1
+        )
+        .to_vec(),
+    ));
     libc::printf(c"%s\n".as_ptr() as *const libc::c_char, (s.as_mut_ptr()));
     {
         temporary!(__tmp_1: Vec<libc::c_char> = ZeroInitialization::zero_init());
@@ -95,11 +97,13 @@ unsafe fn main_0() -> i32 {
                 ({
                     temporary!(
                         __tmp_1,
-                        std::slice::from_raw_parts(
-                            c"foo".as_ptr(),
-                            (0..).take_while(|&i| *c"foo".as_ptr().add(i) != 0).count() + 1
+                        (&raw mut __tmp_1).write(
+                            std::slice::from_raw_parts(
+                                c"foo".as_ptr(),
+                                (0..).take_while(|&i| *c"foo".as_ptr().add(i) != 0).count() + 1
+                            )
+                            .to_vec(),
                         )
-                        .to_vec()
                     );
                     fn_0(&raw mut __tmp_0, ParameterObject::bind(&mut __tmp_1))
                 })

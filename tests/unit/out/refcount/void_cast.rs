@@ -55,7 +55,7 @@ pub struct NonCopyable {
 }
 impl NonCopyable {
     pub fn constructor_1(this: Ptr<Self>) {
-        None;
+        (field_ptr!(this, value)).write(None);
     }
 }
 pub fn unused_noncopyable_param_5(x: Ptr<NonCopyable>) {}
@@ -110,7 +110,7 @@ fn main_0() -> i32 {
     ({ unused_ref_param_1(nt.as_pointer()) });
     ({ unused_ptr_param_2((nt.as_pointer())) });
     object!(g, (NonCopyable), |g| {
-        Some(Rc::new(RefCell::new(9)));
+        (field_ptr!(g.clone(), value)).write(Some(Rc::new(RefCell::new(9))));
     });
     ();
     ({ unused_noncopyable_param_5(g.as_pointer()) });

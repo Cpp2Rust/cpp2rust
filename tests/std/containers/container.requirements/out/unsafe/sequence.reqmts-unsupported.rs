@@ -8,13 +8,15 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn test_0() {
-    object!(source, ((Option<Box<i32>>, i32)), |source| (
-        {
-            let mut __v: Option<Box<i32>> = ZeroInitialization::zero_init();
-            Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32)));
-            __v
-        },
-        2
+    object!(source, ((Option<Box<i32>>, i32)), |source| (source).write(
+        (
+            {
+                let mut __v: Option<Box<i32>> = ZeroInitialization::zero_init();
+                (&raw mut __v).write(Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32))));
+                __v
+            },
+            2
+        )
     ));
     object!(pairs, (CxxVector<(Option<Box<i32>>, i32)>), |pairs| {
         DefaultConstructible::default_constructor((pairs))
@@ -54,13 +56,15 @@ pub unsafe fn test_0() {
     assert!(((source.1) == (2)));
 }
 pub unsafe fn test_1() {
-    object!(source, ((Option<Box<i32>>, i32)), |source| (
-        {
-            let mut __v: Option<Box<i32>> = ZeroInitialization::zero_init();
-            Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32)));
-            __v
-        },
-        2
+    object!(source, ((Option<Box<i32>>, i32)), |source| (source).write(
+        (
+            {
+                let mut __v: Option<Box<i32>> = ZeroInitialization::zero_init();
+                (&raw mut __v).write(Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32))));
+                __v
+            },
+            2
+        )
     ));
     object!(pairs, (CxxVector<(Option<Box<i32>>, i32)>), |pairs| {
         DefaultConstructible::default_constructor((pairs))

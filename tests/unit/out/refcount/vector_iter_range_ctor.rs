@@ -268,7 +268,8 @@ fn main_0() -> i32 {
             && (((CxxVector::element((v5.as_pointer()).bind_lvalue(), 4_usize).read()) as i32)
                 == 50)
     );
-    object!(m, (Map<i32, (Value<i32>, Value<i32>)>), |m| Map::new());
+    object!(m, (Map<i32, (Value<i32>, Value<i32>)>), |m| (m.clone())
+        .write(Map::new()));
     {
         temporary!(__tmp_11: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(__tmp_11 = Rc::new(RefCell::new(1))),) {

@@ -41,11 +41,11 @@ pub unsafe fn fft_3(
     a: *mut Option<Box<[Complex]>>,
     mut N: i32,
 ) {
-    object!(y, (Option<Box<[Complex]>>), |y| Some(
+    object!(y, (Option<Box<[Complex]>>), |y| (y).write(Some(
         (0..(N as usize))
             .map(|_| <Complex>::default())
             .collect::<Box<[_]>>(),
-    ));
+    )));
     if ((N) == (1)) {
         (*y.as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Complex)
@@ -61,14 +61,14 @@ pub unsafe fn fft_3(
                 .add(0_usize))
             .img,
         };
-        y.take();
+        (__return).write(y.take());
         return;
     }
-    object!(w, (Option<Box<[Complex]>>), |w| Some(
+    object!(w, (Option<Box<[Complex]>>), |w| (w).write(Some(
         (0..(N as usize))
             .map(|_| <Complex>::default())
             .collect::<Box<[_]>>(),
-    ));
+    )));
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
@@ -85,16 +85,16 @@ pub unsafe fn fft_3(
             i.postfix_inc();
         }
     }
-    object!(A0, (Option<Box<[Complex]>>), |A0| Some(
+    object!(A0, (Option<Box<[Complex]>>), |A0| (A0).write(Some(
         (0..(((N) / (2)) as usize))
             .map(|_| <Complex>::default())
             .collect::<Box<[_]>>(),
-    ));
-    object!(A1, (Option<Box<[Complex]>>), |A1| Some(
+    )));
+    object!(A1, (Option<Box<[Complex]>>), |A1| (A1).write(Some(
         (0..(((N) / (2)) as usize))
             .map(|_| <Complex>::default())
             .collect::<Box<[_]>>(),
-    ));
+    )));
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < ((N) / (2))) {
@@ -199,7 +199,7 @@ pub unsafe fn fft_3(
             k.postfix_inc();
         }
     }
-    y.take();
+    (__return).write(y.take());
     return;
 }
 pub fn main() {
@@ -210,11 +210,11 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut N: i32 = 4;
-    object!(a, (Option<Box<[Complex]>>), |a| Some(
+    object!(a, (Option<Box<[Complex]>>), |a| (a).write(Some(
         (0..(N as usize))
             .map(|_| <Complex>::default())
             .collect::<Box<[_]>>(),
-    ));
+    )));
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
@@ -230,12 +230,12 @@ unsafe fn main_0() -> i32 {
         }
     }
     object!(b, (Option<Box<[Complex]>>), |b| fft_3(b, &mut a, N,));
-    object!(reals, (Option<Box<[i32]>>), |reals| Some(
+    object!(reals, (Option<Box<[i32]>>), |reals| (reals).write(Some(
         (0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
-    ));
-    object!(imgs, (Option<Box<[i32]>>), |imgs| Some(
+    )));
+    object!(imgs, (Option<Box<[i32]>>), |imgs| (imgs).write(Some(
         (0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
-    ));
+    )));
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {

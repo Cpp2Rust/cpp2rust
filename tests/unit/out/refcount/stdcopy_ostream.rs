@@ -14,16 +14,17 @@ fn main_0() -> i32 {
     object!(str, (Vec<i8>), |str| {
         let mut __bytes = Ptr::<i8>::from_string_literal(b"Hello, world!\n").to_c_bytes();
         __bytes.push(0);
-        __bytes
+        (str.clone()).write(__bytes)
     });
     let file: Value<Box<[i8]>> = Rc::new(RefCell::new(i8::array_from_literal(
         b"test_stdcopy_ostream\xc3\xa9.txt\0",
     )));
     {
-        object!(ofs, (::std::fs::File), |ofs| file
-            .decay()
-            .with_c_os_str(|__path| ::std::fs::File::create(__path))
-            .expect("Failed to open file"));
+        object!(ofs, (::std::fs::File), |ofs| (ofs.clone()).write(
+            file.decay()
+                .with_c_os_str(|__path| ::std::fs::File::create(__path))
+                .expect("Failed to open file"),
+        ));
         {
             temporary!(__tmp_1: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_3: Value<RandomAccessIterator<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -44,7 +45,7 @@ fn main_0() -> i32 {
                         {
                             let __v: Value<Ptr<::std::fs::File>> =
                                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            ofs.as_pointer();
+                            (__v.as_pointer()).write(ofs.as_pointer());
                             Rc::try_unwrap(__v).ok().unwrap().into_inner()
                         }
                     },
@@ -68,7 +69,7 @@ fn main_0() -> i32 {
                             let mut __out: &::std::fs::File = __out;
                             __out.write_all(&__bytes)
                         });
-                        (__tmp_4).clone()
+                        (__v.as_pointer()).write((__tmp_4).clone())
                     }
                 };
             }

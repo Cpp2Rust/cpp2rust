@@ -96,7 +96,7 @@ thread_local!(
         let __static: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new({
             let __v: Value<Map<i32, (Value<i32>, Value<i32>)>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Map::new();
+            (__v.as_pointer()).write(Map::new());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         libcc2rs::register_static_destructor(|| {
@@ -153,10 +153,10 @@ thread_local!(
                         )
                     },
                 );
-                (
+                (__v.as_pointer()).write((
                     Rc::new(RefCell::new(__it)),
                     Rc::new(RefCell::new(__inserted)),
-                )
+                ))
             }
         };
         Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -172,11 +172,13 @@ fn main_0() -> i32 {
         && ((*(*{
             let __v: Value<Ptr<(Value<i32>, Value<i32>)>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Indirection::indirection(
-                ({ (*global_hit_10.with(Value::clone).borrow()).0.as_pointer() })
-                    .bind_lvalue_const(),
-            )
-            .as_pointer();
+            (__v.as_pointer()).write(
+                Indirection::indirection(
+                    ({ (*global_hit_10.with(Value::clone).borrow()).0.as_pointer() })
+                        .bind_lvalue_const(),
+                )
+                .as_pointer(),
+            );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }
         .upgrade()
@@ -204,7 +206,7 @@ fn main_0() -> i32 {
                                                     object!(
                                                         m,
                                                         (Map<i32, (Value<i32>, Value<i32>)>),
-                                                        |m| Map::new()
+                                                        |m| (m.clone()).write(Map::new())
                                                     );
                                                     let mut size: i32 = 0;
                                                     {
@@ -265,14 +267,14 @@ fn main_0() -> i32 {
                                                                                     ( Rc::new(RefCell::new(copy_constructed(key .as_pointer() .clone()))), Rc::new(RefCell::new((__tmp_2.read()) )), )
                                                                                 },
                                                                             );
-                                                                        (
+                                                                        (result.clone()).write((
                                                                             Rc::new(RefCell::new(
                                                                                 __it,
                                                                             )),
                                                                             Rc::new(RefCell::new(
                                                                                 __inserted,
                                                                             )),
-                                                                        )
+                                                                        ))
                                                                     }
                                                                 };
                                                             } else {
@@ -294,14 +296,14 @@ fn main_0() -> i32 {
                                                                                     ( Rc::new(RefCell::new(copy_constructed(key .as_pointer() .clone()))), Rc::new(RefCell::new((__tmp_4.read()) )), )
                                                                                 },
                                                                             );
-                                                                        (
+                                                                        (result.clone()).write((
                                                                             Rc::new(RefCell::new(
                                                                                 __it,
                                                                             )),
                                                                             Rc::new(RefCell::new(
                                                                                 __inserted,
                                                                             )),
-                                                                        )
+                                                                        ))
                                                                     }
                                                                 };
                                                             }
@@ -337,15 +339,17 @@ fn main_0() -> i32 {
                                                                 > = Rc::new(RefCell::new(
                                                                     ZeroInitialization::zero_init(),
                                                                 ));
-                                                                Indirection::indirection(
-                                                                    ({
-                                                                        (*result.borrow())
-                                                                            .0
-                                                                            .as_pointer()
-                                                                    })
-                                                                    .bind_lvalue_const(),
-                                                                )
-                                                                .as_pointer();
+                                                                (__v.as_pointer()).write(
+                                                                    Indirection::indirection(
+                                                                        ({
+                                                                            (*result.borrow())
+                                                                                .0
+                                                                                .as_pointer()
+                                                                        })
+                                                                        .bind_lvalue_const(),
+                                                                    )
+                                                                    .as_pointer(),
+                                                                );
                                                                 Rc::try_unwrap(__v)
                                                                     .ok()
                                                                     .unwrap()
@@ -367,15 +371,17 @@ fn main_0() -> i32 {
                                                                 > = Rc::new(RefCell::new(
                                                                     ZeroInitialization::zero_init(),
                                                                 ));
-                                                                Indirection::indirection(
-                                                                    ({
-                                                                        (*result.borrow())
-                                                                            .0
-                                                                            .as_pointer()
-                                                                    })
-                                                                    .bind_lvalue_const(),
-                                                                )
-                                                                .as_pointer();
+                                                                (__v.as_pointer()).write(
+                                                                    Indirection::indirection(
+                                                                        ({
+                                                                            (*result.borrow())
+                                                                                .0
+                                                                                .as_pointer()
+                                                                        })
+                                                                        .bind_lvalue_const(),
+                                                                    )
+                                                                    .as_pointer(),
+                                                                );
                                                                 Rc::try_unwrap(__v)
                                                                     .ok()
                                                                     .unwrap()
@@ -398,7 +404,8 @@ fn main_0() -> i32 {
                                                         ((ok as i32)
                                                             & (({
                                                                 let __v: Value<usize > = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                                                (*m.borrow()).len();
+                                                                (__v.as_pointer())
+                                                                    .write((*m.borrow()).len());
                                                                 Rc::try_unwrap(__v)
                                                                     .ok()
                                                                     .unwrap()
@@ -426,7 +433,7 @@ fn main_0() -> i32 {
         }
     }
     object!(items, (Map<i32, (Value<i32>, Value<Item>)>), |items| {
-        Map::new()
+        (items.clone()).write(Map::new())
     });
     let key: Value<i32> = Rc::new(RefCell::new(0));
     {
@@ -450,10 +457,10 @@ fn main_0() -> i32 {
                                 })),
                             )
                         });
-                    (
+                    (__v.as_pointer()).write((
                         Rc::new(RefCell::new(__it)),
                         Rc::new(RefCell::new(__inserted)),
-                    )
+                    ))
                 }
             };
         }
@@ -496,10 +503,10 @@ fn main_0() -> i32 {
                                 })),
                             )
                         });
-                    (
+                    (hit.clone()).write((
                         Rc::new(RefCell::new(__it)),
                         Rc::new(RefCell::new(__inserted)),
-                    )
+                    ))
                 }
             }
         }
@@ -517,10 +524,12 @@ fn main_0() -> i32 {
                 && ({
                     let __v: Value<Ptr<(Value<i32>, Value<Item>)>> =
                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    Indirection::indirection(
-                        ({ (*hit.borrow()).0.as_pointer() }).bind_lvalue_const(),
-                    )
-                    .as_pointer();
+                    (__v.as_pointer()).write(
+                        Indirection::indirection(
+                            ({ (*hit.borrow()).0.as_pointer() }).bind_lvalue_const(),
+                        )
+                        .as_pointer(),
+                    );
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }
                 .with(|__s| (*__s.1.borrow()).value)
@@ -553,10 +562,10 @@ fn main_0() -> i32 {
                                 })),
                             )
                         });
-                    (
+                    (move_hit.clone()).write((
                         Rc::new(RefCell::new(__it)),
                         Rc::new(RefCell::new(__inserted)),
-                    )
+                    ))
                 }
             }
         }
@@ -601,10 +610,10 @@ fn main_0() -> i32 {
                                 })),
                             )
                         });
-                    (
+                    (copied.clone()).write((
                         Rc::new(RefCell::new(__it)),
                         Rc::new(RefCell::new(__inserted)),
-                    )
+                    ))
                 }
             }
         }
@@ -622,10 +631,12 @@ fn main_0() -> i32 {
                 && ({
                     let __v: Value<Ptr<(Value<i32>, Value<Item>)>> =
                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    Indirection::indirection(
-                        ({ (*copied.borrow()).0.as_pointer() }).bind_lvalue_const(),
-                    )
-                    .as_pointer();
+                    (__v.as_pointer()).write(
+                        Indirection::indirection(
+                            ({ (*copied.borrow()).0.as_pointer() }).bind_lvalue_const(),
+                        )
+                        .as_pointer(),
+                    );
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }
                 .with(|__s| (*__s.1.borrow()).value)
@@ -659,10 +670,10 @@ fn main_0() -> i32 {
                                 })),
                             )
                         });
-                    (
+                    (moved.clone()).write((
                         Rc::new(RefCell::new(__it)),
                         Rc::new(RefCell::new(__inserted)),
-                    )
+                    ))
                 }
             }
         }
@@ -680,10 +691,12 @@ fn main_0() -> i32 {
                 && ({
                     let __v: Value<Ptr<(Value<i32>, Value<Item>)>> =
                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    Indirection::indirection(
-                        ({ (*moved.borrow()).0.as_pointer() }).bind_lvalue_const(),
-                    )
-                    .as_pointer();
+                    (__v.as_pointer()).write(
+                        Indirection::indirection(
+                            ({ (*moved.borrow()).0.as_pointer() }).bind_lvalue_const(),
+                        )
+                        .as_pointer(),
+                    );
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }
                 .with(|__s| (*__s.1.borrow()).value)
@@ -692,7 +705,7 @@ fn main_0() -> i32 {
             != 0
     };
     object!(refs, (Map<i32, (Value<i32>, Value<RefItem>)>), |refs| {
-        Map::new()
+        (refs.clone()).write(Map::new())
     });
     (*key.borrow_mut()) = 0;
     let counter: Value<i32> = Rc::new(RefCell::new(0));
@@ -721,10 +734,10 @@ fn main_0() -> i32 {
                                 })),
                             )
                         });
-                    (
+                    (__v.as_pointer()).write((
                         Rc::new(RefCell::new(__it)),
                         Rc::new(RefCell::new(__inserted)),
-                    )
+                    ))
                 }
             };
         }
@@ -761,10 +774,10 @@ fn main_0() -> i32 {
                                 })),
                             )
                         });
-                    (
+                    (ref_hit.clone()).write((
                         Rc::new(RefCell::new(__it)),
                         Rc::new(RefCell::new(__inserted)),
-                    )
+                    ))
                 }
             }
         }
@@ -808,10 +821,10 @@ fn main_0() -> i32 {
                                 })),
                             )
                         });
-                    (
+                    (ref_new.clone()).write((
                         Rc::new(RefCell::new(__it)),
                         Rc::new(RefCell::new(__inserted)),
-                    )
+                    ))
                 }
             }
         }
@@ -828,10 +841,12 @@ fn main_0() -> i32 {
             & ((({
                 let __v: Value<Ptr<(Value<i32>, Value<RefItem>)>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Indirection::indirection(
-                    ({ (*ref_hit.borrow()).0.as_pointer() }).bind_lvalue_const(),
-                )
-                .as_pointer();
+                (__v.as_pointer()).write(
+                    Indirection::indirection(
+                        ({ (*ref_hit.borrow()).0.as_pointer() }).bind_lvalue_const(),
+                    )
+                    .as_pointer(),
+                );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
             .with(|__s| (*__s.1.borrow()).value)
@@ -839,10 +854,12 @@ fn main_0() -> i32 {
                 && ({
                     let __v: Value<Ptr<(Value<i32>, Value<RefItem>)>> =
                         Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    Indirection::indirection(
-                        ({ (*ref_new.borrow()).0.as_pointer() }).bind_lvalue_const(),
-                    )
-                    .as_pointer();
+                    (__v.as_pointer()).write(
+                        Indirection::indirection(
+                            ({ (*ref_new.borrow()).0.as_pointer() }).bind_lvalue_const(),
+                        )
+                        .as_pointer(),
+                    );
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()
                 }
                 .with(|__s| (*__s.1.borrow()).value)
@@ -892,10 +909,10 @@ fn main_0() -> i32 {
                                 })),
                             )
                         });
-                    (
+                    (temporary_hit.clone()).write((
                         Rc::new(RefCell::new(__it)),
                         Rc::new(RefCell::new(__inserted)),
-                    )
+                    ))
                 }
             }
         }
@@ -942,10 +959,10 @@ fn main_0() -> i32 {
                                 })),
                             )
                         });
-                    (
+                    (temporary_new.clone()).write((
                         Rc::new(RefCell::new(__it)),
                         Rc::new(RefCell::new(__inserted)),
-                    )
+                    ))
                 }
             }
         }
@@ -963,10 +980,12 @@ fn main_0() -> i32 {
             & (({
                 let __v: Value<Ptr<(Value<i32>, Value<Item>)>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Indirection::indirection(
-                    ({ (*temporary_new.borrow()).0.as_pointer() }).bind_lvalue_const(),
-                )
-                .as_pointer();
+                (__v.as_pointer()).write(
+                    Indirection::indirection(
+                        ({ (*temporary_new.borrow()).0.as_pointer() }).bind_lvalue_const(),
+                    )
+                    .as_pointer(),
+                );
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }
             .with(|__s| (*__s.1.borrow()).value)

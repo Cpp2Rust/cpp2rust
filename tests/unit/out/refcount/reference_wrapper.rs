@@ -16,11 +16,13 @@ pub struct Point {
     #[offset(4)]
     pub y: i32,
 }
-pub fn set_0(mut ref_: Ptr<i32>, mut val: i32) {
-    ref_.write(val);
+pub fn set_0(ref_: ParameterObject<Ptr<i32>>, mut val: i32) {
+    let ref_ = ref_.as_pointer();
+    ({ (*ref_.upgrade().deref()) }).write(val);
 }
-pub fn read_1(mut ref_: Ptr<i32>) -> i32 {
-    let r: Ptr<i32> = (ref_).clone();
+pub fn read_1(ref_: ParameterObject<Ptr<i32>>) -> i32 {
+    let ref_ = ref_.as_pointer();
+    let r: Ptr<i32> = ({ (*ref_.upgrade().deref()) }).clone();
     return (r.read());
 }
 pub fn main() {
@@ -29,35 +31,63 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let i1: Value<i32> = Rc::new(RefCell::new(10));
-    let mut ref_1: Ptr<i32> = i1.as_pointer();
-    ref_1.write(20);
-    let i2: Ptr<i32> = (ref_1).clone();
+    object!(ref_1, (Ptr<i32>), |ref_1| (ref_1.clone())
+        .write(i1.as_pointer()));
+    ({ (*ref_1.borrow()) }).write(20);
+    let i2: Ptr<i32> = ({ (*ref_1.borrow()) }).clone();
     {
         i2.with_mut(|__v| *__v = *__v + 5)
     };
     write!(libcc2rs::cout(), "{:}\n", (*i1.borrow()),);
     let i3: Value<i32> = Rc::new(RefCell::new(1));
     let i4: Value<i32> = Rc::new(RefCell::new(2));
-    let mut ref_3: Ptr<i32> = i3.as_pointer();
-    let mut ref_4: Ptr<i32> = i4.as_pointer();
-    ref_3.write((ref_4.read()));
+    object!(ref_3, (Ptr<i32>), |ref_3| (ref_3.clone())
+        .write(i3.as_pointer()));
+    object!(ref_4, (Ptr<i32>), |ref_4| (ref_4.clone())
+        .write(i4.as_pointer()));
+    ({ (*ref_3.borrow()) }).write((({ (*ref_4.borrow()) }).read()));
     write!(
         libcc2rs::cout(),
         "{:} {:}\n",
         (*i3.borrow()),
         (*i4.borrow()),
     );
-    ({ set_0((ref_1).clone(), 99) });
-    write!(
-        libcc2rs::cout(),
-        "{:} {:}\n",
-        (*i1.borrow()),
-        ({ read_1((ref_1).clone(),) }),
-    );
+    {
+        temporary!(__tmp_0: Value<Ptr<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        ({
+            temporary!(
+                __tmp_0,
+                CopyConstructible::copy_constructor(
+                    (__tmp_0.as_pointer()),
+                    ({ (*ref_1.borrow()).clone() }).bind_lvalue_const()
+                )
+            );
+            set_0(ParameterObject::bind(__tmp_0.as_pointer()), 99)
+        })
+    };
+    {
+        temporary!(__tmp_1: Value<Ptr<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        write!(
+            libcc2rs::cout(),
+            "{:} {:}\n",
+            (*i1.borrow()),
+            ({
+                temporary!(
+                    __tmp_1,
+                    CopyConstructible::copy_constructor(
+                        (__tmp_1.as_pointer()),
+                        ({ (*ref_1.borrow()).clone() }).bind_lvalue_const()
+                    )
+                );
+                read_1(ParameterObject::bind(__tmp_1.as_pointer()))
+            }),
+        );
+    };
     let point: Value<Point> = Rc::new(RefCell::new(Point { x: 3, y: 4 }));
-    let mut point_ref: Ptr<Point> = point.as_pointer();
-    field!(point_ref, x).write(30);
-    field!(point_ref, y).write(40);
+    object!(point_ref, (Ptr<Point>), |point_ref| (point_ref.clone())
+        .write(point.as_pointer()));
+    field!(({ (*point_ref.borrow()) }), x).write(30);
+    field!(({ (*point_ref.borrow()) }), y).write(40);
     write!(libcc2rs::cout(), "{:} {:}\n", { (*point.borrow()).x }, {
         (*point.borrow()).y
     },);

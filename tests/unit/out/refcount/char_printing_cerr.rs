@@ -24,7 +24,7 @@ fn main_0() -> i32 {
     object!(str, (Vec<i8>), |str| {
         let mut __bytes = Ptr::<i8>::from_string_literal(b"bar.").to_c_bytes();
         __bytes.push(0);
-        __bytes
+        (str.clone()).write(__bytes)
     });
     write!(libcc2rs::cerr(), "{:} a", i,);
     libcc2rs::cerr().write_all(

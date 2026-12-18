@@ -52,40 +52,40 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(tree, (Option<Value<node_t>>), |tree| Some(Rc::new(
-        RefCell::new(node_t {
+    object!(tree, (Option<Value<node_t>>), |tree| (tree.clone()).write(
+        Some(Rc::new(RefCell::new(node_t {
             left: Ptr::<node_t>::null(),
             right: Ptr::<node_t>::null(),
             value: 0,
-        })
-    )));
-    object!(n1, (Option<Value<node_t>>), |n1| Some(Rc::new(
-        RefCell::new(node_t {
+        })))
+    ));
+    object!(n1, (Option<Value<node_t>>), |n1| (n1.clone()).write(Some(
+        Rc::new(RefCell::new(node_t {
             left: Ptr::<node_t>::null(),
             right: Ptr::<node_t>::null(),
             value: 1,
-        })
+        }))
     )));
-    object!(n2, (Option<Value<node_t>>), |n2| Some(Rc::new(
-        RefCell::new(node_t {
+    object!(n2, (Option<Value<node_t>>), |n2| (n2.clone()).write(Some(
+        Rc::new(RefCell::new(node_t {
             left: Ptr::<node_t>::null(),
             right: Ptr::<node_t>::null(),
             value: 2,
-        })
+        }))
     )));
-    object!(n3, (Option<Value<node_t>>), |n3| Some(Rc::new(
-        RefCell::new(node_t {
+    object!(n3, (Option<Value<node_t>>), |n3| (n3.clone()).write(Some(
+        Rc::new(RefCell::new(node_t {
             left: Ptr::<node_t>::null(),
             right: Ptr::<node_t>::null(),
             value: 3,
-        })
+        }))
     )));
-    object!(n4, (Option<Value<node_t>>), |n4| Some(Rc::new(
-        RefCell::new(node_t {
+    object!(n4, (Option<Value<node_t>>), |n4| (n4.clone()).write(Some(
+        Rc::new(RefCell::new(node_t {
             left: Ptr::<node_t>::null(),
             right: Ptr::<node_t>::null(),
             value: 4,
-        })
+        }))
     )));
     let mut ptr1: Ptr<node_t> = ({ (*tree.borrow()).as_pointer() });
     ptr1 = ({ insert_1((ptr1).clone(), ({ (*n1.borrow()).as_pointer() })) });

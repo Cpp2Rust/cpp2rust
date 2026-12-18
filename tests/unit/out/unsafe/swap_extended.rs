@@ -82,14 +82,14 @@ unsafe fn main_0() -> i32 {
         &mut (*(Box::leak(Box::new(9)) as *mut i32).offset((0) as isize)),
         &mut (*(Box::leak(Box::new(10)) as *mut i32).offset((0) as isize)),
     );
-    object!(j, (Option<Box<i32>>), |j| Some(Box::from_raw(
+    object!(j, (Option<Box<i32>>), |j| (j).write(Some(Box::from_raw(
         (Box::leak(Box::new(11)) as *mut i32)
-    )));
+    ))));
     let mut k: *mut i32 = j
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
     write!((*libcc2rs::cout_unsafe()), "{:}\n", (*k),);
-    object!(l, (Option<Box<i32>>), |l| Some(Box::new(11)));
+    object!(l, (Option<Box<i32>>), |l| (l).write(Some(Box::new(11))));
     let mut m: *mut i32 = l
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);

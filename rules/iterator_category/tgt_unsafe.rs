@@ -62,8 +62,8 @@ unsafe fn f7<T1: CppIterator<T2>, T2>(ret: *mut T1, a0: LvalueRef<T1>) {
     PostfixIncrement::postfix_increment(ret, a0)
 }
 
-unsafe fn f8<T1: CppInputIterator<T2>, T2>(a0: LvalueRef<Const<T1>>) -> *mut T2 {
-    Indirection::indirection(a0).as_ptr()
+unsafe fn f8<T1: CppInputIterator<T2>, T2>(ret: *mut *mut T2, a0: LvalueRef<Const<T1>>) {
+    ret.write(Indirection::indirection(a0).as_ptr())
 }
 
 unsafe fn f9<T1: CppInputIterator<T2>, T2>(
@@ -121,12 +121,11 @@ unsafe fn f17<T1: CppRandomAccessIterator<T2>, T2>(
 }
 
 unsafe fn f18<T1: CppRandomAccessIterator<T2>, T2>(
+    ret: *mut isize,
     a0: LvalueRef<Const<T1>>,
     a1: LvalueRef<Const<T1>>,
-) -> isize {
-    let mut __r: isize = 0;
-    Subtraction::subtraction(&raw mut __r, a0, a1);
-    __r
+) {
+    Subtraction::subtraction(ret, a0, a1)
 }
 
 unsafe fn f19<T1: CppRandomAccessIterator<T2>, T2>(a0: LvalueRef<Const<T1>>, a1: isize) -> *mut T2 {
@@ -178,8 +177,9 @@ unsafe fn f27<
     T2: CppInputIterator<T3>,
     T3,
 >(
+    ret: *mut bool,
     a0: LvalueRef<Const<T1>>,
     a1: LvalueRef<Const<T2>>,
-) -> bool {
-    Cpp17EqualityComparable::is_equal(a0, a1)
+) {
+    ret.write(Cpp17EqualityComparable::is_equal(a0, a1))
 }

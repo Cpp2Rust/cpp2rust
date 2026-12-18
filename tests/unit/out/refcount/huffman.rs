@@ -237,34 +237,34 @@ impl MinHeap {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, size).write(0_i32);
         field!(this, capacity).write(0_i32);
-        None;
+        (field_ptr!(this, arr)).write(None);
         field!(this, next).write(0_i32);
-        None;
+        (field_ptr!(this, alloc)).write(None);
     }
 }
 pub fn AllocMinHeap_1(__return: Ptr<Option<Value<MinHeap>>>, mut capacity: i32) {
-    object!(minHeap, (Option<Value<MinHeap>>), |minHeap| Some(Rc::new(
-        RefCell::new({
-            let __v: Value<MinHeap> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            {
-                (field_ptr!(__v.as_pointer(), size)).write(0);
-                (field_ptr!(__v.as_pointer(), capacity)).write(capacity);
-                Some(Rc::new(RefCell::new(
-                    (0..(capacity as usize))
-                        .map(|_| Ptr::<MinHeapNode>::null())
-                        .collect::<Box<[_]>>(),
-                )));
-                (field_ptr!(__v.as_pointer(), next)).write(0);
-                Some(Rc::new(RefCell::new(
-                    (0..10000_usize)
-                        .map(|_| <MinHeapNode>::default())
-                        .collect::<Box<[_]>>(),
-                )));
-            };
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        })
-    )));
-    (*minHeap.borrow_mut()).take();
+    object!(minHeap, (Option<Value<MinHeap>>), |minHeap| (minHeap
+        .clone())
+    .write(Some(Rc::new(RefCell::new({
+        let __v: Value<MinHeap> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        {
+            (field_ptr!(__v.as_pointer(), size)).write(0);
+            (field_ptr!(__v.as_pointer(), capacity)).write(capacity);
+            (field_ptr!(__v.as_pointer(), arr)).write(Some(Rc::new(RefCell::new(
+                (0..(capacity as usize))
+                    .map(|_| Ptr::<MinHeapNode>::null())
+                    .collect::<Box<[_]>>(),
+            ))));
+            (field_ptr!(__v.as_pointer(), next)).write(0);
+            (field_ptr!(__v.as_pointer(), alloc)).write(Some(Rc::new(RefCell::new(
+                (0..10000_usize)
+                    .map(|_| <MinHeapNode>::default())
+                    .collect::<Box<[_]>>(),
+            ))));
+        };
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    })))));
+    (__return.clone()).write((*minHeap.borrow_mut()).take());
     return;
 }
 pub fn Huffman_2(
@@ -305,7 +305,7 @@ pub fn Huffman_2(
             )
         });
     }
-    (*minHeap.borrow_mut()).take();
+    (__return.clone()).write((*minHeap.borrow_mut()).take());
     return;
 }
 pub fn CollectCode_3(
@@ -407,12 +407,16 @@ pub fn HuffmanCodes_5(
     }));
     let mut root: Ptr<MinHeapNode> =
         ({ MinHeap::ExtractMin(LvalueRef::bind(({ (*minHeap.borrow()).as_pointer() }))) });
-    object!(arr, (Option<Value<Box<[i32]>>>), |arr| Some(Rc::new(
-        RefCell::new((0..100_usize).map(|_| 0_i32).collect::<Box<[_]>>(),)
-    )));
-    object!(out, (Option<Value<Box<[i32]>>>), |out| Some(Rc::new(
-        RefCell::new((0..100_usize).map(|_| 0_i32).collect::<Box<[_]>>(),)
-    )));
+    object!(arr, (Option<Value<Box<[i32]>>>), |arr| (arr.clone()).write(
+        Some(Rc::new(RefCell::new(
+            (0..100_usize).map(|_| 0_i32).collect::<Box<[_]>>(),
+        )))
+    ));
+    object!(out, (Option<Value<Box<[i32]>>>), |out| (out.clone()).write(
+        Some(Rc::new(RefCell::new(
+            (0..100_usize).map(|_| 0_i32).collect::<Box<[_]>>(),
+        )))
+    ));
     let mut top: i32 = 0;
     let next: Value<i32> = Rc::new(RefCell::new(0));
     ({
@@ -424,7 +428,7 @@ pub fn HuffmanCodes_5(
             next.as_pointer(),
         )
     });
-    (*out.borrow_mut()).take();
+    (__return.clone()).write((*out.borrow_mut()).take());
     return;
 }
 pub fn main() {
@@ -442,12 +446,14 @@ fn main_0() -> i32 {
         ('f' as i8),
     ];
     let mut arr2: [i32; 6] = [5, 9, 12, 13, 16, 45];
-    object!(data, (Option<Value<Box<[i8]>>>), |data| Some(Rc::new(
-        RefCell::new((0..(size as usize)).map(|_| 0_i8).collect::<Box<[_]>>(),)
-    )));
-    object!(freq, (Option<Value<Box<[i32]>>>), |freq| Some(Rc::new(
-        RefCell::new((0..(size as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),)
-    )));
+    object!(data, (Option<Value<Box<[i8]>>>), |data| (data.clone())
+        .write(Some(Rc::new(RefCell::new(
+            (0..(size as usize)).map(|_| 0_i8).collect::<Box<[_]>>(),
+        )))));
+    object!(freq, (Option<Value<Box<[i32]>>>), |freq| (freq.clone())
+        .write(Some(Rc::new(RefCell::new(
+            (0..(size as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
+        )))));
     {
         let mut i: i32 = 0;
         'loop_: while (i < size) {

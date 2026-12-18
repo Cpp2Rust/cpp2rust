@@ -28,7 +28,7 @@ impl SafePointer {
             });
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        None;
+        (field_ptr!(this, ptr)).write(None);
     }
 }
 #[derive(TypeTraits)]
@@ -53,12 +53,10 @@ impl Pair {
     }
 }
 pub fn DoStuffWithSafePointer_0(safe_ptr: Ptr<Option<Value<SafePointer>>>) {
-    object!(x1, (Option<Value<i32>>), |x1| Some(Rc::new(RefCell::new(
-        0
-    ))));
-    object!(x2, (Option<Value<i32>>), |x2| Some(Rc::new(RefCell::new(
-        0
-    ))));
+    object!(x1, (Option<Value<i32>>), |x1| (x1.clone())
+        .write(Some(Rc::new(RefCell::new(0)))));
+    object!(x2, (Option<Value<i32>>), |x2| (x2.clone())
+        .write(Some(Rc::new(RefCell::new(0)))));
     ({ (*x2.borrow()).as_pointer() }).write(1);
     {
         (*x1.borrow_mut()) = (*x2.borrow_mut()).take();
@@ -86,12 +84,10 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: Ptr<Option<Value<SafePointer>>>) {
             ({ (*safe_ptr.upgrade().deref()).as_pointer() }),
         ))
     });
-    object!(x3, (Option<Value<i32>>), |x3| Some(Rc::new(RefCell::new(
-        10
-    ))));
-    object!(x4, (Option<Value<i32>>), |x4| Some(Rc::new(RefCell::new(
-        20
-    ))));
+    object!(x3, (Option<Value<i32>>), |x3| (x3.clone())
+        .write(Some(Rc::new(RefCell::new(10)))));
+    object!(x4, (Option<Value<i32>>), |x4| (x4.clone())
+        .write(Some(Rc::new(RefCell::new(20)))));
     ({ (*x3.borrow()).as_pointer() }).write(
         ((({ (*x3.borrow()).as_pointer() }).read()) + (({ (*x4.borrow()).as_pointer() }).read())),
     );
@@ -102,12 +98,12 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: Ptr<Option<Value<SafePointer>>>) {
     {
         raw_ptr2.with_mut(|__v| *__v = *__v + 1)
     };
-    object!(pair, (Option<Value<Pair>>), |pair| Some(Rc::new(
-        RefCell::new(Pair {
+    object!(pair, (Option<Value<Pair>>), |pair| (pair.clone()).write(
+        Some(Rc::new(RefCell::new(Pair {
             x: (raw_ptr2.read()),
             y: 5,
-        })
-    )));
+        })))
+    ));
     ({ Pair::inc(LvalueRef::bind(({ (*pair.borrow()).as_pointer() })), 10) });
     ({ (*safe_ptr.upgrade().deref()).as_pointer() })
         .with(|__s| (__s).ptr.clone())
@@ -125,10 +121,11 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: Ptr<Option<Value<SafePointer>>>) {
 }
 pub fn Consume_1(safe_ptr: ParameterObject<Option<Value<SafePointer>>>) -> i32 {
     let safe_ptr = safe_ptr.as_pointer();
-    object!(x, (Option<Value<SafePointer>>), |x| safe_ptr
-        .with_mut(|__v: &mut Option<Value<SafePointer>>| __v.take()));
-    object!(p, (Option<Value<Pair>>), |p| Ptr::alloc(<Pair>::default())
-        .to_owned_opt());
+    object!(x, (Option<Value<SafePointer>>), |x| (x.clone()).write(
+        safe_ptr.with_mut(|__v: &mut Option<Value<SafePointer>>| __v.take())
+    ));
+    object!(p, (Option<Value<Pair>>), |p| (p.clone())
+        .write(Ptr::alloc(<Pair>::default()).to_owned_opt()));
     return ((({ (*x.borrow()).as_pointer() })
         .with(|__s| (__s).ptr.clone())
         .as_pointer()
@@ -136,11 +133,11 @@ pub fn Consume_1(safe_ptr: ParameterObject<Option<Value<SafePointer>>>) -> i32 {
         + ({ (*p.borrow()).as_pointer() }).with(|__s| __s.x));
 }
 pub fn RndStuff_2() {
-    object!(x1, (Option<Value<Box<[i32]>>>), |x1| None);
-    object!(x2, (Option<Value<Box<[i32]>>>), |x2| Ptr::alloc_array(
-        (0..100_usize).map(|_| 0_i32).collect::<Box<[i32]>>()
-    )
-    .to_owned_opt());
+    object!(x1, (Option<Value<Box<[i32]>>>), |x1| (x1.clone())
+        .write(None));
+    object!(x2, (Option<Value<Box<[i32]>>>), |x2| (x2.clone()).write(
+        Ptr::alloc_array((0..100_usize).map(|_| 0_i32).collect::<Box<[i32]>>()).to_owned_opt()
+    ));
     {
         let mut i: i32 = 0;
         'loop_: while (i < 100) {
@@ -172,13 +169,13 @@ pub fn RndStuff_2() {
             i.prefix_inc();
         }
     }
-    object!(x3, (Option<Value<Box<[Pair]>>>), |x3| Some(Rc::new(
-        RefCell::new(
+    object!(x3, (Option<Value<Box<[Pair]>>>), |x3| (x3.clone()).write(
+        Some(Rc::new(RefCell::new(
             (0..10_usize)
                 .map(|_| <Pair>::default())
                 .collect::<Box<[_]>>(),
-        )
-    )));
+        )))
+    ));
     {
         let mut i: i32 = 0;
         'loop_: while (i < 10) {
@@ -249,9 +246,11 @@ pub fn RndStuff_2() {
     }
 }
 pub fn unique_ptr_that_wraps_container_3() {
-    object!(v, (Option<Value<Box<[Vec<i8>]>>>), |v| Some(Rc::new(
-        RefCell::new((0..2_usize).map(|_| vec![0]).collect::<Box<[_]>>(),)
-    )));
+    object!(v, (Option<Value<Box<[Vec<i8>]>>>), |v| (v.clone()).write(
+        Some(Rc::new(RefCell::new(
+            (0..2_usize).map(|_| vec![0]).collect::<Box<[_]>>(),
+        )))
+    ));
     assert!(
         ({
             (((*({ (*v.borrow()).decay().offset(0_usize) })
@@ -278,27 +277,32 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(x, (Option<Value<i32>>), |x| Some(Rc::new(RefCell::new(0))));
-    object!(safe_ptr, (Option<Value<SafePointer>>), |safe_ptr| Some(
-        Rc::new(RefCell::new({
+    object!(x, (Option<Value<i32>>), |x| (x.clone())
+        .write(Some(Rc::new(RefCell::new(0)))));
+    object!(safe_ptr, (Option<Value<SafePointer>>), |safe_ptr| {
+        (safe_ptr.clone()).write(Some(Rc::new(RefCell::new({
             let __v: Value<SafePointer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             {
-                (*x.borrow_mut()).take();
+                (field_ptr!(__v.as_pointer(), ptr)).write((*x.borrow_mut()).take());
             };
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }))
-    ));
+        }))))
+    });
     ({ DoStuffWithSafePointer_0(safe_ptr.as_pointer()) });
     {
         temporary!(__tmp_1: Value<Option<Value<SafePointer>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
-                temporary!(__tmp_1, (*safe_ptr.borrow_mut()).take());
+                temporary!(
+                    __tmp_1,
+                    (__tmp_1.as_pointer()).write((*safe_ptr.borrow_mut()).take())
+                );
                 Consume_1(ParameterObject::bind(__tmp_1.as_pointer()))
             }) == 60)
         )
     };
-    object!(p, (Option<Value<i32>>), |p| Ptr::alloc(1).to_owned_opt());
+    object!(p, (Option<Value<i32>>), |p| (p.clone())
+        .write(Ptr::alloc(1).to_owned_opt()));
     p.as_pointer().write(Ptr::alloc(2).to_owned_opt());
     assert!(((({ (*p.borrow()).as_pointer() }).read()) == 2));
     p.as_pointer().write(None);

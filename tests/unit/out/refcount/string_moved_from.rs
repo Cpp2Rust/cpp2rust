@@ -7,12 +7,15 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn print_moved_from_0(mut label: Ptr<i8>, from: Ptr<Vec<i8>>, to: Ptr<Vec<i8>>) {
-    object!(sub, (Vec<i8>), |sub| from.with(|__s: &Vec<i8>| {
-        let mut __tmp1 =
-            __s[0_usize..::std::cmp::min(0_usize + 0_usize, __s.len().saturating_sub(1))].to_vec();
-        __tmp1.push(0);
-        __tmp1
-    }));
+    object!(sub, (Vec<i8>), |sub| (sub.clone()).write(from.with(
+        |__s: &Vec<i8>| {
+            let mut __tmp1 = __s
+                [0_usize..::std::cmp::min(0_usize + 0_usize, __s.len().saturating_sub(1))]
+                .to_vec();
+            __tmp1.push(0);
+            __tmp1
+        }
+    )));
     printf!(
         b"%s: %zu %zu %d %zu %d [%s]\n",
         (label).clone(),
@@ -28,7 +31,7 @@ pub fn return_local_1(__return: Ptr<Vec<i8>>) {
     object!(word, (Vec<i8>), |word| {
         let mut __bytes = Ptr::<i8>::from_string_literal(b"returned local").to_c_bytes();
         __bytes.push(0);
-        __bytes
+        (word.clone()).write(__bytes)
     });
     (__return.clone()).write((word.as_pointer()).with_mut(|__v| std::mem::replace(__v, vec![0])));
     return;
@@ -63,7 +66,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(empty, (Vec<i8>), |empty| vec![0]);
+    object!(empty, (Vec<i8>), |empty| (empty.clone()).write(vec![0]));
     object!(from_empty, (Vec<i8>), |from_empty| (from_empty.clone())
         .write(
             empty
@@ -80,7 +83,7 @@ fn main_0() -> i32 {
     object!(word, (Vec<i8>), |word| {
         let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
         __bytes.push(0);
-        __bytes
+        (word.clone()).write(__bytes)
     });
     object!(from_word, (Vec<i8>), |from_word| (from_word.clone()).write(
         word.as_pointer()
@@ -97,12 +100,12 @@ fn main_0() -> i32 {
         let mut __bytes =
             Ptr::<i8>::from_string_literal(b"a string that does not fit in place").to_c_bytes();
         __bytes.push(0);
-        __bytes
+        (long_word.clone()).write(__bytes)
     });
     object!(assigned, (Vec<i8>), |assigned| {
         let mut __bytes = Ptr::<i8>::from_string_literal(b"x").to_c_bytes();
         __bytes.push(0);
-        __bytes
+        (assigned.clone()).write(__bytes)
     });
     {
         (*assigned.borrow_mut()) = ({ std::mem::replace(&mut (*long_word.borrow_mut()), vec![0]) });
@@ -117,9 +120,11 @@ fn main_0() -> i32 {
     object!(short_word, (Vec<i8>), |short_word| {
         let mut __bytes = Ptr::<i8>::from_string_literal(b"ab").to_c_bytes();
         __bytes.push(0);
-        __bytes
+        (short_word.clone()).write(__bytes)
     });
-    object!(assigned_short, (Vec<i8>), |assigned_short| vec![0]);
+    object!(assigned_short, (Vec<i8>), |assigned_short| (assigned_short
+        .clone())
+    .write(vec![0]));
     {
         (*assigned_short.borrow_mut()) =
             ({ std::mem::replace(&mut (*short_word.borrow_mut()), vec![0]) });
@@ -152,7 +157,7 @@ fn main_0() -> i32 {
                 let mut __bytes =
                     Ptr::<i8>::from_string_literal(b"returned parameter").to_c_bytes();
                 __bytes.push(0);
-                __bytes
+                (__tmp_0.as_pointer()).write(__bytes)
             });
             return_parameter_2(
                 parameter.clone(),
@@ -164,7 +169,7 @@ fn main_0() -> i32 {
     object!(source, (Vec<i8>), |source| {
         let mut __bytes = Ptr::<i8>::from_string_literal(b"returned reference").to_c_bytes();
         __bytes.push(0);
-        __bytes
+        (source.clone()).write(__bytes)
     });
     object!(reference, (Vec<i8>), |reference| ({
         return_reference_3(reference.clone(), source.as_pointer())

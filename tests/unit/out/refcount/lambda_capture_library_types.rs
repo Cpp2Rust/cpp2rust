@@ -55,7 +55,7 @@ fn main_0() -> i32 {
             let u: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
                 let __v: Value<Option<Value<i32>>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Some(Rc::new(RefCell::new(5)));
+                (__v.as_pointer()).write(Some(Rc::new(RefCell::new(5))));
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
         },

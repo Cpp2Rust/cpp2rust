@@ -7,7 +7,8 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_0() {
-    object!(m, (Map<i32, (Value<i32>, Value<Vec<i8>>)>), |m| Map::new());
+    object!(m, (Map<i32, (Value<i32>, Value<Vec<i8>>)>), |m| (m.clone())
+        .write(Map::new()));
     let key: Value<i32> = Rc::new(RefCell::new(1));
     assert!(
         ({
@@ -29,14 +30,15 @@ pub fn test_0() {
         ({
             ({
                 let __v: Value<usize> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (*m.borrow()).len();
+                (__v.as_pointer()).write((*m.borrow()).len());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             } == 1_usize)
         })
     );
 }
 pub fn test_1() {
-    object!(m, (Map<i32, (Value<i32>, Value<Vec<i8>>)>), |m| Map::new());
+    object!(m, (Map<i32, (Value<i32>, Value<Vec<i8>>)>), |m| (m.clone())
+        .write(Map::new()));
     assert!(
         (((*match ((Rc::new(RefCell::new(1))).as_pointer(),) {
             (__tmp_0,) => {
@@ -66,7 +68,7 @@ pub fn test_1() {
         ({
             ({
                 let __v: Value<usize> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                (*m.borrow()).len();
+                (__v.as_pointer()).write((*m.borrow()).len());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             } == 1_usize)
         })

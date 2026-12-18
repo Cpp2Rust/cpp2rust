@@ -19,9 +19,12 @@ fn main_0() -> i32 {
         let mut __v = Vec::new();
         name.with_c_str(|__s| __v.extend_from_slice(__s));
         __v.push(0);
-        __v
+        (p.clone()).write(__v)
     });
-    object!(s, (Vec<i8>), |s| (*p.borrow()));
+    object!(s, (Vec<i8>), |s| CopyConstructible::copy_constructor(
+        (s.clone()),
+        (p.as_pointer()).bind_lvalue_const()
+    ));
     assert!(({ (((*s.borrow()).len() - 1) == 12_usize) }));
     assert!(
         ({

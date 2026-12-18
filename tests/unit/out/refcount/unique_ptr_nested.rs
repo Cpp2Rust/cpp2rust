@@ -30,7 +30,7 @@ pub struct Outer {
 }
 impl Outer {
     pub fn constructor_1(this: Ptr<Self>) {
-        None;
+        (field_ptr!(this, inner)).write(None);
     }
 }
 pub fn main() {
@@ -38,15 +38,16 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(o, (Option<Value<Outer>>), |o| Some(Rc::new(RefCell::new(
-        {
+    object!(o, (Option<Value<Outer>>), |o| (o.clone()).write(Some(
+        Rc::new(RefCell::new({
             let __v: Value<Outer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             {
-                Some(Rc::new(RefCell::new(Inner { x: 10, y: 20 })));
+                (field_ptr!(__v.as_pointer(), inner))
+                    .write(Some(Rc::new(RefCell::new(Inner { x: 10, y: 20 }))));
             };
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }
-    ))));
+        }))
+    )));
     {
         field!(
             ({ (*o.borrow()).as_pointer() })
@@ -64,10 +65,10 @@ fn main_0() -> i32 {
             .with(|__s| __s.inner.clone())
             .as_pointer()
             .with(|__s| __s.y));
-    object!(a, (Option<Value<i32>>), |a| Some(Rc::new(RefCell::new(
-        100
-    ))));
-    object!(b, (Option<Value<i32>>), |b| Some(Rc::new(RefCell::new(0))));
+    object!(a, (Option<Value<i32>>), |a| (a.clone())
+        .write(Some(Rc::new(RefCell::new(100)))));
+    object!(b, (Option<Value<i32>>), |b| (b.clone())
+        .write(Some(Rc::new(RefCell::new(0)))));
     ({ (*b.borrow()).as_pointer() }).write((({ (*a.borrow()).as_pointer() }).read()));
     assert!(((sum + (({ (*b.borrow()).as_pointer() }).read())) == 135));
     return 0;

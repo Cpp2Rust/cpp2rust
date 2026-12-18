@@ -209,7 +209,7 @@ impl Owner {
         DefaultConstructible::default_constructor((field_ptr!(this, data)));
         field!(this, n).write(0_i32);
         field!(this, arr).write((0..2).map(|_| 0_i32).collect::<Box<[i32]>>());
-        None;
+        (field_ptr!(this, p)).write(None);
     }
 }
 #[derive(TypeTraits)]
@@ -251,7 +251,7 @@ impl Holder {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
         field!(this, inner).write(Inner { x: v });
         Explicit::constructor_1(field_ptr!(this, e), v);
-        None;
+        (field_ptr!(this, p)).write(None);
     }
 }
 pub fn same_0(a: Ptr<Explicit>, b: Ptr<Explicit>) -> bool {

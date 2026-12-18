@@ -75,7 +75,7 @@ pub unsafe fn test_2() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (0)));
 }
 pub unsafe fn test_3() {
-    object!(src, (Map<i32, (i32, i32)>), |src| Map::new());
+    object!(src, (Map<i32, (i32, i32)>), |src| (src).write(Map::new()));
     {
         let mut k: i32 = 1;
         'loop_: while ((k) <= (5)) {

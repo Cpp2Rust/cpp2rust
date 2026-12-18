@@ -13,7 +13,7 @@ pub fn fn_0(__return: Ptr<Vec<i8>>, v: ParameterObject<Vec<i8>>) {
         r.pop();
         Ptr::<i8>::from_string_literal(b" str").with_c_str(|__s| r.extend_from_slice(__s));
         r.push(0);
-        r
+        (__return.clone()).write(r)
     };
     return;
 }
@@ -70,7 +70,7 @@ fn main_0() -> i32 {
     object!(s, (Vec<i8>), |s| {
         let mut __bytes = Ptr::<i8>::from_string_literal(b"a string").to_c_bytes();
         __bytes.push(0);
-        __bytes
+        (s.clone()).write(__bytes)
     });
     printf!(b"%s\n", s.decay());
     {
@@ -84,7 +84,7 @@ fn main_0() -> i32 {
                     temporary!(__tmp_2, {
                         let mut __bytes = Ptr::<i8>::from_string_literal(b"foo").to_c_bytes();
                         __bytes.push(0);
-                        __bytes
+                        (__tmp_2.as_pointer()).write(__bytes)
                     });
                     fn_0(
                         __tmp_1.as_pointer(),

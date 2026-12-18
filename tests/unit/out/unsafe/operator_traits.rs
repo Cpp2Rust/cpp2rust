@@ -254,36 +254,42 @@ unsafe fn main_0() -> i32 {
         assert!(
             (((*{
                 let mut __v: *mut Eq = ZeroInitialization::zero_init();
-                Indirection::indirection(
-                    (temporary!(__tmp_2, {
-                        let __it = (temporary!(
-                            __tmp_3,
-                            (&raw mut __tmp_3).write(CxxVector::begin((&mut eqs).bind_lvalue()))
-                        ))
-                        .bind_parameter_object()
-                        .as_ptr();
-                        let __last = (temporary!(
-                            __tmp_4,
-                            (&raw mut __tmp_4).write(CxxVector::end((&mut eqs).bind_lvalue()))
-                        ))
-                        .bind_parameter_object()
-                        .as_ptr();
-                        while NotEqualComparable::is_not_equal(
-                            __it.bind_lvalue_const(),
-                            __last.bind_lvalue_const(),
-                        ) && !Cpp17EqualityComparable::is_equal(
-                            Indirection::indirection(__it.bind_lvalue_const())
-                                .as_ptr()
-                                .bind_lvalue_const(),
-                            (&two).bind_lvalue_const(),
-                        ) {
-                            PrefixIncrement::prefix_increment(__it.bind_lvalue());
-                        }
-                        MoveConstructible::move_constructor((&raw mut __tmp_2), __it.bind_rvalue());
-                    }))
-                    .bind_lvalue_const(),
-                )
-                .as_ptr();
+                (&raw mut __v).write(
+                    Indirection::indirection(
+                        (temporary!(__tmp_2, {
+                            let __it = (temporary!(
+                                __tmp_3,
+                                (&raw mut __tmp_3)
+                                    .write(CxxVector::begin((&mut eqs).bind_lvalue()))
+                            ))
+                            .bind_parameter_object()
+                            .as_ptr();
+                            let __last = (temporary!(
+                                __tmp_4,
+                                (&raw mut __tmp_4).write(CxxVector::end((&mut eqs).bind_lvalue()))
+                            ))
+                            .bind_parameter_object()
+                            .as_ptr();
+                            while NotEqualComparable::is_not_equal(
+                                __it.bind_lvalue_const(),
+                                __last.bind_lvalue_const(),
+                            ) && !Cpp17EqualityComparable::is_equal(
+                                Indirection::indirection(__it.bind_lvalue_const())
+                                    .as_ptr()
+                                    .bind_lvalue_const(),
+                                (&two).bind_lvalue_const(),
+                            ) {
+                                PrefixIncrement::prefix_increment(__it.bind_lvalue());
+                            }
+                            MoveConstructible::move_constructor(
+                                (&raw mut __tmp_2),
+                                __it.bind_rvalue(),
+                            );
+                        }))
+                        .bind_lvalue_const(),
+                    )
+                    .as_ptr(),
+                );
                 __v
             })
             .v) == (2))
@@ -399,39 +405,43 @@ unsafe fn main_0() -> i32 {
         assert!(
             (((*{
                 let mut __v: *mut Cmp = ZeroInitialization::zero_init();
-                Indirection::indirection(
-                    (temporary!(__tmp_11, {
-                        let __it = (temporary!(
-                            __tmp_12,
-                            (&raw mut __tmp_12).write(CxxVector::begin((&mut cmps).bind_lvalue()))
-                        ))
-                        .bind_parameter_object()
-                        .as_ptr();
-                        let __last = (temporary!(
-                            __tmp_13,
-                            (&raw mut __tmp_13).write(CxxVector::end((&mut cmps).bind_lvalue()))
-                        ))
-                        .bind_parameter_object()
-                        .as_ptr();
-                        while NotEqualComparable::is_not_equal(
-                            __it.bind_lvalue_const(),
-                            __last.bind_lvalue_const(),
-                        ) && !Cpp17EqualityComparable::is_equal(
-                            Indirection::indirection(__it.bind_lvalue_const())
-                                .as_ptr()
-                                .bind_lvalue_const(),
-                            (&three).bind_lvalue_const(),
-                        ) {
-                            PrefixIncrement::prefix_increment(__it.bind_lvalue());
-                        }
-                        MoveConstructible::move_constructor(
-                            (&raw mut __tmp_11),
-                            __it.bind_rvalue(),
-                        );
-                    }))
-                    .bind_lvalue_const(),
-                )
-                .as_ptr();
+                (&raw mut __v).write(
+                    Indirection::indirection(
+                        (temporary!(__tmp_11, {
+                            let __it = (temporary!(
+                                __tmp_12,
+                                (&raw mut __tmp_12)
+                                    .write(CxxVector::begin((&mut cmps).bind_lvalue()))
+                            ))
+                            .bind_parameter_object()
+                            .as_ptr();
+                            let __last = (temporary!(
+                                __tmp_13,
+                                (&raw mut __tmp_13)
+                                    .write(CxxVector::end((&mut cmps).bind_lvalue()))
+                            ))
+                            .bind_parameter_object()
+                            .as_ptr();
+                            while NotEqualComparable::is_not_equal(
+                                __it.bind_lvalue_const(),
+                                __last.bind_lvalue_const(),
+                            ) && !Cpp17EqualityComparable::is_equal(
+                                Indirection::indirection(__it.bind_lvalue_const())
+                                    .as_ptr()
+                                    .bind_lvalue_const(),
+                                (&three).bind_lvalue_const(),
+                            ) {
+                                PrefixIncrement::prefix_increment(__it.bind_lvalue());
+                            }
+                            MoveConstructible::move_constructor(
+                                (&raw mut __tmp_11),
+                                __it.bind_rvalue(),
+                            );
+                        }))
+                        .bind_lvalue_const(),
+                    )
+                    .as_ptr(),
+                );
                 __v
             })
             .v) == (3))
@@ -504,45 +514,49 @@ unsafe fn main_0() -> i32 {
         assert!(
             (((*{
                 let mut __v: *mut Free = ZeroInitialization::zero_init();
-                Indirection::indirection(
-                    (temporary!(__tmp_16, {
-                        let __it = (temporary!(
-                            __tmp_17,
-                            (&raw mut __tmp_17).write(CxxVector::begin((&mut frees).bind_lvalue()))
-                        ))
-                        .bind_parameter_object()
-                        .as_ptr();
-                        let __last = (temporary!(
-                            __tmp_18,
-                            (&raw mut __tmp_18).write(CxxVector::end((&mut frees).bind_lvalue()))
-                        ))
-                        .bind_parameter_object()
-                        .as_ptr();
-                        while NotEqualComparable::is_not_equal(
-                            __it.bind_lvalue_const(),
-                            __last.bind_lvalue_const(),
-                        ) && !Cpp17EqualityComparable::is_equal(
-                            Indirection::indirection(__it.bind_lvalue_const())
-                                .as_ptr()
-                                .bind_lvalue_const(),
-                            (&ftwo).bind_lvalue_const(),
-                        ) {
-                            PrefixIncrement::prefix_increment(__it.bind_lvalue());
-                        }
-                        MoveConstructible::move_constructor(
-                            (&raw mut __tmp_16),
-                            __it.bind_rvalue(),
-                        );
-                    }))
-                    .bind_lvalue_const(),
-                )
-                .as_ptr();
+                (&raw mut __v).write(
+                    Indirection::indirection(
+                        (temporary!(__tmp_16, {
+                            let __it = (temporary!(
+                                __tmp_17,
+                                (&raw mut __tmp_17)
+                                    .write(CxxVector::begin((&mut frees).bind_lvalue()))
+                            ))
+                            .bind_parameter_object()
+                            .as_ptr();
+                            let __last = (temporary!(
+                                __tmp_18,
+                                (&raw mut __tmp_18)
+                                    .write(CxxVector::end((&mut frees).bind_lvalue()))
+                            ))
+                            .bind_parameter_object()
+                            .as_ptr();
+                            while NotEqualComparable::is_not_equal(
+                                __it.bind_lvalue_const(),
+                                __last.bind_lvalue_const(),
+                            ) && !Cpp17EqualityComparable::is_equal(
+                                Indirection::indirection(__it.bind_lvalue_const())
+                                    .as_ptr()
+                                    .bind_lvalue_const(),
+                                (&ftwo).bind_lvalue_const(),
+                            ) {
+                                PrefixIncrement::prefix_increment(__it.bind_lvalue());
+                            }
+                            MoveConstructible::move_constructor(
+                                (&raw mut __tmp_16),
+                                __it.bind_rvalue(),
+                            );
+                        }))
+                        .bind_lvalue_const(),
+                    )
+                    .as_ptr(),
+                );
                 __v
             })
             .v) == (2))
         )
     };
-    object!(m, (Map<Lt, (Lt, i32)>), |m| Map::new());
+    object!(m, (Map<Lt, (Lt, i32)>), |m| (m).write(Map::new()));
     (*m.subscript_move((&mut (Lt { v: 2 })), || 0_i32)) = 20;
     (*m.subscript_move((&mut (Lt { v: 1 })), || 0_i32)) = 10;
     {
@@ -550,11 +564,13 @@ unsafe fn main_0() -> i32 {
         assert!(
             (((*{
                 let mut __v: *mut (Lt, i32) = ZeroInitialization::zero_init();
-                Indirection::indirection(
-                    (temporary!(__tmp_19, (&raw mut __tmp_19).write(m.begin())))
-                        .bind_lvalue_const(),
-                )
-                .as_ptr();
+                (&raw mut __v).write(
+                    Indirection::indirection(
+                        (temporary!(__tmp_19, (&raw mut __tmp_19).write(m.begin())))
+                            .bind_lvalue_const(),
+                    )
+                    .as_ptr(),
+                );
                 __v
             })
             .1) == (10))

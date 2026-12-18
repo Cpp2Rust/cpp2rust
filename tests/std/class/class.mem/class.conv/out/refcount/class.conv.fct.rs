@@ -114,7 +114,7 @@ pub fn test_1() {
                 Value<p2_implicit_conversion_function_Ratio>
             )
         ),
-        |source| (
+        |source| (source.clone()).write((
             Rc::new(RefCell::new(
                 (p2_implicit_conversion_function_Ratio {
                     numerator: 8,
@@ -127,7 +127,7 @@ pub fn test_1() {
                     denominator: 3,
                 })
             ))
-        )
+        ))
     );
     object!(converted, ((Value<i32>, Value<i64>)), |converted| {
         {

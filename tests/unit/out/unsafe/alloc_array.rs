@@ -8,9 +8,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn All_0(arr: *mut Option<Box<[i32]>>, mut N: i32, mut element: i32) {
-    object!(all, (Option<Box<[i32]>>), |all| Some(
+    object!(all, (Option<Box<[i32]>>), |all| (all).write(Some(
         (0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
-    ));
+    )));
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
@@ -47,15 +47,15 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let N: i32 = 10;
-    object!(arr, (Option<Box<[i32]>>), |arr| Some(
+    object!(arr, (Option<Box<[i32]>>), |arr| (arr).write(Some(
         (0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
-    ));
+    )));
     All_0(&mut arr, N, 1);
     {
         temporary!(__tmp_0: Option<Box<[i32]>> = ZeroInitialization::zero_init());
         assert!(
             (({
-                temporary!(__tmp_0, arr.take());
+                temporary!(__tmp_0, (&raw mut __tmp_0).write(arr.take()));
                 Consume_1(ParameterObject::bind(&mut __tmp_0), N)
             }) == (10))
         )

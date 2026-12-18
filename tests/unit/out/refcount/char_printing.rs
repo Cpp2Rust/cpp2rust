@@ -14,7 +14,7 @@ pub fn make_1(__return: Ptr<Vec<i8>>, mut s: Ptr<i8>) {
     {
         let mut __bytes = s.to_c_bytes();
         __bytes.push(0);
-        __bytes
+        (__return.clone()).write(__bytes)
     };
     return;
 }
@@ -36,7 +36,7 @@ fn main_0() -> i32 {
     object!(str, (Vec<i8>), |str| {
         let mut __bytes = Ptr::<i8>::from_string_literal(b"foo.").to_c_bytes();
         __bytes.push(0);
-        __bytes
+        (str.clone()).write(__bytes)
     });
     write!(libcc2rs::cout(), "{:} a", i,);
     libcc2rs::cout().write_all(

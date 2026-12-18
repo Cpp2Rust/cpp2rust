@@ -14,7 +14,7 @@ fn main_0() -> i32 {
     object!(x, (Vec<i8>), |x| {
         let mut __bytes = Ptr::<i8>::from_string_literal(b"hello").to_c_bytes();
         __bytes.push(0);
-        __bytes
+        (x.clone()).write(__bytes)
     });
     {
         object!(__begin1, (RandomAccessIterator<i8>), |__begin1| (__begin1

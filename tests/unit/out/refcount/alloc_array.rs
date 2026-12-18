@@ -7,9 +7,11 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn All_0(arr: Ptr<Option<Value<Box<[i32]>>>>, mut N: i32, mut element: i32) {
-    object!(all, (Option<Value<Box<[i32]>>>), |all| Some(Rc::new(
-        RefCell::new((0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),)
-    )));
+    object!(all, (Option<Value<Box<[i32]>>>), |all| (all.clone()).write(
+        Some(Rc::new(RefCell::new(
+            (0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
+        )))
+    ));
     {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
@@ -38,15 +40,20 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut N: i32 = 10;
-    object!(arr, (Option<Value<Box<[i32]>>>), |arr| Some(Rc::new(
-        RefCell::new((0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),)
-    )));
+    object!(arr, (Option<Value<Box<[i32]>>>), |arr| (arr.clone()).write(
+        Some(Rc::new(RefCell::new(
+            (0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
+        )))
+    ));
     ({ All_0(arr.as_pointer(), N, 1) });
     {
         temporary!(__tmp_0: Value<Option<Value<Box<[i32]>>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
-                temporary!(__tmp_0, (*arr.borrow_mut()).take());
+                temporary!(
+                    __tmp_0,
+                    (__tmp_0.as_pointer()).write((*arr.borrow_mut()).take())
+                );
                 Consume_1(ParameterObject::bind(__tmp_0.as_pointer()), N)
             }) == 10)
         )

@@ -103,41 +103,35 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                     ))
                 };
                 {
-                    temporary!(__tmp_4: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_3: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     let __rhs = (({
                         let __v: Value<isize> =
                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        match (temporary!(
-                            __tmp_4,
-                            (__tmp_4.as_pointer())
-                                .write(CxxVector::begin((items.as_pointer()).bind_lvalue()))
-                        ),)
-                        {
-                            (__tmp_3,) => {
-                                let __r: Value<isize> = Rc::new(RefCell::new(0));
-                                Subtraction::subtraction(
-                                    __r.as_pointer(),
-                                    (it.as_pointer()).bind_lvalue_const(),
-                                    ((__tmp_3).clone()).bind_lvalue_const(),
-                                );
-                                __r.as_pointer().read()
-                            }
-                        };
+                        Subtraction::subtraction(
+                            (__v.as_pointer()),
+                            (it.as_pointer()).bind_lvalue_const(),
+                            (temporary!(
+                                __tmp_3,
+                                (__tmp_3.as_pointer())
+                                    .write(CxxVector::begin((items.as_pointer()).bind_lvalue()))
+                            ))
+                            .bind_lvalue_const(),
+                        );
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
                     }) as u32);
                     elem!(code, i).write(__rhs)
                 };
                 {
-                    temporary!(__tmp_5: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_4: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
                         let __v: Value<RandomAccessIterator<u32>> =
                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                         (__v.as_pointer()).write(CxxVector::erase(
                             (items.as_pointer()).bind_lvalue(),
                             (temporary!(
-                                __tmp_5,
+                                __tmp_4,
                                 CopyConstructible::copy_constructor(
-                                    (__tmp_5.as_pointer()),
+                                    (__tmp_4.as_pointer()),
                                     (it.as_pointer()).bind_lvalue_const()
                                 )
                             ))
@@ -156,12 +150,12 @@ pub fn sum_4(v: Ptr<CxxVector<i32>>) -> i32 {
         object!(it, (RandomAccessIterator<i32>), |it| (it.clone())
             .write(CxxVector::begin(((v).clone()).bind_lvalue())));
         'loop_: while {
-            temporary!(__tmp_6: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_5: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             NotEqualComparable::is_not_equal(
                 (it.as_pointer()).bind_lvalue_const(),
                 (temporary!(
-                    __tmp_6,
-                    (__tmp_6.as_pointer()).write(CxxVector::end(((v).clone()).bind_lvalue()))
+                    __tmp_5,
+                    (__tmp_5.as_pointer()).write(CxxVector::end(((v).clone()).bind_lvalue()))
                 ))
                 .bind_lvalue_const(),
             )

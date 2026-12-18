@@ -64,9 +64,11 @@ impl State {
                 .map(|_| (0..3).map(|_| 0_i32).collect::<Box<[i32]>>())
                 .collect::<Box<[Box<[i32]>]>>(),
         );
-        field!(this, arr).write(Box::<[i32]>::from(std::array::from_fn::<_, 3, _>(|_| {
-            0_i32
-        })));
+        {
+            (field_ptr!(this, arr))
+                .write((0..3).map(|_| ZeroInitialization::zero_init()).collect());
+            DefaultConstructible::default_constructor((field_ptr!(this, arr)))
+        };
         DefaultConstructible::default_constructor((field_ptr!(this, elems)));
         DefaultConstructible::default_constructor((field_ptr!(this, rows)));
     }

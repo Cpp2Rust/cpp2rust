@@ -20,7 +20,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __init: Vec<CxxVector<Vec<libc::c_char>>> = {
             let mut __v: Vec<CxxVector<Vec<libc::c_char>>> = ZeroInitialization::zero_init();
-            Vec::new();
+            (&raw mut __v).write(Vec::new());
             __v
         };
         let __elem = CxxVector::emplace_back(
@@ -35,7 +35,7 @@ unsafe fn main_0() -> i32 {
     {
         let mut __init: Vec<CxxVector<Vec<libc::c_char>>> = {
             let mut __v: Vec<CxxVector<Vec<libc::c_char>>> = ZeroInitialization::zero_init();
-            Vec::new();
+            (&raw mut __v).write(Vec::new());
             __v
         };
         let __elem = CxxVector::emplace_back(
@@ -56,11 +56,13 @@ unsafe fn main_0() -> i32 {
             (&mut row).bind_lvalue(),
             (temporary!(
                 __tmp_0,
-                std::slice::from_raw_parts(
-                    c"a".as_ptr(),
-                    (0..).take_while(|&i| *c"a".as_ptr().add(i) != 0).count() + 1
+                (&raw mut __tmp_0).write(
+                    std::slice::from_raw_parts(
+                        c"a".as_ptr(),
+                        (0..).take_while(|&i| *c"a".as_ptr().add(i) != 0).count() + 1
+                    )
+                    .to_vec(),
                 )
-                .to_vec()
             ))
             .bind_rvalue(),
         )
@@ -71,11 +73,13 @@ unsafe fn main_0() -> i32 {
             (&mut row).bind_lvalue(),
             (temporary!(
                 __tmp_1,
-                std::slice::from_raw_parts(
-                    c"bc".as_ptr(),
-                    (0..).take_while(|&i| *c"bc".as_ptr().add(i) != 0).count() + 1
+                (&raw mut __tmp_1).write(
+                    std::slice::from_raw_parts(
+                        c"bc".as_ptr(),
+                        (0..).take_while(|&i| *c"bc".as_ptr().add(i) != 0).count() + 1
+                    )
+                    .to_vec(),
                 )
-                .to_vec()
             ))
             .bind_rvalue(),
         )
@@ -87,11 +91,13 @@ unsafe fn main_0() -> i32 {
             (&mut row).bind_lvalue(),
             (temporary!(
                 __tmp_2,
-                std::slice::from_raw_parts(
-                    c"def".as_ptr(),
-                    (0..).take_while(|&i| *c"def".as_ptr().add(i) != 0).count() + 1
+                (&raw mut __tmp_2).write(
+                    std::slice::from_raw_parts(
+                        c"def".as_ptr(),
+                        (0..).take_while(|&i| *c"def".as_ptr().add(i) != 0).count() + 1
+                    )
+                    .to_vec(),
                 )
-                .to_vec()
             ))
             .bind_rvalue(),
         )
@@ -127,7 +133,7 @@ unsafe fn main_0() -> i32 {
                     (0..).position(|i| *c"x".as_ptr().add(i) == 0).unwrap(),
                 ));
                 __tmp2.push(0);
-                __tmp2
+                (&raw mut __tmp_4).write(__tmp2)
             }))
             .bind_rvalue(),
         )
@@ -192,11 +198,13 @@ unsafe fn main_0() -> i32 {
             ) as *mut Vec<libc::c_char>),
             (temporary!(
                 __tmp_8,
-                std::slice::from_raw_parts(
-                    c"z".as_ptr(),
-                    (0..).take_while(|&i| *c"z".as_ptr().add(i) != 0).count() + 1
+                (&raw mut __tmp_8).write(
+                    std::slice::from_raw_parts(
+                        c"z".as_ptr(),
+                        (0..).take_while(|&i| *c"z".as_ptr().add(i) != 0).count() + 1
+                    )
+                    .to_vec(),
                 )
-                .to_vec()
             ) as *mut Vec<libc::c_char>),
         ) {
             (__tmp_6, __tmp_7) => {
@@ -283,7 +291,7 @@ unsafe fn main_0() -> i32 {
         )) == (3_usize))
     );
     assert!(((CxxVector::size((&mut row).bind_lvalue_const())) == (3_usize)));
-    object!(d, (Vec<i32>), |d| Vec::new());
+    object!(d, (Vec<i32>), |d| (d).write(Vec::new()));
     let mut first: i32 = 1;
     let mut last: i32 = 2;
     d.push(first);

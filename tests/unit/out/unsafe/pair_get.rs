@@ -20,7 +20,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(p, ((f64, i32)), |p| (1.5_f64, 2));
+    object!(p, ((f64, i32)), |p| (p).write((1.5_f64, 2)));
     assert!(((*p.get_mut::<0>()) == (1.5_f64)));
     assert!(((*p.get_mut::<1>()) == (2)));
     assert!(((first_of_1(&p,)) == (1.5_f64)));

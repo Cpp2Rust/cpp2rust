@@ -19,7 +19,7 @@ pub struct Holder {
 }
 impl Holder {
     pub unsafe fn constructor_1(this: *mut Self) {
-        None;
+        (&raw mut (*this).val).write(None);
     }
 }
 pub unsafe fn read_val_0(mut h: *const Holder) -> i32 {
@@ -45,7 +45,7 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_0: Option<Box<i32>> = ZeroInitialization::zero_init());
         {
-            h.val = (*(temporary!(__tmp_0, Some(Box::new(10))))).take();
+            h.val = (*(temporary!(__tmp_0, (&raw mut __tmp_0).write(Some(Box::new(10)))))).take();
         }
     };
     write_val_1((&mut h as *mut Holder).cast_const(), 42);

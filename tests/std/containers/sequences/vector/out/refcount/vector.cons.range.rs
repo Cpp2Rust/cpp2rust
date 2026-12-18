@@ -80,7 +80,9 @@ pub fn test_2() {
     assert!((moves_1.with(|rc| *rc.borrow()) == 0));
 }
 pub fn test_3() {
-    object!(src, (Map<i32, (Value<i32>, Value<i32>)>), |src| Map::new());
+    object!(src, (Map<i32, (Value<i32>, Value<i32>)>), |src| (src
+        .clone())
+    .write(Map::new()));
     {
         let k: Value<i32> = Rc::new(RefCell::new(1));
         'loop_: while ((*k.borrow()) <= 5) {

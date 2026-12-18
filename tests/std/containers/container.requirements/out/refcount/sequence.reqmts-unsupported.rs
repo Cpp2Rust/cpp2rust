@@ -10,15 +10,15 @@ pub fn test_0() {
     object!(
         source,
         ((Value<Option<Value<i32>>>, Value<i32>)),
-        |source| (
+        |source| (source.clone()).write((
             Rc::new(RefCell::new({
                 let __v: Value<Option<Value<i32>>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Ptr::alloc(1).to_owned_opt();
+                (__v.as_pointer()).write(Ptr::alloc(1).to_owned_opt());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })),
             Rc::new(RefCell::new(2))
-        )
+        ))
     );
     object!(
         pairs,
@@ -69,15 +69,15 @@ pub fn test_1() {
     object!(
         source,
         ((Value<Option<Value<i32>>>, Value<i32>)),
-        |source| (
+        |source| (source.clone()).write((
             Rc::new(RefCell::new({
                 let __v: Value<Option<Value<i32>>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Ptr::alloc(1).to_owned_opt();
+                (__v.as_pointer()).write(Ptr::alloc(1).to_owned_opt());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             })),
             Rc::new(RefCell::new(2))
-        )
+        ))
     );
     object!(
         pairs,

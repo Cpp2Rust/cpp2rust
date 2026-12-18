@@ -14,22 +14,26 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(str, (Vec<libc::c_char>), |str| std::slice::from_raw_parts(
-        c"Hello, world!\n".as_ptr(),
-        (0..)
-            .take_while(|&i| *c"Hello, world!\n".as_ptr().add(i) != 0)
-            .count()
-            + 1
-    )
-    .to_vec());
+    object!(str, (Vec<libc::c_char>), |str| (str).write(
+        std::slice::from_raw_parts(
+            c"Hello, world!\n".as_ptr(),
+            (0..)
+                .take_while(|&i| *c"Hello, world!\n".as_ptr().add(i) != 0)
+                .count()
+                + 1
+        )
+        .to_vec(),
+    ));
     let file: [libc::c_char; 27] = std::mem::transmute(*b"test_stdcopy_ostream\xc3\xa9.txt\0");
     {
         object!(ofs, (::std::fs::File), |ofs| {
             use ::std::os::unix::ffi::OsStrExt;
-            ::std::fs::File::create(::std::ffi::OsStr::from_bytes(
-                ::std::ffi::CStr::from_ptr(file.as_ptr()).to_bytes(),
-            ))
-            .unwrap()
+            (ofs).write(
+                ::std::fs::File::create(::std::ffi::OsStr::from_bytes(
+                    ::std::ffi::CStr::from_ptr(file.as_ptr()).to_bytes(),
+                ))
+                .unwrap(),
+            )
         });
         {
             temporary!(__tmp_1: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
@@ -50,7 +54,7 @@ unsafe fn main_0() -> i32 {
                     {
                         {
                             let mut __v: *mut ::std::fs::File = ZeroInitialization::zero_init();
-                            &mut ofs;
+                            (&raw mut __v).write(&mut ofs);
                             __v
                         }
                     },
@@ -70,7 +74,7 @@ unsafe fn main_0() -> i32 {
                             PrefixIncrement::prefix_increment(__it.bind_lvalue());
                         }
                         __out.write_all(&__bytes);
-                        __tmp_4
+                        (&raw mut __v).write(__tmp_4)
                     }
                 };
             }

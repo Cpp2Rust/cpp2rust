@@ -7,7 +7,8 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn change_0(p: Ptr<Option<Value<i32>>>) {
-    object!(q, (Option<Value<i32>>), |q| Some(Rc::new(RefCell::new(7))));
+    object!(q, (Option<Value<i32>>), |q| (q.clone())
+        .write(Some(Rc::new(RefCell::new(7)))));
     p.with_mut(|__b0| {
         (*__b0) = (*q.borrow_mut()).take();
     });
@@ -17,7 +18,8 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(a, (Option<Value<i32>>), |a| Some(Rc::new(RefCell::new(5))));
+    object!(a, (Option<Value<i32>>), |a| (a.clone())
+        .write(Some(Rc::new(RefCell::new(5)))));
     ({ change_0(a.as_pointer()) });
     assert!(((({ (*a.borrow()).as_pointer() }).read()) == 7));
     return 0;

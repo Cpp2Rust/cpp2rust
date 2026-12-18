@@ -286,8 +286,8 @@ impl DisjointSet {
         }
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        None;
-        None;
+        (&raw mut (*this).rank).write(None);
+        (&raw mut (*this).parent).write(None);
         (&raw mut (*this).n).write(0_i32);
     }
 }
@@ -305,7 +305,7 @@ pub struct Graph {
 }
 impl Graph {
     pub unsafe fn constructor_1(this: *mut Self) {
-        None;
+        (&raw mut (*this).edges).write(None);
         (&raw mut (*this).V).write(0_i32);
         (&raw mut (*this).E).write(0_i32);
     }
@@ -317,16 +317,16 @@ pub unsafe fn MSTKruskal_2(graph: *mut Graph) -> f64 {
         quicksort_1(_arr, 0, _end)
     });
     object!(set, (DisjointSet), |set| {
-        Some(
+        (&raw mut (*set).rank).write(Some(
             (0..((*graph).V as usize))
                 .map(|_| 0_i32)
                 .collect::<Box<[_]>>(),
-        );
-        Some(
+        ));
+        (&raw mut (*set).parent).write(Some(
             (0..((*graph).V as usize))
                 .map(|_| 0_i32)
                 .collect::<Box<[_]>>(),
-        );
+        ));
         (&raw mut (*set).n).write((*graph).V);
     });
     DisjointSet::makeSet(LvalueRef::bind(&raw mut set));
@@ -375,11 +375,11 @@ unsafe fn main_0() -> i32 {
     let mut V: i32 = 4;
     let mut E: i32 = 5;
     object!(graph, (Graph), |graph| {
-        Some(
+        (&raw mut (*graph).edges).write(Some(
             (0..(E as usize))
                 .map(|_| <Edge>::default())
                 .collect::<Box<[_]>>(),
-        );
+        ));
         (&raw mut (*graph).V).write(V);
         (&raw mut (*graph).E).write(E);
     });

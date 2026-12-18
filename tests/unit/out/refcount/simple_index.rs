@@ -25,18 +25,19 @@ fn main_0() -> i32 {
         assert!(
             (*temporary!(
                 __tmp_0,
-                CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize)
+                (__tmp_0.as_pointer())
+                    .write(CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize))
             )
             .upgrade()
             .deref())
             .read()
         )
     };
-    object!(r, (Ptr<bool>), |r| CxxVector::element(
+    object!(r, (Ptr<bool>), |r| (r.clone()).write(CxxVector::element(
         (v.as_pointer()).bind_lvalue(),
         0_usize
-    ));
-    let mut copy: Ptr<bool> = ({ (*r.borrow()) }).clone();
+    )));
+    let mut copy: Ptr<bool> = ({ (*r.borrow()).bind_lvalue_const().as_pointer().read() });
     assert!(copy.read());
     return 0;
 }

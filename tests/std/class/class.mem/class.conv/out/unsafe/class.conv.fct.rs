@@ -91,7 +91,7 @@ pub unsafe fn test_1() {
             p2_implicit_conversion_function_Ratio,
             p2_implicit_conversion_function_Ratio
         )),
-        |source| (
+        |source| (source).write((
             (p2_implicit_conversion_function_Ratio {
                 numerator: 8,
                 denominator: 2,
@@ -100,7 +100,7 @@ pub unsafe fn test_1() {
                 numerator: 6,
                 denominator: 3,
             })
-        )
+        ))
     );
     object!(converted, ((i32, i64)), |converted| {
         {

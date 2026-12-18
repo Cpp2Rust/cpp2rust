@@ -3,6 +3,7 @@
 
 #include <cstddef>
 #include <initializer_list>
+#include <utility>
 
 template <typename T1> using t1 = std::initializer_list<T1>;
 
@@ -25,4 +26,14 @@ template <typename T1> const T1 *f3(const std::initializer_list<T1> &o) {
 
 template <typename T1> const T1 *f4(const std::initializer_list<T1> &o) {
   return o.end();
+}
+
+template <typename T1>
+std::initializer_list<T1> f5(const std::initializer_list<T1> &a0) {
+  return std::initializer_list<T1>(a0);
+}
+
+template <typename T1>
+std::initializer_list<T1> f6(std::initializer_list<T1> &&a0) {
+  return std::initializer_list<T1>(std::move(a0));
 }

@@ -91,7 +91,7 @@ unsafe fn main_0() -> i32 {
             .bind_lvalue_const(),
         )
     };
-    object!(m, (Map<i32, (i32, f64)>), |m| Map::new());
+    object!(m, (Map<i32, (i32, f64)>), |m| (m).write(Map::new()));
     (*m.subscript_move(&mut (1), || 0_f64)) = 1_f64;
     (*m.subscript_move(&mut (2), || 0_f64)) = 2_f64;
     (*m.subscript_move(&mut (3), || 0_f64)) = 3_f64;

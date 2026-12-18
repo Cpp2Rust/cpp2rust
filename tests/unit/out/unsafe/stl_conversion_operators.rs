@@ -25,9 +25,11 @@ unsafe fn main_0() -> i32 {
             .map(|&__b| __b as libc::c_char)
             .collect::<Vec<libc::c_char>>();
         __v.push(0);
-        __v
+        (p).write(__v)
     });
-    object!(s, (Vec<libc::c_char>), |s| p);
+    object!(s, (Vec<libc::c_char>), |s| {
+        CopyConstructible::copy_constructor((s), (&mut p).bind_lvalue_const())
+    });
     assert!(((s.len() - 1) == (12_usize)));
     assert!(
         s == {

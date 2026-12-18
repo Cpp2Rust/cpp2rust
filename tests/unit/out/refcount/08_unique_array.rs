@@ -11,8 +11,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(g, (Option<Value<Box<[i32]>>>), |g| Some(Rc::new(
-        RefCell::new((0..2_usize).map(|_| 0_i32).collect::<Box<[_]>>(),)
+    object!(g, (Option<Value<Box<[i32]>>>), |g| (g.clone()).write(Some(
+        Rc::new(RefCell::new(
+            (0..2_usize).map(|_| 0_i32).collect::<Box<[_]>>(),
+        ))
     )));
     ({ (*g.borrow()).decay().offset(0_usize) }).write(11);
     ({ (*g.borrow()).decay().offset(1_usize) }).write(12);

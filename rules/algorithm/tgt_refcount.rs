@@ -238,10 +238,11 @@ fn f12<
 }
 
 fn f13<T1: CppInputIterator<i8>>(
+    ret: Ptr<Ptr<::std::fs::File>>,
     a0: ParameterObject<T1>,
     a1: ParameterObject<T1>,
     a2: Ptr<::std::fs::File>,
-) -> Ptr<::std::fs::File> {
+) {
     let __it = a0;
     let __last = a1;
     let mut __bytes: Vec<u8> = Vec::new();
@@ -260,7 +261,7 @@ fn f13<T1: CppInputIterator<i8>>(
         let mut __out: &::std::fs::File = __out;
         __out.write_all(&__bytes)
     });
-    a2
+    ret.write(a2)
 }
 
 fn f14<T1: TriviallyCopyable + ByteRepr, T2>(a0: Ptr<T1>, a1: Ptr<T1>, a2: T2)

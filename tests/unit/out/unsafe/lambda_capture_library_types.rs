@@ -51,7 +51,7 @@ unsafe fn main_0() -> i32 {
         {
             let u: Option<Box<i32>> = {
                 let mut __v: Option<Box<i32>> = ZeroInitialization::zero_init();
-                Some(Box::new(5));
+                (&raw mut __v).write(Some(Box::new(5)));
                 __v
             };
         },

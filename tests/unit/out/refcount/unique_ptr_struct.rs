@@ -24,9 +24,8 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(p, (Option<Value<Point>>), |p| Some(Rc::new(RefCell::new(
-        Point { x: 3, y: 4 }
-    ))));
+    object!(p, (Option<Value<Point>>), |p| (p.clone())
+        .write(Some(Rc::new(RefCell::new(Point { x: 3, y: 4 })))));
     {
         field!(({ (*p.borrow()).as_pointer() }), x).with_mut(|__v| *__v = *__v + 10)
     };

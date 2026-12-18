@@ -107,13 +107,13 @@ pub unsafe fn test_4() {
     object!(strings, (CxxVector<Vec<libc::c_char>>), |strings| {
         DefaultConstructible::default_constructor((strings))
     });
-    object!(text, (Vec<libc::c_char>), |text| {
+    object!(text, (Vec<libc::c_char>), |text| (text).write(
         std::slice::from_raw_parts(
             c"text".as_ptr(),
-            (0..).take_while(|&i| *c"text".as_ptr().add(i) != 0).count() + 1,
+            (0..).take_while(|&i| *c"text".as_ptr().add(i) != 0).count() + 1
         )
-        .to_vec()
-    });
+        .to_vec(),
+    ));
     CxxVector::push_back_rvalue((&mut strings).bind_lvalue(), (&mut text).bind_rvalue());
     assert!(
         (*CxxVector::element((&mut strings).bind_lvalue(), 0_usize)) == {

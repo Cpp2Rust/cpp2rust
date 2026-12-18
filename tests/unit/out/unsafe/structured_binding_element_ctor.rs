@@ -89,7 +89,7 @@ unsafe fn main_0() -> i32 {
     object!(p, ((Elem, Elem)), |p| {
         temporary!(__tmp_0: Elem = ZeroInitialization::zero_init());
         temporary!(__tmp_1: Elem = ZeroInitialization::zero_init());
-        (
+        (p).write((
             {
                 let mut __v: Elem = ZeroInitialization::zero_init();
                 Elem::constructor_3(
@@ -112,7 +112,7 @@ unsafe fn main_0() -> i32 {
                 );
                 __v
             },
-        )
+        ))
     });
     before_copies = (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
     object!(__decomp_7, ((Elem, Elem)), |__decomp_7| {

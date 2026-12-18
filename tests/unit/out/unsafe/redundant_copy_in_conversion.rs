@@ -25,7 +25,7 @@ pub unsafe fn sink_0(it: ParameterObject<BidirectionalIterator<(i32, i32)>>) -> 
     } {
         (*{
             let mut __v: *mut (i32, i32) = ZeroInitialization::zero_init();
-            Indirection::indirection((it).bind_lvalue_const()).as_ptr();
+            (&raw mut __v).write(Indirection::indirection((it).bind_lvalue_const()).as_ptr());
             __v
         })
         .1
@@ -40,7 +40,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(m, (Map<i32, (i32, i32)>), |m| Map::new());
+    object!(m, (Map<i32, (i32, i32)>), |m| (m).write(Map::new()));
     (*m.subscript_move(&mut (0), || 0_i32)) = 1;
     object!(end, (BidirectionalIterator<(i32, i32)>), |end| (end)
         .write(m.end()));
@@ -116,10 +116,10 @@ unsafe fn main_0() -> i32 {
     );
     assert!({
         let mut __v: bool = ZeroInitialization::zero_init();
-        Cpp17EqualityComparable::is_equal(
+        (&raw mut __v).write(Cpp17EqualityComparable::is_equal(
             (&mut const_middle).bind_lvalue_const(),
             (&mut middle).bind_lvalue_const(),
-        );
+        ));
         __v
     });
     return 0;

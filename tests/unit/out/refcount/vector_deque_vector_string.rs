@@ -18,7 +18,7 @@ fn main_0() -> i32 {
         let __init: Value<Vec<CxxVector<Vec<i8>>>> = Rc::new(RefCell::new({
             let __v: Value<Vec<CxxVector<Vec<i8>>>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Vec::new();
+            (__v.as_pointer()).write(Vec::new());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         object!(@guard __init);
@@ -33,7 +33,7 @@ fn main_0() -> i32 {
         let __init: Value<Vec<CxxVector<Vec<i8>>>> = Rc::new(RefCell::new({
             let __v: Value<Vec<CxxVector<Vec<i8>>>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Vec::new();
+            (__v.as_pointer()).write(Vec::new());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));
         object!(@guard __init);
@@ -54,7 +54,7 @@ fn main_0() -> i32 {
             (temporary!(__tmp_0, {
                 let mut __bytes = Ptr::<i8>::from_string_literal(b"a").to_c_bytes();
                 __bytes.push(0);
-                __bytes
+                (__tmp_0.as_pointer()).write(__bytes)
             }))
             .bind_rvalue(),
         )
@@ -66,7 +66,7 @@ fn main_0() -> i32 {
             (temporary!(__tmp_1, {
                 let mut __bytes = Ptr::<i8>::from_string_literal(b"bc").to_c_bytes();
                 __bytes.push(0);
-                __bytes
+                (__tmp_1.as_pointer()).write(__bytes)
             }))
             .bind_rvalue(),
         )
@@ -80,7 +80,7 @@ fn main_0() -> i32 {
             (temporary!(__tmp_2, {
                 let mut __bytes = Ptr::<i8>::from_string_literal(b"def").to_c_bytes();
                 __bytes.push(0);
-                __bytes
+                (__tmp_2.as_pointer()).write(__bytes)
             }))
             .bind_rvalue(),
         )
@@ -127,7 +127,7 @@ fn main_0() -> i32 {
                 r.pop();
                 Ptr::<i8>::from_string_literal(b"x").with_c_str(|__s| r.extend_from_slice(__s));
                 r.push(0);
-                r
+                (__tmp_5.as_pointer()).write(r)
             }))
             .bind_rvalue(),
         )
@@ -209,7 +209,7 @@ fn main_0() -> i32 {
             temporary!(__tmp_16, {
                 let mut __bytes = Ptr::<i8>::from_string_literal(b"z").to_c_bytes();
                 __bytes.push(0);
-                __bytes
+                (__tmp_16.as_pointer()).write(__bytes)
             }),
         ) {
             (__tmp_13, __tmp_15) => __tmp_13.with_mut(|__b0| {
@@ -338,7 +338,7 @@ fn main_0() -> i32 {
         ) == 3_usize)
     );
     assert!((CxxVector::size((row.as_pointer()).bind_lvalue_const()) == 3_usize));
-    object!(d, (Vec<i32>), |d| Vec::new());
+    object!(d, (Vec<i32>), |d| (d.clone()).write(Vec::new()));
     let mut first: i32 = 1;
     let mut last: i32 = 2;
     (*d.borrow_mut()).push(first);

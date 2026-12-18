@@ -42,28 +42,28 @@ pub fn fft_3(
     a: Ptr<Option<Value<Box<[Complex]>>>>,
     mut N: i32,
 ) {
-    object!(y, (Option<Value<Box<[Complex]>>>), |y| Some(Rc::new(
-        RefCell::new(
+    object!(y, (Option<Value<Box<[Complex]>>>), |y| (y.clone()).write(
+        Some(Rc::new(RefCell::new(
             (0..(N as usize))
                 .map(|_| <Complex>::default())
                 .collect::<Box<[_]>>(),
-        )
-    )));
+        )))
+    ));
     if (N == 1) {
         ({ (*y.borrow()).decay().offset(0_usize) }).write(Complex {
             re: ({ (*a.upgrade().deref()).decay().offset(0_usize) }).with(|__s| __s.re),
             img: ({ (*a.upgrade().deref()).decay().offset(0_usize) }).with(|__s| __s.img),
         });
-        (*y.borrow_mut()).take();
+        (__return.clone()).write((*y.borrow_mut()).take());
         return;
     }
-    object!(w, (Option<Value<Box<[Complex]>>>), |w| Some(Rc::new(
-        RefCell::new(
+    object!(w, (Option<Value<Box<[Complex]>>>), |w| (w.clone()).write(
+        Some(Rc::new(RefCell::new(
             (0..(N as usize))
                 .map(|_| <Complex>::default())
                 .collect::<Box<[_]>>(),
-        )
-    )));
+        )))
+    ));
     {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
@@ -79,20 +79,18 @@ pub fn fft_3(
             i.postfix_inc();
         }
     }
-    object!(A0, (Option<Value<Box<[Complex]>>>), |A0| Some(Rc::new(
-        RefCell::new(
+    object!(A0, (Option<Value<Box<[Complex]>>>), |A0| (A0.clone())
+        .write(Some(Rc::new(RefCell::new(
             (0..((N / 2) as usize))
                 .map(|_| <Complex>::default())
                 .collect::<Box<[_]>>(),
-        )
-    )));
-    object!(A1, (Option<Value<Box<[Complex]>>>), |A1| Some(Rc::new(
-        RefCell::new(
+        )))));
+    object!(A1, (Option<Value<Box<[Complex]>>>), |A1| (A1.clone())
+        .write(Some(Rc::new(RefCell::new(
             (0..((N / 2) as usize))
                 .map(|_| <Complex>::default())
                 .collect::<Box<[_]>>(),
-        )
-    )));
+        )))));
     {
         let mut i: i32 = 0;
         'loop_: while (i < (N / 2)) {
@@ -193,7 +191,7 @@ pub fn fft_3(
             k.postfix_inc();
         }
     }
-    (*y.borrow_mut()).take();
+    (__return.clone()).write((*y.borrow_mut()).take());
     return;
 }
 pub fn main() {
@@ -202,13 +200,13 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut N: i32 = 4;
-    object!(a, (Option<Value<Box<[Complex]>>>), |a| Some(Rc::new(
-        RefCell::new(
+    object!(a, (Option<Value<Box<[Complex]>>>), |a| (a.clone()).write(
+        Some(Rc::new(RefCell::new(
             (0..(N as usize))
                 .map(|_| <Complex>::default())
                 .collect::<Box<[_]>>(),
-        )
-    )));
+        )))
+    ));
     {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
@@ -224,12 +222,14 @@ fn main_0() -> i32 {
     object!(b, (Option<Value<Box<[Complex]>>>), |b| ({
         fft_3(b.clone(), a.as_pointer(), N)
     }));
-    object!(reals, (Option<Value<Box<[i32]>>>), |reals| Some(Rc::new(
-        RefCell::new((0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),)
-    )));
-    object!(imgs, (Option<Value<Box<[i32]>>>), |imgs| Some(Rc::new(
-        RefCell::new((0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),)
-    )));
+    object!(reals, (Option<Value<Box<[i32]>>>), |reals| (reals.clone())
+        .write(Some(Rc::new(RefCell::new(
+            (0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
+        )))));
+    object!(imgs, (Option<Value<Box<[i32]>>>), |imgs| (imgs.clone())
+        .write(Some(Rc::new(RefCell::new(
+            (0..(N as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
+        )))));
     {
         let mut i: i32 = 0;
         'loop_: while (i < N) {

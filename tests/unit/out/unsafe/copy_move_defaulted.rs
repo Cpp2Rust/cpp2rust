@@ -175,7 +175,7 @@ impl Owner {
         DefaultConstructible::default_constructor((&raw mut (*this).data));
         (&raw mut (*this).n).write(0_i32);
         (&raw mut (*this).arr).write([0_i32; 2]);
-        None;
+        (&raw mut (*this).p).write(None);
     }
 }
 #[repr(C)]
@@ -209,7 +209,7 @@ impl Holder {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).inner).write(Inner { x: v });
         Explicit::constructor_1(&raw mut (*this).e, v);
-        None;
+        (&raw mut (*this).p).write(None);
     }
 }
 pub unsafe fn same_0(a: *const Explicit, b: *const Explicit) -> bool {

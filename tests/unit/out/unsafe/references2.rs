@@ -8,7 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn change_0(p: *mut Option<Box<i32>>) {
-    object!(q, (Option<Box<i32>>), |q| Some(Box::new(7)));
+    object!(q, (Option<Box<i32>>), |q| (q).write(Some(Box::new(7))));
     {
         (*p) = q.take();
     };
@@ -20,7 +20,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(a, (Option<Box<i32>>), |a| Some(Box::new(5)));
+    object!(a, (Option<Box<i32>>), |a| (a).write(Some(Box::new(5))));
     change_0(&mut a);
     assert!(
         ((*a.as_deref()

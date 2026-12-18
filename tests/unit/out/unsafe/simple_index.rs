@@ -23,12 +23,15 @@ unsafe fn main_0() -> i32 {
     ));
     {
         temporary!(__tmp_0: *mut bool = ZeroInitialization::zero_init());
-        assert!(*(*temporary!(__tmp_0, CxxVector::element((&mut v).bind_lvalue(), 0_usize))))
+        assert!(
+            *(*temporary!(
+                __tmp_0,
+                (&raw mut __tmp_0).write(CxxVector::element((&mut v).bind_lvalue(), 0_usize))
+            ))
+        )
     };
-    object!(r, (*mut bool), |r| CxxVector::element(
-        (&mut v).bind_lvalue(),
-        0_usize
-    ));
+    object!(r, (*mut bool), |r| (r)
+        .write(CxxVector::element((&mut v).bind_lvalue(), 0_usize)));
     let mut copy: *mut bool = r;
     assert!(*copy);
     return 0;

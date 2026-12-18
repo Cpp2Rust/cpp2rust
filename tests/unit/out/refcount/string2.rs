@@ -14,7 +14,7 @@ fn main_0() -> i32 {
     object!(arr, (Vec<i8>), |arr| {
         let mut __bytes = Ptr::<i8>::from_string_literal(b"foo").to_c_bytes();
         __bytes.push(0);
-        __bytes
+        (arr.clone()).write(__bytes)
     });
     (*arr.borrow_mut())[1_usize] = ('b' as i8);
     let mut p: Ptr<i8> = arr.decay().offset((1) as isize);
@@ -30,7 +30,7 @@ fn main_0() -> i32 {
     object!(copy, (Vec<i8>), |copy| {
         let mut __bytes = names[(0) as usize].to_c_bytes();
         __bytes.push(0);
-        __bytes
+        (copy.clone()).write(__bytes)
     });
     assert!(
         ({

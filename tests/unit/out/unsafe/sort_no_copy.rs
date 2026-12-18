@@ -844,7 +844,8 @@ unsafe fn main_0() -> i32 {
         }) == ((&mut bags[(2) as usize] as *mut Bag).cast_const()))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    object!(bag_map, (Map<Bag, (Bag, i32)>), |bag_map| Map::new());
+    object!(bag_map, (Map<Bag, (Bag, i32)>), |bag_map| (bag_map)
+        .write(Map::new()));
     (*bag_map.subscript_move(
         &mut *CxxVector::element((&mut bag_vec).bind_lvalue(), 2_usize),
         || 0_i32,
@@ -858,14 +859,16 @@ unsafe fn main_0() -> i32 {
         assert!(
             (((*{
                 let mut __v: *mut (Bag, i32) = ZeroInitialization::zero_init();
-                Indirection::indirection(
-                    (temporary!(
-                        __tmp_26,
-                        (&raw mut __tmp_26).write(bag_map.find(&bags[(2) as usize]))
-                    ))
-                    .bind_lvalue_const(),
-                )
-                .as_ptr();
+                (&raw mut __v).write(
+                    Indirection::indirection(
+                        (temporary!(
+                            __tmp_26,
+                            (&raw mut __tmp_26).write(bag_map.find(&bags[(2) as usize]))
+                        ))
+                        .bind_lvalue_const(),
+                    )
+                    .as_ptr(),
+                );
                 __v
             })
             .1) == (2))

@@ -72,7 +72,7 @@ thread_local!(
             {
                 let mut __bytes = Ptr::<i8>::from_string_literal(b"abc").to_c_bytes();
                 __bytes.push(0);
-                __bytes
+                (__v.as_pointer()).write(__bytes)
             };
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }));

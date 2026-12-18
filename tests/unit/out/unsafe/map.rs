@@ -47,14 +47,14 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(m, (Map<i16, (i16, u32)>), |m| Map::new());
+    object!(m, (Map<i16, (i16, u32)>), |m| (m).write(Map::new()));
     (*m.subscript_move(&mut (0_i16), || 0_u32)) = 1_u32;
     (*m.subscript_move(&mut (1_i16), || 0_u32)) = 2_u32;
     (*m.subscript_move(&mut (2_i16), || 0_u32)) = 3_u32;
     assert!(
         (({
             let mut __v: usize = ZeroInitialization::zero_init();
-            m.len();
+            (&raw mut __v).write(m.len());
             __v
         }) == (3_usize))
     );
@@ -66,7 +66,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         (({
             let mut __v: usize = ZeroInitialization::zero_init();
-            m.len();
+            (&raw mut __v).write(m.len());
             __v
         }) == (3_usize))
     );
@@ -99,7 +99,7 @@ unsafe fn main_0() -> i32 {
     } else {
         (*{
             let mut __v: *mut (i16, u32) = ZeroInitialization::zero_init();
-            Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr();
+            (&raw mut __v).write(Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr());
             __v
         })
         .1
@@ -123,7 +123,8 @@ unsafe fn main_0() -> i32 {
     } else {
         (*{
             let mut __v: *const (i16, u32) = ZeroInitialization::zero_init();
-            Indirection::indirection((&mut const_it).bind_lvalue_const()).as_ptr();
+            (&raw mut __v)
+                .write(Indirection::indirection((&mut const_it).bind_lvalue_const()).as_ptr());
             __v
         })
         .1
@@ -140,7 +141,7 @@ unsafe fn main_0() -> i32 {
     } else {
         (*{
             let mut __v: *mut (i16, u32) = ZeroInitialization::zero_init();
-            Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr();
+            (&raw mut __v).write(Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr());
             __v
         })
         .1
@@ -165,7 +166,8 @@ unsafe fn main_0() -> i32 {
     } else {
         (*{
             let mut __v: *const (i16, u32) = ZeroInitialization::zero_init();
-            Indirection::indirection((&mut const_it).bind_lvalue_const()).as_ptr();
+            (&raw mut __v)
+                .write(Indirection::indirection((&mut const_it).bind_lvalue_const()).as_ptr());
             __v
         })
         .1
@@ -176,7 +178,7 @@ unsafe fn main_0() -> i32 {
         .write(m.find(&4_i16)));
     let mut p: *mut u32 = (&mut (*{
         let mut __v: *mut (i16, u32) = ZeroInitialization::zero_init();
-        Indirection::indirection((&mut it4).bind_lvalue_const()).as_ptr();
+        (&raw mut __v).write(Indirection::indirection((&mut it4).bind_lvalue_const()).as_ptr());
         __v
     })
     .1 as *mut u32);
@@ -185,7 +187,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         (((*{
             let mut __v: *mut (i16, u32) = ZeroInitialization::zero_init();
-            Indirection::indirection((&mut it4).bind_lvalue_const()).as_ptr();
+            (&raw mut __v).write(Indirection::indirection((&mut it4).bind_lvalue_const()).as_ptr());
             __v
         })
         .1) == (5_u32))
@@ -197,7 +199,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         (((*{
             let mut __v: *mut (i16, u32) = ZeroInitialization::zero_init();
-            Indirection::indirection((&mut it4).bind_lvalue_const()).as_ptr();
+            (&raw mut __v).write(Indirection::indirection((&mut it4).bind_lvalue_const()).as_ptr());
             __v
         })
         .1) == (6_u32))
@@ -222,7 +224,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         (({
             let mut __v: usize = ZeroInitialization::zero_init();
-            (*r).len();
+            (&raw mut __v).write((*r).len());
             __v
         }) == (4_usize))
     );
@@ -256,7 +258,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         (({
             let mut __v: usize = ZeroInitialization::zero_init();
-            (*r).len();
+            (&raw mut __v).write((*r).len());
             __v
         }) == (3_usize))
     );
@@ -274,7 +276,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         (({
             let mut __v: usize = ZeroInitialization::zero_init();
-            (*r).len();
+            (&raw mut __v).write((*r).len());
             __v
         }) == (6_usize))
     );
@@ -284,7 +286,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         (({
             let mut __v: usize = ZeroInitialization::zero_init();
-            (*r).len();
+            (&raw mut __v).write((*r).len());
             __v
         }) == (5_usize))
     );
@@ -352,7 +354,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         (({
             let mut __v: usize = ZeroInitialization::zero_init();
-            (*r).len();
+            (&raw mut __v).write((*r).len());
             __v
         }) == (3_usize))
     );
@@ -367,23 +369,23 @@ unsafe fn main_0() -> i32 {
     object!(
         other_map,
         (Map<(i32, i64), ((i32, i64), f64)>),
-        |other_map| Map::new()
+        |other_map| (other_map).write(Map::new())
     );
     assert!(
         (({
             let mut __v: usize = ZeroInitialization::zero_init();
-            other_map.len();
+            (&raw mut __v).write(other_map.len());
             __v
         }) == (0_usize))
     );
-    object!(key0, ((i32, i64)), |key0| (1, (1 as i64)));
+    object!(key0, ((i32, i64)), |key0| (key0).write((1, (1 as i64))));
     let mut value: f64 = 2_f64;
     (*other_map.subscript(&key0, || 0_f64)) = value;
     value = (*other_map.subscript(&key0, || 0_f64));
     assert!(
         (({
             let mut __v: usize = ZeroInitialization::zero_init();
-            other_map.len();
+            (&raw mut __v).write(other_map.len());
             __v
         }) == (1_usize))
     );
@@ -391,7 +393,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         (({
             let mut __v: usize = ZeroInitialization::zero_init();
-            m.len();
+            (&raw mut __v).write(m.len());
             __v
         }) == (3_usize))
     );
@@ -401,11 +403,11 @@ unsafe fn main_0() -> i32 {
     assert!((((*m.get(&(k as i16)).expect("out of range!")).1) == (4_u32)));
     k.prefix_inc();
     assert!((((*m.get(&(k as i16)).expect("out of range!")).1) == (4_u32)));
-    object!(m2, (Map<i32, (i32, bool)>), |m2| Map::new());
+    object!(m2, (Map<i32, (i32, bool)>), |m2| (m2).write(Map::new()));
     assert!(
         (({
             let mut __v: usize = ZeroInitialization::zero_init();
-            m2.len();
+            (&raw mut __v).write(m2.len());
             __v
         }) == (0_usize))
     );
@@ -463,7 +465,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         (({
             let mut __v: usize = ZeroInitialization::zero_init();
-            m2.len();
+            (&raw mut __v).write(m2.len());
             __v
         }) == (CxxVector::size((&mut indexes).bind_lvalue_const())))
     );
@@ -486,21 +488,22 @@ unsafe fn main_0() -> i32 {
             last = (*pair).0;
         }
     }
-    object!(m3, (Map<i32, (i32, i32)>), |m3| Map::new());
+    object!(m3, (Map<i32, (i32, i32)>), |m3| (m3).write(Map::new()));
     object!(
         inserted,
         ((BidirectionalIterator<(i32, i32)>, bool)),
-        |inserted| m3.emplace({
+        |inserted| (inserted).write(m3.emplace({
             let mut __v: (i32, i32) = ZeroInitialization::zero_init();
-            (1, 2);
+            (&raw mut __v).write((1, 2));
             __v
-        })
+        }))
     );
     assert!(((inserted.1) as bool));
     assert!(
         (((*{
             let mut __v: *mut (i32, i32) = ZeroInitialization::zero_init();
-            Indirection::indirection((&mut inserted.0).bind_lvalue_const()).as_ptr();
+            (&raw mut __v)
+                .write(Indirection::indirection((&mut inserted.0).bind_lvalue_const()).as_ptr());
             __v
         })
         .1) == (2))
@@ -508,17 +511,19 @@ unsafe fn main_0() -> i32 {
     object!(
         not_inserted,
         ((BidirectionalIterator<(i32, i32)>, bool)),
-        |not_inserted| m3.emplace({
+        |not_inserted| (not_inserted).write(m3.emplace({
             let mut __v: (i32, i32) = ZeroInitialization::zero_init();
-            (1, 3);
+            (&raw mut __v).write((1, 3));
             __v
-        })
+        }))
     );
     assert!(!(not_inserted.1));
     assert!(
         (((*{
             let mut __v: *mut (i32, i32) = ZeroInitialization::zero_init();
-            Indirection::indirection((&mut not_inserted.0).bind_lvalue_const()).as_ptr();
+            (&raw mut __v).write(
+                Indirection::indirection((&mut not_inserted.0).bind_lvalue_const()).as_ptr(),
+            );
             __v
         })
         .1) == (2))
@@ -528,30 +533,34 @@ unsafe fn main_0() -> i32 {
         {
             let mut __v: (BidirectionalIterator<(i32, i32)>, bool) =
                 ZeroInitialization::zero_init();
-            m3.emplace({
-                let mut __v: (i32, i32) = ZeroInitialization::zero_init();
-                match ((temporary!(__tmp_20, (4, 5)) as *mut (i32, i32)),) {
-                    (__tmp_19,) => {
-                        {
-                            let (__return, (__arg0,)) =
-                                (&raw mut (*(&raw mut __v)).0, (&raw mut (*__tmp_19).0,));
-                            __return.write((*__arg0));
-                        };
-                        {
-                            let (__return, (__arg0,)) =
-                                (&raw mut (*(&raw mut __v)).1, (&raw mut (*__tmp_19).1,));
-                            __return.write((*__arg0));
-                        };
-                    }
-                };
-                __v
-            });
+            (&raw mut __v).write(
+                m3.emplace({
+                    let mut __v: (i32, i32) = ZeroInitialization::zero_init();
+                    match ((temporary!(__tmp_20, (&raw mut __tmp_20).write((4, 5)))
+                        as *mut (i32, i32)),)
+                    {
+                        (__tmp_19,) => {
+                            {
+                                let (__return, (__arg0,)) =
+                                    (&raw mut (*(&raw mut __v)).0, (&raw mut (*__tmp_19).0,));
+                                __return.write((*__arg0));
+                            };
+                            {
+                                let (__return, (__arg0,)) =
+                                    (&raw mut (*(&raw mut __v)).1, (&raw mut (*__tmp_19).1,));
+                                __return.write((*__arg0));
+                            };
+                        }
+                    };
+                    __v
+                }),
+            );
         }
     };
     assert!(
         (({
             let mut __v: usize = ZeroInitialization::zero_init();
-            m3.len();
+            (&raw mut __v).write(m3.len());
             __v
         }) == (2_usize))
     );
@@ -572,7 +581,7 @@ unsafe fn main_0() -> i32 {
             (hinted).write(
                 m3.emplace({
                     let mut __v: (i32, i32) = ZeroInitialization::zero_init();
-                    (6, 7);
+                    (&raw mut __v).write((6, 7));
                     __v
                 })
                 .0,
@@ -582,7 +591,8 @@ unsafe fn main_0() -> i32 {
     assert!(
         (((*{
             let mut __v: *mut (i32, i32) = ZeroInitialization::zero_init();
-            Indirection::indirection((&mut hinted).bind_lvalue_const()).as_ptr();
+            (&raw mut __v)
+                .write(Indirection::indirection((&mut hinted).bind_lvalue_const()).as_ptr());
             __v
         })
         .1) == (7))
@@ -594,7 +604,7 @@ unsafe fn main_0() -> i32 {
         |tried| {
             temporary!(__tmp_24: i32 = ZeroInitialization::zero_init());
             match ((temporary!(__tmp_24 = 9) as *mut i32),) {
-                (__tmp_23,) => m3.try_emplace(key1, || (*__tmp_23)),
+                (__tmp_23,) => (tried).write(m3.try_emplace(key1, || (*__tmp_23))),
             }
         }
     );
@@ -602,7 +612,8 @@ unsafe fn main_0() -> i32 {
     assert!(
         (((*{
             let mut __v: *mut (i32, i32) = ZeroInitialization::zero_init();
-            Indirection::indirection((&mut tried.0).bind_lvalue_const()).as_ptr();
+            (&raw mut __v)
+                .write(Indirection::indirection((&mut tried.0).bind_lvalue_const()).as_ptr());
             __v
         })
         .1) == (2))
@@ -614,7 +625,7 @@ unsafe fn main_0() -> i32 {
         |tried_new| {
             temporary!(__tmp_26: i32 = ZeroInitialization::zero_init());
             match ((temporary!(__tmp_26 = 9) as *mut i32),) {
-                (__tmp_25,) => m3.try_emplace(key8, || (*__tmp_25)),
+                (__tmp_25,) => (tried_new).write(m3.try_emplace(key8, || (*__tmp_25))),
             }
         }
     );
@@ -623,11 +634,12 @@ unsafe fn main_0() -> i32 {
     assert!(
         (({
             let mut __v: usize = ZeroInitialization::zero_init();
-            m3.len();
+            (&raw mut __v).write(m3.len());
             __v
         }) == (4_usize))
     );
-    object!(points, (Map<i32, (i32, Point)>), |points| Map::new());
+    object!(points, (Map<i32, (i32, Point)>), |points| (points)
+        .write(Map::new()));
     object!(
         point_new,
         ((BidirectionalIterator<(i32, Point)>, bool)),
@@ -638,11 +650,11 @@ unsafe fn main_0() -> i32 {
                 (temporary!(__tmp_28 = 3) as *mut i32),
                 (temporary!(__tmp_30 = 4) as *mut i32),
             ) {
-                (__tmp_27, __tmp_29) => points.try_emplace(key1, || {
+                (__tmp_27, __tmp_29) => (point_new).write(points.try_emplace(key1, || {
                     let mut __v: Point = ZeroInitialization::zero_init();
                     Point::constructor_2(&raw mut __v, (*__tmp_27), (*__tmp_29));
                     __v
-                }),
+                })),
             }
         }
     );
@@ -651,22 +663,22 @@ unsafe fn main_0() -> i32 {
     assert!((((*points.subscript_move(&mut (1), || <Point>::default_constructed())).y) == (4)));
     {
         let mut __v: (BidirectionalIterator<(i32, Point)>, bool) = ZeroInitialization::zero_init();
-        points.emplace({
+        (&raw mut __v).write(points.emplace({
             let mut __v: (i32, Point) = ZeroInitialization::zero_init();
-            (key8, {
+            (&raw mut __v).write((key8, {
                 let mut __v: Point = ZeroInitialization::zero_init();
                 Point::constructor_2(&raw mut __v, 5, 6);
                 __v
-            });
+            }));
             __v
-        });
+        }));
     };
     assert!((((*points.subscript_move(&mut (8), || <Point>::default_constructed())).x) == (5)));
     assert!((((*points.subscript_move(&mut (8), || <Point>::default_constructed())).y) == (6)));
     assert!(
         (({
             let mut __v: usize = ZeroInitialization::zero_init();
-            points.len();
+            (&raw mut __v).write(points.len());
             __v
         }) == (2_usize))
     );
@@ -678,7 +690,8 @@ unsafe fn main_0() -> i32 {
         ((mr) == (&mut mi as *mut BidirectionalIterator<(i32, i32)>))
             && (((*{
                 let mut __v: *mut (i32, i32) = ZeroInitialization::zero_init();
-                Indirection::indirection((&mut mi).bind_lvalue_const()).as_ptr();
+                (&raw mut __v)
+                    .write(Indirection::indirection((&mut mi).bind_lvalue_const()).as_ptr());
                 __v
             })
             .0) == (4))
@@ -689,7 +702,8 @@ unsafe fn main_0() -> i32 {
         ((md) == (&mut mi as *mut BidirectionalIterator<(i32, i32)>))
             && (((*{
                 let mut __v: *mut (i32, i32) = ZeroInitialization::zero_init();
-                Indirection::indirection((&mut mi).bind_lvalue_const()).as_ptr();
+                (&raw mut __v)
+                    .write(Indirection::indirection((&mut mi).bind_lvalue_const()).as_ptr());
                 __v
             })
             .0) == (1))
@@ -699,7 +713,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         (((((((({
             let mut __v: usize = ZeroInitialization::zero_init();
-            m.len();
+            (&raw mut __v).write(m.len());
             __v
         })
         .wrapping_add((x1 as usize)))
@@ -713,7 +727,7 @@ unsafe fn main_0() -> i32 {
     let mut pk1: i32 = 0;
     let mut pk2: i32 = 0;
     object!(ptr_counts, (Map<*mut i32, (*mut i32, i32)>), |ptr_counts| {
-        Map::new()
+        (ptr_counts).write(Map::new())
     });
     let mut ptr_key: *mut i32 = (&mut pk1 as *mut i32);
     (*ptr_counts.subscript(&ptr_key, || 0_i32)) = 1;
@@ -723,7 +737,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         (({
             let mut __v: usize = ZeroInitialization::zero_init();
-            ptr_counts.len();
+            (&raw mut __v).write(ptr_counts.len());
             __v
         }) == (2_usize))
     );
@@ -734,7 +748,7 @@ unsafe fn main_0() -> i32 {
     assert!(((*ptr_counts.subscript_move(&mut (&mut pk2 as *mut i32), || 0_i32)) == (6)));
     assert!(((pk1) == (0)) && ((pk2) == (0)));
     {
-        object!(t, (Map<i64, (i64, i32)>), |t| Map::new());
+        object!(t, (Map<i64, (i64, i32)>), |t| (t).write(Map::new()));
         (*t.subscript_move(&mut (1_i64), || 0_i32)) = 5;
         (*t.subscript_move(&mut (2_i64), || 0_i32)) += 3;
         (*t.subscript_move(&mut (3_i64), || 0_i32)).postfix_inc();

@@ -59,51 +59,56 @@ pub unsafe fn test_0() {
         assert!(
             (((*{
                 let mut __v: *mut table28_equal_operator_Ticket = ZeroInitialization::zero_init();
-                Indirection::indirection(
-                    (temporary!(
-                        __tmp_0,
-                        match (
-                            (temporary!(__tmp_2 = table28_equal_operator_Ticket { number: 7 })
-                                as *const table28_equal_operator_Ticket),
-                        ) {
-                            (__tmp_1,) => {
-                                {
-                                    let __it = (temporary!(
-                                        __tmp_3,
-                                        (&raw mut __tmp_3)
-                                            .write(CxxVector::begin((&mut tickets).bind_lvalue()))
-                                    ))
-                                    .bind_parameter_object()
-                                    .as_ptr();
-                                    let __last = (temporary!(
-                                        __tmp_4,
-                                        (&raw mut __tmp_4)
-                                            .write(CxxVector::end((&mut tickets).bind_lvalue()))
-                                    ))
-                                    .bind_parameter_object()
-                                    .as_ptr();
-                                    while NotEqualComparable::is_not_equal(
-                                        __it.bind_lvalue_const(),
-                                        __last.bind_lvalue_const(),
-                                    ) && !Cpp17EqualityComparable::is_equal(
-                                        Indirection::indirection(__it.bind_lvalue_const())
-                                            .as_ptr()
-                                            .bind_lvalue_const(),
-                                        (&(*__tmp_1)).bind_lvalue_const(),
-                                    ) {
-                                        PrefixIncrement::prefix_increment(__it.bind_lvalue());
+                (&raw mut __v).write(
+                    Indirection::indirection(
+                        (temporary!(
+                            __tmp_0,
+                            match ((temporary!(
+                                __tmp_2 = table28_equal_operator_Ticket { number: 7 }
+                            )
+                                as *const table28_equal_operator_Ticket),)
+                            {
+                                (__tmp_1,) => {
+                                    {
+                                        let __it = (temporary!(
+                                            __tmp_3,
+                                            (&raw mut __tmp_3).write(CxxVector::begin(
+                                                (&mut tickets).bind_lvalue()
+                                            ))
+                                        ))
+                                        .bind_parameter_object()
+                                        .as_ptr();
+                                        let __last = (temporary!(
+                                            __tmp_4,
+                                            (&raw mut __tmp_4).write(CxxVector::end(
+                                                (&mut tickets).bind_lvalue()
+                                            ))
+                                        ))
+                                        .bind_parameter_object()
+                                        .as_ptr();
+                                        while NotEqualComparable::is_not_equal(
+                                            __it.bind_lvalue_const(),
+                                            __last.bind_lvalue_const(),
+                                        ) && !Cpp17EqualityComparable::is_equal(
+                                            Indirection::indirection(__it.bind_lvalue_const())
+                                                .as_ptr()
+                                                .bind_lvalue_const(),
+                                            (&(*__tmp_1)).bind_lvalue_const(),
+                                        ) {
+                                            PrefixIncrement::prefix_increment(__it.bind_lvalue());
+                                        }
+                                        MoveConstructible::move_constructor(
+                                            (&raw mut __tmp_0),
+                                            __it.bind_rvalue(),
+                                        );
                                     }
-                                    MoveConstructible::move_constructor(
-                                        (&raw mut __tmp_0),
-                                        __it.bind_rvalue(),
-                                    );
                                 }
                             }
-                        }
-                    ))
-                    .bind_lvalue_const(),
-                )
-                .as_ptr();
+                        ))
+                        .bind_lvalue_const(),
+                    )
+                    .as_ptr(),
+                );
                 __v
             })
             .number)
@@ -421,52 +426,56 @@ pub unsafe fn test_1() {
             (((*{
                 let mut __v: *mut table28_result_convertible_to_bool_Ticket =
                     ZeroInitialization::zero_init();
-                Indirection::indirection(
-                    (temporary!(
-                        __tmp_16,
-                        match ((temporary!(
-                            __tmp_18 = table28_result_convertible_to_bool_Ticket { number: 9 }
-                        )
-                            as *const table28_result_convertible_to_bool_Ticket),)
-                        {
-                            (__tmp_17,) => {
-                                {
-                                    let __it = (temporary!(
-                                        __tmp_19,
-                                        (&raw mut __tmp_19)
-                                            .write(CxxVector::begin((&mut tickets).bind_lvalue()))
-                                    ))
-                                    .bind_parameter_object()
-                                    .as_ptr();
-                                    let __last = (temporary!(
-                                        __tmp_20,
-                                        (&raw mut __tmp_20)
-                                            .write(CxxVector::end((&mut tickets).bind_lvalue()))
-                                    ))
-                                    .bind_parameter_object()
-                                    .as_ptr();
-                                    while NotEqualComparable::is_not_equal(
-                                        __it.bind_lvalue_const(),
-                                        __last.bind_lvalue_const(),
-                                    ) && !Cpp17EqualityComparable::is_equal(
-                                        Indirection::indirection(__it.bind_lvalue_const())
-                                            .as_ptr()
-                                            .bind_lvalue_const(),
-                                        (&(*__tmp_17)).bind_lvalue_const(),
-                                    ) {
-                                        PrefixIncrement::prefix_increment(__it.bind_lvalue());
+                (&raw mut __v).write(
+                    Indirection::indirection(
+                        (temporary!(
+                            __tmp_16,
+                            match ((temporary!(
+                                __tmp_18 = table28_result_convertible_to_bool_Ticket { number: 9 }
+                            )
+                                as *const table28_result_convertible_to_bool_Ticket),)
+                            {
+                                (__tmp_17,) => {
+                                    {
+                                        let __it = (temporary!(
+                                            __tmp_19,
+                                            (&raw mut __tmp_19).write(CxxVector::begin(
+                                                (&mut tickets).bind_lvalue()
+                                            ))
+                                        ))
+                                        .bind_parameter_object()
+                                        .as_ptr();
+                                        let __last = (temporary!(
+                                            __tmp_20,
+                                            (&raw mut __tmp_20).write(CxxVector::end(
+                                                (&mut tickets).bind_lvalue()
+                                            ))
+                                        ))
+                                        .bind_parameter_object()
+                                        .as_ptr();
+                                        while NotEqualComparable::is_not_equal(
+                                            __it.bind_lvalue_const(),
+                                            __last.bind_lvalue_const(),
+                                        ) && !Cpp17EqualityComparable::is_equal(
+                                            Indirection::indirection(__it.bind_lvalue_const())
+                                                .as_ptr()
+                                                .bind_lvalue_const(),
+                                            (&(*__tmp_17)).bind_lvalue_const(),
+                                        ) {
+                                            PrefixIncrement::prefix_increment(__it.bind_lvalue());
+                                        }
+                                        MoveConstructible::move_constructor(
+                                            (&raw mut __tmp_16),
+                                            __it.bind_rvalue(),
+                                        );
                                     }
-                                    MoveConstructible::move_constructor(
-                                        (&raw mut __tmp_16),
-                                        __it.bind_rvalue(),
-                                    );
                                 }
                             }
-                        }
-                    ))
-                    .bind_lvalue_const(),
-                )
-                .as_ptr();
+                        ))
+                        .bind_lvalue_const(),
+                    )
+                    .as_ptr(),
+                );
                 __v
             })
             .number)
@@ -553,48 +562,51 @@ pub unsafe fn test_1() {
             (((*{
                 let mut __v: *mut table28_result_convertible_to_bool_Badge =
                     ZeroInitialization::zero_init();
-                Indirection::indirection(
-                    (temporary!(
-                        __tmp_26,
-                        match ((temporary!(__tmp_28 = 2) as *const i32),) {
-                            (__tmp_27,) => {
-                                {
-                                    let __it = (temporary!(
-                                        __tmp_29,
-                                        (&raw mut __tmp_29)
-                                            .write(CxxVector::begin((&mut badges).bind_lvalue()))
-                                    ))
-                                    .bind_parameter_object()
-                                    .as_ptr();
-                                    let __last = (temporary!(
-                                        __tmp_30,
-                                        (&raw mut __tmp_30)
-                                            .write(CxxVector::end((&mut badges).bind_lvalue()))
-                                    ))
-                                    .bind_parameter_object()
-                                    .as_ptr();
-                                    while NotEqualComparable::is_not_equal(
-                                        __it.bind_lvalue_const(),
-                                        __last.bind_lvalue_const(),
-                                    ) && !Cpp17EqualityComparable::is_equal(
-                                        Indirection::indirection(__it.bind_lvalue_const())
-                                            .as_ptr()
-                                            .bind_lvalue_const(),
-                                        (&(*__tmp_27)).bind_lvalue_const(),
-                                    ) {
-                                        PrefixIncrement::prefix_increment(__it.bind_lvalue());
+                (&raw mut __v).write(
+                    Indirection::indirection(
+                        (temporary!(
+                            __tmp_26,
+                            match ((temporary!(__tmp_28 = 2) as *const i32),) {
+                                (__tmp_27,) => {
+                                    {
+                                        let __it = (temporary!(
+                                            __tmp_29,
+                                            (&raw mut __tmp_29).write(CxxVector::begin(
+                                                (&mut badges).bind_lvalue()
+                                            ))
+                                        ))
+                                        .bind_parameter_object()
+                                        .as_ptr();
+                                        let __last = (temporary!(
+                                            __tmp_30,
+                                            (&raw mut __tmp_30)
+                                                .write(CxxVector::end((&mut badges).bind_lvalue()))
+                                        ))
+                                        .bind_parameter_object()
+                                        .as_ptr();
+                                        while NotEqualComparable::is_not_equal(
+                                            __it.bind_lvalue_const(),
+                                            __last.bind_lvalue_const(),
+                                        ) && !Cpp17EqualityComparable::is_equal(
+                                            Indirection::indirection(__it.bind_lvalue_const())
+                                                .as_ptr()
+                                                .bind_lvalue_const(),
+                                            (&(*__tmp_27)).bind_lvalue_const(),
+                                        ) {
+                                            PrefixIncrement::prefix_increment(__it.bind_lvalue());
+                                        }
+                                        MoveConstructible::move_constructor(
+                                            (&raw mut __tmp_26),
+                                            __it.bind_rvalue(),
+                                        );
                                     }
-                                    MoveConstructible::move_constructor(
-                                        (&raw mut __tmp_26),
-                                        __it.bind_rvalue(),
-                                    );
                                 }
                             }
-                        }
-                    ))
-                    .bind_lvalue_const(),
-                )
-                .as_ptr();
+                        ))
+                        .bind_lvalue_const(),
+                    )
+                    .as_ptr(),
+                );
                 __v
             })
             .id) == (2))
@@ -796,57 +808,59 @@ pub unsafe fn test_3() {
         assert!(
             (((*{
                 let mut __v: *mut table29_member_operator_Version = ZeroInitialization::zero_init();
-                Indirection::indirection(
-                    (temporary!(__tmp_38, {
-                        let __it = (temporary!(
-                            __tmp_39,
-                            (&raw mut __tmp_39)
-                                .write(CxxVector::begin((&mut versions).bind_lvalue()))
-                        ))
-                        .bind_parameter_object()
-                        .as_ptr();
-                        let __last = (temporary!(
-                            __tmp_40,
-                            (&raw mut __tmp_40)
-                                .write(CxxVector::end((&mut versions).bind_lvalue()))
-                        ))
-                        .bind_parameter_object()
-                        .as_ptr();
-                        CopyConstructible::copy_constructor(
-                            (&raw mut __tmp_38),
-                            __it.bind_lvalue_const(),
-                        );
-                        if NotEqualComparable::is_not_equal(
-                            __it.bind_lvalue_const(),
-                            __last.bind_lvalue_const(),
-                        ) {
-                            PrefixIncrement::prefix_increment(__it.bind_lvalue());
-                            while NotEqualComparable::is_not_equal(
+                (&raw mut __v).write(
+                    Indirection::indirection(
+                        (temporary!(__tmp_38, {
+                            let __it = (temporary!(
+                                __tmp_39,
+                                (&raw mut __tmp_39)
+                                    .write(CxxVector::begin((&mut versions).bind_lvalue()))
+                            ))
+                            .bind_parameter_object()
+                            .as_ptr();
+                            let __last = (temporary!(
+                                __tmp_40,
+                                (&raw mut __tmp_40)
+                                    .write(CxxVector::end((&mut versions).bind_lvalue()))
+                            ))
+                            .bind_parameter_object()
+                            .as_ptr();
+                            CopyConstructible::copy_constructor(
+                                (&raw mut __tmp_38),
+                                __it.bind_lvalue_const(),
+                            );
+                            if NotEqualComparable::is_not_equal(
                                 __it.bind_lvalue_const(),
                                 __last.bind_lvalue_const(),
                             ) {
-                                if LessThanComparable::is_less(
-                                    Indirection::indirection(
-                                        (&raw mut __tmp_38).bind_lvalue_const(),
-                                    )
-                                    .as_ptr()
-                                    .bind_lvalue_const(),
-                                    Indirection::indirection(__it.bind_lvalue_const())
+                                PrefixIncrement::prefix_increment(__it.bind_lvalue());
+                                while NotEqualComparable::is_not_equal(
+                                    __it.bind_lvalue_const(),
+                                    __last.bind_lvalue_const(),
+                                ) {
+                                    if LessThanComparable::is_less(
+                                        Indirection::indirection(
+                                            (&raw mut __tmp_38).bind_lvalue_const(),
+                                        )
                                         .as_ptr()
                                         .bind_lvalue_const(),
-                                ) {
-                                    CopyAssignable::copy_assign(
-                                        (&raw mut __tmp_38).bind_lvalue(),
-                                        __it.bind_lvalue_const(),
-                                    );
+                                        Indirection::indirection(__it.bind_lvalue_const())
+                                            .as_ptr()
+                                            .bind_lvalue_const(),
+                                    ) {
+                                        CopyAssignable::copy_assign(
+                                            (&raw mut __tmp_38).bind_lvalue(),
+                                            __it.bind_lvalue_const(),
+                                        );
+                                    }
+                                    PrefixIncrement::prefix_increment(__it.bind_lvalue());
                                 }
-                                PrefixIncrement::prefix_increment(__it.bind_lvalue());
                             }
-                        }
-                    }))
-                    .bind_lvalue_const(),
-                )
-                .as_ptr();
+                        }))
+                        .bind_lvalue_const(),
+                    )
+                    .as_ptr(),
+                );
                 __v
             })
             .minor)
@@ -856,7 +870,7 @@ pub unsafe fn test_3() {
     object!(
         downloads,
         (Map<table29_member_operator_Version, (table29_member_operator_Version, i32)>),
-        |downloads| Map::new()
+        |downloads| (downloads).write(Map::new())
     );
     (*downloads.subscript(&new_version, || 0_i32)) = 7;
     (*downloads.subscript(&old_version, || 0_i32)) = 3;
@@ -864,7 +878,7 @@ pub unsafe fn test_3() {
     assert!(
         (({
             let mut __v: usize = ZeroInitialization::zero_init();
-            downloads.len();
+            (&raw mut __v).write(downloads.len());
             __v
         }) == (2_usize))
     );
@@ -874,11 +888,13 @@ pub unsafe fn test_3() {
             (((*{
                 let mut __v: *mut (table29_member_operator_Version, i32) =
                     ZeroInitialization::zero_init();
-                Indirection::indirection(
-                    (temporary!(__tmp_41, (&raw mut __tmp_41).write(downloads.begin())))
-                        .bind_lvalue_const(),
-                )
-                .as_ptr();
+                (&raw mut __v).write(
+                    Indirection::indirection(
+                        (temporary!(__tmp_41, (&raw mut __tmp_41).write(downloads.begin())))
+                            .bind_lvalue_const(),
+                    )
+                    .as_ptr(),
+                );
                 __v
             })
             .1) == (3))
@@ -1371,57 +1387,59 @@ pub unsafe fn test_6() {
             (((*{
                 let mut __v: *mut table29_result_convertible_to_bool_Priority =
                     ZeroInitialization::zero_init();
-                Indirection::indirection(
-                    (temporary!(__tmp_57, {
-                        let __it = (temporary!(
-                            __tmp_58,
-                            (&raw mut __tmp_58)
-                                .write(CxxVector::begin((&mut priorities).bind_lvalue()))
-                        ))
-                        .bind_parameter_object()
-                        .as_ptr();
-                        let __last = (temporary!(
-                            __tmp_59,
-                            (&raw mut __tmp_59)
-                                .write(CxxVector::end((&mut priorities).bind_lvalue()))
-                        ))
-                        .bind_parameter_object()
-                        .as_ptr();
-                        CopyConstructible::copy_constructor(
-                            (&raw mut __tmp_57),
-                            __it.bind_lvalue_const(),
-                        );
-                        if NotEqualComparable::is_not_equal(
-                            __it.bind_lvalue_const(),
-                            __last.bind_lvalue_const(),
-                        ) {
-                            PrefixIncrement::prefix_increment(__it.bind_lvalue());
-                            while NotEqualComparable::is_not_equal(
+                (&raw mut __v).write(
+                    Indirection::indirection(
+                        (temporary!(__tmp_57, {
+                            let __it = (temporary!(
+                                __tmp_58,
+                                (&raw mut __tmp_58)
+                                    .write(CxxVector::begin((&mut priorities).bind_lvalue()))
+                            ))
+                            .bind_parameter_object()
+                            .as_ptr();
+                            let __last = (temporary!(
+                                __tmp_59,
+                                (&raw mut __tmp_59)
+                                    .write(CxxVector::end((&mut priorities).bind_lvalue()))
+                            ))
+                            .bind_parameter_object()
+                            .as_ptr();
+                            CopyConstructible::copy_constructor(
+                                (&raw mut __tmp_57),
+                                __it.bind_lvalue_const(),
+                            );
+                            if NotEqualComparable::is_not_equal(
                                 __it.bind_lvalue_const(),
                                 __last.bind_lvalue_const(),
                             ) {
-                                if LessThanComparable::is_less(
-                                    Indirection::indirection(
-                                        (&raw mut __tmp_57).bind_lvalue_const(),
-                                    )
-                                    .as_ptr()
-                                    .bind_lvalue_const(),
-                                    Indirection::indirection(__it.bind_lvalue_const())
+                                PrefixIncrement::prefix_increment(__it.bind_lvalue());
+                                while NotEqualComparable::is_not_equal(
+                                    __it.bind_lvalue_const(),
+                                    __last.bind_lvalue_const(),
+                                ) {
+                                    if LessThanComparable::is_less(
+                                        Indirection::indirection(
+                                            (&raw mut __tmp_57).bind_lvalue_const(),
+                                        )
                                         .as_ptr()
                                         .bind_lvalue_const(),
-                                ) {
-                                    CopyAssignable::copy_assign(
-                                        (&raw mut __tmp_57).bind_lvalue(),
-                                        __it.bind_lvalue_const(),
-                                    );
+                                        Indirection::indirection(__it.bind_lvalue_const())
+                                            .as_ptr()
+                                            .bind_lvalue_const(),
+                                    ) {
+                                        CopyAssignable::copy_assign(
+                                            (&raw mut __tmp_57).bind_lvalue(),
+                                            __it.bind_lvalue_const(),
+                                        );
+                                    }
+                                    PrefixIncrement::prefix_increment(__it.bind_lvalue());
                                 }
-                                PrefixIncrement::prefix_increment(__it.bind_lvalue());
                             }
-                        }
-                    }))
-                    .bind_lvalue_const(),
-                )
-                .as_ptr();
+                        }))
+                        .bind_lvalue_const(),
+                    )
+                    .as_ptr(),
+                );
                 __v
             })
             .level)
@@ -1458,17 +1476,17 @@ pub unsafe fn test_7() {
     object!(
         low,
         ((pairs_spec_p3_members_order_pairs_Rank, i32)),
-        |low| ((pairs_spec_p3_members_order_pairs_Rank { value: 1 }), 9)
+        |low| (low).write(((pairs_spec_p3_members_order_pairs_Rank { value: 1 }), 9))
     );
     object!(
         high,
         ((pairs_spec_p3_members_order_pairs_Rank, i32)),
-        |high| ((pairs_spec_p3_members_order_pairs_Rank { value: 2 }), 0)
+        |high| (high).write(((pairs_spec_p3_members_order_pairs_Rank { value: 2 }), 0))
     );
     object!(
         high_later,
         ((pairs_spec_p3_members_order_pairs_Rank, i32)),
-        |high_later| ((pairs_spec_p3_members_order_pairs_Rank { value: 2 }), 5)
+        |high_later| (high_later).write(((pairs_spec_p3_members_order_pairs_Rank { value: 2 }), 5))
     );
     assert!(LessThanComparable::is_less(
         (&mut low).bind_lvalue_const(),

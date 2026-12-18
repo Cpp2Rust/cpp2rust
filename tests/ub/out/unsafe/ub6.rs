@@ -56,11 +56,11 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut n: i32 = 2;
-    object!(arr, (Option<Box<[*mut i32]>>), |arr| Some(
+    object!(arr, (Option<Box<[*mut i32]>>), |arr| (arr).write(Some(
         (0..(n as usize))
             .map(|_| std::ptr::null_mut())
             .collect::<Box<[_]>>(),
-    ));
+    )));
     fill_1(&mut arr, &mut n);
     return (any_2(&mut arr, &mut n) as i32);
 }

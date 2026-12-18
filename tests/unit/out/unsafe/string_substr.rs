@@ -20,14 +20,16 @@ pub unsafe fn receiver_0(s: *mut Vec<libc::c_char>, calls: *mut i32) -> *mut Vec
 }
 pub unsafe fn temporary_1(__return: *mut Vec<libc::c_char>, calls: *mut i32) {
     (*calls).prefix_inc();
-    std::slice::from_raw_parts(
-        c"hello".as_ptr(),
-        (0..)
-            .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
-            .count()
-            + 1,
-    )
-    .to_vec();
+    (__return).write(
+        std::slice::from_raw_parts(
+            c"hello".as_ptr(),
+            (0..)
+                .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
+                .count()
+                + 1,
+        )
+        .to_vec(),
+    );
     return;
 }
 pub fn main() {
@@ -37,14 +39,16 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(s, (Vec<libc::c_char>), |s| std::slice::from_raw_parts(
-        c"hello".as_ptr(),
-        (0..)
-            .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
-            .count()
-            + 1
-    )
-    .to_vec());
+    object!(s, (Vec<libc::c_char>), |s| (s).write(
+        std::slice::from_raw_parts(
+            c"hello".as_ptr(),
+            (0..)
+                .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
+                .count()
+                + 1
+        )
+        .to_vec(),
+    ));
     let mut calls: i32 = 0;
     object!(out, (Vec<libc::c_char>), |out| match (
         (receiver_0(&mut s, &mut calls,) as *const Vec<libc::c_char>),
@@ -59,7 +63,7 @@ unsafe fn main_0() -> i32 {
                     );
                 let mut __tmp1 = (&*(__tmp_0 as *const Vec<libc::c_char>))[__range].to_vec();
                 __tmp1.push(0);
-                __tmp1
+                (out).write(__tmp1)
             }
         }
     });
@@ -87,7 +91,7 @@ unsafe fn main_0() -> i32 {
                         let mut __tmp1 =
                             (&*(__tmp_2 as *const Vec<libc::c_char>))[__range].to_vec();
                         __tmp1.push(0);
-                        __tmp1
+                        (&raw mut __v).write(__tmp1)
                     }
                 };
                 __v
@@ -116,7 +120,7 @@ unsafe fn main_0() -> i32 {
                     );
                 let mut __tmp1 = (&*(&mut s as *const Vec<libc::c_char>))[__range].to_vec();
                 __tmp1.push(0);
-                __tmp1
+                (&raw mut __v).write(__tmp1)
             };
             __v
         };
@@ -141,7 +145,7 @@ unsafe fn main_0() -> i32 {
                     );
                 let mut __tmp1 = (&*(&mut s as *const Vec<libc::c_char>))[__range].to_vec();
                 __tmp1.push(0);
-                __tmp1
+                (&raw mut __v).write(__tmp1)
             };
             __v
         };
@@ -170,7 +174,7 @@ unsafe fn main_0() -> i32 {
                     );
                 let mut __tmp1 = (&*(p as *const Vec<libc::c_char>))[__range].to_vec();
                 __tmp1.push(0);
-                __tmp1
+                (&raw mut __v).write(__tmp1)
             };
             __v
         };
@@ -189,14 +193,16 @@ unsafe fn main_0() -> i32 {
                     __tmp_6,
                     match ((temporary!(
                         __tmp_8,
-                        std::slice::from_raw_parts(
-                            c"hello".as_ptr(),
-                            (0..)
-                                .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
-                                .count()
-                                + 1
+                        (&raw mut __tmp_8).write(
+                            std::slice::from_raw_parts(
+                                c"hello".as_ptr(),
+                                (0..)
+                                    .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
+                                    .count()
+                                    + 1
+                            )
+                            .to_vec(),
                         )
-                        .to_vec()
                     ) as *const Vec<libc::c_char>),)
                     {
                         (__tmp_7,) => {
@@ -209,7 +215,7 @@ unsafe fn main_0() -> i32 {
                                 let mut __tmp1 =
                                     (&*(__tmp_7 as *const Vec<libc::c_char>))[__range].to_vec();
                                 __tmp1.push(0);
-                                __tmp1
+                                (&raw mut __tmp_6).write(__tmp1)
                             }
                         }
                     }
@@ -224,7 +230,7 @@ unsafe fn main_0() -> i32 {
                         let mut __tmp1 =
                             (&*(__tmp_5 as *const Vec<libc::c_char>))[__range].to_vec();
                         __tmp1.push(0);
-                        __tmp1
+                        (&raw mut __v).write(__tmp1)
                     }
                 };
                 __v
@@ -247,7 +253,7 @@ unsafe fn main_0() -> i32 {
                     );
                 let mut __tmp1 = (&*(&mut s as *const Vec<libc::c_char>))[__range].to_vec();
                 __tmp1.push(0);
-                __tmp1
+                (&raw mut __v).write(__tmp1)
             };
             __v
         };
@@ -256,16 +262,16 @@ unsafe fn main_0() -> i32 {
         c"empty: %zu\n".as_ptr() as *const libc::c_char,
         (out.len() - 1),
     );
-    object!(field, (Vec<libc::c_char>), |field| {
+    object!(field, (Vec<libc::c_char>), |field| (field).write(
         std::slice::from_raw_parts(
             c"hello".as_ptr(),
             (0..)
                 .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
                 .count()
-                + 1,
+                + 1
         )
-        .to_vec()
-    });
+        .to_vec(),
+    ));
     let mut text: Text = Text { value: &mut field };
     {
         out = {
@@ -278,7 +284,7 @@ unsafe fn main_0() -> i32 {
                     );
                 let mut __tmp1 = (&*(text.value as *const Vec<libc::c_char>))[__range].to_vec();
                 __tmp1.push(0);
-                __tmp1
+                (&raw mut __v).write(__tmp1)
             };
             __v
         };
@@ -294,22 +300,26 @@ unsafe fn main_0() -> i32 {
             (strings),
             ((&mut (CxxInitializerList::new(
                 (temporary!(__tmp_10, {
-                    std::slice::from_raw_parts(
-                        c"hello".as_ptr(),
-                        (0..)
-                            .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
-                            .count()
-                            + 1,
-                    )
-                    .to_vec();
-                    std::slice::from_raw_parts(
-                        c"world".as_ptr(),
-                        (0..)
-                            .take_while(|&i| *c"world".as_ptr().add(i) != 0)
-                            .count()
-                            + 1,
-                    )
-                    .to_vec();
+                    (&raw mut (*&raw mut __tmp_10)[0]).write(
+                        std::slice::from_raw_parts(
+                            c"hello".as_ptr(),
+                            (0..)
+                                .take_while(|&i| *c"hello".as_ptr().add(i) != 0)
+                                .count()
+                                + 1,
+                        )
+                        .to_vec(),
+                    );
+                    (&raw mut (*&raw mut __tmp_10)[1]).write(
+                        std::slice::from_raw_parts(
+                            c"world".as_ptr(),
+                            (0..)
+                                .take_while(|&i| *c"world".as_ptr().add(i) != 0)
+                                .count()
+                                + 1,
+                        )
+                        .to_vec(),
+                    );
                 }) as *const Vec<libc::c_char>),
                 2,
             )))
@@ -332,7 +342,7 @@ unsafe fn main_0() -> i32 {
                         );
                     let mut __tmp1 = (&*(__tmp_11 as *const Vec<libc::c_char>))[__range].to_vec();
                     __tmp1.push(0);
-                    __tmp1
+                    (&raw mut __v).write(__tmp1)
                 }
             };
             __v

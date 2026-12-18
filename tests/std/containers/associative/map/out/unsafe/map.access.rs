@@ -8,7 +8,8 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn test_0() {
-    object!(m, (Map<i32, (i32, Vec<libc::c_char>)>), |m| Map::new());
+    object!(m, (Map<i32, (i32, Vec<libc::c_char>)>), |m| (m)
+        .write(Map::new()));
     let mut key: i32 = 1;
     assert!((((*m.subscript(&key, || vec![0])).len() - 1) == (0_usize)));
     assert!(
@@ -17,13 +18,14 @@ pub unsafe fn test_0() {
     assert!(
         (({
             let mut __v: usize = ZeroInitialization::zero_init();
-            m.len();
+            (&raw mut __v).write(m.len());
             __v
         }) == (1_usize))
     );
 }
 pub unsafe fn test_1() {
-    object!(m, (Map<i32, (i32, Vec<libc::c_char>)>), |m| Map::new());
+    object!(m, (Map<i32, (i32, Vec<libc::c_char>)>), |m| (m)
+        .write(Map::new()));
     assert!((((*m.subscript_move(&mut (1), || vec![0])).len() - 1) == (0_usize)));
     assert!(
         (((*(*m.subscript_move(&mut (1), || vec![0])).as_ptr()) as i32)
@@ -32,7 +34,7 @@ pub unsafe fn test_1() {
     assert!(
         (({
             let mut __v: usize = ZeroInitialization::zero_init();
-            m.len();
+            (&raw mut __v).write(m.len());
             __v
         }) == (1_usize))
     );

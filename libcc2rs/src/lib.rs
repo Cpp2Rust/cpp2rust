@@ -251,6 +251,7 @@ pub mod unsafe_model {
     pub use crate::MultiplicationAssignmentUnsafe as MultiplicationAssignment;
     pub use crate::MultiplicationUnsafe as Multiplication;
     pub use crate::NotEqualComparableUnsafe as NotEqualComparable;
+    pub use crate::NumericLimits;
     pub use crate::ParameterObjectUnsafe as ParameterObject;
     pub use crate::PartiallyOrderedWithUnsafe as PartiallyOrderedWith;
     pub use crate::PointerToMemberUnsafe as PointerToMember;
