@@ -183,3 +183,14 @@ unsafe fn f27<
 ) -> bool {
     Cpp17EqualityComparable::is_equal(a0, a1)
 }
+
+unsafe fn f28<T1: CppIterator<T2>, T2>(ret: *mut *mut T2, a0: LvalueRef<Const<T1>>) {
+    ret.write(Indirection::indirection(a0).as_ptr())
+}
+
+unsafe fn f29<T1: CppIterator<T2>, T2: CopyConstructible>(ret: *mut T2, a0: LvalueRef<Const<T1>>) {
+    CopyConstructible::copy_constructor(
+        ret,
+        Indirection::indirection(a0).as_ptr().bind_lvalue_const(),
+    )
+}
