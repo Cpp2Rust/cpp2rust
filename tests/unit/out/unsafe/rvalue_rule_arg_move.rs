@@ -97,11 +97,11 @@ unsafe fn main_0() -> i32 {
     };
     let mut ok: bool = ((((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1))
         && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (1)))
-        && (((*((&mut *CxxVector::element((&mut v).bind_lvalue(), 0_usize)).as_ptr()
+        && (((*((CxxVector::element((&mut v).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
             as *mut Elem))
             .v)
             == (1)))
-        && (((*((&mut *CxxVector::element((&mut v).bind_lvalue(), 1_usize)).as_ptr()
+        && (((*((CxxVector::element((&mut v).bind_lvalue(), 1_usize).bind_lvalue()).as_ptr()
             as *mut Elem))
             .v)
             == (2));

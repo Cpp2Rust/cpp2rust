@@ -315,31 +315,31 @@ pub fn test_20() {
         }
     };
     assert!(
-        (((CxxVector::element((values.as_pointer()).bind_lvalue(), 0_usize))
+        (((CxxVector::element((values.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
             .as_pointer()
             .read())
             == 5)
     );
     assert!(
-        (((CxxVector::element((values.as_pointer()).bind_lvalue(), 1_usize))
+        (((CxxVector::element((values.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
             .as_pointer()
             .read())
             == 4)
     );
     assert!(
-        (((CxxVector::element((values.as_pointer()).bind_lvalue(), 2_usize))
+        (((CxxVector::element((values.as_pointer()).bind_lvalue(), 2_usize).bind_lvalue())
             .as_pointer()
             .read())
             == 3)
     );
     assert!(
-        (((CxxVector::element((values.as_pointer()).bind_lvalue(), 3_usize))
+        (((CxxVector::element((values.as_pointer()).bind_lvalue(), 3_usize).bind_lvalue())
             .as_pointer()
             .read())
             == 1)
     );
     assert!(
-        (((CxxVector::element((values.as_pointer()).bind_lvalue(), 4_usize))
+        (((CxxVector::element((values.as_pointer()).bind_lvalue(), 4_usize).bind_lvalue())
             .as_pointer()
             .read())
             == -1_i32)

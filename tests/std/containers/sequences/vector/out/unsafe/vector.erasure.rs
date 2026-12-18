@@ -21,10 +21,10 @@ pub unsafe fn test_0() {
     );
     assert!(
         (((CxxVector::size((&mut v).bind_lvalue_const())) == (2_usize))
-            && ((*((&mut *CxxVector::element((&mut v).bind_lvalue(), 0_usize)).as_ptr()
+            && ((*((CxxVector::element((&mut v).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
                 as *mut i32))
                 == (2)))
-            && ((*((&mut *CxxVector::element((&mut v).bind_lvalue(), 1_usize)).as_ptr()
+            && ((*((CxxVector::element((&mut v).bind_lvalue(), 1_usize).bind_lvalue()).as_ptr()
                 as *mut i32))
                 == (3))
     );
@@ -103,21 +103,21 @@ pub unsafe fn test_1() {
     );
     assert!(((CxxVector::size((&mut v).bind_lvalue_const())) == (2_usize)));
     assert!(
-        (((*((&mut *CxxVector::element((&mut v).bind_lvalue(), 0_usize)).as_ptr()
+        (((*((CxxVector::element((&mut v).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
             as *mut p1_erase_records_Item))
             .key)
             == (2))
-            && (((*((&mut *CxxVector::element((&mut v).bind_lvalue(), 0_usize)).as_ptr()
+            && (((*((CxxVector::element((&mut v).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
                 as *mut p1_erase_records_Item))
                 .payload)
                 == (20))
     );
     assert!(
-        (((*((&mut *CxxVector::element((&mut v).bind_lvalue(), 1_usize)).as_ptr()
+        (((*((CxxVector::element((&mut v).bind_lvalue(), 1_usize).bind_lvalue()).as_ptr()
             as *mut p1_erase_records_Item))
             .key)
             == (3))
-            && (((*((&mut *CxxVector::element((&mut v).bind_lvalue(), 1_usize)).as_ptr()
+            && (((*((CxxVector::element((&mut v).bind_lvalue(), 1_usize).bind_lvalue()).as_ptr()
                 as *mut p1_erase_records_Item))
                 .payload)
                 == (40))

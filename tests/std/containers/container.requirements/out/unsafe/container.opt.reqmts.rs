@@ -37,7 +37,7 @@ pub unsafe fn test_0() {
             )),
         );
         let __b = libcc2rs::PartialOrdering::from(
-            (*((&raw const libcc2rs::STRONG_ORDERING_LESS).as_ptr()
+            (*(((&raw const libcc2rs::STRONG_ORDERING_LESS).bind_lvalue_const()).as_ptr()
                 as *const libcc2rs::StrongOrdering)),
         );
         libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
@@ -52,7 +52,7 @@ pub unsafe fn test_0() {
             )),
         );
         let __b = libcc2rs::PartialOrdering::from(
-            (*((&raw const libcc2rs::STRONG_ORDERING_GREATER).as_ptr()
+            (*(((&raw const libcc2rs::STRONG_ORDERING_GREATER).bind_lvalue_const()).as_ptr()
                 as *const libcc2rs::StrongOrdering)),
         );
         libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
@@ -67,7 +67,7 @@ pub unsafe fn test_0() {
             )),
         );
         let __b = libcc2rs::PartialOrdering::from(
-            (*((&raw const libcc2rs::STRONG_ORDERING_EQUAL).as_ptr()
+            (*(((&raw const libcc2rs::STRONG_ORDERING_EQUAL).bind_lvalue_const()).as_ptr()
                 as *const libcc2rs::StrongOrdering)),
         );
         libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
@@ -82,7 +82,7 @@ pub unsafe fn test_0() {
             )),
         );
         let __b = libcc2rs::PartialOrdering::from(
-            (*((&raw const libcc2rs::STRONG_ORDERING_LESS).as_ptr()
+            (*(((&raw const libcc2rs::STRONG_ORDERING_LESS).bind_lvalue_const()).as_ptr()
                 as *const libcc2rs::StrongOrdering)),
         );
         libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
@@ -151,7 +151,7 @@ pub unsafe fn test_1() {
             )),
         );
         let __b = libcc2rs::PartialOrdering::from(
-            (*((&raw const libcc2rs::WEAK_ORDERING_LESS).as_ptr()
+            (*(((&raw const libcc2rs::WEAK_ORDERING_LESS).bind_lvalue_const()).as_ptr()
                 as *const libcc2rs::WeakOrdering)),
         );
         libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
@@ -166,7 +166,7 @@ pub unsafe fn test_1() {
             )),
         );
         let __b = libcc2rs::PartialOrdering::from(
-            (*((&raw const libcc2rs::WEAK_ORDERING_GREATER).as_ptr()
+            (*(((&raw const libcc2rs::WEAK_ORDERING_GREATER).bind_lvalue_const()).as_ptr()
                 as *const libcc2rs::WeakOrdering)),
         );
         libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
@@ -181,7 +181,7 @@ pub unsafe fn test_1() {
             )),
         );
         let __b = libcc2rs::PartialOrdering::from(
-            (*((&raw const libcc2rs::WEAK_ORDERING_EQUIVALENT).as_ptr()
+            (*(((&raw const libcc2rs::WEAK_ORDERING_EQUIVALENT).bind_lvalue_const()).as_ptr()
                 as *const libcc2rs::WeakOrdering)),
         );
         libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
@@ -220,14 +220,14 @@ impl p4_user_three_way_elements_Version {
         let this = (this.as_ptr() as *const p4_user_three_way_elements_Version);
         let o = (o.as_ptr() as *const p4_user_three_way_elements_Version);
         if (((*this).major) < ((*o).major)) {
-            return (*((&raw const libcc2rs::STRONG_ORDERING_LESS).as_ptr()
+            return (*(((&raw const libcc2rs::STRONG_ORDERING_LESS).bind_lvalue_const()).as_ptr()
                 as *const libcc2rs::StrongOrdering));
         }
         if (((*this).major) > ((*o).major)) {
-            return (*((&raw const libcc2rs::STRONG_ORDERING_GREATER).as_ptr()
+            return (*(((&raw const libcc2rs::STRONG_ORDERING_GREATER).bind_lvalue_const()).as_ptr()
                 as *const libcc2rs::StrongOrdering));
         }
-        return (*((&raw const libcc2rs::STRONG_ORDERING_EQUAL).as_ptr()
+        return (*(((&raw const libcc2rs::STRONG_ORDERING_EQUAL).bind_lvalue_const()).as_ptr()
             as *const libcc2rs::StrongOrdering));
     }
     pub unsafe fn operator_eq(
@@ -319,7 +319,7 @@ pub unsafe fn test_2() {
             )),
         );
         let __b = libcc2rs::PartialOrdering::from(
-            (*((&raw const libcc2rs::STRONG_ORDERING_LESS).as_ptr()
+            (*(((&raw const libcc2rs::STRONG_ORDERING_LESS).bind_lvalue_const()).as_ptr()
                 as *const libcc2rs::StrongOrdering)),
         );
         libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
@@ -368,7 +368,7 @@ pub unsafe fn test_3() {
             )),
         );
         let __b = libcc2rs::PartialOrdering::from(
-            (*((&raw const libcc2rs::PARTIAL_ORDERING_UNORDERED).as_ptr()
+            (*(((&raw const libcc2rs::PARTIAL_ORDERING_UNORDERED).bind_lvalue_const()).as_ptr()
                 as *const libcc2rs::PartialOrdering)),
         );
         libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
@@ -454,7 +454,7 @@ pub unsafe fn test_4() {
             )),
         );
         let __b = libcc2rs::PartialOrdering::from(
-            (*((&raw const libcc2rs::STRONG_ORDERING_LESS).as_ptr()
+            (*(((&raw const libcc2rs::STRONG_ORDERING_LESS).bind_lvalue_const()).as_ptr()
                 as *const libcc2rs::StrongOrdering)),
         );
         libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)

@@ -99,11 +99,13 @@ pub static mut global_counter_8: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut seed_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
-        (*((&mut (*(*std::cell::LazyCell::force_mut(&mut *&raw mut global_map_6)).subscript(
-            &(*std::cell::LazyCell::force_mut(&mut *&raw mut global_key_7)),
-            || 0_i32,
-        )))
-            .as_ptr() as *mut i32)) = 10;
+        (*(((*std::cell::LazyCell::force_mut(&mut *&raw mut global_map_6))
+            .subscript(
+                &(*std::cell::LazyCell::force_mut(&mut *&raw mut global_key_7)),
+                || 0_i32,
+            )
+            .bind_lvalue())
+        .as_ptr() as *mut i32)) = 10;
         0
     }
 });
@@ -129,19 +131,30 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut ok: bool = (((*std::cell::LazyCell::force_mut(&mut *&raw mut global_counter_8))
-        == (1))
-        && (!(*(((*std::cell::LazyCell::force_mut(&mut *&raw mut global_hit_10)).1).as_ptr()
-            as *mut bool))))
-        && ((*(((*Indirection::indirection(
-            (&mut (*(((*std::cell::LazyCell::force_mut(&mut *&raw mut global_hit_10)).0).as_ptr()
-                as *mut BidirectionalIterator<(i32, i32)>)))
-                .bind_lvalue_const(),
-        )
-        .as_ptr())
-        .1)
+    let mut ok: bool =
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut global_counter_8)) == (1))
+            && (!(*(((&raw const (*(&mut (*std::cell::LazyCell::force_mut(
+                &mut *&raw mut global_hit_10,
+            ))
+                as *const (BidirectionalIterator<(i32, i32)>, bool)))
+                .1)
+                .bind_lvalue_const())
+            .as_ptr() as *mut bool))))
+            && ((*(((&raw const (*(Indirection::indirection(
+                (&mut (*(((&raw const (*(&mut (*std::cell::LazyCell::force_mut(
+                    &mut *&raw mut global_hit_10,
+                ))
+                    as *const (BidirectionalIterator<(i32, i32)>, bool)))
+                    .0)
+                    .bind_lvalue_const())
+                .as_ptr() as *mut BidirectionalIterator<(i32, i32)>)))
+                    .bind_lvalue_const(),
+            )
+            .as_ptr() as *const (i32, i32)))
+                .1)
+                .bind_lvalue_const())
             .as_ptr() as *mut i32))
-            == (10));
+                == (10));
     let mut rows: i32 = 0;
     {
         let mut subset: i32 = 0;
@@ -175,9 +188,10 @@ unsafe fn main_0() -> i32 {
                                                             'for_body: {
                                                                 if (((subset) & ((1) << (k))) != 0)
                                                                 {
-                                                                    (*((&mut (*m
-                                                                        .subscript(&k, || 0_i32)))
-                                                                        .as_ptr()
+                                                                    (*((m
+                                                                        .subscript(&k, || 0_i32)
+                                                                        .bind_lvalue())
+                                                                    .as_ptr()
                                                                         as *mut i32)) =
                                                                         ((10) + (k));
                                                                     size.prefix_inc();
@@ -225,7 +239,15 @@ unsafe fn main_0() -> i32 {
                                                             as i32))
                                                         != 0;
                                                     ok = ((ok as i32)
-                                                        & ((((*((result.1).as_ptr() as *mut bool))
+                                                        & ((((*(((&raw const (*(&mut result
+                                                            as *const (
+                                                                BidirectionalIterator<(i32, i32)>,
+                                                                bool,
+                                                            )))
+                                                            .1)
+                                                            .bind_lvalue_const())
+                                                        .as_ptr()
+                                                            as *mut bool))
                                                             as i32)
                                                             == (!(hit) as i32))
                                                             as i32))
@@ -233,7 +255,17 @@ unsafe fn main_0() -> i32 {
                                                     let mut found: bool = {
                                                         temporary!(__tmp_6: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
                                                         Cpp17EqualityComparable::is_equal(
-                                                            (&mut (*((result.0).as_ptr()
+                                                            (&mut (*(((&raw const (*(&mut result
+                                                                as *const (
+                                                                    BidirectionalIterator<(
+                                                                        i32,
+                                                                        i32,
+                                                                    )>,
+                                                                    bool,
+                                                                )))
+                                                                .0)
+                                                                .bind_lvalue_const())
+                                                            .as_ptr()
                                                                 as *mut BidirectionalIterator<(
                                                                     i32,
                                                                     i32,
@@ -248,42 +280,8 @@ unsafe fn main_0() -> i32 {
                                                         )
                                                     };
                                                     ok = ((ok as i32) & (found as i32)) != 0;
-                                                    ok = ((ok as i32)
-                                                        & (((*(((*Indirection::indirection(
-                                                            (&mut (*((result.0).as_ptr()
-                                                                as *mut BidirectionalIterator<(
-                                                                    i32,
-                                                                    i32,
-                                                                )>)))
-                                                                .bind_lvalue_const(),
-                                                        )
-                                                        .as_ptr())
-                                                        .0)
-                                                            .as_ptr()
-                                                            as *const i32))
-                                                            == (key))
-                                                            as i32))
-                                                        != 0;
-                                                    ok = ((ok as i32)
-                                                        & (((*(((*Indirection::indirection(
-                                                            (&mut (*((result.0).as_ptr()
-                                                                as *mut BidirectionalIterator<(
-                                                                    i32,
-                                                                    i32,
-                                                                )>)))
-                                                                .bind_lvalue_const(),
-                                                        )
-                                                        .as_ptr())
-                                                        .1)
-                                                            .as_ptr()
-                                                            as *mut i32))
-                                                            == (if hit {
-                                                                ((10) + (key))
-                                                            } else {
-                                                                ((initial) + (!(post != 0) as i32))
-                                                            }))
-                                                            as i32))
-                                                        != 0;
+                                                    ok = ( ( ok as i32 ) & ( ( ( ( ( * (((&raw const (*(Indirection::indirection((& mut ( * (((&raw const (*(& mut result  as *const (BidirectionalIterator<(i32, i32)>, bool))).0).bind_lvalue_const()).as_ptr() as *mut BidirectionalIterator<(i32, i32)> ) ) ).bind_lvalue_const()).as_ptr()  as *const (i32, i32))).0).bind_lvalue_const()).as_ptr() as *const i32 ) ) ) == ( key ) ) ) as i32 ) ) != 0 ;
+                                                    ok = ( ( ok as i32 ) & ( ( ( ( ( * (((&raw const (*(Indirection::indirection((& mut ( * (((&raw const (*(& mut result  as *const (BidirectionalIterator<(i32, i32)>, bool))).0).bind_lvalue_const()).as_ptr() as *mut BidirectionalIterator<(i32, i32)> ) ) ).bind_lvalue_const()).as_ptr()  as *const (i32, i32))).1).bind_lvalue_const()).as_ptr() as *mut i32 ) ) ) == ( ( if hit { ( ( 10 ) + ( key ) ) } else { ( ( initial ) + ( ( ! ( ( post != 0 ) ) as i32 ) ) ) } ) ) ) ) as i32 ) ) != 0 ;
                                                     ok = ((ok as i32)
                                                         & (((m.len())
                                                             == (((size) + (!(hit) as i32))
@@ -350,14 +348,21 @@ unsafe fn main_0() -> i32 {
             as i32))
         != 0;
     ok = ((ok as i32)
-        & (((!(*((hit.1).as_ptr() as *mut bool)))
-            && (((*(((*Indirection::indirection(
-                (&mut (*((hit.0).as_ptr() as *mut BidirectionalIterator<(i32, Item)>)))
+        & (((!(*(((&raw const (*(&mut hit as *const (BidirectionalIterator<(i32, Item)>, bool))).1)
+            .bind_lvalue_const())
+        .as_ptr() as *mut bool)))
+            && (((*(((&raw const (*(Indirection::indirection(
+                (&mut (*(((&raw const (*(&mut hit
+                    as *const (BidirectionalIterator<(i32, Item)>, bool)))
+                    .0)
+                    .bind_lvalue_const())
+                .as_ptr() as *mut BidirectionalIterator<(i32, Item)>)))
                     .bind_lvalue_const(),
             )
-            .as_ptr())
-            .1)
-                .as_ptr() as *mut Item))
+            .as_ptr() as *const (i32, Item)))
+                .1)
+                .bind_lvalue_const())
+            .as_ptr() as *mut Item))
                 .value)
                 == (10))) as i32))
         != 0;
@@ -382,7 +387,12 @@ unsafe fn main_0() -> i32 {
             as i32))
         != 0;
     ok = ((ok as i32)
-        & (((!(*((move_hit.1).as_ptr() as *mut bool))) && ((source.value) == (20))) as i32))
+        & (((!(*(((&raw const (*(&mut move_hit
+            as *const (BidirectionalIterator<(i32, Item)>, bool)))
+            .1)
+            .bind_lvalue_const())
+        .as_ptr() as *mut bool)))
+            && ((source.value) == (20))) as i32))
         != 0;
     key.prefix_inc();
     let mut copied: (BidirectionalIterator<(i32, Item)>, bool) = match ((((argument_4(
@@ -406,14 +416,22 @@ unsafe fn main_0() -> i32 {
             as i32))
         != 0;
     ok = ((ok as i32)
-        & (((*((copied.1).as_ptr() as *mut bool))
-            && (((*(((*Indirection::indirection(
-                (&mut (*((copied.0).as_ptr() as *mut BidirectionalIterator<(i32, Item)>)))
+        & (((*(((&raw const (*(&mut copied as *const (BidirectionalIterator<(i32, Item)>, bool)))
+            .1)
+            .bind_lvalue_const())
+        .as_ptr() as *mut bool))
+            && (((*(((&raw const (*(Indirection::indirection(
+                (&mut (*(((&raw const (*(&mut copied
+                    as *const (BidirectionalIterator<(i32, Item)>, bool)))
+                    .0)
+                    .bind_lvalue_const())
+                .as_ptr() as *mut BidirectionalIterator<(i32, Item)>)))
                     .bind_lvalue_const(),
             )
-            .as_ptr())
-            .1)
-                .as_ptr() as *mut Item))
+            .as_ptr() as *const (i32, Item)))
+                .1)
+                .bind_lvalue_const())
+            .as_ptr() as *mut Item))
                 .value)
                 == (20))) as i32))
         != 0;
@@ -438,14 +456,22 @@ unsafe fn main_0() -> i32 {
             as i32))
         != 0;
     ok = ((ok as i32)
-        & ((((*((moved.1).as_ptr() as *mut bool))
-            && (((*(((*Indirection::indirection(
-                (&mut (*((moved.0).as_ptr() as *mut BidirectionalIterator<(i32, Item)>)))
+        & ((((*(((&raw const (*(&mut moved as *const (BidirectionalIterator<(i32, Item)>, bool)))
+            .1)
+            .bind_lvalue_const())
+        .as_ptr() as *mut bool))
+            && (((*(((&raw const (*(Indirection::indirection(
+                (&mut (*(((&raw const (*(&mut moved
+                    as *const (BidirectionalIterator<(i32, Item)>, bool)))
+                    .0)
+                    .bind_lvalue_const())
+                .as_ptr() as *mut BidirectionalIterator<(i32, Item)>)))
                     .bind_lvalue_const(),
             )
-            .as_ptr())
-            .1)
-                .as_ptr() as *mut Item))
+            .as_ptr() as *const (i32, Item)))
+                .1)
+                .bind_lvalue_const())
+            .as_ptr() as *mut Item))
                 .value)
                 == (20)))
             && ((source.value) == (-1_i32))) as i32))
@@ -484,7 +510,11 @@ unsafe fn main_0() -> i32 {
         & ((((((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) == (5))
             && ((counter) == (5)))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)) == (0)))
-            && (!(*((ref_hit.1).as_ptr() as *mut bool)))) as i32))
+            && (!(*(((&raw const (*(&mut ref_hit
+                as *const (BidirectionalIterator<(i32, RefItem)>, bool)))
+                .1)
+                .bind_lvalue_const())
+            .as_ptr() as *mut bool)))) as i32))
         != 0;
     key.prefix_inc();
     let mut ref_new: (BidirectionalIterator<(i32, RefItem)>, bool) = {
@@ -504,25 +534,39 @@ unsafe fn main_0() -> i32 {
         & ((((((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) == (6))
             && ((counter) == (7)))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)) == (1)))
-            && (*((ref_new.1).as_ptr() as *mut bool))) as i32))
+            && (*(((&raw const (*(&mut ref_new
+                as *const (BidirectionalIterator<(i32, RefItem)>, bool)))
+                .1)
+                .bind_lvalue_const())
+            .as_ptr() as *mut bool))) as i32))
         != 0;
     ok = ((ok as i32)
-        & (((((*(((*Indirection::indirection(
-            (&mut (*((ref_hit.0).as_ptr() as *mut BidirectionalIterator<(i32, RefItem)>)))
+        & (((((*(((&raw const (*(Indirection::indirection(
+            (&mut (*(((&raw const (*(&mut ref_hit
+                as *const (BidirectionalIterator<(i32, RefItem)>, bool)))
+                .0)
+                .bind_lvalue_const())
+            .as_ptr() as *mut BidirectionalIterator<(i32, RefItem)>)))
                 .bind_lvalue_const(),
         )
-        .as_ptr())
-        .1)
-            .as_ptr() as *mut RefItem))
+        .as_ptr() as *const (i32, RefItem)))
+            .1)
+            .bind_lvalue_const())
+        .as_ptr() as *mut RefItem))
             .value)
             == (5))
-            && (((*(((*Indirection::indirection(
-                (&mut (*((ref_new.0).as_ptr() as *mut BidirectionalIterator<(i32, RefItem)>)))
+            && (((*(((&raw const (*(Indirection::indirection(
+                (&mut (*(((&raw const (*(&mut ref_new
+                    as *const (BidirectionalIterator<(i32, RefItem)>, bool)))
+                    .0)
+                    .bind_lvalue_const())
+                .as_ptr() as *mut BidirectionalIterator<(i32, RefItem)>)))
                     .bind_lvalue_const(),
             )
-            .as_ptr())
-            .1)
-                .as_ptr() as *mut RefItem))
+            .as_ptr() as *const (i32, RefItem)))
+                .1)
+                .bind_lvalue_const())
+            .as_ptr() as *mut RefItem))
                 .value)
                 == (7))) as i32))
         != 0;
@@ -548,7 +592,11 @@ unsafe fn main_0() -> i32 {
         & ((((((*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)) == (1))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)) == (0)))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)) == (0)))
-            && (!(*((temporary_hit.1).as_ptr() as *mut bool)))) as i32))
+            && (!(*(((&raw const (*(&mut temporary_hit
+                as *const (BidirectionalIterator<(i32, Item)>, bool)))
+                .1)
+                .bind_lvalue_const())
+            .as_ptr() as *mut bool)))) as i32))
         != 0;
     key.prefix_inc();
     key.prefix_inc();
@@ -567,16 +615,25 @@ unsafe fn main_0() -> i32 {
         & ((((((*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)) == (2))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)) == (0)))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)) == (1)))
-            && (*((temporary_new.1).as_ptr() as *mut bool))) as i32))
+            && (*(((&raw const (*(&mut temporary_new
+                as *const (BidirectionalIterator<(i32, Item)>, bool)))
+                .1)
+                .bind_lvalue_const())
+            .as_ptr() as *mut bool))) as i32))
         != 0;
     ok = ((ok as i32)
-        & ((((*(((*Indirection::indirection(
-            (&mut (*((temporary_new.0).as_ptr() as *mut BidirectionalIterator<(i32, Item)>)))
+        & ((((*(((&raw const (*(Indirection::indirection(
+            (&mut (*(((&raw const (*(&mut temporary_new
+                as *const (BidirectionalIterator<(i32, Item)>, bool)))
+                .0)
+                .bind_lvalue_const())
+            .as_ptr() as *mut BidirectionalIterator<(i32, Item)>)))
                 .bind_lvalue_const(),
         )
-        .as_ptr())
-        .1)
-            .as_ptr() as *mut Item))
+        .as_ptr() as *const (i32, Item)))
+            .1)
+            .bind_lvalue_const())
+        .as_ptr() as *mut Item))
             .value)
             == (40)) as i32))
         != 0;

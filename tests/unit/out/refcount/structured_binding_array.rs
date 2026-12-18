@@ -29,12 +29,16 @@ fn main_0() -> i32 {
     assert!(({ ((*arr.borrow())[(0) as usize] == 7) }));
     assert!(({ ((*arr.borrow())[(2) as usize] == 5) }));
     let std_arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[i32]>::from([4, 5, 6])));
-    let mut last: i32 = (({ &mut (*std_arr.borrow_mut())[2] }).as_pointer().read());
-    ({ &mut (*std_arr.borrow_mut())[0] }).as_pointer().write(8);
+    let mut last: i32 = ((std_arr.as_pointer().decay().offset(2).bind_lvalue())
+        .as_pointer()
+        .read());
+    (std_arr.as_pointer().decay().offset(0).bind_lvalue())
+        .as_pointer()
+        .write(8);
     let __decomp_2: Ptr<Box<[i32]>> = std_arr.as_pointer();
-    let p: Ptr<i32> = (__decomp_2.with_mut(|__b0| &mut (*__b0)[0])).as_pointer();
-    let q: Ptr<i32> = (__decomp_2.with_mut(|__b0| &mut (*__b0)[1])).as_pointer();
-    let r: Ptr<i32> = (__decomp_2.with_mut(|__b0| &mut (*__b0)[2])).as_pointer();
+    let p: Ptr<i32> = ((__decomp_2).clone().decay().offset(0).bind_lvalue()).as_pointer();
+    let q: Ptr<i32> = ((__decomp_2).clone().decay().offset(1).bind_lvalue()).as_pointer();
+    let r: Ptr<i32> = ((__decomp_2).clone().decay().offset(2).bind_lvalue()).as_pointer();
     {
         q.with_mut(|__v| *__v = *__v + 10)
     };

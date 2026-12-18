@@ -73,11 +73,11 @@ pub fn two_1(a: LvalueRef<Const<CxxVector<i32>>>, b: LvalueRef<Const<CxxVector<i
     let a = a.as_pointer();
     let b = b.as_pointer();
     return ({
-        ((CxxVector::element_const(((a).clone()).bind_lvalue_const(), 0_usize))
+        ((CxxVector::element_const(((a).clone()).bind_lvalue_const(), 0_usize).bind_lvalue_const())
             .as_pointer()
             .read())
     } + {
-        ((CxxVector::element_const(((b).clone()).bind_lvalue_const(), 2_usize))
+        ((CxxVector::element_const(((b).clone()).bind_lvalue_const(), 2_usize).bind_lvalue_const())
             .as_pointer()
             .read())
     });

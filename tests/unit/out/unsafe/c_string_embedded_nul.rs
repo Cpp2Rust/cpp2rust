@@ -24,11 +24,11 @@ unsafe fn main_0() -> i32 {
     ];
     libc::fputs(
         (buf.as_mut_ptr()).cast_const(),
-        (*((c_stdout()).as_ptr() as *mut *mut ::libc::FILE)),
+        (*((c_stdout_var().bind_lvalue()).as_ptr() as *mut *mut ::libc::FILE)),
     );
     libc::fputc(
         (('|' as libc::c_char) as i32),
-        (*((c_stdout()).as_ptr() as *mut *mut ::libc::FILE)),
+        (*((c_stdout_var().bind_lvalue()).as_ptr() as *mut *mut ::libc::FILE)),
     );
     libc::puts((buf.as_mut_ptr()).cast_const());
     let mut s: Vec<libc::c_char> = {

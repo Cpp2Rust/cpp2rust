@@ -84,36 +84,51 @@ unsafe fn main_0() -> i32 {
     let _dtor_n4 = std::mem::DropGuard::new(&raw mut n4, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    let mut ptr1: *mut node_t = (&mut (*((tree.as_deref().map_or(::std::ptr::null_mut(), |v| {
-        v as *const node_t as *mut node_t
-    }))
+    let mut ptr1: *mut node_t = (&mut (*((tree
+        .as_deref()
+        .map_or(::std::ptr::null_mut(), |v| {
+            v as *const node_t as *mut node_t
+        })
+        .bind_lvalue())
     .as_ptr() as *mut node_t)) as *mut node_t);
     ptr1 = insert_1(
         ptr1,
-        (&mut (*((n1.as_deref().map_or(::std::ptr::null_mut(), |v| {
-            v as *const node_t as *mut node_t
-        }))
+        (&mut (*((n1
+            .as_deref()
+            .map_or(::std::ptr::null_mut(), |v| {
+                v as *const node_t as *mut node_t
+            })
+            .bind_lvalue())
         .as_ptr() as *mut node_t)) as *mut node_t),
     );
     ptr1 = insert_1(
         ptr1,
-        (&mut (*((n2.as_deref().map_or(::std::ptr::null_mut(), |v| {
-            v as *const node_t as *mut node_t
-        }))
+        (&mut (*((n2
+            .as_deref()
+            .map_or(::std::ptr::null_mut(), |v| {
+                v as *const node_t as *mut node_t
+            })
+            .bind_lvalue())
         .as_ptr() as *mut node_t)) as *mut node_t),
     );
     ptr1 = insert_1(
         ptr1,
-        (&mut (*((n3.as_deref().map_or(::std::ptr::null_mut(), |v| {
-            v as *const node_t as *mut node_t
-        }))
+        (&mut (*((n3
+            .as_deref()
+            .map_or(::std::ptr::null_mut(), |v| {
+                v as *const node_t as *mut node_t
+            })
+            .bind_lvalue())
         .as_ptr() as *mut node_t)) as *mut node_t),
     );
     ptr1 = insert_1(
         ptr1,
-        (&mut (*((n4.as_deref().map_or(::std::ptr::null_mut(), |v| {
-            v as *const node_t as *mut node_t
-        }))
+        (&mut (*((n4
+            .as_deref()
+            .map_or(::std::ptr::null_mut(), |v| {
+                v as *const node_t as *mut node_t
+            })
+            .bind_lvalue())
         .as_ptr() as *mut node_t)) as *mut node_t),
     );
     assert!(

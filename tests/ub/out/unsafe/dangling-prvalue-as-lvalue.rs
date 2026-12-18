@@ -34,8 +34,7 @@ unsafe fn main_0() -> i32 {
                     (&raw mut __tmp_0).write(CxxVector::begin((&mut v).bind_lvalue()))
                 ))
                 .bind_lvalue_const(),
-            )
-            .as_ptr())
+            ))
             .as_ptr() as *mut i32)),
         )))
         .as_ptr() as *const i32)

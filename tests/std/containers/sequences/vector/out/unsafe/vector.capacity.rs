@@ -31,22 +31,28 @@ pub unsafe fn test_0() {
         (v),
         (1_usize,)
     ));
-    (*((&mut *CxxVector::element((&mut v).bind_lvalue(), 0_usize)).as_ptr() as *mut Foo)).v = 5;
-    (*((&mut *CxxVector::element((&mut v).bind_lvalue(), 0_usize)).as_ptr() as *mut Foo)).w = 9;
+    (*((CxxVector::element((&mut v).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr() as *mut Foo))
+        .v = 5;
+    (*((CxxVector::element((&mut v).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr() as *mut Foo))
+        .w = 9;
     CxxVector::resize((&mut v).bind_lvalue(), 0_usize);
     CxxVector::resize((&mut v).bind_lvalue(), 2_usize);
     assert!(
-        (((*((&mut *CxxVector::element((&mut v).bind_lvalue(), 0_usize)).as_ptr() as *mut Foo)).v)
+        (((*((CxxVector::element((&mut v).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
+            as *mut Foo))
+            .v)
             == (0))
-            && (((*((&mut *CxxVector::element((&mut v).bind_lvalue(), 0_usize)).as_ptr()
+            && (((*((CxxVector::element((&mut v).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
                 as *mut Foo))
                 .w)
                 == (7))
     );
     assert!(
-        (((*((&mut *CxxVector::element((&mut v).bind_lvalue(), 1_usize)).as_ptr() as *mut Foo)).v)
+        (((*((CxxVector::element((&mut v).bind_lvalue(), 1_usize).bind_lvalue()).as_ptr()
+            as *mut Foo))
+            .v)
             == (0))
-            && (((*((&mut *CxxVector::element((&mut v).bind_lvalue(), 1_usize)).as_ptr()
+            && (((*((CxxVector::element((&mut v).bind_lvalue(), 1_usize).bind_lvalue()).as_ptr()
                 as *mut Foo))
                 .w)
                 == (7))
@@ -74,7 +80,7 @@ pub unsafe fn test_1() {
     CxxVector::resize_value(
         (&mut v).bind_lvalue(),
         4_usize,
-        ((&mut *CxxVector::element((&mut v).bind_lvalue(), 0_usize)).as_ptr()
+        ((CxxVector::element((&mut v).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
             as *mut p18_copy_insertable_only_Fixed)
             .bind_lvalue_const(),
     );
@@ -95,8 +101,8 @@ pub unsafe fn test_1() {
             (&mut __end1).bind_lvalue_const(),
         ) {
             let f: *const p18_copy_insertable_only_Fixed =
-                &(*((Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr())
-                    .as_ptr() as *mut p18_copy_insertable_only_Fixed));
+                &(*((Indirection::indirection((&mut __begin1).bind_lvalue_const())).as_ptr()
+                    as *mut p18_copy_insertable_only_Fixed));
             assert!((((*f).v) == (1)));
         }
     }
@@ -107,7 +113,7 @@ pub unsafe fn test_1() {
     );
     assert!(
         ((CxxVector::size((&mut v).bind_lvalue_const())) == (2_usize))
-            && (((*((&mut *CxxVector::element((&mut v).bind_lvalue(), 1_usize)).as_ptr()
+            && (((*((CxxVector::element((&mut v).bind_lvalue(), 1_usize).bind_lvalue()).as_ptr()
                 as *mut p18_copy_insertable_only_Fixed))
                 .v)
                 == (1))

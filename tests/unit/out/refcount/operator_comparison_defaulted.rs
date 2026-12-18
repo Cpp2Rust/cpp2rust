@@ -79,7 +79,7 @@ impl Cmp {
                 return (*cmp.borrow_mut());
             }
         }
-        return (*(libcc2rs::strong_ordering_equal())
+        return (*(libcc2rs::strong_ordering_equal().bind_lvalue_const())
             .as_pointer()
             .upgrade()
             .deref());
@@ -188,7 +188,7 @@ impl Both {
                 return (*cmp.borrow_mut());
             }
         }
-        return (*(libcc2rs::strong_ordering_equal())
+        return (*(libcc2rs::strong_ordering_equal().bind_lvalue_const())
             .as_pointer()
             .upgrade()
             .deref());
@@ -285,7 +285,7 @@ impl OrdOnly {
                 return (*cmp.borrow_mut());
             }
         }
-        return (*(libcc2rs::strong_ordering_equal())
+        return (*(libcc2rs::strong_ordering_equal().bind_lvalue_const())
             .as_pointer()
             .upgrade()
             .deref());
@@ -359,7 +359,7 @@ impl Inner {
                 return (*cmp.borrow_mut());
             }
         }
-        return (*(libcc2rs::strong_ordering_equal())
+        return (*(libcc2rs::strong_ordering_equal().bind_lvalue_const())
             .as_pointer()
             .upgrade()
             .deref());
@@ -478,7 +478,7 @@ impl Outer {
                 return (*cmp.borrow_mut());
             }
         }
-        return (*(libcc2rs::strong_ordering_equal())
+        return (*(libcc2rs::strong_ordering_equal().bind_lvalue_const())
             .as_pointer()
             .upgrade()
             .deref());
@@ -601,7 +601,7 @@ impl Secondary {
                 return (*cmp.borrow_mut());
             }
         }
-        return (*(libcc2rs::strong_ordering_equal())
+        return (*(libcc2rs::strong_ordering_equal().bind_lvalue_const())
             .as_pointer()
             .upgrade()
             .deref());
@@ -722,7 +722,7 @@ impl PtrMember {
                 return (*cmp.borrow_mut());
             }
         }
-        return (*(libcc2rs::strong_ordering_equal())
+        return (*(libcc2rs::strong_ordering_equal().bind_lvalue_const())
             .as_pointer()
             .upgrade()
             .deref());
@@ -863,7 +863,7 @@ fn main_0() -> i32 {
         );
         let __b = libcc2rs::PartialOrdering::from(
             ({
-                (*(libcc2rs::strong_ordering_less())
+                (*(libcc2rs::strong_ordering_less().bind_lvalue_const())
                     .as_pointer()
                     .upgrade()
                     .deref())
@@ -912,7 +912,7 @@ fn main_0() -> i32 {
         );
         let __b = libcc2rs::PartialOrdering::from(
             ({
-                (*(libcc2rs::strong_ordering_greater())
+                (*(libcc2rs::strong_ordering_greater().bind_lvalue_const())
                     .as_pointer()
                     .upgrade()
                     .deref())
@@ -961,7 +961,7 @@ fn main_0() -> i32 {
         );
         let __b = libcc2rs::PartialOrdering::from(
             ({
-                (*(libcc2rs::strong_ordering_greater())
+                (*(libcc2rs::strong_ordering_greater().bind_lvalue_const())
                     .as_pointer()
                     .upgrade()
                     .deref())
@@ -1038,7 +1038,7 @@ fn main_0() -> i32 {
         );
         let __b = libcc2rs::PartialOrdering::from(
             ({
-                (*(libcc2rs::strong_ordering_greater())
+                (*(libcc2rs::strong_ordering_greater().bind_lvalue_const())
                     .as_pointer()
                     .upgrade()
                     .deref())

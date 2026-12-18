@@ -132,11 +132,11 @@ unsafe fn main_0() -> i32 {
     };
     object!(d, MoveOnly::constructor_1(8));
     assign!(
-        (*((&mut *CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).as_ptr()
+        (*((CxxVector::element((&mut vec_).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
             as *mut MoveOnly)) = RvalueRef(d)
     );
     assert!(
-        (((*((&mut *CxxVector::element((&mut vec_).bind_lvalue(), 0_usize)).as_ptr()
+        (((*((CxxVector::element((&mut vec_).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
             as *mut MoveOnly))
             .v)
             == (8))

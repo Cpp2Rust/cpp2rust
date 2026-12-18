@@ -293,27 +293,27 @@ pub unsafe fn test_20() {
         }
     };
     assert!(
-        ((*((&mut *CxxVector::element((&mut values).bind_lvalue(), 0_usize)).as_ptr()
+        ((*((CxxVector::element((&mut values).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
             as *mut i32))
             == (5))
     );
     assert!(
-        ((*((&mut *CxxVector::element((&mut values).bind_lvalue(), 1_usize)).as_ptr()
+        ((*((CxxVector::element((&mut values).bind_lvalue(), 1_usize).bind_lvalue()).as_ptr()
             as *mut i32))
             == (4))
     );
     assert!(
-        ((*((&mut *CxxVector::element((&mut values).bind_lvalue(), 2_usize)).as_ptr()
+        ((*((CxxVector::element((&mut values).bind_lvalue(), 2_usize).bind_lvalue()).as_ptr()
             as *mut i32))
             == (3))
     );
     assert!(
-        ((*((&mut *CxxVector::element((&mut values).bind_lvalue(), 3_usize)).as_ptr()
+        ((*((CxxVector::element((&mut values).bind_lvalue(), 3_usize).bind_lvalue()).as_ptr()
             as *mut i32))
             == (1))
     );
     assert!(
-        ((*((&mut *CxxVector::element((&mut values).bind_lvalue(), 4_usize)).as_ptr()
+        ((*((CxxVector::element((&mut values).bind_lvalue(), 4_usize).bind_lvalue()).as_ptr()
             as *mut i32))
             == (-1_i32))
     );

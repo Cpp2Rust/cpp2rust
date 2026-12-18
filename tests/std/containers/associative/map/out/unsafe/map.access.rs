@@ -14,12 +14,13 @@ pub unsafe fn test_0() {
     });
     let mut key: i32 = 1;
     assert!(
-        (((*((&mut (*m.subscript(&key, || vec![0]))).as_ptr() as *mut Vec<libc::c_char>)).len()
+        (((*((m.subscript(&key, || vec![0]).bind_lvalue()).as_ptr() as *mut Vec<libc::c_char>))
+            .len()
             - 1)
             == (0_usize))
     );
     assert!(
-        (((*(*((&mut (*m.subscript(&key, || vec![0]))).as_ptr() as *mut Vec<libc::c_char>))
+        (((*(*((m.subscript(&key, || vec![0]).bind_lvalue()).as_ptr() as *mut Vec<libc::c_char>))
             .as_ptr()) as i32)
             == (('\0' as libc::c_char) as i32))
     );
@@ -31,14 +32,14 @@ pub unsafe fn test_1() {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     assert!(
-        (((*((&mut (*m.subscript_move(&mut (1), || vec![0]))).as_ptr()
+        (((*((m.subscript_move(&mut (1), || vec![0]).bind_lvalue()).as_ptr()
             as *mut Vec<libc::c_char>))
             .len()
             - 1)
             == (0_usize))
     );
     assert!(
-        (((*(*((&mut (*m.subscript_move(&mut (1), || vec![0]))).as_ptr()
+        (((*(*((m.subscript_move(&mut (1), || vec![0]).bind_lvalue()).as_ptr()
             as *mut Vec<libc::c_char>))
             .as_ptr()) as i32)
             == (('\0' as libc::c_char) as i32))

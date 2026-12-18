@@ -24,7 +24,7 @@ pub unsafe fn test_0() {
             (libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(small), &(large)))),
         );
         let __b = libcc2rs::PartialOrdering::from(
-            (*((&raw const libcc2rs::STRONG_ORDERING_LESS).as_ptr()
+            (*(((&raw const libcc2rs::STRONG_ORDERING_LESS).bind_lvalue_const()).as_ptr()
                 as *const libcc2rs::StrongOrdering)),
         );
         libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
@@ -36,7 +36,7 @@ pub unsafe fn test_0() {
             (libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(large), &(small)))),
         );
         let __b = libcc2rs::PartialOrdering::from(
-            (*((&raw const libcc2rs::STRONG_ORDERING_GREATER).as_ptr()
+            (*(((&raw const libcc2rs::STRONG_ORDERING_GREATER).bind_lvalue_const()).as_ptr()
                 as *const libcc2rs::StrongOrdering)),
         );
         libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
@@ -48,7 +48,7 @@ pub unsafe fn test_0() {
             (libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(small), &(small)))),
         );
         let __b = libcc2rs::PartialOrdering::from(
-            (*((&raw const libcc2rs::STRONG_ORDERING_EQUAL).as_ptr()
+            (*(((&raw const libcc2rs::STRONG_ORDERING_EQUAL).bind_lvalue_const()).as_ptr()
                 as *const libcc2rs::StrongOrdering)),
         );
         libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
@@ -89,7 +89,7 @@ pub unsafe fn test_1() {
             ))),
         );
         let __b = libcc2rs::PartialOrdering::from(
-            (*((&raw const libcc2rs::PARTIAL_ORDERING_LESS).as_ptr()
+            (*(((&raw const libcc2rs::PARTIAL_ORDERING_LESS).bind_lvalue_const()).as_ptr()
                 as *const libcc2rs::PartialOrdering)),
         );
         libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
@@ -103,7 +103,7 @@ pub unsafe fn test_1() {
     assert!({
         let __a = libcc2rs::PartialOrdering::from(unordered);
         let __b = libcc2rs::PartialOrdering::from(
-            (*((&raw const libcc2rs::PARTIAL_ORDERING_UNORDERED).as_ptr()
+            (*(((&raw const libcc2rs::PARTIAL_ORDERING_UNORDERED).bind_lvalue_const()).as_ptr()
                 as *const libcc2rs::PartialOrdering)),
         );
         libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
@@ -119,7 +119,7 @@ pub unsafe fn test_1() {
             (libcc2rs::PartialOrdering::from(std::cmp::PartialOrd::partial_cmp(&(nan), &(nan)))),
         );
         let __b = libcc2rs::PartialOrdering::from(
-            (*((&raw const libcc2rs::PARTIAL_ORDERING_UNORDERED).as_ptr()
+            (*(((&raw const libcc2rs::PARTIAL_ORDERING_UNORDERED).bind_lvalue_const()).as_ptr()
                 as *const libcc2rs::PartialOrdering)),
         );
         libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
@@ -160,7 +160,7 @@ pub unsafe fn test_5() {
     assert!({
         let __a = libcc2rs::PartialOrdering::from(as_partial_4(2, 2));
         let __b = libcc2rs::PartialOrdering::from(
-            (*((&raw const libcc2rs::PARTIAL_ORDERING_EQUIVALENT).as_ptr()
+            (*(((&raw const libcc2rs::PARTIAL_ORDERING_EQUIVALENT).bind_lvalue_const()).as_ptr()
                 as *const libcc2rs::PartialOrdering)),
         );
         libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)

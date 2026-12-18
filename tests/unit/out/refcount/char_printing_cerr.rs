@@ -29,16 +29,16 @@ fn main_0() -> i32 {
     let _dtor_str = std::mem::DropGuard::new(str.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    write!((libcc2rs::cerr()).as_pointer(), "{:} a", i,);
-    (libcc2rs::cerr()).as_pointer().write_all(
+    write!((libcc2rs::cerr().bind_lvalue()).as_pointer(), "{:} a", i,);
+    (libcc2rs::cerr().bind_lvalue()).as_pointer().write_all(
         &([
             (&[
-                ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize))
+                ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
                     .as_pointer()
                     .read()) as u8,
             ] as &[u8]),
             (&[
-                ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize))
+                ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
                     .as_pointer()
                     .read()) as u8,
             ] as &[u8]),
@@ -54,8 +54,8 @@ fn main_0() -> i32 {
         ]
         .concat()),
     );
-    write!((libcc2rs::cerr()).as_pointer(), "0x{:x}", 27,);
-    (libcc2rs::cerr()).as_pointer().write_all(
+    write!((libcc2rs::cerr().bind_lvalue()).as_pointer(), "0x{:x}", 27,);
+    (libcc2rs::cerr().bind_lvalue()).as_pointer().write_all(
         &([
             (b" a\xc3\xa7ordas?" as &[u8]),
             (&[('\n' as i8) as u8] as &[u8]),
@@ -63,18 +63,21 @@ fn main_0() -> i32 {
         ]
         .concat()),
     );
-    write!((libcc2rs::cerr()).as_pointer(), "{:x}.\n", i,);
-    write!((libcc2rs::cerr()).as_pointer(), "Hello, World!\n",);
-    (libcc2rs::cerr()).as_pointer().write_all(
+    write!((libcc2rs::cerr().bind_lvalue()).as_pointer(), "{:x}.\n", i,);
+    write!(
+        (libcc2rs::cerr().bind_lvalue()).as_pointer(),
+        "Hello, World!\n",
+    );
+    (libcc2rs::cerr().bind_lvalue()).as_pointer().write_all(
         &([
             (&[
-                ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize))
+                ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
                     .as_pointer()
                     .read()) as u8,
             ] as &[u8]),
             (&[('\n' as i8) as u8] as &[u8]),
             (&[
-                ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize))
+                ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
                     .as_pointer()
                     .read()) as u8,
             ] as &[u8]),

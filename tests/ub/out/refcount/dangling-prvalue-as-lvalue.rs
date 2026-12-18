@@ -35,8 +35,7 @@ fn main_0() -> i32 {
                             .write(CxxVector::begin((v.as_pointer()).bind_lvalue()))
                     ))
                     .bind_lvalue_const(),
-                )
-                .as_pointer())
+                ))
                 .as_pointer(),
             ))
         })

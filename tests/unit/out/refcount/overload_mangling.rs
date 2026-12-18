@@ -77,7 +77,10 @@ impl S {
     ) -> i32 {
         let p = p.as_pointer();
         let this = this.as_pointer();
-        return (this.with(|__s| __s.base) + (({ (*p.upgrade().deref()).0 }).as_pointer().read()));
+        return (this.with(|__s| __s.base)
+            + (({ (*p.upgrade().deref()).0.as_pointer().bind_lvalue_const() })
+                .as_pointer()
+                .read()));
     }
     pub fn pick_9(
         this: LvalueRef<Const<Self>>,
@@ -86,7 +89,9 @@ impl S {
         let p = p.as_pointer();
         let this = this.as_pointer();
         return (this.with(|__s| __s.base)
-            + ((({ (*p.upgrade().deref()).1 }).as_pointer().read()) as i32));
+            + ((({ (*p.upgrade().deref()).1.as_pointer().bind_lvalue_const() })
+                .as_pointer()
+                .read()) as i32));
     }
     pub fn apply_10(this: LvalueRef<Const<Self>>, mut f: FnPtr<fn(Ptr<i32>)>, x: i32) -> i32 {
         let this = this.as_pointer();
@@ -116,7 +121,9 @@ impl S {
         return ({
             ({
                 ({ this.with(|__s| __s.base) } + {
-                    ((({ (*p.upgrade().deref()).1 }).as_pointer().read()) as i32)
+                    ((({ (*p.upgrade().deref()).1.as_pointer().bind_lvalue_const() })
+                        .as_pointer()
+                        .read()) as i32)
                 })
             } + { ({ f.call((q.read())) }) })
         } + { (n as i32) });
@@ -133,7 +140,9 @@ impl S {
         ({ f.call((q).clone(), (n as i32)) });
         return ({
             ({ this.with(|__s| __s.base) } + {
-                (({ (*p.upgrade().deref()).0 }).as_pointer().read())
+                (({ (*p.upgrade().deref()).0.as_pointer().bind_lvalue_const() })
+                    .as_pointer()
+                    .read())
             })
         } + { (q.read()) });
     }

@@ -47,7 +47,10 @@ pub fn test_stat_0() {
     );
     assert!(({ (*st.borrow()).st_size } == (5 as ::libc::off_t)));
     assert!(
-        (((field_ptr!(st.as_pointer(), st_mtime)).as_pointer().read()) > (0 as ::libc::time_t))
+        (((field_ptr!(st.as_pointer(), st_mtime).bind_lvalue())
+            .as_pointer()
+            .read())
+            > (0 as ::libc::time_t))
     );
     match path.with_c_bytes(|__path| nix::unistd::unlink(__path)) {
         Ok(()) => 0,
@@ -93,7 +96,10 @@ pub fn test_fstat_1() {
     );
     assert!(({ (*st.borrow()).st_size } == (11 as ::libc::off_t)));
     assert!(
-        (((field_ptr!(st.as_pointer(), st_mtime)).as_pointer().read()) > (0 as ::libc::time_t))
+        (((field_ptr!(st.as_pointer(), st_mtime).bind_lvalue())
+            .as_pointer()
+            .read())
+            > (0 as ::libc::time_t))
     );
     assert!(
         ({
@@ -113,48 +119,68 @@ pub fn test_fstat_1() {
 pub fn test_st_mtime_access_2() {
     let st: Value<libcc2rs::Stat> = Rc::new(RefCell::new(Default::default()));
     let mut sp: Ptr<libcc2rs::Stat> = (st.as_pointer());
-    (field_ptr!(st.as_pointer(), st_mtime))
+    (field_ptr!(st.as_pointer(), st_mtime).bind_lvalue())
         .as_pointer()
         .write((5 as ::libc::time_t));
     assert!(
-        (((field_ptr!(st.as_pointer(), st_mtime)).as_pointer().read()) == (5 as ::libc::time_t))
+        (((field_ptr!(st.as_pointer(), st_mtime).bind_lvalue())
+            .as_pointer()
+            .read())
+            == (5 as ::libc::time_t))
     );
-    (field_ptr!(sp, st_mtime))
+    (field_ptr!(sp, st_mtime).bind_lvalue())
         .as_pointer()
         .write((6 as ::libc::time_t));
-    assert!((((field_ptr!(sp, st_mtime)).as_pointer().read()) == (6 as ::libc::time_t)));
+    assert!(
+        (((field_ptr!(sp, st_mtime).bind_lvalue()).as_pointer().read()) == (6 as ::libc::time_t))
+    );
     {
-        (field_ptr!(st.as_pointer(), st_mtime))
+        (field_ptr!(st.as_pointer(), st_mtime).bind_lvalue())
             .as_pointer()
             .with_mut(|__v| *__v = *__v + (2 as ::libc::time_t))
     };
     assert!(
-        (((field_ptr!(st.as_pointer(), st_mtime)).as_pointer().read()) == (8 as ::libc::time_t))
+        (((field_ptr!(st.as_pointer(), st_mtime).bind_lvalue())
+            .as_pointer()
+            .read())
+            == (8 as ::libc::time_t))
     );
     {
-        (field_ptr!(sp, st_mtime))
+        (field_ptr!(sp, st_mtime).bind_lvalue())
             .as_pointer()
             .with_mut(|__v| *__v = *__v - (1 as ::libc::time_t))
     };
-    assert!((((field_ptr!(sp, st_mtime)).as_pointer().read()) == (7 as ::libc::time_t)));
-    (field_ptr!(st.as_pointer(), st_mtime))
+    assert!(
+        (((field_ptr!(sp, st_mtime).bind_lvalue()).as_pointer().read()) == (7 as ::libc::time_t))
+    );
+    (field_ptr!(st.as_pointer(), st_mtime).bind_lvalue())
         .as_pointer()
         .with_mut(|__v| __v.postfix_inc());
-    (field_ptr!(sp, st_mtime)).as_pointer().with_mut(|__v| {
-        __v.prefix_inc();
-    });
+    (field_ptr!(sp, st_mtime).bind_lvalue())
+        .as_pointer()
+        .with_mut(|__v| {
+            __v.prefix_inc();
+        });
     assert!(
-        (((field_ptr!(st.as_pointer(), st_mtime)).as_pointer().read()) == (9 as ::libc::time_t))
+        (((field_ptr!(st.as_pointer(), st_mtime).bind_lvalue())
+            .as_pointer()
+            .read())
+            == (9 as ::libc::time_t))
     );
-    let mut mtime: Ptr<::libc::time_t> = ((field_ptr!(st.as_pointer(), st_mtime)).as_pointer());
+    let mut mtime: Ptr<::libc::time_t> =
+        ((field_ptr!(st.as_pointer(), st_mtime).bind_lvalue()).as_pointer());
     mtime.write((10 as ::libc::time_t));
     assert!(
-        (((field_ptr!(st.as_pointer(), st_mtime)).as_pointer().read()) == (10 as ::libc::time_t))
+        (((field_ptr!(st.as_pointer(), st_mtime).bind_lvalue())
+            .as_pointer()
+            .read())
+            == (10 as ::libc::time_t))
     );
-    let mut mtime_via_ptr: Ptr<::libc::time_t> = ((field_ptr!(sp, st_mtime)).as_pointer());
+    let mut mtime_via_ptr: Ptr<::libc::time_t> =
+        ((field_ptr!(sp, st_mtime).bind_lvalue()).as_pointer());
     mtime_via_ptr.write((11 as ::libc::time_t));
     assert!(((mtime.read()) == (11 as ::libc::time_t)));
-    let mut copy: ::libc::time_t = ((field_ptr!(sp, st_mtime)).as_pointer().read());
+    let mut copy: ::libc::time_t = ((field_ptr!(sp, st_mtime).bind_lvalue()).as_pointer().read());
     assert!((copy == (11 as ::libc::time_t)));
 }
 pub fn main() {

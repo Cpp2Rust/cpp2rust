@@ -24,12 +24,12 @@ impl Holder {
     }
 }
 pub fn read_val_0(mut h: Ptr<Holder>) -> i32 {
-    return ((h.with(|__s| __s.val.clone()).as_pointer())
+    return ((h.with(|__s| __s.val.clone()).as_pointer().bind_lvalue())
         .as_pointer()
         .read());
 }
 pub fn write_val_1(mut h: Ptr<Holder>, mut v: i32) {
-    (h.with(|__s| __s.val.clone()).as_pointer())
+    (h.with(|__s| __s.val.clone()).as_pointer().bind_lvalue())
         .as_pointer()
         .write(v);
 }
@@ -40,12 +40,15 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(h, Holder::constructor_1());
     {
-        temporary!(__tmp_0: Value<Option<Value<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            (*h.borrow_mut()).val =
-                (temporary!(__tmp_0 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(10)))))))
-                    .with_mut(|__v: &mut Option<Value<i32>>| __v.take());
-            (*h.borrow_mut()).val
+        temporary!(__tmp_1: Value<Option<Value<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        match (field_ptr!(h.as_pointer(), val),) {
+            (__tmp_0,) => {
+                let __value =
+                    (temporary!(__tmp_1 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(10)))))))
+                        .with_mut(|__v: &mut Option<Value<i32>>| __v.take());
+                __tmp_0.write(__value);
+                __tmp_0.bind_lvalue()
+            }
         }
     };
     ({ write_val_1((h.as_pointer()), 42) });

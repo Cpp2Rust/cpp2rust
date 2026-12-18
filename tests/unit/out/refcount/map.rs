@@ -55,7 +55,13 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_1: Value<i16 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (match (temporary!(__tmp_1 = Rc::new(RefCell::new(0_i16))),) {
-            (__tmp_0,) => ({ (*m.borrow_mut()).subscript_move(__tmp_0, || 0_u32) }),
+            (__tmp_0,) => {
+                ({
+                    (*m.borrow_mut())
+                        .subscript_move(__tmp_0, || 0_u32)
+                        .bind_lvalue()
+                })
+            }
         })
         .as_pointer()
         .write(1_u32)
@@ -63,7 +69,13 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_3: Value<i16 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (match (temporary!(__tmp_3 = Rc::new(RefCell::new(1_i16))),) {
-            (__tmp_2,) => ({ (*m.borrow_mut()).subscript_move(__tmp_2, || 0_u32) }),
+            (__tmp_2,) => {
+                ({
+                    (*m.borrow_mut())
+                        .subscript_move(__tmp_2, || 0_u32)
+                        .bind_lvalue()
+                })
+            }
         })
         .as_pointer()
         .write(2_u32)
@@ -71,7 +83,13 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_5: Value<i16 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (match (temporary!(__tmp_5 = Rc::new(RefCell::new(2_i16))),) {
-            (__tmp_4,) => ({ (*m.borrow_mut()).subscript_move(__tmp_4, || 0_u32) }),
+            (__tmp_4,) => {
+                ({
+                    (*m.borrow_mut())
+                        .subscript_move(__tmp_4, || 0_u32)
+                        .bind_lvalue()
+                })
+            }
         })
         .as_pointer()
         .write(3_u32)
@@ -80,7 +98,11 @@ fn main_0() -> i32 {
     assert!(
         (((match ((Rc::new(RefCell::new(0_i16))).as_pointer(),) {
             (__tmp_6,) => {
-                ({ (*m.borrow_mut()).subscript_move(__tmp_6, || 0_u32) })
+                ({
+                    (*m.borrow_mut())
+                        .subscript_move(__tmp_6, || 0_u32)
+                        .bind_lvalue()
+                })
             }
         })
         .as_pointer()
@@ -90,7 +112,11 @@ fn main_0() -> i32 {
     assert!(
         (((match ((Rc::new(RefCell::new(1_i16))).as_pointer(),) {
             (__tmp_7,) => {
-                ({ (*m.borrow_mut()).subscript_move(__tmp_7, || 0_u32) })
+                ({
+                    (*m.borrow_mut())
+                        .subscript_move(__tmp_7, || 0_u32)
+                        .bind_lvalue()
+                })
             }
         })
         .as_pointer()
@@ -100,7 +126,11 @@ fn main_0() -> i32 {
     assert!(
         (((match ((Rc::new(RefCell::new(2_i16))).as_pointer(),) {
             (__tmp_8,) => {
-                ({ (*m.borrow_mut()).subscript_move(__tmp_8, || 0_u32) })
+                ({
+                    (*m.borrow_mut())
+                        .subscript_move(__tmp_8, || 0_u32)
+                        .bind_lvalue()
+                })
             }
         })
         .as_pointer()
@@ -111,7 +141,13 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_10: Value<i16 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (match (temporary!(__tmp_10 = Rc::new(RefCell::new(1_i16))),) {
-            (__tmp_9,) => ({ (*m.borrow_mut()).subscript_move(__tmp_9, || 0_u32) }),
+            (__tmp_9,) => {
+                ({
+                    (*m.borrow_mut())
+                        .subscript_move(__tmp_9, || 0_u32)
+                        .bind_lvalue()
+                })
+            }
         })
         .as_pointer()
         .write((x as u32))
@@ -120,7 +156,11 @@ fn main_0() -> i32 {
     assert!(
         (((match ((Rc::new(RefCell::new(0_i16))).as_pointer(),) {
             (__tmp_11,) => {
-                ({ (*m.borrow_mut()).subscript_move(__tmp_11, || 0_u32) })
+                ({
+                    (*m.borrow_mut())
+                        .subscript_move(__tmp_11, || 0_u32)
+                        .bind_lvalue()
+                })
             }
         })
         .as_pointer()
@@ -130,7 +170,11 @@ fn main_0() -> i32 {
     assert!(
         (((match ((Rc::new(RefCell::new(1_i16))).as_pointer(),) {
             (__tmp_12,) => {
-                ({ (*m.borrow_mut()).subscript_move(__tmp_12, || 0_u32) })
+                ({
+                    (*m.borrow_mut())
+                        .subscript_move(__tmp_12, || 0_u32)
+                        .bind_lvalue()
+                })
             }
         })
         .as_pointer()
@@ -140,7 +184,11 @@ fn main_0() -> i32 {
     assert!(
         (((match ((Rc::new(RefCell::new(2_i16))).as_pointer(),) {
             (__tmp_13,) => {
-                ({ (*m.borrow_mut()).subscript_move(__tmp_13, || 0_u32) })
+                ({
+                    (*m.borrow_mut())
+                        .subscript_move(__tmp_13, || 0_u32)
+                        .bind_lvalue()
+                })
             }
         })
         .as_pointer()
@@ -152,7 +200,13 @@ fn main_0() -> i32 {
         ({
             foo_0(
                 ((match (temporary!(__tmp_15 = Rc::new(RefCell::new(0_i16))),) {
-                    (__tmp_14,) => ({ (*m.borrow_mut()).subscript_move(__tmp_14, || 0_u32) }),
+                    (__tmp_14,) => {
+                        ({
+                            (*m.borrow_mut())
+                                .subscript_move(__tmp_14, || 0_u32)
+                                .bind_lvalue()
+                        })
+                    }
                 })
                 .as_pointer()
                 .read()),
@@ -162,7 +216,11 @@ fn main_0() -> i32 {
     assert!(
         (((match ((Rc::new(RefCell::new(0_i16))).as_pointer(),) {
             (__tmp_16,) => {
-                ({ (*m.borrow_mut()).subscript_move(__tmp_16, || 0_u32) })
+                ({
+                    (*m.borrow_mut())
+                        .subscript_move(__tmp_16, || 0_u32)
+                        .bind_lvalue()
+                })
             }
         })
         .as_pointer()
@@ -174,7 +232,13 @@ fn main_0() -> i32 {
         ({
             bar_1(LvalueRef::bind(
                 (match (temporary!(__tmp_18 = Rc::new(RefCell::new(2_i16))),) {
-                    (__tmp_17,) => ({ (*m.borrow_mut()).subscript_move(__tmp_17, || 0_u32) }),
+                    (__tmp_17,) => {
+                        ({
+                            (*m.borrow_mut())
+                                .subscript_move(__tmp_17, || 0_u32)
+                                .bind_lvalue()
+                        })
+                    }
                 })
                 .as_pointer(),
             ))
@@ -183,7 +247,11 @@ fn main_0() -> i32 {
     assert!(
         (((match ((Rc::new(RefCell::new(2_i16))).as_pointer(),) {
             (__tmp_19,) => {
-                ({ (*m.borrow_mut()).subscript_move(__tmp_19, || 0_u32) })
+                ({
+                    (*m.borrow_mut())
+                        .subscript_move(__tmp_19, || 0_u32)
+                        .bind_lvalue()
+                })
             }
         })
         .as_pointer()
@@ -195,19 +263,37 @@ fn main_0() -> i32 {
         temporary!(__tmp_23: Value<i16 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_25: Value<i16 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         let __rhs = ((match (temporary!(__tmp_21 = Rc::new(RefCell::new(0_i16))),) {
-            (__tmp_20,) => ({ (*m.borrow_mut()).subscript_move(__tmp_20, || 0_u32) }),
+            (__tmp_20,) => {
+                ({
+                    (*m.borrow_mut())
+                        .subscript_move(__tmp_20, || 0_u32)
+                        .bind_lvalue()
+                })
+            }
         })
         .as_pointer()
         .read())
         .wrapping_add(
             ((match (temporary!(__tmp_23 = Rc::new(RefCell::new(2_i16))),) {
-                (__tmp_22,) => ({ (*m.borrow_mut()).subscript_move(__tmp_22, || 0_u32) }),
+                (__tmp_22,) => {
+                    ({
+                        (*m.borrow_mut())
+                            .subscript_move(__tmp_22, || 0_u32)
+                            .bind_lvalue()
+                    })
+                }
             })
             .as_pointer()
             .read()),
         );
         (match (temporary!(__tmp_25 = Rc::new(RefCell::new(0_i16))),) {
-            (__tmp_24,) => ({ (*m.borrow_mut()).subscript_move(__tmp_24, || 0_u32) }),
+            (__tmp_24,) => {
+                ({
+                    (*m.borrow_mut())
+                        .subscript_move(__tmp_24, || 0_u32)
+                        .bind_lvalue()
+                })
+            }
         })
         .as_pointer()
         .write(__rhs)
@@ -215,7 +301,11 @@ fn main_0() -> i32 {
     assert!(
         (((match ((Rc::new(RefCell::new(0_i16))).as_pointer(),) {
             (__tmp_26,) => {
-                ({ (*m.borrow_mut()).subscript_move(__tmp_26, || 0_u32) })
+                ({
+                    (*m.borrow_mut())
+                        .subscript_move(__tmp_26, || 0_u32)
+                        .bind_lvalue()
+                })
             }
         })
         .as_pointer()
@@ -277,6 +367,8 @@ fn main_0() -> i32 {
                 .upgrade()
                 .deref())
             .1
+            .as_pointer()
+            .bind_lvalue_const()
         })
         .as_pointer()
         .read())
@@ -304,6 +396,8 @@ fn main_0() -> i32 {
                 .upgrade()
                 .deref())
             .1
+            .as_pointer()
+            .bind_lvalue_const()
         })
         .as_pointer()
         .read())
@@ -331,6 +425,8 @@ fn main_0() -> i32 {
                 .upgrade()
                 .deref())
             .1
+            .as_pointer()
+            .bind_lvalue_const()
         })
         .as_pointer()
         .read())
@@ -366,6 +462,8 @@ fn main_0() -> i32 {
                 .upgrade()
                 .deref())
             .1
+            .as_pointer()
+            .bind_lvalue_const()
         })
         .as_pointer()
         .read())
@@ -374,7 +472,13 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_36: Value<i16 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (match (temporary!(__tmp_36 = Rc::new(RefCell::new(4_i16))),) {
-            (__tmp_35,) => ({ (*m.borrow_mut()).subscript_move(__tmp_35, || 0_u32) }),
+            (__tmp_35,) => {
+                ({
+                    (*m.borrow_mut())
+                        .subscript_move(__tmp_35, || 0_u32)
+                        .bind_lvalue()
+                })
+            }
         })
         .as_pointer()
         .write(5_u32)
@@ -397,13 +501,19 @@ fn main_0() -> i32 {
             .upgrade()
             .deref())
         .1
+        .as_pointer()
+        .bind_lvalue_const()
     })
     .as_pointer());
     let mut x5: u32 = (p.read());
     assert!(
         (((match ((Rc::new(RefCell::new(4_i16))).as_pointer(),) {
             (__tmp_39,) => {
-                ({ (*m.borrow_mut()).subscript_move(__tmp_39, || 0_u32) })
+                ({
+                    (*m.borrow_mut())
+                        .subscript_move(__tmp_39, || 0_u32)
+                        .bind_lvalue()
+                })
             }
         })
         .as_pointer()
@@ -417,6 +527,8 @@ fn main_0() -> i32 {
                 .upgrade()
                 .deref())
             .1
+            .as_pointer()
+            .bind_lvalue_const()
         })
         .as_pointer()
         .read())
@@ -430,7 +542,11 @@ fn main_0() -> i32 {
     assert!(
         (((match ((Rc::new(RefCell::new(4_i16))).as_pointer(),) {
             (__tmp_40,) => {
-                ({ (*m.borrow_mut()).subscript_move(__tmp_40, || 0_u32) })
+                ({
+                    (*m.borrow_mut())
+                        .subscript_move(__tmp_40, || 0_u32)
+                        .bind_lvalue()
+                })
             }
         })
         .as_pointer()
@@ -444,6 +560,8 @@ fn main_0() -> i32 {
                 .upgrade()
                 .deref())
             .1
+            .as_pointer()
+            .bind_lvalue_const()
         })
         .as_pointer()
         .read())
@@ -476,11 +594,13 @@ fn main_0() -> i32 {
     );
     assert!(
         ((({
-            (*(Indirection::indirection((const_it4.as_pointer()).bind_lvalue_const()).as_pointer())
+            (*(Indirection::indirection((const_it4.as_pointer()).bind_lvalue_const()))
                 .as_pointer()
                 .upgrade()
                 .deref())
             .1
+            .as_pointer()
+            .bind_lvalue_const()
         })
         .as_pointer()
         .read())
@@ -565,7 +685,13 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_51: Value<i16 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (match (temporary!(__tmp_51 = Rc::new(RefCell::new(7_i16))),) {
-            (__tmp_50,) => ({ (*m.borrow_mut()).subscript_move(__tmp_50, || 0_u32) }),
+            (__tmp_50,) => {
+                ({
+                    (*m.borrow_mut())
+                        .subscript_move(__tmp_50, || 0_u32)
+                        .bind_lvalue()
+                })
+            }
         })
         .as_pointer()
         .write(7_u32)
@@ -573,7 +699,13 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_53: Value<i16 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (match (temporary!(__tmp_53 = Rc::new(RefCell::new(8_i16))),) {
-            (__tmp_52,) => ({ (*m.borrow_mut()).subscript_move(__tmp_52, || 0_u32) }),
+            (__tmp_52,) => {
+                ({
+                    (*m.borrow_mut())
+                        .subscript_move(__tmp_52, || 0_u32)
+                        .bind_lvalue()
+                })
+            }
         })
         .as_pointer()
         .write(8_u32)
@@ -581,7 +713,13 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_55: Value<i16 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (match (temporary!(__tmp_55 = Rc::new(RefCell::new(9_i16))),) {
-            (__tmp_54,) => ({ (*m.borrow_mut()).subscript_move(__tmp_54, || 0_u32) }),
+            (__tmp_54,) => {
+                ({
+                    (*m.borrow_mut())
+                        .subscript_move(__tmp_54, || 0_u32)
+                        .bind_lvalue()
+                })
+            }
         })
         .as_pointer()
         .write(9_u32)
@@ -684,7 +822,6 @@ fn main_0() -> i32 {
             ))
             .bind_rvalue(),
         )
-        .as_pointer()
     };
     {
         temporary!(__tmp_63: Value<BidirectionalIterator<(Value<i16>, Value<u32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -741,12 +878,24 @@ fn main_0() -> i32 {
     )));
     let mut value: f64 = 2_f64;
     (match (key0.as_pointer(),) {
-        (__tmp_67,) => ({ (*other_map.borrow_mut()).subscript(__tmp_67, || 0_f64) }),
+        (__tmp_67,) => {
+            ({
+                (*other_map.borrow_mut())
+                    .subscript(__tmp_67, || 0_f64)
+                    .bind_lvalue()
+            })
+        }
     })
     .as_pointer()
     .write(value);
     value = ((match (key0.as_pointer(),) {
-        (__tmp_68,) => ({ (*other_map.borrow_mut()).subscript(__tmp_68, || 0_f64) }),
+        (__tmp_68,) => {
+            ({
+                (*other_map.borrow_mut())
+                    .subscript(__tmp_68, || 0_f64)
+                    .bind_lvalue()
+            })
+        }
     })
     .as_pointer()
     .read());
@@ -754,7 +903,11 @@ fn main_0() -> i32 {
     assert!(
         (((match (key0.as_pointer(),) {
             (__tmp_69,) => {
-                ({ (*other_map.borrow_mut()).subscript(__tmp_69, || 0_f64) })
+                ({
+                    (*other_map.borrow_mut())
+                        .subscript(__tmp_69, || 0_f64)
+                        .bind_lvalue()
+                })
             }
         })
         .as_pointer()
@@ -769,7 +922,8 @@ fn main_0() -> i32 {
             .expect("out of range!")
             .borrow()
             .1
-            .as_pointer())
+            .as_pointer()
+            .bind_lvalue())
         .as_pointer()
         .read())
             == 5_u32)
@@ -781,7 +935,8 @@ fn main_0() -> i32 {
             .expect("out of range!")
             .borrow()
             .1
-            .as_pointer())
+            .as_pointer()
+            .bind_lvalue())
         .as_pointer()
         .read())
             == 4_u32)
@@ -793,7 +948,8 @@ fn main_0() -> i32 {
             .expect("out of range!")
             .borrow()
             .1
-            .as_pointer())
+            .as_pointer()
+            .bind_lvalue())
         .as_pointer()
         .read())
             == 4_u32)
@@ -847,10 +1003,17 @@ fn main_0() -> i32 {
         'loop_: while ((i as usize) < CxxVector::size((indexes.as_pointer()).bind_lvalue_const())) {
             'for_body: {
                 (match (
-                    (CxxVector::element((indexes.as_pointer()).bind_lvalue(), (i as usize)))
-                        .as_pointer(),
+                    (CxxVector::element((indexes.as_pointer()).bind_lvalue(), (i as usize))
+                        .bind_lvalue())
+                    .as_pointer(),
                 ) {
-                    (__tmp_70,) => ({ (*m2.borrow_mut()).subscript(__tmp_70, || false) }),
+                    (__tmp_70,) => {
+                        ({
+                            (*m2.borrow_mut())
+                                .subscript(__tmp_70, || false)
+                                .bind_lvalue()
+                        })
+                    }
                 })
                 .as_pointer()
                 .write(((i).wrapping_rem(2_u32) != 0));
@@ -884,16 +1047,30 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let pair: Ptr<(Value<i32>, Value<bool>)> =
-                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const())
-                    .as_pointer())
-                .as_pointer();
-            assert!(({ (({ (*pair.upgrade().deref()).0 }).as_pointer().read()) } > { last }));
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer();
             assert!(
-                ({ ((({ (*pair.upgrade().deref()).1 }).as_pointer().read()) as i32) } == {
-                    ((({ (*pair.upgrade().deref()).0 }).as_pointer().read()) % 2)
+                ({
+                    (({ (*pair.upgrade().deref()).0.as_pointer().bind_lvalue_const() })
+                        .as_pointer()
+                        .read())
+                } > { last })
+            );
+            assert!(
+                ({
+                    ((({ (*pair.upgrade().deref()).1.as_pointer().bind_lvalue_const() })
+                        .as_pointer()
+                        .read()) as i32)
+                } == {
+                    ((({ (*pair.upgrade().deref()).0.as_pointer().bind_lvalue_const() })
+                        .as_pointer()
+                        .read())
+                        % 2)
                 })
             );
-            last = (({ (*pair.upgrade().deref()).0 }).as_pointer().read());
+            last = (({ (*pair.upgrade().deref()).0.as_pointer().bind_lvalue_const() })
+                .as_pointer()
+                .read());
         }
     }
     let m3: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
@@ -915,16 +1092,23 @@ fn main_0() -> i32 {
             Rc::new(RefCell::new(__inserted)),
         )
     }));
-    assert!(((({ (*inserted.borrow()).1 }).as_pointer().read()) as bool));
+    assert!(
+        ((({ (*inserted.borrow()).1.as_pointer().bind_lvalue_const() })
+            .as_pointer()
+            .read()) as bool)
+    );
     assert!(
         ((({
             (*Indirection::indirection(
-                (({ (*inserted.borrow()).0 }).as_pointer()).bind_lvalue_const(),
+                (({ (*inserted.borrow()).0.as_pointer().bind_lvalue_const() }).as_pointer())
+                    .bind_lvalue_const(),
             )
             .as_pointer()
             .upgrade()
             .deref())
             .1
+            .as_pointer()
+            .bind_lvalue_const()
         })
         .as_pointer()
         .read())
@@ -945,16 +1129,23 @@ fn main_0() -> i32 {
             Rc::new(RefCell::new(__inserted)),
         )
     }));
-    assert!(!(({ (*not_inserted.borrow()).1 }).as_pointer().read()));
+    assert!(
+        !(({ (*not_inserted.borrow()).1.as_pointer().bind_lvalue_const() })
+            .as_pointer()
+            .read())
+    );
     assert!(
         ((({
             (*Indirection::indirection(
-                (({ (*not_inserted.borrow()).0 }).as_pointer()).bind_lvalue_const(),
+                (({ (*not_inserted.borrow()).0.as_pointer().bind_lvalue_const() }).as_pointer())
+                    .bind_lvalue_const(),
             )
             .as_pointer()
             .upgrade()
             .deref())
             .1
+            .as_pointer()
+            .bind_lvalue_const()
         })
         .as_pointer()
         .read())
@@ -1011,7 +1202,11 @@ fn main_0() -> i32 {
     assert!(
         (((match ((Rc::new(RefCell::new(1))).as_pointer(),) {
             (__tmp_76,) => {
-                ({ (*m3.borrow_mut()).subscript_move(__tmp_76, || 0_i32) })
+                ({
+                    (*m3.borrow_mut())
+                        .subscript_move(__tmp_76, || 0_i32)
+                        .bind_lvalue()
+                })
             }
         })
         .as_pointer()
@@ -1021,7 +1216,11 @@ fn main_0() -> i32 {
     assert!(
         (((match ((Rc::new(RefCell::new(4))).as_pointer(),) {
             (__tmp_77,) => {
-                ({ (*m3.borrow_mut()).subscript_move(__tmp_77, || 0_i32) })
+                ({
+                    (*m3.borrow_mut())
+                        .subscript_move(__tmp_77, || 0_i32)
+                        .bind_lvalue()
+                })
             }
         })
         .as_pointer()
@@ -1072,6 +1271,8 @@ fn main_0() -> i32 {
                 .upgrade()
                 .deref())
             .1
+            .as_pointer()
+            .bind_lvalue_const()
         })
         .as_pointer()
         .read())
@@ -1102,16 +1303,23 @@ fn main_0() -> i32 {
             }
         }
     }));
-    assert!(!(({ (*tried.borrow()).1 }).as_pointer().read()));
+    assert!(
+        !(({ (*tried.borrow()).1.as_pointer().bind_lvalue_const() })
+            .as_pointer()
+            .read())
+    );
     assert!(
         ((({
             (*Indirection::indirection(
-                (({ (*tried.borrow()).0 }).as_pointer()).bind_lvalue_const(),
+                (({ (*tried.borrow()).0.as_pointer().bind_lvalue_const() }).as_pointer())
+                    .bind_lvalue_const(),
             )
             .as_pointer()
             .upgrade()
             .deref())
             .1
+            .as_pointer()
+            .bind_lvalue_const()
         })
         .as_pointer()
         .read())
@@ -1142,11 +1350,19 @@ fn main_0() -> i32 {
             }
         }
     }));
-    assert!(((({ (*tried_new.borrow()).1 }).as_pointer().read()) as bool));
+    assert!(
+        ((({ (*tried_new.borrow()).1.as_pointer().bind_lvalue_const() })
+            .as_pointer()
+            .read()) as bool)
+    );
     assert!(
         (((match ((Rc::new(RefCell::new(8))).as_pointer(),) {
             (__tmp_86,) => {
-                ({ (*m3.borrow_mut()).subscript_move(__tmp_86, || 0_i32) })
+                ({
+                    (*m3.borrow_mut())
+                        .subscript_move(__tmp_86, || 0_i32)
+                        .bind_lvalue()
+                })
             }
         })
         .as_pointer()
@@ -1195,13 +1411,18 @@ fn main_0() -> i32 {
             }
         }
     }));
-    assert!(((({ (*point_new.borrow()).1 }).as_pointer().read()) as bool));
+    assert!(
+        ((({ (*point_new.borrow()).1.as_pointer().bind_lvalue_const() })
+            .as_pointer()
+            .read()) as bool)
+    );
     assert!(
         ((match ((Rc::new(RefCell::new(1))).as_pointer(),) {
             (__tmp_91,) => {
                 ({
                     (*points.borrow_mut())
                         .subscript_move(__tmp_91, || <Point>::default_constructed())
+                        .bind_lvalue()
                 })
             }
         })
@@ -1215,6 +1436,7 @@ fn main_0() -> i32 {
                 ({
                     (*points.borrow_mut())
                         .subscript_move(__tmp_92, || <Point>::default_constructed())
+                        .bind_lvalue()
                 })
             }
         })
@@ -1249,6 +1471,7 @@ fn main_0() -> i32 {
                 ({
                     (*points.borrow_mut())
                         .subscript_move(__tmp_94, || <Point>::default_constructed())
+                        .bind_lvalue()
                 })
             }
         })
@@ -1262,6 +1485,7 @@ fn main_0() -> i32 {
                 ({
                     (*points.borrow_mut())
                         .subscript_move(__tmp_95, || <Point>::default_constructed())
+                        .bind_lvalue()
                 })
             }
         })
@@ -1279,8 +1503,7 @@ fn main_0() -> i32 {
         )
     );
     let mr: Ptr<BidirectionalIterator<(Value<i32>, Value<i32>)>> =
-        (PrefixIncrement::prefix_increment((mi.as_pointer()).bind_lvalue()).as_pointer())
-            .as_pointer();
+        (PrefixIncrement::prefix_increment((mi.as_pointer()).bind_lvalue())).as_pointer();
     assert!(
         ({ (mr).clone() } == { (mi.as_pointer()) })
             && ((({
@@ -1289,14 +1512,15 @@ fn main_0() -> i32 {
                     .upgrade()
                     .deref())
                 .0
+                .as_pointer()
+                .bind_lvalue_const()
             })
             .as_pointer()
             .read())
                 == 4)
     );
     let md: Ptr<BidirectionalIterator<(Value<i32>, Value<i32>)>> =
-        (PrefixDecrement::prefix_decrement((mi.as_pointer()).bind_lvalue()).as_pointer())
-            .as_pointer();
+        (PrefixDecrement::prefix_decrement((mi.as_pointer()).bind_lvalue())).as_pointer();
     assert!(
         ({ (md).clone() } == { (mi.as_pointer()) })
             && ((({
@@ -1305,6 +1529,8 @@ fn main_0() -> i32 {
                     .upgrade()
                     .deref())
                 .0
+                .as_pointer()
+                .bind_lvalue_const()
             })
             .as_pointer()
             .read())
@@ -1316,7 +1542,8 @@ fn main_0() -> i32 {
         .expect("out of range!")
         .borrow()
         .1
-        .as_pointer())
+        .as_pointer()
+        .bind_lvalue())
     .as_pointer();
     assert!(
         ({
@@ -1337,30 +1564,50 @@ fn main_0() -> i32 {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     let ptr_key: Value<Ptr<i32>> = Rc::new(RefCell::new((pk1.as_pointer())));
-    ({ (*ptr_counts.borrow_mut()).subscript(ptr_key.as_pointer(), || 0_i32) })
-        .as_pointer()
-        .write(1);
+    ({
+        (*ptr_counts.borrow_mut())
+            .subscript(ptr_key.as_pointer(), || 0_i32)
+            .bind_lvalue()
+    })
+    .as_pointer()
+    .write(1);
     (*ptr_key.borrow_mut()) = (pk2.as_pointer());
-    ({ (*ptr_counts.borrow_mut()).subscript(ptr_key.as_pointer(), || 0_i32) })
-        .as_pointer()
-        .write(2);
+    ({
+        (*ptr_counts.borrow_mut())
+            .subscript(ptr_key.as_pointer(), || 0_i32)
+            .bind_lvalue()
+    })
+    .as_pointer()
+    .write(2);
     {
-        ({ (*ptr_counts.borrow_mut()).subscript(ptr_key.as_pointer(), || 0_i32) })
-            .as_pointer()
-            .with_mut(|__v| *__v = *__v + 3)
+        ({
+            (*ptr_counts.borrow_mut())
+                .subscript(ptr_key.as_pointer(), || 0_i32)
+                .bind_lvalue()
+        })
+        .as_pointer()
+        .with_mut(|__v| *__v = *__v + 3)
     };
     assert!(({ ((*ptr_counts.borrow()).len() == 2_usize) }));
     assert!(
-        ((({ (*ptr_counts.borrow_mut()).subscript(ptr_key.as_pointer(), || 0_i32) })
-            .as_pointer()
-            .read())
+        ((({
+            (*ptr_counts.borrow_mut())
+                .subscript(ptr_key.as_pointer(), || 0_i32)
+                .bind_lvalue()
+        })
+        .as_pointer()
+        .read())
             == 5)
     );
     (*ptr_key.borrow_mut()) = (pk1.as_pointer());
     assert!(
-        ((({ (*ptr_counts.borrow_mut()).subscript(ptr_key.as_pointer(), || 0_i32) })
-            .as_pointer()
-            .read())
+        ((({
+            (*ptr_counts.borrow_mut())
+                .subscript(ptr_key.as_pointer(), || 0_i32)
+                .bind_lvalue()
+        })
+        .as_pointer()
+        .read())
             == 1)
     );
     {
@@ -1370,7 +1617,13 @@ fn main_0() -> i32 {
                 __tmp_97 = Rc::new(RefCell::new((pk2.as_pointer())))
             ),)
             {
-                (__tmp_96,) => ({ (*ptr_counts.borrow_mut()).subscript_move(__tmp_96, || 0_i32) }),
+                (__tmp_96,) => {
+                    ({
+                        (*ptr_counts.borrow_mut())
+                            .subscript_move(__tmp_96, || 0_i32)
+                            .bind_lvalue()
+                    })
+                }
             })
             .as_pointer()
             .with_mut(|__v| *__v = *__v + 1)
@@ -1379,7 +1632,11 @@ fn main_0() -> i32 {
     assert!(
         (((match ((Rc::new(RefCell::new((pk2.as_pointer())))).as_pointer(),) {
             (__tmp_98,) => {
-                ({ (*ptr_counts.borrow_mut()).subscript_move(__tmp_98, || 0_i32) })
+                ({
+                    (*ptr_counts.borrow_mut())
+                        .subscript_move(__tmp_98, || 0_i32)
+                        .bind_lvalue()
+                })
             }
         })
         .as_pointer()
@@ -1395,7 +1652,13 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_100: Value<i64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             (match (temporary!(__tmp_100 = Rc::new(RefCell::new(1_i64))),) {
-                (__tmp_99,) => ({ (*t.borrow_mut()).subscript_move(__tmp_99, || 0_i32) }),
+                (__tmp_99,) => {
+                    ({
+                        (*t.borrow_mut())
+                            .subscript_move(__tmp_99, || 0_i32)
+                            .bind_lvalue()
+                    })
+                }
             })
             .as_pointer()
             .write(5)
@@ -1404,7 +1667,13 @@ fn main_0() -> i32 {
             temporary!(__tmp_102: Value<i64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             {
                 (match (temporary!(__tmp_102 = Rc::new(RefCell::new(2_i64))),) {
-                    (__tmp_101,) => ({ (*t.borrow_mut()).subscript_move(__tmp_101, || 0_i32) }),
+                    (__tmp_101,) => {
+                        ({
+                            (*t.borrow_mut())
+                                .subscript_move(__tmp_101, || 0_i32)
+                                .bind_lvalue()
+                        })
+                    }
                 })
                 .as_pointer()
                 .with_mut(|__v| *__v = *__v + 3)
@@ -1413,7 +1682,13 @@ fn main_0() -> i32 {
         {
             temporary!(__tmp_104: Value<i64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             (match (temporary!(__tmp_104 = Rc::new(RefCell::new(3_i64))),) {
-                (__tmp_103,) => ({ (*t.borrow_mut()).subscript_move(__tmp_103, || 0_i32) }),
+                (__tmp_103,) => {
+                    ({
+                        (*t.borrow_mut())
+                            .subscript_move(__tmp_103, || 0_i32)
+                            .bind_lvalue()
+                    })
+                }
             })
             .as_pointer()
             .with_mut(|__v| __v.postfix_inc())
@@ -1421,7 +1696,13 @@ fn main_0() -> i32 {
         let r: Ptr<i32> = {
             temporary!(__tmp_106: Value<i64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             (match (temporary!(__tmp_106 = Rc::new(RefCell::new(1_i64))),) {
-                (__tmp_105,) => ({ (*t.borrow_mut()).subscript_move(__tmp_105, || 0_i32) }),
+                (__tmp_105,) => {
+                    ({
+                        (*t.borrow_mut())
+                            .subscript_move(__tmp_105, || 0_i32)
+                            .bind_lvalue()
+                    })
+                }
             })
             .as_pointer()
         };
@@ -1429,7 +1710,13 @@ fn main_0() -> i32 {
         let mut p: Ptr<i32> = {
             temporary!(__tmp_108: Value<i64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             ((match (temporary!(__tmp_108 = Rc::new(RefCell::new(2_i64))),) {
-                (__tmp_107,) => ({ (*t.borrow_mut()).subscript_move(__tmp_107, || 0_i32) }),
+                (__tmp_107,) => {
+                    ({
+                        (*t.borrow_mut())
+                            .subscript_move(__tmp_107, || 0_i32)
+                            .bind_lvalue()
+                    })
+                }
             })
             .as_pointer())
         };
@@ -1439,7 +1726,13 @@ fn main_0() -> i32 {
             ({
                 inc_2(LvalueRef::bind(
                     (match (temporary!(__tmp_110 = Rc::new(RefCell::new(3_i64))),) {
-                        (__tmp_109,) => ({ (*t.borrow_mut()).subscript_move(__tmp_109, || 0_i32) }),
+                        (__tmp_109,) => {
+                            ({
+                                (*t.borrow_mut())
+                                    .subscript_move(__tmp_109, || 0_i32)
+                                    .bind_lvalue()
+                            })
+                        }
                     })
                     .as_pointer(),
                 ))
@@ -1447,12 +1740,24 @@ fn main_0() -> i32 {
         };
         Swappable::swap(
             ((match ((Rc::new(RefCell::new(1_i64))).as_pointer(),) {
-                (__tmp_111,) => ({ (*t.borrow_mut()).subscript_move(__tmp_111, || 0_i32) }),
+                (__tmp_111,) => {
+                    ({
+                        (*t.borrow_mut())
+                            .subscript_move(__tmp_111, || 0_i32)
+                            .bind_lvalue()
+                    })
+                }
             })
             .as_pointer())
             .bind_lvalue(),
             ((match ((Rc::new(RefCell::new(2_i64))).as_pointer(),) {
-                (__tmp_112,) => ({ (*t.borrow_mut()).subscript_move(__tmp_112, || 0_i32) }),
+                (__tmp_112,) => {
+                    ({
+                        (*t.borrow_mut())
+                            .subscript_move(__tmp_112, || 0_i32)
+                            .bind_lvalue()
+                    })
+                }
             })
             .as_pointer())
             .bind_lvalue(),
@@ -1461,12 +1766,24 @@ fn main_0() -> i32 {
             temporary!(__tmp_114: Value<i64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             temporary!(__tmp_116: Value<i64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
             (((match (temporary!(__tmp_114 = Rc::new(RefCell::new(1_i64))),) {
-                (__tmp_113,) => ({ (*t.borrow_mut()).subscript_move(__tmp_113, || 0_i32) }),
+                (__tmp_113,) => {
+                    ({
+                        (*t.borrow_mut())
+                            .subscript_move(__tmp_113, || 0_i32)
+                            .bind_lvalue()
+                    })
+                }
             })
             .as_pointer()
             .read())
                 + ((match (temporary!(__tmp_116 = Rc::new(RefCell::new(2_i64))),) {
-                    (__tmp_115,) => ({ (*t.borrow_mut()).subscript_move(__tmp_115, || 0_i32) }),
+                    (__tmp_115,) => {
+                        ({
+                            (*t.borrow_mut())
+                                .subscript_move(__tmp_115, || 0_i32)
+                                .bind_lvalue()
+                        })
+                    }
                 })
                 .as_pointer()
                 .read()))
@@ -1475,7 +1792,11 @@ fn main_0() -> i32 {
             (((x == 10)
                 && (((match ((Rc::new(RefCell::new(1_i64))).as_pointer(),) {
                     (__tmp_117,) => {
-                        ({ (*t.borrow_mut()).subscript_move(__tmp_117, || 0_i32) })
+                        ({
+                            (*t.borrow_mut())
+                                .subscript_move(__tmp_117, || 0_i32)
+                                .bind_lvalue()
+                        })
                     }
                 })
                 .as_pointer()
@@ -1483,7 +1804,11 @@ fn main_0() -> i32 {
                     == 4))
                 && (((match ((Rc::new(RefCell::new(2_i64))).as_pointer(),) {
                     (__tmp_118,) => {
-                        ({ (*t.borrow_mut()).subscript_move(__tmp_118, || 0_i32) })
+                        ({
+                            (*t.borrow_mut())
+                                .subscript_move(__tmp_118, || 0_i32)
+                                .bind_lvalue()
+                        })
                     }
                 })
                 .as_pointer()
@@ -1491,7 +1816,11 @@ fn main_0() -> i32 {
                     == 6))
                 && (((match ((Rc::new(RefCell::new(3_i64))).as_pointer(),) {
                     (__tmp_119,) => {
-                        ({ (*t.borrow_mut()).subscript_move(__tmp_119, || 0_i32) })
+                        ({
+                            (*t.borrow_mut())
+                                .subscript_move(__tmp_119, || 0_i32)
+                                .bind_lvalue()
+                        })
                     }
                 })
                 .as_pointer()

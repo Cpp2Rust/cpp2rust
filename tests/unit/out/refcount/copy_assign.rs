@@ -217,8 +217,7 @@ impl CopyAssignable for ExplicitOperatorCall {
         CopyAssignable::copy_assign(
             (field_ptr!(this, w)).bind_lvalue(),
             (field_ptr!(o, w)).bind_lvalue_const(),
-        )
-        .as_pointer();
+        );
         return LvalueRef::bind((this).clone());
     }
 }
@@ -489,9 +488,10 @@ fn main_0() -> i32 {
     assign!(e2 = e1);
     assert!(
         ((CxxVector::size((field_ptr!(e2.as_pointer(), w)).bind_lvalue_const()) == 1_usize)
-            && (((CxxVector::element((field_ptr!(e2.as_pointer(), w)).bind_lvalue(), 0_usize))
-                .as_pointer()
-                .read())
+            && (((CxxVector::element((field_ptr!(e2.as_pointer(), w)).bind_lvalue(), 0_usize)
+                .bind_lvalue())
+            .as_pointer()
+            .read())
                 == 5))
             && (CxxVector::size((field_ptr!(e1.as_pointer(), w)).bind_lvalue_const()) == 1_usize)
     );

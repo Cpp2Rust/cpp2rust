@@ -183,11 +183,11 @@ fn main_0() -> i32 {
         (f.as_pointer()).bind_rvalue(),
     );
     assert!(
-        ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize))
+        ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.v)
             == 7)
-            && ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize))
+            && ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
                 .as_pointer()
                 .with(|__s| __s.v)
                 == 8)
@@ -242,15 +242,15 @@ fn main_0() -> i32 {
         )
     };
     assert!(
-        (((CxxVector::element((nv.as_pointer()).bind_lvalue(), 0_usize))
+        (((CxxVector::element((nv.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.v)
             == 4)
-            && ((CxxVector::element((nv.as_pointer()).bind_lvalue(), 0_usize))
+            && ((CxxVector::element((nv.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
                 .as_pointer()
                 .with(|__s| __s.moves)
                 == 1))
-            && ((CxxVector::element((nv.as_pointer()).bind_lvalue(), 0_usize))
+            && ((CxxVector::element((nv.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
                 .as_pointer()
                 .with(|__s| __s.copies)
                 == 0)

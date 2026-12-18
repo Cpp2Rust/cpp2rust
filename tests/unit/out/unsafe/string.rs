@@ -525,7 +525,7 @@ unsafe fn main_0() -> i32 {
             __tmp1.push(0);
             __tmp1
         };
-        once
+        (&raw mut once).bind_lvalue()
     };
     libc::printf(
         c"count: %s %zu\n".as_ptr() as *const libc::c_char,
@@ -552,7 +552,7 @@ unsafe fn main_0() -> i32 {
                     __tmp1
                 }
             };
-            once
+            (&raw mut once).bind_lvalue()
         }
     };
     libc::printf(
@@ -591,7 +591,7 @@ unsafe fn main_0() -> i32 {
             if 0_usize >= (*__tmp_4).len() - 1 {
                 panic!("out of bounds access")
             }
-            &mut (&mut (*__tmp_4))[0_usize]
+            (&mut (&mut (*__tmp_4))[0_usize]).bind_lvalue()
         }
     })
     .as_ptr() as *mut libc::c_char)) = ('A' as libc::c_char);
@@ -642,7 +642,7 @@ unsafe fn main_0() -> i32 {
     });
     match ((((match (((({
         chained = (target).clone();
-        chained
+        (&raw mut chained).bind_lvalue()
     })
     .as_ptr() as *mut Vec<libc::c_char>) as *mut Vec<libc::c_char>),)
     {
@@ -652,7 +652,7 @@ unsafe fn main_0() -> i32 {
                 v.push(0);
                 v
             });
-            (*__tmp_8)
+            (&raw mut (*__tmp_8)).bind_lvalue()
         }
     })
     .as_ptr() as *mut Vec<libc::c_char>) as *mut Vec<libc::c_char>),)
@@ -662,7 +662,7 @@ unsafe fn main_0() -> i32 {
                 0_usize..0_usize + 1_usize,
                 ::std::slice::from_raw_parts(c"X".as_ptr(), 1_usize).to_vec(),
             );
-            (*__tmp_7)
+            (&raw mut (*__tmp_7)).bind_lvalue()
         }
     };
     assert!(
@@ -682,7 +682,7 @@ unsafe fn main_0() -> i32 {
     );
     match (((({
         chained = std::mem::replace(&mut once, vec![0]);
-        chained
+        (&raw mut chained).bind_lvalue()
     })
     .as_ptr() as *mut Vec<libc::c_char>) as *mut Vec<libc::c_char>),)
     {
@@ -692,7 +692,7 @@ unsafe fn main_0() -> i32 {
                 v.push(0);
                 v
             });
-            (*__tmp_9)
+            (&raw mut (*__tmp_9)).bind_lvalue()
         }
     };
     assert!(
@@ -718,14 +718,14 @@ unsafe fn main_0() -> i32 {
             self_.len() - 1..self_.len() - 1,
             ::std::vec::from_elem(self_[(0_usize)], 2_usize as usize),
         );
-        self_
+        (&raw mut self_).bind_lvalue()
     };
     {
         (*self_ptr).splice(
             (*self_ptr).len() - 1..(*self_ptr).len() - 1,
             ::std::vec::from_elem((&mut (*self_ptr))[(1_usize)], 1_usize as usize),
         );
-        (*self_ptr)
+        (&raw mut (*self_ptr)).bind_lvalue()
     };
     assert!(
         self_ == {
@@ -744,7 +744,7 @@ unsafe fn main_0() -> i32 {
             (*self_ptr).len() - 1..(*self_ptr).len() - 1,
             ::std::vec::from_elem(('c' as libc::c_char), 1_usize as usize),
         );
-        (*self_ptr)
+        (&raw mut (*self_ptr)).bind_lvalue()
     })
     .as_ptr() as *mut Vec<libc::c_char>) as *mut Vec<libc::c_char>),)
     {
@@ -753,7 +753,7 @@ unsafe fn main_0() -> i32 {
                 (*__tmp_10).len() - 1..(*__tmp_10).len() - 1,
                 ::std::vec::from_elem(('d' as libc::c_char), 1_usize as usize),
             );
-            (*__tmp_10)
+            (&raw mut (*__tmp_10)).bind_lvalue()
         }
     };
     let self_ref: *mut Vec<libc::c_char> = (({
@@ -761,7 +761,7 @@ unsafe fn main_0() -> i32 {
             self_.len() - 1..self_.len() - 1,
             ::std::vec::from_elem(('e' as libc::c_char), 1_usize as usize),
         );
-        self_
+        (&raw mut self_).bind_lvalue()
     })
     .as_ptr() as *mut Vec<libc::c_char>);
     {
@@ -769,7 +769,7 @@ unsafe fn main_0() -> i32 {
             (*self_ref).len() - 1..(*self_ref).len() - 1,
             ::std::vec::from_elem(('f' as libc::c_char), 1_usize as usize),
         );
-        (*self_ref)
+        (&raw mut (*self_ref)).bind_lvalue()
     };
     assert!(
         self_ == {
@@ -796,7 +796,7 @@ unsafe fn main_0() -> i32 {
             local.len() - 1..local.len() - 1,
             ::std::vec::from_elem(local[(0_usize)], 1_usize as usize),
         );
-        local
+        (&raw mut local).bind_lvalue()
     })
     .as_ptr() as *mut Vec<libc::c_char>) as *mut Vec<libc::c_char>),)
     {
@@ -805,12 +805,12 @@ unsafe fn main_0() -> i32 {
                 (*__tmp_11).len() - 1..(*__tmp_11).len() - 1,
                 ::std::vec::from_elem(('y' as libc::c_char), 1_usize as usize),
             );
-            (*__tmp_11)
+            (&raw mut (*__tmp_11)).bind_lvalue()
         }
     };
     {
         local = (local).clone();
-        local
+        (&raw mut local).bind_lvalue()
     };
     assert!(
         local == {

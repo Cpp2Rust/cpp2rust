@@ -82,22 +82,29 @@ unsafe fn main_0() -> i32 {
     let _dtor_distinct = std::mem::DropGuard::new(&raw mut distinct, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    let a: *mut Mapped = &mut (*((&mut (*distinct
-        .subscript(&distinct_a, || <Mapped>::default_constructed())))
-        .as_ptr() as *mut Mapped));
+    let a: *mut Mapped = &mut (*((distinct
+        .subscript(&distinct_a, || <Mapped>::default_constructed())
+        .bind_lvalue())
+    .as_ptr() as *mut Mapped));
     (*a).value = 11;
     object!(a_it, (BidirectionalIterator<(Key, Mapped)>), |a_it| (a_it)
         .write(distinct.find(&distinct_a)));
-    let mut a_value: *mut Mapped =
-        (&mut (*(((*Indirection::indirection((&mut a_it).bind_lvalue_const()).as_ptr()).1).as_ptr()
-            as *mut Mapped)) as *mut Mapped);
+    let mut a_value: *mut Mapped = (&mut (*(((&raw const (*(Indirection::indirection(
+        (&mut a_it).bind_lvalue_const(),
+    )
+    .as_ptr()
+        as *const (Key, Mapped)))
+        .1)
+        .bind_lvalue_const())
+    .as_ptr() as *mut Mapped)) as *mut Mapped);
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0)) == (1))
             as i32))
         != 0;
-    let b: *mut Mapped = &mut (*((&mut (*distinct
-        .subscript(&distinct_b, || <Mapped>::default_constructed())))
-        .as_ptr() as *mut Mapped));
+    let b: *mut Mapped = &mut (*((distinct
+        .subscript(&distinct_b, || <Mapped>::default_constructed())
+        .bind_lvalue())
+    .as_ptr() as *mut Mapped));
     (*b).value = 22;
     object!(b_it, (BidirectionalIterator<(Key, Mapped)>), |b_it| (b_it)
         .write(distinct.find(&distinct_b)));
@@ -144,13 +151,19 @@ unsafe fn main_0() -> i32 {
             != 0
     };
     ok = ((ok as i32)
-        & (((&mut (*(((*Indirection::indirection((&mut a_it).bind_lvalue_const()).as_ptr()).1)
-            .as_ptr() as *mut Mapped)) as *mut Mapped)
+        & (((&mut (*(((&raw const (*(Indirection::indirection((&mut a_it).bind_lvalue_const())
+            .as_ptr() as *const (Key, Mapped)))
+            .1)
+            .bind_lvalue_const())
+        .as_ptr() as *mut Mapped)) as *mut Mapped)
             == (a_value)) as i32))
         != 0;
     ok = ((ok as i32)
-        & ((((*(((*Indirection::indirection((&mut a_it).bind_lvalue_const()).as_ptr()).1).as_ptr()
-            as *mut Mapped))
+        & ((((*(((&raw const (*(Indirection::indirection((&mut a_it).bind_lvalue_const()).as_ptr()
+            as *const (Key, Mapped)))
+            .1)
+            .bind_lvalue_const())
+        .as_ptr() as *mut Mapped))
             .value)
             == (11)) as i32))
         != 0;
@@ -175,20 +188,36 @@ unsafe fn main_0() -> i32 {
             (&mut __end1).bind_lvalue_const(),
         ) {
             let entry: *const (Key, Mapped) =
-                &(*((Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr())
-                    .as_ptr() as *mut (Key, Mapped)));
+                &(*((Indirection::indirection((&mut __begin1).bind_lvalue_const())).as_ptr()
+                    as *mut (Key, Mapped)));
             if ((distinct_count) == (0_usize)) {
-                ok = ((ok as i32)
-                    & (((((*(((*entry).0).as_ptr() as *const Key)).order) == (1))
-                        && (((*(((*entry).1).as_ptr() as *const Mapped)).value) == (11)))
-                        as i32))
-                    != 0;
+                ok =
+                    ((ok as i32)
+                        & (((((*(((&raw const (*(entry as *const (Key, Mapped))).0)
+                            .bind_lvalue_const())
+                        .as_ptr() as *const Key))
+                            .order)
+                            == (1))
+                            && (((*(((&raw const (*(entry as *const (Key, Mapped))).1)
+                                .bind_lvalue_const())
+                            .as_ptr() as *const Mapped))
+                                .value)
+                                == (11))) as i32))
+                        != 0;
             } else if ((distinct_count) == (1_usize)) {
-                ok = ((ok as i32)
-                    & (((((*(((*entry).0).as_ptr() as *const Key)).order) == (2))
-                        && (((*(((*entry).1).as_ptr() as *const Mapped)).value) == (22)))
-                        as i32))
-                    != 0;
+                ok =
+                    ((ok as i32)
+                        & (((((*(((&raw const (*(entry as *const (Key, Mapped))).0)
+                            .bind_lvalue_const())
+                        .as_ptr() as *const Key))
+                            .order)
+                            == (2))
+                            && (((*(((&raw const (*(entry as *const (Key, Mapped))).1)
+                                .bind_lvalue_const())
+                            .as_ptr() as *const Mapped))
+                                .value)
+                                == (22))) as i32))
+                        != 0;
             }
             distinct_count.prefix_inc();
         }
@@ -214,9 +243,10 @@ unsafe fn main_0() -> i32 {
     });
     let before_equivalent: i32 =
         (*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0));
-    let first: *mut Mapped = &mut (*((&mut (*equivalent
-        .subscript(&equivalent_a, || <Mapped>::default_constructed())))
-        .as_ptr() as *mut Mapped));
+    let first: *mut Mapped = &mut (*((equivalent
+        .subscript(&equivalent_a, || <Mapped>::default_constructed())
+        .bind_lvalue())
+    .as_ptr() as *mut Mapped));
     (*first).value = 31;
     object!(
         first_it,
@@ -224,15 +254,19 @@ unsafe fn main_0() -> i32 {
         |first_it| (first_it).write(equivalent.find(&equivalent_a))
     );
     let mut first_value: *mut Mapped =
-        (&mut (*(((*Indirection::indirection((&mut first_it).bind_lvalue_const()).as_ptr()).1)
-            .as_ptr() as *mut Mapped)) as *mut Mapped);
+        (&mut (*(((&raw const (*(Indirection::indirection((&mut first_it).bind_lvalue_const())
+            .as_ptr() as *const (Key, Mapped)))
+            .1)
+            .bind_lvalue_const())
+        .as_ptr() as *mut Mapped)) as *mut Mapped);
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0))
             == ((before_equivalent) + (1))) as i32))
         != 0;
-    let second: *mut Mapped = &mut (*((&mut (*equivalent
-        .subscript(&equivalent_b, || <Mapped>::default_constructed())))
-        .as_ptr() as *mut Mapped));
+    let second: *mut Mapped = &mut (*((equivalent
+        .subscript(&equivalent_b, || <Mapped>::default_constructed())
+        .bind_lvalue())
+    .as_ptr() as *mut Mapped));
     let reused: bool = ((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0))
         == ((before_equivalent) + (1)));
     ok = ((ok as i32) & (reused as i32)) != 0;
@@ -276,14 +310,21 @@ unsafe fn main_0() -> i32 {
                 != 0
         };
         ok = ((ok as i32)
-            & (((&mut (*(((*Indirection::indirection((&mut first_it).bind_lvalue_const()).as_ptr())
+            & (((&mut (*(((&raw const (*(Indirection::indirection(
+                (&mut first_it).bind_lvalue_const(),
+            )
+            .as_ptr() as *const (Key, Mapped)))
                 .1)
-                .as_ptr() as *mut Mapped)) as *mut Mapped)
+                .bind_lvalue_const())
+            .as_ptr() as *mut Mapped)) as *mut Mapped)
                 == (first_value)) as i32))
             != 0;
         ok = ((ok as i32)
-            & (((((*(((*Indirection::indirection((&mut first_it).bind_lvalue_const()).as_ptr()).1)
-                .as_ptr() as *mut Mapped))
+            & (((((*(((&raw const (*(Indirection::indirection((&mut first_it).bind_lvalue_const())
+                .as_ptr() as *const (Key, Mapped)))
+                .1)
+                .bind_lvalue_const())
+            .as_ptr() as *mut Mapped))
                 .value) == (31))
                 && (((*second).value) == (31))) as i32))
             != 0;
@@ -302,13 +343,21 @@ unsafe fn main_0() -> i32 {
                 (&mut __end2).bind_lvalue_const(),
             ) {
                 let entry: *const (Key, Mapped) =
-                    &(*((Indirection::indirection((&mut __begin2).bind_lvalue_const()).as_ptr())
-                        .as_ptr() as *mut (Key, Mapped)));
-                ok = ((ok as i32)
-                    & (((((*(((*entry).0).as_ptr() as *const Key)).order) == (3))
-                        && (((*(((*entry).1).as_ptr() as *const Mapped)).value) == (31)))
-                        as i32))
-                    != 0;
+                    &(*((Indirection::indirection((&mut __begin2).bind_lvalue_const())).as_ptr()
+                        as *mut (Key, Mapped)));
+                ok =
+                    ((ok as i32)
+                        & (((((*(((&raw const (*(entry as *const (Key, Mapped))).0)
+                            .bind_lvalue_const())
+                        .as_ptr() as *const Key))
+                            .order)
+                            == (3))
+                            && (((*(((&raw const (*(entry as *const (Key, Mapped))).1)
+                                .bind_lvalue_const())
+                            .as_ptr() as *const Mapped))
+                                .value)
+                                == (31))) as i32))
+                        != 0;
                 equivalent_count.prefix_inc();
             }
         }
@@ -324,9 +373,10 @@ unsafe fn main_0() -> i32 {
         order: 4,
         identity: 10,
     };
-    let later: *mut Mapped = &mut (*((&mut (*equivalent
-        .subscript(&later_key, || <Mapped>::default_constructed())))
-        .as_ptr() as *mut Mapped));
+    let later: *mut Mapped = &mut (*((equivalent
+        .subscript(&later_key, || <Mapped>::default_constructed())
+        .bind_lvalue())
+    .as_ptr() as *mut Mapped));
     (*later).value = 41;
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0))
@@ -348,14 +398,21 @@ unsafe fn main_0() -> i32 {
                 != 0
         };
         ok = ((ok as i32)
-            & (((&mut (*(((*Indirection::indirection((&mut first_it).bind_lvalue_const()).as_ptr())
+            & (((&mut (*(((&raw const (*(Indirection::indirection(
+                (&mut first_it).bind_lvalue_const(),
+            )
+            .as_ptr() as *const (Key, Mapped)))
                 .1)
-                .as_ptr() as *mut Mapped)) as *mut Mapped)
+                .bind_lvalue_const())
+            .as_ptr() as *mut Mapped)) as *mut Mapped)
                 == (first_value)) as i32))
             != 0;
         ok = ((ok as i32)
-            & ((((*(((*Indirection::indirection((&mut first_it).bind_lvalue_const()).as_ptr()).1)
-                .as_ptr() as *mut Mapped))
+            & ((((*(((&raw const (*(Indirection::indirection((&mut first_it).bind_lvalue_const())
+                .as_ptr() as *const (Key, Mapped)))
+                .1)
+                .bind_lvalue_const())
+            .as_ptr() as *mut Mapped))
                 .value)
                 == (31)) as i32))
             != 0;
@@ -378,9 +435,10 @@ unsafe fn main_0() -> i32 {
     let _dtor_matching = std::mem::DropGuard::new(&raw mut matching, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    let matched: *mut Mapped = &mut (*((&mut (*matching
-        .subscript(&matching_a, || <Mapped>::default_constructed())))
-        .as_ptr() as *mut Mapped));
+    let matched: *mut Mapped = &mut (*((matching
+        .subscript(&matching_a, || <Mapped>::default_constructed())
+        .bind_lvalue())
+    .as_ptr() as *mut Mapped));
     (*matched).value = 51;
     object!(
         matched_it,
@@ -388,15 +446,19 @@ unsafe fn main_0() -> i32 {
         |matched_it| (matched_it).write(matching.find(&matching_a))
     );
     let mut matched_value: *mut Mapped =
-        (&mut (*(((*Indirection::indirection((&mut matched_it).bind_lvalue_const()).as_ptr()).1)
-            .as_ptr() as *mut Mapped)) as *mut Mapped);
+        (&mut (*(((&raw const (*(Indirection::indirection((&mut matched_it).bind_lvalue_const())
+            .as_ptr() as *const (Key, Mapped)))
+            .1)
+            .bind_lvalue_const())
+        .as_ptr() as *mut Mapped)) as *mut Mapped);
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0))
             == ((before_matching) + (1))) as i32))
         != 0;
-    let matched_again: *mut Mapped = &mut (*((&mut (*matching
-        .subscript(&matching_b, || <Mapped>::default_constructed())))
-        .as_ptr() as *mut Mapped));
+    let matched_again: *mut Mapped = &mut (*((matching
+        .subscript(&matching_b, || <Mapped>::default_constructed())
+        .bind_lvalue())
+    .as_ptr() as *mut Mapped));
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0))
             == ((before_matching) + (1))) as i32))
@@ -416,20 +478,30 @@ unsafe fn main_0() -> i32 {
             )) as i32))
             != 0
     };
-    ok = ((ok as i32)
-        & (((&mut (*(((*Indirection::indirection((&mut matched_it).bind_lvalue_const()).as_ptr()).1)
+    ok =
+        ((ok as i32)
+            & (((&mut (*(((&raw const (*(Indirection::indirection(
+                (&mut matched_it).bind_lvalue_const(),
+            )
+            .as_ptr() as *const (Key, Mapped)))
+                .1)
+                .bind_lvalue_const())
             .as_ptr() as *mut Mapped)) as *mut Mapped)
-            == (matched_value)) as i32))
-        != 0;
+                == (matched_value)) as i32))
+            != 0;
     ok = ((ok as i32)
-        & ((((*(((*Indirection::indirection((&mut matched_it).bind_lvalue_const()).as_ptr()).1)
-            .as_ptr() as *mut Mapped))
+        & ((((*(((&raw const (*(Indirection::indirection((&mut matched_it).bind_lvalue_const())
+            .as_ptr() as *const (Key, Mapped)))
+            .1)
+            .bind_lvalue_const())
+        .as_ptr() as *mut Mapped))
             .value)
             == (51)) as i32))
         != 0;
-    let other: *mut Mapped = &mut (*((&mut (*matching
-        .subscript(&matching_c, || <Mapped>::default_constructed())))
-        .as_ptr() as *mut Mapped));
+    let other: *mut Mapped = &mut (*((matching
+        .subscript(&matching_c, || <Mapped>::default_constructed())
+        .bind_lvalue())
+    .as_ptr() as *mut Mapped));
     (*other).value = 61;
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut default_constructions_0))
@@ -449,14 +521,23 @@ unsafe fn main_0() -> i32 {
             )) as i32))
             != 0
     };
-    ok = ((ok as i32)
-        & (((&mut (*(((*Indirection::indirection((&mut matched_it).bind_lvalue_const()).as_ptr()).1)
+    ok =
+        ((ok as i32)
+            & (((&mut (*(((&raw const (*(Indirection::indirection(
+                (&mut matched_it).bind_lvalue_const(),
+            )
+            .as_ptr() as *const (Key, Mapped)))
+                .1)
+                .bind_lvalue_const())
             .as_ptr() as *mut Mapped)) as *mut Mapped)
-            == (matched_value)) as i32))
-        != 0;
+                == (matched_value)) as i32))
+            != 0;
     ok = ((ok as i32)
-        & ((((*(((*Indirection::indirection((&mut matched_it).bind_lvalue_const()).as_ptr()).1)
-            .as_ptr() as *mut Mapped))
+        & ((((*(((&raw const (*(Indirection::indirection((&mut matched_it).bind_lvalue_const())
+            .as_ptr() as *const (Key, Mapped)))
+            .1)
+            .bind_lvalue_const())
+        .as_ptr() as *mut Mapped))
             .value)
             == (51)) as i32))
         != 0;

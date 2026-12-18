@@ -30,9 +30,8 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut x: i32 = (*((Indirection::indirection((&mut __begin1).bind_lvalue_const())
-                .as_ptr())
-            .as_ptr() as *mut i32));
+            let mut x: i32 = (*((Indirection::indirection((&mut __begin1).bind_lvalue_const()))
+                .as_ptr() as *mut i32));
             sum += (*x.prefix_inc());
         }
     }
@@ -45,8 +44,8 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let x: i32 = (*((Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr())
-                .as_ptr() as *mut i32));
+            let x: i32 = (*((Indirection::indirection((&mut __begin1).bind_lvalue_const())).as_ptr()
+                as *mut i32));
             sum += x;
         }
     }
@@ -60,8 +59,8 @@ unsafe fn main_0() -> i32 {
             (&mut __end1).bind_lvalue_const(),
         ) {
             let x: *mut i32 =
-                &mut (*((Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr())
-                    .as_ptr() as *mut i32));
+                &mut (*((Indirection::indirection((&mut __begin1).bind_lvalue_const())).as_ptr()
+                    as *mut i32));
             (*x) += 10;
         }
     }
@@ -74,33 +73,17 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let x: *const i32 = &(*((Indirection::indirection((&mut __begin1).bind_lvalue_const())
-                .as_ptr())
-            .as_ptr() as *mut i32));
+            let x: *const i32 = &(*((Indirection::indirection((&mut __begin1).bind_lvalue_const()))
+                .as_ptr() as *mut i32));
             sum += (*x);
         }
     }
     object!(v2, (CxxVector<*mut i32>), |v2| {
         DefaultConstructible::default_constructor((v2))
     });
-    CxxVector::push_back_rvalue(
-        (&mut v2).bind_lvalue(),
-        (&mut (&mut (*((&mut *CxxVector::element((&mut v1).bind_lvalue(), 0_usize)).as_ptr()
-            as *mut i32)) as *mut i32))
-            .bind_rvalue(),
-    );
-    CxxVector::push_back_rvalue(
-        (&mut v2).bind_lvalue(),
-        (&mut (&mut (*((&mut *CxxVector::element((&mut v1).bind_lvalue(), 1_usize)).as_ptr()
-            as *mut i32)) as *mut i32))
-            .bind_rvalue(),
-    );
-    CxxVector::push_back_rvalue(
-        (&mut v2).bind_lvalue(),
-        (&mut (&mut (*((&mut *CxxVector::element((&mut v1).bind_lvalue(), 2_usize)).as_ptr()
-            as *mut i32)) as *mut i32))
-            .bind_rvalue(),
-    );
+    CxxVector::push_back_rvalue((& mut v2 ).bind_lvalue(), (& mut (( & mut ( * ((CxxVector::element((& mut v1 ).bind_lvalue(), 0_usize ).bind_lvalue() ).as_ptr() as *mut i32 ) ) as *mut i32 ) )).bind_rvalue()) ;
+    CxxVector::push_back_rvalue((& mut v2 ).bind_lvalue(), (& mut (( & mut ( * ((CxxVector::element((& mut v1 ).bind_lvalue(), 1_usize ).bind_lvalue() ).as_ptr() as *mut i32 ) ) as *mut i32 ) )).bind_rvalue()) ;
+    CxxVector::push_back_rvalue((& mut v2 ).bind_lvalue(), (& mut (( & mut ( * ((CxxVector::element((& mut v1 ).bind_lvalue(), 2_usize ).bind_lvalue() ).as_ptr() as *mut i32 ) ) as *mut i32 ) )).bind_rvalue()) ;
     {
         object!(__begin1, (RandomAccessIterator<*mut i32>), |__begin1| {
             (__begin1).write(CxxVector::begin((&mut v2).bind_lvalue()))
@@ -111,9 +94,8 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut p: *mut i32 = (*((Indirection::indirection((&mut __begin1).bind_lvalue_const())
-                .as_ptr())
-            .as_ptr() as *mut *mut i32));
+            let mut p: *mut i32 = (*((Indirection::indirection((&mut __begin1).bind_lvalue_const()))
+                .as_ptr() as *mut *mut i32));
             (*p) += 5;
         }
     }
@@ -127,9 +109,8 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let p: *mut i32 = (*((Indirection::indirection((&mut __begin1).bind_lvalue_const())
-                .as_ptr())
-            .as_ptr() as *mut *mut i32));
+            let p: *mut i32 = (*((Indirection::indirection((&mut __begin1).bind_lvalue_const()))
+                .as_ptr() as *mut *mut i32));
             sum += (*p);
         }
     }
@@ -143,9 +124,8 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut p: *mut i32 = (*((Indirection::indirection((&mut __begin1).bind_lvalue_const())
-                .as_ptr())
-            .as_ptr() as *mut *mut i32));
+            let mut p: *mut i32 = (*((Indirection::indirection((&mut __begin1).bind_lvalue_const()))
+                .as_ptr() as *mut *mut i32));
             (*p) += 5;
         }
     }
@@ -159,12 +139,10 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut p: *const i32 = (*((Indirection::indirection(
-                (&mut __begin1).bind_lvalue_const(),
-            )
-            .as_ptr())
-            .as_ptr() as *mut *mut i32))
-                .cast_const();
+            let mut p: *const i32 =
+                (*((Indirection::indirection((&mut __begin1).bind_lvalue_const())).as_ptr()
+                    as *mut *mut i32))
+                    .cast_const();
             sum += (*p);
         }
     }

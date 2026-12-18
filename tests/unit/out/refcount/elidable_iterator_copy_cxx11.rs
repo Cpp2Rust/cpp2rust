@@ -65,7 +65,7 @@ fn main_0() -> i32 {
         ))
     };
     assert!(
-        (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer())
+        (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
             .as_pointer()
             .read())
             == 7)
@@ -141,11 +141,11 @@ fn main_0() -> i32 {
         }
     };
     assert!(
-        (((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize))
+        (((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
             .as_pointer()
             .read())
             == 4)
-            && (((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize))
+            && (((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
                 .as_pointer()
                 .read())
                 == 7)

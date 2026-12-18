@@ -245,20 +245,20 @@ pub fn test_0() {
         }
     );
     assert!(
-        (((CxxVector::element((tickets.as_pointer()).bind_lvalue(), 0_usize))
+        (((CxxVector::element((tickets.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.number)
             == 4)
-            && ((CxxVector::element((tickets.as_pointer()).bind_lvalue(), 1_usize))
+            && ((CxxVector::element((tickets.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
                 .as_pointer()
                 .with(|__s| __s.number)
                 == 7))
-            && ((CxxVector::element((tickets.as_pointer()).bind_lvalue(), 2_usize))
+            && ((CxxVector::element((tickets.as_pointer()).bind_lvalue(), 2_usize).bind_lvalue())
                 .as_pointer()
                 .with(|__s| __s.number)
                 == 9)
     );
-    PrefixIncrement::prefix_increment((last.as_pointer()).bind_lvalue()).as_pointer();
+    PrefixIncrement::prefix_increment((last.as_pointer()).bind_lvalue());
     {
         temporary!(__tmp_12: Value<RandomAccessIterator<table28_equal_operator_Ticket> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(NotEqualComparable::is_not_equal(
@@ -270,7 +270,7 @@ pub fn test_0() {
             .bind_lvalue_const()
         ))
     };
-    PrefixIncrement::prefix_increment((last.as_pointer()).bind_lvalue()).as_pointer();
+    PrefixIncrement::prefix_increment((last.as_pointer()).bind_lvalue());
     {
         temporary!(__tmp_13: Value<RandomAccessIterator<table28_equal_operator_Ticket> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(Cpp17EqualityComparable::is_equal(
@@ -787,9 +787,9 @@ pub fn test_3() {
             old_version.as_pointer().clone().bind_lvalue_const(),
             new_version.as_pointer().clone().bind_lvalue_const(),
         ) {
-            new_version.as_pointer()
+            new_version.as_pointer().bind_lvalue_const()
         } else {
-            old_version.as_pointer()
+            old_version.as_pointer().bind_lvalue_const()
         })
         .as_pointer()
         .with(|__s| __s.major)
@@ -800,9 +800,9 @@ pub fn test_3() {
             new_version.as_pointer().clone().bind_lvalue_const(),
             old_version.as_pointer().clone().bind_lvalue_const(),
         ) {
-            new_version.as_pointer()
+            new_version.as_pointer().bind_lvalue_const()
         } else {
-            old_version.as_pointer()
+            old_version.as_pointer().bind_lvalue_const()
         })
         .as_pointer()
         .with(|__s| __s.major)
@@ -864,31 +864,31 @@ pub fn test_3() {
         }
     };
     assert!(
-        ((CxxVector::element((versions.as_pointer()).bind_lvalue(), 0_usize))
+        ((CxxVector::element((versions.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.major)
             == 1)
-            && ((CxxVector::element((versions.as_pointer()).bind_lvalue(), 0_usize))
+            && ((CxxVector::element((versions.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
                 .as_pointer()
                 .with(|__s| __s.minor)
                 == 9)
     );
     assert!(
-        ((CxxVector::element((versions.as_pointer()).bind_lvalue(), 1_usize))
+        ((CxxVector::element((versions.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.major)
             == 2)
-            && ((CxxVector::element((versions.as_pointer()).bind_lvalue(), 1_usize))
+            && ((CxxVector::element((versions.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
                 .as_pointer()
                 .with(|__s| __s.minor)
                 == 0)
     );
     assert!(
-        ((CxxVector::element((versions.as_pointer()).bind_lvalue(), 2_usize))
+        ((CxxVector::element((versions.as_pointer()).bind_lvalue(), 2_usize).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.major)
             == 2)
-            && ((CxxVector::element((versions.as_pointer()).bind_lvalue(), 2_usize))
+            && ((CxxVector::element((versions.as_pointer()).bind_lvalue(), 2_usize).bind_lvalue())
                 .as_pointer()
                 .with(|__s| __s.minor)
                 == 1)
@@ -964,18 +964,36 @@ pub fn test_3() {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     (match (new_version.as_pointer(),) {
-        (__tmp_41,) => ({ (*downloads.borrow_mut()).subscript(__tmp_41, || 0_i32) }),
+        (__tmp_41,) => {
+            ({
+                (*downloads.borrow_mut())
+                    .subscript(__tmp_41, || 0_i32)
+                    .bind_lvalue()
+            })
+        }
     })
     .as_pointer()
     .write(7);
     (match (old_version.as_pointer(),) {
-        (__tmp_42,) => ({ (*downloads.borrow_mut()).subscript(__tmp_42, || 0_i32) }),
+        (__tmp_42,) => {
+            ({
+                (*downloads.borrow_mut())
+                    .subscript(__tmp_42, || 0_i32)
+                    .bind_lvalue()
+            })
+        }
     })
     .as_pointer()
     .write(3);
     {
         (match (new_version.as_pointer(),) {
-            (__tmp_43,) => ({ (*downloads.borrow_mut()).subscript(__tmp_43, || 0_i32) }),
+            (__tmp_43,) => {
+                ({
+                    (*downloads.borrow_mut())
+                        .subscript(__tmp_43, || 0_i32)
+                        .bind_lvalue()
+                })
+            }
         })
         .as_pointer()
         .with_mut(|__v| *__v = *__v + 1)
@@ -999,16 +1017,22 @@ pub fn test_3() {
             .as_pointer()
             .upgrade()
             .deref())
-            .1)
-                .as_pointer()
-                .read())
+            .1
+            .as_pointer()
+            .bind_lvalue_const())
+            .as_pointer()
+            .read())
                 == 3)
         )
     };
     assert!(
         (((match (new_version.as_pointer(),) {
             (__tmp_45,) => {
-                ({ (*downloads.borrow_mut()).subscript(__tmp_45, || 0_i32) })
+                ({
+                    (*downloads.borrow_mut())
+                        .subscript(__tmp_45, || 0_i32)
+                        .bind_lvalue()
+                })
             }
         })
         .as_pointer()
@@ -1161,7 +1185,7 @@ impl table29_other_operator_shapes_Length {
                 return (*cmp.borrow_mut());
             }
         }
-        return (*(libcc2rs::strong_ordering_equal())
+        return (*(libcc2rs::strong_ordering_equal().bind_lvalue_const())
             .as_pointer()
             .upgrade()
             .deref());
@@ -1259,9 +1283,9 @@ pub fn test_5() {
                     (__tmp_46).clone().clone().bind_lvalue_const(),
                     (__tmp_47).clone().clone().bind_lvalue_const(),
                 ) {
-                    (__tmp_47).clone()
+                    (__tmp_47).clone().bind_lvalue_const()
                 } else {
-                    (__tmp_46).clone()
+                    (__tmp_46).clone().bind_lvalue_const()
                 }
             }
         })
@@ -1285,9 +1309,9 @@ pub fn test_5() {
                     (__tmp_49).clone().clone().bind_lvalue_const(),
                     (__tmp_48).clone().clone().bind_lvalue_const(),
                 ) {
-                    (__tmp_49).clone()
+                    (__tmp_49).clone().bind_lvalue_const()
                 } else {
-                    (__tmp_48).clone()
+                    (__tmp_48).clone().bind_lvalue_const()
                 }
             }
         })
@@ -1311,9 +1335,9 @@ pub fn test_5() {
                     (__tmp_50).clone().clone().bind_lvalue_const(),
                     (__tmp_51).clone().clone().bind_lvalue_const(),
                 ) {
-                    (__tmp_51).clone()
+                    (__tmp_51).clone().bind_lvalue_const()
                 } else {
-                    (__tmp_50).clone()
+                    (__tmp_50).clone().bind_lvalue_const()
                 }
             }
         })
@@ -1337,9 +1361,9 @@ pub fn test_5() {
                     (__tmp_53).clone().clone().bind_lvalue_const(),
                     (__tmp_52).clone().clone().bind_lvalue_const(),
                 ) {
-                    (__tmp_53).clone()
+                    (__tmp_53).clone().bind_lvalue_const()
                 } else {
-                    (__tmp_52).clone()
+                    (__tmp_52).clone().bind_lvalue_const()
                 }
             }
         })
@@ -1509,9 +1533,9 @@ pub fn test_6() {
                     (__tmp_55).clone().clone().bind_lvalue_const(),
                     (__tmp_56).clone().clone().bind_lvalue_const(),
                 ) {
-                    (__tmp_56).clone()
+                    (__tmp_56).clone().bind_lvalue_const()
                 } else {
-                    (__tmp_55).clone()
+                    (__tmp_55).clone().bind_lvalue_const()
                 }
             }
         })
@@ -1535,9 +1559,9 @@ pub fn test_6() {
                     (__tmp_58).clone().clone().bind_lvalue_const(),
                     (__tmp_57).clone().clone().bind_lvalue_const(),
                 ) {
-                    (__tmp_58).clone()
+                    (__tmp_58).clone().bind_lvalue_const()
                 } else {
-                    (__tmp_57).clone()
+                    (__tmp_57).clone().bind_lvalue_const()
                 }
             }
         })
@@ -1600,19 +1624,19 @@ pub fn test_6() {
         }
     };
     assert!(
-        ((CxxVector::element((priorities.as_pointer()).bind_lvalue(), 0_usize))
+        ((CxxVector::element((priorities.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.level)
             == 1)
     );
     assert!(
-        ((CxxVector::element((priorities.as_pointer()).bind_lvalue(), 1_usize))
+        ((CxxVector::element((priorities.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.level)
             == 3)
     );
     assert!(
-        ((CxxVector::element((priorities.as_pointer()).bind_lvalue(), 2_usize))
+        ((CxxVector::element((priorities.as_pointer()).bind_lvalue(), 2_usize).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.level)
             == 5)
@@ -1765,14 +1789,16 @@ pub fn test_7() {
                 low.as_pointer().clone().bind_lvalue_const(),
                 high.as_pointer().clone().bind_lvalue_const(),
             ) {
-                high.as_pointer()
+                high.as_pointer().bind_lvalue_const()
             } else {
-                low.as_pointer()
+                low.as_pointer().bind_lvalue_const()
             })
             .as_pointer()
             .upgrade()
             .deref())
             .1
+            .as_pointer()
+            .bind_lvalue_const()
         })
         .as_pointer()
         .read())

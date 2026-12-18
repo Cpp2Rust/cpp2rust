@@ -21,7 +21,7 @@ pub struct SafePointer {
 impl SafePointer {
     pub fn inc(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        (this.with(|__s| __s.ptr.clone()).as_pointer())
+        (this.with(|__s| __s.ptr.clone()).as_pointer().bind_lvalue())
             .as_pointer()
             .with_mut(|__v| {
                 __v.prefix_inc();
@@ -62,39 +62,47 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Value<SafePointer>>>)
     let _dtor_x2 = std::mem::DropGuard::new(x2.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    ({ (*x2.borrow()).as_pointer() }).as_pointer().write(1);
-    ({
-        x1.with_mut(|__b0| {
-            (*__b0) = (*x2.borrow_mut()).take();
-            (*__b0)
-        })
-    });
-    let mut raw_ptr1: Ptr<i32> = (({ (*x1.borrow()).as_pointer() }).as_pointer());
+    ({ (*x2.borrow()).as_pointer().bind_lvalue() })
+        .as_pointer()
+        .write(1);
+    match (x1.as_pointer(),) {
+        (__tmp_0,) => {
+            ({
+                {
+                    let __value = (*x2.borrow_mut()).take();
+                    __tmp_0.write(__value);
+                    __tmp_0.bind_lvalue()
+                }
+            })
+        }
+    };
+    let mut raw_ptr1: Ptr<i32> = (({ (*x1.borrow()).as_pointer().bind_lvalue() }).as_pointer());
     raw_ptr1.with_mut(|__v| {
         __v.prefix_inc();
     });
     match (field_ptr!(
-        (({ (*safe_ptr.upgrade().deref()).as_pointer() }).as_pointer()),
+        (({ (*safe_ptr.upgrade().deref()).as_pointer().bind_lvalue() }).as_pointer()),
         ptr
     ),)
     {
-        (__tmp_0,) => {
+        (__tmp_1,) => {
             ({
-                __tmp_0.with_mut(|__b0| {
-                    (*__b0) = (*x1.borrow_mut()).take();
-                    (*__b0)
-                })
+                {
+                    let __value = (*x1.borrow_mut()).take();
+                    __tmp_1.write(__value);
+                    __tmp_1.bind_lvalue()
+                }
             })
         }
     };
     ({
         SafePointer::inc(LvalueRef::bind(
-            (({ (*safe_ptr.upgrade().deref()).as_pointer() }).as_pointer()),
+            (({ (*safe_ptr.upgrade().deref()).as_pointer().bind_lvalue() }).as_pointer()),
         ))
     });
     ({
         SafePointer::inc(LvalueRef::bind(
-            (({ (*safe_ptr.upgrade().deref()).as_pointer() }).as_pointer()),
+            (({ (*safe_ptr.upgrade().deref()).as_pointer().bind_lvalue() }).as_pointer()),
         ))
     });
     let x3: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(10)))));
@@ -105,17 +113,28 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Value<SafePointer>>>)
     let _dtor_x4 = std::mem::DropGuard::new(x4.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    ({ (*x3.borrow()).as_pointer() }).as_pointer().write(
-        ((({ (*x3.borrow()).as_pointer() }).as_pointer().read())
-            + (({ (*x4.borrow()).as_pointer() }).as_pointer().read())),
-    );
-    ({
-        x4.with_mut(|__b0| {
-            (*__b0) = (*x3.borrow_mut()).take();
-            (*__b0)
-        })
-    });
-    let mut raw_ptr2: Ptr<i32> = (({ (*x4.borrow()).as_pointer() }).as_pointer());
+    ({ (*x3.borrow()).as_pointer().bind_lvalue() })
+        .as_pointer()
+        .write(
+            ((({ (*x3.borrow()).as_pointer().bind_lvalue() })
+                .as_pointer()
+                .read())
+                + (({ (*x4.borrow()).as_pointer().bind_lvalue() })
+                    .as_pointer()
+                    .read())),
+        );
+    match (x4.as_pointer(),) {
+        (__tmp_2,) => {
+            ({
+                {
+                    let __value = (*x3.borrow_mut()).take();
+                    __tmp_2.write(__value);
+                    __tmp_2.bind_lvalue()
+                }
+            })
+        }
+    };
+    let mut raw_ptr2: Ptr<i32> = (({ (*x4.borrow()).as_pointer().bind_lvalue() }).as_pointer());
     {
         raw_ptr2.with_mut(|__v| *__v = *__v + 1)
     };
@@ -129,31 +148,33 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Value<SafePointer>>>)
     });
     ({
         Pair::inc(
-            LvalueRef::bind((({ (*pair.borrow()).as_pointer() }).as_pointer())),
+            LvalueRef::bind((({ (*pair.borrow()).as_pointer().bind_lvalue() }).as_pointer())),
             10,
         )
     });
-    (({ (*safe_ptr.upgrade().deref()).as_pointer() })
+    (({ (*safe_ptr.upgrade().deref()).as_pointer().bind_lvalue() })
         .as_pointer()
         .with(|__s| (__s).ptr.clone())
-        .as_pointer())
+        .as_pointer()
+        .bind_lvalue())
     .as_pointer()
     .write(
         ({
             ({
-                ((({ (*safe_ptr.upgrade().deref()).as_pointer() })
+                ((({ (*safe_ptr.upgrade().deref()).as_pointer().bind_lvalue() })
                     .as_pointer()
                     .with(|__s| (__s).ptr.clone())
-                    .as_pointer())
+                    .as_pointer()
+                    .bind_lvalue())
                 .as_pointer()
                 .read())
             } + {
-                ({ (*pair.borrow()).as_pointer() })
+                ({ (*pair.borrow()).as_pointer().bind_lvalue() })
                     .as_pointer()
                     .with(|__s| (__s).x)
             })
         } + {
-            ({ (*pair.borrow()).as_pointer() })
+            ({ (*pair.borrow()).as_pointer().bind_lvalue() })
                 .as_pointer()
                 .with(|__s| (__s).y)
         }),
@@ -172,10 +193,11 @@ pub fn Consume_1(safe_ptr: ParameterObject<Option<Value<SafePointer>>>) -> i32 {
     let _dtor_p = std::mem::DropGuard::new(p.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    return (((({ (*x.borrow()).as_pointer() })
+    return (((({ (*x.borrow()).as_pointer().bind_lvalue() })
         .as_pointer()
         .with(|__s| (__s).ptr.clone())
-        .as_pointer())
+        .as_pointer()
+        .bind_lvalue())
     .as_pointer()
     .read())
         + ({ (*p.borrow()).as_pointer() }).with(|__s| __s.x));
@@ -195,7 +217,7 @@ pub fn RndStuff_2() {
         let mut i: i32 = 0;
         'loop_: while (i < 100) {
             'for_body: {
-                ({ (*x2.borrow()).decay().offset((i as usize)) })
+                ({ (*x2.borrow()).decay().offset((i as usize)).bind_lvalue() })
                     .as_pointer()
                     .write(1);
             }
@@ -209,7 +231,7 @@ pub fn RndStuff_2() {
         let mut i: i32 = 0;
         'loop_: while (i < 200) {
             'for_body: {
-                ({ (*x2.borrow()).decay().offset((i as usize)) })
+                ({ (*x2.borrow()).decay().offset((i as usize)).bind_lvalue() })
                     .as_pointer()
                     .write(2);
             }
@@ -238,7 +260,7 @@ pub fn RndStuff_2() {
         let mut i: i32 = 0;
         'loop_: while (i < 10) {
             'for_body: {
-                ({ (*x3.borrow()).decay().offset((i as usize)) })
+                ({ (*x3.borrow()).decay().offset((i as usize)).bind_lvalue() })
                     .as_pointer()
                     .write(Pair { x: 1, y: 2 });
             }
@@ -255,7 +277,8 @@ pub fn RndStuff_2() {
                 ({
                     Pair::inc(
                         LvalueRef::bind(
-                            ({ (*x3.borrow()).decay().offset((i as usize)) }).as_pointer(),
+                            ({ (*x3.borrow()).decay().offset((i as usize)).bind_lvalue() })
+                                .as_pointer(),
                         ),
                         10,
                     )
@@ -278,7 +301,7 @@ pub fn RndStuff_2() {
         let mut i: i32 = 0;
         'loop_: while (i < 50) {
             'for_body: {
-                ({ (*x3.borrow()).decay().offset((i as usize)) })
+                ({ (*x3.borrow()).decay().offset((i as usize)).bind_lvalue() })
                     .as_pointer()
                     .write(Pair {
                         x: -1_i32,
@@ -299,7 +322,8 @@ pub fn RndStuff_2() {
                 ({
                     Pair::inc(
                         LvalueRef::bind(
-                            ({ (*x3.borrow()).decay().offset((i as usize)) }).as_pointer(),
+                            ({ (*x3.borrow()).decay().offset((i as usize)).bind_lvalue() })
+                                .as_pointer(),
                         ),
                         -10_i32,
                     )
@@ -320,7 +344,7 @@ pub fn unique_ptr_that_wraps_container_3() {
     });
     assert!(
         ({
-            (((*({ (*v.borrow()).decay().offset(0_usize) })
+            (((*({ (*v.borrow()).decay().offset(0_usize).bind_lvalue() })
                 .as_pointer()
                 .upgrade()
                 .deref())
@@ -331,7 +355,7 @@ pub fn unique_ptr_that_wraps_container_3() {
     );
     assert!(
         ({
-            (((*({ (*v.borrow()).decay().offset(1_usize) })
+            (((*({ (*v.borrow()).decay().offset(1_usize).bind_lvalue() })
                 .as_pointer()
                 .upgrade()
                 .deref())
@@ -359,11 +383,11 @@ fn main_0() -> i32 {
     });
     ({ DoStuffWithSafePointer_0(LvalueRef::bind(safe_ptr.as_pointer())) });
     {
-        temporary!(__tmp_1: Value<Option<Value<SafePointer>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_3: Value<Option<Value<SafePointer>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
-                temporary!(__tmp_1 = Rc::new(RefCell::new((*safe_ptr.borrow_mut()).take())));
-                Consume_1(ParameterObject::bind(__tmp_1.as_pointer()))
+                temporary!(__tmp_3 = Rc::new(RefCell::new((*safe_ptr.borrow_mut()).take())));
+                Consume_1(ParameterObject::bind(__tmp_3.as_pointer()))
             }) == 60)
         )
     };
@@ -372,7 +396,12 @@ fn main_0() -> i32 {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     p.as_pointer().write(Ptr::alloc(2).to_owned_opt());
-    assert!(((({ (*p.borrow()).as_pointer() }).as_pointer().read()) == 2));
+    assert!(
+        ((({ (*p.borrow()).as_pointer().bind_lvalue() })
+            .as_pointer()
+            .read())
+            == 2)
+    );
     p.as_pointer().write(None);
     assert!(({ (*p.borrow()).is_none() }));
     ({ unique_ptr_that_wraps_container_3() });

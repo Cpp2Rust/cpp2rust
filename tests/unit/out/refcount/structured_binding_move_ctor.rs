@@ -127,7 +127,8 @@ fn main_0() -> i32 {
         (((CxxVector::element(
             (field_ptr!(__decomp_3.as_pointer(), xs)).bind_lvalue(),
             2_usize
-        ))
+        )
+        .bind_lvalue())
         .as_pointer()
         .read())
             == 3)
@@ -136,7 +137,8 @@ fn main_0() -> i32 {
         (((CxxVector::element(
             (field_ptr!(__decomp_3.as_pointer(), ys)).bind_lvalue(),
             0_usize
-        ))
+        )
+        .bind_lvalue())
         .as_pointer()
         .read())
             == 4)

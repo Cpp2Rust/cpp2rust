@@ -41,7 +41,7 @@ fn main_0() -> i32 {
     );
     let mut s: i32 = ({
         sum_0({
-            (*({ (*p.borrow()).as_pointer() })
+            (*({ (*p.borrow()).as_pointer().bind_lvalue() })
                 .as_pointer()
                 .upgrade()
                 .deref())

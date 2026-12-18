@@ -1145,9 +1145,9 @@ pub unsafe fn test_50() {
                 let __a: *const _ = __tmp_61;
                 let __b: *const _ = __tmp_63;
                 if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
-                    __b
+                    __b.bind_lvalue_const()
                 } else {
-                    __a
+                    __a.bind_lvalue_const()
                 }
             }
         })
@@ -1173,8 +1173,8 @@ pub unsafe fn test_50() {
         };
         assert!(
             ((count_4()) == (1))
-                && (((*((&mut *CxxVector::element((&mut values).bind_lvalue(), 0_usize)).as_ptr()
-                    as *mut Tracked))
+                && (((*((CxxVector::element((&mut values).bind_lvalue(), 0_usize).bind_lvalue())
+                    .as_ptr() as *mut Tracked))
                     .id)
                     == (3))
         );
@@ -1183,7 +1183,7 @@ pub unsafe fn test_50() {
         });
         CxxVector::push_back_rvalue((&mut numbers).bind_lvalue(), (&mut (5)).bind_rvalue());
         assert!(
-            ((*((&mut *CxxVector::element((&mut numbers).bind_lvalue(), 0_usize)).as_ptr()
+            ((*((CxxVector::element((&mut numbers).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
                 as *mut i32))
                 == (5))
         );

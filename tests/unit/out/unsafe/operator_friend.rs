@@ -51,7 +51,7 @@ pub unsafe fn operator_cmp_1(
             return cmp;
         }
     }
-    return (*((&raw const libcc2rs::STRONG_ORDERING_EQUAL).as_ptr()
+    return (*(((&raw const libcc2rs::STRONG_ORDERING_EQUAL).bind_lvalue_const()).as_ptr()
         as *const libcc2rs::StrongOrdering));
 }
 pub unsafe fn operator_eq_2(
@@ -400,7 +400,7 @@ unsafe fn main_0() -> i32 {
             }),
         );
         let __b = libcc2rs::PartialOrdering::from(
-            (*((&raw const libcc2rs::STRONG_ORDERING_LESS).as_ptr()
+            (*(((&raw const libcc2rs::STRONG_ORDERING_LESS).bind_lvalue_const()).as_ptr()
                 as *const libcc2rs::StrongOrdering)),
         );
         libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)

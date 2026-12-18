@@ -123,8 +123,12 @@ pub unsafe fn test_1() {
         };
     });
     assert!(
-        ((*((converted.0).as_ptr() as *mut i32)) == (4))
-            && ((*((converted.1).as_ptr() as *mut i64)) == (2_i64))
+        ((*(((&raw const (*(&mut converted as *const (i32, i64))).0).bind_lvalue_const()).as_ptr()
+            as *mut i32))
+            == (4))
+            && ((*(((&raw const (*(&mut converted as *const (i32, i64))).1).bind_lvalue_const())
+                .as_ptr() as *mut i64))
+                == (2_i64))
     );
 }
 #[repr(C)]

@@ -93,7 +93,7 @@ pub unsafe fn run_0(mut o: *mut S) {
     );
     assert!(
         ((CxxVector::size((&mut (*o).v).bind_lvalue_const())) == (1_usize))
-            && ((*((&mut *CxxVector::element((&mut (*o).v).bind_lvalue(), 0_usize)).as_ptr()
+            && ((*((CxxVector::element((&mut (*o).v).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
                 as *mut i32))
                 == (1))
     );

@@ -16,10 +16,10 @@ pub struct Point {
     pub y: i32,
 }
 pub unsafe fn set_0(mut ref_: *mut i32, mut val: i32) {
-    (*((ref_).as_ptr() as *mut i32)) = val;
+    (*((ReferenceBinding::bind_lvalue(ref_)).as_ptr() as *mut i32)) = val;
 }
 pub unsafe fn read_1(mut ref_: *mut i32) -> i32 {
-    let r: *mut i32 = ((ref_).as_ptr() as *mut i32);
+    let r: *mut i32 = ((ReferenceBinding::bind_lvalue(ref_)).as_ptr() as *mut i32);
     return (*r);
 }
 pub fn main() {
@@ -31,11 +31,11 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut i1: i32 = 10;
     let mut ref_1: *mut i32 = (&mut i1).bind_lvalue().as_ptr();
-    (*((ref_1).as_ptr() as *mut i32)) = 20;
-    let i2: *mut i32 = ((ref_1).as_ptr() as *mut i32);
+    (*((ReferenceBinding::bind_lvalue(ref_1)).as_ptr() as *mut i32)) = 20;
+    let i2: *mut i32 = ((ReferenceBinding::bind_lvalue(ref_1)).as_ptr() as *mut i32);
     (*i2) += 5;
     write!(
-        (*((libcc2rs::cout_unsafe()).as_ptr() as *mut std::fs::File)),
+        (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)),
         "{:}\n",
         i1,
     );
@@ -43,26 +43,27 @@ unsafe fn main_0() -> i32 {
     let mut i4: i32 = 2;
     let mut ref_3: *mut i32 = (&mut i3).bind_lvalue().as_ptr();
     let mut ref_4: *mut i32 = (&mut i4).bind_lvalue().as_ptr();
-    (*((ref_3).as_ptr() as *mut i32)) = (*((ref_4).as_ptr() as *mut i32));
+    (*((ReferenceBinding::bind_lvalue(ref_3)).as_ptr() as *mut i32)) =
+        (*((ReferenceBinding::bind_lvalue(ref_4)).as_ptr() as *mut i32));
     write!(
-        (*((libcc2rs::cout_unsafe()).as_ptr() as *mut std::fs::File)),
+        (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)),
         "{:} {:}\n",
         i3,
         i4,
     );
     set_0(ref_1, 99);
     write!(
-        (*((libcc2rs::cout_unsafe()).as_ptr() as *mut std::fs::File)),
+        (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)),
         "{:} {:}\n",
         i1,
         read_1(ref_1,),
     );
     let mut point: Point = Point { x: 3, y: 4 };
     let mut point_ref: *mut Point = (&mut point).bind_lvalue().as_ptr();
-    (*((point_ref).as_ptr() as *mut Point)).x = 30;
-    (*((point_ref).as_ptr() as *mut Point)).y = 40;
+    (*((ReferenceBinding::bind_lvalue(point_ref)).as_ptr() as *mut Point)).x = 30;
+    (*((ReferenceBinding::bind_lvalue(point_ref)).as_ptr() as *mut Point)).y = 40;
     write!(
-        (*((libcc2rs::cout_unsafe()).as_ptr() as *mut std::fs::File)),
+        (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)),
         "{:} {:}\n",
         point.x,
         point.y,

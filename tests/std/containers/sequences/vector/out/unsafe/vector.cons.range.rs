@@ -29,7 +29,10 @@ impl Foo {
     }
     pub unsafe fn constructor_2(this: *mut Self, kv: LvalueRef<Const<(i32, i32)>>) {
         let kv = (kv.as_ptr() as *const (i32, i32));
-        (&raw mut (*this).v).write((*(((*kv).1).as_ptr() as *const i32)));
+        (&raw mut (*this).v).write(
+            (*(((&raw const (*(kv as *const (i32, i32))).1).bind_lvalue_const()).as_ptr()
+                as *const i32)),
+        );
         (*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_0)).prefix_inc();
     }
     pub unsafe fn constructor_3(this: *mut Self, other: LvalueRef<Const<Foo>>) {
@@ -69,11 +72,11 @@ pub unsafe fn test_2() {
     });
     assert!(
         (((CxxVector::size((&mut v).bind_lvalue_const())) == (5_usize))
-            && (((*((&mut *CxxVector::element((&mut v).bind_lvalue(), 0_usize)).as_ptr()
+            && (((*((CxxVector::element((&mut v).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
                 as *mut Foo))
                 .v)
                 == (1)))
-            && (((*((&mut *CxxVector::element((&mut v).bind_lvalue(), 4_usize)).as_ptr()
+            && (((*((CxxVector::element((&mut v).bind_lvalue(), 4_usize).bind_lvalue()).as_ptr()
                 as *mut Foo))
                 .v)
                 == (5))
@@ -90,7 +93,8 @@ pub unsafe fn test_3() {
         let mut k: i32 = 1;
         'loop_: while ((k) <= (5)) {
             'for_body: {
-                (*((&mut (*src.subscript(&k, || 0_i32))).as_ptr() as *mut i32)) = ((k) * (10));
+                (*((src.subscript(&k, || 0_i32).bind_lvalue()).as_ptr() as *mut i32)) =
+                    ((k) * (10));
             }
             k.prefix_inc();
         }
@@ -119,11 +123,11 @@ pub unsafe fn test_3() {
     });
     assert!(
         (((CxxVector::size((&mut v).bind_lvalue_const())) == (5_usize))
-            && (((*((&mut *CxxVector::element((&mut v).bind_lvalue(), 0_usize)).as_ptr()
+            && (((*((CxxVector::element((&mut v).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
                 as *mut Foo))
                 .v)
                 == (10)))
-            && (((*((&mut *CxxVector::element((&mut v).bind_lvalue(), 4_usize)).as_ptr()
+            && (((*((CxxVector::element((&mut v).bind_lvalue(), 4_usize).bind_lvalue()).as_ptr()
                 as *mut Foo))
                 .v)
                 == (50))
@@ -250,11 +254,11 @@ pub unsafe fn test_4() {
     });
     assert!(
         (((CxxVector::size((&mut v).bind_lvalue_const())) == (5_usize))
-            && (((*((&mut *CxxVector::element((&mut v).bind_lvalue(), 0_usize)).as_ptr()
+            && (((*((CxxVector::element((&mut v).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
                 as *mut Foo))
                 .v)
                 == (1)))
-            && (((*((&mut *CxxVector::element((&mut v).bind_lvalue(), 4_usize)).as_ptr()
+            && (((*((CxxVector::element((&mut v).bind_lvalue(), 4_usize).bind_lvalue()).as_ptr()
                 as *mut Foo))
                 .v)
                 == (5))
@@ -430,11 +434,11 @@ pub unsafe fn test_6() {
     });
     assert!(
         (((CxxVector::size((&mut v).bind_lvalue_const())) == (3_usize))
-            && (((*((&mut *CxxVector::element((&mut v).bind_lvalue(), 0_usize)).as_ptr()
+            && (((*((CxxVector::element((&mut v).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
                 as *mut Foo))
                 .v)
                 == (1)))
-            && (((*((&mut *CxxVector::element((&mut v).bind_lvalue(), 2_usize)).as_ptr()
+            && (((*((CxxVector::element((&mut v).bind_lvalue(), 2_usize).bind_lvalue()).as_ptr()
                 as *mut Foo))
                 .v)
                 == (3))

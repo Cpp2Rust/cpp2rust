@@ -197,11 +197,10 @@ impl CopyAssignable for ExplicitOperatorCall {
     ) -> LvalueRef<ExplicitOperatorCall> {
         let this = (this.as_ptr() as *mut ExplicitOperatorCall);
         let o = (o.as_ptr() as *const ExplicitOperatorCall);
-        &mut *CopyAssignable::copy_assign(
+        CopyAssignable::copy_assign(
             (&mut (*this).w).bind_lvalue(),
             (&(*o).w).bind_lvalue_const(),
-        )
-        .as_ptr();
+        );
         return LvalueRef::bind(&mut (*this));
     }
 }
@@ -455,7 +454,7 @@ unsafe fn main_0() -> i32 {
     assign!(e2 = e1);
     assert!(
         (((CxxVector::size((&mut e2.w).bind_lvalue_const())) == (1_usize))
-            && ((*((&mut *CxxVector::element((&mut e2.w).bind_lvalue(), 0_usize)).as_ptr()
+            && ((*((CxxVector::element((&mut e2.w).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
                 as *mut i32))
                 == (5)))
             && ((CxxVector::size((&mut e1.w).bind_lvalue_const())) == (1_usize))

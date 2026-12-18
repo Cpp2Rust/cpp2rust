@@ -56,22 +56,23 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     libc::fprintf(
-        (*((c_stdout()).as_ptr() as *mut *mut ::libc::FILE)) as *mut ::libc::FILE,
+        (*((c_stdout_var().bind_lvalue()).as_ptr() as *mut *mut ::libc::FILE)) as *mut ::libc::FILE,
         c"%s\n".as_ptr() as *const libc::c_char,
         (c"fprintf stdout".as_ptr()),
     );
     libc::fprintf(
-        (*((c_stdout()).as_ptr() as *mut *mut ::libc::FILE)) as *mut ::libc::FILE,
+        (*((c_stdout_var().bind_lvalue()).as_ptr() as *mut *mut ::libc::FILE)) as *mut ::libc::FILE,
         c"%d %u %ld\n".as_ptr() as *const libc::c_char,
         (1),
         (2_u32),
         (3_i64),
     );
     libc::fprintf(
-        (*((c_stdout()).as_ptr() as *mut *mut ::libc::FILE)) as *mut ::libc::FILE,
+        (*((c_stdout_var().bind_lvalue()).as_ptr() as *mut *mut ::libc::FILE)) as *mut ::libc::FILE,
         c"hello world".as_ptr() as *const libc::c_char,
     );
-    let mut in_: *mut ::libc::FILE = (*((c_stdin()).as_ptr() as *mut *mut ::libc::FILE));
+    let mut in_: *mut ::libc::FILE =
+        (*((c_stdin_var().bind_lvalue()).as_ptr() as *mut *mut ::libc::FILE));
     assert!(!((in_).is_null()));
     libc::printf(
         c"%s\n".as_ptr() as *const libc::c_char,
@@ -116,13 +117,13 @@ unsafe fn main_0() -> i32 {
         ((*((fn2_1(LvalueRef::bind(&s))).as_ptr() as *const Vec<libc::c_char>)).as_ptr()),
     );
     log_to_2(
-        (*((c_stdout()).as_ptr() as *mut *mut ::libc::FILE)),
+        (*((c_stdout_var().bind_lvalue()).as_ptr() as *mut *mut ::libc::FILE)),
         c"%s %d\n".as_ptr(),
         c"runtime".as_ptr(),
         4,
     );
     log_to_3(
-        (*((c_stderr()).as_ptr() as *mut *mut ::libc::FILE)),
+        (*((c_stderr_var().bind_lvalue()).as_ptr() as *mut *mut ::libc::FILE)),
         c"%d\n".as_ptr(),
         5,
     );
@@ -132,7 +133,8 @@ unsafe fn main_0() -> i32 {
         (5_u64),
         (-6_i32 as i64),
     );
-    let mut fp: *mut ::libc::FILE = (*((c_stdout()).as_ptr() as *mut *mut ::libc::FILE));
+    let mut fp: *mut ::libc::FILE =
+        (*((c_stdout_var().bind_lvalue()).as_ptr() as *mut *mut ::libc::FILE));
     put_5(LvalueRef::bind(&mut (*fp)), c"value\n".as_ptr());
     let mut bytes: *const libc::c_char = c"\xe9\xc3\xa9".as_ptr();
     libc::printf(
@@ -143,7 +145,7 @@ unsafe fn main_0() -> i32 {
         (bytes),
     );
     libc::fprintf(
-        (*((c_stderr()).as_ptr() as *mut *mut ::libc::FILE)) as *mut ::libc::FILE,
+        (*((c_stderr_var().bind_lvalue()).as_ptr() as *mut *mut ::libc::FILE)) as *mut ::libc::FILE,
         c"\xff%s\n".as_ptr() as *const libc::c_char,
         (bytes),
     );

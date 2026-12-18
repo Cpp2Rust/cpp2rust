@@ -52,8 +52,12 @@ pub fn add_to_total_8(mut x: i32) {
 }
 pub fn pair_sum_9(p: ParameterObject<(Value<i32>, Value<i32>)>) -> i32 {
     let p = p.as_pointer();
-    return ((({ (*p.upgrade().deref()).0 }).as_pointer().read())
-        + (({ (*p.upgrade().deref()).1 }).as_pointer().read()));
+    return ((({ (*p.upgrade().deref()).0.as_pointer().bind_lvalue_const() })
+        .as_pointer()
+        .read())
+        + (({ (*p.upgrade().deref()).1.as_pointer().bind_lvalue_const() })
+            .as_pointer()
+            .read()));
 }
 pub fn string_size_10(s: ParameterObject<Vec<i8>>) -> usize {
     let s = s.as_pointer();
@@ -61,10 +65,10 @@ pub fn string_size_10(s: ParameterObject<Vec<i8>>) -> usize {
 }
 pub fn vector_sum_11(v: ParameterObject<CxxVector<i32>>) -> i32 {
     let v = v.as_pointer();
-    return (((CxxVector::element(((v).clone()).bind_lvalue(), 0_usize))
+    return (((CxxVector::element(((v).clone()).bind_lvalue(), 0_usize).bind_lvalue())
         .as_pointer()
         .read())
-        + ((CxxVector::element(((v).clone()).bind_lvalue(), 1_usize))
+        + ((CxxVector::element(((v).clone()).bind_lvalue(), 1_usize).bind_lvalue())
             .as_pointer()
             .read()));
 }
@@ -195,7 +199,7 @@ fn main_0() -> i32 {
         let __a = libcc2rs::PartialOrdering::from(({ (*op.upgrade().deref()) }));
         let __b = libcc2rs::PartialOrdering::from(
             ({
-                (*(libcc2rs::strong_ordering_less())
+                (*(libcc2rs::strong_ordering_less().bind_lvalue_const())
                     .as_pointer()
                     .upgrade()
                     .deref())

@@ -22,14 +22,14 @@ fn main_0() -> i32 {
     {
         b1.as_pointer()
             .write(((b1.as_pointer().read() as u32) << ushift3) as u8);
-        b1.as_pointer()
+        b1.as_pointer().bind_lvalue()
     };
     assert!(({ ((*b1.borrow()) == ((32) as u8)) }));
     let mut ushift4: u32 = 3_u32;
     {
         b1.as_pointer()
             .write(((b1.as_pointer().read() as u32) >> ushift4) as u8);
-        b1.as_pointer()
+        b1.as_pointer().bind_lvalue()
     };
     assert!(({ ((*b1.borrow()) == ((4) as u8)) }));
     let mut ishift: i32 = 1;
@@ -46,7 +46,7 @@ fn main_0() -> i32 {
     {
         b2.as_pointer()
             .write(((b2.as_pointer().read() as u32) << ushift7) as u8);
-        b2.as_pointer()
+        b2.as_pointer().bind_lvalue()
     };
     assert!(({ ((*b2.borrow()) == ((0) as u8)) }));
     let b3: Value<u8> = Rc::new(RefCell::new(129_u8));
@@ -54,7 +54,7 @@ fn main_0() -> i32 {
     {
         b3.as_pointer()
             .write(((b3.as_pointer().read() as u32) >> ushift8) as u8);
-        b3.as_pointer()
+        b3.as_pointer().bind_lvalue()
     };
     assert!(({ ((*b3.borrow()) == ((0) as u8)) }));
     let mut b4: u8 = 255_u8;
@@ -68,7 +68,7 @@ fn main_0() -> i32 {
     match (((match ((({
         b5.as_pointer()
             .write(((b5.as_pointer().read() as u32) << ushift3) as u8);
-        b5.as_pointer()
+        b5.as_pointer().bind_lvalue()
     })
     .as_pointer()),)
     {
@@ -76,7 +76,7 @@ fn main_0() -> i32 {
             (__tmp_1)
                 .clone()
                 .write((((__tmp_1).clone().read() as u32) >> ushift4) as u8);
-            (__tmp_1).clone()
+            (__tmp_1).clone().bind_lvalue()
         }
     })
     .as_pointer()),)
@@ -85,7 +85,7 @@ fn main_0() -> i32 {
             (__tmp_0)
                 .clone()
                 .write((((__tmp_0).clone().read() as u32) << ushift2) as u8);
-            (__tmp_0).clone()
+            (__tmp_0).clone().bind_lvalue()
         }
     };
     assert!(({ ((*b5.borrow()) == ((16) as u8)) }));

@@ -18,7 +18,7 @@ pub unsafe fn test_stat_0() {
     assert!(((libc::stat(path, (&mut st as *mut ::libc::stat))) == (0)));
     assert!(((st.st_size) == (5 as ::libc::off_t)));
     assert!(
-        ((*((&raw mut (*(&mut st as *mut ::libc::stat)).st_mtime).as_ptr()
+        ((*(((&raw mut (*(&mut st as *mut ::libc::stat)).st_mtime).bind_lvalue()).as_ptr()
             as *mut ::libc::time_t))
             > (0 as ::libc::time_t))
     );
@@ -36,7 +36,7 @@ pub unsafe fn test_fstat_1() {
     assert!(((libc::fstat(fd, (&mut st as *mut ::libc::stat))) == (0)));
     assert!(((st.st_size) == (11 as ::libc::off_t)));
     assert!(
-        ((*((&raw mut (*(&mut st as *mut ::libc::stat)).st_mtime).as_ptr()
+        ((*(((&raw mut (*(&mut st as *mut ::libc::stat)).st_mtime).bind_lvalue()).as_ptr()
             as *mut ::libc::time_t))
             > (0 as ::libc::time_t))
     );
@@ -46,57 +46,62 @@ pub unsafe fn test_fstat_1() {
 pub unsafe fn test_st_mtime_access_2() {
     let mut st: ::libc::stat = std::mem::zeroed();
     let mut sp: *mut ::libc::stat = (&mut st as *mut ::libc::stat);
-    (*((&raw mut (*(&mut st as *mut ::libc::stat)).st_mtime).as_ptr() as *mut ::libc::time_t)) =
-        (5 as ::libc::time_t);
+    (*(((&raw mut (*(&mut st as *mut ::libc::stat)).st_mtime).bind_lvalue()).as_ptr()
+        as *mut ::libc::time_t)) = (5 as ::libc::time_t);
     assert!(
-        ((*((&raw mut (*(&mut st as *mut ::libc::stat)).st_mtime).as_ptr()
+        ((*(((&raw mut (*(&mut st as *mut ::libc::stat)).st_mtime).bind_lvalue()).as_ptr()
             as *mut ::libc::time_t))
             == (5 as ::libc::time_t))
     );
-    (*((&raw mut (*(sp as *mut ::libc::stat)).st_mtime).as_ptr() as *mut ::libc::time_t)) =
-        (6 as ::libc::time_t);
+    (*(((&raw mut (*(sp as *mut ::libc::stat)).st_mtime).bind_lvalue()).as_ptr()
+        as *mut ::libc::time_t)) = (6 as ::libc::time_t);
     assert!(
-        ((*((&raw mut (*(sp as *mut ::libc::stat)).st_mtime).as_ptr() as *mut ::libc::time_t))
+        ((*(((&raw mut (*(sp as *mut ::libc::stat)).st_mtime).bind_lvalue()).as_ptr()
+            as *mut ::libc::time_t))
             == (6 as ::libc::time_t))
     );
-    (*((&raw mut (*(&mut st as *mut ::libc::stat)).st_mtime).as_ptr() as *mut ::libc::time_t)) +=
-        (2 as ::libc::time_t);
+    (*(((&raw mut (*(&mut st as *mut ::libc::stat)).st_mtime).bind_lvalue()).as_ptr()
+        as *mut ::libc::time_t)) += (2 as ::libc::time_t);
     assert!(
-        ((*((&raw mut (*(&mut st as *mut ::libc::stat)).st_mtime).as_ptr()
+        ((*(((&raw mut (*(&mut st as *mut ::libc::stat)).st_mtime).bind_lvalue()).as_ptr()
             as *mut ::libc::time_t))
             == (8 as ::libc::time_t))
     );
-    (*((&raw mut (*(sp as *mut ::libc::stat)).st_mtime).as_ptr() as *mut ::libc::time_t)) -=
-        (1 as ::libc::time_t);
+    (*(((&raw mut (*(sp as *mut ::libc::stat)).st_mtime).bind_lvalue()).as_ptr()
+        as *mut ::libc::time_t)) -= (1 as ::libc::time_t);
     assert!(
-        ((*((&raw mut (*(sp as *mut ::libc::stat)).st_mtime).as_ptr() as *mut ::libc::time_t))
+        ((*(((&raw mut (*(sp as *mut ::libc::stat)).st_mtime).bind_lvalue()).as_ptr()
+            as *mut ::libc::time_t))
             == (7 as ::libc::time_t))
     );
-    (*((&raw mut (*(&mut st as *mut ::libc::stat)).st_mtime).as_ptr() as *mut ::libc::time_t))
+    (*(((&raw mut (*(&mut st as *mut ::libc::stat)).st_mtime).bind_lvalue()).as_ptr()
+        as *mut ::libc::time_t))
         .postfix_inc();
-    (*((&raw mut (*(sp as *mut ::libc::stat)).st_mtime).as_ptr() as *mut ::libc::time_t))
+    (*(((&raw mut (*(sp as *mut ::libc::stat)).st_mtime).bind_lvalue()).as_ptr()
+        as *mut ::libc::time_t))
         .prefix_inc();
     assert!(
-        ((*((&raw mut (*(&mut st as *mut ::libc::stat)).st_mtime).as_ptr()
+        ((*(((&raw mut (*(&mut st as *mut ::libc::stat)).st_mtime).bind_lvalue()).as_ptr()
             as *mut ::libc::time_t))
             == (9 as ::libc::time_t))
     );
     let mut mtime: *mut ::libc::time_t =
-        (&mut (*((&raw mut (*(&mut st as *mut ::libc::stat)).st_mtime).as_ptr()
+        (&mut (*(((&raw mut (*(&mut st as *mut ::libc::stat)).st_mtime).bind_lvalue()).as_ptr()
             as *mut ::libc::time_t)) as *mut ::libc::time_t);
     (*mtime) = (10 as ::libc::time_t);
     assert!(
-        ((*((&raw mut (*(&mut st as *mut ::libc::stat)).st_mtime).as_ptr()
+        ((*(((&raw mut (*(&mut st as *mut ::libc::stat)).st_mtime).bind_lvalue()).as_ptr()
             as *mut ::libc::time_t))
             == (10 as ::libc::time_t))
     );
     let mut mtime_via_ptr: *mut ::libc::time_t =
-        (&mut (*((&raw mut (*(sp as *mut ::libc::stat)).st_mtime).as_ptr() as *mut ::libc::time_t))
-            as *mut ::libc::time_t);
+        (&mut (*(((&raw mut (*(sp as *mut ::libc::stat)).st_mtime).bind_lvalue()).as_ptr()
+            as *mut ::libc::time_t)) as *mut ::libc::time_t);
     (*mtime_via_ptr) = (11 as ::libc::time_t);
     assert!(((*mtime) == (11 as ::libc::time_t)));
-    let mut copy: ::libc::time_t =
-        (*((&raw mut (*(sp as *mut ::libc::stat)).st_mtime).as_ptr() as *mut ::libc::time_t));
+    let mut copy: ::libc::time_t = (*(((&raw mut (*(sp as *mut ::libc::stat)).st_mtime)
+        .bind_lvalue())
+    .as_ptr() as *mut ::libc::time_t));
     assert!(((copy) == (11 as ::libc::time_t)));
 }
 pub fn main() {

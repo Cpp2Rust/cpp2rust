@@ -40,10 +40,10 @@ pub unsafe fn run_1(mut h: *mut S) {
     );
     assert!(
         (((CxxVector::size((&mut (*h).v).bind_lvalue_const())) == (2_usize))
-            && ((*((&mut *CxxVector::element((&mut (*h).v).bind_lvalue(), 0_usize)).as_ptr()
+            && ((*((CxxVector::element((&mut (*h).v).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
                 as *mut i32))
                 == (7)))
-            && ((*((&mut *CxxVector::element((&mut (*h).v).bind_lvalue(), 1_usize)).as_ptr()
+            && ((*((CxxVector::element((&mut (*h).v).bind_lvalue(), 1_usize).bind_lvalue()).as_ptr()
                 as *mut i32))
                 == (1))
     );

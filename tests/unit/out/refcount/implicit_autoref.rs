@@ -43,10 +43,10 @@ fn main_0() -> i32 {
         ((Rc::new(RefCell::new(20))).as_pointer()).bind_rvalue(),
     );
     let mut p: Ptr<CxxVector<i32>> = (v.as_pointer());
-    let mut a: i32 = ((CxxVector::element(((p).clone()).bind_lvalue(), 0_usize))
+    let mut a: i32 = ((CxxVector::element(((p).clone()).bind_lvalue(), 0_usize).bind_lvalue())
         .as_pointer()
         .read());
-    (CxxVector::element(((p).clone()).bind_lvalue(), 1_usize))
+    (CxxVector::element(((p).clone()).bind_lvalue(), 1_usize).bind_lvalue())
         .as_pointer()
         .write(30);
     object!(h, Holder::constructor_1());
@@ -59,29 +59,34 @@ fn main_0() -> i32 {
         ((Rc::new(RefCell::new(50))).as_pointer()).bind_rvalue(),
     );
     let mut hp: Ptr<Holder> = (h.as_pointer());
-    let mut b: i32 = ((CxxVector::element((field_ptr!((hp), v)).bind_lvalue(), 0_usize))
-        .as_pointer()
-        .read());
-    (CxxVector::element((field_ptr!((hp), v)).bind_lvalue(), 1_usize))
+    let mut b: i32 = ((CxxVector::element((field_ptr!((hp), v)).bind_lvalue(), 0_usize)
+        .bind_lvalue())
+    .as_pointer()
+    .read());
+    (CxxVector::element((field_ptr!((hp), v)).bind_lvalue(), 1_usize).bind_lvalue())
         .as_pointer()
         .write(60);
     assert!((a == 10));
     assert!(
-        (((CxxVector::element(((p).clone()).bind_lvalue(), 1_usize))
+        (((CxxVector::element(((p).clone()).bind_lvalue(), 1_usize).bind_lvalue())
             .as_pointer()
             .read())
             == 30)
     );
     assert!((b == 40));
     assert!(
-        (((CxxVector::element((field_ptr!((hp), v)).bind_lvalue(), 1_usize))
+        (((CxxVector::element((field_ptr!((hp), v)).bind_lvalue(), 1_usize).bind_lvalue())
             .as_pointer()
             .read())
             == 60)
     );
-    ({ write_through_0(((CxxVector::at(((p).clone()).bind_lvalue(), 0_usize)).as_pointer())) });
+    ({
+        write_through_0(
+            ((CxxVector::at(((p).clone()).bind_lvalue(), 0_usize).bind_lvalue()).as_pointer()),
+        )
+    });
     assert!(
-        (((CxxVector::element(((p).clone()).bind_lvalue(), 0_usize))
+        (((CxxVector::element(((p).clone()).bind_lvalue(), 0_usize).bind_lvalue())
             .as_pointer()
             .read())
             == 42)

@@ -44,7 +44,8 @@ unsafe fn main_0() -> i32 {
     let mut s: i32 = sum_0(
         (*((p
             .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
+            .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point)
+            .bind_lvalue())
         .as_ptr() as *mut Point)),
     );
     assert!(((s) == (30)));

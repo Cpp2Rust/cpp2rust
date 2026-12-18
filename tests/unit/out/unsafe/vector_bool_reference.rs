@@ -24,29 +24,26 @@ unsafe fn main_0() -> i32 {
     let mut r1: *mut bool = CxxVector::element((&mut v1).bind_lvalue(), 0_usize);
     assert!((*CxxVector::element((&mut v1).bind_lvalue(), 0_usize)) && (*r1));
     {
-        *r1 = false;
-        r1
+        let __this = (r1).bind_lvalue().as_ptr();
+        **__this = false;
+        __this.bind_lvalue()
     };
     assert!(!(*CxxVector::element((&mut v1).bind_lvalue(), 0_usize)));
     object!(it, (RandomAccessIterator<bool>), |it| (it)
         .write(CxxVector::begin((&mut v1).bind_lvalue())));
-    let mut r2: *mut bool = Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr();
+    let mut r2: *mut bool = Indirection::indirection((&mut it).bind_lvalue_const());
     {
-        *r2 = true;
-        r2
+        let __this = (r2).bind_lvalue().as_ptr();
+        **__this = true;
+        __this.bind_lvalue()
     };
     assert!(*CxxVector::element((&mut v1).bind_lvalue(), 0_usize));
     {
-        temporary!(__tmp_1: *mut bool = ZeroInitialization::zero_init());
-        match (
-            (temporary!(__tmp_1 = CxxVector::element((&mut v1).bind_lvalue(), 0_usize))
-                as *mut *mut bool),
-        ) {
-            (__tmp_0,) => {
-                *(*__tmp_0) = false;
-                (*__tmp_0)
-            }
-        }
+        let __this = (CxxVector::element((&mut v1).bind_lvalue(), 0_usize))
+            .bind_lvalue()
+            .as_ptr();
+        **__this = false;
+        __this.bind_lvalue()
     };
     assert!(!(*CxxVector::element((&mut v1).bind_lvalue(), 0_usize)));
     {
@@ -58,15 +55,12 @@ unsafe fn main_0() -> i32 {
             )
         ));
         let mut i: i32 = 0;
-        let mut b: bool = *(*((match ((&mut (CxxVector::element(
-            (&mut v).bind_lvalue(),
-            (i.postfix_inc() as usize),
-        )) as *mut *mut bool),)
-        {
-            (__tmp_2,) => {
-                *(*__tmp_2) = true;
-                (*__tmp_2)
-            }
+        let mut b: bool = *(*(({
+            let __this = (CxxVector::element((&mut v).bind_lvalue(), (i.postfix_inc() as usize)))
+                .bind_lvalue()
+                .as_ptr();
+            **__this = true;
+            __this.bind_lvalue()
         })
         .as_ptr() as *mut *mut bool));
         assert!((b) && ((i) == (1)));

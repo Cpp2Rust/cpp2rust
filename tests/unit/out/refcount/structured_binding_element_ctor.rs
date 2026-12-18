@@ -139,16 +139,34 @@ fn main_0() -> i32 {
             (*p.borrow()).1.as_pointer().bind_lvalue_const(),
         );
     });
-    let x: Ptr<Elem> = ({ (*__decomp_7.borrow()).get_value::<0>().as_pointer() }).as_pointer();
-    let y: Ptr<Elem> = ({ (*__decomp_7.borrow()).get_value::<1>().as_pointer() }).as_pointer();
+    let x: Ptr<Elem> = ({
+        (*__decomp_7.borrow())
+            .get_value::<0>()
+            .as_pointer()
+            .bind_rvalue()
+    })
+    .as_pointer();
+    let y: Ptr<Elem> = ({
+        (*__decomp_7.borrow())
+            .get_value::<1>()
+            .as_pointer()
+            .bind_rvalue()
+    })
+    .as_pointer();
     assert!((copies_0.with(|rc| *rc.borrow()) == (before_copies + 2)));
     assert!(
         ({ (*x.upgrade().deref()).v }
-            == (({ (*p.borrow()).0 }).as_pointer().with(|__s| __s.v) + 100))
+            == (({ (*p.borrow()).0.as_pointer().bind_lvalue_const() })
+                .as_pointer()
+                .with(|__s| __s.v)
+                + 100))
     );
     assert!(
         ({ (*y.upgrade().deref()).v }
-            == (({ (*p.borrow()).1 }).as_pointer().with(|__s| __s.v) + 100))
+            == (({ (*p.borrow()).1.as_pointer().bind_lvalue_const() })
+                .as_pointer()
+                .with(|__s| __s.v)
+                + 100))
     );
     return 0;
 }

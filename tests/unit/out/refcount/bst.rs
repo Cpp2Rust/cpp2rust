@@ -97,29 +97,29 @@ fn main_0() -> i32 {
     let _dtor_n4 = std::mem::DropGuard::new(n4.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    let mut ptr1: Ptr<node_t> = (({ (*tree.borrow()).as_pointer() }).as_pointer());
+    let mut ptr1: Ptr<node_t> = (({ (*tree.borrow()).as_pointer().bind_lvalue() }).as_pointer());
     ptr1 = ({
         insert_1(
             (ptr1).clone(),
-            (({ (*n1.borrow()).as_pointer() }).as_pointer()),
+            (({ (*n1.borrow()).as_pointer().bind_lvalue() }).as_pointer()),
         )
     });
     ptr1 = ({
         insert_1(
             (ptr1).clone(),
-            (({ (*n2.borrow()).as_pointer() }).as_pointer()),
+            (({ (*n2.borrow()).as_pointer().bind_lvalue() }).as_pointer()),
         )
     });
     ptr1 = ({
         insert_1(
             (ptr1).clone(),
-            (({ (*n3.borrow()).as_pointer() }).as_pointer()),
+            (({ (*n3.borrow()).as_pointer().bind_lvalue() }).as_pointer()),
         )
     });
     ptr1 = ({
         insert_1(
             (ptr1).clone(),
-            (({ (*n4.borrow()).as_pointer() }).as_pointer()),
+            (({ (*n4.borrow()).as_pointer().bind_lvalue() }).as_pointer()),
         )
     });
     assert!(

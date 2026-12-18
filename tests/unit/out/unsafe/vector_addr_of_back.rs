@@ -21,11 +21,11 @@ unsafe fn main_0() -> i32 {
         DefaultConstructible::default_constructor((inner))
     });
     CxxVector::push_back((&mut outer).bind_lvalue(), (&mut inner).bind_lvalue_const());
-    let mut sink: *mut CxxVector<i32> =
-        ((&mut *CxxVector::back((&mut outer).bind_lvalue())).as_ptr() as *mut CxxVector<i32>);
+    let mut sink: *mut CxxVector<i32> = ((CxxVector::back((&mut outer).bind_lvalue()).bind_lvalue())
+        .as_ptr() as *mut CxxVector<i32>);
     assert!(((CxxVector::size(((sink).cast_const()).bind_lvalue_const())) == (0_usize)));
     let mut p: *mut CxxVector<CxxVector<i32>> = (&mut outer as *mut CxxVector<CxxVector<i32>>);
-    sink = ((&mut *CxxVector::back((p).bind_lvalue())).as_ptr() as *mut CxxVector<i32>);
+    sink = ((CxxVector::back((p).bind_lvalue()).bind_lvalue()).as_ptr() as *mut CxxVector<i32>);
     assert!(((CxxVector::size(((sink).cast_const()).bind_lvalue_const())) == (0_usize)));
     return 0;
 }

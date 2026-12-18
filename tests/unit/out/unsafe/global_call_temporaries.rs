@@ -22,9 +22,9 @@ pub static mut selected_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|
                 let __a: *const _ = &mut __tmp_0;
                 let __b: *const _ = &mut __tmp_1;
                 if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
-                    __b
+                    __b.bind_lvalue_const()
                 } else {
-                    __a
+                    __a.bind_lvalue_const()
                 }
             })
             .as_ptr() as *const i32)
@@ -46,9 +46,9 @@ pub static mut assigned_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|
                     let __b: *const _ = &mut __tmp_3;
                     if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                     {
-                        __b
+                        __b.bind_lvalue_const()
                     } else {
-                        __a
+                        __a.bind_lvalue_const()
                     }
                 })
                 .as_ptr() as *const i32)
@@ -70,9 +70,9 @@ pub static mut accumulated_5: std::cell::LazyCell<i32> = std::cell::LazyCell::ne
                     let __b: *const _ = &mut __tmp_5;
                     if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const())
                     {
-                        __b
+                        __b.bind_lvalue_const()
                     } else {
-                        __a
+                        __a.bind_lvalue_const()
                     }
                 })
                 .as_ptr() as *const i32)
@@ -128,9 +128,9 @@ pub static mut aggregate_selected_9: std::cell::LazyCell<i32> =
                                 __b.bind_lvalue_const(),
                                 __a.bind_lvalue_const(),
                             ) {
-                                __b
+                                __b.bind_lvalue_const()
                             } else {
-                                __a
+                                __a.bind_lvalue_const()
                             }
                         })
                         .as_ptr() as *const i32)
@@ -150,9 +150,9 @@ pub static mut aggregate_selected_9: std::cell::LazyCell<i32> =
                                     __a.bind_lvalue_const(),
                                     __b.bind_lvalue_const(),
                                 ) {
-                                    __b
+                                    __b.bind_lvalue_const()
                                 } else {
-                                    __a
+                                    __a.bind_lvalue_const()
                                 }
                             })
                             .as_ptr() as *const i32)
@@ -180,9 +180,9 @@ pub static mut mapped_selected_12: std::cell::LazyCell<usize> =
                     let __b: *const _ = &mut __tmp_13;
                     if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                     {
-                        __b
+                        __b.bind_lvalue_const()
                     } else {
-                        __a
+                        __a.bind_lvalue_const()
                     }
                 })
                 .as_ptr() as *const u64)
@@ -203,9 +203,9 @@ static mut value_14: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| un
                 let __a: *const _ = &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut left_10));
                 let __b: *const _ = &mut __tmp_14;
                 if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
-                    __b
+                    __b.bind_lvalue_const()
                 } else {
-                    __a
+                    __a.bind_lvalue_const()
                 }
             })
             .as_ptr() as *const u64)
@@ -249,9 +249,9 @@ static mut aggregate_static_15: std::cell::LazyCell<i32> = std::cell::LazyCell::
                             __a.bind_lvalue_const(),
                             __b.bind_lvalue_const(),
                         ) {
-                            __b
+                            __b.bind_lvalue_const()
                         } else {
-                            __a
+                            __a.bind_lvalue_const()
                         }
                     })
                     .as_ptr() as *const i32)
@@ -271,9 +271,9 @@ static mut aggregate_static_15: std::cell::LazyCell<i32> = std::cell::LazyCell::
                                 __b.bind_lvalue_const(),
                                 __a.bind_lvalue_const(),
                             ) {
-                                __b
+                                __b.bind_lvalue_const()
                             } else {
-                                __a
+                                __a.bind_lvalue_const()
                             }
                         })
                         .as_ptr() as *const i32)

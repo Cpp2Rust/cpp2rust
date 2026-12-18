@@ -31,9 +31,8 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let c: Ptr<i8> =
-                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const())
-                    .as_pointer())
-                .as_pointer();
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer();
             c.with_mut(|__v| {
                 __v.prefix_inc();
             });
@@ -51,9 +50,8 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let c: Ptr<i8> =
-                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const())
-                    .as_pointer())
-                .as_pointer();
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer();
             printf!(b"%c\n", ((c.read()) as i32));
         }
     }
@@ -69,10 +67,9 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut c: i8 =
-                ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const())
-                    .as_pointer())
-                .as_pointer()
-                .read());
+                ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer()
+                    .read());
             printf!(b"%c\n", (c as i32));
         }
     }
@@ -99,10 +96,9 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut p: Ptr<i32> =
-                ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const())
-                    .as_pointer())
-                .as_pointer()
-                .read());
+                ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer()
+                    .read());
             printf!(b"%d\n", (p.read()));
         }
     }

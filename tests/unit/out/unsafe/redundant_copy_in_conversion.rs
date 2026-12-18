@@ -23,7 +23,11 @@ pub unsafe fn sink_0(it: ParameterObject<BidirectionalIterator<(i32, i32)>>) -> 
             .bind_lvalue_const(),
         )
     } {
-        (*(((*Indirection::indirection((it).bind_lvalue_const()).as_ptr()).1).as_ptr() as *mut i32))
+        (*(((&raw const (*(Indirection::indirection((it).bind_lvalue_const()).as_ptr()
+            as *const (i32, i32)))
+            .1)
+            .bind_lvalue_const())
+        .as_ptr() as *mut i32))
     } else {
         0
     };
@@ -39,7 +43,7 @@ unsafe fn main_0() -> i32 {
     let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    (*((&mut (*m.subscript_move(&mut (0), || 0_i32))).as_ptr() as *mut i32)) = 1;
+    (*((m.subscript_move(&mut (0), || 0_i32).bind_lvalue()).as_ptr() as *mut i32)) = 1;
     object!(end, (BidirectionalIterator<(i32, i32)>), |end| (end)
         .write(m.end()));
     object!(it0, (BidirectionalIterator<(i32, i32)>), |it0| (it0)
@@ -110,7 +114,7 @@ unsafe fn main_0() -> i32 {
         CopyConstructible::copy_constructor((const_middle), (&mut middle).bind_lvalue_const())
     });
     assert!(
-        ((*((Indirection::indirection((&mut const_middle).bind_lvalue_const()).as_ptr()).as_ptr()
+        ((*((Indirection::indirection((&mut const_middle).bind_lvalue_const())).as_ptr()
             as *const u32))
             == (8_u32))
     );

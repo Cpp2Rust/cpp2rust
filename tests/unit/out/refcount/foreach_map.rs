@@ -20,9 +20,13 @@ fn main_0() -> i32 {
         let mut k: i32 = 100;
         'loop_: while ((*i.borrow()) < 100) {
             'for_body: {
-                ({ (*m.borrow_mut()).subscript(i.as_pointer(), || 0_f64) })
-                    .as_pointer()
-                    .write(((k as f64) / 2_f64));
+                ({
+                    (*m.borrow_mut())
+                        .subscript(i.as_pointer(), || 0_f64)
+                        .bind_lvalue()
+                })
+                .as_pointer()
+                .write(((k as f64) / 2_f64));
             }
             {
                 (*i.borrow_mut()).prefix_inc();
@@ -53,10 +57,11 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let i: Ptr<(Value<i32>, Value<f64>)> =
-                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const())
-                    .as_pointer())
-                .as_pointer();
-            sum += (({ (*i.upgrade().deref()).1 }).as_pointer().read());
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer();
+            sum += (({ (*i.upgrade().deref()).1.as_pointer().bind_lvalue_const() })
+                .as_pointer()
+                .read());
         }
     }
     {
@@ -84,9 +89,8 @@ fn main_0() -> i32 {
                 i,
                 ((Value<i32>, Value<f64>)),
                 |i| match (
-                    (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const())
-                        .as_pointer())
-                    .as_pointer(),
+                    (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                        .as_pointer(),
                 ) {
                     (__tmp_0,) => {
                         {
@@ -108,7 +112,9 @@ fn main_0() -> i32 {
                     }
                 }
             );
-            sum += ((({ (*i.borrow()).0 }).as_pointer().read()) as f64);
+            sum += ((({ (*i.borrow()).0.as_pointer().bind_lvalue_const() })
+                .as_pointer()
+                .read()) as f64);
         }
     }
     assert!((sum == 7475_f64));
@@ -137,9 +143,8 @@ fn main_0() -> i32 {
                 i,
                 ((Value<i32>, Value<f64>)),
                 |i| match (
-                    (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const())
-                        .as_pointer())
-                    .as_pointer(),
+                    (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                        .as_pointer(),
                 ) {
                     (__tmp_1,) => {
                         {
@@ -161,8 +166,15 @@ fn main_0() -> i32 {
                     }
                 }
             );
-            ({ (*i.borrow()).1 }).as_pointer().write((-1_i32 as f64));
-            assert!(((({ (*i.borrow()).1 }).as_pointer().read()) == (-1_i32 as f64)));
+            ({ (*i.borrow()).1.as_pointer().bind_lvalue_const() })
+                .as_pointer()
+                .write((-1_i32 as f64));
+            assert!(
+                ((({ (*i.borrow()).1.as_pointer().bind_lvalue_const() })
+                    .as_pointer()
+                    .read())
+                    == (-1_i32 as f64))
+            );
         }
     }
     {
@@ -187,10 +199,14 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let i: Ptr<(Value<i32>, Value<f64>)> =
-                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const())
-                    .as_pointer())
-                .as_pointer();
-            assert!(((({ (*i.upgrade().deref()).1 }).as_pointer().read()) != (-1_i32 as f64)));
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer();
+            assert!(
+                ((({ (*i.upgrade().deref()).1.as_pointer().bind_lvalue_const() })
+                    .as_pointer()
+                    .read())
+                    != (-1_i32 as f64))
+            );
         }
     }
     return 0;

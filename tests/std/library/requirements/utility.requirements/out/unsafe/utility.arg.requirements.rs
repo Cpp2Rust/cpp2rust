@@ -219,20 +219,20 @@ pub unsafe fn test_0() {
         }
     );
     assert!(
-        ((((*((&mut *CxxVector::element((&mut tickets).bind_lvalue(), 0_usize)).as_ptr()
+        ((((*((CxxVector::element((&mut tickets).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
             as *mut table28_equal_operator_Ticket))
             .number)
             == (4))
-            && (((*((&mut *CxxVector::element((&mut tickets).bind_lvalue(), 1_usize)).as_ptr()
-                as *mut table28_equal_operator_Ticket))
+            && (((*((CxxVector::element((&mut tickets).bind_lvalue(), 1_usize).bind_lvalue())
+                .as_ptr() as *mut table28_equal_operator_Ticket))
                 .number)
                 == (7)))
-            && (((*((&mut *CxxVector::element((&mut tickets).bind_lvalue(), 2_usize)).as_ptr()
-                as *mut table28_equal_operator_Ticket))
+            && (((*((CxxVector::element((&mut tickets).bind_lvalue(), 2_usize).bind_lvalue())
+                .as_ptr() as *mut table28_equal_operator_Ticket))
                 .number)
                 == (9))
     );
-    PrefixIncrement::prefix_increment((&mut last).bind_lvalue()).as_ptr();
+    PrefixIncrement::prefix_increment((&mut last).bind_lvalue());
     {
         temporary!(__tmp_12: RandomAccessIterator<table28_equal_operator_Ticket> = ZeroInitialization::zero_init());
         assert!(NotEqualComparable::is_not_equal(
@@ -244,7 +244,7 @@ pub unsafe fn test_0() {
             .bind_lvalue_const()
         ))
     };
-    PrefixIncrement::prefix_increment((&mut last).bind_lvalue()).as_ptr();
+    PrefixIncrement::prefix_increment((&mut last).bind_lvalue());
     {
         temporary!(__tmp_13: RandomAccessIterator<table28_equal_operator_Ticket> = ZeroInitialization::zero_init());
         assert!(Cpp17EqualityComparable::is_equal(
@@ -697,9 +697,9 @@ pub unsafe fn test_3() {
             let __a: *const _ = &mut old_version;
             let __b: *const _ = &mut new_version;
             if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
-                __b
+                __b.bind_lvalue_const()
             } else {
-                __a
+                __a.bind_lvalue_const()
             }
         })
         .as_ptr() as *const table29_member_operator_Version))
@@ -711,9 +711,9 @@ pub unsafe fn test_3() {
             let __a: *const _ = &mut old_version;
             let __b: *const _ = &mut new_version;
             if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
-                __b
+                __b.bind_lvalue_const()
             } else {
-                __a
+                __a.bind_lvalue_const()
             }
         })
         .as_ptr() as *const table29_member_operator_Version))
@@ -788,32 +788,32 @@ pub unsafe fn test_3() {
         }
     };
     assert!(
-        (((*((&mut *CxxVector::element((&mut versions).bind_lvalue(), 0_usize)).as_ptr()
+        (((*((CxxVector::element((&mut versions).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
             as *mut table29_member_operator_Version))
             .major)
             == (1))
-            && (((*((&mut *CxxVector::element((&mut versions).bind_lvalue(), 0_usize)).as_ptr()
-                as *mut table29_member_operator_Version))
+            && (((*((CxxVector::element((&mut versions).bind_lvalue(), 0_usize).bind_lvalue())
+                .as_ptr() as *mut table29_member_operator_Version))
                 .minor)
                 == (9))
     );
     assert!(
-        (((*((&mut *CxxVector::element((&mut versions).bind_lvalue(), 1_usize)).as_ptr()
+        (((*((CxxVector::element((&mut versions).bind_lvalue(), 1_usize).bind_lvalue()).as_ptr()
             as *mut table29_member_operator_Version))
             .major)
             == (2))
-            && (((*((&mut *CxxVector::element((&mut versions).bind_lvalue(), 1_usize)).as_ptr()
-                as *mut table29_member_operator_Version))
+            && (((*((CxxVector::element((&mut versions).bind_lvalue(), 1_usize).bind_lvalue())
+                .as_ptr() as *mut table29_member_operator_Version))
                 .minor)
                 == (0))
     );
     assert!(
-        (((*((&mut *CxxVector::element((&mut versions).bind_lvalue(), 2_usize)).as_ptr()
+        (((*((CxxVector::element((&mut versions).bind_lvalue(), 2_usize).bind_lvalue()).as_ptr()
             as *mut table29_member_operator_Version))
             .major)
             == (2))
-            && (((*((&mut *CxxVector::element((&mut versions).bind_lvalue(), 2_usize)).as_ptr()
-                as *mut table29_member_operator_Version))
+            && (((*((CxxVector::element((&mut versions).bind_lvalue(), 2_usize).bind_lvalue())
+                .as_ptr() as *mut table29_member_operator_Version))
                 .minor)
                 == (1))
     );
@@ -880,25 +880,28 @@ pub unsafe fn test_3() {
     let _dtor_downloads = std::mem::DropGuard::new(&raw mut downloads, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    (*((&mut (*downloads.subscript(&new_version, || 0_i32))).as_ptr() as *mut i32)) = 7;
-    (*((&mut (*downloads.subscript(&old_version, || 0_i32))).as_ptr() as *mut i32)) = 3;
-    (*((&mut (*downloads.subscript(&new_version, || 0_i32))).as_ptr() as *mut i32)) += 1;
+    (*((downloads.subscript(&new_version, || 0_i32).bind_lvalue()).as_ptr() as *mut i32)) = 7;
+    (*((downloads.subscript(&old_version, || 0_i32).bind_lvalue()).as_ptr() as *mut i32)) = 3;
+    (*((downloads.subscript(&new_version, || 0_i32).bind_lvalue()).as_ptr() as *mut i32)) += 1;
     assert!(((downloads.len()) == (2_usize)));
     {
         temporary!(__tmp_41: BidirectionalIterator<(table29_member_operator_Version, i32)> = ZeroInitialization::zero_init());
         assert!(
-            ((*(((*Indirection::indirection(
+            ((*(((&raw const (*(Indirection::indirection(
                 (temporary!(__tmp_41, (&raw mut __tmp_41).write(downloads.begin())))
                     .bind_lvalue_const()
             )
-            .as_ptr())
-            .1)
-                .as_ptr() as *mut i32))
+            .as_ptr()
+                as *const (table29_member_operator_Version, i32)))
+                .1)
+                .bind_lvalue_const())
+            .as_ptr() as *mut i32))
                 == (3))
         )
     };
     assert!(
-        ((*((&mut (*downloads.subscript(&new_version, || 0_i32))).as_ptr() as *mut i32)) == (8))
+        ((*((downloads.subscript(&new_version, || 0_i32).bind_lvalue()).as_ptr() as *mut i32))
+            == (8))
     );
 }
 #[repr(C)]
@@ -1020,7 +1023,7 @@ impl table29_other_operator_shapes_Length {
                 return cmp;
             }
         }
-        return (*((&raw const libcc2rs::STRONG_ORDERING_EQUAL).as_ptr()
+        return (*(((&raw const libcc2rs::STRONG_ORDERING_EQUAL).bind_lvalue_const()).as_ptr()
             as *const libcc2rs::StrongOrdering));
     }
     pub unsafe fn operator_eq(
@@ -1090,9 +1093,9 @@ pub unsafe fn test_5() {
                     let __b: *const _ = (&mut __tmp_43);
                     if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const())
                     {
-                        __b
+                        __b.bind_lvalue_const()
                     } else {
-                        __a
+                        __a.bind_lvalue_const()
                     }
                 })
                 .as_ptr() as *const table29_other_operator_shapes_Weight))
@@ -1112,9 +1115,9 @@ pub unsafe fn test_5() {
                     let __b: *const _ = (&mut __tmp_45);
                     if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                     {
-                        __b
+                        __b.bind_lvalue_const()
                     } else {
-                        __a
+                        __a.bind_lvalue_const()
                     }
                 })
                 .as_ptr() as *const table29_other_operator_shapes_Height))
@@ -1134,9 +1137,9 @@ pub unsafe fn test_5() {
                     let __b: *const _ = (&mut __tmp_47);
                     if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const())
                     {
-                        __b
+                        __b.bind_lvalue_const()
                     } else {
-                        __a
+                        __a.bind_lvalue_const()
                     }
                 })
                 .as_ptr() as *const table29_other_operator_shapes_Depth))
@@ -1156,9 +1159,9 @@ pub unsafe fn test_5() {
                     let __b: *const _ = (&mut __tmp_49);
                     if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                     {
-                        __b
+                        __b.bind_lvalue_const()
                     } else {
-                        __a
+                        __a.bind_lvalue_const()
                     }
                 })
                 .as_ptr() as *const table29_other_operator_shapes_Length))
@@ -1290,9 +1293,9 @@ pub unsafe fn test_6() {
                     let __b: *const _ = (&mut __tmp_52);
                     if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const())
                     {
-                        __b
+                        __b.bind_lvalue_const()
                     } else {
-                        __a
+                        __a.bind_lvalue_const()
                     }
                 })
                 .as_ptr() as *const table29_result_convertible_to_bool_Priority))
@@ -1312,9 +1315,9 @@ pub unsafe fn test_6() {
                     let __b: *const _ = (&mut __tmp_54);
                     if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const())
                     {
-                        __b
+                        __b.bind_lvalue_const()
                     } else {
-                        __a
+                        __a.bind_lvalue_const()
                     }
                 })
                 .as_ptr() as *const table29_result_convertible_to_bool_Priority))
@@ -1389,22 +1392,19 @@ pub unsafe fn test_6() {
         }
     };
     assert!(
-        (((*((&mut *CxxVector::element((&mut priorities).bind_lvalue(), 0_usize)).as_ptr()
+        (((*((CxxVector::element((&mut priorities).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
             as *mut table29_result_convertible_to_bool_Priority))
-            .level)
-            == (1))
+            .level) == (1))
     );
     assert!(
-        (((*((&mut *CxxVector::element((&mut priorities).bind_lvalue(), 1_usize)).as_ptr()
+        (((*((CxxVector::element((&mut priorities).bind_lvalue(), 1_usize).bind_lvalue()).as_ptr()
             as *mut table29_result_convertible_to_bool_Priority))
-            .level)
-            == (3))
+            .level) == (3))
     );
     assert!(
-        (((*((&mut *CxxVector::element((&mut priorities).bind_lvalue(), 2_usize)).as_ptr()
+        (((*((CxxVector::element((&mut priorities).bind_lvalue(), 2_usize).bind_lvalue()).as_ptr()
             as *mut table29_result_convertible_to_bool_Priority))
-            .level)
-            == (5))
+            .level) == (5))
     );
     {
         temporary!(__tmp_58: RandomAccessIterator<table29_result_convertible_to_bool_Priority> = ZeroInitialization::zero_init());
@@ -1524,18 +1524,21 @@ pub unsafe fn test_7() {
         ))
     );
     assert!(
-        ((*(((*(({
+        ((*(((&raw const (*((({
             let __a: *const _ = &mut low;
             let __b: *const _ = &mut high;
             if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
-                __b
+                __b.bind_lvalue_const()
             } else {
-                __a
+                __a.bind_lvalue_const()
             }
         })
-        .as_ptr() as *const (pairs_spec_p3_members_order_pairs_Rank, i32)))
+        .as_ptr()
+            as *const (pairs_spec_p3_members_order_pairs_Rank, i32))
+            as *const (pairs_spec_p3_members_order_pairs_Rank, i32)))
             .1)
-            .as_ptr() as *const i32))
+            .bind_lvalue_const())
+        .as_ptr() as *const i32))
             == (0))
     );
 }

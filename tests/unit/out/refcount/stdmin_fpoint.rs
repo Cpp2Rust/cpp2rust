@@ -17,9 +17,9 @@ fn main_0() -> i32 {
         a1.as_pointer().clone().bind_lvalue_const(),
         a0.as_pointer().clone().bind_lvalue_const(),
     ) {
-        a1.as_pointer()
+        a1.as_pointer().bind_lvalue_const()
     } else {
-        a0.as_pointer()
+        a0.as_pointer().bind_lvalue_const()
     };
     return 0;
 }

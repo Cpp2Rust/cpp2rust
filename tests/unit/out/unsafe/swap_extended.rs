@@ -31,21 +31,21 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut x: i32 = 0;
     write!(
-        (*((libcc2rs::cout_unsafe()).as_ptr() as *mut std::fs::File)),
+        (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)),
         "{:}\n",
         x,
     );
     let mut a: i32 = 1;
     let mut b: i32 = identity_0(a);
     write!(
-        (*((libcc2rs::cout_unsafe()).as_ptr() as *mut std::fs::File)),
+        (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)),
         "{:}\n",
         b,
     );
     let mut c: i32 = 2;
     let mut p: *mut i32 = (&mut c as *mut i32);
     write!(
-        (*((libcc2rs::cout_unsafe()).as_ptr() as *mut std::fs::File)),
+        (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)),
         "{:}\n",
         (*p),
     );
@@ -57,7 +57,7 @@ unsafe fn main_0() -> i32 {
     swap_by_ref_2(LvalueRef::bind(&mut f), LvalueRef::bind(&mut g));
     let mut h: *mut i32 = (Box::leak(Box::new(6)) as *mut i32);
     write!(
-        (*((libcc2rs::cout_unsafe()).as_ptr() as *mut std::fs::File)),
+        (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)),
         "{:}\n",
         (*h),
     );
@@ -69,7 +69,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut i: *mut i32 = Box::leak(Box::new([7, 8, 0_i32])).as_mut_ptr();
     write!(
-        (*((libcc2rs::cout_unsafe()).as_ptr() as *mut std::fs::File)),
+        (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)),
         "{:} {:}\n",
         (*i.offset((0) as isize)),
         (*i.offset((1) as isize)),
@@ -108,7 +108,7 @@ unsafe fn main_0() -> i32 {
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
     write!(
-        (*((libcc2rs::cout_unsafe()).as_ptr() as *mut std::fs::File)),
+        (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)),
         "{:}\n",
         (*k),
     );
@@ -120,7 +120,7 @@ unsafe fn main_0() -> i32 {
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
     write!(
-        (*((libcc2rs::cout_unsafe()).as_ptr() as *mut std::fs::File)),
+        (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)),
         "{:}\n",
         (*m),
     );

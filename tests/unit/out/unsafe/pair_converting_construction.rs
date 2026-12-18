@@ -214,8 +214,16 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut widened: (i64, u32) = ((-1_i32 as i64), 2_u32);
-    assert!(((*((widened.0).as_ptr() as *mut i64)) == (-1_i64)));
-    assert!(((*((widened.1).as_ptr() as *mut u32)) == (2_u32)));
+    assert!(
+        ((*(((&raw const (*(&mut widened as *const (i64, u32))).0).bind_lvalue_const()).as_ptr()
+            as *mut i64))
+            == (-1_i64))
+    );
+    assert!(
+        ((*(((&raw const (*(&mut widened as *const (i64, u32))).1).bind_lvalue_const()).as_ptr()
+            as *mut u32))
+            == (2_u32))
+    );
     let mut from_ints: (Celsius, Celsius) = (
         {
             let mut __v: Celsius = ZeroInitialization::zero_init();
@@ -228,15 +236,31 @@ unsafe fn main_0() -> i32 {
             __v
         },
     );
-    assert!((((*((from_ints.0).as_ptr() as *mut Celsius)).degrees) == (1)));
-    assert!((((*((from_ints.1).as_ptr() as *mut Celsius)).degrees) == (2)));
+    assert!(
+        (((*(((&raw const (*(&mut from_ints as *const (Celsius, Celsius))).0).bind_lvalue_const())
+            .as_ptr() as *mut Celsius))
+            .degrees) == (1))
+    );
+    assert!(
+        (((*(((&raw const (*(&mut from_ints as *const (Celsius, Celsius))).1).bind_lvalue_const())
+            .as_ptr() as *mut Celsius))
+            .degrees) == (2))
+    );
     let mut m: Meters = Meters { value: 7 };
     let mut from_operators: (i32, i64) = (
         Meters::to_i32(LvalueRef::bind(&raw const m)),
         (Meters::to_i32(LvalueRef::bind(&raw const m)) as i64),
     );
-    assert!(((*((from_operators.0).as_ptr() as *mut i32)) == (7)));
-    assert!(((*((from_operators.1).as_ptr() as *mut i64)) == (7_i64)));
+    assert!(
+        ((*(((&raw const (*(&mut from_operators as *const (i32, i64))).0).bind_lvalue_const())
+            .as_ptr() as *mut i32))
+            == (7))
+    );
+    assert!(
+        ((*(((&raw const (*(&mut from_operators as *const (i32, i64))).1).bind_lvalue_const())
+            .as_ptr() as *mut i64))
+            == (7_i64))
+    );
     object!(from_moved_pair, ((i64, f64)), |from_moved_pair| {
         temporary!(__tmp_1: (i32, i32) = ZeroInitialization::zero_init());
         match ((temporary!(__tmp_1 = (3, 4)) as *mut (i32, i32)),) {
@@ -260,8 +284,16 @@ unsafe fn main_0() -> i32 {
             }
         }
     });
-    assert!(((*((from_moved_pair.0).as_ptr() as *mut i64)) == (3_i64)));
-    assert!(((*((from_moved_pair.1).as_ptr() as *mut f64)) == (4_f64)));
+    assert!(
+        ((*(((&raw const (*(&mut from_moved_pair as *const (i64, f64))).0).bind_lvalue_const())
+            .as_ptr() as *mut i64))
+            == (3_i64))
+    );
+    assert!(
+        ((*(((&raw const (*(&mut from_moved_pair as *const (i64, f64))).1).bind_lvalue_const())
+            .as_ptr() as *mut f64))
+            == (4_f64))
+    );
     let mut ints: (i32, i32) = (5, 6);
     object!(from_copied_pair, ((Celsius, i64)), |from_copied_pair| {
         {
@@ -281,8 +313,18 @@ unsafe fn main_0() -> i32 {
             __return.write(((*__arg0) as i64));
         };
     });
-    assert!((((*((from_copied_pair.0).as_ptr() as *mut Celsius)).degrees) == (5)));
-    assert!(((*((from_copied_pair.1).as_ptr() as *mut i64)) == (6_i64)));
+    assert!(
+        (((*(((&raw const (*(&mut from_copied_pair as *const (Celsius, i64))).0)
+            .bind_lvalue_const())
+        .as_ptr() as *mut Celsius))
+            .degrees)
+            == (5))
+    );
+    assert!(
+        ((*(((&raw const (*(&mut from_copied_pair as *const (Celsius, i64))).1).bind_lvalue_const())
+            .as_ptr() as *mut i64))
+            == (6_i64))
+    );
     let mut meters: (Meters, Meters) = ((Meters { value: 8 }), (Meters { value: 9 }));
     object!(from_operator_pair, ((i32, i32)), |from_operator_pair| {
         {
@@ -302,8 +344,16 @@ unsafe fn main_0() -> i32 {
             __return.write(Meters::to_i32(LvalueRef::bind(&raw const (*__arg0))));
         };
     });
-    assert!(((*((from_operator_pair.0).as_ptr() as *mut i32)) == (8)));
-    assert!(((*((from_operator_pair.1).as_ptr() as *mut i32)) == (9)));
+    assert!(
+        ((*(((&raw const (*(&mut from_operator_pair as *const (i32, i32))).0).bind_lvalue_const())
+            .as_ptr() as *mut i32))
+            == (8))
+    );
+    assert!(
+        ((*(((&raw const (*(&mut from_operator_pair as *const (i32, i32))).1).bind_lvalue_const())
+            .as_ptr() as *mut i32))
+            == (9))
+    );
     let mut celsius: (Celsius, Celsius) = (
         {
             let mut __v: Celsius = ZeroInitialization::zero_init();
@@ -334,9 +384,27 @@ unsafe fn main_0() -> i32 {
             Owner::constructor_1(__return, LvalueRef::bind(__arg0));
         };
     });
-    assert!((((*((from_record_pair.0).as_ptr() as *mut Label)).id) == (10)));
-    assert!((((*((from_record_pair.1).as_ptr() as *mut Owner)).copied) == (11)));
-    assert!((((*((from_record_pair.1).as_ptr() as *mut Owner)).taken) == (0)));
+    assert!(
+        (((*(((&raw const (*(&mut from_record_pair as *const (Label, Owner))).0)
+            .bind_lvalue_const())
+        .as_ptr() as *mut Label))
+            .id)
+            == (10))
+    );
+    assert!(
+        (((*(((&raw const (*(&mut from_record_pair as *const (Label, Owner))).1)
+            .bind_lvalue_const())
+        .as_ptr() as *mut Owner))
+            .copied)
+            == (11))
+    );
+    assert!(
+        (((*(((&raw const (*(&mut from_record_pair as *const (Label, Owner))).1)
+            .bind_lvalue_const())
+        .as_ptr() as *mut Owner))
+            .taken)
+            == (0))
+    );
     object!(
         from_moved_record_pair,
         ((Label, Owner)),
@@ -378,9 +446,27 @@ unsafe fn main_0() -> i32 {
             }
         }
     );
-    assert!((((*((from_moved_record_pair.0).as_ptr() as *mut Label)).id) == (12)));
-    assert!((((*((from_moved_record_pair.1).as_ptr() as *mut Owner)).taken) == (13)));
-    assert!((((*((from_moved_record_pair.1).as_ptr() as *mut Owner)).copied) == (0)));
+    assert!(
+        (((*(((&raw const (*(&mut from_moved_record_pair as *const (Label, Owner))).0)
+            .bind_lvalue_const())
+        .as_ptr() as *mut Label))
+            .id)
+            == (12))
+    );
+    assert!(
+        (((*(((&raw const (*(&mut from_moved_record_pair as *const (Label, Owner))).1)
+            .bind_lvalue_const())
+        .as_ptr() as *mut Owner))
+            .taken)
+            == (13))
+    );
+    assert!(
+        (((*(((&raw const (*(&mut from_moved_record_pair as *const (Label, Owner))).1)
+            .bind_lvalue_const())
+        .as_ptr() as *mut Owner))
+            .copied)
+            == (0))
+    );
     object!(
         from_by_value_pair,
         ((Holder, Holder)),
@@ -403,8 +489,20 @@ unsafe fn main_0() -> i32 {
             };
         }
     );
-    assert!((((*((from_by_value_pair.0).as_ptr() as *mut Holder)).value) == (10)));
-    assert!((((*((from_by_value_pair.1).as_ptr() as *mut Holder)).value) == (11)));
+    assert!(
+        (((*(((&raw const (*(&mut from_by_value_pair as *const (Holder, Holder))).0)
+            .bind_lvalue_const())
+        .as_ptr() as *mut Holder))
+            .value)
+            == (10))
+    );
+    assert!(
+        (((*(((&raw const (*(&mut from_by_value_pair as *const (Holder, Holder))).1)
+            .bind_lvalue_const())
+        .as_ptr() as *mut Holder))
+            .value)
+            == (11))
+    );
     object!(
         from_moved_by_value_pair,
         ((Holder, Holder)),
@@ -446,8 +544,20 @@ unsafe fn main_0() -> i32 {
             }
         }
     );
-    assert!((((*((from_moved_by_value_pair.0).as_ptr() as *mut Holder)).value) == (14)));
-    assert!((((*((from_moved_by_value_pair.1).as_ptr() as *mut Holder)).value) == (15)));
+    assert!(
+        (((*(((&raw const (*(&mut from_moved_by_value_pair as *const (Holder, Holder))).0)
+            .bind_lvalue_const())
+        .as_ptr() as *mut Holder))
+            .value)
+            == (14))
+    );
+    assert!(
+        (((*(((&raw const (*(&mut from_moved_by_value_pair as *const (Holder, Holder))).1)
+            .bind_lvalue_const())
+        .as_ptr() as *mut Holder))
+            .value)
+            == (15))
+    );
     object!(defaulted, Fallback::constructor_1(-1_i32));
     assert!(((defaulted.value) == (-1_i32)));
     object!(
@@ -472,8 +582,19 @@ unsafe fn main_0() -> i32 {
             };
         }
     );
-    assert!((((*((from_defaulted_ctor.0).as_ptr() as *mut Fallback)).value) == (5)));
-    assert!(((*((from_defaulted_ctor.1).as_ptr() as *mut i64)) == (6_i64)));
+    assert!(
+        (((*(((&raw const (*(&mut from_defaulted_ctor as *const (Fallback, i64))).0)
+            .bind_lvalue_const())
+        .as_ptr() as *mut Fallback))
+            .value)
+            == (5))
+    );
+    assert!(
+        ((*(((&raw const (*(&mut from_defaulted_ctor as *const (Fallback, i64))).1)
+            .bind_lvalue_const())
+        .as_ptr() as *mut i64))
+            == (6_i64))
+    );
     object!(
         from_default_argument,
         ((Span, i64)),
@@ -496,8 +617,19 @@ unsafe fn main_0() -> i32 {
             };
         }
     );
-    assert!((((*((from_default_argument.0).as_ptr() as *mut Span)).total) == (15)));
-    assert!(((*((from_default_argument.1).as_ptr() as *mut i64)) == (6_i64)));
+    assert!(
+        (((*(((&raw const (*(&mut from_default_argument as *const (Span, i64))).0)
+            .bind_lvalue_const())
+        .as_ptr() as *mut Span))
+            .total)
+            == (15))
+    );
+    assert!(
+        ((*(((&raw const (*(&mut from_default_argument as *const (Span, i64))).1)
+            .bind_lvalue_const())
+        .as_ptr() as *mut i64))
+            == (6_i64))
+    );
     let mut assigned: (Gauge, i64) = (<Gauge>::default(), 0_i64);
     {
         {
@@ -510,10 +642,14 @@ unsafe fn main_0() -> i32 {
             let __arg0 = (__arg0.as_ptr() as *const i32);
             (*__lhs) = ((*__arg0) as i64);
         };
-        assigned
+        (&raw mut assigned).bind_lvalue()
     };
-    assert!((((*((assigned.0).as_ptr() as *mut Gauge)).value) == (10)));
-    assert!(((*((assigned.1).as_ptr() as *mut i64)) == (6_i64)));
+    assert!(( ( ( * (((&raw const (*(& mut assigned  as *const (Gauge, i64))).0).bind_lvalue_const()).as_ptr() as *mut Gauge ) ) . value ) == ( 10 ) ) );
+    assert!(
+        ((*(((&raw const (*(&mut assigned as *const (Gauge, i64))).1).bind_lvalue_const()).as_ptr()
+            as *mut i64))
+            == (6_i64))
+    );
     {
         temporary!(__tmp_7: (i32, i32) = ZeroInitialization::zero_init());
         match ((temporary!(__tmp_7 = (7, 8)) as *mut (i32, i32)),) {
@@ -528,12 +664,16 @@ unsafe fn main_0() -> i32 {
                     let __arg0 = (__arg0.as_ptr() as *mut i32);
                     (*__lhs) = ((*__arg0) as i64);
                 };
-                assigned
+                (&raw mut assigned).bind_lvalue()
             }
         }
     };
-    assert!((((*((assigned.0).as_ptr() as *mut Gauge)).value) == (14)));
-    assert!(((*((assigned.1).as_ptr() as *mut i64)) == (8_i64)));
+    assert!(( ( ( * (((&raw const (*(& mut assigned  as *const (Gauge, i64))).0).bind_lvalue_const()).as_ptr() as *mut Gauge ) ) . value ) == ( 14 ) ) );
+    assert!(
+        ((*(((&raw const (*(&mut assigned as *const (Gauge, i64))).1).bind_lvalue_const()).as_ptr()
+            as *mut i64))
+            == (8_i64))
+    );
     let mut counter: Counter = Counter { hits: 3 };
     let mut forwarded_mutable_ref: (Observer, i32) = (
         {
@@ -543,7 +683,13 @@ unsafe fn main_0() -> i32 {
         },
         0,
     );
-    assert!((((*((forwarded_mutable_ref.0).as_ptr() as *mut Observer)).seen) == (3)));
+    assert!(
+        (((*(((&raw const (*(&mut forwarded_mutable_ref as *const (Observer, i32))).0)
+            .bind_lvalue_const())
+        .as_ptr() as *mut Observer))
+            .seen)
+            == (3))
+    );
     assert!(((counter.hits) == (4)));
     object!(from_template_ctor, ((Tag, Tag)), |from_template_ctor| {
         {
@@ -563,8 +709,16 @@ unsafe fn main_0() -> i32 {
             Tag::constructor_1_1(__return, LvalueRef::bind(__arg0));
         };
     });
-    assert!((((*((from_template_ctor.0).as_ptr() as *mut Tag)).code) == (110)));
-    assert!((((*((from_template_ctor.1).as_ptr() as *mut Tag)).code) == (111)));
+    assert!(
+        (((*(((&raw const (*(&mut from_template_ctor as *const (Tag, Tag))).0).bind_lvalue_const())
+            .as_ptr() as *mut Tag))
+            .code) == (110))
+    );
+    assert!(
+        (((*(((&raw const (*(&mut from_template_ctor as *const (Tag, Tag))).1).bind_lvalue_const())
+            .as_ptr() as *mut Tag))
+            .code) == (111))
+    );
     object!(lvalue_source, Celsius::constructor_1(16));
     object!(moved_source, Celsius::constructor_1(17));
     let mut forwarded_records: (Label, Owner) = (
@@ -579,9 +733,27 @@ unsafe fn main_0() -> i32 {
             __v
         },
     );
-    assert!((((*((forwarded_records.0).as_ptr() as *mut Label)).id) == (16)));
-    assert!((((*((forwarded_records.1).as_ptr() as *mut Owner)).taken) == (17)));
-    assert!((((*((forwarded_records.1).as_ptr() as *mut Owner)).copied) == (0)));
+    assert!(
+        (((*(((&raw const (*(&mut forwarded_records as *const (Label, Owner))).0)
+            .bind_lvalue_const())
+        .as_ptr() as *mut Label))
+            .id)
+            == (16))
+    );
+    assert!(
+        (((*(((&raw const (*(&mut forwarded_records as *const (Label, Owner))).1)
+            .bind_lvalue_const())
+        .as_ptr() as *mut Owner))
+            .taken)
+            == (17))
+    );
+    assert!(
+        (((*(((&raw const (*(&mut forwarded_records as *const (Label, Owner))).1)
+            .bind_lvalue_const())
+        .as_ptr() as *mut Owner))
+            .copied)
+            == (0))
+    );
     let mut from_string_literals: (Name, Name) = (
         {
             let mut __v: Name = ZeroInitialization::zero_init();
@@ -594,8 +766,20 @@ unsafe fn main_0() -> i32 {
             __v
         },
     );
-    assert!((((*((from_string_literals.0).as_ptr() as *mut Name)).len) == (2)));
-    assert!((((*((from_string_literals.1).as_ptr() as *mut Name)).len) == (3)));
+    assert!(
+        (((*(((&raw const (*(&mut from_string_literals as *const (Name, Name))).0)
+            .bind_lvalue_const())
+        .as_ptr() as *mut Name))
+            .len)
+            == (2))
+    );
+    assert!(
+        (((*(((&raw const (*(&mut from_string_literals as *const (Name, Name))).1)
+            .bind_lvalue_const())
+        .as_ptr() as *mut Name))
+            .len)
+            == (3))
+    );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -24,9 +24,9 @@ unsafe fn main_0() -> i32 {
         let __a: *const _ = (*ppa);
         let __b: *const _ = (*ppb);
         if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
-            __b
+            __b.bind_lvalue_const()
         } else {
-            __a
+            __a.bind_lvalue_const()
         }
     })
     .as_ptr() as *const i32));
@@ -34,9 +34,9 @@ unsafe fn main_0() -> i32 {
         let __a: *const _ = (*ppa);
         let __b: *const _ = (*ppb);
         if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
-            __b
+            __b.bind_lvalue_const()
         } else {
-            __a
+            __a.bind_lvalue_const()
         }
     })
     .as_ptr() as *const i32));
@@ -49,9 +49,9 @@ unsafe fn main_0() -> i32 {
             let __a: *const _ = &mut low;
             let __b: *const _ = &mut high;
             if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
-                __b
+                __b.bind_lvalue_const()
             } else {
-                __a
+                __a.bind_lvalue_const()
             }
         })
         .as_ptr() as *const *mut i32))
@@ -62,9 +62,9 @@ unsafe fn main_0() -> i32 {
             let __a: *const _ = &mut high;
             let __b: *const _ = &mut low;
             if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
-                __b
+                __b.bind_lvalue_const()
             } else {
-                __a
+                __a.bind_lvalue_const()
             }
         })
         .as_ptr() as *const *mut i32))
@@ -75,9 +75,9 @@ unsafe fn main_0() -> i32 {
             let __a: *const _ = &mut low;
             let __b: *const _ = &mut high;
             if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
-                __b
+                __b.bind_lvalue_const()
             } else {
-                __a
+                __a.bind_lvalue_const()
             }
         })
         .as_ptr() as *const *mut i32))
@@ -88,9 +88,9 @@ unsafe fn main_0() -> i32 {
             let __a: *const _ = &mut high;
             let __b: *const _ = &mut low;
             if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
-                __b
+                __b.bind_lvalue_const()
             } else {
-                __a
+                __a.bind_lvalue_const()
             }
         })
         .as_ptr() as *const *mut i32))

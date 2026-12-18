@@ -16,17 +16,17 @@ fn main_0() -> i32 {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     {
-        ({ (*p.borrow()).as_pointer() })
+        ({ (*p.borrow()).as_pointer().bind_lvalue() })
             .as_pointer()
             .with_mut(|__v| *__v = *__v + 5)
     };
     {
-        ({ (*p.borrow()).as_pointer() })
+        ({ (*p.borrow()).as_pointer().bind_lvalue() })
             .as_pointer()
             .with_mut(|__v| *__v = *__v - 3)
     };
     {
-        ({ (*p.borrow()).as_pointer() })
+        ({ (*p.borrow()).as_pointer().bind_lvalue() })
             .as_pointer()
             .with_mut(|__v| *__v = *__v * 2)
     };
@@ -34,8 +34,12 @@ fn main_0() -> i32 {
     let _dtor_q = std::mem::DropGuard::new(q.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    let mut sum: i32 = ((({ (*p.borrow()).as_pointer() }).as_pointer().read())
-        + (({ (*q.borrow()).as_pointer() }).as_pointer().read()));
+    let mut sum: i32 = ((({ (*p.borrow()).as_pointer().bind_lvalue() })
+        .as_pointer()
+        .read())
+        + (({ (*q.borrow()).as_pointer().bind_lvalue() })
+            .as_pointer()
+            .read()));
     assert!((sum == 25));
     return 0;
 }

@@ -322,6 +322,7 @@ fn main_0() -> i32 {
                         ({
                             (*m1.borrow_mut())
                                 .subscript_move(__tmp_1, || <Tracked>::default_constructed())
+                                .bind_lvalue()
                         })
                     }
                 })
@@ -340,6 +341,7 @@ fn main_0() -> i32 {
                         ({
                             (*m1.borrow_mut())
                                 .subscript_move(__tmp_4, || <Tracked>::default_constructed())
+                                .bind_lvalue()
                         })
                     }
                 })
@@ -362,6 +364,7 @@ fn main_0() -> i32 {
                         ({
                             (*m2.borrow_mut())
                                 .subscript_move(__tmp_7, || <Tracked>::default_constructed())
+                                .bind_lvalue()
                         })
                     }
                 })
@@ -374,7 +377,9 @@ fn main_0() -> i32 {
         ((match ((Rc::new(RefCell::new(1))).as_pointer(),) {
             (__tmp_9,) => {
                 ({
-                    (*m1.borrow_mut()).subscript_move(__tmp_9, || <Tracked>::default_constructed())
+                    (*m1.borrow_mut())
+                        .subscript_move(__tmp_9, || <Tracked>::default_constructed())
+                        .bind_lvalue()
                 })
             }
         })
@@ -383,7 +388,9 @@ fn main_0() -> i32 {
         ((match ((Rc::new(RefCell::new(2))).as_pointer(),) {
             (__tmp_10,) => {
                 ({
-                    (*m1.borrow_mut()).subscript_move(__tmp_10, || <Tracked>::default_constructed())
+                    (*m1.borrow_mut())
+                        .subscript_move(__tmp_10, || <Tracked>::default_constructed())
+                        .bind_lvalue()
                 })
             }
         })
@@ -394,7 +401,9 @@ fn main_0() -> i32 {
         ((match ((Rc::new(RefCell::new(1))).as_pointer(),) {
             (__tmp_11,) => {
                 ({
-                    (*m1.borrow_mut()).subscript_move(__tmp_11, || <Tracked>::default_constructed())
+                    (*m1.borrow_mut())
+                        .subscript_move(__tmp_11, || <Tracked>::default_constructed())
+                        .bind_lvalue()
                 })
             }
         })
@@ -406,6 +415,7 @@ fn main_0() -> i32 {
                     ({
                         (*m1.borrow_mut())
                             .subscript_move(__tmp_12, || <Tracked>::default_constructed())
+                            .bind_lvalue()
                     })
                 }
             })
@@ -425,6 +435,7 @@ fn main_0() -> i32 {
                     ({
                         (*m1.borrow_mut())
                             .subscript_move(__tmp_13, || <Tracked>::default_constructed())
+                            .bind_lvalue()
                     })
                 }
             })
@@ -439,6 +450,7 @@ fn main_0() -> i32 {
                     ({
                         (*m2.borrow_mut())
                             .subscript_move(__tmp_14, || <Tracked>::default_constructed())
+                            .bind_lvalue()
                     })
                 }
             })
@@ -450,6 +462,7 @@ fn main_0() -> i32 {
                     ({
                         (*m2.borrow_mut())
                             .subscript_move(__tmp_15, || <Tracked>::default_constructed())
+                            .bind_lvalue()
                     })
                 }
             })
@@ -493,6 +506,7 @@ fn main_0() -> i32 {
             (vec_.as_pointer()).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(__init.as_pointer()),),
         )
+        .bind_lvalue()
     };
     {
         let __init: Value<Tracked> = Rc::new(RefCell::new({
@@ -505,19 +519,22 @@ fn main_0() -> i32 {
             (vec_.as_pointer()).bind_lvalue(),
             (RvalueRef::<Tracked>::bind(__init.as_pointer()),),
         )
+        .bind_lvalue()
     };
     Swappable::swap(
-        ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize)).as_pointer())
-            .bind_lvalue(),
-        ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize)).as_pointer())
-            .bind_lvalue(),
+        ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+            .as_pointer())
+        .bind_lvalue(),
+        ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
+            .as_pointer())
+        .bind_lvalue(),
     );
     assert!(
-        ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize))
+        ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.v)
             == 5)
-            && ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize))
+            && ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
                 .as_pointer()
                 .with(|__s| __s.v)
                 == 4)
@@ -599,10 +616,12 @@ fn main_0() -> i32 {
         }));
         object!(@guard __init);
         CxxVector::emplace_back(
-            ((CxxVector::element((grid.as_pointer()).bind_lvalue(), 0_usize)).as_pointer())
-                .bind_lvalue(),
+            ((CxxVector::element((grid.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+                .as_pointer())
+            .bind_lvalue(),
             (RvalueRef::<Tracked>::bind(__init.as_pointer()),),
         )
+        .bind_lvalue()
     };
     {
         let __init: Value<Tracked> = Rc::new(RefCell::new({
@@ -612,10 +631,12 @@ fn main_0() -> i32 {
         }));
         object!(@guard __init);
         CxxVector::emplace_back(
-            ((CxxVector::element((grid.as_pointer()).bind_lvalue(), 0_usize)).as_pointer())
-                .bind_lvalue(),
+            ((CxxVector::element((grid.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+                .as_pointer())
+            .bind_lvalue(),
             (RvalueRef::<Tracked>::bind(__init.as_pointer()),),
         )
+        .bind_lvalue()
     };
     {
         let __init: Value<Tracked> = Rc::new(RefCell::new({
@@ -625,61 +646,76 @@ fn main_0() -> i32 {
         }));
         object!(@guard __init);
         CxxVector::emplace_back(
-            ((CxxVector::element((grid.as_pointer()).bind_lvalue(), 1_usize)).as_pointer())
-                .bind_lvalue(),
+            ((CxxVector::element((grid.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
+                .as_pointer())
+            .bind_lvalue(),
             (RvalueRef::<Tracked>::bind(__init.as_pointer()),),
         )
+        .bind_lvalue()
     };
     Swappable::swap(
         ((CxxVector::element(
-            ((CxxVector::element((grid.as_pointer()).bind_lvalue(), 0_usize)).as_pointer())
-                .bind_lvalue(),
+            ((CxxVector::element((grid.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+                .as_pointer())
+            .bind_lvalue(),
             1_usize,
-        ))
+        )
+        .bind_lvalue())
         .as_pointer())
         .bind_lvalue(),
         ((CxxVector::element(
-            ((CxxVector::element((grid.as_pointer()).bind_lvalue(), 1_usize)).as_pointer())
-                .bind_lvalue(),
+            ((CxxVector::element((grid.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
+                .as_pointer())
+            .bind_lvalue(),
             0_usize,
-        ))
+        )
+        .bind_lvalue())
         .as_pointer())
         .bind_lvalue(),
     );
     assert!(
         ((CxxVector::element(
-            ((CxxVector::element((grid.as_pointer()).bind_lvalue(), 0_usize)).as_pointer())
-                .bind_lvalue(),
+            ((CxxVector::element((grid.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+                .as_pointer())
+            .bind_lvalue(),
             1_usize
-        ))
+        )
+        .bind_lvalue())
         .as_pointer()
         .with(|__s| __s.v)
             == 3)
             && ((CxxVector::element(
-                ((CxxVector::element((grid.as_pointer()).bind_lvalue(), 1_usize)).as_pointer())
-                    .bind_lvalue(),
+                ((CxxVector::element((grid.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
+                    .as_pointer())
+                .bind_lvalue(),
                 0_usize
-            ))
+            )
+            .bind_lvalue())
             .as_pointer()
             .with(|__s| __s.v)
                 == 2)
     );
     Swappable::swap(
-        ((CxxVector::element((grid.as_pointer()).bind_lvalue(), 0_usize)).as_pointer())
-            .bind_lvalue(),
-        ((CxxVector::element((grid.as_pointer()).bind_lvalue(), 1_usize)).as_pointer())
-            .bind_lvalue(),
+        ((CxxVector::element((grid.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+            .as_pointer())
+        .bind_lvalue(),
+        ((CxxVector::element((grid.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
+            .as_pointer())
+        .bind_lvalue(),
     );
     assert!(
         (CxxVector::size(
-            ((CxxVector::element((grid.as_pointer()).bind_lvalue(), 0_usize)).as_pointer())
-                .bind_lvalue_const()
+            ((CxxVector::element((grid.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+                .as_pointer())
+            .bind_lvalue_const()
         ) == 1_usize)
             && ((CxxVector::element(
-                ((CxxVector::element((grid.as_pointer()).bind_lvalue(), 0_usize)).as_pointer())
-                    .bind_lvalue(),
+                ((CxxVector::element((grid.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+                    .as_pointer())
+                .bind_lvalue(),
                 0_usize
-            ))
+            )
+            .bind_lvalue())
             .as_pointer()
             .with(|__s| __s.v)
                 == 2)
@@ -704,6 +740,7 @@ fn main_0() -> i32 {
                         ({
                             (*maps.borrow_mut())[(0) as usize]
                                 .subscript_move(__tmp_17, || <Tracked>::default_constructed())
+                                .bind_lvalue()
                         })
                     }
                 })
@@ -722,6 +759,7 @@ fn main_0() -> i32 {
                         ({
                             (*maps.borrow_mut())[(1) as usize]
                                 .subscript_move(__tmp_20, || <Tracked>::default_constructed())
+                                .bind_lvalue()
                         })
                     }
                 })
@@ -740,6 +778,7 @@ fn main_0() -> i32 {
                     ({
                         (*maps.borrow_mut())[(0) as usize]
                             .subscript_move(__tmp_22, || <Tracked>::default_constructed())
+                            .bind_lvalue()
                     })
                 }
             })
@@ -754,6 +793,7 @@ fn main_0() -> i32 {
                     ({
                         (*maps.borrow_mut())[(1) as usize]
                             .subscript_move(__tmp_23, || <Tracked>::default_constructed())
+                            .bind_lvalue()
                     })
                 }
             })
@@ -867,11 +907,11 @@ fn main_0() -> i32 {
         (o2.as_pointer()).bind_lvalue(),
     );
     assert!(
-        ((({ (*o1.borrow()).p.clone() }.as_pointer())
+        ((({ (*o1.borrow()).p.clone() }.as_pointer().bind_lvalue())
             .as_pointer()
             .read())
             == 2)
-            && ((({ (*o2.borrow()).p.clone() }.as_pointer())
+            && ((({ (*o2.borrow()).p.clone() }.as_pointer().bind_lvalue())
                 .as_pointer()
                 .read())
                 == 1)

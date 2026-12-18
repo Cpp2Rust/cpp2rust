@@ -21,12 +21,14 @@ unsafe fn main_0() -> i32 {
     (*((g
         .as_deref()
         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-        .add(0_usize))
+        .add(0_usize)
+        .bind_lvalue())
     .as_ptr() as *mut i32)) = 11;
     (*((g
         .as_deref()
         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-        .add(1_usize))
+        .add(1_usize)
+        .bind_lvalue())
     .as_ptr() as *mut i32)) = 12;
     let mut g_ptr: *mut i32 = g
         .as_deref_mut()
@@ -37,12 +39,14 @@ unsafe fn main_0() -> i32 {
         (((*((g
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-            .add(0_usize))
+            .add(0_usize)
+            .bind_lvalue())
         .as_ptr() as *mut i32))
             + (*((g
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                .add(1_usize))
+                .add(1_usize)
+                .bind_lvalue())
             .as_ptr() as *mut i32)))
             == (27))
     );

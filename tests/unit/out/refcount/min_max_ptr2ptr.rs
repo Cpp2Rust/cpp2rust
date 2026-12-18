@@ -21,9 +21,9 @@ fn main_0() -> i32 {
         (ppa.read()).clone().bind_lvalue_const(),
         (ppb.read()).clone().bind_lvalue_const(),
     ) {
-        (ppb.read())
+        (ppb.read()).bind_lvalue_const()
     } else {
-        (ppa.read())
+        (ppa.read()).bind_lvalue_const()
     })
     .as_pointer()
     .read());
@@ -31,9 +31,9 @@ fn main_0() -> i32 {
         (ppb.read()).clone().bind_lvalue_const(),
         (ppa.read()).clone().bind_lvalue_const(),
     ) {
-        (ppb.read())
+        (ppb.read()).bind_lvalue_const()
     } else {
-        (ppa.read())
+        (ppa.read()).bind_lvalue_const()
     })
     .as_pointer()
     .read());
@@ -48,9 +48,9 @@ fn main_0() -> i32 {
                     high.as_pointer().clone().bind_lvalue_const(),
                     low.as_pointer().clone().bind_lvalue_const(),
                 ) {
-                    high.as_pointer()
+                    high.as_pointer().bind_lvalue_const()
                 } else {
-                    low.as_pointer()
+                    low.as_pointer().bind_lvalue_const()
                 })
                 .as_pointer()
                 .read())
@@ -64,9 +64,9 @@ fn main_0() -> i32 {
                     low.as_pointer().clone().bind_lvalue_const(),
                     high.as_pointer().clone().bind_lvalue_const(),
                 ) {
-                    low.as_pointer()
+                    low.as_pointer().bind_lvalue_const()
                 } else {
-                    high.as_pointer()
+                    high.as_pointer().bind_lvalue_const()
                 })
                 .as_pointer()
                 .read())
@@ -80,9 +80,9 @@ fn main_0() -> i32 {
                     low.as_pointer().clone().bind_lvalue_const(),
                     high.as_pointer().clone().bind_lvalue_const(),
                 ) {
-                    high.as_pointer()
+                    high.as_pointer().bind_lvalue_const()
                 } else {
-                    low.as_pointer()
+                    low.as_pointer().bind_lvalue_const()
                 })
                 .as_pointer()
                 .read())
@@ -96,9 +96,9 @@ fn main_0() -> i32 {
                     high.as_pointer().clone().bind_lvalue_const(),
                     low.as_pointer().clone().bind_lvalue_const(),
                 ) {
-                    low.as_pointer()
+                    low.as_pointer().bind_lvalue_const()
                 } else {
-                    high.as_pointer()
+                    high.as_pointer().bind_lvalue_const()
                 })
                 .as_pointer()
                 .read())

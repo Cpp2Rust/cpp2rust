@@ -36,6 +36,8 @@ pub fn sink_0(it: ParameterObject<BidirectionalIterator<(Value<i32>, Value<i32>)
                 .upgrade()
                 .deref())
             .1
+            .as_pointer()
+            .bind_lvalue_const()
         })
         .as_pointer()
         .read())
@@ -55,7 +57,13 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (match (temporary!(__tmp_2 = Rc::new(RefCell::new(0))),) {
-            (__tmp_1,) => ({ (*m.borrow_mut()).subscript_move(__tmp_1, || 0_i32) }),
+            (__tmp_1,) => {
+                ({
+                    (*m.borrow_mut())
+                        .subscript_move(__tmp_1, || 0_i32)
+                        .bind_lvalue()
+                })
+            }
         })
         .as_pointer()
         .write(1)
@@ -162,10 +170,9 @@ fn main_0() -> i32 {
         )
     });
     assert!(
-        (((Indirection::indirection((const_middle.as_pointer()).bind_lvalue_const())
-            .as_pointer())
-        .as_pointer()
-        .read())
+        (((Indirection::indirection((const_middle.as_pointer()).bind_lvalue_const()))
+            .as_pointer()
+            .read())
             == 8_u32)
     );
     assert!(Cpp17EqualityComparable::is_equal(

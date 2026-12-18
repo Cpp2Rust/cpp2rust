@@ -44,13 +44,13 @@ unsafe fn main_0() -> i32 {
     CxxVector::push_back((&mut o.runs).bind_lvalue(), (&mut info).bind_lvalue_const());
     assert!(((CxxVector::size((&mut o.runs).bind_lvalue_const())) == (1_usize)));
     assert!(
-        (((*((&mut *CxxVector::element((&mut o.runs).bind_lvalue(), 0_usize)).as_ptr()
+        (((*((CxxVector::element((&mut o.runs).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
             as *mut Outer_RunInfo))
             .block_idx)
             == (1))
     );
     assert!(
-        (((*((&mut *CxxVector::element((&mut o.runs).bind_lvalue(), 0_usize)).as_ptr()
+        (((*((CxxVector::element((&mut o.runs).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
             as *mut Outer_RunInfo))
             .num_extra_zero_runs)
             == (2))

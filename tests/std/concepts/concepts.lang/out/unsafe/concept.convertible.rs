@@ -133,8 +133,15 @@ pub unsafe fn test_1() {
         }
     });
     assert!(
-        (((*((converted.0).as_ptr() as *mut p1_convertible_to_Meters)).value) == (3))
-            && ((*((converted.1).as_ptr() as *mut i32)) == (2))
+        (((*(((&raw const (*(&mut converted as *const (p1_convertible_to_Meters, i32))).0)
+            .bind_lvalue_const())
+        .as_ptr() as *mut p1_convertible_to_Meters))
+            .value)
+            == (3))
+            && ((*(((&raw const (*(&mut converted as *const (p1_convertible_to_Meters, i32))).1)
+                .bind_lvalue_const())
+            .as_ptr() as *mut i32))
+                == (2))
     );
 }
 pub unsafe fn test_2() {
@@ -154,8 +161,12 @@ pub unsafe fn test_2() {
         };
     });
     assert!(
-        ((*((converted.0).as_ptr() as *mut i64)) == (1_i64))
-            && ((*((converted.1).as_ptr() as *mut i32)) == (2))
+        ((*(((&raw const (*(&mut converted as *const (i64, i32))).0).bind_lvalue_const()).as_ptr()
+            as *mut i64))
+            == (1_i64))
+            && ((*(((&raw const (*(&mut converted as *const (i64, i32))).1).bind_lvalue_const())
+                .as_ptr() as *mut i32))
+                == (2))
     );
     object!(flags, ((bool, f64)), |flags| {
         temporary!(__tmp_3: (i32, i32) = ZeroInitialization::zero_init());
@@ -177,7 +188,11 @@ pub unsafe fn test_2() {
         }
     });
     assert!(
-        (*((flags.0).as_ptr() as *mut bool)) && ((*((flags.1).as_ptr() as *mut f64)) == (4_f64))
+        (*(((&raw const (*(&mut flags as *const (bool, f64))).0).bind_lvalue_const()).as_ptr()
+            as *mut bool))
+            && ((*(((&raw const (*(&mut flags as *const (bool, f64))).1).bind_lvalue_const())
+                .as_ptr() as *mut f64))
+                == (4_f64))
     );
 }
 pub fn main() {

@@ -87,7 +87,7 @@ pub fn size_t_in_rules_3() {
         for __i in 0..3 {
             assign!(*ar2.as_pointer().decay().offset(__i) = *ar.decay().offset(__i));
         }
-        ar2.as_pointer()
+        ar2.as_pointer().bind_lvalue()
     };
     object!(ar3, (Box<[u64]>), |ar3| {
         (ar3.clone()).write((0..3).map(|_| ZeroInitialization::zero_init()).collect());
@@ -100,9 +100,14 @@ pub fn size_t_in_rules_3() {
         for __i in 0..3 {
             assign!(*ar3.as_pointer().decay().offset(__i) = RvalueRef(*ar.decay().offset(__i)));
         }
-        ar3.as_pointer()
+        ar3.as_pointer().bind_lvalue()
     };
-    assert!(((({ &mut (*ar3.borrow_mut())[1] }).as_pointer().read()) == 2_u64));
+    assert!(
+        (((ar3.as_pointer().decay().offset(1).bind_lvalue())
+            .as_pointer()
+            .read())
+            == 2_u64)
+    );
     object!(mx, (u64), |mx| (mx.clone()).write(NumericLimits::max()));
     object!(mn, (u64), |mn| (mn.clone()).write(NumericLimits::min()));
     assert!(({ ((*mx.borrow()) > (*mn.borrow())) }));
@@ -113,14 +118,26 @@ pub fn size_t_in_rules_3() {
     {
         temporary!(__tmp_4: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (match (temporary!(__tmp_4 = Rc::new(RefCell::new(1_u64))),) {
-            (__tmp_3,) => ({ (*m.borrow_mut()).subscript_move(__tmp_3, || 0_u64) }),
+            (__tmp_3,) => {
+                ({
+                    (*m.borrow_mut())
+                        .subscript_move(__tmp_3, || 0_u64)
+                        .bind_lvalue()
+                })
+            }
         })
         .as_pointer()
         .write(2_u64)
     };
     let key: Value<usize> = Rc::new(RefCell::new(3_usize));
     (match ((key.as_pointer()).reinterpret_cast::<u64>(),) {
-        (__tmp_5,) => ({ (*m.borrow_mut()).subscript_move(__tmp_5, || 0_u64) }),
+        (__tmp_5,) => {
+            ({
+                (*m.borrow_mut())
+                    .subscript_move(__tmp_5, || 0_u64)
+                    .bind_lvalue()
+            })
+        }
     })
     .as_pointer()
     .write(4_u64);
@@ -165,9 +182,11 @@ pub fn size_t_in_rules_3() {
             .as_pointer()
             .upgrade()
             .deref())
-            .0)
-                .as_pointer()
-                .read())
+            .0
+            .as_pointer()
+            .bind_lvalue_const())
+            .as_pointer()
+            .read())
                 == 1_u64)
         )
     };
@@ -184,7 +203,7 @@ pub fn size_t_in_rules_3() {
         Rc::new(RefCell::new((2 as u64))),
     )));
     assert!(
-        ((({ (*p.borrow()).get_value::<0>().as_pointer() })
+        ((({ (*p.borrow()).get_value::<0>().as_pointer().bind_lvalue() })
             .as_pointer()
             .read())
             == 1_u64)
@@ -241,25 +260,22 @@ pub fn size_t_in_rules_3() {
         };
     });
     ({
-        p.with_mut(|__b0| {
+        {
+            let (__first, __second) = p
+                .as_pointer()
+                .with(|__p| (__p.0.as_pointer(), __p.1.as_pointer()));
             {
-                let (__lhs, __arg0) = (
-                    (*__b0).0.as_pointer(),
-                    (*pi.borrow()).0.as_pointer().bind_lvalue_const(),
-                );
+                let (__lhs, __arg0) = (__first, (*pi.borrow()).0.as_pointer().bind_lvalue_const());
                 let __arg0 = __arg0.as_pointer();
                 __lhs.write(((__arg0.read()) as u64));
             };
             {
-                let (__lhs, __arg0) = (
-                    (*__b0).1.as_pointer(),
-                    (*pi.borrow()).1.as_pointer().bind_lvalue_const(),
-                );
+                let (__lhs, __arg0) = (__second, (*pi.borrow()).1.as_pointer().bind_lvalue_const());
                 let __arg0 = __arg0.as_pointer();
                 __lhs.write(((__arg0.read()) as u64));
             };
-            (*__b0)
-        })
+            p.as_pointer().bind_lvalue()
+        }
     });
     {
         temporary!(__tmp_13: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -272,10 +288,13 @@ pub fn size_t_in_rules_3() {
         {
             (__tmp_12,) => {
                 ({
-                    p.with_mut(|__b0| {
+                    {
+                        let (__first, __second) = p
+                            .as_pointer()
+                            .with(|__p| (__p.0.as_pointer(), __p.1.as_pointer()));
                         {
                             let (__lhs, __arg0) = (
-                                (*__b0).0.as_pointer(),
+                                __first,
                                 (*__tmp_12.upgrade().deref()).0.as_pointer().bind_rvalue(),
                             );
                             let __arg0 = __arg0.as_pointer();
@@ -283,22 +302,31 @@ pub fn size_t_in_rules_3() {
                         };
                         {
                             let (__lhs, __arg0) = (
-                                (*__b0).1.as_pointer(),
+                                __second,
                                 (*__tmp_12.upgrade().deref()).1.as_pointer().bind_rvalue(),
                             );
                             let __arg0 = __arg0.as_pointer();
                             __lhs.write(((__arg0.read()) as u64));
                         };
-                        (*__b0)
-                    })
+                        p.as_pointer().bind_lvalue()
+                    }
                 })
             }
         }
     };
     assert!(
-        (((({ (*p.borrow()).0 }).as_pointer().read()) == 7_u64)
-            && ((({ (*p2.borrow()).1 }).as_pointer().read()) == 4_u64))
-            && ((({ (*p3.borrow()).0 }).as_pointer().read()) == 5_u64)
+        (((({ (*p.borrow()).0.as_pointer().bind_lvalue_const() })
+            .as_pointer()
+            .read())
+            == 7_u64)
+            && ((({ (*p2.borrow()).1.as_pointer().bind_lvalue_const() })
+                .as_pointer()
+                .read())
+                == 4_u64))
+            && ((({ (*p3.borrow()).0.as_pointer().bind_lvalue_const() })
+                .as_pointer()
+                .read())
+                == 5_u64)
     );
     let ua: Value<Option<Value<Box<[u64]>>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
         (0..3_usize).map(|_| 0_u64).collect::<Box<[_]>>(),
@@ -306,11 +334,11 @@ pub fn size_t_in_rules_3() {
     let _dtor_ua = std::mem::DropGuard::new(ua.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    ({ (*ua.borrow()).decay().offset(1_usize) })
+    ({ (*ua.borrow()).decay().offset(1_usize).bind_lvalue() })
         .as_pointer()
         .write(4_u64);
     assert!(
-        ((({ (*ua.borrow()).decay().offset(1_usize) })
+        ((({ (*ua.borrow()).decay().offset(1_usize).bind_lvalue() })
             .as_pointer()
             .read())
             == 4_u64)
@@ -324,7 +352,10 @@ pub fn size_t_in_rules_3() {
     let mut up: Ptr<usize> = ({ (*u.borrow()).as_pointer() }).reinterpret_cast::<usize>();
     assert!(
         ((up.read()) == 3_usize)
-            && ((({ (*u.borrow()).as_pointer() }).as_pointer().read()) == 3_u64)
+            && ((({ (*u.borrow()).as_pointer().bind_lvalue() })
+                .as_pointer()
+                .read())
+                == 3_u64)
     );
     object!(v, (CxxVector<u64>), |v| Constructor::constructor(
         (v.clone()),
@@ -378,7 +409,7 @@ pub fn size_t_in_rules_3() {
     });
     assert!(
         (CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 4_usize)
-            && (((CxxVector::element((v2.as_pointer()).bind_lvalue(), 1_usize))
+            && (((CxxVector::element((v2.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
                 .as_pointer()
                 .read())
                 == 2_u64)
@@ -396,6 +427,7 @@ pub fn size_t_in_rules_3() {
                 (v.as_pointer()).bind_lvalue(),
                 (RvalueRef::<u64>::bind(__init.as_pointer()),),
             )
+            .bind_lvalue()
         }
     });
     {
@@ -434,22 +466,26 @@ pub fn size_t_in_rules_3() {
         })
     };
     Swappable::swap(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize)).as_pointer()).bind_lvalue(),
+        ((CxxVector::element((v.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue()).as_pointer())
+            .bind_lvalue(),
         ((k.as_pointer()).reinterpret_cast::<u64>()).bind_lvalue(),
     );
     let mut big: usize = {
         temporary!(__tmp_22: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (({
             temporary!(__tmp_22 = Rc::new(RefCell::new(((*k.borrow()) as u64))));
-            ((match ((CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize)).as_pointer(),) {
+            ((match (
+                (CxxVector::element((v.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
+                    .as_pointer(),
+            ) {
                 (__tmp_21,) => {
                     if LessThanComparable::is_less(
                         (__tmp_21).clone().clone().bind_lvalue_const(),
                         __tmp_22.as_pointer().clone().bind_lvalue_const(),
                     ) {
-                        __tmp_22.as_pointer()
+                        __tmp_22.as_pointer().bind_lvalue_const()
                     } else {
-                        (__tmp_21).clone()
+                        (__tmp_21).clone().bind_lvalue_const()
                     }
                 }
             })
@@ -457,11 +493,11 @@ pub fn size_t_in_rules_3() {
             .read())
         }) as usize)
     };
-    let elem: Ptr<usize> = ((CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize))
-        .as_pointer())
-    .reinterpret_cast::<usize>();
+    let elem: Ptr<usize> =
+        ((CxxVector::element((v.as_pointer()).bind_lvalue(), 2_usize).bind_lvalue()).as_pointer())
+            .reinterpret_cast::<usize>();
     elem.write({ (*k.borrow()) });
-    let __rhs = (((CxxVector::back((v.as_pointer()).bind_lvalue()))
+    let __rhs = (((CxxVector::back((v.as_pointer()).bind_lvalue()).bind_lvalue())
         .as_pointer()
         .read()) as usize);
     (*k.borrow_mut()) = __rhs;
@@ -503,25 +539,31 @@ pub fn size_t_in_rules_3() {
             .as_pointer()
             .upgrade()
             .deref())
-            .1)
-                .as_pointer()
-                .read()) as usize)
+            .1
+            .as_pointer()
+            .bind_lvalue_const())
+            .as_pointer()
+            .read()) as usize)
                 == (*k.borrow()))
         )
     };
     ({
-        (*m2.borrow_mut()).subscript(
-            (Rc::new(RefCell::new(((*k.borrow()) as u64)))).as_pointer(),
-            || 0_u64,
-        )
+        (*m2.borrow_mut())
+            .subscript(
+                (Rc::new(RefCell::new(((*k.borrow()) as u64)))).as_pointer(),
+                || 0_u64,
+            )
+            .bind_lvalue()
     })
     .as_pointer()
     .write((big as u64));
     let mv: Ptr<usize> = (({
-        (*m2.borrow_mut()).subscript(
-            (Rc::new(RefCell::new(((*k.borrow()) as u64)))).as_pointer(),
-            || 0_u64,
-        )
+        (*m2.borrow_mut())
+            .subscript(
+                (Rc::new(RefCell::new(((*k.borrow()) as u64)))).as_pointer(),
+                || 0_u64,
+            )
+            .bind_lvalue()
     })
     .as_pointer())
     .reinterpret_cast::<usize>();
@@ -534,13 +576,13 @@ pub fn size_t_in_rules_3() {
         Rc::new(RefCell::new(({ ((*k.borrow()) as u64) }))),
         Rc::new(RefCell::new(({ ((*k.borrow()) as u64) }))),
     )));
-    ({ (*pk.borrow()).0 })
+    ({ (*pk.borrow()).0.as_pointer().bind_lvalue_const() })
         .as_pointer()
         .write(((*k.borrow()) as u64));
-    ({ (*u.borrow()).as_pointer() })
+    ({ (*u.borrow()).as_pointer().bind_lvalue() })
         .as_pointer()
         .write({ ((*k.borrow()) as u64) });
-    ({ (*ua.borrow()).decay().offset(0_usize) })
+    ({ (*ua.borrow()).decay().offset(0_usize).bind_lvalue() })
         .as_pointer()
         .write({ ((*k.borrow()) as u64) });
     object!(v3, (CxxVector<u64>), |v3| Constructor::constructor(
@@ -640,7 +682,10 @@ pub fn size_t_in_rules_3() {
         ({
             ((CxxVector::size((v3.as_pointer()).bind_lvalue_const()) == 5_usize)
                 && (big >= (*k.borrow())))
-                && (((({ (*pk.borrow()).1 }).as_pointer().read()) as usize) == (*k.borrow()))
+                && (((({ (*pk.borrow()).1.as_pointer().bind_lvalue_const() })
+                    .as_pointer()
+                    .read()) as usize)
+                    == (*k.borrow()))
         })
     );
     object!(ci, (RandomAccessIterator<u64>), |ci| {
@@ -655,7 +700,7 @@ pub fn size_t_in_rules_3() {
         )
     });
     assert!(
-        (((Indirection::indirection((ci.as_pointer()).bind_lvalue_const()).as_pointer())
+        (((Indirection::indirection((ci.as_pointer()).bind_lvalue_const()))
             .as_pointer()
             .read())
             == 9_u64)
@@ -719,9 +764,9 @@ fn main_0() -> i32 {
                         (__tmp_34).clone().clone().bind_lvalue_const(),
                         __tmp_36.as_pointer().clone().bind_lvalue_const(),
                     ) {
-                        (__tmp_34).clone()
+                        (__tmp_34).clone().bind_lvalue_const()
                     } else {
-                        __tmp_36.as_pointer()
+                        __tmp_36.as_pointer().bind_lvalue_const()
                     }
                 }
             })
@@ -742,9 +787,9 @@ fn main_0() -> i32 {
                     (__tmp_37).clone().clone().bind_lvalue_const(),
                     ul.as_pointer().clone().bind_lvalue_const(),
                 ) {
-                    ul.as_pointer()
+                    ul.as_pointer().bind_lvalue_const()
                 } else {
-                    (__tmp_37).clone()
+                    (__tmp_37).clone().bind_lvalue_const()
                 }
             }
         })
@@ -767,9 +812,9 @@ fn main_0() -> i32 {
                         (__tmp_39).clone().clone().bind_lvalue_const(),
                         __tmp_41.as_pointer().clone().bind_lvalue_const(),
                     ) {
-                        (__tmp_39).clone()
+                        (__tmp_39).clone().bind_lvalue_const()
                     } else {
-                        __tmp_41.as_pointer()
+                        __tmp_41.as_pointer().bind_lvalue_const()
                     }
                 }
             })
@@ -833,9 +878,9 @@ fn main_0() -> i32 {
                 __tmp_42.as_pointer().clone().bind_lvalue_const(),
                 __tmp_43.as_pointer().clone().bind_lvalue_const(),
             ) {
-                __tmp_42.as_pointer()
+                __tmp_42.as_pointer().bind_lvalue_const()
             } else {
-                __tmp_43.as_pointer()
+                __tmp_43.as_pointer().bind_lvalue_const()
             })
             .as_pointer()
             .read())
@@ -851,9 +896,9 @@ fn main_0() -> i32 {
                 __tmp_44.as_pointer().clone().bind_lvalue_const(),
                 __tmp_45.as_pointer().clone().bind_lvalue_const(),
             ) {
-                __tmp_45.as_pointer()
+                __tmp_45.as_pointer().bind_lvalue_const()
             } else {
-                __tmp_44.as_pointer()
+                __tmp_44.as_pointer().bind_lvalue_const()
             })
             .as_pointer()
             .read())
@@ -889,9 +934,9 @@ fn main_0() -> i32 {
                             __tmp_48.as_pointer().clone().bind_lvalue_const(),
                             (__tmp_46).clone().clone().bind_lvalue_const(),
                         ) {
-                            __tmp_48.as_pointer()
+                            __tmp_48.as_pointer().bind_lvalue_const()
                         } else {
-                            (__tmp_46).clone()
+                            (__tmp_46).clone().bind_lvalue_const()
                         }
                     }
                 })
@@ -909,9 +954,9 @@ fn main_0() -> i32 {
                             (__tmp_49).clone().clone().bind_lvalue_const(),
                             __tmp_51.as_pointer().clone().bind_lvalue_const(),
                         ) {
-                            (__tmp_49).clone()
+                            (__tmp_49).clone().bind_lvalue_const()
                         } else {
-                            __tmp_51.as_pointer()
+                            __tmp_51.as_pointer().bind_lvalue_const()
                         }
                     }
                 })
@@ -927,7 +972,12 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new((sz as u64))),
         Rc::new(RefCell::new(1)),
     )));
-    assert!(((({ (*pr.borrow()).0 }).as_pointer().read()) == 21_u64));
+    assert!(
+        ((({ (*pr.borrow()).0.as_pointer().bind_lvalue_const() })
+            .as_pointer()
+            .read())
+            == 21_u64)
+    );
     let sizes: Value<Box<[usize]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         1_usize, 2_usize, 3_usize, 4_usize,
     ])));

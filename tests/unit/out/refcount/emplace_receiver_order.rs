@@ -14,9 +14,11 @@ pub fn select_rows_0(
         __v.prefix_inc();
     });
     (CxxVector::element(
-        ((CxxVector::element(((rows).clone()).bind_lvalue(), 0_usize)).as_pointer()).bind_lvalue(),
+        ((CxxVector::element(((rows).clone()).bind_lvalue(), 0_usize).bind_lvalue()).as_pointer())
+            .bind_lvalue(),
         2_usize,
-    ))
+    )
+    .bind_lvalue())
     .as_pointer()
     .write(9);
     return rows;
@@ -80,7 +82,8 @@ fn main_0() -> i32 {
                                                 ((CxxVector::element(
                                                     (rows.as_pointer()).bind_lvalue(),
                                                     0_usize
-                                                ))
+                                                )
+                                                .bind_lvalue())
                                                 .as_pointer())
                                                 .bind_lvalue()
                                             )))
@@ -92,7 +95,8 @@ fn main_0() -> i32 {
                                                     ((CxxVector::element(
                                                         (rows.as_pointer()).bind_lvalue(),
                                                         0_usize
-                                                    ))
+                                                    )
+                                                    .bind_lvalue())
                                                     .as_pointer())
                                                     .bind_lvalue()
                                                 )
@@ -140,7 +144,8 @@ fn main_0() -> i32 {
                                                 ((CxxVector::element(
                                                     (rows.as_pointer()).bind_lvalue(),
                                                     0_usize
-                                                ))
+                                                )
+                                                .bind_lvalue())
                                                 .as_pointer())
                                                 .bind_lvalue()
                                             )))
@@ -152,7 +157,8 @@ fn main_0() -> i32 {
                                                     ((CxxVector::element(
                                                         (rows.as_pointer()).bind_lvalue(),
                                                         0_usize
-                                                    ))
+                                                    )
+                                                    .bind_lvalue())
                                                     .as_pointer())
                                                     .bind_lvalue()
                                                 )
@@ -180,19 +186,23 @@ fn main_0() -> i32 {
                 printf!(
                     b"source=%d inserted=%d calls=%d\n",
                     ((CxxVector::element(
-                        ((CxxVector::element((rows.as_pointer()).bind_lvalue(), 0_usize))
-                            .as_pointer())
+                        ((CxxVector::element((rows.as_pointer()).bind_lvalue(), 0_usize)
+                            .bind_lvalue())
+                        .as_pointer())
                         .bind_lvalue(),
                         2_usize
-                    ))
+                    )
+                    .bind_lvalue())
                     .as_pointer()
                     .read()),
                     ((CxxVector::element(
-                        ((CxxVector::element((rows.as_pointer()).bind_lvalue(), 1_usize))
-                            .as_pointer())
+                        ((CxxVector::element((rows.as_pointer()).bind_lvalue(), 1_usize)
+                            .bind_lvalue())
+                        .as_pointer())
                         .bind_lvalue(),
                         2_usize
-                    ))
+                    )
+                    .bind_lvalue())
                     .as_pointer()
                     .read()),
                     (*calls.borrow())

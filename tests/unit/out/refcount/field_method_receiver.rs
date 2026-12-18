@@ -138,7 +138,7 @@ pub fn run_0(mut o: Ptr<S>) {
     );
     assert!(
         (CxxVector::size((field_ptr!(o, v)).bind_lvalue_const()) == 1_usize)
-            && (((CxxVector::element((field_ptr!(o, v)).bind_lvalue(), 0_usize))
+            && (((CxxVector::element((field_ptr!(o, v)).bind_lvalue(), 0_usize).bind_lvalue())
                 .as_pointer()
                 .read())
                 == 1)

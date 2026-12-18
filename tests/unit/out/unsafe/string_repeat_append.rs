@@ -14,7 +14,7 @@ pub unsafe fn append_to_reference_0(s: LvalueRef<Vec<libc::c_char>>) {
             (*s).len() - 1..(*s).len() - 1,
             ::std::vec::from_elem(('r' as libc::c_char), 1_usize as usize),
         );
-        (*s)
+        (&raw mut (*s)).bind_lvalue()
     };
 }
 pub fn main() {
@@ -125,7 +125,7 @@ unsafe fn main_0() -> i32 {
                                                 s.len() - 1..s.len() - 1,
                                                 ::std::vec::from_elem(character, count as usize),
                                             );
-                                            s
+                                            (&raw mut s).bind_lvalue()
                                         };
                                         assert!(((s.len() - 1) == ((length).wrapping_add(count))));
                                         let mut data: *const libc::c_char =
@@ -181,7 +181,7 @@ unsafe fn main_0() -> i32 {
             unboxed.len() - 1..unboxed.len() - 1,
             ::std::vec::from_elem(('b' as libc::c_char), 2_usize as usize),
         );
-        unboxed
+        (&raw mut unboxed).bind_lvalue()
     };
     assert!(
         unboxed == {
@@ -216,7 +216,7 @@ unsafe fn main_0() -> i32 {
             (*pointer).len() - 1..(*pointer).len() - 1,
             ::std::vec::from_elem(('\0' as libc::c_char), 0_usize as usize),
         );
-        (*pointer)
+        (&raw mut (*pointer)).bind_lvalue()
     };
     assert!(
         indirect == {
@@ -240,7 +240,7 @@ unsafe fn main_0() -> i32 {
             chained.len() - 1..chained.len() - 1,
             ::std::vec::from_elem(('x' as libc::c_char), 3_usize as usize),
         );
-        chained
+        (&raw mut chained).bind_lvalue()
     })
     .as_ptr() as *mut Vec<libc::c_char>) as *mut Vec<libc::c_char>),)
     {
@@ -249,7 +249,7 @@ unsafe fn main_0() -> i32 {
                 (*__tmp_0).len() - 1..(*__tmp_0).len() - 1,
                 ::std::vec::from_elem(('y' as libc::c_char), 2_usize as usize),
             );
-            (*__tmp_0)
+            (&raw mut (*__tmp_0)).bind_lvalue()
         }
     };
     assert!(

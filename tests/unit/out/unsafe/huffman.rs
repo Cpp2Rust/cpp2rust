@@ -70,7 +70,8 @@ impl MinHeap {
             .alloc
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut MinHeapNode)
-            .add(((*this).next as usize)))
+            .add(((*this).next as usize))
+            .bind_lvalue())
         .as_ptr() as *mut MinHeapNode)) = MinHeapNode {
             data: data,
             freq: freq,
@@ -81,7 +82,8 @@ impl MinHeap {
             .alloc
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut MinHeapNode)
-            .add(((*this).next.postfix_inc() as usize)))
+            .add(((*this).next.postfix_inc() as usize))
+            .bind_lvalue())
         .as_ptr() as *mut MinHeapNode)) as *mut MinHeapNode);
     }
     pub unsafe fn Heapify(this: LvalueRef<Self>, mut idx: i32) {
@@ -96,7 +98,8 @@ impl MinHeap {
                 .map_or(::std::ptr::null_mut(), |s| {
                     s.as_ptr() as *mut *mut MinHeapNode
                 })
-                .add((left as usize)))
+                .add((left as usize))
+                .bind_lvalue())
             .as_ptr() as *mut *mut MinHeapNode)))
                 .freq)
                 < ((*(*(((*this)
@@ -105,7 +108,8 @@ impl MinHeap {
                     .map_or(::std::ptr::null_mut(), |s| {
                         s.as_ptr() as *mut *mut MinHeapNode
                     })
-                    .add((smallest as usize)))
+                    .add((smallest as usize))
+                    .bind_lvalue())
                 .as_ptr() as *mut *mut MinHeapNode)))
                     .freq))
         {
@@ -118,7 +122,8 @@ impl MinHeap {
                 .map_or(::std::ptr::null_mut(), |s| {
                     s.as_ptr() as *mut *mut MinHeapNode
                 })
-                .add((right as usize)))
+                .add((right as usize))
+                .bind_lvalue())
             .as_ptr() as *mut *mut MinHeapNode)))
                 .freq)
                 < ((*(*(((*this)
@@ -127,7 +132,8 @@ impl MinHeap {
                     .map_or(::std::ptr::null_mut(), |s| {
                         s.as_ptr() as *mut *mut MinHeapNode
                     })
-                    .add((smallest as usize)))
+                    .add((smallest as usize))
+                    .bind_lvalue())
                 .as_ptr() as *mut *mut MinHeapNode)))
                     .freq))
         {
@@ -141,7 +147,8 @@ impl MinHeap {
                     .map_or(::std::ptr::null_mut(), |s| {
                         s.as_ptr() as *mut *mut MinHeapNode
                     })
-                    .add((smallest as usize)))
+                    .add((smallest as usize))
+                    .bind_lvalue())
                 .as_ptr()
                     as *mut *mut MinHeapNode)));
                 let _b: *mut MinHeapNode = &mut (*(*(((*this)
@@ -150,7 +157,8 @@ impl MinHeap {
                     .map_or(::std::ptr::null_mut(), |s| {
                         s.as_ptr() as *mut *mut MinHeapNode
                     })
-                    .add((idx as usize)))
+                    .add((idx as usize))
+                    .bind_lvalue())
                 .as_ptr()
                     as *mut *mut MinHeapNode)));
                 Swap_0(LvalueRef::bind(_a), LvalueRef::bind(_b))
@@ -166,7 +174,8 @@ impl MinHeap {
             .map_or(::std::ptr::null_mut(), |s| {
                 s.as_ptr() as *mut *mut MinHeapNode
             })
-            .add(0_usize))
+            .add(0_usize)
+            .bind_lvalue())
         .as_ptr() as *mut *mut MinHeapNode));
         (*this).size.prefix_dec();
         (*(((*this)
@@ -175,14 +184,16 @@ impl MinHeap {
             .map_or(::std::ptr::null_mut(), |s| {
                 s.as_ptr() as *mut *mut MinHeapNode
             })
-            .add(0_usize))
+            .add(0_usize)
+            .bind_lvalue())
         .as_ptr() as *mut *mut MinHeapNode)) = (*(((*this)
             .arr
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| {
                 s.as_ptr() as *mut *mut MinHeapNode
             })
-            .add(((*this).size as usize)))
+            .add(((*this).size as usize))
+            .bind_lvalue())
         .as_ptr() as *mut *mut MinHeapNode));
         MinHeap::Heapify(LvalueRef::bind(this), 0);
         return out;
@@ -199,7 +210,8 @@ impl MinHeap {
                     .map_or(::std::ptr::null_mut(), |s| {
                         s.as_ptr() as *mut *mut MinHeapNode
                     })
-                    .add(((((i) - (1)) / (2)) as usize)))
+                    .add(((((i) - (1)) / (2)) as usize))
+                    .bind_lvalue())
                 .as_ptr() as *mut *mut MinHeapNode)))
                     .freq))
         {
@@ -209,14 +221,16 @@ impl MinHeap {
                 .map_or(::std::ptr::null_mut(), |s| {
                     s.as_ptr() as *mut *mut MinHeapNode
                 })
-                .add((i as usize)))
+                .add((i as usize))
+                .bind_lvalue())
             .as_ptr() as *mut *mut MinHeapNode)) = (*(((*this)
                 .arr
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |s| {
                     s.as_ptr() as *mut *mut MinHeapNode
                 })
-                .add(((((i) - (1)) / (2)) as usize)))
+                .add(((((i) - (1)) / (2)) as usize))
+                .bind_lvalue())
             .as_ptr()
                 as *mut *mut MinHeapNode));
             i = (((i) - (1)) / (2));
@@ -227,7 +241,8 @@ impl MinHeap {
             .map_or(::std::ptr::null_mut(), |s| {
                 s.as_ptr() as *mut *mut MinHeapNode
             })
-            .add((i as usize)))
+            .add((i as usize))
+            .bind_lvalue())
         .as_ptr() as *mut *mut MinHeapNode)) = node;
     }
     pub unsafe fn Build(
@@ -249,18 +264,21 @@ impl MinHeap {
                         .map_or(::std::ptr::null_mut(), |s| {
                             s.as_ptr() as *mut *mut MinHeapNode
                         })
-                        .add(((*this).size.postfix_inc() as usize)))
+                        .add(((*this).size.postfix_inc() as usize))
+                        .bind_lvalue())
                     .as_ptr() as *mut *mut MinHeapNode)) = ({
                         let _data: libc::c_char = (*(((*data)
                             .as_deref()
                             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut libc::c_char)
-                            .add((i as usize)))
+                            .add((i as usize))
+                            .bind_lvalue())
                         .as_ptr()
                             as *mut libc::c_char));
                         let _freq: i32 = (*(((*freq)
                             .as_deref()
                             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                            .add((i as usize)))
+                            .add((i as usize))
+                            .bind_lvalue())
                         .as_ptr() as *mut i32));
                         MinHeap::Alloc(LvalueRef::bind(this), _data, _freq)
                     });
@@ -321,39 +339,54 @@ pub unsafe fn Huffman_2(
     ));
     MinHeap::Build(
         LvalueRef::bind(
-            &raw mut (*((minHeap.as_deref().map_or(::std::ptr::null_mut(), |v| {
-                v as *const MinHeap as *mut MinHeap
-            }))
+            &raw mut (*((minHeap
+                .as_deref()
+                .map_or(::std::ptr::null_mut(), |v| {
+                    v as *const MinHeap as *mut MinHeap
+                })
+                .bind_lvalue())
             .as_ptr() as *mut MinHeap)),
         ),
         LvalueRef::bind(data),
         LvalueRef::bind(freq),
         size,
     );
-    'loop_: while (((*((minHeap.as_deref().map_or(::std::ptr::null_mut(), |v| {
-        v as *const MinHeap as *mut MinHeap
-    }))
+    'loop_: while (((*((minHeap
+        .as_deref()
+        .map_or(::std::ptr::null_mut(), |v| {
+            v as *const MinHeap as *mut MinHeap
+        })
+        .bind_lvalue())
     .as_ptr() as *mut MinHeap))
         .size)
         != (1))
     {
         let mut left: *mut MinHeapNode = MinHeap::ExtractMin(LvalueRef::bind(
-            &raw mut (*((minHeap.as_deref().map_or(::std::ptr::null_mut(), |v| {
-                v as *const MinHeap as *mut MinHeap
-            }))
+            &raw mut (*((minHeap
+                .as_deref()
+                .map_or(::std::ptr::null_mut(), |v| {
+                    v as *const MinHeap as *mut MinHeap
+                })
+                .bind_lvalue())
             .as_ptr() as *mut MinHeap)),
         ));
         let mut right: *mut MinHeapNode = MinHeap::ExtractMin(LvalueRef::bind(
-            &raw mut (*((minHeap.as_deref().map_or(::std::ptr::null_mut(), |v| {
-                v as *const MinHeap as *mut MinHeap
-            }))
+            &raw mut (*((minHeap
+                .as_deref()
+                .map_or(::std::ptr::null_mut(), |v| {
+                    v as *const MinHeap as *mut MinHeap
+                })
+                .bind_lvalue())
             .as_ptr() as *mut MinHeap)),
         ));
         let mut top: *mut MinHeapNode = MinHeap::Alloc(
             LvalueRef::bind(
-                &raw mut (*((minHeap.as_deref().map_or(::std::ptr::null_mut(), |v| {
-                    v as *const MinHeap as *mut MinHeap
-                }))
+                &raw mut (*((minHeap
+                    .as_deref()
+                    .map_or(::std::ptr::null_mut(), |v| {
+                        v as *const MinHeap as *mut MinHeap
+                    })
+                    .bind_lvalue())
                 .as_ptr() as *mut MinHeap)),
             ),
             ('$' as libc::c_char),
@@ -363,9 +396,12 @@ pub unsafe fn Huffman_2(
         (*top).right = right;
         MinHeap::Insert(
             LvalueRef::bind(
-                &raw mut (*((minHeap.as_deref().map_or(::std::ptr::null_mut(), |v| {
-                    v as *const MinHeap as *mut MinHeap
-                }))
+                &raw mut (*((minHeap
+                    .as_deref()
+                    .map_or(::std::ptr::null_mut(), |v| {
+                        v as *const MinHeap as *mut MinHeap
+                    })
+                    .bind_lvalue())
                 .as_ptr() as *mut MinHeap)),
             ),
             top,
@@ -386,7 +422,8 @@ pub unsafe fn CollectCode_3(
     (*(((*out)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-        .add(((*next) as usize)))
+        .add(((*next) as usize))
+        .bind_lvalue())
     .as_ptr() as *mut i32)) = 0;
     {
         let mut i: i32 = 0;
@@ -395,26 +432,31 @@ pub unsafe fn CollectCode_3(
                 (*(((*out)
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                    .add(((*next) as usize)))
+                    .add(((*next) as usize))
+                    .bind_lvalue())
                 .as_ptr() as *mut i32)) = ((*(((*out)
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                    .add(((*next) as usize)))
+                    .add(((*next) as usize))
+                    .bind_lvalue())
                 .as_ptr() as *mut i32))
                     * (10));
                 (*(((*out)
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                    .add(((*next) as usize)))
+                    .add(((*next) as usize))
+                    .bind_lvalue())
                 .as_ptr() as *mut i32)) = ((*(((*out)
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                    .add(((*next) as usize)))
+                    .add(((*next) as usize))
+                    .bind_lvalue())
                 .as_ptr() as *mut i32))
                     + (*(((*arr)
                         .as_deref()
                         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                        .add((i as usize)))
+                        .add((i as usize))
+                        .bind_lvalue())
                     .as_ptr() as *mut i32)));
             }
             i.prefix_inc();
@@ -436,7 +478,8 @@ pub unsafe fn CollectCodes_4(
         (*(((*arr)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-            .add((top as usize)))
+            .add((top as usize))
+            .bind_lvalue())
         .as_ptr() as *mut i32)) = 0;
         CollectCodes_4(
             (*root).left,
@@ -450,7 +493,8 @@ pub unsafe fn CollectCodes_4(
         (*(((*arr)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-            .add((top as usize)))
+            .add((top as usize))
+            .bind_lvalue())
         .as_ptr() as *mut i32)) = 1;
         CollectCodes_4(
             (*root).right,
@@ -484,9 +528,12 @@ pub unsafe fn HuffmanCodes_5(
         size,
     ));
     let mut root: *mut MinHeapNode = MinHeap::ExtractMin(LvalueRef::bind(
-        &raw mut (*((minHeap.as_deref().map_or(::std::ptr::null_mut(), |v| {
-            v as *const MinHeap as *mut MinHeap
-        }))
+        &raw mut (*((minHeap
+            .as_deref()
+            .map_or(::std::ptr::null_mut(), |v| {
+                v as *const MinHeap as *mut MinHeap
+            })
+            .bind_lvalue())
         .as_ptr() as *mut MinHeap)),
     ));
     let mut arr: Option<Box<[i32]>> = Some((0..100_usize).map(|_| 0_i32).collect::<Box<[_]>>());
@@ -546,12 +593,14 @@ unsafe fn main_0() -> i32 {
                 (*((data
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut libc::c_char)
-                    .add((i as usize)))
+                    .add((i as usize))
+                    .bind_lvalue())
                 .as_ptr() as *mut libc::c_char)) = arr1[(i) as usize];
                 (*((freq
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                    .add((i as usize)))
+                    .add((i as usize))
+                    .bind_lvalue())
                 .as_ptr() as *mut i32)) = arr2[(i) as usize];
             }
             i.prefix_inc();
@@ -567,37 +616,43 @@ unsafe fn main_0() -> i32 {
         ((((((*((out
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-            .add(0_usize))
+            .add(0_usize)
+            .bind_lvalue())
         .as_ptr() as *mut i32))
             == (0))
             && ((*((out
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                .add(1_usize))
+                .add(1_usize)
+                .bind_lvalue())
             .as_ptr() as *mut i32))
                 == (100)))
             && ((*((out
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                .add(2_usize))
+                .add(2_usize)
+                .bind_lvalue())
             .as_ptr() as *mut i32))
                 == (101)))
             && ((*((out
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                .add(3_usize))
+                .add(3_usize)
+                .bind_lvalue())
             .as_ptr() as *mut i32))
                 == (1100)))
             && ((*((out
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                .add(4_usize))
+                .add(4_usize)
+                .bind_lvalue())
             .as_ptr() as *mut i32))
                 == (1101)))
             && ((*((out
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                .add(5_usize))
+                .add(5_usize)
+                .bind_lvalue())
             .as_ptr() as *mut i32))
                 == (111))
     );

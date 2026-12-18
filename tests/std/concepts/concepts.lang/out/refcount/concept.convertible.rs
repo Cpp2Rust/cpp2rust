@@ -155,11 +155,14 @@ pub fn test_1() {
         }
     );
     assert!(
-        (({ (*converted.borrow()).0 })
+        (({ (*converted.borrow()).0.as_pointer().bind_lvalue_const() })
             .as_pointer()
             .with(|__s| __s.value)
             == 3)
-            && ((({ (*converted.borrow()).1 }).as_pointer().read()) == 2)
+            && ((({ (*converted.borrow()).1.as_pointer().bind_lvalue_const() })
+                .as_pointer()
+                .read())
+                == 2)
     );
 }
 pub fn test_2() {
@@ -186,8 +189,14 @@ pub fn test_2() {
         };
     });
     assert!(
-        ((({ (*converted.borrow()).0 }).as_pointer().read()) == 1_i64)
-            && ((({ (*converted.borrow()).1 }).as_pointer().read()) == 2)
+        ((({ (*converted.borrow()).0.as_pointer().bind_lvalue_const() })
+            .as_pointer()
+            .read())
+            == 1_i64)
+            && ((({ (*converted.borrow()).1.as_pointer().bind_lvalue_const() })
+                .as_pointer()
+                .read())
+                == 2)
     );
     object!(flags, ((Value<bool>, Value<f64>)), |flags| {
         temporary!(__tmp_3: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -219,8 +228,13 @@ pub fn test_2() {
         }
     });
     assert!(
-        (({ (*flags.borrow()).0 }).as_pointer().read())
-            && ((({ (*flags.borrow()).1 }).as_pointer().read()) == 4_f64)
+        (({ (*flags.borrow()).0.as_pointer().bind_lvalue_const() })
+            .as_pointer()
+            .read())
+            && ((({ (*flags.borrow()).1.as_pointer().bind_lvalue_const() })
+                .as_pointer()
+                .read())
+                == 4_f64)
     );
 }
 pub fn main() {

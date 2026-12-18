@@ -104,7 +104,7 @@ pub fn test_4() {
     });
     assert!(
         (CxxVector::size((u.as_pointer()).bind_lvalue_const()) == 1_usize)
-            && (((CxxVector::element((u.as_pointer()).bind_lvalue(), 0_usize))
+            && (((CxxVector::element((u.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
                 .as_pointer()
                 .read())
                 == 1)
@@ -145,7 +145,7 @@ pub fn test_5() {
     });
     assert!(({ CxxVector::data((u.as_pointer()).bind_lvalue()) } == { (p).clone() }));
     assert!(
-        (((CxxVector::element((u.as_pointer()).bind_lvalue(), 0_usize))
+        (((CxxVector::element((u.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
             .as_pointer()
             .read())
             == 1)
@@ -185,11 +185,11 @@ pub fn test_6() {
     assert!(({ CxxVector::data((u.as_pointer()).bind_lvalue()) } != { (p).clone() }));
     assert!(
         ((CxxVector::size((u.as_pointer()).bind_lvalue_const()) == 2_usize)
-            && (((CxxVector::element((u.as_pointer()).bind_lvalue(), 0_usize))
+            && (((CxxVector::element((u.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
                 .as_pointer()
                 .read())
                 == 1))
-            && (((CxxVector::element((u.as_pointer()).bind_lvalue(), 1_usize))
+            && (((CxxVector::element((u.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
                 .as_pointer()
                 .read())
                 == 2)
@@ -232,16 +232,15 @@ pub fn test_7() {
     MoveAssignable::move_assign(
         (a.as_pointer()).bind_lvalue(),
         (b.as_pointer()).bind_rvalue(),
-    )
-    .as_pointer();
+    );
     assert!(({ CxxVector::data((a.as_pointer()).bind_lvalue()) } != { (p).clone() }));
     assert!((CxxVector::size((a.as_pointer()).bind_lvalue_const()) == 2_usize));
     assert!(
-        (((CxxVector::element((a.as_pointer()).bind_lvalue(), 0_usize))
+        (((CxxVector::element((a.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
             .as_pointer()
             .read())
             == 2)
-            && (((CxxVector::element((a.as_pointer()).bind_lvalue(), 1_usize))
+            && (((CxxVector::element((a.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
                 .as_pointer()
                 .read())
                 == 3)
@@ -291,11 +290,10 @@ pub fn test_8() {
     MoveAssignable::move_assign(
         (a.as_pointer()).bind_lvalue(),
         (b.as_pointer()).bind_rvalue(),
-    )
-    .as_pointer();
+    );
     assert!(({ CxxVector::data((a.as_pointer()).bind_lvalue()) } == { (p).clone() }));
     assert!(
-        (((CxxVector::element((a.as_pointer()).bind_lvalue(), 0_usize))
+        (((CxxVector::element((a.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
             .as_pointer()
             .read())
             == 2)
@@ -397,11 +395,10 @@ pub fn test_11() {
     MoveAssignable::move_assign(
         (a.as_pointer()).bind_lvalue(),
         (b.as_pointer()).bind_rvalue(),
-    )
-    .as_pointer();
+    );
     assert!(({ CxxVector::data((a.as_pointer()).bind_lvalue()) } == { (p).clone() }));
     assert!(
-        (((CxxVector::element((a.as_pointer()).bind_lvalue(), 0_usize))
+        (((CxxVector::element((a.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
             .as_pointer()
             .read())
             == 2)
@@ -479,11 +476,10 @@ pub fn test_14() {
     MoveAssignable::move_assign(
         (a.as_pointer()).bind_lvalue(),
         (b.as_pointer()).bind_rvalue(),
-    )
-    .as_pointer();
+    );
     assert!(({ CxxVector::data((a.as_pointer()).bind_lvalue()) } == { (p).clone() }));
     assert!(
-        (((CxxVector::element((a.as_pointer()).bind_lvalue(), 0_usize))
+        (((CxxVector::element((a.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
             .as_pointer()
             .read())
             == 2)

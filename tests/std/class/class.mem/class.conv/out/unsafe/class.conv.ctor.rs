@@ -80,9 +80,19 @@ pub unsafe fn test_1() {
         }
     );
     assert!(
-        (((*((copied.0).as_ptr() as *mut p1_implicit_conversion_by_constructor_Meters)).value)
+        (((*(((&raw const (*(&mut copied
+            as *const (p1_implicit_conversion_by_constructor_Meters, i64)))
+            .0)
+            .bind_lvalue_const())
+        .as_ptr() as *mut p1_implicit_conversion_by_constructor_Meters))
+            .value)
             == (3))
-            && ((*((copied.1).as_ptr() as *mut i64)) == (4_i64))
+            && ((*(((&raw const (*(&mut copied
+                as *const (p1_implicit_conversion_by_constructor_Meters, i64)))
+                .1)
+                .bind_lvalue_const())
+            .as_ptr() as *mut i64))
+                == (4_i64))
     );
     object!(
         moved,
@@ -111,9 +121,19 @@ pub unsafe fn test_1() {
         }
     );
     assert!(
-        (((*((moved.0).as_ptr() as *mut p1_implicit_conversion_by_constructor_Meters)).value)
+        (((*(((&raw const (*(&mut moved
+            as *const (p1_implicit_conversion_by_constructor_Meters, i64)))
+            .0)
+            .bind_lvalue_const())
+        .as_ptr() as *mut p1_implicit_conversion_by_constructor_Meters))
+            .value)
             == (6))
-            && ((*((moved.1).as_ptr() as *mut i64)) == (7_i64))
+            && ((*(((&raw const (*(&mut moved
+                as *const (p1_implicit_conversion_by_constructor_Meters, i64)))
+                .1)
+                .bind_lvalue_const())
+            .as_ptr() as *mut i64))
+                == (7_i64))
     );
 }
 #[repr(C)]
@@ -162,8 +182,17 @@ pub unsafe fn test_2() {
         }
     );
     assert!(
-        (((*((converted.0).as_ptr() as *mut p2_explicit_constructor_Celsius)).degrees) == (5))
-            && ((*((converted.1).as_ptr() as *mut i32)) == (6))
+        (((*(((&raw const (*(&mut converted as *const (p2_explicit_constructor_Celsius, i32))).0)
+            .bind_lvalue_const())
+        .as_ptr() as *mut p2_explicit_constructor_Celsius))
+            .degrees)
+            == (5))
+            && ((*(((&raw const (*(&mut converted
+                as *const (p2_explicit_constructor_Celsius, i32)))
+                .1)
+                .bind_lvalue_const())
+            .as_ptr() as *mut i32))
+                == (6))
     );
 }
 #[repr(C)]

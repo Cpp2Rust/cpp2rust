@@ -53,14 +53,15 @@ pub unsafe fn sum_1(v: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
             )
         } {
             'for_body: {
-                total += (*((Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr())
-                    .as_ptr() as *const i32));
+                total += (*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr()
+                    as *const i32));
             }
-            PrefixIncrement::prefix_increment((&mut it).bind_lvalue()).as_ptr();
+            PrefixIncrement::prefix_increment((&mut it).bind_lvalue());
         }
     }
     return ((total)
-        + (*((&*CxxVector::at_const((v).bind_lvalue_const(), 0_usize)).as_ptr() as *const i32)));
+        + (*((CxxVector::at_const((v).bind_lvalue_const(), 0_usize).bind_lvalue_const()).as_ptr()
+            as *const i32)));
 }
 pub fn main() {
     unsafe {
@@ -87,25 +88,28 @@ unsafe fn main_0() -> i32 {
         );
     });
     assert!(((*CxxVector::data((h.ref_).bind_lvalue())) == (1)));
-    (*((&mut *CxxVector::front((h.ref_).bind_lvalue())).as_ptr() as *mut i32)) = 9;
+    (*((CxxVector::front((h.ref_).bind_lvalue()).bind_lvalue()).as_ptr() as *mut i32)) = 9;
     assert!(
-        ((*((&mut *CxxVector::element((&mut v).bind_lvalue(), 0_usize)).as_ptr() as *mut i32))
+        ((*((CxxVector::element((&mut v).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
+            as *mut i32))
             == (9))
     );
-    (*((&mut *CxxVector::front((h.ref_).bind_lvalue())).as_ptr() as *mut i32)) = 1;
+    (*((CxxVector::front((h.ref_).bind_lvalue()).bind_lvalue()).as_ptr() as *mut i32)) = 1;
     assert!(
-        ((*((&mut *CxxVector::back((&mut h.vec_).bind_lvalue())).as_ptr() as *mut i32)) == (5))
+        ((*((CxxVector::back((&mut h.vec_).bind_lvalue()).bind_lvalue()).as_ptr() as *mut i32))
+            == (5))
     );
     let mut p: *mut CxxVector<i32> = (&mut h.vec_ as *mut CxxVector<i32>);
     assert!(((*CxxVector::data((p).bind_lvalue())) == (4)));
-    (*((&mut *CxxVector::front(
+    (*((CxxVector::front(
         ((pick_0(LvalueRef::bind(&mut v), LvalueRef::bind(&mut h.vec_), false)).as_ptr()
             as *mut CxxVector<i32>)
             .bind_lvalue(),
-    ))
-        .as_ptr() as *mut i32)) = 7;
+    )
+    .bind_lvalue())
+    .as_ptr() as *mut i32)) = 7;
     assert!(
-        ((*((&mut *CxxVector::element((&mut h.vec_).bind_lvalue(), 0_usize)).as_ptr()
+        ((*((CxxVector::element((&mut h.vec_).bind_lvalue(), 0_usize).bind_lvalue()).as_ptr()
             as *mut i32))
             == (7))
     );
@@ -114,8 +118,9 @@ unsafe fn main_0() -> i32 {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     CxxVector::push_back_rvalue(
-        ((&mut (*m.subscript_move(&mut (1), || ZeroInitialization::zero_init()))).as_ptr()
-            as *mut CxxVector<i32>)
+        ((m.subscript_move(&mut (1), || ZeroInitialization::zero_init())
+            .bind_lvalue())
+        .as_ptr() as *mut CxxVector<i32>)
             .bind_lvalue(),
         (&mut (8)).bind_rvalue(),
     );
@@ -126,21 +131,22 @@ unsafe fn main_0() -> i32 {
                 (temporary!(
                     __tmp_1,
                     (&raw mut __tmp_1).write(CxxVector::begin(
-                        ((&mut (*m.subscript_move(&mut (1), || ZeroInitialization::zero_init())))
-                            .as_ptr() as *mut CxxVector<i32>)
+                        ((m.subscript_move(&mut (1), || ZeroInitialization::zero_init())
+                            .bind_lvalue())
+                        .as_ptr() as *mut CxxVector<i32>)
                             .bind_lvalue()
                     ))
                 ))
                 .bind_lvalue_const()
-            )
-            .as_ptr())
+            ))
             .as_ptr() as *mut i32))
                 == (8))
         )
     };
     let c: *const CxxVector<i32> = &v;
     assert!(
-        ((*((&*CxxVector::at_const((c).bind_lvalue_const(), 2_usize)).as_ptr() as *const i32))
+        ((*((CxxVector::at_const((c).bind_lvalue_const(), 2_usize).bind_lvalue_const()).as_ptr()
+            as *const i32))
             == (3))
     );
     assert!(((sum_1(LvalueRef::bind(&v),)) == (7)));

@@ -112,7 +112,13 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_6: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (match (temporary!(__tmp_6 = Rc::new(RefCell::new(1))),) {
-            (__tmp_5,) => ({ (*m.borrow_mut()).subscript_move(__tmp_5, || 0_f64) }),
+            (__tmp_5,) => {
+                ({
+                    (*m.borrow_mut())
+                        .subscript_move(__tmp_5, || 0_f64)
+                        .bind_lvalue()
+                })
+            }
         })
         .as_pointer()
         .write(1_f64)
@@ -120,7 +126,13 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_8: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (match (temporary!(__tmp_8 = Rc::new(RefCell::new(2))),) {
-            (__tmp_7,) => ({ (*m.borrow_mut()).subscript_move(__tmp_7, || 0_f64) }),
+            (__tmp_7,) => {
+                ({
+                    (*m.borrow_mut())
+                        .subscript_move(__tmp_7, || 0_f64)
+                        .bind_lvalue()
+                })
+            }
         })
         .as_pointer()
         .write(2_f64)
@@ -128,7 +140,13 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_10: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (match (temporary!(__tmp_10 = Rc::new(RefCell::new(3))),) {
-            (__tmp_9,) => ({ (*m.borrow_mut()).subscript_move(__tmp_9, || 0_f64) }),
+            (__tmp_9,) => {
+                ({
+                    (*m.borrow_mut())
+                        .subscript_move(__tmp_9, || 0_f64)
+                        .bind_lvalue()
+                })
+            }
         })
         .as_pointer()
         .write(3_f64)

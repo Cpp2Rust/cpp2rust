@@ -20,15 +20,18 @@ unsafe fn main_0() -> i32 {
     });
     (*((p
         .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
+        .bind_lvalue())
     .as_ptr() as *mut i32)) += 5;
     (*((p
         .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
+        .bind_lvalue())
     .as_ptr() as *mut i32)) -= 3;
     (*((p
         .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
+        .bind_lvalue())
     .as_ptr() as *mut i32)) *= 2;
     let mut q: Option<Box<i32>> = Some(Box::new(1));
     let _dtor_q = std::mem::DropGuard::new(&raw mut q, |__p| unsafe {
@@ -36,11 +39,13 @@ unsafe fn main_0() -> i32 {
     });
     let mut sum: i32 = ((*((p
         .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
+        .bind_lvalue())
     .as_ptr() as *mut i32))
         + (*((q
             .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
+            .bind_lvalue())
         .as_ptr() as *mut i32)));
     assert!(((sum) == (25)));
     return 0;

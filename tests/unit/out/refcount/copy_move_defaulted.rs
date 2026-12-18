@@ -531,8 +531,7 @@ impl CopyAssignable for OutOfLineAssign {
         CopyAssignable::copy_assign(
             (field_ptr!(this, w)).bind_lvalue(),
             (field_ptr!(_a0, w)).bind_lvalue_const(),
-        )
-        .as_pointer();
+        );
         return LvalueRef::bind((this).clone());
     }
 }
@@ -548,8 +547,7 @@ impl MoveAssignable for OutOfLineAssign {
         MoveAssignable::move_assign(
             (field_ptr!(this, w)).bind_lvalue(),
             (field_ptr!(_a0, w)).bind_rvalue(),
-        )
-        .as_pointer();
+        );
         return LvalueRef::bind((this).clone());
     }
 }
@@ -652,11 +650,11 @@ fn main_0() -> i32 {
         )
     };
     assert!(
-        ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize))
+        ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.v)
             == 1)
-            && ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize))
+            && ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
                 .as_pointer()
                 .with(|__s| __s.v)
                 == 9)
@@ -705,9 +703,10 @@ fn main_0() -> i32 {
         ((({ (*q.borrow()).n } == 3)
             && (CxxVector::size((field_ptr!(q.as_pointer(), data)).bind_lvalue_const())
                 == 3_usize))
-            && (((CxxVector::element((field_ptr!(q.as_pointer(), data)).bind_lvalue(), 2_usize))
-                .as_pointer()
-                .read())
+            && (((CxxVector::element((field_ptr!(q.as_pointer(), data)).bind_lvalue(), 2_usize)
+                .bind_lvalue())
+            .as_pointer()
+            .read())
                 == 3))
             && (CxxVector::empty((field_ptr!(p.as_pointer(), data)).bind_lvalue_const()))
     );
@@ -723,8 +722,9 @@ fn main_0() -> i32 {
     assert!(
         ((CxxVector::size((field_ptr!(r.as_pointer(), rows)).bind_lvalue_const()) == 1_usize)
             && (CxxVector::size(
-                ((CxxVector::element((field_ptr!(r.as_pointer(), rows)).bind_lvalue(), 0_usize))
-                    .as_pointer())
+                ((CxxVector::element((field_ptr!(r.as_pointer(), rows)).bind_lvalue(), 0_usize)
+                    .bind_lvalue())
+                .as_pointer())
                 .bind_lvalue_const()
             ) == 3_usize))
             && (CxxVector::empty((field_ptr!(q.as_pointer(), rows)).bind_lvalue_const()))
@@ -742,7 +742,8 @@ fn main_0() -> i32 {
             <Buffer as MoveConstructible>::move_constructor(
                 __v.as_pointer(),
                 RvalueRef::bind(
-                    (CxxVector::element((bufs.as_pointer()).bind_lvalue(), 0_usize)).as_pointer(),
+                    (CxxVector::element((bufs.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+                        .as_pointer(),
                 ),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -752,22 +753,25 @@ fn main_0() -> i32 {
             (bufs.as_pointer()).bind_lvalue(),
             (RvalueRef::<Buffer>::bind(__init.as_pointer()),),
         )
+        .bind_lvalue()
     };
     assert!(
-        (((CxxVector::element((bufs.as_pointer()).bind_lvalue(), 1_usize))
+        (((CxxVector::element((bufs.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
             .as_pointer()
             .with(|__s| __s.n)
             == 3)
             && (CxxVector::size(
                 (field_ptr!(
-                    (CxxVector::element((bufs.as_pointer()).bind_lvalue(), 1_usize)).as_pointer(),
+                    (CxxVector::element((bufs.as_pointer()).bind_lvalue(), 1_usize).bind_lvalue())
+                        .as_pointer(),
                     data
                 ))
                 .bind_lvalue_const()
             ) == 3_usize))
             && (CxxVector::empty(
                 (field_ptr!(
-                    (CxxVector::element((bufs.as_pointer()).bind_lvalue(), 0_usize)).as_pointer(),
+                    (CxxVector::element((bufs.as_pointer()).bind_lvalue(), 0_usize).bind_lvalue())
+                        .as_pointer(),
                     data
                 ))
                 .bind_lvalue_const()
@@ -790,7 +794,7 @@ fn main_0() -> i32 {
             && (CxxVector::size((field_ptr!(o2.as_pointer(), data)).bind_lvalue_const())
                 == 1_usize))
             && ((array_elem!(o2.as_pointer(), arr, 1).read()) == 6))
-            && ((({ (*o2.borrow()).p.clone() }.as_pointer())
+            && ((({ (*o2.borrow()).p.clone() }.as_pointer().bind_lvalue())
                 .as_pointer()
                 .read())
                 == 7)
@@ -806,12 +810,13 @@ fn main_0() -> i32 {
             && (((CxxVector::element(
                 (field_ptr!(o3.as_pointer(), data)).bind_lvalue(),
                 0_usize
-            ))
+            )
+            .bind_lvalue())
             .as_pointer()
             .read())
                 == 5))
             && ((array_elem!(o3.as_pointer(), arr, 0).read()) == 5))
-            && ((({ (*o3.borrow()).p.clone() }.as_pointer())
+            && ((({ (*o3.borrow()).p.clone() }.as_pointer().bind_lvalue())
                 .as_pointer()
                 .read())
                 == 7)
@@ -852,9 +857,10 @@ fn main_0() -> i32 {
     object!(c4, Copyable::constructor_1());
     assign!(c4 = RvalueRef(c3));
     assert!(
-        (((CxxVector::element((field_ptr!(c4.as_pointer(), data)).bind_lvalue(), 1_usize))
-            .as_pointer()
-            .read())
+        (((CxxVector::element((field_ptr!(c4.as_pointer(), data)).bind_lvalue(), 1_usize)
+            .bind_lvalue())
+        .as_pointer()
+        .read())
             == 2)
             && (CxxVector::empty((field_ptr!(c3.as_pointer(), data)).bind_lvalue_const()))
     );
@@ -868,7 +874,7 @@ fn main_0() -> i32 {
     });
     assert!(
         ((({ (*h2.borrow()).inner.x } == 4) && ({ (*h2.borrow()).e.v } == 4))
-            && ((({ (*h2.borrow()).p.clone() }.as_pointer())
+            && ((({ (*h2.borrow()).p.clone() }.as_pointer().bind_lvalue())
                 .as_pointer()
                 .read())
                 == 9))
@@ -879,7 +885,7 @@ fn main_0() -> i32 {
     assert!(
         ((({ (*h3.borrow()).inner.x } == 4)
             && ((array_elem!(field_ptr!(h3.as_pointer(), e), arr, 1).read()) == 5))
-            && ((({ (*h3.borrow()).p.clone() }.as_pointer())
+            && ((({ (*h3.borrow()).p.clone() }.as_pointer().bind_lvalue())
                 .as_pointer()
                 .read())
                 == 9))

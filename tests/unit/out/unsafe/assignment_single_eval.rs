@@ -1161,8 +1161,8 @@ pub unsafe fn test_borrows_29() {
         ({
             let _assigned: i32 = match (
                 { 99 },
-                &mut (*((&mut *CxxVector::element((&mut values).bind_lvalue(), 0_usize)).as_ptr()
-                    as *mut i32)),
+                &mut (*((CxxVector::element((&mut values).bind_lvalue(), 0_usize).bind_lvalue())
+                    .as_ptr() as *mut i32)),
             ) {
                 (__tmp_97, __tmp_98) => {
                     (*__tmp_98) = __tmp_97;
@@ -1170,8 +1170,8 @@ pub unsafe fn test_borrows_29() {
                 }
             };
             let _stored: *const i32 =
-                (&mut (*((&mut *CxxVector::element((&mut values).bind_lvalue(), 0_usize)).as_ptr()
-                    as *mut i32)) as *mut i32)
+                (&mut (*((CxxVector::element((&mut values).bind_lvalue(), 0_usize).bind_lvalue())
+                    .as_ptr() as *mut i32)) as *mut i32)
                     .cast_const();
             observe_24(_assigned, _stored)
         }),
@@ -1181,8 +1181,8 @@ pub unsafe fn test_borrows_29() {
         ({
             let _assigned: i32 = match (
                 { 5 },
-                &mut (*((&mut *CxxVector::element((&mut values).bind_lvalue(), 0_usize)).as_ptr()
-                    as *mut i32)),
+                &mut (*((CxxVector::element((&mut values).bind_lvalue(), 0_usize).bind_lvalue())
+                    .as_ptr() as *mut i32)),
             ) {
                 (__tmp_99, __tmp_100) => {
                     (*__tmp_100) = (*__tmp_100) + __tmp_99;
@@ -1190,8 +1190,8 @@ pub unsafe fn test_borrows_29() {
                 }
             };
             let _stored: *const i32 =
-                (&mut (*((&mut *CxxVector::element((&mut values).bind_lvalue(), 0_usize)).as_ptr()
-                    as *mut i32)) as *mut i32)
+                (&mut (*((CxxVector::element((&mut values).bind_lvalue(), 0_usize).bind_lvalue())
+                    .as_ptr() as *mut i32)) as *mut i32)
                     .cast_const();
             observe_24(_assigned, _stored)
         }),
@@ -1729,7 +1729,7 @@ pub unsafe fn test_stable_containers_58() {
     ));
     match (
         { (key as i32) },
-        &mut (*((&mut *CxxVector::element((&mut buf).bind_lvalue(), (k as usize))).as_ptr()
+        &mut (*((CxxVector::element((&mut buf).bind_lvalue(), (k as usize)).bind_lvalue()).as_ptr()
             as *mut u8)),
     ) {
         (__tmp_136, __tmp_137) => {
@@ -1762,8 +1762,8 @@ pub unsafe fn test_stable_containers_58() {
     });
     match (
         { 1_u32 },
-        &mut (*((&mut *CxxVector::element((&mut owner.counts).bind_lvalue(), (k as usize))).as_ptr()
-            as *mut u32)),
+        &mut (*((CxxVector::element((&mut owner.counts).bind_lvalue(), (k as usize)).bind_lvalue())
+            .as_ptr() as *mut u32)),
     ) {
         (__tmp_140, __tmp_141) => {
             (*__tmp_141) = (*__tmp_141).wrapping_add(__tmp_140);
@@ -1782,7 +1782,8 @@ pub unsafe fn test_stable_containers_58() {
     let vr: *mut CxxVector<u32> = &mut vector_values;
     match (
         { 1_u32 },
-        &mut (*((&mut *CxxVector::element((vr).bind_lvalue(), (k as usize))).as_ptr() as *mut u32)),
+        &mut (*((CxxVector::element((vr).bind_lvalue(), (k as usize)).bind_lvalue()).as_ptr()
+            as *mut u32)),
     ) {
         (__tmp_142, __tmp_143) => {
             (*__tmp_143) = (*__tmp_143).wrapping_add(__tmp_142);
@@ -1795,19 +1796,10 @@ pub unsafe fn test_stable_containers_58() {
             (&mut (Pair_60 { u: 10_u32, f: 20 })).bind_lvalue_const()
         )
     ));
-    match (
-        { 1_u32 },
-        &mut ((*((&mut *CxxVector::element((&mut ps).bind_lvalue(), (k as usize))).as_ptr()
-            as *mut Pair_60))
-            .u),
-    ) {
-        (__tmp_144, __tmp_145) => {
-            (*__tmp_145) = (*__tmp_145).wrapping_add(__tmp_144);
-        }
-    };
+    match ({ 1_u32  }, &mut (( * ((CxxVector::element((& mut ps ).bind_lvalue(), ( k as usize ) ).bind_lvalue() ).as_ptr() as *mut Pair_60 ) ) . u )) { (__tmp_144, __tmp_145) => { (*__tmp_145) = (*__tmp_145) . wrapping_add ( __tmp_144 ) ; } } ;
     let mut compound: i32 = (match (
         { 1 },
-        &mut (*((&mut *CxxVector::element((&mut v).bind_lvalue(), (k as usize))).as_ptr()
+        &mut (*((CxxVector::element((&mut v).bind_lvalue(), (k as usize)).bind_lvalue()).as_ptr()
             as *mut i32)),
     ) {
         (__tmp_146, __tmp_147) => {
@@ -1817,7 +1809,7 @@ pub unsafe fn test_stable_containers_58() {
     });
     let mut simple: i32 = (match (
         { 2 },
-        &mut (*((&mut *CxxVector::element((&mut v).bind_lvalue(), (k as usize))).as_ptr()
+        &mut (*((CxxVector::element((&mut v).bind_lvalue(), (k as usize)).bind_lvalue()).as_ptr()
             as *mut i32)),
     ) {
         (__tmp_148, __tmp_149) => {
@@ -1825,17 +1817,18 @@ pub unsafe fn test_stable_containers_58() {
             (*__tmp_149)
         }
     });
-    let mut member: i32 = (match (
-        { 4 },
-        &mut ((*((&mut *CxxVector::element((&mut ps).bind_lvalue(), (k as usize))).as_ptr()
-            as *mut Pair_60))
-            .f),
-    ) {
-        (__tmp_150, __tmp_151) => {
-            (*__tmp_151) = __tmp_150;
-            (*__tmp_151)
-        }
-    });
+    let mut member: i32 =
+        (match (
+            { 4 },
+            &mut ((*((CxxVector::element((&mut ps).bind_lvalue(), (k as usize)).bind_lvalue())
+                .as_ptr() as *mut Pair_60))
+                .f),
+        ) {
+            (__tmp_150, __tmp_151) => {
+                (*__tmp_151) = __tmp_150;
+                (*__tmp_151)
+            }
+        });
     object!(g, (CxxVector<CxxVector<i32>>), |g| {
         temporary!(__tmp_152: CxxVector<i32> = ZeroInitialization::zero_init());
         Constructor::constructor(
@@ -1855,13 +1848,14 @@ pub unsafe fn test_stable_containers_58() {
     });
     let mut nested: i32 = (match (
         { 5 },
-        &mut (*((&mut *CxxVector::element(
-            ((&mut *CxxVector::element((&mut g).bind_lvalue(), (k as usize))).as_ptr()
+        &mut (*((CxxVector::element(
+            ((CxxVector::element((&mut g).bind_lvalue(), (k as usize)).bind_lvalue()).as_ptr()
                 as *mut CxxVector<i32>)
                 .bind_lvalue(),
             (k as usize),
-        ))
-            .as_ptr() as *mut i32)),
+        )
+        .bind_lvalue())
+        .as_ptr() as *mut i32)),
     ) {
         (__tmp_153, __tmp_154) => {
             (*__tmp_154) = __tmp_153;
@@ -1879,14 +1873,15 @@ pub unsafe fn test_stable_containers_58() {
     });
     libc::printf(
         c"containers %u %u %d %u %u %u %d %d %d %d %u\n".as_ptr() as *const libc::c_char,
-        ((*((&mut *CxxVector::element((&mut buf).bind_lvalue(), (k as usize))).as_ptr() as *mut u8))
-            as u32),
+        ((*((CxxVector::element((&mut buf).bind_lvalue(), (k as usize)).bind_lvalue()).as_ptr()
+            as *mut u8)) as u32),
         (a[(k as usize)]),
         (s[(k as usize)] as i32),
-        (*((&mut *CxxVector::element((&mut owner.counts).bind_lvalue(), (k as usize))).as_ptr()
+        (*((CxxVector::element((&mut owner.counts).bind_lvalue(), (k as usize)).bind_lvalue())
+            .as_ptr() as *mut u32)),
+        (*((CxxVector::element((vr).bind_lvalue(), (k as usize)).bind_lvalue()).as_ptr()
             as *mut u32)),
-        (*((&mut *CxxVector::element((vr).bind_lvalue(), (k as usize))).as_ptr() as *mut u32)),
-        ((*((&mut *CxxVector::element((&mut ps).bind_lvalue(), (k as usize))).as_ptr()
+        ((*((CxxVector::element((&mut ps).bind_lvalue(), (k as usize)).bind_lvalue()).as_ptr()
             as *mut Pair_60))
             .u),
         (compound),
@@ -1899,8 +1894,7 @@ pub unsafe fn test_stable_containers_58() {
         .write(CxxVector::begin((&mut v).bind_lvalue())));
     let mut iterator_value: u32 = ((match (
         { 1_u32 },
-        &mut (*((Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()).as_ptr()
-            as *mut i32)),
+        &mut (*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32)),
     ) {
         (__tmp_155, __tmp_156) => {
             (*__tmp_156) = (((*__tmp_156) as u32).wrapping_add(__tmp_155)) as i32;
@@ -1911,10 +1905,10 @@ pub unsafe fn test_stable_containers_58() {
     let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    (*((&mut (*m.subscript(&k, || 0_u32))).as_ptr() as *mut u32)) = 10_u32;
+    (*((m.subscript(&k, || 0_u32).bind_lvalue()).as_ptr() as *mut u32)) = 10_u32;
     let mut mapped_value: u32 = (match (
         { 1_u32 },
-        &mut (*((&mut (*m.subscript(&k, || 0_u32))).as_ptr() as *mut u32)),
+        &mut (*((m.subscript(&k, || 0_u32).bind_lvalue()).as_ptr() as *mut u32)),
     ) {
         (__tmp_157, __tmp_158) => {
             (*__tmp_158) = (*__tmp_158).wrapping_add(__tmp_157);

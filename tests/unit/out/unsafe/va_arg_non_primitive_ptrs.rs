@@ -69,7 +69,9 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((dispatch_0(
             (opt_OPT_FILE as i32),
-            Box::new([(*((c_stdout()).as_ptr() as *mut *mut ::libc::FILE)).into(),])
+            Box::new([
+                (*((c_stdout_var().bind_lvalue()).as_ptr() as *mut *mut ::libc::FILE)).into(),
+            ])
         )) == (1))
     );
     assert!(

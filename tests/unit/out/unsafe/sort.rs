@@ -84,13 +84,14 @@ unsafe fn main_0() -> i32 {
         {
             'for_body: {
                 assert!(
-                    ((*((&mut *CxxVector::element((&mut v).bind_lvalue(), (i as usize))).as_ptr()
-                        as *mut i32))
-                        < (*((&mut *CxxVector::element(
+                    ((*((CxxVector::element((&mut v).bind_lvalue(), (i as usize)).bind_lvalue())
+                        .as_ptr() as *mut i32))
+                        < (*((CxxVector::element(
                             (&mut v).bind_lvalue(),
                             (((i).wrapping_add(1_u32)) as usize)
-                        ))
-                            .as_ptr() as *mut i32)))
+                        )
+                        .bind_lvalue())
+                        .as_ptr() as *mut i32)))
                 );
             }
             i.prefix_inc();

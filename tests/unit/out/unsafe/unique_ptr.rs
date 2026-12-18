@@ -23,7 +23,8 @@ impl SafePointer {
         (*(((*this)
             .ptr
             .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
+            .bind_lvalue())
         .as_ptr() as *mut i32))
             .prefix_inc();
     }
@@ -58,39 +59,49 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Box<SafePointe
     });
     (*((x2
         .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
+        .bind_lvalue())
     .as_ptr() as *mut i32)) = 1;
     {
         x1 = x2.take();
-        x1
+        (&raw mut x1).bind_lvalue()
     };
     let mut raw_ptr1: *mut i32 = (&mut (*((x1
         .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
+        .bind_lvalue())
     .as_ptr() as *mut i32)) as *mut i32);
     (*raw_ptr1).prefix_inc();
-    match (
-        (&mut (*(((*safe_ptr).as_deref().map_or(::std::ptr::null_mut(), |v| {
+    match ((&mut (*(((*safe_ptr)
+        .as_deref()
+        .map_or(::std::ptr::null_mut(), |v| {
             v as *const SafePointer as *mut SafePointer
-        }))
-        .as_ptr() as *mut SafePointer))
-            .ptr as *mut Option<Box<i32>>),
-    ) {
+        })
+        .bind_lvalue())
+    .as_ptr() as *mut SafePointer))
+        .ptr as *mut Option<Box<i32>>),)
+    {
         (__tmp_0,) => {
             (*__tmp_0) = x1.take();
-            (*__tmp_0)
+            (&raw mut (*__tmp_0)).bind_lvalue()
         }
     };
     SafePointer::inc(LvalueRef::bind(
-        &raw mut (*(((*safe_ptr).as_deref().map_or(::std::ptr::null_mut(), |v| {
-            v as *const SafePointer as *mut SafePointer
-        }))
+        &raw mut (*(((*safe_ptr)
+            .as_deref()
+            .map_or(::std::ptr::null_mut(), |v| {
+                v as *const SafePointer as *mut SafePointer
+            })
+            .bind_lvalue())
         .as_ptr() as *mut SafePointer)),
     ));
     SafePointer::inc(LvalueRef::bind(
-        &raw mut (*(((*safe_ptr).as_deref().map_or(::std::ptr::null_mut(), |v| {
-            v as *const SafePointer as *mut SafePointer
-        }))
+        &raw mut (*(((*safe_ptr)
+            .as_deref()
+            .map_or(::std::ptr::null_mut(), |v| {
+                v as *const SafePointer as *mut SafePointer
+            })
+            .bind_lvalue())
         .as_ptr() as *mut SafePointer)),
     ));
     let mut x3: Option<Box<i32>> = Some(Box::new(10));
@@ -103,22 +114,26 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Box<SafePointe
     });
     (*((x3
         .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
+        .bind_lvalue())
     .as_ptr() as *mut i32)) = ((*((x3
         .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
+        .bind_lvalue())
     .as_ptr() as *mut i32))
         + (*((x4
             .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
+            .bind_lvalue())
         .as_ptr() as *mut i32)));
     {
         x4 = x3.take();
-        x4
+        (&raw mut x4).bind_lvalue()
     };
     let mut raw_ptr2: *mut i32 = (&mut (*((x4
         .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
+        .bind_lvalue())
     .as_ptr() as *mut i32)) as *mut i32);
     (*raw_ptr2) += 1;
     let mut pair: Option<Box<Pair>> = Some(Box::new(Pair {
@@ -132,37 +147,47 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Box<SafePointe
         LvalueRef::bind(
             &raw mut (*((pair
                 .as_deref()
-                .map_or(::std::ptr::null_mut(), |v| v as *const Pair as *mut Pair))
+                .map_or(::std::ptr::null_mut(), |v| v as *const Pair as *mut Pair)
+                .bind_lvalue())
             .as_ptr() as *mut Pair)),
         ),
         10,
     );
-    (*(((*(((*safe_ptr).as_deref().map_or(::std::ptr::null_mut(), |v| {
-        v as *const SafePointer as *mut SafePointer
-    }))
+    (*(((*(((*safe_ptr)
+        .as_deref()
+        .map_or(::std::ptr::null_mut(), |v| {
+            v as *const SafePointer as *mut SafePointer
+        })
+        .bind_lvalue())
     .as_ptr() as *mut SafePointer))
         .ptr
         .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
-    .as_ptr() as *mut i32)) =
-        (((*(((*(((*safe_ptr).as_deref().map_or(::std::ptr::null_mut(), |v| {
+        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
+        .bind_lvalue())
+    .as_ptr() as *mut i32)) = (((*(((*(((*safe_ptr)
+        .as_deref()
+        .map_or(::std::ptr::null_mut(), |v| {
             v as *const SafePointer as *mut SafePointer
-        }))
-        .as_ptr() as *mut SafePointer))
-            .ptr
+        })
+        .bind_lvalue())
+    .as_ptr() as *mut SafePointer))
+        .ptr
+        .as_deref()
+        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
+        .bind_lvalue())
+    .as_ptr() as *mut i32))
+        + ((*((pair
             .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
-        .as_ptr() as *mut i32))
-            + ((*((pair
-                .as_deref()
-                .map_or(::std::ptr::null_mut(), |v| v as *const Pair as *mut Pair))
-            .as_ptr() as *mut Pair))
-                .x))
-            + ((*((pair
-                .as_deref()
-                .map_or(::std::ptr::null_mut(), |v| v as *const Pair as *mut Pair))
-            .as_ptr() as *mut Pair))
-                .y));
+            .map_or(::std::ptr::null_mut(), |v| v as *const Pair as *mut Pair)
+            .bind_lvalue())
+        .as_ptr() as *mut Pair))
+            .x))
+        + ((*((pair
+            .as_deref()
+            .map_or(::std::ptr::null_mut(), |v| v as *const Pair as *mut Pair)
+            .bind_lvalue())
+        .as_ptr() as *mut Pair))
+            .y));
 }
 pub unsafe fn Consume_1(safe_ptr: ParameterObject<Option<Box<SafePointer>>>) -> i32 {
     let safe_ptr = (safe_ptr.as_ptr() as *mut Option<Box<SafePointer>>);
@@ -176,13 +201,17 @@ pub unsafe fn Consume_1(safe_ptr: ParameterObject<Option<Box<SafePointer>>>) -> 
     let _dtor_p = std::mem::DropGuard::new(&raw mut p, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    return ((*(((*((x.as_deref().map_or(::std::ptr::null_mut(), |v| {
-        v as *const SafePointer as *mut SafePointer
-    }))
+    return ((*(((*((x
+        .as_deref()
+        .map_or(::std::ptr::null_mut(), |v| {
+            v as *const SafePointer as *mut SafePointer
+        })
+        .bind_lvalue())
     .as_ptr() as *mut SafePointer))
         .ptr
         .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
+        .bind_lvalue())
     .as_ptr() as *mut i32))
         + ((*p
             .as_deref()
@@ -207,7 +236,8 @@ pub unsafe fn RndStuff_2() {
                 (*((x2
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                    .add((i as usize)))
+                    .add((i as usize))
+                    .bind_lvalue())
                 .as_ptr() as *mut i32)) = 1;
             }
             i.prefix_inc();
@@ -223,7 +253,8 @@ pub unsafe fn RndStuff_2() {
                 (*((x2
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                    .add((i as usize)))
+                    .add((i as usize))
+                    .bind_lvalue())
                 .as_ptr() as *mut i32)) = 2;
             }
             i.prefix_inc();
@@ -256,7 +287,8 @@ pub unsafe fn RndStuff_2() {
                 (*((x3
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Pair)
-                    .add((i as usize)))
+                    .add((i as usize))
+                    .bind_lvalue())
                 .as_ptr() as *mut Pair)) = Pair { x: 1, y: 2 };
             }
             i.prefix_inc();
@@ -276,7 +308,8 @@ pub unsafe fn RndStuff_2() {
                         &raw mut (*((x3
                             .as_deref()
                             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Pair)
-                            .add((i as usize)))
+                            .add((i as usize))
+                            .bind_lvalue())
                         .as_ptr() as *mut Pair)),
                     ),
                     10,
@@ -299,7 +332,8 @@ pub unsafe fn RndStuff_2() {
                 (*((x3
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Pair)
-                    .add((i as usize)))
+                    .add((i as usize))
+                    .bind_lvalue())
                 .as_ptr() as *mut Pair)) = Pair {
                     x: -1_i32,
                     y: -2_i32,
@@ -323,7 +357,8 @@ pub unsafe fn RndStuff_2() {
                         &raw mut (*((x3
                             .as_deref()
                             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Pair)
-                            .add((i as usize)))
+                            .add((i as usize))
+                            .bind_lvalue())
                         .as_ptr() as *mut Pair)),
                     ),
                     -10_i32,
@@ -346,7 +381,8 @@ pub unsafe fn unique_ptr_that_wraps_container_3() {
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr()
                 as *mut Vec<libc::c_char>)
-            .add(0_usize))
+            .add(0_usize)
+            .bind_lvalue())
         .as_ptr() as *mut Vec<libc::c_char>))
             .len()
             - 1)
@@ -357,7 +393,8 @@ pub unsafe fn unique_ptr_that_wraps_container_3() {
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr()
                 as *mut Vec<libc::c_char>)
-            .add(1_usize))
+            .add(1_usize)
+            .bind_lvalue())
         .as_ptr() as *mut Vec<libc::c_char>))
             .len()
             - 1)
@@ -404,7 +441,8 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((*((p
             .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
+            .bind_lvalue())
         .as_ptr() as *mut i32))
             == (2))
     );

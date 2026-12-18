@@ -23,9 +23,9 @@ fn main_0() -> i32 {
                     (__tmp_2).clone().clone().bind_lvalue_const(),
                     (__tmp_0).clone().clone().bind_lvalue_const(),
                 ) {
-                    (__tmp_2).clone()
+                    (__tmp_2).clone().bind_lvalue_const()
                 } else {
-                    (__tmp_0).clone()
+                    (__tmp_0).clone().bind_lvalue_const()
                 }
             }
         })
@@ -43,9 +43,9 @@ fn main_0() -> i32 {
                     (__tmp_4).clone().clone().bind_lvalue_const(),
                     (__tmp_6).clone().clone().bind_lvalue_const(),
                 ) {
-                    (__tmp_6).clone()
+                    (__tmp_6).clone().bind_lvalue_const()
                 } else {
-                    (__tmp_4).clone()
+                    (__tmp_4).clone().bind_lvalue_const()
                 }
             }
         })

@@ -20,7 +20,8 @@ pub unsafe fn All_0(arr: LvalueRef<Option<Box<[i32]>>>, mut N: i32, mut element:
                 (*((all
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                    .add((i as usize)))
+                    .add((i as usize))
+                    .bind_lvalue())
                 .as_ptr() as *mut i32)) = element;
             }
             i.prefix_inc();
@@ -28,7 +29,7 @@ pub unsafe fn All_0(arr: LvalueRef<Option<Box<[i32]>>>, mut N: i32, mut element:
     }
     {
         (*arr) = all.take();
-        (*arr)
+        (&raw mut (*arr)).bind_lvalue()
     };
 }
 pub unsafe fn Consume_1(arr: ParameterObject<Option<Box<[i32]>>>, mut N: i32) -> i32 {
@@ -39,7 +40,8 @@ pub unsafe fn Consume_1(arr: ParameterObject<Option<Box<[i32]>>>, mut N: i32) ->
         sum += (*(((*arr)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-            .add((i as usize)))
+            .add((i as usize))
+            .bind_lvalue())
         .as_ptr() as *mut i32));
     }
     return sum;

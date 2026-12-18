@@ -27,7 +27,7 @@ pub unsafe fn test_errno_preserved_across_strdup_1() {
 pub unsafe fn test_errno_from_fseek_2() {
     (*libcc2rs::cpp2rust_errno_unsafe()) = 0;
     let mut r: i32 = libc::fseek(
-        (*((c_stdin()).as_ptr() as *mut *mut ::libc::FILE)),
+        (*((c_stdin_var().bind_lvalue()).as_ptr() as *mut *mut ::libc::FILE)),
         0_i64 as ::libc::c_long,
         ::libc::SEEK_SET,
     );

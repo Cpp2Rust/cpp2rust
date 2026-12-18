@@ -70,10 +70,20 @@ fn main_0() -> i32 {
     let _dtor_b = std::mem::DropGuard::new(b.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    ({ (*b.borrow()).as_pointer() })
+    ({ (*b.borrow()).as_pointer().bind_lvalue() })
         .as_pointer()
-        .write((({ (*a.borrow()).as_pointer() }).as_pointer().read()));
-    assert!(((sum + (({ (*b.borrow()).as_pointer() }).as_pointer().read())) == 135));
+        .write(
+            (({ (*a.borrow()).as_pointer().bind_lvalue() })
+                .as_pointer()
+                .read()),
+        );
+    assert!(
+        ((sum
+            + (({ (*b.borrow()).as_pointer().bind_lvalue() })
+                .as_pointer()
+                .read()))
+            == 135)
+    );
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

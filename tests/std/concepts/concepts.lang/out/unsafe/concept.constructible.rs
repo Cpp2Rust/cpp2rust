@@ -66,8 +66,16 @@ pub unsafe fn test_0() {
         }
     );
     assert!(
-        (((*((converted.0).as_ptr() as *mut p1_constructible_from_Meters)).value) == (2))
-            && ((*((converted.1).as_ptr() as *mut i32)) == (3))
+        (((*(((&raw const (*(&mut converted as *const (p1_constructible_from_Meters, i32))).0)
+            .bind_lvalue_const())
+        .as_ptr() as *mut p1_constructible_from_Meters))
+            .value)
+            == (2))
+            && ((*(((&raw const (*(&mut converted as *const (p1_constructible_from_Meters, i32)))
+                .1)
+                .bind_lvalue_const())
+            .as_ptr() as *mut i32))
+                == (3))
     );
 }
 #[repr(C)]

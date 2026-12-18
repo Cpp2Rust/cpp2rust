@@ -59,19 +59,36 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     fprintf!(
-        ((libcc2rs::c_stdout()).as_pointer().read()),
+        ((libcc2rs::C_STDOUT
+            .with(|__f| __f.as_pointer())
+            .bind_lvalue())
+        .as_pointer()
+        .read()),
         b"%s\n",
         Ptr::<i8>::from_string_literal(b"fprintf stdout")
     );
     fprintf!(
-        ((libcc2rs::c_stdout()).as_pointer().read()),
+        ((libcc2rs::C_STDOUT
+            .with(|__f| __f.as_pointer())
+            .bind_lvalue())
+        .as_pointer()
+        .read()),
         b"%d %u %ld\n",
         1,
         2_u32,
         3_i64
     );
-    fprintf!(((libcc2rs::c_stdout()).as_pointer().read()), b"hello world");
-    let mut in_: Ptr<CFile> = ((libcc2rs::c_stdin()).as_pointer().read());
+    fprintf!(
+        ((libcc2rs::C_STDOUT
+            .with(|__f| __f.as_pointer())
+            .bind_lvalue())
+        .as_pointer()
+        .read()),
+        b"hello world"
+    );
+    let mut in_: Ptr<CFile> = ((libcc2rs::C_STDIN.with(|__f| __f.as_pointer()).bind_lvalue())
+        .as_pointer()
+        .read());
     assert!(!((in_).is_null()));
     printf!(b"%s\n", Ptr::<i8>::from_string_literal(b"printf"));
     printf!(b"hello world");
@@ -116,7 +133,11 @@ fn main_0() -> i32 {
     );
     ({
         log_to_2(
-            ((libcc2rs::c_stdout()).as_pointer().read()),
+            ((libcc2rs::C_STDOUT
+                .with(|__f| __f.as_pointer())
+                .bind_lvalue())
+            .as_pointer()
+            .read()),
             Ptr::<i8>::from_string_literal(b"%s %d\n"),
             Ptr::<i8>::from_string_literal(b"runtime"),
             4,
@@ -124,14 +145,22 @@ fn main_0() -> i32 {
     });
     ({
         log_to_3(
-            ((libcc2rs::c_stderr()).as_pointer().read()),
+            ((libcc2rs::C_STDERR
+                .with(|__f| __f.as_pointer())
+                .bind_lvalue())
+            .as_pointer()
+            .read()),
             Ptr::<i8>::from_string_literal(b"%d\n"),
             5,
         )
     });
     ({ log_fmt_4(Ptr::<i8>::from_string_literal(b"%d\n"), 6) });
     printf!(b"{} %ju %jd\n", 5_u64, (-6_i32 as i64));
-    let mut fp: Ptr<CFile> = ((libcc2rs::c_stdout()).as_pointer().read());
+    let mut fp: Ptr<CFile> = ((libcc2rs::C_STDOUT
+        .with(|__f| __f.as_pointer())
+        .bind_lvalue())
+    .as_pointer()
+    .read());
     ({
         put_5(
             LvalueRef::bind((fp).clone()),
@@ -147,7 +176,11 @@ fn main_0() -> i32 {
         (bytes).clone()
     );
     fprintf!(
-        ((libcc2rs::c_stderr()).as_pointer().read()),
+        ((libcc2rs::C_STDERR
+            .with(|__f| __f.as_pointer())
+            .bind_lvalue())
+        .as_pointer()
+        .read()),
         b"\xff%s\n",
         (bytes).clone()
     );

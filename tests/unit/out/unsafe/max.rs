@@ -82,9 +82,9 @@ unsafe fn main_0() -> i32 {
         let __a: *const _ = &mut x1;
         let __b: *const _ = &mut x2;
         if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
-            __b
+            __b.bind_lvalue_const()
         } else {
-            __a
+            __a.bind_lvalue_const()
         }
     })
     .as_ptr() as *const i32));
@@ -92,9 +92,9 @@ unsafe fn main_0() -> i32 {
         let __a: *const _ = &mut x3;
         let __b: *const _ = &mut x4;
         if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
-            __b
+            __b.bind_lvalue_const()
         } else {
-            __a
+            __a.bind_lvalue_const()
         }
     })
     .as_ptr() as *const i32));
@@ -102,9 +102,9 @@ unsafe fn main_0() -> i32 {
         let __a: *const _ = p1;
         let __b: *const _ = &mut x2;
         if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
-            __b
+            __b.bind_lvalue_const()
         } else {
-            __a
+            __a.bind_lvalue_const()
         }
     })
     .as_ptr() as *const i32));
@@ -112,9 +112,9 @@ unsafe fn main_0() -> i32 {
         let __a: *const _ = p2;
         let __b: *const _ = &mut x3;
         if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
-            __b
+            __b.bind_lvalue_const()
         } else {
-            __a
+            __a.bind_lvalue_const()
         }
     })
     .as_ptr() as *const i32));
@@ -128,9 +128,9 @@ unsafe fn main_0() -> i32 {
                 let __a: *const _ = &mut __tmp_0;
                 let __b: *const _ = &mut __tmp_1;
                 if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
-                    __b
+                    __b.bind_lvalue_const()
                 } else {
-                    __a
+                    __a.bind_lvalue_const()
                 }
             })
             .as_ptr() as *const i32)
@@ -179,9 +179,9 @@ unsafe fn main_0() -> i32 {
             let __a: *const _ = ((pick_3(0)).as_ptr() as *mut i32);
             let __b: *const _ = ((pick_3(1)).as_ptr() as *mut i32);
             if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
-                __b
+                __b.bind_lvalue_const()
             } else {
-                __a
+                __a.bind_lvalue_const()
             }
         })
         .as_ptr() as *const i32))
@@ -193,9 +193,9 @@ unsafe fn main_0() -> i32 {
             let __a: *const _ = ((pick_3(1)).as_ptr() as *mut i32);
             let __b: *const _ = ((pick_3(0)).as_ptr() as *mut i32);
             if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
-                __b
+                __b.bind_lvalue_const()
             } else {
-                __a
+                __a.bind_lvalue_const()
             }
         })
         .as_ptr() as *const i32))
@@ -221,9 +221,9 @@ unsafe fn main_0() -> i32 {
                             __a.bind_lvalue_const(),
                             __b.bind_lvalue_const(),
                         ) {
-                            __b
+                            __b.bind_lvalue_const()
                         } else {
-                            __a
+                            __a.bind_lvalue_const()
                         }
                     }
                 }
@@ -243,9 +243,9 @@ unsafe fn main_0() -> i32 {
                                 __b.bind_lvalue_const(),
                                 __a.bind_lvalue_const(),
                             ) {
-                                __b
+                                __b.bind_lvalue_const()
                             } else {
-                                __a
+                                __a.bind_lvalue_const()
                             }
                         }
                     }
@@ -274,9 +274,9 @@ unsafe fn main_0() -> i32 {
                                     __a.bind_lvalue_const(),
                                     __b.bind_lvalue_const(),
                                 ) {
-                                    __b
+                                    __b.bind_lvalue_const()
                                 } else {
-                                    __a
+                                    __a.bind_lvalue_const()
                                 }
                             }
                         })

@@ -46,7 +46,7 @@ impl p1_memberwise_in_declaration_order_Date {
                 return cmp;
             }
         }
-        return (*((&raw const libcc2rs::STRONG_ORDERING_EQUAL).as_ptr()
+        return (*(((&raw const libcc2rs::STRONG_ORDERING_EQUAL).bind_lvalue_const()).as_ptr()
             as *const libcc2rs::StrongOrdering));
     }
     pub unsafe fn operator_eq(
@@ -221,7 +221,7 @@ impl p2_common_comparison_category_Reading {
             }
         }
         return libcc2rs::PartialOrdering::from(
-            (*((&raw const libcc2rs::STRONG_ORDERING_EQUAL).as_ptr()
+            (*(((&raw const libcc2rs::STRONG_ORDERING_EQUAL).bind_lvalue_const()).as_ptr()
                 as *const libcc2rs::StrongOrdering)),
         );
     }
@@ -426,9 +426,9 @@ pub unsafe fn test_2() {
             let __a: *const _ = &mut third;
             let __b: *const _ = &mut half;
             if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
-                __b
+                __b.bind_lvalue_const()
             } else {
-                __a
+                __a.bind_lvalue_const()
             }
         })
         .as_ptr() as *const weak_ordering_from_user_operator_Fraction))
@@ -440,9 +440,9 @@ pub unsafe fn test_2() {
             let __a: *const _ = &mut third;
             let __b: *const _ = &mut half;
             if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
-                __b
+                __b.bind_lvalue_const()
             } else {
-                __a
+                __a.bind_lvalue_const()
             }
         })
         .as_ptr() as *const weak_ordering_from_user_operator_Fraction))
@@ -466,18 +466,18 @@ impl partial_ordering_from_user_operator_Interval {
         let this = (this.as_ptr() as *const partial_ordering_from_user_operator_Interval);
         let other = (other.as_ptr() as *const partial_ordering_from_user_operator_Interval);
         if (((*this).high) < ((*other).low)) {
-            return (*((&raw const libcc2rs::PARTIAL_ORDERING_LESS).as_ptr()
+            return (*(((&raw const libcc2rs::PARTIAL_ORDERING_LESS).bind_lvalue_const()).as_ptr()
                 as *const libcc2rs::PartialOrdering));
         }
         if (((*other).high) < ((*this).low)) {
-            return (*((&raw const libcc2rs::PARTIAL_ORDERING_GREATER).as_ptr()
+            return (*(((&raw const libcc2rs::PARTIAL_ORDERING_GREATER).bind_lvalue_const()).as_ptr()
                 as *const libcc2rs::PartialOrdering));
         }
         if (((*this).low) == ((*other).low)) && (((*this).high) == ((*other).high)) {
-            return (*((&raw const libcc2rs::PARTIAL_ORDERING_EQUIVALENT).as_ptr()
-                as *const libcc2rs::PartialOrdering));
+            return (*(((&raw const libcc2rs::PARTIAL_ORDERING_EQUIVALENT).bind_lvalue_const())
+                .as_ptr() as *const libcc2rs::PartialOrdering));
         }
-        return (*((&raw const libcc2rs::PARTIAL_ORDERING_UNORDERED).as_ptr()
+        return (*(((&raw const libcc2rs::PARTIAL_ORDERING_UNORDERED).bind_lvalue_const()).as_ptr()
             as *const libcc2rs::PartialOrdering));
     }
 }
@@ -568,7 +568,7 @@ pub unsafe fn test_3() {
             )),
         );
         let __b = libcc2rs::PartialOrdering::from(
-            (*((&raw const libcc2rs::PARTIAL_ORDERING_UNORDERED).as_ptr()
+            (*(((&raw const libcc2rs::PARTIAL_ORDERING_UNORDERED).bind_lvalue_const()).as_ptr()
                 as *const libcc2rs::PartialOrdering)),
         );
         libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
