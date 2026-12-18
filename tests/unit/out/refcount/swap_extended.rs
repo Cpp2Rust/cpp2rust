@@ -75,7 +75,7 @@ fn main_0() -> i32 {
             LvalueRef::bind((Ptr::alloc(10)).offset((0) as isize)),
         )
     });
-    let j: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Ptr::alloc(11).to_owned_opt()));
+    let j: Value<Option<Value<i32>>> = Rc::new(RefCell::new((Ptr::alloc(11)).to_owned_opt()));
     let _dtor_j = std::mem::DropGuard::new(j.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });

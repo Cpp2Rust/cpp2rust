@@ -131,11 +131,11 @@ impl DisjointSet {
             let mut i: i32 = 0;
             'loop_: while (i < this.with(|__s| __s.n)) {
                 'for_body: {
-                    this.with(|__s| __s.parent.clone())
+                    (this.with(|__s| __s.parent.clone()))
                         .decay()
                         .offset((i as usize))
                         .write(i);
-                    this.with(|__s| __s.rank.clone())
+                    (this.with(|__s| __s.rank.clone()))
                         .decay()
                         .offset((i as usize))
                         .write(1);
@@ -146,8 +146,7 @@ impl DisjointSet {
     }
     pub fn find(this: LvalueRef<Self>, mut x: i32) -> i32 {
         let this = this.as_pointer();
-        if ((this
-            .with(|__s| __s.parent.clone())
+        if (((this.with(|__s| __s.parent.clone()))
             .decay()
             .offset((x as usize))
             .read())
@@ -156,20 +155,18 @@ impl DisjointSet {
             let __rhs = ({
                 DisjointSet::find(
                     LvalueRef::bind(this.clone()),
-                    (this
-                        .with(|__s| __s.parent.clone())
+                    ((this.with(|__s| __s.parent.clone()))
                         .decay()
                         .offset((x as usize))
                         .read()),
                 )
             });
-            this.with(|__s| __s.parent.clone())
+            (this.with(|__s| __s.parent.clone()))
                 .decay()
                 .offset((x as usize))
                 .write(__rhs);
         }
-        return (this
-            .with(|__s| __s.parent.clone())
+        return ((this.with(|__s| __s.parent.clone()))
             .decay()
             .offset((x as usize))
             .read());
@@ -181,47 +178,42 @@ impl DisjointSet {
         if (xset == yset) {
             return;
         }
-        if ((this
-            .with(|__s| __s.rank.clone())
+        if (((this.with(|__s| __s.rank.clone()))
             .decay()
             .offset((xset as usize))
             .read())
-            < (this
-                .with(|__s| __s.rank.clone())
+            < ((this.with(|__s| __s.rank.clone()))
                 .decay()
                 .offset((yset as usize))
                 .read()))
         {
-            this.with(|__s| __s.parent.clone())
+            (this.with(|__s| __s.parent.clone()))
                 .decay()
                 .offset((xset as usize))
                 .write(yset);
-        } else if ((this
-            .with(|__s| __s.rank.clone())
+        } else if (((this.with(|__s| __s.rank.clone()))
             .decay()
             .offset((xset as usize))
             .read())
-            > (this
-                .with(|__s| __s.rank.clone())
+            > ((this.with(|__s| __s.rank.clone()))
                 .decay()
                 .offset((yset as usize))
                 .read()))
         {
-            this.with(|__s| __s.parent.clone())
+            (this.with(|__s| __s.parent.clone()))
                 .decay()
                 .offset((yset as usize))
                 .write(xset);
         } else {
-            this.with(|__s| __s.parent.clone())
+            (this.with(|__s| __s.parent.clone()))
                 .decay()
                 .offset((yset as usize))
                 .write(xset);
-            this.with(|__s| __s.rank.clone())
+            (this.with(|__s| __s.rank.clone()))
                 .decay()
                 .offset((xset as usize))
                 .write(
-                    ((this
-                        .with(|__s| __s.rank.clone())
+                    (((this.with(|__s| __s.rank.clone()))
                         .decay()
                         .offset((xset as usize))
                         .read())
@@ -289,18 +281,15 @@ pub fn MSTKruskal_2(graph: LvalueRef<Graph>) -> f64 {
         let mut i: i32 = 0;
         'loop_: while ({ i } < { graph.with(|__s| __s.E) }) {
             'for_body: {
-                let mut x: i32 = graph
-                    .with(|__s| __s.edges.clone())
+                let mut x: i32 = (graph.with(|__s| __s.edges.clone()))
                     .decay()
                     .offset((i as usize))
                     .with(|__s| __s.u);
-                let mut y: i32 = graph
-                    .with(|__s| __s.edges.clone())
+                let mut y: i32 = (graph.with(|__s| __s.edges.clone()))
                     .decay()
                     .offset((i as usize))
                     .with(|__s| __s.v);
-                let mut w: f64 = graph
-                    .with(|__s| __s.edges.clone())
+                let mut w: f64 = (graph.with(|__s| __s.edges.clone()))
                     .decay()
                     .offset((i as usize))
                     .with(|__s| __s.weight);
@@ -335,41 +324,41 @@ fn main_0() -> i32 {
     let _dtor_graph = std::mem::DropGuard::new(graph.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    { (*graph.borrow()).edges.clone() }
+    ({ (*graph.borrow()).edges.clone() })
         .decay()
-        .offset(0_usize)
+        .offset((0_usize))
         .write(Edge {
             u: 0,
             v: 1,
             weight: 10_f64,
         });
-    { (*graph.borrow()).edges.clone() }
+    ({ (*graph.borrow()).edges.clone() })
         .decay()
-        .offset(1_usize)
+        .offset((1_usize))
         .write(Edge {
             u: 1,
             v: 3,
             weight: 15_f64,
         });
-    { (*graph.borrow()).edges.clone() }
+    ({ (*graph.borrow()).edges.clone() })
         .decay()
-        .offset(2_usize)
+        .offset((2_usize))
         .write(Edge {
             u: 2,
             v: 3,
             weight: 4_f64,
         });
-    { (*graph.borrow()).edges.clone() }
+    ({ (*graph.borrow()).edges.clone() })
         .decay()
-        .offset(3_usize)
+        .offset((3_usize))
         .write(Edge {
             u: 2,
             v: 0,
             weight: 6_f64,
         });
-    { (*graph.borrow()).edges.clone() }
+    ({ (*graph.borrow()).edges.clone() })
         .decay()
-        .offset(4_usize)
+        .offset((4_usize))
         .write(Edge {
             u: 0,
             v: 3,

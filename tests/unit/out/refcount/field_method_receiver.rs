@@ -113,7 +113,7 @@ pub fn run_0(mut o: Ptr<S>) {
         )
     });
     assert!(
-        (({
+        ((({
             Counter::get(LvalueRef::bind(
                 array_field_ptr!(o, arr).offset((0) as isize),
             ))
@@ -122,7 +122,7 @@ pub fn run_0(mut o: Ptr<S>) {
                 Counter::get(LvalueRef::bind(
                     array_field_ptr!(o, arr).offset((1) as isize),
                 ))
-            }) == 0)
+            }) == 0))
     );
     ({ Counter::take(LvalueRef::bind(field_ptr!(o, c)), (field_ptr!(o, c))) });
     assert!((({ Counter::get(LvalueRef::bind(field_ptr!(o, c)),) }) == 0));
@@ -137,8 +137,8 @@ pub fn run_0(mut o: Ptr<S>) {
         .bind_rvalue(),
     );
     assert!(
-        (CxxVector::size((field_ptr!(o, v)).bind_lvalue_const()) == 1_usize)
-            && ((CxxVector::element((field_ptr!(o, v)).bind_lvalue(), 0_usize).read()) == 1)
+        ((CxxVector::size((field_ptr!(o, v)).bind_lvalue_const()) == 1_usize)
+            && ((CxxVector::element((field_ptr!(o, v)).bind_lvalue(), (0_usize)).read()) == 1))
     );
     assert!((o.with(|__s| __s.tag) == 1));
 }

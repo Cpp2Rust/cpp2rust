@@ -10,11 +10,11 @@ use std::rc::Rc;
 pub unsafe fn fn_0(__return: *mut Vec<libc::c_char>, v: ParameterObject<Vec<libc::c_char>>) {
     let v = (v.as_ptr() as *mut Vec<libc::c_char>);
     __return.write({
-        let mut __tmp2 = (*v).clone();
+        let mut __tmp2 = ((*v).clone());
         __tmp2.pop();
         __tmp2.extend_from_slice(::std::slice::from_raw_parts(
-            c" str".as_ptr(),
-            (0..).position(|i| *c" str".as_ptr().add(i) == 0).unwrap(),
+            (c" str".as_ptr()),
+            (0..).position(|i| *(c" str".as_ptr()).add(i) == 0).unwrap(),
         ));
         __tmp2.push(0);
         __tmp2
@@ -46,7 +46,7 @@ pub unsafe fn log_fmt_4(mut fmt: *const libc::c_char, mut v: i32) {
 }
 pub unsafe fn put_5(out: LvalueRef<::libc::FILE>, mut s: *const libc::c_char) {
     let out = (out.as_ptr() as *mut ::libc::FILE);
-    libc::fputs(s, (out));
+    libc::fputs((s), (out));
 }
 pub fn main() {
     unsafe {
@@ -72,16 +72,16 @@ unsafe fn main_0() -> i32 {
         c"hello world".as_ptr() as *const libc::c_char,
     );
     let mut in_: *mut ::libc::FILE = c_stdin();
-    assert!(!((in_).is_null()));
+    assert!((!((in_).is_null())));
     libc::printf(
         c"%s\n".as_ptr() as *const libc::c_char,
         (c"printf".as_ptr()),
     );
     libc::printf(c"hello world".as_ptr() as *const libc::c_char);
     let mut s: Vec<libc::c_char> = std::slice::from_raw_parts(
-        c"a string".as_ptr(),
+        (c"a string".as_ptr()),
         (0..)
-            .take_while(|&i| *c"a string".as_ptr().add(i) != 0)
+            .take_while(|&i| *(c"a string".as_ptr()).add(i) != 0)
             .count()
             + 1,
     )
@@ -89,7 +89,7 @@ unsafe fn main_0() -> i32 {
     let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    libc::printf(c"%s\n".as_ptr() as *const libc::c_char, (s.as_mut_ptr()));
+    libc::printf(c"%s\n".as_ptr() as *const libc::c_char, ((s).as_mut_ptr()));
     {
         temporary!(__tmp_1: Vec<libc::c_char> = ZeroInitialization::zero_init());
         temporary!(__tmp_0: Vec<libc::c_char> = ZeroInitialization::zero_init());
@@ -100,8 +100,11 @@ unsafe fn main_0() -> i32 {
                 ({
                     temporary!(
                         __tmp_1 = std::slice::from_raw_parts(
-                            c"foo".as_ptr(),
-                            (0..).take_while(|&i| *c"foo".as_ptr().add(i) != 0).count() + 1
+                            (c"foo".as_ptr()),
+                            (0..)
+                                .take_while(|&i| *(c"foo".as_ptr()).add(i) != 0)
+                                .count()
+                                + 1
                         )
                         .to_vec()
                     );

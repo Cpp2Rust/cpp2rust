@@ -54,14 +54,16 @@ unsafe fn main_0() -> i32 {
     });
     {
         temporary!(__tmp_4: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        assert!(NotEqualComparable::is_not_equal(
-            (&mut it).bind_lvalue_const(),
-            (temporary!(
-                __tmp_4,
-                (&raw mut __tmp_4).write(CxxVector::end((&mut v).bind_lvalue()))
+        assert!(
+            (NotEqualComparable::is_not_equal(
+                (&mut it).bind_lvalue_const(),
+                (temporary!(
+                    __tmp_4,
+                    (&raw mut __tmp_4).write(CxxVector::end((&mut v).bind_lvalue()))
+                ))
+                .bind_lvalue_const()
             ))
-            .bind_lvalue_const()
-        ))
+        )
     };
     assert!(((*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()) == (7)));
     {
@@ -146,8 +148,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((*CxxVector::element((&mut v).bind_lvalue(), 0_usize)) == (4))
-            && ((*CxxVector::element((&mut v).bind_lvalue(), 1_usize)) == (7))
+        (((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))) == (4))
+            && ((*CxxVector::element((&mut v).bind_lvalue(), (1_usize))) == (7)))
     );
     return 0;
 }

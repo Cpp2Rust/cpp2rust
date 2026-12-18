@@ -26,7 +26,7 @@ fn main_0() -> i32 {
     ({ run_2(FnPtr::<fn(Ptr<i32>)>::new(zero_out_1), (a.as_pointer())) });
     assert!(({ ((*a.borrow()) == 0) }));
     let mut fn_: FnPtr<fn(Ptr<i32>)> = FnPtr::<fn(Ptr<i32>)>::new(negate_0);
-    assert!(!((fn_).is_null()));
+    assert!((!((fn_).is_null())));
     let b: Value<i32> = Rc::new(RefCell::new(10));
     ({ fn_.call((b.as_pointer())) });
     assert!(({ ((*b.borrow()) == -10_i32) }));

@@ -119,7 +119,7 @@ unsafe fn main_0() -> i32 {
     ();
     unused_noncopyable_param_5(LvalueRef::bind(&g));
     assert!(
-        ((*g.value
+        ((*(g.value)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
             == (9))

@@ -21,10 +21,10 @@ unsafe fn main_0() -> i32 {
                 .bind_parameter_object(),
         )
     ));
-    assert!(*CxxVector::element((&mut v).bind_lvalue(), 0_usize));
-    let mut r: *mut bool = CxxVector::element((&mut v).bind_lvalue(), 0_usize);
-    let mut copy: *mut bool = r;
-    assert!(*copy);
+    assert!((*(CxxVector::element((&mut v).bind_lvalue(), (0_usize)))));
+    let mut r: *mut bool = CxxVector::element((&mut v).bind_lvalue(), (0_usize));
+    let mut copy: *mut bool = (r);
+    assert!((*(copy)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -38,9 +38,9 @@ pub fn fill_1(arr: LvalueRef<Option<Value<Box<[Ptr<i32>]>>>>, n1: LvalueRef<i32>
             )
         }),
     ));
-    ({ (*arr.upgrade().deref()).decay().offset(0_usize) })
+    ({ (*arr.upgrade().deref()).decay().offset((0_usize)) })
         .write(({ (*pair.borrow()).x1.clone() }).clone());
-    ({ (*arr.upgrade().deref()).decay().offset(1_usize) })
+    ({ (*arr.upgrade().deref()).decay().offset((1_usize)) })
         .write(({ (*pair.borrow()).x2.clone() }).clone());
 }
 pub fn any_2(arr: LvalueRef<Option<Value<Box<[Ptr<i32>]>>>>, n1: LvalueRef<i32>) -> bool {

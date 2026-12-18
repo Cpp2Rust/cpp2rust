@@ -14,7 +14,7 @@ pub unsafe fn change_0(n: LvalueRef<Option<Box<i32>>>) {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     {
-        (*n) = m.take();
+        (*n) = (m).take();
     };
 }
 pub fn main() {
@@ -30,7 +30,8 @@ unsafe fn main_0() -> i32 {
     });
     change_0(LvalueRef::bind(&mut n));
     assert!(
-        ((*n.as_deref()
+        ((*(n)
+            .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
             == (20))
     );
@@ -38,8 +39,8 @@ unsafe fn main_0() -> i32 {
     let _dtor_empty = std::mem::DropGuard::new(&raw mut empty, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    assert!(empty.is_none());
-    assert!(n.is_some());
+    assert!(((empty).is_none()));
+    assert!(((n).is_some()));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

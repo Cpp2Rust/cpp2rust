@@ -28,11 +28,11 @@ pub unsafe fn fill_1(arr: LvalueRef<Option<Box<[*mut i32]>>>, n1: LvalueRef<i32>
     (*(*arr)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut *mut i32)
-        .add(0_usize)) = (pair.x1);
+        .add((0_usize))) = (pair.x1);
     (*(*arr)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut *mut i32)
-        .add(1_usize)) = (pair.x2);
+        .add((1_usize))) = (pair.x2);
 }
 pub unsafe fn any_2(arr: LvalueRef<Option<Box<[*mut i32]>>>, n1: LvalueRef<i32>) -> bool {
     let arr = (arr.as_ptr() as *mut Option<Box<[*mut i32]>>);

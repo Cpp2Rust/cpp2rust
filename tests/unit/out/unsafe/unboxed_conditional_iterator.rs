@@ -87,14 +87,17 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                 });
                 {
                     temporary!(__tmp_2: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
-                    assert!(NotEqualComparable::is_not_equal(
-                        (&mut it).bind_lvalue_const(),
-                        (temporary!(
-                            __tmp_2,
-                            (&raw mut __tmp_2).write(CxxVector::end((&mut items).bind_lvalue()))
+                    assert!(
+                        (NotEqualComparable::is_not_equal(
+                            (&mut it).bind_lvalue_const(),
+                            (temporary!(
+                                __tmp_2,
+                                (&raw mut __tmp_2)
+                                    .write(CxxVector::end((&mut items).bind_lvalue()))
+                            ))
+                            .bind_lvalue_const()
                         ))
-                        .bind_lvalue_const()
-                    ))
+                    )
                 };
                 {
                     temporary!(__tmp_4: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
@@ -180,9 +183,9 @@ unsafe fn main_0() -> i32 {
     let mut code: [u32; 4] = [0_u32; 4];
     lehmer_3((sigma.as_mut_ptr()).cast_const(), 4_u32, code.as_mut_ptr());
     assert!(
-        ((((code[(0) as usize]) == (2_u32)) && ((code[(1) as usize]) == (0_u32)))
+        (((((code[(0) as usize]) == (2_u32)) && ((code[(1) as usize]) == (0_u32)))
             && ((code[(2) as usize]) == (1_u32)))
-            && ((code[(3) as usize]) == (0_u32))
+            && ((code[(3) as usize]) == (0_u32)))
     );
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),

@@ -104,7 +104,7 @@ pub unsafe fn test_1() {
         temporary!(__tmp_1: (i32, p1_convertible_to_Ratio) = ZeroInitialization::zero_init());
         match ((temporary!(
             __tmp_1 = (
-                3,
+                (3),
                 (p1_convertible_to_Ratio {
                     numerator: 10,
                     denominator: 5,
@@ -132,28 +132,32 @@ pub unsafe fn test_1() {
             }
         }
     });
-    assert!(((converted.0.value) == (3)) && ((converted.1) == (2)));
+    assert!(((((converted).0.value) == (3)) && (((converted).1) == (2))));
 }
 pub unsafe fn test_2() {
-    let mut source: (i32, i16) = (1, (2 as i16));
+    let mut source: (i32, i16) = ((1), (2 as i16));
     object!(converted, ((i64, i32)), |converted| {
         {
-            let (__return, (__arg0,)) =
-                (&raw mut (*(converted)).0, ((&mut source.0).bind_lvalue(),));
+            let (__return, (__arg0,)) = (
+                &raw mut (*(converted)).0,
+                ((&mut (source).0).bind_lvalue(),),
+            );
             let __arg0 = (__arg0.as_ptr() as *mut i32);
             __return.write(((*__arg0) as i64));
         };
         {
-            let (__return, (__arg0,)) =
-                (&raw mut (*(converted)).1, ((&mut source.1).bind_lvalue(),));
+            let (__return, (__arg0,)) = (
+                &raw mut (*(converted)).1,
+                ((&mut (source).1).bind_lvalue(),),
+            );
             let __arg0 = (__arg0.as_ptr() as *mut i16);
             __return.write(((*__arg0) as i32));
         };
     });
-    assert!(((converted.0) == (1_i64)) && ((converted.1) == (2)));
+    assert!(((((converted).0) == (1_i64)) && (((converted).1) == (2))));
     object!(flags, ((bool, f64)), |flags| {
         temporary!(__tmp_3: (i32, i32) = ZeroInitialization::zero_init());
-        match ((temporary!(__tmp_3 = (3, 4)) as *mut (i32, i32)),) {
+        match ((temporary!(__tmp_3 = ((3), (4))) as *mut (i32, i32)),) {
             (__tmp_2,) => {
                 {
                     let (__return, (__arg0,)) =
@@ -170,7 +174,7 @@ pub unsafe fn test_2() {
             }
         }
     });
-    assert!((flags.0) && ((flags.1) == (4_f64)));
+    assert!((((flags).0) && (((flags).1) == (4_f64))));
 }
 pub fn main() {
     unsafe {

@@ -489,8 +489,8 @@ pub unsafe fn test_26() {
         ((::std::mem::size_of::<LifetimeTracked>()) == (::std::mem::size_of::<LifetimeTracked>()))
     );
     assert!(((::std::mem::size_of::<i32>()) == (::std::mem::size_of::<i32>())));
-    assert!(!(false));
-    assert!(!(false));
+    assert!((!(false)));
+    assert!((!(false)));
     let mut n: i32 = 3;
     assert!(((n) == (3)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut noisy_calls_24)) == (0)));
@@ -520,7 +520,7 @@ pub unsafe fn test_28() {
         p9_destructor_not_potentially_invoked_HasUndefinedDestructor::constructor_1(__p);
         __p
     };
-    assert!(!((p).is_null()));
+    assert!((!((p).is_null())));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut t_ctors_27)) == (1)));
 }
 pub static mut ctor_calls_29: std::cell::LazyCell<i32> =
@@ -677,7 +677,7 @@ pub unsafe fn identity_50(
     return p;
 }
 pub unsafe fn test_51() {
-    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut x1_48)).is_null());
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut x1_48)).is_null()));
     assert!(
         ((identity_50((*std::cell::LazyCell::force_mut(&mut *&raw mut x2_49)),))
             == (*std::cell::LazyCell::force_mut(&mut *&raw mut x1_48)))
@@ -685,7 +685,7 @@ pub unsafe fn test_51() {
     let mut pp: *mut *mut p13_pointer_to_incomplete_class_X =
         (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut x1_48))
             as *mut *mut p13_pointer_to_incomplete_class_X);
-    assert!((*pp).is_null());
+    assert!(((*pp).is_null()));
 }
 pub fn main() {
     unsafe {

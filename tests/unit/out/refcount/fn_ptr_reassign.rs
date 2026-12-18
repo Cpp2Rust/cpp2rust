@@ -27,9 +27,9 @@ fn main_0() -> i32 {
     fn_ = FnPtr::<fn(i32, i32) -> i32>::new(mul_2);
     assert!((({ fn_.call(6, 7,) }) == 42));
     fn_ = FnPtr::<fn(i32, i32) -> i32>::null();
-    assert!((fn_).is_null());
+    assert!(((fn_).is_null()));
     fn_ = FnPtr::<fn(i32, i32) -> i32>::new(add_0);
-    assert!(!((fn_).is_null()));
+    assert!((!((fn_).is_null())));
     assert!((({ fn_.call(1, 1,) }) == 2));
     return 0;
 }

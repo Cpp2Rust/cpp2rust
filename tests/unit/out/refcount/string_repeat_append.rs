@@ -10,7 +10,7 @@ pub fn append_to_reference_0(s: LvalueRef<Vec<i8>>) {
     let s = s.as_pointer();
     s.with_mut(|__b0| {
         (*__b0).pop();
-        (*__b0).resize((*__b0).len() + 1_usize, ('r' as i8));
+        (*__b0).resize((*__b0).len() + (1_usize), ('r' as i8));
         (*__b0).push(0);
     });
 }
@@ -118,7 +118,7 @@ fn main_0() -> i32 {
                                         }
                                         s.with_mut(|__b0| {
                                             (*__b0).pop();
-                                            (*__b0).resize((*__b0).len() + count, character);
+                                            (*__b0).resize((*__b0).len() + (count), (character));
                                             (*__b0).push(0);
                                         });
                                         assert!(
@@ -127,7 +127,7 @@ fn main_0() -> i32 {
                                                     == (length).wrapping_add(count))
                                             })
                                         );
-                                        let mut data: Ptr<i8> = s.decay();
+                                        let mut data: Ptr<i8> = (s.decay());
                                         {
                                             let mut i: usize = 0_usize;
                                             'loop_: while (i < (length).wrapping_add(count)) {
@@ -170,7 +170,7 @@ fn main_0() -> i32 {
         }
     }
     let unboxed: Value<Vec<i8>> = Rc::new(RefCell::new({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"a").to_c_bytes();
+        let mut __bytes = (Ptr::<i8>::from_string_literal(b"a")).to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
@@ -179,18 +179,18 @@ fn main_0() -> i32 {
     });
     unboxed.with_mut(|__b0| {
         (*__b0).pop();
-        (*__b0).resize((*__b0).len() + 2_usize, ('b' as i8));
+        (*__b0).resize((*__b0).len() + (2_usize), ('b' as i8));
         (*__b0).push(0);
     });
     assert!(
         ({
-            Ptr::<i8>::from_string_literal(b"abb").with_c_str(|__s| {
+            (Ptr::<i8>::from_string_literal(b"abb")).with_c_str(|__s| {
                 (*unboxed.borrow())[..(*unboxed.borrow()).len().saturating_sub(1)] == *__s
             })
         })
     );
     let indirect: Value<Vec<i8>> = Rc::new(RefCell::new({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"c").to_c_bytes();
+        let mut __bytes = (Ptr::<i8>::from_string_literal(b"c")).to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
@@ -200,7 +200,7 @@ fn main_0() -> i32 {
     ({ append_to_reference_0(LvalueRef::bind(indirect.as_pointer())) });
     assert!(
         ({
-            Ptr::<i8>::from_string_literal(b"cr").with_c_str(|__s| {
+            (Ptr::<i8>::from_string_literal(b"cr")).with_c_str(|__s| {
                 (*indirect.borrow())[..(*indirect.borrow()).len().saturating_sub(1)] == *__s
             })
         })
@@ -208,18 +208,18 @@ fn main_0() -> i32 {
     let mut pointer: Ptr<Vec<i8>> = (indirect.as_pointer());
     pointer.with_mut(|__b0| {
         (*__b0).pop();
-        (*__b0).resize((*__b0).len() + 0_usize, ('\0' as i8));
+        (*__b0).resize((*__b0).len() + (0_usize), ('\0' as i8));
         (*__b0).push(0);
     });
     assert!(
         ({
-            Ptr::<i8>::from_string_literal(b"cr").with_c_str(|__s| {
+            (Ptr::<i8>::from_string_literal(b"cr")).with_c_str(|__s| {
                 (*indirect.borrow())[..(*indirect.borrow()).len().saturating_sub(1)] == *__s
             })
         })
     );
     let chained: Value<Vec<i8>> = Rc::new(RefCell::new({
-        let mut __bytes = Ptr::<i8>::from_string_literal(b"a").to_c_bytes();
+        let mut __bytes = (Ptr::<i8>::from_string_literal(b"a")).to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
@@ -229,18 +229,18 @@ fn main_0() -> i32 {
     {
         chained.with_mut(|__b0| {
             (*__b0).pop();
-            (*__b0).resize((*__b0).len() + 3_usize, ('x' as i8));
+            (*__b0).resize((*__b0).len() + (3_usize), ('x' as i8));
             (*__b0).push(0);
         });
         chained.with_mut(|__b0| {
             (*__b0).pop();
-            (*__b0).resize((*__b0).len() + 2_usize, ('y' as i8));
+            (*__b0).resize((*__b0).len() + (2_usize), ('y' as i8));
             (*__b0).push(0);
         })
     };
     assert!(
         ({
-            Ptr::<i8>::from_string_literal(b"axxxyy").with_c_str(|__s| {
+            (Ptr::<i8>::from_string_literal(b"axxxyy")).with_c_str(|__s| {
                 (*chained.borrow())[..(*chained.borrow()).len().saturating_sub(1)] == *__s
             })
         })

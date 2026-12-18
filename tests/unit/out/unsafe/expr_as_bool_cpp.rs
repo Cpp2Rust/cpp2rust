@@ -40,10 +40,10 @@ unsafe fn main_0() -> i32 {
     if ((a) < (b)) {}
     assert!(((a) == (b)));
     assert!(
-        !(({
+        (!(({
             a = b;
             a
-        }) != 0)
+        }) != 0))
     );
     let mut c: bool = false;
     c = ({
@@ -90,9 +90,9 @@ unsafe fn main_0() -> i32 {
     let mut f: f32 = 2_f32;
     let mut fb: bool = (f != 0.0);
     let mut nf: bool = !(f != 0.0);
-    assert!(fb);
-    assert!(!(nf));
-    assert!(!(0_f64 != 0.0));
+    assert!((fb));
+    assert!((!(nf)));
+    assert!((!(0_f64 != 0.0)));
     let mut fi: i32 = ((f != 0.0) as i32);
     assert!(((fi) == (1)));
     return 0;

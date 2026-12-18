@@ -16,10 +16,10 @@ pub struct Point {
     pub y: i32,
 }
 pub unsafe fn set_0(mut ref_: *mut i32, mut val: i32) {
-    (*ref_) = val;
+    (*(ref_)) = val;
 }
 pub unsafe fn read_1(mut ref_: *mut i32) -> i32 {
-    let r: *mut i32 = ref_;
+    let r: *mut i32 = (ref_);
     return (*r);
 }
 pub fn main() {
@@ -31,22 +31,22 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut i1: i32 = 10;
     let mut ref_1: *mut i32 = (&mut i1).bind_lvalue().as_ptr();
-    (*ref_1) = 20;
-    let i2: *mut i32 = ref_1;
+    (*(ref_1)) = 20;
+    let i2: *mut i32 = (ref_1);
     (*i2) += 5;
     write!((*libcc2rs::cout_unsafe()), "{:}\n", i1,);
     let mut i3: i32 = 1;
     let mut i4: i32 = 2;
     let mut ref_3: *mut i32 = (&mut i3).bind_lvalue().as_ptr();
     let mut ref_4: *mut i32 = (&mut i4).bind_lvalue().as_ptr();
-    (*ref_3) = (*ref_4);
+    (*(ref_3)) = (*(ref_4));
     write!((*libcc2rs::cout_unsafe()), "{:} {:}\n", i3, i4,);
     set_0(ref_1, 99);
     write!((*libcc2rs::cout_unsafe()), "{:} {:}\n", i1, read_1(ref_1,),);
     let mut point: Point = Point { x: 3, y: 4 };
     let mut point_ref: *mut Point = (&mut point).bind_lvalue().as_ptr();
-    (*point_ref).x = 30;
-    (*point_ref).y = 40;
+    (*(point_ref)).x = 30;
+    (*(point_ref)).y = 40;
     write!((*libcc2rs::cout_unsafe()), "{:} {:}\n", point.x, point.y,);
     return 0;
 }

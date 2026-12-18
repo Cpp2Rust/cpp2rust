@@ -22,28 +22,28 @@ unsafe fn main_0() -> i32 {
         ('d' as libc::c_char),
         ('\0' as libc::c_char),
     ];
-    libc::fputs((buf.as_mut_ptr()).cast_const(), c_stdout());
-    libc::fputc((('|' as libc::c_char) as i32), c_stdout());
-    libc::puts((buf.as_mut_ptr()).cast_const());
+    libc::fputs(((buf.as_mut_ptr()).cast_const()), (c_stdout()));
+    libc::fputc((('|' as libc::c_char) as i32), (c_stdout()));
+    libc::puts(((buf.as_mut_ptr()).cast_const()));
     let mut s: Vec<libc::c_char> = {
         let mut __tmp_0 = { (buf.as_mut_ptr()).cast_const() };
         std::slice::from_raw_parts(
-            __tmp_0,
-            (0..).take_while(|&i| *__tmp_0.add(i) != 0).count() + 1,
+            (__tmp_0),
+            (0..).take_while(|&i| *(__tmp_0).add(i) != 0).count() + 1,
         )
         .to_vec()
     };
     let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    libc::printf(c"%zu\n".as_ptr() as *const libc::c_char, (s.len() - 1));
+    libc::printf(c"%zu\n".as_ptr() as *const libc::c_char, ((s).len() - 1));
     libc::printf(
         c"%zu %zu\n".as_ptr() as *const libc::c_char,
-        (libc::strlen((buf.as_mut_ptr()).cast_const())),
+        (libc::strlen(((buf.as_mut_ptr()).cast_const()))),
         ({
             let mut __tmp_1 = { (buf.as_mut_ptr()).cast_const() };
-            match s.iter().rposition(|&c| {
-                ::std::ffi::CStr::from_ptr(__tmp_1)
+            match (s).iter().rposition(|&c| {
+                ::std::ffi::CStr::from_ptr((__tmp_1))
                     .to_bytes()
                     .contains(&(c as u8))
             }) {
@@ -62,12 +62,12 @@ unsafe fn main_0() -> i32 {
     ])
         .as_ptr();
     let mut t: Vec<libc::c_char> =
-        std::slice::from_raw_parts(lit, (0..).take_while(|&i| *lit.add(i) != 0).count() + 1)
+        std::slice::from_raw_parts((lit), (0..).take_while(|&i| *(lit).add(i) != 0).count() + 1)
             .to_vec();
     let _dtor_t = std::mem::DropGuard::new(&raw mut t, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    libc::printf(c"%zu\n".as_ptr() as *const libc::c_char, (t.len() - 1));
+    libc::printf(c"%zu\n".as_ptr() as *const libc::c_char, ((t).len() - 1));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

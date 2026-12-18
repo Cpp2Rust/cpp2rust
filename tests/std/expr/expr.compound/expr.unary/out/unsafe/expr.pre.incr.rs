@@ -23,12 +23,12 @@ pub unsafe fn test_0() {
     (*x.prefix_inc()) = 7;
     assert!(((x) == (7)));
     let mut y: i32 = (*x.prefix_inc());
-    assert!(((y) == (8)) && ((x) == (8)));
+    assert!((((y) == (8)) && ((x) == (8))));
     let s: *mut i32 = r;
     (*(*s).prefix_inc()) = 1;
     assert!(((x) == (1)));
     let mut t: i32 = (*(*s).prefix_inc());
-    assert!(((t) == (2)) && ((x) == (2)));
+    assert!((((t) == (2)) && ((x) == (2))));
     let mut a: [i32; 3] = [1, 2, 3];
     let mut p: *mut i32 = a.as_mut_ptr();
     let q: *mut *mut i32 = &mut (*p.prefix_inc());
@@ -39,7 +39,7 @@ pub unsafe fn test_0() {
     let mut pc: *mut p1_result_is_updated_operand_Counter =
         (&mut c as *mut p1_result_is_updated_operand_Counter);
     let mut v: i32 = (*c.n.prefix_inc());
-    assert!(((v) == (1)) && (((*pc).n) == (1)));
+    assert!((((v) == (1)) && (((*pc).n) == (1))));
     (*c.n.prefix_inc()) = 4;
     assert!((((*pc).n) == (4)));
     let mut sum: i32 = 0;
@@ -52,12 +52,12 @@ pub unsafe fn test_0() {
             k.prefix_inc();
         }
     }
-    assert!(((sum) == (30)) && ((y) == (11)));
+    assert!((((sum) == (30)) && ((y) == (11))));
 }
 pub unsafe fn test_1() {
     let mut counter: u32 = 0_u32;
     let pre: *mut u32 = &mut (*counter.prefix_dec());
-    assert!(((pre) == (&mut counter as *mut u32)) && ((counter) == (!0_u32)));
+    assert!((((pre) == (&mut counter as *mut u32)) && ((counter) == (!0_u32))));
     let mut x: i32 = 5;
     let r: *mut i32 = &mut x;
     (*r).prefix_dec();
@@ -67,7 +67,7 @@ pub unsafe fn test_1() {
     let mut a: [i32; 3] = [1, 2, 3];
     let mut p: *mut i32 = a.as_mut_ptr().offset((2) as isize);
     let mut n: *mut i32 = (*p.prefix_dec());
-    assert!(((*n) == (2)) && ((n) == (p)));
+    assert!((((*n) == (2)) && ((n) == (p))));
 }
 pub static mut global_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
@@ -80,8 +80,8 @@ pub struct p1_operand_kinds_Pair {
 }
 pub unsafe fn test_3() {
     assert!(
-        ((*(*std::cell::LazyCell::force_mut(&mut *&raw mut global_2)).prefix_inc()) == (1))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_2)) == (1))
+        (((*(*std::cell::LazyCell::force_mut(&mut *&raw mut global_2)).prefix_inc()) == (1))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_2)) == (1)))
     );
     (*std::cell::LazyCell::force_mut(&mut *&raw mut global_2)).prefix_dec();
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut global_2)) == (0)));
@@ -95,17 +95,17 @@ pub unsafe fn test_3() {
     assert!(((*d.prefix_dec()) == (0.5_f64)));
     let mut pair: p1_operand_kinds_Pair = p1_operand_kinds_Pair { n: 1, d: 2_f64 };
     let mut pp: *mut p1_operand_kinds_Pair = (&mut pair as *mut p1_operand_kinds_Pair);
-    assert!(((*(*pp).n.prefix_inc()) == (2)) && ((pair.n) == (2)));
+    assert!((((*(*pp).n.prefix_inc()) == (2)) && ((pair.n) == (2))));
     pair.d.prefix_inc();
     assert!(((pair.d) == (3_f64)));
     let mut a: [i32; 3] = [1, 2, 3];
     let mut i: i32 = 0;
-    assert!(((*a[(*i.prefix_inc()) as usize].prefix_inc()) == (3)) && ((i) == (1)));
+    assert!((((*a[(*i.prefix_inc()) as usize].prefix_inc()) == (3)) && ((i) == (1))));
     let mut p: *mut i32 = a.as_mut_ptr();
     let mut qq: *mut *mut i32 = (&mut p as *mut *mut i32);
     (*qq).prefix_inc();
     assert!(((p) == (a.as_mut_ptr().offset((1) as isize))));
-    assert!(((*(*(*qq).prefix_inc())) == (3)) && ((p) == (a.as_mut_ptr().offset((2) as isize))));
+    assert!((((*(*(*qq).prefix_inc())) == (3)) && ((p) == (a.as_mut_ptr().offset((2) as isize)))));
     let mut x: i32 = 0;
     let mut px: *mut i32 = (&mut x as *mut i32);
     (*px).prefix_inc();

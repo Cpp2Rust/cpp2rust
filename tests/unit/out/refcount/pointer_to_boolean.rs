@@ -12,7 +12,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut x: Ptr<i32> = Ptr::<i32>::null();
-    assert!(!(!(x).is_null()));
+    assert!((!(!(x).is_null())));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

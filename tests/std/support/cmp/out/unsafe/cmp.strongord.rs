@@ -21,9 +21,9 @@ pub unsafe fn test_0() {
         ((g) == (&raw const (libcc2rs::STRONG_ORDERING_GREATER)
             as *const libcc2rs::StrongOrdering))
     );
-    assert!(libcc2rs::is_lt((*l)));
-    assert!(libcc2rs::is_eq((*e)));
-    assert!(libcc2rs::is_gt((*g)));
+    assert!((libcc2rs::is_lt((*l))));
+    assert!((libcc2rs::is_eq((*e))));
+    assert!((libcc2rs::is_gt((*g))));
 }
 pub fn main() {
     unsafe {

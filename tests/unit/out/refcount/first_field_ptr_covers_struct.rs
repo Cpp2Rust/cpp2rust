@@ -35,12 +35,12 @@ fn main_0() -> i32 {
         in_: In { a: 2_i16, b: 3_i16 },
         z: 4,
     }));
-    let mut p: Ptr<S> = libcc2rs::c_malloc(12usize).reinterpret_cast::<S>();
+    let mut p: Ptr<S> = libcc2rs::c_malloc((12usize)).reinterpret_cast::<S>();
     assert!((!((p).is_null())));
     {
         let mut __tmp_0 = { (field_ptr!(p, x)).to_any() };
-        __tmp_0.memcpy(&(src.as_pointer()).to_any(), 12usize);
-        (__tmp_0).clone()
+        (__tmp_0).memcpy(&((src.as_pointer()).to_any()), (12usize));
+        ((__tmp_0).clone())
     };
     assert!(
         ((((p.with(|__s| __s.x) == 1) && ((p.with(|__s| __s.in_.a) as i32) == 2))
@@ -50,8 +50,8 @@ fn main_0() -> i32 {
     let n: Value<In> = Rc::new(RefCell::new(In { a: 5_i16, b: 6_i16 }));
     {
         let mut __tmp_1 = { (field_ptr!(p, in_)).to_any() };
-        __tmp_1.memcpy(&(n.as_pointer()).to_any(), 4usize);
-        (__tmp_1).clone()
+        (__tmp_1).memcpy(&((n.as_pointer()).to_any()), (4usize));
+        ((__tmp_1).clone())
     };
     assert!(
         ((((p.with(|__s| __s.x) == 1) && ((p.with(|__s| __s.in_.a) as i32) == 5))
@@ -69,7 +69,7 @@ fn main_0() -> i32 {
         }
     }
     assert!(((p.with(|__s| __s.z) == 16843009) && ((p.with(|__s| __s.in_.b) as i32) == 6)));
-    libcc2rs::c_free((p).to_any());
+    libcc2rs::c_free(((p).to_any()));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

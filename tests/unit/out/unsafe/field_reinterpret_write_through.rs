@@ -859,27 +859,27 @@ pub unsafe fn check_struct_3(mut s: *mut S) {
     {
         let mut __tmp_0 = { ((&mut (*s).x as *mut i32) as *mut ::libc::c_void) };
         let mut __tmp_1 = { ((&mut twelve as *mut i32) as *const ::libc::c_void) };
-        if ::std::mem::size_of::<i32>() != 0 {
-            ::std::ptr::copy_nonoverlapping(__tmp_1, __tmp_0, ::std::mem::size_of::<i32>())
+        if (::std::mem::size_of::<i32>()) != 0 {
+            ::std::ptr::copy_nonoverlapping((__tmp_1), (__tmp_0), (::std::mem::size_of::<i32>()))
         }
-        __tmp_0
+        (__tmp_0)
     };
     assert!((((*s).x) == (12)));
     {
         let mut __tmp_2 = { ((&mut (*s).in_.b as *mut i32) as *mut ::libc::c_void) };
-        let byte_0 = __tmp_2 as *mut u8;
-        for offset in 0..::std::mem::size_of::<i32>() {
-            *byte_0.offset(offset as isize) = 51 as u8;
+        let byte_0 = (__tmp_2) as *mut u8;
+        for offset in 0..(::std::mem::size_of::<i32>()) {
+            *byte_0.offset(offset as isize) = (51) as u8;
         }
-        __tmp_2
+        (__tmp_2)
     };
     {
         let mut __tmp_3 = { ((&mut (*s).x as *mut i32) as *mut ::libc::c_void) };
-        let byte_0 = __tmp_3 as *mut u8;
-        for offset in 0..::std::mem::size_of::<i32>() {
-            *byte_0.offset(offset as isize) = 19 as u8;
+        let byte_0 = (__tmp_3) as *mut u8;
+        for offset in 0..(::std::mem::size_of::<i32>()) {
+            *byte_0.offset(offset as isize) = (19) as u8;
         }
-        __tmp_3
+        (__tmp_3)
     };
     check_final_2(s);
 }
@@ -893,21 +893,21 @@ unsafe fn main_0() -> i32 {
     let mut local: S = <S>::default();
     {
         let mut __tmp_4 = { ((&mut local as *mut S) as *mut ::libc::c_void) };
-        let byte_0 = __tmp_4 as *mut u8;
-        for offset in 0..::std::mem::size_of::<S>() {
-            *byte_0.offset(offset as isize) = 0 as u8;
+        let byte_0 = (__tmp_4) as *mut u8;
+        for offset in 0..(::std::mem::size_of::<S>()) {
+            *byte_0.offset(offset as isize) = (0) as u8;
         }
-        __tmp_4
+        (__tmp_4)
     };
     check_struct_3((&mut local as *mut S));
     let mut arr: [S; 2] = [<S>::default(); 2];
     {
         let mut __tmp_5 = { (arr.as_mut_ptr() as *mut ::libc::c_void) };
-        let byte_0 = __tmp_5 as *mut u8;
-        for offset in 0..::std::mem::size_of::<[S; 2]>() {
-            *byte_0.offset(offset as isize) = 0 as u8;
+        let byte_0 = (__tmp_5) as *mut u8;
+        for offset in 0..(::std::mem::size_of::<[S; 2]>()) {
+            *byte_0.offset(offset as isize) = (0) as u8;
         }
-        __tmp_5
+        (__tmp_5)
     };
     check_struct_3((&mut arr[(1) as usize] as *mut S));
     assert!(
@@ -917,19 +917,19 @@ unsafe fn main_0() -> i32 {
             0_u8,
         ) != 0)
     );
-    let mut heap: *mut S = (c_calloc(1_usize, ::std::mem::size_of::<S>()) as *mut S);
+    let mut heap: *mut S = (c_calloc((1_usize), (::std::mem::size_of::<S>())) as *mut S);
     assert!((!((heap).is_null())));
     check_struct_3(heap);
     c_free((heap as *mut ::libc::c_void));
-    let mut raw_: *mut u8 = (c_malloc(::std::mem::size_of::<S>()) as *mut u8);
+    let mut raw_: *mut u8 = (c_malloc((::std::mem::size_of::<S>())) as *mut u8);
     assert!((!((raw_).is_null())));
     {
         let mut __tmp_6 = { (raw_ as *mut ::libc::c_void) };
-        let byte_0 = __tmp_6 as *mut u8;
-        for offset in 0..::std::mem::size_of::<S>() {
-            *byte_0.offset(offset as isize) = 0 as u8;
+        let byte_0 = (__tmp_6) as *mut u8;
+        for offset in 0..(::std::mem::size_of::<S>()) {
+            *byte_0.offset(offset as isize) = (0) as u8;
         }
-        __tmp_6
+        (__tmp_6)
     };
     let mut view: *mut S = (raw_ as *mut S);
     check_struct_3(view);

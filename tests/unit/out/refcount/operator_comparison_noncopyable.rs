@@ -76,12 +76,12 @@ fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             operator_lt_1(
                 LvalueRef::bind(b.as_pointer()),
                 LvalueRef::bind(a.as_pointer()),
             )
-        })
+        }))
     );
     return 0;
 }

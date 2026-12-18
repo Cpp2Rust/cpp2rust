@@ -16,17 +16,17 @@ pub fn check_buf_0(
 ) {
     {
         let mut __tmp_0 = { (buf).to_any() };
-        __tmp_0.memset((165) as u8, (size as usize));
-        (__tmp_0).clone()
+        (__tmp_0).memset((165) as u8, (size as usize));
+        ((__tmp_0).clone())
     };
     let len: Value<libc::socklen_t> = Rc::new(RefCell::new(cap));
     assert!(
         ({
             let mut __tmp_1 = { buf.reinterpret_cast::<libcc2rs::Sockaddr>() };
             let mut __tmp_2 = { (len.as_pointer()) };
-            match nix::sys::socket::getsockname::<nix::sys::socket::SockaddrStorage>(fd) {
+            match nix::sys::socket::getsockname::<nix::sys::socket::SockaddrStorage>((fd)) {
                 Ok(__ss) => {
-                    Sockaddr::encode(&__ss, &__tmp_1, &__tmp_2);
+                    Sockaddr::encode(&__ss, &(__tmp_1), &(__tmp_2));
                     0
                 }
                 Err(__e) => {
@@ -37,7 +37,7 @@ pub fn check_buf_0(
         } == 0)
     );
     let mut copied: u32 = (if (cap < actual) { cap } else { actual } as u32);
-    assert!(((buf).to_any().memcmp(&full, (copied as usize)) == 0));
+    assert!((((buf).to_any()).memcmp(&(full), (copied as usize)) == 0));
     {
         let mut j: u32 = copied;
         'loop_: while (j < size) {
@@ -50,19 +50,19 @@ pub fn check_buf_0(
 }
 pub fn check_name_1(mut family: i32) {
     let mut fd: i32 = {
-        let __family = match family {
+        let __family = match (family) {
             ::libc::AF_INET => nix::sys::socket::AddressFamily::Inet,
             ::libc::AF_INET6 => nix::sys::socket::AddressFamily::Inet6,
             ::libc::AF_UNIX => nix::sys::socket::AddressFamily::Unix,
             __d => panic!("socket: unsupported domain {__d}"),
         };
-        let __flags = nix::sys::socket::SockFlag::from_bits_truncate(libc::SOCK_DGRAM);
-        let __ty = match libc::SOCK_DGRAM & !nix::sys::socket::SockFlag::all().bits() {
+        let __flags = nix::sys::socket::SockFlag::from_bits_truncate((libc::SOCK_DGRAM));
+        let __ty = match (libc::SOCK_DGRAM) & !nix::sys::socket::SockFlag::all().bits() {
             ::libc::SOCK_STREAM => nix::sys::socket::SockType::Stream,
             ::libc::SOCK_DGRAM => nix::sys::socket::SockType::Datagram,
             __t => panic!("socket: unsupported type {__t}"),
         };
-        let __proto = match 0 {
+        let __proto = match (0) {
             0 => None,
             ::libc::IPPROTO_TCP => Some(nix::sys::socket::SockProtocol::Tcp),
             ::libc::IPPROTO_UDP => Some(nix::sys::socket::SockProtocol::Udp),
@@ -80,17 +80,17 @@ pub fn check_name_1(mut family: i32) {
     let full: Value<libcc2rs::SockaddrStorage> = Rc::new(RefCell::new(Default::default()));
     {
         let mut __tmp_3 = { (full.as_pointer()).to_any() };
-        __tmp_3.memset((165) as u8, 128usize);
-        (__tmp_3).clone()
+        (__tmp_3).memset((165) as u8, (128usize));
+        ((__tmp_3).clone())
     };
     let len: Value<libc::socklen_t> = Rc::new(RefCell::new((128usize as libc::socklen_t)));
     assert!(
         ({
             let mut __tmp_4 = { (full.as_pointer()).reinterpret_cast::<libcc2rs::Sockaddr>() };
             let mut __tmp_5 = { (len.as_pointer()) };
-            match nix::sys::socket::getsockname::<nix::sys::socket::SockaddrStorage>(fd) {
+            match nix::sys::socket::getsockname::<nix::sys::socket::SockaddrStorage>((fd)) {
                 Ok(__ss) => {
-                    Sockaddr::encode(&__ss, &__tmp_4, &__tmp_5);
+                    Sockaddr::encode(&__ss, &(__tmp_4), &(__tmp_5));
                     0
                 }
                 Err(__e) => {
@@ -140,7 +140,7 @@ pub fn check_name_1(mut family: i32) {
                 } as u32);
                 let mut small: Ptr<u8> =
                     libcc2rs::c_malloc((size as usize)).reinterpret_cast::<u8>();
-                assert!(!(small).is_null());
+                assert!((!(small).is_null()));
                 ({
                     check_buf_0(
                         fd,
@@ -151,12 +151,12 @@ pub fn check_name_1(mut family: i32) {
                         actual,
                     )
                 });
-                libcc2rs::c_free((small).to_any());
+                libcc2rs::c_free(((small).to_any()));
             }
             i.prefix_inc();
         }
     }
-    assert!((FdRegistry::close(fd) == 0));
+    assert!((FdRegistry::close((fd)) == 0));
 }
 pub fn main() {
     __cpp2rust_init_globals();

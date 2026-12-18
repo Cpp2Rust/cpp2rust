@@ -45,7 +45,7 @@ impl H {
     pub unsafe fn constructor_1(this: *mut Self, values: LvalueRef<Const<CxxVector<i32>>>) {
         let values = (values.as_ptr() as *const CxxVector<i32>);
         (&raw mut (*this).last)
-            .write((*CxxVector::element_const((values).bind_lvalue_const(), 3_usize)));
+            .write((*CxxVector::element_const((values).bind_lvalue_const(), (3_usize))));
     }
 }
 pub fn main() {

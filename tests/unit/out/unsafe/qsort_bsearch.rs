@@ -22,8 +22,8 @@ unsafe fn main_0() -> i32 {
     let mut arr: [i32; 8] = [5, 2, 9, 1, 7, 3, 8, 4];
     libc::qsort(
         (arr.as_mut_ptr() as *mut ::libc::c_void),
-        8_usize,
-        ::std::mem::size_of::<i32>(),
+        (8_usize),
+        (::std::mem::size_of::<i32>()),
         Some(std::mem::transmute::<
             *const (),
             unsafe extern "C" fn(*const ::libc::c_void, *const ::libc::c_void) -> i32,
@@ -45,8 +45,8 @@ unsafe fn main_0() -> i32 {
     let mut hit: *mut i32 = ((libc::bsearch(
         ((&mut key as *mut i32) as *const ::libc::c_void),
         (arr.as_mut_ptr() as *const ::libc::c_void),
-        8_usize,
-        ::std::mem::size_of::<i32>(),
+        (8_usize),
+        (::std::mem::size_of::<i32>()),
         Some(std::mem::transmute::<
             *const (),
             unsafe extern "C" fn(*const ::libc::c_void, *const ::libc::c_void) -> i32,
@@ -61,8 +61,8 @@ unsafe fn main_0() -> i32 {
     let mut miss: *mut i32 = ((libc::bsearch(
         ((&mut miss_key as *mut i32) as *const ::libc::c_void),
         (arr.as_mut_ptr() as *const ::libc::c_void),
-        8_usize,
-        ::std::mem::size_of::<i32>(),
+        (8_usize),
+        (::std::mem::size_of::<i32>()),
         Some(std::mem::transmute::<
             *const (),
             unsafe extern "C" fn(*const ::libc::c_void, *const ::libc::c_void) -> i32,

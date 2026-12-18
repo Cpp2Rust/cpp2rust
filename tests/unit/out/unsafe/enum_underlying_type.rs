@@ -52,8 +52,8 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut flag: Flag = Flag_FLAG_ON;
-    assert!(flag);
-    assert!(!(Flag_FLAG_OFF));
+    assert!((flag));
+    assert!((!(Flag_FLAG_OFF)));
     flag = Flag_FLAG_OFF;
     assert!(((flag as i32) == (Flag_FLAG_OFF as i32)));
     let mut b: bool = flag;
@@ -78,7 +78,7 @@ unsafe fn main_0() -> i32 {
     assert!(((sc as i32) == (-2_i32)));
     assert!((((Scoped_POS as i8) as i32) == (2)));
     let mut he: HoldsEmpty = <HoldsEmpty>::default();
-    assert!(!(he.e));
+    assert!((!(he.e)));
     let mut ev: Empty = false;
     assert!(((ev as i32) == (he.e as i32)));
     return 0;

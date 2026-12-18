@@ -91,10 +91,10 @@ unsafe fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             let _a: *const V = &a;
             operator_eq_1(LvalueRef::bind(_a), LvalueRef::bind(&c))
-        })
+        }))
     );
     assert!(((scaled_2(LvalueRef::bind(&c), 2,)) == (8)));
     assert!(((scaled_3(LvalueRef::bind(&c), 1.5_f64,)) == (6_f64)));

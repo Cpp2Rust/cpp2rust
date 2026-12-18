@@ -176,10 +176,10 @@ unsafe fn main_0() -> i32 {
         })
     );
     assert!(
-        !(S::is(
+        (!(S::is(
             LvalueRef::bind(&raw const s),
             (&mut t as *mut S).cast_const(),
-        ))
+        )))
     );
     let mut p: *mut S = {
         let __p: *mut S = Box::leak(Box::new(<S>::zero_init()));
@@ -203,7 +203,7 @@ unsafe fn main_0() -> i32 {
     S::destroy(LvalueRef::bind(&raw mut (*h)));
     S::reset(LvalueRef::bind(&raw mut s));
     assert!(((s.a_) == (0)));
-    assert!((s.self__).is_null());
+    assert!(((s.self__).is_null()));
     assert!(
         ((({
             let _other: *mut S = (&mut s as *mut S);
@@ -229,7 +229,7 @@ unsafe fn main_0() -> i32 {
     assert!(((u.self__) == (&mut s as *mut S)));
     object!(s_const, S::constructor_1(100));
     object!(u1, S::constructor_3(1, (&s_const as *const S)));
-    assert!((u1.self__).is_null());
+    assert!(((u1.self__).is_null()));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

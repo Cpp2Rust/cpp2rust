@@ -244,21 +244,18 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut s: S = S { v: 5 };
     let cs: *const S = &s;
-    assert!(S::operator_eq(LvalueRef::bind(&raw const (*cs)), 5,));
-    assert!(S::operator_ne(LvalueRef::bind(&raw const (*cs)), 4,));
-    assert!(S::operator_lt(LvalueRef::bind(&raw const (*cs)), 6,));
-    assert!(S::operator_gt(LvalueRef::bind(&raw const (*cs)), 4.5_f64,));
-    assert!(S::operator_le(LvalueRef::bind(&raw const (*cs)), 5_i64,));
-    assert!(S::operator_ge(
-        LvalueRef::bind(&raw const (*cs)),
-        c"3".as_ptr(),
-    ));
-    assert!(operator_eq_0(5, LvalueRef::bind(&s),));
-    assert!(operator_ne_1(4, LvalueRef::bind(&s),));
-    assert!(operator_lt_2(4, LvalueRef::bind(&s),));
-    assert!(operator_gt_3(5.5_f64, LvalueRef::bind(&s),));
-    assert!(operator_le_4(5_i64, LvalueRef::bind(&s),));
-    assert!(operator_ge_6(c"7".as_ptr(), LvalueRef::bind(&s),));
+    assert!((S::operator_eq(LvalueRef::bind(&raw const (*cs)), 5,)));
+    assert!((S::operator_ne(LvalueRef::bind(&raw const (*cs)), 4,)));
+    assert!((S::operator_lt(LvalueRef::bind(&raw const (*cs)), 6,)));
+    assert!((S::operator_gt(LvalueRef::bind(&raw const (*cs)), 4.5_f64,)));
+    assert!((S::operator_le(LvalueRef::bind(&raw const (*cs)), 5_i64,)));
+    assert!((S::operator_ge(LvalueRef::bind(&raw const (*cs)), c"3".as_ptr(),)));
+    assert!((operator_eq_0(5, LvalueRef::bind(&s),)));
+    assert!((operator_ne_1(4, LvalueRef::bind(&s),)));
+    assert!((operator_lt_2(4, LvalueRef::bind(&s),)));
+    assert!((operator_gt_3(5.5_f64, LvalueRef::bind(&s),)));
+    assert!((operator_le_4(5_i64, LvalueRef::bind(&s),)));
+    assert!((operator_ge_6(c"7".as_ptr(), LvalueRef::bind(&s),)));
     assert!(
         ({
             let _a: *mut S = &mut s;
@@ -266,10 +263,10 @@ unsafe fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             let _a: *mut S = &mut s;
             operator_lt_5(LvalueRef::bind(_a), 6)
-        })
+        }))
     );
     return 0;
 }

@@ -72,7 +72,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut runtime_context: bool = ({ in_constant_context_6() });
-    assert!(!(runtime_context));
+    assert!((!(runtime_context)));
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([7, 8])));
     assert!((({ first_1(arr.decay(),) }) == 7));
     assert!((({ first_1(arr.decay().offset((1) as isize),) }) == 8));
@@ -86,20 +86,20 @@ fn main_0() -> i32 {
     let mut u: i32 = ({ use_4(Flag { v: 3 }) });
     assert!((u == 3));
     let mut ptr: Ptr<i32> = arr.decay();
-    assert!(!(ptr).is_null());
+    assert!((!(ptr).is_null()));
     let p: Value<P> = Rc::new(RefCell::new(P { v: 9 }));
     assert!((({ P::get(LvalueRef::bind(p.as_pointer()),) }) == 9));
     let mut k: i32 = ({ scaled_2(4) });
     assert!((k == 4));
     let mut ce: bool = true;
-    assert!(ce);
+    assert!((ce));
     let mut n: i32 = if true { 13 } else { 17 };
     assert!((n == 13));
-    assert!(s_8.with(|rc| *rc.borrow()));
+    assert!((s_8.with(|rc| *rc.borrow())));
     let mut rt: bool = false;
-    assert!(!(rt));
+    assert!((!(rt)));
     let mut b: bool = ({ imm_7(true) });
-    assert!(b);
+    assert!((b));
     return 0;
 }
 thread_local!(

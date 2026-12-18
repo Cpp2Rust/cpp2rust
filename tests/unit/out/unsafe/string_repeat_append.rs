@@ -12,7 +12,7 @@ pub unsafe fn append_to_reference_0(s: LvalueRef<Vec<libc::c_char>>) {
     {
         (*s).splice(
             (*s).len() - 1..(*s).len() - 1,
-            ::std::vec::from_elem(('r' as libc::c_char), 1_usize as usize),
+            ::std::vec::from_elem(('r' as libc::c_char), (1_usize) as usize),
         );
     };
 }
@@ -117,17 +117,22 @@ unsafe fn main_0() -> i32 {
                                             }
                                         }
                                         if (shrink != 0) {
-                                            s.shrink_to_fit();
+                                            (s).shrink_to_fit();
                                         }
                                         {
-                                            s.splice(
-                                                s.len() - 1..s.len() - 1,
-                                                ::std::vec::from_elem(character, count as usize),
+                                            (s).splice(
+                                                (s).len() - 1..(s).len() - 1,
+                                                ::std::vec::from_elem(
+                                                    (character),
+                                                    (count) as usize,
+                                                ),
                                             );
                                         };
-                                        assert!(((s.len() - 1) == ((length).wrapping_add(count))));
+                                        assert!(
+                                            (((s).len() - 1) == ((length).wrapping_add(count)))
+                                        );
                                         let mut data: *const libc::c_char =
-                                            (s.as_mut_ptr()).cast_const();
+                                            ((s).as_mut_ptr()).cast_const();
                                         {
                                             let mut i: usize = 0_usize;
                                             'loop_: while ((i) < ((length).wrapping_add(count))) {
@@ -152,7 +157,7 @@ unsafe fn main_0() -> i32 {
                                             }
                                         }
                                         assert!(
-                                            (((*data.offset((s.len() - 1) as isize)) as i32)
+                                            (((*data.offset(((s).len() - 1) as isize)) as i32)
                                                 == (0))
                                         );
                                         cases.prefix_inc();
@@ -167,31 +172,34 @@ unsafe fn main_0() -> i32 {
         }
     }
     let mut unboxed: Vec<libc::c_char> = std::slice::from_raw_parts(
-        c"a".as_ptr(),
-        (0..).take_while(|&i| *c"a".as_ptr().add(i) != 0).count() + 1,
+        (c"a".as_ptr()),
+        (0..).take_while(|&i| *(c"a".as_ptr()).add(i) != 0).count() + 1,
     )
     .to_vec();
     let _dtor_unboxed = std::mem::DropGuard::new(&raw mut unboxed, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     {
-        unboxed.splice(
-            unboxed.len() - 1..unboxed.len() - 1,
-            ::std::vec::from_elem(('b' as libc::c_char), 2_usize as usize),
+        (unboxed).splice(
+            (unboxed).len() - 1..(unboxed).len() - 1,
+            ::std::vec::from_elem(('b' as libc::c_char), (2_usize) as usize),
         );
     };
     assert!(
-        unboxed == {
+        ((unboxed) == {
             std::slice::from_raw_parts(
-                c"abb".as_ptr(),
-                (0..).take_while(|&i| *c"abb".as_ptr().add(i) != 0).count() + 1,
+                (c"abb".as_ptr()),
+                (0..)
+                    .take_while(|&i| *(c"abb".as_ptr()).add(i) != 0)
+                    .count()
+                    + 1,
             )
             .to_vec()
-        }
+        })
     );
     let mut indirect: Vec<libc::c_char> = std::slice::from_raw_parts(
-        c"c".as_ptr(),
-        (0..).take_while(|&i| *c"c".as_ptr().add(i) != 0).count() + 1,
+        (c"c".as_ptr()),
+        (0..).take_while(|&i| *(c"c".as_ptr()).add(i) != 0).count() + 1,
     )
     .to_vec();
     let _dtor_indirect = std::mem::DropGuard::new(&raw mut indirect, |__p| unsafe {
@@ -199,33 +207,33 @@ unsafe fn main_0() -> i32 {
     });
     append_to_reference_0(LvalueRef::bind(&mut indirect));
     assert!(
-        indirect == {
+        ((indirect) == {
             std::slice::from_raw_parts(
-                c"cr".as_ptr(),
-                (0..).take_while(|&i| *c"cr".as_ptr().add(i) != 0).count() + 1,
+                (c"cr".as_ptr()),
+                (0..).take_while(|&i| *(c"cr".as_ptr()).add(i) != 0).count() + 1,
             )
             .to_vec()
-        }
+        })
     );
     let mut pointer: *mut Vec<libc::c_char> = (&mut indirect as *mut Vec<libc::c_char>);
     {
         (*pointer).splice(
             (*pointer).len() - 1..(*pointer).len() - 1,
-            ::std::vec::from_elem(('\0' as libc::c_char), 0_usize as usize),
+            ::std::vec::from_elem(('\0' as libc::c_char), (0_usize) as usize),
         );
     };
     assert!(
-        indirect == {
+        ((indirect) == {
             std::slice::from_raw_parts(
-                c"cr".as_ptr(),
-                (0..).take_while(|&i| *c"cr".as_ptr().add(i) != 0).count() + 1,
+                (c"cr".as_ptr()),
+                (0..).take_while(|&i| *(c"cr".as_ptr()).add(i) != 0).count() + 1,
             )
             .to_vec()
-        }
+        })
     );
     let mut chained: Vec<libc::c_char> = std::slice::from_raw_parts(
-        c"a".as_ptr(),
-        (0..).take_while(|&i| *c"a".as_ptr().add(i) != 0).count() + 1,
+        (c"a".as_ptr()),
+        (0..).take_while(|&i| *(c"a".as_ptr()).add(i) != 0).count() + 1,
     )
     .to_vec();
     let _dtor_chained = std::mem::DropGuard::new(&raw mut chained, |__p| unsafe {
@@ -233,29 +241,29 @@ unsafe fn main_0() -> i32 {
     });
     {
         {
-            chained.splice(
-                chained.len() - 1..chained.len() - 1,
-                ::std::vec::from_elem(('x' as libc::c_char), 3_usize as usize),
+            (chained).splice(
+                (chained).len() - 1..(chained).len() - 1,
+                ::std::vec::from_elem(('x' as libc::c_char), (3_usize) as usize),
             );
         };
         {
-            chained.splice(
-                chained.len() - 1..chained.len() - 1,
-                ::std::vec::from_elem(('y' as libc::c_char), 2_usize as usize),
+            (chained).splice(
+                (chained).len() - 1..(chained).len() - 1,
+                ::std::vec::from_elem(('y' as libc::c_char), (2_usize) as usize),
             );
         }
     };
     assert!(
-        chained == {
+        ((chained) == {
             std::slice::from_raw_parts(
-                c"axxxyy".as_ptr(),
+                (c"axxxyy".as_ptr()),
                 (0..)
-                    .take_while(|&i| *c"axxxyy".as_ptr().add(i) != 0)
+                    .take_while(|&i| *(c"axxxyy".as_ptr()).add(i) != 0)
                     .count()
                     + 1,
             )
             .to_vec()
-        }
+        })
     );
     libc::printf(
         c"checked %zu appends\n".as_ptr() as *const libc::c_char,

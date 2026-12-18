@@ -17,7 +17,7 @@ pub struct Point {
     pub y: i32,
 }
 pub fn set_0(mut ref_: Ptr<i32>, mut val: i32) {
-    ref_.write(val);
+    (ref_).write(val);
 }
 pub fn read_1(mut ref_: Ptr<i32>) -> i32 {
     let r: Ptr<i32> = (ref_).clone();
@@ -30,7 +30,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let i1: Value<i32> = Rc::new(RefCell::new(10));
     let mut ref_1: Ptr<i32> = (i1.as_pointer()).bind_lvalue().as_pointer();
-    ref_1.write(20);
+    (ref_1).write(20);
     let i2: Ptr<i32> = (ref_1).clone();
     {
         i2.with_mut(|__v| *__v = *__v + 5)
@@ -40,7 +40,7 @@ fn main_0() -> i32 {
     let i4: Value<i32> = Rc::new(RefCell::new(2));
     let mut ref_3: Ptr<i32> = (i3.as_pointer()).bind_lvalue().as_pointer();
     let mut ref_4: Ptr<i32> = (i4.as_pointer()).bind_lvalue().as_pointer();
-    ref_3.write((ref_4.read()));
+    (ref_3).write(((ref_4).read()));
     write!(
         libcc2rs::cout(),
         "{:} {:}\n",
@@ -56,8 +56,8 @@ fn main_0() -> i32 {
     );
     let point: Value<Point> = Rc::new(RefCell::new(Point { x: 3, y: 4 }));
     let mut point_ref: Ptr<Point> = (point.as_pointer()).bind_lvalue().as_pointer();
-    field!(point_ref, x).write(30);
-    field!(point_ref, y).write(40);
+    field!((point_ref), x).write(30);
+    field!((point_ref), y).write(40);
     write!(libcc2rs::cout(), "{:} {:}\n", { (*point.borrow()).x }, {
         (*point.borrow()).y
     },);

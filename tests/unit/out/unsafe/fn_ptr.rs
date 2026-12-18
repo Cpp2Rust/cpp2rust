@@ -63,11 +63,11 @@ pub unsafe fn string_size_10(s: ParameterObject<Vec<libc::c_char>>) -> usize {
 }
 pub unsafe fn vector_sum_11(v: ParameterObject<CxxVector<i32>>) -> i32 {
     let v = (v.as_ptr() as *mut CxxVector<i32>);
-    return ((*CxxVector::element((v).bind_lvalue(), 0_usize))
-        + (*CxxVector::element((v).bind_lvalue(), 1_usize)));
+    return ((*CxxVector::element((v).bind_lvalue(), (0_usize)))
+        + (*CxxVector::element((v).bind_lvalue(), (1_usize))));
 }
 pub unsafe fn is_less_12(mut o: libcc2rs::StrongOrdering) -> bool {
-    return libcc2rs::is_lt(o);
+    return libcc2rs::is_lt((o));
 }
 pub fn main() {
     unsafe {
@@ -77,10 +77,10 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut fn_: Option<unsafe fn(*mut ::libc::c_void) -> i32> = None;
-    assert!((fn_).is_none());
+    assert!(((fn_).is_none()));
     assert!(((fn_) != (Some(my_foo_0))));
     fn_ = Some(my_foo_0);
-    assert!(!((fn_).is_none()));
+    assert!((!((fn_).is_none())));
     assert!(((fn_) == (Some(my_foo_0))));
     let mut a: i32 = 10;
     assert!(((foo_1(fn_, (&mut a as *mut i32),)) == (a)));
@@ -117,7 +117,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_1: (i32, i32) = ZeroInitialization::zero_init());
         assert!(
             (({
-                temporary!(__tmp_1 = (1, 2));
+                temporary!(__tmp_1 = ((1), (2)));
                 (pf).unwrap()(ParameterObject::bind(&mut __tmp_1))
             }) == (3))
         )
@@ -130,8 +130,11 @@ unsafe fn main_0() -> i32 {
             (({
                 temporary!(
                     __tmp_2 = std::slice::from_raw_parts(
-                        c"abc".as_ptr(),
-                        (0..).take_while(|&i| *c"abc".as_ptr().add(i) != 0).count() + 1
+                        (c"abc".as_ptr()),
+                        (0..)
+                            .take_while(|&i| *(c"abc".as_ptr()).add(i) != 0)
+                            .count()
+                            + 1
                     )
                     .to_vec()
                 );
@@ -159,25 +162,30 @@ unsafe fn main_0() -> i32 {
         )
     };
     let mut of: Option<unsafe fn(libcc2rs::StrongOrdering) -> bool> = Some(is_less_12);
-    assert!((of).unwrap()(libcc2rs::StrongOrdering::from(
-        std::cmp::Ord::cmp(&(1), &(2))
-    ),));
     assert!(
-        !((of).unwrap()(libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+        ((of).unwrap()(libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
+            &(1),
+            &(2)
+        )),))
+    );
+    assert!(
+        (!((of).unwrap()(libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
             &(2),
             &(1)
-        )),))
+        )),)))
     );
     let mut o: libcc2rs::StrongOrdering =
         libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(1), &(2)));
     let mut op: *mut libcc2rs::StrongOrdering = (&mut o as *mut libcc2rs::StrongOrdering);
-    assert!({
-        let __a = libcc2rs::PartialOrdering::from((*op));
-        let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_LESS));
-        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
-            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
-            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
-    });
+    assert!(
+        ({
+            let __a = libcc2rs::PartialOrdering::from((*op));
+            let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_LESS));
+            libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+                && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+                && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+        })
+    );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

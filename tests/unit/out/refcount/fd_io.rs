@@ -17,7 +17,7 @@ fn main_0() -> i32 {
             Some(__m) => nix::sys::stat::Mode::from_bits_truncate(i32::get(__m) as ::libc::mode_t),
             None => nix::sys::stat::Mode::empty(),
         };
-        match path.with_c_bytes(|__path| {
+        match (path).with_c_bytes(|__path| {
             nix::fcntl::open(
                 __path,
                 nix::fcntl::OFlag::from_bits_retain(
@@ -35,11 +35,10 @@ fn main_0() -> i32 {
     };
     assert!((fd >= 0));
     assert!(
-        (match FdRegistry::with_fd(fd, |__fd| {
-            (Ptr::<i8>::from_string_literal(b"hello world"))
-                .to_any()
+        (match FdRegistry::with_fd((fd), |__fd| {
+            ((Ptr::<i8>::from_string_literal(b"hello world")).to_any())
                 .reinterpret_cast::<u8>()
-                .with_slice(11_usize, |__buf| nix::unistd::write(__fd, __buf))
+                .with_slice((11_usize), |__buf| nix::unistd::write(__fd, __buf))
         }) {
             Ok(__n) => __n as isize,
             Err(__e) => {
@@ -48,16 +47,16 @@ fn main_0() -> i32 {
             }
         } == 11_isize)
     );
-    assert!((FdRegistry::close(fd) == 0));
+    assert!((FdRegistry::close((fd)) == 0));
     fd = {
         let __mode = match Box::<[VaArg]>::from([]).first() {
             Some(__m) => nix::sys::stat::Mode::from_bits_truncate(i32::get(__m) as ::libc::mode_t),
             None => nix::sys::stat::Mode::empty(),
         };
-        match path.with_c_bytes(|__path| {
+        match (path).with_c_bytes(|__path| {
             nix::fcntl::open(
                 __path,
-                nix::fcntl::OFlag::from_bits_retain(::libc::O_RDONLY),
+                nix::fcntl::OFlag::from_bits_retain((::libc::O_RDONLY)),
                 __mode,
             )
         }) {
@@ -72,16 +71,16 @@ fn main_0() -> i32 {
     let buf: Value<Box<[i8]>> = Rc::new(RefCell::new((0..16).map(|_| 0_i8).collect::<Box<[i8]>>()));
     {
         let mut __tmp_0 = { (buf.decay()).to_any() };
-        __tmp_0.memset((0) as u8, ::std::mem::size_of::<[i8; 16]>());
-        (__tmp_0).clone()
+        (__tmp_0).memset((0) as u8, (::std::mem::size_of::<[i8; 16]>()));
+        ((__tmp_0).clone())
     };
     assert!(
         ({
             let mut __tmp_1 = { (buf.decay()).to_any() };
-            match FdRegistry::with_fd(fd, |__fd| {
-                __tmp_1
+            match FdRegistry::with_fd((fd), |__fd| {
+                (__tmp_1)
                     .reinterpret_cast::<u8>()
-                    .with_slice_mut(::std::mem::size_of::<[i8; 16]>(), |__buf| {
+                    .with_slice_mut((::std::mem::size_of::<[i8; 16]>()), |__buf| {
                         nix::unistd::read(__fd, __buf)
                     })
             }) {
@@ -95,8 +94,8 @@ fn main_0() -> i32 {
     );
     assert!(
         ({
-            let mut __it1 = buf.decay().to_c_string_iterator();
-            let mut __it2 = Ptr::<i8>::from_string_literal(b"hello world").to_c_string_iterator();
+            let mut __it1 = (buf.decay()).to_c_string_iterator();
+            let mut __it2 = (Ptr::<i8>::from_string_literal(b"hello world")).to_c_string_iterator();
             loop {
                 let __c1 = __it1.next();
                 let __c2 = __it2.next();
@@ -112,10 +111,10 @@ fn main_0() -> i32 {
     assert!(
         ({
             let mut __tmp_2 = { (buf.decay()).to_any() };
-            match FdRegistry::with_fd(fd, |__fd| {
-                __tmp_2
+            match FdRegistry::with_fd((fd), |__fd| {
+                (__tmp_2)
                     .reinterpret_cast::<u8>()
-                    .with_slice_mut(::std::mem::size_of::<[i8; 16]>(), |__buf| {
+                    .with_slice_mut((::std::mem::size_of::<[i8; 16]>()), |__buf| {
                         nix::unistd::read(__fd, __buf)
                     })
             }) {
@@ -127,9 +126,9 @@ fn main_0() -> i32 {
             }
         } == 0_isize)
     );
-    assert!((FdRegistry::close(fd) == 0));
+    assert!((FdRegistry::close((fd)) == 0));
     assert!(
-        (match path.with_c_bytes(|__path| nix::unistd::unlink(__path)) {
+        (match (path).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
             Ok(()) => 0,
             Err(__e) => {
                 libcc2rs::cpp2rust_errno().write(__e as i32);

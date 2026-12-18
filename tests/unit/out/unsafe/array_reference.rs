@@ -141,15 +141,16 @@ unsafe fn main_0() -> i32 {
     );
     (*q.offset((1) as isize))[(2) as usize] = 8;
     assert!(
-        ((rows[(1) as usize][(2) as usize]) == (8)) && ((rows[(0) as usize][(2) as usize]) == (3))
+        (((rows[(1) as usize][(2) as usize]) == (8))
+            && ((rows[(0) as usize][(2) as usize]) == (3)))
     );
     rows[(0) as usize][(1) as usize] = rows[(0) as usize][(2) as usize];
     (*q.offset((1) as isize))[(0) as usize] = (*q.offset((0) as isize))[(1) as usize];
     (*q.offset((1) as isize))[(1) as usize] += (*q.offset((0) as isize))[(2) as usize];
     assert!(
-        (((rows[(0) as usize][(1) as usize]) == (3))
+        ((((rows[(0) as usize][(1) as usize]) == (3))
             && ((rows[(1) as usize][(0) as usize]) == (3)))
-            && ((rows[(1) as usize][(1) as usize]) == (8))
+            && ((rows[(1) as usize][(1) as usize]) == (8)))
     );
     assert!(
         (((((&mut rows[(1) as usize][(2) as usize] as *mut i32) as usize)
@@ -163,12 +164,12 @@ unsafe fn main_0() -> i32 {
         (({
             let sa = core::slice::from_raw_parts(
                 ((&mut key[(1) as usize] as *mut i32) as *const ::libc::c_void) as *const u8,
-                ::std::mem::size_of::<[i32; 3]>(),
+                (::std::mem::size_of::<[i32; 3]>()),
             );
             let sb = core::slice::from_raw_parts(
                 ((*std::cell::LazyCell::force_mut(&mut *&raw mut kTable_14))[(1) as usize].as_ptr()
                     as *const ::libc::c_void) as *const u8,
-                ::std::mem::size_of::<[i32; 3]>(),
+                (::std::mem::size_of::<[i32; 3]>()),
             );
             let mut diff = 0_i32;
             for (x, y) in sa.iter().zip(sb.iter()) {
@@ -184,12 +185,12 @@ unsafe fn main_0() -> i32 {
         (({
             let sa = core::slice::from_raw_parts(
                 ((&mut key[(1) as usize] as *mut i32) as *const ::libc::c_void) as *const u8,
-                ::std::mem::size_of::<[i32; 3]>(),
+                (::std::mem::size_of::<[i32; 3]>()),
             );
             let sb = core::slice::from_raw_parts(
                 ((*std::cell::LazyCell::force_mut(&mut *&raw mut kTable_14))[(0) as usize].as_ptr()
                     as *const ::libc::c_void) as *const u8,
-                ::std::mem::size_of::<[i32; 3]>(),
+                (::std::mem::size_of::<[i32; 3]>()),
             );
             let mut diff = 0_i32;
             for (x, y) in sa.iter().zip(sb.iter()) {
@@ -202,11 +203,12 @@ unsafe fn main_0() -> i32 {
         }) != (0))
     );
     assert!(
-        (((*std::cell::LazyCell::force_mut(&mut *&raw mut kTable_14))[(1) as usize][(2) as usize])
+        ((((*std::cell::LazyCell::force_mut(&mut *&raw mut kTable_14))[(1) as usize]
+            [(2) as usize])
             == (6))
             && (((*std::cell::LazyCell::force_mut(&mut *&raw mut kTable_14))[(0) as usize]
                 [(1) as usize])
-                == (2))
+                == (2)))
     );
     return 0;
 }

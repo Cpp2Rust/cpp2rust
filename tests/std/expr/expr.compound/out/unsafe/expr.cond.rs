@@ -31,7 +31,7 @@ pub unsafe fn test_1() {
             first: 3,
             second: 4,
         };
-    assert!((second_or_null_0(false,)).is_null());
+    assert!(((second_or_null_0(false,)).is_null()));
     assert!(
         ((second_or_null_0(true,))
             == (DataMemberPointer::from_offset(::std::mem::offset_of!(

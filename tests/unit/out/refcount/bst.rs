@@ -103,12 +103,12 @@ fn main_0() -> i32 {
     ptr1 = ({ insert_1((ptr1).clone(), ({ (*n3.borrow()).as_pointer() })) });
     ptr1 = ({ insert_1((ptr1).clone(), ({ (*n4.borrow()).as_pointer() })) });
     assert!(
-        (((((({ find_0((ptr1).clone(), 0,) }).with(|__s| __s.value) == 0)
+        ((((((({ find_0((ptr1).clone(), 0,) }).with(|__s| __s.value) == 0)
             && (({ find_0((ptr1).clone(), 1,) }).with(|__s| __s.value) == 1))
             && (({ find_0((ptr1).clone(), 2,) }).with(|__s| __s.value) == 2))
             && (({ find_0((ptr1).clone(), 3,) }).with(|__s| __s.value) == 3))
             && (({ find_0((ptr1).clone(), 4,) }).with(|__s| __s.value) == 4))
-            && (({ find_0((ptr1).clone(), 5,) }).is_null())
+            && (({ find_0((ptr1).clone(), 5,) }).is_null()))
     );
     return 0;
 }

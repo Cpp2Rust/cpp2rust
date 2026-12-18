@@ -41,7 +41,7 @@ const _: () = assert!(true, "std::constructible_from<int, const Ratio &>");
 const _: () = assert!(!(false), "!std::constructible_from<Meters, const Ratio &>");
 pub fn test_0() {
     let source: Value<(Value<i32>, Value<p1_constructible_from_Ratio>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(2)),
+        Rc::new(RefCell::new((2))),
         Rc::new(RefCell::new(
             (p1_constructible_from_Ratio {
                 numerator: 9,

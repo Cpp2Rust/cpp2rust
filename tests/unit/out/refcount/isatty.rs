@@ -17,7 +17,7 @@ fn main_0() -> i32 {
             Some(__m) => nix::sys::stat::Mode::from_bits_truncate(i32::get(__m) as ::libc::mode_t),
             None => nix::sys::stat::Mode::empty(),
         };
-        match path.with_c_bytes(|__path| {
+        match (path).with_c_bytes(|__path| {
             nix::fcntl::open(
                 __path,
                 nix::fcntl::OFlag::from_bits_retain(
@@ -35,7 +35,7 @@ fn main_0() -> i32 {
     };
     assert!((fd >= 0));
     assert!(
-        (match FdRegistry::with_fd(fd, |__fd| nix::unistd::isatty(__fd)) {
+        (match FdRegistry::with_fd((fd), |__fd| nix::unistd::isatty(__fd)) {
             Ok(__tty) => __tty as i32,
             Err(__e) => {
                 libcc2rs::cpp2rust_errno().write(__e as i32);
@@ -43,9 +43,9 @@ fn main_0() -> i32 {
             }
         } == 0)
     );
-    assert!((FdRegistry::close(fd) == 0));
+    assert!((FdRegistry::close((fd)) == 0));
     assert!(
-        (match path.with_c_bytes(|__path| nix::unistd::unlink(__path)) {
+        (match (path).with_c_bytes(|__path| nix::unistd::unlink(__path)) {
             Ok(()) => 0,
             Err(__e) => {
                 libcc2rs::cpp2rust_errno().write(__e as i32);

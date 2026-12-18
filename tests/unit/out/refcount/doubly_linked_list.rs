@@ -192,13 +192,13 @@ fn main_0() -> i32 {
     assert!((({ Find_0((head).clone(), 2,) }).with(|__s| __s.val) == 2));
     assert!((({ Find_0((head).clone(), 3,) }).with(|__s| __s.val) == 1));
     assert!((({ Find_0((head).clone(), 4,) }).with(|__s| __s.val) == -1_i32));
-    assert!(({ Find_0((head).clone(), 5,) }).is_null());
+    assert!((({ Find_0((head).clone(), 5,) }).is_null()));
     assert!((({ FindBack_1((tail).clone(), 0,) }).with(|__s| __s.val) == -1_i32));
     assert!((({ FindBack_1((tail).clone(), 1,) }).with(|__s| __s.val) == 1));
     assert!((({ FindBack_1((tail).clone(), 2,) }).with(|__s| __s.val) == 2));
     assert!((({ FindBack_1((tail).clone(), 3,) }).with(|__s| __s.val) == 3));
     assert!((({ FindBack_1((tail).clone(), 4,) }).with(|__s| __s.val) == 4));
-    assert!((({ FindBack_1((tail).clone(), 4,) }).with(|__s| __s.prev.clone())).is_null());
+    assert!(((({ FindBack_1((tail).clone(), 4,) }).with(|__s| __s.prev.clone())).is_null()));
     assert!(
         (({ Find_0((head).clone(), 0,) })
             .with(|__s| __s.next.clone())
@@ -218,7 +218,7 @@ fn main_0() -> i32 {
             .with(|__s| __s.val)
             == 3)
     );
-    assert!((({ Find_0((head).clone(), 4,) }).with(|__s| __s.next.clone())).is_null());
+    assert!(((({ Find_0((head).clone(), 4,) }).with(|__s| __s.next.clone())).is_null()));
     assert!(
         (({ FindBack_1((tail).clone(), 1,) })
             .with(|__s| __s.prev.clone())

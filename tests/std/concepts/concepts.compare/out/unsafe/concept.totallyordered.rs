@@ -109,18 +109,24 @@ pub unsafe fn test_3() {
         p1_each_relation_is_an_operator_Score { points: 10 };
     let mut high: p1_each_relation_is_an_operator_Score =
         p1_each_relation_is_an_operator_Score { points: 20 };
-    assert!(p1_each_relation_is_an_operator_Score::operator_lt(
-        LvalueRef::bind(&raw const low),
-        LvalueRef::bind(&high),
-    ));
-    assert!(p1_each_relation_is_an_operator_Score::operator_gt(
-        LvalueRef::bind(&raw const high),
-        LvalueRef::bind(&low),
-    ));
-    assert!(p1_each_relation_is_an_operator_Score::operator_le(
-        LvalueRef::bind(&raw const low),
-        LvalueRef::bind(&high),
-    ));
+    assert!(
+        (p1_each_relation_is_an_operator_Score::operator_lt(
+            LvalueRef::bind(&raw const low),
+            LvalueRef::bind(&high),
+        ))
+    );
+    assert!(
+        (p1_each_relation_is_an_operator_Score::operator_gt(
+            LvalueRef::bind(&raw const high),
+            LvalueRef::bind(&low),
+        ))
+    );
+    assert!(
+        (p1_each_relation_is_an_operator_Score::operator_le(
+            LvalueRef::bind(&raw const low),
+            LvalueRef::bind(&high),
+        ))
+    );
     assert!(
         ({
             let _other: *const p1_each_relation_is_an_operator_Score = &low;
@@ -130,15 +136,17 @@ pub unsafe fn test_3() {
             )
         })
     );
-    assert!(p1_each_relation_is_an_operator_Score::operator_ge(
-        LvalueRef::bind(&raw const high),
-        LvalueRef::bind(&low),
-    ));
     assert!(
-        !(p1_each_relation_is_an_operator_Score::operator_ge(
+        (p1_each_relation_is_an_operator_Score::operator_ge(
+            LvalueRef::bind(&raw const high),
+            LvalueRef::bind(&low),
+        ))
+    );
+    assert!(
+        (!(p1_each_relation_is_an_operator_Score::operator_ge(
             LvalueRef::bind(&raw const low),
             LvalueRef::bind(&high),
-        ))
+        )))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut greater_calls_0)) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut less_equal_calls_1)) == (2)));
@@ -188,28 +196,36 @@ operators!(
         ))
     },
     is_less = |__lhs, __rhs| {
-        libcc2rs::is_lt(p1_relations_from_three_way_Level::operator_cmp(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        ))
+        libcc2rs::is_lt(
+            (p1_relations_from_three_way_Level::operator_cmp(
+                LvalueRef::bind(&raw const (*__lhs)),
+                LvalueRef::bind(__rhs),
+            )),
+        )
     },
     is_greater = |__lhs, __rhs| {
-        libcc2rs::is_gt(p1_relations_from_three_way_Level::operator_cmp(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        ))
+        libcc2rs::is_gt(
+            (p1_relations_from_three_way_Level::operator_cmp(
+                LvalueRef::bind(&raw const (*__lhs)),
+                LvalueRef::bind(__rhs),
+            )),
+        )
     },
     is_less_equal = |__lhs, __rhs| {
-        libcc2rs::is_lteq(p1_relations_from_three_way_Level::operator_cmp(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        ))
+        libcc2rs::is_lteq(
+            (p1_relations_from_three_way_Level::operator_cmp(
+                LvalueRef::bind(&raw const (*__lhs)),
+                LvalueRef::bind(__rhs),
+            )),
+        )
     },
     is_greater_equal = |__lhs, __rhs| {
-        libcc2rs::is_gteq(p1_relations_from_three_way_Level::operator_cmp(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        ))
+        libcc2rs::is_gteq(
+            (p1_relations_from_three_way_Level::operator_cmp(
+                LvalueRef::bind(&raw const (*__lhs)),
+                LvalueRef::bind(__rhs),
+            )),
+        )
     },
     three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
         p1_relations_from_three_way_Level::operator_cmp(
@@ -223,43 +239,55 @@ pub unsafe fn test_4() {
         p1_relations_from_three_way_Level { depth: 1 };
     let mut deep: p1_relations_from_three_way_Level =
         p1_relations_from_three_way_Level { depth: 5 };
-    assert!(libcc2rs::is_lt(
-        p1_relations_from_three_way_Level::operator_cmp(
-            LvalueRef::bind(&raw const shallow),
-            LvalueRef::bind(&deep),
-        )
-    ));
-    assert!(libcc2rs::is_gt(
-        p1_relations_from_three_way_Level::operator_cmp(
-            LvalueRef::bind(&raw const deep),
-            LvalueRef::bind(&shallow),
-        )
-    ));
-    assert!(libcc2rs::is_lteq(
-        p1_relations_from_three_way_Level::operator_cmp(
-            LvalueRef::bind(&raw const shallow),
-            LvalueRef::bind(&deep),
-        )
-    ));
-    assert!(libcc2rs::is_lteq(
-        ({
-            let _other: *const p1_relations_from_three_way_Level = &shallow;
-            p1_relations_from_three_way_Level::operator_cmp(
-                LvalueRef::bind(&raw const shallow),
-                LvalueRef::bind(_other),
-            )
-        })
-    ));
-    assert!(libcc2rs::is_gteq(
-        p1_relations_from_three_way_Level::operator_cmp(
-            LvalueRef::bind(&raw const deep),
-            LvalueRef::bind(&shallow),
-        )
-    ));
     assert!(
-        !(libcc2rs::is_gteq(p1_relations_from_three_way_Level::operator_cmp(
-            LvalueRef::bind(&raw const shallow),
-            LvalueRef::bind(&deep),
+        (libcc2rs::is_lt(
+            (p1_relations_from_three_way_Level::operator_cmp(
+                LvalueRef::bind(&raw const shallow),
+                LvalueRef::bind(&deep),
+            ))
+        ))
+    );
+    assert!(
+        (libcc2rs::is_gt(
+            (p1_relations_from_three_way_Level::operator_cmp(
+                LvalueRef::bind(&raw const deep),
+                LvalueRef::bind(&shallow),
+            ))
+        ))
+    );
+    assert!(
+        (libcc2rs::is_lteq(
+            (p1_relations_from_three_way_Level::operator_cmp(
+                LvalueRef::bind(&raw const shallow),
+                LvalueRef::bind(&deep),
+            ))
+        ))
+    );
+    assert!(
+        (libcc2rs::is_lteq(
+            ({
+                let _other: *const p1_relations_from_three_way_Level = &shallow;
+                p1_relations_from_three_way_Level::operator_cmp(
+                    LvalueRef::bind(&raw const shallow),
+                    LvalueRef::bind(_other),
+                )
+            })
+        ))
+    );
+    assert!(
+        (libcc2rs::is_gteq(
+            (p1_relations_from_three_way_Level::operator_cmp(
+                LvalueRef::bind(&raw const deep),
+                LvalueRef::bind(&shallow),
+            ))
+        ))
+    );
+    assert!(
+        (!(libcc2rs::is_gteq(
+            (p1_relations_from_three_way_Level::operator_cmp(
+                LvalueRef::bind(&raw const shallow),
+                LvalueRef::bind(&deep),
+            ))
         )))
     );
 }
@@ -297,10 +325,12 @@ impl p1_operator_preferred_over_three_way_Level {
 operators!(
     p1_operator_preferred_over_three_way_Level,
     is_less = |__lhs, __rhs| {
-        libcc2rs::is_lt(p1_operator_preferred_over_three_way_Level::operator_cmp(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        ))
+        libcc2rs::is_lt(
+            (p1_operator_preferred_over_three_way_Level::operator_cmp(
+                LvalueRef::bind(&raw const (*__lhs)),
+                LvalueRef::bind(__rhs),
+            )),
+        )
     },
     is_greater = |__lhs, __rhs| {
         p1_operator_preferred_over_three_way_Level::operator_gt(
@@ -309,16 +339,20 @@ operators!(
         )
     },
     is_less_equal = |__lhs, __rhs| {
-        libcc2rs::is_lteq(p1_operator_preferred_over_three_way_Level::operator_cmp(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        ))
+        libcc2rs::is_lteq(
+            (p1_operator_preferred_over_three_way_Level::operator_cmp(
+                LvalueRef::bind(&raw const (*__lhs)),
+                LvalueRef::bind(__rhs),
+            )),
+        )
     },
     is_greater_equal = |__lhs, __rhs| {
-        libcc2rs::is_gteq(p1_operator_preferred_over_three_way_Level::operator_cmp(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        ))
+        libcc2rs::is_gteq(
+            (p1_operator_preferred_over_three_way_Level::operator_cmp(
+                LvalueRef::bind(&raw const (*__lhs)),
+                LvalueRef::bind(__rhs),
+            )),
+        )
     },
 );
 pub unsafe fn test_6() {
@@ -326,23 +360,29 @@ pub unsafe fn test_6() {
         p1_operator_preferred_over_three_way_Level { depth: 1 };
     let mut deep: p1_operator_preferred_over_three_way_Level =
         p1_operator_preferred_over_three_way_Level { depth: 5 };
-    assert!(p1_operator_preferred_over_three_way_Level::operator_gt(
-        LvalueRef::bind(&raw const deep),
-        LvalueRef::bind(&shallow),
-    ));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut greater_calls_5)) == (1)));
-    assert!(libcc2rs::is_lt(
-        p1_operator_preferred_over_three_way_Level::operator_cmp(
-            LvalueRef::bind(&raw const shallow),
-            LvalueRef::bind(&deep),
-        )
-    ));
-    assert!(libcc2rs::is_gteq(
-        p1_operator_preferred_over_three_way_Level::operator_cmp(
+    assert!(
+        (p1_operator_preferred_over_three_way_Level::operator_gt(
             LvalueRef::bind(&raw const deep),
             LvalueRef::bind(&shallow),
-        )
-    ));
+        ))
+    );
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut greater_calls_5)) == (1)));
+    assert!(
+        (libcc2rs::is_lt(
+            (p1_operator_preferred_over_three_way_Level::operator_cmp(
+                LvalueRef::bind(&raw const shallow),
+                LvalueRef::bind(&deep),
+            ))
+        ))
+    );
+    assert!(
+        (libcc2rs::is_gteq(
+            (p1_operator_preferred_over_three_way_Level::operator_cmp(
+                LvalueRef::bind(&raw const deep),
+                LvalueRef::bind(&shallow),
+            ))
+        ))
+    );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut greater_calls_5)) == (1)));
 }
 #[repr(C)]
@@ -389,20 +429,24 @@ const _: () = assert!(!(false), "!std::totally_ordered<Deadline>");
 pub unsafe fn test_7() {
     let mut early: p1_some_relations_Deadline = p1_some_relations_Deadline { day: 3 };
     let mut late: p1_some_relations_Deadline = p1_some_relations_Deadline { day: 9 };
-    assert!(p1_some_relations_Deadline::operator_gt(
-        LvalueRef::bind(&raw const late),
-        LvalueRef::bind(&early),
-    ));
     assert!(
-        !(p1_some_relations_Deadline::operator_gt(
+        (p1_some_relations_Deadline::operator_gt(
+            LvalueRef::bind(&raw const late),
+            LvalueRef::bind(&early),
+        ))
+    );
+    assert!(
+        (!(p1_some_relations_Deadline::operator_gt(
+            LvalueRef::bind(&raw const early),
+            LvalueRef::bind(&late),
+        )))
+    );
+    assert!(
+        (p1_some_relations_Deadline::operator_le(
             LvalueRef::bind(&raw const early),
             LvalueRef::bind(&late),
         ))
     );
-    assert!(p1_some_relations_Deadline::operator_le(
-        LvalueRef::bind(&raw const early),
-        LvalueRef::bind(&late),
-    ));
     assert!(
         ({
             let _other: *const p1_some_relations_Deadline = &early;
@@ -467,13 +511,13 @@ pub unsafe fn test_8() {
     {
         temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
         assert!(
-            !({
+            (!({
                 temporary!(__tmp_1 = -10_i32);
                 p1_one_direction_with_other_type_Temperature::operator_lt(
                     LvalueRef::bind(&raw const cold),
                     LvalueRef::bind(&mut __tmp_1),
                 )
-            })
+            }))
         )
     };
     {
@@ -491,13 +535,13 @@ pub unsafe fn test_8() {
     {
         temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
         assert!(
-            !({
+            (!({
                 temporary!(__tmp_3 = 0);
                 p1_one_direction_with_other_type_Temperature::operator_ge(
                     LvalueRef::bind(&raw const cold),
                     LvalueRef::bind(&mut __tmp_3),
                 )
-            })
+            }))
         )
     };
 }

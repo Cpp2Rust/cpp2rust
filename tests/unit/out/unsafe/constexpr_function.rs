@@ -36,7 +36,7 @@ impl Flag {
     }
 }
 pub unsafe fn use_4(mut f: Flag) -> i32 {
-    assert!(Flag::to_bool(LvalueRef::bind(&raw const f),));
+    assert!((Flag::to_bool(LvalueRef::bind(&raw const f),)));
     return f.v;
 }
 pub unsafe fn checked_5(mut x: i32) -> i32 {
@@ -72,7 +72,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut runtime_context: bool = in_constant_context_6();
-    assert!(!(runtime_context));
+    assert!((!(runtime_context)));
     let mut arr: [i32; 2] = [7, 8];
     assert!(((first_1((arr.as_mut_ptr()).cast_const(),)) == (7)));
     assert!(((first_1((arr.as_mut_ptr().offset((1) as isize)).cast_const(),)) == (8)));
@@ -86,20 +86,20 @@ unsafe fn main_0() -> i32 {
     let u: i32 = use_4(Flag { v: 3 });
     assert!(((u) == (3)));
     let mut ptr: *mut i32 = arr.as_mut_ptr();
-    assert!(!(ptr).is_null());
+    assert!((!(ptr).is_null()));
     let mut p: P = P { v: 9 };
     assert!(((P::get(LvalueRef::bind(&raw const p),)) == (9)));
     let k: i32 = scaled_2(4);
     assert!(((k) == (4)));
     let ce: bool = true;
-    assert!(ce);
+    assert!((ce));
     let n: i32 = if true { 13 } else { 17 };
     assert!(((n) == (13)));
     assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut s_8)));
     let mut rt: bool = false;
-    assert!(!(rt));
+    assert!((!(rt)));
     let mut b: bool = imm_7(true);
-    assert!(b);
+    assert!((b));
     return 0;
 }
 static mut s_8: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsafe { true });

@@ -7063,18 +7063,6 @@ std::string Converter::ConvertMappedMethodCall(
     llvm::ArrayRef<clang::TemplateArgument> bindings,
     llvm::ArrayRef<clang::Expr *> args, TempMaterializationCtx *ctx) {
   auto receiver = ConvertIRFragment(mc.receiver, bindings, expr, args, ctx);
-  // A negation binds more loosely than the method call, e.g., (-1).abs().
-  auto *ph = mc.receiver.size() == 1
-                 ? std::get_if<TranslationRule::PlaceholderFragment>(
-                       &mc.receiver.front())
-                 : nullptr;
-  auto *unary = ph ? clang::dyn_cast<clang::UnaryOperator>(
-                         args[ph->n]->IgnoreParenNoopCasts(ctx_))
-                   : nullptr;
-  if (unary && (unary->getOpcode() == clang::UO_Minus ||
-                unary->getOpcode() == clang::UO_Not)) {
-    receiver = std::format("({})", receiver);
-  }
   return receiver + ConvertIRFragment(mc.body, bindings, expr, args, ctx);
 }
 
@@ -7607,10 +7595,8 @@ std::string Converter::ConvertIRFragment(
       auto outer_borrows = std::exchange(borrows_, false);
       auto value = ConvertPlaceholder(expr, arg, ph_ctx);
       if (borrows_ && isFresh() && !CreatesTemporary(arg)) {
-        value = std::format("({{ {} }})", value);
+        value = std::format("{{ {} }}", value);
         borrows_ = false;
-      } else if (IsStructLiteral(arg)) {
-        value = std::format("({})", value);
       }
       borrows_ |= outer_borrows;
       if (auto marker =
@@ -7619,6 +7605,8 @@ std::string Converter::ConvertIRFragment(
                             TranslationRule::GetBindMethod(*marker));
       } else if (RuleRegistry::ParamIsParameterObject(ctx_, expr, arg_idx)) {
         value = std::format("({}).bind_parameter_object()", value);
+      } else {
+        value = std::format("({})", value);
       }
       result += value;
     } else if (std::get_if<TranslationRule::VaArgsFragment>(&frag)) {

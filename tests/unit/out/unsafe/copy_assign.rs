@@ -364,10 +364,10 @@ unsafe fn main_0() -> i32 {
     object!(b, Partial::constructor_1(2, 200));
     object!(c, Partial::constructor_1(3, 300));
     assign!(a = b);
-    assert!(((a.v) == (2)) && ((a.keep) == (100)));
+    assert!((((a.v) == (2)) && ((a.keep) == (100))));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (1)));
     assign!(c = (*((assign!(a = b)).as_ptr() as *mut Partial)));
-    assert!(((c.v) == (2)) && ((c.keep) == (300)));
+    assert!((((c.v) == (2)) && ((c.keep) == (300))));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (3)));
     ({
         let _o: *const Partial = &a;
@@ -381,7 +381,7 @@ unsafe fn main_0() -> i32 {
             assign!(a = __tmp_0)
         })
     };
-    assert!(((a.v) == (9)) && ((a.keep) == (100)));
+    assert!((((a.v) == (9)) && ((a.keep) == (100))));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (4)));
     let ra: *mut Partial = &mut a;
     assign!((*ra) = c);
@@ -399,8 +399,8 @@ unsafe fn main_0() -> i32 {
     });
     assign!(h.p = b);
     assign!(h.arr[(1) as usize] = c);
-    assert!(((h.p.v) == (2)) && ((h.p.keep) == (40)));
-    assert!(((h.arr[(1) as usize].v) == (2)) && ((h.arr[(1) as usize].keep) == (60)));
+    assert!((((h.p.v) == (2)) && ((h.p.keep) == (40))));
+    assert!((((h.arr[(1) as usize].v) == (2)) && ((h.arr[(1) as usize].keep) == (60))));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (8)));
     let mut n: NonConstAssign = <NonConstAssign>::default();
     let mut n1: NonConstAssign = <NonConstAssign>::default();
@@ -422,8 +422,8 @@ unsafe fn main_0() -> i32 {
         };
     });
     assign!(h2 = h);
-    assert!(((h2.p.v) == (2)) && ((h2.p.keep) == (70)));
-    assert!(((h2.arr[(1) as usize].v) == (2)) && ((h2.arr[(1) as usize].keep) == (90)));
+    assert!((((h2.p.v) == (2)) && ((h2.p.keep) == (70))));
+    assert!((((h2.arr[(1) as usize].v) == (2)) && ((h2.arr[(1) as usize].keep) == (90))));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (11)));
     object!(cc1, CopyCounted::constructor_1(1));
     object!(cc2, CopyCounted::constructor_1(2));
@@ -445,8 +445,8 @@ unsafe fn main_0() -> i32 {
     });
     assign!(hc1 = hc2);
     assert!(
-        (((hc1.c.v) == (4)) && ((hc1.arr[(0) as usize].v) == (5)))
-            && ((hc1.arr[(1) as usize].v) == (6))
+        ((((hc1.c.v) == (4)) && ((hc1.arr[(0) as usize].v) == (5)))
+            && ((hc1.arr[(1) as usize].v) == (6)))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (0)));
     object!(e1, ExplicitOperatorCall::constructor_1());
@@ -454,9 +454,9 @@ unsafe fn main_0() -> i32 {
     CxxVector::push_back_rvalue((&mut e1.w).bind_lvalue(), (&mut (5)).bind_rvalue());
     assign!(e2 = e1);
     assert!(
-        (((CxxVector::size((&mut e2.w).bind_lvalue_const())) == (1_usize))
-            && ((*CxxVector::element((&mut e2.w).bind_lvalue(), 0_usize)) == (5)))
-            && ((CxxVector::size((&mut e1.w).bind_lvalue_const())) == (1_usize))
+        ((((CxxVector::size((&mut e2.w).bind_lvalue_const())) == (1_usize))
+            && ((*CxxVector::element((&mut e2.w).bind_lvalue(), (0_usize))) == (5)))
+            && ((CxxVector::size((&mut e1.w).bind_lvalue_const())) == (1_usize)))
     );
     object!(sw1, Swapped::constructor_1(1));
     object!(sw2, Swapped::constructor_1(2));
@@ -474,8 +474,8 @@ unsafe fn main_0() -> i32 {
         })
     };
     assert!(
-        ((sw1.v) == (2))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut swap_copies_2)) == (1))
+        (((sw1.v) == (2))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut swap_copies_2)) == (1)))
     );
     object!(hs1, (HoldsSwapped), |hs1| {
         Swapped::constructor_1(&raw mut (*hs1).s, 3);
@@ -485,8 +485,8 @@ unsafe fn main_0() -> i32 {
     });
     assign!(hs1 = hs2);
     assert!(
-        ((hs1.s.v) == (4))
-            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut swap_copies_2)) == (2))
+        (((hs1.s.v) == (4))
+            && ((*std::cell::LazyCell::force_mut(&mut *&raw mut swap_copies_2)) == (2)))
     );
     let mut hv1: HoldsVoidAssign = <HoldsVoidAssign>::default();
     let mut hv2: HoldsVoidAssign = <HoldsVoidAssign>::default();

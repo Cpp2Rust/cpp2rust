@@ -23,7 +23,7 @@ unsafe fn main_0() -> i32 {
         let mut k: i32 = 100;
         'loop_: while ((i) < (100)) {
             'for_body: {
-                (*m.subscript(&i, || 0_f64)) = ((k as f64) / (2_f64));
+                (*(m).subscript(&(i), || 0_f64)) = ((k as f64) / (2_f64));
             }
             {
                 i.prefix_inc();
@@ -34,10 +34,10 @@ unsafe fn main_0() -> i32 {
     let mut sum: f64 = 0_f64;
     {
         object!(__begin1, (BidirectionalIterator<(i32, f64)>), |__begin1| {
-            (__begin1).write(m.begin())
+            (__begin1).write((m).begin())
         });
         object!(__end1, (BidirectionalIterator<(i32, f64)>), |__end1| {
-            (__end1).write(m.end())
+            (__end1).write((m).end())
         });
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),
@@ -50,10 +50,10 @@ unsafe fn main_0() -> i32 {
     }
     {
         object!(__begin1, (BidirectionalIterator<(i32, f64)>), |__begin1| {
-            (__begin1).write(m.begin())
+            (__begin1).write((m).begin())
         });
         object!(__end1, (BidirectionalIterator<(i32, f64)>), |__end1| {
-            (__end1).write(m.end())
+            (__end1).write((m).end())
         });
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),
@@ -79,16 +79,16 @@ unsafe fn main_0() -> i32 {
                     }
                 }
             });
-            sum += ((i.0) as f64);
+            sum += (((i).0) as f64);
         }
     }
     assert!(((sum) == (7475_f64)));
     {
         object!(__begin1, (BidirectionalIterator<(i32, f64)>), |__begin1| {
-            (__begin1).write(m.begin())
+            (__begin1).write((m).begin())
         });
         object!(__end1, (BidirectionalIterator<(i32, f64)>), |__end1| {
-            (__end1).write(m.end())
+            (__end1).write((m).end())
         });
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),
@@ -114,16 +114,16 @@ unsafe fn main_0() -> i32 {
                     }
                 }
             });
-            i.1 = (-1_i32 as f64);
-            assert!(((i.1) == (-1_i32 as f64)));
+            (i).1 = (-1_i32 as f64);
+            assert!((((i).1) == (-1_i32 as f64)));
         }
     }
     {
         object!(__begin1, (BidirectionalIterator<(i32, f64)>), |__begin1| {
-            (__begin1).write(m.begin())
+            (__begin1).write((m).begin())
         });
         object!(__end1, (BidirectionalIterator<(i32, f64)>), |__end1| {
-            (__end1).write(m.end())
+            (__end1).write((m).end())
         });
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),

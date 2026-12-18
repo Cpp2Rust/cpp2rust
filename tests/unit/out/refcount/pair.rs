@@ -13,13 +13,13 @@ pub fn main() {
 fn main_0() -> i32 {
     let p1: Value<(Value<f64>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new((1 as f64))),
-        Rc::new(RefCell::new(2)),
+        Rc::new(RefCell::new((2))),
     )));
     assert!(({ ((*(*p1.borrow()).0.borrow()) == 1_f64) }));
     assert!(({ ((*(*p1.borrow()).1.borrow()) == 2) }));
     let p2: Value<(Value<f64>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new((3 as f64))),
-        Rc::new(RefCell::new(4)),
+        Rc::new(RefCell::new((4))),
     )));
     assert!(({ ((*(*p2.borrow()).0.borrow()) == 3_f64) }));
     assert!(({ ((*(*p2.borrow()).1.borrow()) == 4) }));
@@ -27,8 +27,8 @@ fn main_0() -> i32 {
         temporary!(__tmp_1: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(
             __tmp_1 = Rc::new(RefCell::new((
-                Rc::new(RefCell::new(5)),
-                Rc::new(RefCell::new(6))
+                Rc::new(RefCell::new((5))),
+                Rc::new(RefCell::new((6)))
             )))
         ),)
         {
@@ -59,16 +59,16 @@ fn main_0() -> i32 {
     object!(
         const_ptr_pairs,
         (CxxVector<(Value<Ptr<i32>>, Value<u64>)>),
-        |const_ptr_pairs| Constructor::constructor((const_ptr_pairs.clone()), (1_usize,))
+        |const_ptr_pairs| Constructor::constructor((const_ptr_pairs.clone()), ((1_usize),))
     );
     {
         temporary!(__tmp_4: Value<(Value<Ptr< i32 >>, Value<u32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (
-            CxxVector::element((const_ptr_pairs.as_pointer()).bind_lvalue(), 0_usize),
+            CxxVector::element((const_ptr_pairs.as_pointer()).bind_lvalue(), (0_usize)),
             temporary!(
                 __tmp_4 = Rc::new(RefCell::new((
-                    Rc::new(RefCell::new(arr.decay().offset((1) as isize))),
-                    Rc::new(RefCell::new(n))
+                    Rc::new(RefCell::new((arr.decay().offset((1) as isize)))),
+                    Rc::new(RefCell::new((n)))
                 )))
             ),
         ) {
@@ -94,28 +94,31 @@ fn main_0() -> i32 {
     };
     assert!(
         ({
-            (((*(*CxxVector::element((const_ptr_pairs.as_pointer()).bind_lvalue(), 0_usize)
+            (((*(*CxxVector::element((const_ptr_pairs.as_pointer()).bind_lvalue(), (0_usize))
                 .upgrade()
                 .deref())
             .0
             .borrow())
             .read())
                 == 2)
-                && ((*(*CxxVector::element((const_ptr_pairs.as_pointer()).bind_lvalue(), 0_usize)
-                    .upgrade()
-                    .deref())
+                && ((*(*CxxVector::element(
+                    (const_ptr_pairs.as_pointer()).bind_lvalue(),
+                    (0_usize),
+                )
+                .upgrade()
+                .deref())
                 .1
                 .borrow())
                     == 2_u64)
         })
     );
     let p: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(1)),
-        Rc::new(RefCell::new(2)),
+        Rc::new(RefCell::new((1))),
+        Rc::new(RefCell::new((2))),
     )));
     let q: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(3)),
-        Rc::new(RefCell::new(4)),
+        Rc::new(RefCell::new((3))),
+        Rc::new(RefCell::new((4))),
     )));
     let mut f: Ptr<i32> = ((*p.borrow()).0.as_pointer());
     {
@@ -130,8 +133,8 @@ fn main_0() -> i32 {
     };
     assert!(((f.read()) == 3));
     let a: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(1)),
-        Rc::new(RefCell::new(2)),
+        Rc::new(RefCell::new((1))),
+        Rc::new(RefCell::new((2))),
     )));
     let mut pa: Ptr<i32> = ((*a.borrow()).0.as_pointer());
     object!(b, ((Value<i32>, Value<i32>)), |b| {
@@ -148,12 +151,12 @@ fn main_0() -> i32 {
     assert!(({ ((*(*b.borrow()).0.borrow()) == 1) }));
     assert!(({ ((*(*a.borrow()).0.borrow()) == 9) }));
     let d: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(1)),
-        Rc::new(RefCell::new(2)),
+        Rc::new(RefCell::new((1))),
+        Rc::new(RefCell::new((2))),
     )));
     let s: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(3)),
-        Rc::new(RefCell::new(4)),
+        Rc::new(RefCell::new((3))),
+        Rc::new(RefCell::new((4))),
     )));
     let mut pd: Ptr<i32> = ((*d.borrow()).0.as_pointer());
     let mut ps: Ptr<i32> = ((*s.borrow()).0.as_pointer());
@@ -170,8 +173,8 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new((2 as i64))),
     )));
     let narrow: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(3)),
-        Rc::new(RefCell::new(4)),
+        Rc::new(RefCell::new((3))),
+        Rc::new(RefCell::new((4))),
     )));
     let mut pw: Ptr<i64> = ((*w.borrow()).0.as_pointer());
     {
@@ -194,8 +197,8 @@ fn main_0() -> i32 {
     };
     assert!(((pw.read()) == 3_i64));
     let m: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(5)),
-        Rc::new(RefCell::new(6)),
+        Rc::new(RefCell::new((5))),
+        Rc::new(RefCell::new((6))),
     )));
     {
         {

@@ -37,7 +37,7 @@ unsafe fn main_0() -> i32 {
     let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    assert!(a.is_some());
+    assert!(((a).is_some()));
     let mut p: *mut Point = match (&mut a as *mut Option<Box<dyn std::any::Any>>)
         .as_mut()
         .and_then(|__a| __a.as_mut())
@@ -46,11 +46,11 @@ unsafe fn main_0() -> i32 {
         Some(__v) => __v as *mut Point,
         None => std::ptr::null_mut(),
     };
-    assert!(!((p).is_null()));
+    assert!((!((p).is_null())));
     assert!((((*p).x) == (3)));
     assert!((((*p).y) == (4)));
     assert!(
-        (match (&mut a as *mut Option<Box<dyn std::any::Any>>)
+        ((match (&mut a as *mut Option<Box<dyn std::any::Any>>)
             .as_mut()
             .and_then(|__a| __a.as_mut())
             .and_then(|__b| __b.downcast_mut::<i32>())
@@ -58,15 +58,15 @@ unsafe fn main_0() -> i32 {
             Some(__v) => __v as *mut i32,
             None => std::ptr::null_mut(),
         })
-        .is_null()
+        .is_null())
     );
     let q: *mut Point = {
-        a = Some(Box::new({
+        (a) = Some(Box::new({
             let mut __v: Point = ZeroInitialization::zero_init();
             Point::constructor_1(&raw mut __v, 5, 6);
             __v
         }));
-        a.as_mut().unwrap().downcast_mut::<Point>().unwrap()
+        (a).as_mut().unwrap().downcast_mut::<Point>().unwrap()
     };
     assert!((((*q).x) == (5)));
     assert!(
@@ -94,10 +94,10 @@ unsafe fn main_0() -> i32 {
             None => std::ptr::null_mut(),
         }) == (7))
     );
-    b = None;
-    assert!(!(b.is_some()));
+    (b) = None;
+    assert!((!((b).is_some())));
     assert!(
-        (match (&mut b as *mut Option<Box<dyn std::any::Any>>)
+        ((match (&mut b as *mut Option<Box<dyn std::any::Any>>)
             .as_mut()
             .and_then(|__a| __a.as_mut())
             .and_then(|__b| __b.downcast_mut::<i32>())
@@ -105,11 +105,11 @@ unsafe fn main_0() -> i32 {
             Some(__v) => __v as *mut i32,
             None => std::ptr::null_mut(),
         })
-        .is_null()
+        .is_null())
     );
     let mut n: *mut Option<Box<dyn std::any::Any>> = std::ptr::null_mut();
     assert!(
-        (match n
+        ((match (n)
             .as_mut()
             .and_then(|__a| __a.as_mut())
             .and_then(|__b| __b.downcast_mut::<i32>())
@@ -117,7 +117,7 @@ unsafe fn main_0() -> i32 {
             Some(__v) => __v as *mut i32,
             None => std::ptr::null_mut(),
         })
-        .is_null()
+        .is_null())
     );
     return 0;
 }

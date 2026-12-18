@@ -388,39 +388,43 @@ fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             operator_eq_0(
                 LvalueRef::bind(d1.as_pointer()),
                 LvalueRef::bind(d3.as_pointer()),
             )
-        })
+        }))
     );
     assert!(
-        !({
+        (!({
             operator_eq_0(
                 LvalueRef::bind(d1.as_pointer()),
                 LvalueRef::bind(d3.as_pointer()),
             )
-        })
+        }))
     );
     let o1: Value<DefaultedOrd> = Rc::new(RefCell::new(DefaultedOrd { a: 1 }));
     let o2: Value<DefaultedOrd> = Rc::new(RefCell::new(DefaultedOrd { a: 2 }));
-    assert!(libcc2rs::is_lt(
-        ({
-            operator_cmp_1(
-                LvalueRef::bind(o1.as_pointer()),
-                LvalueRef::bind(o2.as_pointer()),
-            )
-        })
-    ));
-    assert!(libcc2rs::is_gt(
-        ({
-            operator_cmp_1(
-                LvalueRef::bind(o2.as_pointer()),
-                LvalueRef::bind(o1.as_pointer()),
-            )
-        })
-    ));
+    assert!(
+        (libcc2rs::is_lt(
+            ({
+                operator_cmp_1(
+                    LvalueRef::bind(o1.as_pointer()),
+                    LvalueRef::bind(o2.as_pointer()),
+                )
+            })
+        ))
+    );
+    assert!(
+        (libcc2rs::is_gt(
+            ({
+                operator_cmp_1(
+                    LvalueRef::bind(o2.as_pointer()),
+                    LvalueRef::bind(o1.as_pointer()),
+                )
+            })
+        ))
+    );
     assert!(
         ({
             operator_eq_2(
@@ -429,22 +433,24 @@ fn main_0() -> i32 {
             )
         })
     );
-    assert!({
-        let __a = libcc2rs::PartialOrdering::from(
-            ({
-                operator_cmp_1(
-                    LvalueRef::bind(o1.as_pointer()),
-                    LvalueRef::bind(o2.as_pointer()),
-                )
-            }),
-        );
-        let __b = libcc2rs::PartialOrdering::from(
-            ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) }),
-        );
-        libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
-            && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
-            && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
-    });
+    assert!(
+        ({
+            let __a = libcc2rs::PartialOrdering::from(
+                ({
+                    operator_cmp_1(
+                        LvalueRef::bind(o1.as_pointer()),
+                        LvalueRef::bind(o2.as_pointer()),
+                    )
+                }),
+            );
+            let __b = libcc2rs::PartialOrdering::from(
+                ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) }),
+            );
+            libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
+                && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
+                && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)
+        })
+    );
     let i1: Value<Inline> = Rc::new(RefCell::new(Inline { a: 1 }));
     let i2: Value<Inline> = Rc::new(RefCell::new(Inline { a: 2 }));
     let i3: Value<Inline> = Rc::new(RefCell::new(Inline { a: 1 }));
@@ -457,12 +463,12 @@ fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             operator_eq_3(
                 LvalueRef::bind(i1.as_pointer()),
                 LvalueRef::bind(i2.as_pointer()),
             )
-        })
+        }))
     );
     assert!(
         ({
@@ -473,12 +479,12 @@ fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             operator_lt_4(
                 LvalueRef::bind(i2.as_pointer()),
                 LvalueRef::bind(i1.as_pointer()),
             )
-        })
+        }))
     );
     {
         temporary!(__tmp_0: Value<Inline > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -523,12 +529,12 @@ fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             operator_eq_6(
                 LvalueRef::bind(f1.as_pointer()),
                 LvalueRef::bind(f3.as_pointer()),
             )
-        })
+        }))
     );
     let t1: Value<Tmpl_int_> = Rc::new(RefCell::new(Tmpl_int_ { v: 1 }));
     let t2: Value<Tmpl_int_> = Rc::new(RefCell::new(Tmpl_int_ { v: 2 }));
@@ -542,12 +548,12 @@ fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             operator_eq_8(
                 LvalueRef::bind(t1.as_pointer()),
                 LvalueRef::bind(t2.as_pointer()),
             )
-        })
+        }))
     );
     assert!(
         ({
@@ -568,12 +574,12 @@ fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             operator_eq_10(
                 LvalueRef::bind(t1.as_pointer()),
                 LvalueRef::bind(u2.as_pointer()),
             )
-        })
+        }))
     );
     let v1: Value<TmplDefaulted_int_> = Rc::new(RefCell::new(TmplDefaulted_int_ { v: 7 }));
     let v2: Value<TmplDefaulted_int_> = Rc::new(RefCell::new(TmplDefaulted_int_ { v: 7 }));
@@ -587,20 +593,20 @@ fn main_0() -> i32 {
         })
     );
     assert!(
-        !({
+        (!({
             operator_eq_13(
                 LvalueRef::bind(v1.as_pointer()),
                 LvalueRef::bind(v3.as_pointer()),
             )
-        })
+        }))
     );
     assert!(
-        !({
+        (!({
             operator_eq_13(
                 LvalueRef::bind(v1.as_pointer()),
                 LvalueRef::bind(v3.as_pointer()),
             )
-        })
+        }))
     );
     return 0;
 }

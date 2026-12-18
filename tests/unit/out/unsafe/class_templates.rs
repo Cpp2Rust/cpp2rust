@@ -264,7 +264,7 @@ unsafe fn main_0() -> i32 {
         (&mut ev).bind_lvalue(),
         (&mut (Elem { i: 2 })).bind_rvalue(),
     );
-    assert!((((*CxxVector::element((&mut ev).bind_lvalue(), 0_usize)).i) == (2)));
+    assert!((((*CxxVector::element((&mut ev).bind_lvalue(), (0_usize))).i) == (2)));
     assert!(((Boxed_short_::twice(2_i16,) as i32) == (4)));
     let mut oi: Outer_int_ = Outer_int_ { v: 3 };
     {
@@ -299,7 +299,7 @@ unsafe fn main_0() -> i32 {
     let mut bl: Boxed_long_ = Boxed_long_ { value: 7_i64 };
     assert!(((Boxed_long_::plus(LvalueRef::bind(&raw const bl), 1_i64,)) == (8_i64)));
     object!(imc, MyContainer_int_::constructor_1());
-    assert!(MyContainer_int_::empty(LvalueRef::bind(&raw const imc),));
+    assert!((MyContainer_int_::empty(LvalueRef::bind(&raw const imc),)));
     {
         temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
         ({
@@ -311,15 +311,15 @@ unsafe fn main_0() -> i32 {
         })
     };
     assert!(
-        ((MyContainer_int_::size(LvalueRef::bind(&raw const imc),)) == (1_usize))
+        (((MyContainer_int_::size(LvalueRef::bind(&raw const imc),)) == (1_usize))
             && ((*((MyContainer_int_::back_4(LvalueRef::bind(&raw mut imc),)).as_ptr()
                 as *mut i32))
-                == (1))
+                == (1)))
     );
     MyContainer_int_::pop_back(LvalueRef::bind(&raw mut imc));
-    assert!(MyContainer_int_::empty(LvalueRef::bind(&raw const imc),));
+    assert!((MyContainer_int_::empty(LvalueRef::bind(&raw const imc),)));
     object!(cmc, MyContainer_char_::constructor_1());
-    assert!(MyContainer_char_::empty(LvalueRef::bind(&raw const cmc),));
+    assert!((MyContainer_char_::empty(LvalueRef::bind(&raw const cmc),)));
     {
         temporary!(__tmp_3: libc::c_char = ZeroInitialization::zero_init());
         ({
@@ -331,15 +331,15 @@ unsafe fn main_0() -> i32 {
         })
     };
     assert!(
-        ((MyContainer_char_::size(LvalueRef::bind(&raw const cmc),)) == (1_usize))
+        (((MyContainer_char_::size(LvalueRef::bind(&raw const cmc),)) == (1_usize))
             && (((*((MyContainer_char_::back_4(LvalueRef::bind(&raw mut cmc),)).as_ptr()
                 as *mut libc::c_char)) as i32)
-                == (('a' as libc::c_char) as i32))
+                == (('a' as libc::c_char) as i32)))
     );
     MyContainer_char_::pop_back(LvalueRef::bind(&raw mut cmc));
-    assert!(MyContainer_char_::empty(LvalueRef::bind(&raw const cmc),));
+    assert!((MyContainer_char_::empty(LvalueRef::bind(&raw const cmc),)));
     object!(fmc, MyContainer_float_::constructor_1());
-    assert!(MyContainer_float_::empty(LvalueRef::bind(&raw const fmc),));
+    assert!((MyContainer_float_::empty(LvalueRef::bind(&raw const fmc),)));
     {
         temporary!(__tmp_4: f32 = ZeroInitialization::zero_init());
         ({
@@ -351,13 +351,13 @@ unsafe fn main_0() -> i32 {
         })
     };
     assert!(
-        ((MyContainer_float_::size(LvalueRef::bind(&raw const fmc),)) == (1_usize))
+        (((MyContainer_float_::size(LvalueRef::bind(&raw const fmc),)) == (1_usize))
             && (((*((MyContainer_float_::back_4(LvalueRef::bind(&raw mut fmc),)).as_ptr()
                 as *mut f32)) as f64)
-                == (1_f64))
+                == (1_f64)))
     );
     MyContainer_float_::pop_back(LvalueRef::bind(&raw mut fmc));
-    assert!(MyContainer_float_::empty(LvalueRef::bind(&raw const fmc),));
+    assert!((MyContainer_float_::empty(LvalueRef::bind(&raw const fmc),)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

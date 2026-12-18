@@ -53,9 +53,9 @@ pub fn fft_3(
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     if (N == 1) {
-        ({ (*y.borrow()).decay().offset(0_usize) }).write(Complex {
-            re: ({ (*a.upgrade().deref()).decay().offset(0_usize) }).with(|__s| __s.re),
-            img: ({ (*a.upgrade().deref()).decay().offset(0_usize) }).with(|__s| __s.img),
+        ({ (*y.borrow()).decay().offset((0_usize)) }).write(Complex {
+            re: ({ (*a.upgrade().deref()).decay().offset((0_usize)) }).with(|__s| __s.re),
+            img: ({ (*a.upgrade().deref()).decay().offset((0_usize)) }).with(|__s| __s.img),
         });
         __return.write((*y.borrow_mut()).take());
         return;
@@ -76,8 +76,8 @@ pub fn fft_3(
                 let mut alpha: f64 =
                     ((((-2_i32 as f64) * 3.141592653589793_f64) * (i as f64)) / (N as f64));
                 let __rhs = Complex {
-                    re: alpha.cos(),
-                    img: alpha.sin(),
+                    re: (alpha).cos(),
+                    img: (alpha).sin(),
                 };
                 ({ (*w.borrow()).decay().offset((i as usize)) }).write(__rhs);
             }
@@ -205,6 +205,9 @@ pub fn fft_3(
     __return.write((*y.borrow_mut()).take());
     return;
 }
+pub fn magnitude_4() -> i64 {
+    return (-9_i64).abs();
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -252,13 +255,11 @@ fn main_0() -> i32 {
         'loop_: while (i < N) {
             'for_body: {
                 ({ (*reals.borrow()).decay().offset((i as usize)) }).write(
-                    ((({ (*b.borrow()).decay().offset((i as usize)) })
-                        .with(|__s| __s.re)
-                        .round()) as i32),
+                    (((({ (*b.borrow()).decay().offset((i as usize)) }).with(|__s| __s.re)).round())
+                        as i32),
                 );
                 ({ (*imgs.borrow()).decay().offset((i as usize)) }).write(
-                    ((({ (*b.borrow()).decay().offset((i as usize)) })
-                        .with(|__s| __s.img)
+                    (((({ (*b.borrow()).decay().offset((i as usize)) }).with(|__s| __s.img))
                         .round()) as i32),
                 );
             }
@@ -266,25 +267,26 @@ fn main_0() -> i32 {
         }
     }
     assert!(
-        ((((((((({ (*reals.borrow()).decay().offset(0_usize) }).read()) == 10)
-            && ((({ (*imgs.borrow()).decay().offset(0_usize) }).read()) == 0))
-            && ((({ (*reals.borrow()).decay().offset(1_usize) }).read()) == -2_i32))
-            && ((({ (*imgs.borrow()).decay().offset(1_usize) }).read()) == 2))
-            && ((({ (*reals.borrow()).decay().offset(2_usize) }).read()) == -2_i32))
-            && ((({ (*imgs.borrow()).decay().offset(2_usize) }).read()) == 0))
-            && ((({ (*reals.borrow()).decay().offset(3_usize) }).read()) == -2_i32))
-            && ((({ (*imgs.borrow()).decay().offset(3_usize) }).read()) == -2_i32)
+        (((((((((({ (*reals.borrow()).decay().offset((0_usize)) }).read()) == 10)
+            && ((({ (*imgs.borrow()).decay().offset((0_usize)) }).read()) == 0))
+            && ((({ (*reals.borrow()).decay().offset((1_usize)) }).read()) == -2_i32))
+            && ((({ (*imgs.borrow()).decay().offset((1_usize)) }).read()) == 2))
+            && ((({ (*reals.borrow()).decay().offset((2_usize)) }).read()) == -2_i32))
+            && ((({ (*imgs.borrow()).decay().offset((2_usize)) }).read()) == 0))
+            && ((({ (*reals.borrow()).decay().offset((3_usize)) }).read()) == -2_i32))
+            && ((({ (*imgs.borrow()).decay().offset((3_usize)) }).read()) == -2_i32))
     );
     let mut l: i64 = -5000000000_i64;
     let mut ll: i64 = -6000000000_i64;
-    assert!((l.abs() == 5000000000_i64));
-    assert!((ll.abs() == 6000000000_i64));
+    assert!(((l).abs() == 5000000000_i64));
+    assert!(((ll).abs() == 6000000000_i64));
     let mut small: i64 = (-7_i32 as i64);
     let mut small_ll: i64 = (-8_i32 as i64);
-    let mut narrowed: i32 = ((small.abs()) as i32);
-    let mut narrowed_ll: i32 = ((small_ll.abs()) as i32);
+    let mut narrowed: i32 = (((small).abs()) as i32);
+    let mut narrowed_ll: i32 = (((small_ll).abs()) as i32);
     assert!((narrowed == 7));
     assert!((narrowed_ll == 8));
+    assert!((({ magnitude_4() }) == 9_i64));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

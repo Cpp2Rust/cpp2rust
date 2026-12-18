@@ -102,7 +102,7 @@ pub unsafe fn test_1() {
         {
             let (__return, (__arg0,)) = (
                 &raw mut (*(converted)).0,
-                ((&source.0).bind_lvalue_const(),),
+                ((&(source).0).bind_lvalue_const(),),
             );
             let __arg0 = (__arg0.as_ptr() as *const p2_implicit_conversion_function_Ratio);
             __return.write(p2_implicit_conversion_function_Ratio::to_i32(
@@ -112,7 +112,7 @@ pub unsafe fn test_1() {
         {
             let (__return, (__arg0,)) = (
                 &raw mut (*(converted)).1,
-                ((&source.1).bind_lvalue_const(),),
+                ((&(source).1).bind_lvalue_const(),),
             );
             let __arg0 = (__arg0.as_ptr() as *const p2_implicit_conversion_function_Ratio);
             __return.write(
@@ -122,7 +122,7 @@ pub unsafe fn test_1() {
             );
         };
     });
-    assert!(((converted.0) == (4)) && ((converted.1) == (2_i64)));
+    assert!(((((converted).0) == (4)) && (((converted).1) == (2_i64))));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -142,13 +142,11 @@ pub unsafe fn test_2() {
         p2_explicit_conversion_function_Flag { value: 1 };
     let mut off: p2_explicit_conversion_function_Flag =
         p2_explicit_conversion_function_Flag { value: 0 };
-    assert!(p2_explicit_conversion_function_Flag::to_bool(
-        LvalueRef::bind(&raw const on),
-    ));
-    assert!(!(p2_explicit_conversion_function_Flag::to_bool(LvalueRef::bind(&raw const off),)));
+    assert!((p2_explicit_conversion_function_Flag::to_bool(LvalueRef::bind(&raw const on),)));
+    assert!((!(p2_explicit_conversion_function_Flag::to_bool(LvalueRef::bind(&raw const off),))));
     let mut cast: bool =
         p2_explicit_conversion_function_Flag::to_bool(LvalueRef::bind(&raw const on));
-    assert!(cast);
+    assert!((cast));
 }
 #[repr(C)]
 #[derive(

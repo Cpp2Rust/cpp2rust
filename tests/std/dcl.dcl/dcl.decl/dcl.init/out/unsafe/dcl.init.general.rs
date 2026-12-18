@@ -25,7 +25,7 @@ pub struct p6_1_zero_initialized_pointer_to_member_HoldsSelector {
 pub static mut static_pm_0: std::cell::LazyCell<DataMemberPointer> =
     std::cell::LazyCell::new(|| unsafe { DataMemberPointer::null() });
 pub unsafe fn test_1() {
-    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut static_pm_0)).is_null());
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut static_pm_0)).is_null()));
     assert!(
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut static_pm_0))
             != (DataMemberPointer::from_offset(::std::mem::offset_of!(
@@ -34,7 +34,7 @@ pub unsafe fn test_1() {
             ) as isize)))
     );
     let mut value_initialized: DataMemberPointer = DataMemberPointer::null();
-    assert!((value_initialized).is_null());
+    assert!(((value_initialized).is_null()));
     assert!(
         ((value_initialized)
             != (DataMemberPointer::from_offset(::std::mem::offset_of!(
@@ -44,7 +44,7 @@ pub unsafe fn test_1() {
     );
     let mut holder: p6_1_zero_initialized_pointer_to_member_HoldsSelector =
         <p6_1_zero_initialized_pointer_to_member_HoldsSelector>::default();
-    assert!((holder.selector).is_null());
+    assert!(((holder.selector).is_null()));
     assert!(
         ((holder.selector)
             != (DataMemberPointer::from_offset(::std::mem::offset_of!(
@@ -78,12 +78,12 @@ pub unsafe fn next_count_10() -> i32 {
 pub unsafe fn test_12() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut static_int_2)) == (0)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut static_double_3)) == (0_f64)));
-    assert!(!(*std::cell::LazyCell::force_mut(&mut *&raw mut static_bool_4)));
+    assert!((!(*std::cell::LazyCell::force_mut(&mut *&raw mut static_bool_4))));
     assert!(
         (((*std::cell::LazyCell::force_mut(&mut *&raw mut static_char_5)) as i32)
             == (('\0' as libc::c_char) as i32))
     );
-    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut static_pointer_6)).is_null());
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut static_pointer_6)).is_null()));
     assert!(
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut static_enum_7))
             == ((0) as p6_1_zero_initialized_scalars_Color))
@@ -92,7 +92,9 @@ pub unsafe fn test_12() {
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut static_enum_7))
             != (p6_1_zero_initialized_scalars_Color_red))
     );
-    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut static_function_pointer_8)).is_none());
+    assert!(
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut static_function_pointer_8)).is_none())
+    );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut thread_local_long_9)) == (0_i64)));
     assert!(((next_count_10()) == (1)));
     assert!(((next_count_10()) == (2)));
@@ -101,7 +103,7 @@ pub unsafe fn test_12() {
     let mut value_pointer: *mut i32 = std::ptr::null_mut();
     assert!(((value_int) == (0)));
     assert!(((value_double) == (0_f64)));
-    assert!((value_pointer).is_null());
+    assert!(((value_pointer).is_null()));
     let mut heap_int: *mut i32 = (Box::leak(Box::new(0_i32)) as *mut i32);
     assert!(((*heap_int) == (0)));
     {
@@ -138,7 +140,7 @@ pub unsafe fn check_14(outer: LvalueRef<Const<p6_2_zero_initialized_class_Outer>
     assert!((((*outer).letter as i32) == (('\0' as libc::c_char) as i32)));
     assert!((((*outer).inner.number) == (0)));
     assert!((((*outer).inner.real) == (0_f64)));
-    assert!(((*outer).inner.pointer).is_null());
+    assert!((((*outer).inner.pointer).is_null()));
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (3)) {
@@ -154,7 +156,7 @@ pub unsafe fn check_14(outer: LvalueRef<Const<p6_2_zero_initialized_class_Outer>
             'for_body: {
                 assert!((((*outer).inners[(i) as usize].number) == (0)));
                 assert!((((*outer).inners[(i) as usize].real) == (0_f64)));
-                assert!(((*outer).inners[(i) as usize].pointer).is_null());
+                assert!((((*outer).inners[(i) as usize].pointer).is_null()));
             }
             i.prefix_inc();
         }

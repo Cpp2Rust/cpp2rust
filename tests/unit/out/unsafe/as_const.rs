@@ -67,7 +67,7 @@ unsafe fn main_0() -> i32 {
     (*p).v = 11;
     assert!(((s.v) == (11)));
     assert!(
-        ((S::f_1(LvalueRef::bind(&raw mut (*p)),) as i32) == (Overload_kMutableOverload as i32))
+        ((S::f_1(LvalueRef::bind(&raw mut (*(p))),) as i32) == (Overload_kMutableOverload as i32))
     );
     return 0;
 }

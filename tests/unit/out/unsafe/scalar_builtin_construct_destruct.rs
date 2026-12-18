@@ -34,7 +34,7 @@ unsafe fn main_0() -> i32 {
     let mut p: *mut i32 = zero_0();
     assert!(((i) == (0)));
     assert!(((d) == (0_f64)));
-    assert!((p).is_null());
+    assert!(((p).is_null()));
     assert!(((zero_1()) == (0_i64)));
     let mut x: i32 = 5;
     destroy_2((&mut x as *mut i32));

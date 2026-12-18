@@ -97,7 +97,7 @@ pub struct p2_pointer_to_member_of_incomplete_class_CompletedLater {
     pub second: i32,
 }
 pub unsafe fn test_3() {
-    assert!((*std::cell::LazyCell::force_mut(&mut *&raw mut pm_2)).is_null());
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut pm_2)).is_null()));
     (*std::cell::LazyCell::force_mut(&mut *&raw mut pm_2)) =
         DataMemberPointer::from_offset(::std::mem::offset_of!(
             p2_pointer_to_member_of_incomplete_class_CompletedLater,
