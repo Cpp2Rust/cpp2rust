@@ -1,6 +1,7 @@
 // ADDITIONAL_COMPILE_FLAGS: -std=c++23
 #include <cassert>
 #include <cstddef>
+#include <iterator>
 #include <memory>
 #include <utility>
 #include <vector>
@@ -69,6 +70,11 @@ void test() {
   v.push_back(std::move(c));
   assert(defaults == 0 && copies == 1 && moves == 1);
   assert(v[4].v == 5 && c.v == 0);
+
+  int src[] = {1, 2, 3};
+  std::vector<long, Alloc<long>> w(src, src + 3);
+  w.insert(w.begin(), src, src + 2);
+  assert(w.size() == 5 && w[0] == 1 && w[1] == 2 && w[4] == 3);
 }
 } // namespace p6_construct_without_member
 
@@ -156,6 +162,33 @@ bool operator==(const FullAlloc<T> &a, const FullAlloc<T> &b) {
 // N4950 [allocator.traits.members]/6: construct(a, p, args...) calls
 // a.construct(p, args...) if that is well-formed.
 namespace p6_construct_member {
+struct Input {
+  using iterator_category = std::input_iterator_tag;
+  using value_type = int;
+  using difference_type = std::ptrdiff_t;
+  using pointer = int *;
+  using reference = int &;
+
+  int *p;
+
+  int &operator*() const { return *p; }
+
+  Input &operator++() {
+    ++p;
+    return *this;
+  }
+
+  Input operator++(int) {
+    Input old = *this;
+    ++p;
+    return old;
+  }
+
+  bool operator==(const Input &other) const { return p == other.p; }
+
+  bool operator!=(const Input &other) const { return p != other.p; }
+};
+
 void test() {
   std::vector<int, FullAlloc<int>> v;
   v.reserve(2);
@@ -164,6 +197,23 @@ void test() {
   v.push_back(x);
   assert(v[0] == 5);
   assert(allocator_constructed == 1);
+
+  int src[] = {1, 2, 3};
+  allocator_constructed = 0;
+  std::vector<int, FullAlloc<int>> w(src, src + 3);
+  assert(w.size() == 3 && w[0] == 1 && w[2] == 3);
+  assert(allocator_constructed == 3);
+
+  w.reserve(8);
+  allocator_constructed = 0;
+  w.insert(w.end(), src, src + 2);
+  assert(w.size() == 5 && w[3] == 1 && w[4] == 2);
+  assert(allocator_constructed == 2);
+
+  allocator_constructed = 0;
+  w.insert(w.end(), Input{src}, Input{src + 3});
+  assert(w.size() == 8 && w[5] == 1 && w[7] == 3);
+  assert(allocator_constructed == 3);
 }
 } // namespace p6_construct_member
 
