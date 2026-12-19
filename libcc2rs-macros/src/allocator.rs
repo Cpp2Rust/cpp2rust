@@ -40,12 +40,27 @@ pub fn expand(input: TokenStream, unsafe_model: bool) -> TokenStream {
         type PropagateOnContainerMoveAssignment = #move_assignment;
         type PropagateOnContainerSwap = #swap;
         type IsAlwaysEqual = #always_equal;
-        type HasAllocateHint = ::libcc2rs::FalseType;
-        type HasMaxSize = ::libcc2rs::FalseType;
-        type HasSelectOnContainerCopyConstruction = ::libcc2rs::FalseType;
+    };
+    let mut destroy_generics = input.generics.clone();
+    destroy_generics.params.push(parse_quote!(__C));
+    let mut construct_generics = destroy_generics.clone();
+    construct_generics.params.push(parse_quote!(__Args));
+    let (destroy_generics, _, _) = destroy_generics.split_for_impl();
+    let (construct_generics, _, _) = construct_generics.split_for_impl();
+    // TODO: TrueType for the construct and destroy members of the class.
+    let members = quote! {
+        impl #construct_generics ::libcc2rs::HasConstruct<__C, __Args> for #name #ty_generics #where_clause {
+            type Type = ::libcc2rs::FalseType;
+        }
+
+        impl #destroy_generics ::libcc2rs::HasDestroy<__C> for #name #ty_generics #where_clause {
+            type Type = ::libcc2rs::FalseType;
+        }
     };
     if unsafe_model {
         quote! {
+            #members
+
             impl #impl_generics ::libcc2rs::Cpp17AllocatorUnsafe for #name #ty_generics #where_clause {
                 #types
 
@@ -67,6 +82,8 @@ pub fn expand(input: TokenStream, unsafe_model: bool) -> TokenStream {
         }
     } else {
         quote! {
+            #members
+
             impl #impl_generics ::libcc2rs::Cpp17Allocator for #name #ty_generics #where_clause {
                 #types
 

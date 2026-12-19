@@ -50,16 +50,17 @@ pub use capture::{
 mod constructor;
 pub use constructor::{
     CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe, Copyable,
-    CopyableUnsafe, Cpp17CopyInsertable, Cpp17CopyInsertableUnsafe, Cpp17Erasable,
-    Cpp17ErasableUnsafe, Cpp17MoveInsertable, Cpp17MoveInsertableUnsafe, DefaultConstructible,
-    DefaultConstructibleUnsafe, DefaultInitializable, DefaultInitializableUnsafe, Movable,
-    MovableUnsafe, MoveAssignable, MoveAssignableUnsafe, MoveConstructible,
-    MoveConstructibleUnsafe, Swappable, SwappableUnsafe, TriviallyCopyAssignable,
-    TriviallyCopyAssignableUnsafe, TriviallyCopyConstructible, TriviallyCopyConstructibleUnsafe,
-    TriviallyCopyable, TriviallyCopyableUnsafe, TriviallyDefaultConstructible,
-    TriviallyDefaultConstructibleUnsafe, TriviallyMoveAssignable, TriviallyMoveAssignableUnsafe,
-    TriviallyMoveConstructible, TriviallyMoveConstructibleUnsafe, ValueInitialization,
-    ValueInitializationUnsafe,
+    CopyableUnsafe, Cpp17CopyInsertable, Cpp17CopyInsertableUnsafe, Cpp17DefaultInsertable,
+    Cpp17DefaultInsertableUnsafe, Cpp17EmplaceConstructible, Cpp17EmplaceConstructibleUnsafe,
+    Cpp17Erasable, Cpp17ErasableUnsafe, Cpp17MoveInsertable, Cpp17MoveInsertableUnsafe,
+    DefaultConstructible, DefaultConstructibleUnsafe, DefaultInitializable,
+    DefaultInitializableUnsafe, Movable, MovableUnsafe, MoveAssignable, MoveAssignableUnsafe,
+    MoveConstructible, MoveConstructibleUnsafe, Swappable, SwappableUnsafe,
+    TriviallyCopyAssignable, TriviallyCopyAssignableUnsafe, TriviallyCopyConstructible,
+    TriviallyCopyConstructibleUnsafe, TriviallyCopyable, TriviallyCopyableUnsafe,
+    TriviallyDefaultConstructible, TriviallyDefaultConstructibleUnsafe, TriviallyMoveAssignable,
+    TriviallyMoveAssignableUnsafe, TriviallyMoveConstructible, TriviallyMoveConstructibleUnsafe,
+    ValueInitialization, ValueInitializationUnsafe,
 };
 
 mod type_traits;
@@ -171,7 +172,6 @@ pub mod unsafe_model {
     pub use crate::AdditionAssignmentUnsafe as AdditionAssignment;
     pub use crate::AdditionUnsafe as Addition;
     pub use crate::AddressOfUnsafe as AddressOf;
-    pub use crate::AllocateHintUnsafe as AllocateHint;
     pub use crate::AllocatorTraitsUnsafe as AllocatorTraits;
     pub use crate::AllocatorsEqualUnsafe as AllocatorsEqual;
     pub use crate::AssignableFromUnsafe as AssignableFrom;
@@ -194,6 +194,7 @@ pub mod unsafe_model {
     pub use crate::ByteRepr;
     pub use crate::ClassMemberAccessUnsafe as ClassMemberAccess;
     pub use crate::CommaUnsafe as Comma;
+    pub use crate::ConstructWithUnsafe as ConstructWith;
     pub use crate::ConstructibleFromUnsafe as ConstructibleFrom;
     pub use crate::ConstructorUnsafe as Constructor;
     pub use crate::ConstructorsUnsafe as Constructors;
@@ -202,11 +203,12 @@ pub mod unsafe_model {
     pub use crate::CopyAssignableUnsafe as CopyAssignable;
     pub use crate::CopyConstructibleUnsafe as CopyConstructible;
     pub use crate::CopyableUnsafe as Copyable;
-    pub use crate::Cpp17AllocatorAllocateHintUnsafe as Cpp17AllocatorAllocateHint;
-    pub use crate::Cpp17AllocatorMaxSizeUnsafe as Cpp17AllocatorMaxSize;
-    pub use crate::Cpp17AllocatorSelectOnContainerCopyConstructionUnsafe as Cpp17AllocatorSelectOnContainerCopyConstruction;
+    pub use crate::Cpp17AllocatorConstructUnsafe as Cpp17AllocatorConstruct;
+    pub use crate::Cpp17AllocatorDestroyUnsafe as Cpp17AllocatorDestroy;
     pub use crate::Cpp17AllocatorUnsafe as Cpp17Allocator;
     pub use crate::Cpp17CopyInsertableUnsafe as Cpp17CopyInsertable;
+    pub use crate::Cpp17DefaultInsertableUnsafe as Cpp17DefaultInsertable;
+    pub use crate::Cpp17EmplaceConstructibleUnsafe as Cpp17EmplaceConstructible;
     pub use crate::Cpp17EqualityComparableUnsafe as Cpp17EqualityComparable;
     pub use crate::Cpp17ErasableUnsafe as Cpp17Erasable;
     pub use crate::Cpp17MoveInsertableUnsafe as Cpp17MoveInsertable;
@@ -223,6 +225,7 @@ pub mod unsafe_model {
     pub use crate::CxxVectorUnsafe as CxxVector;
     pub use crate::DefaultConstructibleUnsafe as DefaultConstructible;
     pub use crate::DefaultInitializableUnsafe as DefaultInitializable;
+    pub use crate::DestroyWithUnsafe as DestroyWith;
     pub use crate::DestructibleUnsafe as Destructible;
     pub use crate::DivisionAssignmentUnsafe as DivisionAssignment;
     pub use crate::DivisionUnsafe as Division;
@@ -242,7 +245,6 @@ pub mod unsafe_model {
     pub use crate::LvalueRefUnsafe as LvalueRef;
     pub use crate::MapNodeUnsafe as MapNode;
     pub use crate::MapUnsafe as Map;
-    pub use crate::MaxSizeUnsafe as MaxSize;
     pub use crate::MemberwiseUnsafe as Memberwise;
     pub use crate::MovableUnsafe as Movable;
     pub use crate::MoveAssignableUnsafe as MoveAssignable;
@@ -268,7 +270,6 @@ pub mod unsafe_model {
     pub use crate::RightShiftAssignmentUnsafe as RightShiftAssignment;
     pub use crate::RightShiftUnsafe as RightShift;
     pub use crate::RvalueRefUnsafe as RvalueRef;
-    pub use crate::SelectOnContainerCopyConstructionUnsafe as SelectOnContainerCopyConstruction;
     pub use crate::SubscriptingUnsafe as Subscripting;
     pub use crate::SubtractionAssignmentUnsafe as SubtractionAssignment;
     pub use crate::SubtractionUnsafe as Subtraction;

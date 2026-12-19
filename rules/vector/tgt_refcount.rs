@@ -82,7 +82,7 @@ fn f66<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<CxxVector<T1, T2>>, a1: usize) 
 }
 
 fn f67<
-    T1: ValueInitialization,
+    T1: Cpp17DefaultInsertable<T2>,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize> + DefaultConstructible,
 >(
     ret: Ptr<CxxVector<T1, T2>>,
@@ -131,7 +131,7 @@ fn f73<
 }
 
 fn f74<
-    T1: Cpp17Erasable<T2> + ValueInitialization + Cpp17MoveInsertable<T2>,
+    T1: Cpp17Erasable<T2> + Cpp17DefaultInsertable<T2> + Cpp17MoveInsertable<T2> + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -169,7 +169,7 @@ fn f77<
 }
 
 fn f78<
-    T1: CopyConstructible + ZeroInitialization,
+    T1: Cpp17CopyInsertable<T2> + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize> + DefaultConstructible,
 >(
     ret: Ptr<CxxVector<T1, T2>>,
@@ -202,7 +202,7 @@ fn f80<
 }
 
 fn f91<
-    T1: CopyConstructible + ZeroInitialization,
+    T1: Cpp17CopyInsertable<T2> + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize> + DefaultConstructible,
 >(
     ret: Ptr<CxxVector<T1, T2>>,
@@ -328,7 +328,7 @@ fn f104<T1: ByteRepr, T2: ByteRepr>(
 }
 
 fn f105<
-    T1: Cpp17Erasable<T2> + CopyConstructible + ZeroInitialization,
+    T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize> + Cpp17EqualityComparable,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -357,7 +357,7 @@ fn f108<T1: ByteRepr, T2: MoveConstructible>(
 }
 
 fn f110<
-    T1: CopyConstructible + ZeroInitialization,
+    T1: Cpp17CopyInsertable<T2> + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize> + CopyConstructible,
 >(
     ret: Ptr<CxxVector<T1, T2>>,
@@ -553,7 +553,7 @@ fn f138<T1: ByteRepr, T2: CopyConstructible>(
 }
 
 fn f139<
-    T1: ValueInitialization,
+    T1: Cpp17DefaultInsertable<T2>,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize> + CopyConstructible,
 >(
     ret: Ptr<CxxVector<T1, T2>>,
@@ -597,7 +597,7 @@ fn f142<T1: ByteRepr, T2: ByteRepr + Cpp17EqualityComparable>(
 }
 
 fn f143<
-    T1: CopyConstructible,
+    T1: Cpp17CopyInsertable<T2>,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize> + CopyConstructible,
 >(
     ret: Ptr<CxxVector<T1, T2>>,
@@ -611,7 +611,7 @@ fn f144<
     T1: ConstructibleFrom<(<T3 as Indirection>::IndirectionResult,)>
         + Cpp17MoveInsertable<T2>
         + MoveAssignable
-        + Destructible
+        + Cpp17Erasable<T2>
         + ZeroInitialization
         + ByteRepr,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize> + CopyConstructible,

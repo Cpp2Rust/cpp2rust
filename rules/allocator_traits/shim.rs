@@ -12,55 +12,46 @@ use crate::{
 };
 
 // [allocator.requirements.general]: an allocator class. The member types are
-// those of allocator_traits<A>, and the Has* facts say whether the class
-// declares the optional member functions.
-pub trait Cpp17Allocator: ByteRepr + Sized {
+// those of allocator_traits<A>, and the optional member functions default to
+// what allocator_traits<A> does without them.
+pub trait Cpp17Allocator: CopyConstructible {
     type ValueType: ByteRepr;
-    type SizeType: Copy;
+    type SizeType: Copy + NumericLimits + Div<Output = Self::SizeType> + TryFrom<usize>;
     type DifferenceType: Copy;
     type PropagateOnContainerCopyAssignment: BoolConstant;
     type PropagateOnContainerMoveAssignment: BoolConstant;
     type PropagateOnContainerSwap: BoolConstant;
     type IsAlwaysEqual: BoolConstant;
-    type HasAllocateHint: BoolConstant;
-    type HasMaxSize: BoolConstant;
-    type HasSelectOnContainerCopyConstruction: BoolConstant;
 
     fn allocate(this: LvalueRef<Self>, n: Self::SizeType) -> Ptr<Self::ValueType>;
 
     fn deallocate(this: LvalueRef<Self>, p: Ptr<Self::ValueType>, n: Self::SizeType);
-}
 
-// a.allocate(n, y)
-pub trait Cpp17AllocatorAllocateHint: Cpp17Allocator {
     fn allocate_hint(
         this: LvalueRef<Self>,
         n: Self::SizeType,
-        hint: AnyPtr,
-    ) -> Ptr<Self::ValueType>;
+        _hint: AnyPtr,
+    ) -> Ptr<Self::ValueType> {
+        Self::allocate(this, n)
+    }
+
+    fn max_size(_this: LvalueRef<Const<Self>>) -> Self::SizeType {
+        default_max_size::<Self::SizeType, Self::ValueType>()
+    }
+
+    fn select_on_container_copy_construction(__return: Ptr<Self>, this: LvalueRef<Const<Self>>) {
+        Self::copy_constructor(__return, this)
+    }
 }
 
-// a.max_size()
-pub trait Cpp17AllocatorMaxSize: Cpp17Allocator {
-    fn max_size(this: LvalueRef<Const<Self>>) -> Self::SizeType;
-}
-
-// a.select_on_container_copy_construction()
-pub trait Cpp17AllocatorSelectOnContainerCopyConstruction: Cpp17Allocator {
-    fn select_on_container_copy_construction(__return: Ptr<Self>, this: LvalueRef<Const<Self>>);
-}
-
-pub trait Cpp17AllocatorUnsafe: Sized {
+pub trait Cpp17AllocatorUnsafe: CopyConstructibleUnsafe {
     type ValueType: ZeroInitializationUnsafe;
-    type SizeType: Copy;
+    type SizeType: Copy + NumericLimits + Div<Output = Self::SizeType> + TryFrom<usize>;
     type DifferenceType: Copy;
     type PropagateOnContainerCopyAssignment: BoolConstant;
     type PropagateOnContainerMoveAssignment: BoolConstant;
     type PropagateOnContainerSwap: BoolConstant;
     type IsAlwaysEqual: BoolConstant;
-    type HasAllocateHint: BoolConstant;
-    type HasMaxSize: BoolConstant;
-    type HasSelectOnContainerCopyConstruction: BoolConstant;
 
     /// # Safety
     /// `this` must refer to a live allocator.
@@ -70,164 +61,138 @@ pub trait Cpp17AllocatorUnsafe: Sized {
     /// `p` must come from `allocate(n)` of an allocator equal to `this`, and its objects must
     /// be destroyed.
     unsafe fn deallocate(this: LvalueRefUnsafe<Self>, p: *mut Self::ValueType, n: Self::SizeType);
-}
 
-pub trait Cpp17AllocatorAllocateHintUnsafe: Cpp17AllocatorUnsafe {
     /// # Safety
     /// `this` must refer to a live allocator.
     unsafe fn allocate_hint(
         this: LvalueRefUnsafe<Self>,
         n: Self::SizeType,
-        hint: *const ::libc::c_void,
-    ) -> *mut Self::ValueType;
-}
+        _hint: *const ::libc::c_void,
+    ) -> *mut Self::ValueType {
+        unsafe { Self::allocate(this, n) }
+    }
 
-pub trait Cpp17AllocatorMaxSizeUnsafe: Cpp17AllocatorUnsafe {
     /// # Safety
     /// `this` must refer to a live allocator.
-    unsafe fn max_size(this: LvalueRefUnsafe<Const<Self>>) -> Self::SizeType;
-}
+    unsafe fn max_size(_this: LvalueRefUnsafe<Const<Self>>) -> Self::SizeType {
+        default_max_size::<Self::SizeType, Self::ValueType>()
+    }
 
-pub trait Cpp17AllocatorSelectOnContainerCopyConstructionUnsafe: Cpp17AllocatorUnsafe {
     /// # Safety
     /// `__return` is storage for an allocator, and `this` refers to a live one.
     unsafe fn select_on_container_copy_construction(
         __return: *mut Self,
         this: LvalueRefUnsafe<Const<Self>>,
-    );
-}
-
-// [allocator.traits.members]: the member of the allocator class if it declares
-// it, and the default otherwise.
-pub trait AllocateHint<A: Cpp17Allocator> {
-    fn allocate_hint(a: LvalueRef<A>, n: A::SizeType, hint: AnyPtr) -> Ptr<A::ValueType>;
-}
-
-impl<A: Cpp17AllocatorAllocateHint> AllocateHint<A> for TrueType {
-    fn allocate_hint(a: LvalueRef<A>, n: A::SizeType, hint: AnyPtr) -> Ptr<A::ValueType> {
-        A::allocate_hint(a, n, hint)
+    ) {
+        unsafe { Self::copy_constructor(__return, this) }
     }
 }
 
-impl<A: Cpp17Allocator> AllocateHint<A> for FalseType {
-    fn allocate_hint(a: LvalueRef<A>, n: A::SizeType, _: AnyPtr) -> Ptr<A::ValueType> {
-        A::allocate(a, n)
-    }
+// Whether an allocator class declares a member construct(p, args...) for C and
+// Args, or a member destroy(p) for C.
+pub trait HasConstruct<C, Args> {
+    type Type: BoolConstant;
 }
 
-pub trait MaxSize<A: Cpp17Allocator> {
-    fn max_size(a: LvalueRef<Const<A>>) -> A::SizeType;
+pub trait HasDestroy<C> {
+    type Type: BoolConstant;
 }
 
-impl<A: Cpp17AllocatorMaxSize> MaxSize<A> for TrueType {
-    fn max_size(a: LvalueRef<Const<A>>) -> A::SizeType {
-        A::max_size(a)
-    }
+// a.construct(c, args)
+pub trait Cpp17AllocatorConstruct<C: ByteRepr, Args>: ByteRepr + Sized {
+    fn construct(this: LvalueRef<Self>, p: Ptr<C>, args: Args);
 }
 
-impl<A: Cpp17Allocator> MaxSize<A> for FalseType
-where
-    A::SizeType: NumericLimits + Div<Output = A::SizeType> + TryFrom<usize>,
-{
-    fn max_size(_: LvalueRef<Const<A>>) -> A::SizeType {
-        default_max_size::<A::SizeType, A::ValueType>()
-    }
+// a.destroy(c)
+pub trait Cpp17AllocatorDestroy<C: ByteRepr>: ByteRepr + Sized {
+    fn destroy(this: LvalueRef<Self>, p: Ptr<C>);
 }
 
-pub trait SelectOnContainerCopyConstruction<A: Cpp17Allocator> {
-    fn select_on_container_copy_construction(__return: Ptr<A>, a: LvalueRef<Const<A>>);
+pub trait Cpp17AllocatorConstructUnsafe<C, Args>: Sized {
+    /// # Safety
+    /// `this` refers to a live allocator, `p` is storage for a `C`, and `args` refer to live
+    /// objects.
+    unsafe fn construct(this: LvalueRefUnsafe<Self>, p: *mut C, args: Args);
 }
 
-impl<A: Cpp17AllocatorSelectOnContainerCopyConstruction> SelectOnContainerCopyConstruction<A>
+pub trait Cpp17AllocatorDestroyUnsafe<C>: Sized {
+    /// # Safety
+    /// `this` refers to a live allocator, and `p` points to a live `C`.
+    unsafe fn destroy(this: LvalueRefUnsafe<Self>, p: *mut C);
+}
+
+// [allocator.traits.members]/6-7: the member of the allocator class if it
+// declares it, and the constructor or destructor of C otherwise.
+pub trait ConstructWith<A: ByteRepr, C: ByteRepr, Args> {
+    fn construct(a: LvalueRef<A>, p: Ptr<C>, args: Args);
+}
+
+impl<A: Cpp17AllocatorConstruct<C, Args>, C: ByteRepr, Args> ConstructWith<A, C, Args>
     for TrueType
 {
-    fn select_on_container_copy_construction(__return: Ptr<A>, a: LvalueRef<Const<A>>) {
-        A::select_on_container_copy_construction(__return, a)
+    fn construct(a: LvalueRef<A>, p: Ptr<C>, args: Args) {
+        A::construct(a, p, args)
     }
 }
 
-impl<A: Cpp17Allocator + CopyConstructible> SelectOnContainerCopyConstruction<A> for FalseType {
-    fn select_on_container_copy_construction(__return: Ptr<A>, a: LvalueRef<Const<A>>) {
-        A::copy_constructor(__return, a)
+impl<A: ByteRepr, C: Constructor<Args> + ByteRepr, Args> ConstructWith<A, C, Args> for FalseType {
+    fn construct(_: LvalueRef<A>, p: Ptr<C>, args: Args) {
+        C::constructor(p, args)
     }
 }
 
-pub trait AllocateHintUnsafe<A: Cpp17AllocatorUnsafe> {
+pub trait DestroyWith<A: ByteRepr, C: ByteRepr> {
+    fn destroy(a: LvalueRef<A>, p: Ptr<C>);
+}
+
+impl<A: Cpp17AllocatorDestroy<C>, C: ByteRepr> DestroyWith<A, C> for TrueType {
+    fn destroy(a: LvalueRef<A>, p: Ptr<C>) {
+        A::destroy(a, p)
+    }
+}
+
+impl<A: ByteRepr, C: Destructible + ByteRepr> DestroyWith<A, C> for FalseType {
+    fn destroy(_: LvalueRef<A>, p: Ptr<C>) {
+        C::destroy(LvalueRef::bind(p))
+    }
+}
+
+pub trait ConstructWithUnsafe<A, C, Args> {
     /// # Safety
-    /// `a` must refer to a live allocator.
-    unsafe fn allocate_hint(
-        a: LvalueRefUnsafe<A>,
-        n: A::SizeType,
-        hint: *const ::libc::c_void,
-    ) -> *mut A::ValueType;
+    /// `a` refers to a live allocator, `p` is storage for a `C`, and `args` refer to live
+    /// objects.
+    unsafe fn construct(a: LvalueRefUnsafe<A>, p: *mut C, args: Args);
 }
 
-impl<A: Cpp17AllocatorAllocateHintUnsafe> AllocateHintUnsafe<A> for TrueType {
-    unsafe fn allocate_hint(
-        a: LvalueRefUnsafe<A>,
-        n: A::SizeType,
-        hint: *const ::libc::c_void,
-    ) -> *mut A::ValueType {
-        unsafe { A::allocate_hint(a, n, hint) }
+impl<A: Cpp17AllocatorConstructUnsafe<C, Args>, C, Args> ConstructWithUnsafe<A, C, Args>
+    for TrueType
+{
+    unsafe fn construct(a: LvalueRefUnsafe<A>, p: *mut C, args: Args) {
+        unsafe { A::construct(a, p, args) }
     }
 }
 
-impl<A: Cpp17AllocatorUnsafe> AllocateHintUnsafe<A> for FalseType {
-    unsafe fn allocate_hint(
-        a: LvalueRefUnsafe<A>,
-        n: A::SizeType,
-        _: *const ::libc::c_void,
-    ) -> *mut A::ValueType {
-        unsafe { A::allocate(a, n) }
+impl<A, C: ConstructorUnsafe<Args>, Args> ConstructWithUnsafe<A, C, Args> for FalseType {
+    unsafe fn construct(_: LvalueRefUnsafe<A>, p: *mut C, args: Args) {
+        unsafe { C::constructor(p, args) }
     }
 }
 
-pub trait MaxSizeUnsafe<A: Cpp17AllocatorUnsafe> {
+pub trait DestroyWithUnsafe<A, C> {
     /// # Safety
-    /// `a` must refer to a live allocator.
-    unsafe fn max_size(a: LvalueRefUnsafe<Const<A>>) -> A::SizeType;
+    /// `a` refers to a live allocator, and `p` points to a live `C`.
+    unsafe fn destroy(a: LvalueRefUnsafe<A>, p: *mut C);
 }
 
-impl<A: Cpp17AllocatorMaxSizeUnsafe> MaxSizeUnsafe<A> for TrueType {
-    unsafe fn max_size(a: LvalueRefUnsafe<Const<A>>) -> A::SizeType {
-        unsafe { A::max_size(a) }
+impl<A: Cpp17AllocatorDestroyUnsafe<C>, C> DestroyWithUnsafe<A, C> for TrueType {
+    unsafe fn destroy(a: LvalueRefUnsafe<A>, p: *mut C) {
+        unsafe { A::destroy(a, p) }
     }
 }
 
-impl<A: Cpp17AllocatorUnsafe> MaxSizeUnsafe<A> for FalseType
-where
-    A::SizeType: NumericLimits + Div<Output = A::SizeType> + TryFrom<usize>,
-{
-    unsafe fn max_size(_: LvalueRefUnsafe<Const<A>>) -> A::SizeType {
-        default_max_size::<A::SizeType, A::ValueType>()
-    }
-}
-
-pub trait SelectOnContainerCopyConstructionUnsafe<A: Cpp17AllocatorUnsafe> {
-    /// # Safety
-    /// `__return` is storage for an allocator, and `a` refers to a live one.
-    unsafe fn select_on_container_copy_construction(__return: *mut A, a: LvalueRefUnsafe<Const<A>>);
-}
-
-impl<A: Cpp17AllocatorSelectOnContainerCopyConstructionUnsafe>
-    SelectOnContainerCopyConstructionUnsafe<A> for TrueType
-{
-    unsafe fn select_on_container_copy_construction(
-        __return: *mut A,
-        a: LvalueRefUnsafe<Const<A>>,
-    ) {
-        unsafe { A::select_on_container_copy_construction(__return, a) }
-    }
-}
-
-impl<A: Cpp17AllocatorUnsafe + CopyConstructibleUnsafe> SelectOnContainerCopyConstructionUnsafe<A>
-    for FalseType
-{
-    unsafe fn select_on_container_copy_construction(
-        __return: *mut A,
-        a: LvalueRefUnsafe<Const<A>>,
-    ) {
-        unsafe { A::copy_constructor(__return, a) }
+impl<A, C: DestructibleUnsafe> DestroyWithUnsafe<A, C> for FalseType {
+    unsafe fn destroy(_: LvalueRefUnsafe<A>, p: *mut C) {
+        unsafe { C::destroy(LvalueRefUnsafe::bind(p)) }
     }
 }
 
@@ -261,21 +226,22 @@ pub trait AllocatorTraits: ByteRepr + Sized {
 
     fn deallocate(a: LvalueRef<Self>, p: Ptr<Self::ValueType>, n: Self::SizeType);
 
-    fn construct<C: Constructor<Args> + ByteRepr, Args>(a: LvalueRef<Self>, p: Ptr<C>, args: Args);
+    fn construct<C: ByteRepr, Args>(a: LvalueRef<Self>, p: Ptr<C>, args: Args)
+    where
+        Self: HasConstruct<C, Args>,
+        <Self as HasConstruct<C, Args>>::Type: ConstructWith<Self, C, Args>;
 
-    fn destroy<C: Destructible + ByteRepr>(a: LvalueRef<Self>, p: Ptr<C>);
+    fn destroy<C: ByteRepr>(a: LvalueRef<Self>, p: Ptr<C>)
+    where
+        Self: HasDestroy<C>,
+        <Self as HasDestroy<C>>::Type: DestroyWith<Self, C>;
 
     fn max_size(a: LvalueRef<Const<Self>>) -> Self::SizeType;
 
     fn select_on_container_copy_construction(__return: Ptr<Self>, a: LvalueRef<Const<Self>>);
 }
 
-impl<A: Cpp17Allocator> AllocatorTraits for A
-where
-    A::HasAllocateHint: AllocateHint<A>,
-    A::HasMaxSize: MaxSize<A>,
-    A::HasSelectOnContainerCopyConstruction: SelectOnContainerCopyConstruction<A>,
-{
+impl<A: Cpp17Allocator> AllocatorTraits for A {
     type ValueType = A::ValueType;
     type SizeType = A::SizeType;
     type DifferenceType = A::DifferenceType;
@@ -289,7 +255,7 @@ where
     }
 
     fn allocate_hint(a: LvalueRef<Self>, n: Self::SizeType, hint: AnyPtr) -> Ptr<Self::ValueType> {
-        <A::HasAllocateHint as AllocateHint<A>>::allocate_hint(a, n, hint)
+        <A as Cpp17Allocator>::allocate_hint(a, n, hint)
     }
 
     fn allocate_at_least(
@@ -306,20 +272,30 @@ where
         <A as Cpp17Allocator>::deallocate(a, p, n)
     }
 
-    fn construct<C: Constructor<Args> + ByteRepr, Args>(_: LvalueRef<Self>, p: Ptr<C>, args: Args) {
-        C::constructor(p, args)
+    fn construct<C: ByteRepr, Args>(a: LvalueRef<Self>, p: Ptr<C>, args: Args)
+    where
+        Self: HasConstruct<C, Args>,
+        <Self as HasConstruct<C, Args>>::Type: ConstructWith<Self, C, Args>,
+    {
+        <<Self as HasConstruct<C, Args>>::Type as ConstructWith<Self, C, Args>>::construct(
+            a, p, args,
+        )
     }
 
-    fn destroy<C: Destructible + ByteRepr>(_: LvalueRef<Self>, p: Ptr<C>) {
-        C::destroy(LvalueRef::bind(p))
+    fn destroy<C: ByteRepr>(a: LvalueRef<Self>, p: Ptr<C>)
+    where
+        Self: HasDestroy<C>,
+        <Self as HasDestroy<C>>::Type: DestroyWith<Self, C>,
+    {
+        <<Self as HasDestroy<C>>::Type as DestroyWith<Self, C>>::destroy(a, p)
     }
 
     fn max_size(a: LvalueRef<Const<Self>>) -> Self::SizeType {
-        <A::HasMaxSize as MaxSize<A>>::max_size(a)
+        <A as Cpp17Allocator>::max_size(a)
     }
 
     fn select_on_container_copy_construction(__return: Ptr<Self>, a: LvalueRef<Const<Self>>) {
-        <A::HasSelectOnContainerCopyConstruction as SelectOnContainerCopyConstruction<A>>::select_on_container_copy_construction(__return, a)
+        <A as Cpp17Allocator>::select_on_container_copy_construction(__return, a)
     }
 }
 
@@ -357,19 +333,19 @@ pub trait AllocatorTraitsUnsafe: Sized {
     unsafe fn deallocate(a: LvalueRefUnsafe<Self>, p: *mut Self::ValueType, n: Self::SizeType);
 
     /// # Safety
-    /// `p` is storage for a `C`, and `args` refer to live objects.
-    unsafe fn construct<C: ConstructorUnsafe<Args> + ZeroInitializationUnsafe, Args>(
-        a: LvalueRefUnsafe<Self>,
-        p: *mut C,
-        args: Args,
-    );
+    /// `a` refers to a live allocator, `p` is storage for a `C`, and `args` refer to live
+    /// objects.
+    unsafe fn construct<C, Args>(a: LvalueRefUnsafe<Self>, p: *mut C, args: Args)
+    where
+        Self: HasConstruct<C, Args>,
+        <Self as HasConstruct<C, Args>>::Type: ConstructWithUnsafe<Self, C, Args>;
 
     /// # Safety
-    /// `p` must point to a live `C`.
-    unsafe fn destroy<C: DestructibleUnsafe + ZeroInitializationUnsafe>(
-        a: LvalueRefUnsafe<Self>,
-        p: *mut C,
-    );
+    /// `a` refers to a live allocator, and `p` points to a live `C`.
+    unsafe fn destroy<C>(a: LvalueRefUnsafe<Self>, p: *mut C)
+    where
+        Self: HasDestroy<C>,
+        <Self as HasDestroy<C>>::Type: DestroyWithUnsafe<Self, C>;
 
     /// # Safety
     /// `a` must refer to a live allocator.
@@ -383,12 +359,7 @@ pub trait AllocatorTraitsUnsafe: Sized {
     );
 }
 
-impl<A: Cpp17AllocatorUnsafe> AllocatorTraitsUnsafe for A
-where
-    A::HasAllocateHint: AllocateHintUnsafe<A>,
-    A::HasMaxSize: MaxSizeUnsafe<A>,
-    A::HasSelectOnContainerCopyConstruction: SelectOnContainerCopyConstructionUnsafe<A>,
-{
+impl<A: Cpp17AllocatorUnsafe> AllocatorTraitsUnsafe for A {
     type ValueType = A::ValueType;
     type SizeType = A::SizeType;
     type DifferenceType = A::DifferenceType;
@@ -406,7 +377,7 @@ where
         n: Self::SizeType,
         hint: *const ::libc::c_void,
     ) -> *mut Self::ValueType {
-        unsafe { <A::HasAllocateHint as AllocateHintUnsafe<A>>::allocate_hint(a, n, hint) }
+        unsafe { <A as Cpp17AllocatorUnsafe>::allocate_hint(a, n, hint) }
     }
 
     unsafe fn allocate_at_least(
@@ -423,34 +394,35 @@ where
         unsafe { <A as Cpp17AllocatorUnsafe>::deallocate(a, p, n) }
     }
 
-    unsafe fn construct<C: ConstructorUnsafe<Args> + ZeroInitializationUnsafe, Args>(
-        _: LvalueRefUnsafe<Self>,
-        p: *mut C,
-        args: Args,
-    ) {
-        unsafe { C::constructor(p, args) }
+    unsafe fn construct<C, Args>(a: LvalueRefUnsafe<Self>, p: *mut C, args: Args)
+    where
+        Self: HasConstruct<C, Args>,
+        <Self as HasConstruct<C, Args>>::Type: ConstructWithUnsafe<Self, C, Args>,
+    {
+        unsafe {
+            <<Self as HasConstruct<C, Args>>::Type as ConstructWithUnsafe<Self, C, Args>>::construct(
+                a, p, args,
+            )
+        }
     }
 
-    unsafe fn destroy<C: DestructibleUnsafe + ZeroInitializationUnsafe>(
-        _: LvalueRefUnsafe<Self>,
-        p: *mut C,
-    ) {
-        unsafe { C::destroy(LvalueRefUnsafe::bind(p)) }
+    unsafe fn destroy<C>(a: LvalueRefUnsafe<Self>, p: *mut C)
+    where
+        Self: HasDestroy<C>,
+        <Self as HasDestroy<C>>::Type: DestroyWithUnsafe<Self, C>,
+    {
+        unsafe { <<Self as HasDestroy<C>>::Type as DestroyWithUnsafe<Self, C>>::destroy(a, p) }
     }
 
     unsafe fn max_size(a: LvalueRefUnsafe<Const<Self>>) -> Self::SizeType {
-        unsafe { <A::HasMaxSize as MaxSizeUnsafe<A>>::max_size(a) }
+        unsafe { <A as Cpp17AllocatorUnsafe>::max_size(a) }
     }
 
     unsafe fn select_on_container_copy_construction(
         __return: *mut Self,
         a: LvalueRefUnsafe<Const<Self>>,
     ) {
-        unsafe {
-            <A::HasSelectOnContainerCopyConstruction as SelectOnContainerCopyConstructionUnsafe<
-                A,
-            >>::select_on_container_copy_construction(__return, a)
-        }
+        unsafe { <A as Cpp17AllocatorUnsafe>::select_on_container_copy_construction(__return, a) }
     }
 }
 
