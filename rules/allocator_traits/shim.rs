@@ -174,10 +174,9 @@ pub trait AllocatorTraits: ByteRepr + Sized {
     where
         Self: Cpp17AllocatorConstruct<C, Args>;
 
-    fn destroy<C: ByteRepr>(a: LvalueRef<Self>, p: Ptr<C>)
+    fn destroy<C: Destructible + ByteRepr>(a: LvalueRef<Self>, p: Ptr<C>)
     where
-        Self: Cpp17AllocatorDestroy<C>,
-        C: Destructible;
+        Self: Cpp17AllocatorDestroy<C>;
 
     fn max_size(a: LvalueRef<Const<Self>>) -> Self::SizeType;
 
@@ -222,10 +221,9 @@ impl<A: Cpp17Allocator> AllocatorTraits for A {
         <Self as Cpp17AllocatorConstruct<C, Args>>::construct(a, p, args)
     }
 
-    fn destroy<C: ByteRepr>(a: LvalueRef<Self>, p: Ptr<C>)
+    fn destroy<C: Destructible + ByteRepr>(a: LvalueRef<Self>, p: Ptr<C>)
     where
         Self: Cpp17AllocatorDestroy<C>,
-        C: Destructible,
     {
         <Self as Cpp17AllocatorDestroy<C>>::destroy(a, p)
     }
