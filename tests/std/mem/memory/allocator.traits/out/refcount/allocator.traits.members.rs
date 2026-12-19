@@ -221,7 +221,7 @@ pub fn test_7() {
     assert!(
         (<Alloc_int_ as AllocatorTraits>::max_size((a.as_pointer()).bind_lvalue_const())
             == (((-1_i32 as usize) as u64).wrapping_div((::std::mem::size_of::<i32>() as u64))
-                as <Alloc_int_ as AllocatorTraits>::SizeType))
+                as usize))
     );
 }
 pub fn test_8() {

@@ -186,7 +186,7 @@ pub unsafe fn test_7() {
     assert!(
         ((<Alloc_int_ as AllocatorTraits>::max_size((&mut a).bind_lvalue_const()))
             == (((-1_i32 as usize) as u64).wrapping_div((::std::mem::size_of::<i32>() as u64))
-                as <Alloc_int_ as AllocatorTraits>::SizeType))
+                as usize))
     );
 }
 pub unsafe fn test_8() {
