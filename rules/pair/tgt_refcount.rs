@@ -112,38 +112,38 @@ where
 }
 
 fn f23<
-    T1: ConstructibleFrom<(RvalueRef<T3>,)> + ByteRepr,
-    T2: ConstructibleFrom<(RvalueRef<T4>,)> + ByteRepr,
+    T1: Constructor<(RvalueRef<T3>,)> + ByteRepr,
+    T2: Constructor<(RvalueRef<T4>,)> + ByteRepr,
     T3: ByteRepr,
     T4: ByteRepr,
 >(
     ret: Ptr<(Value<T1>, Value<T2>)>,
     a0: &mut (Value<T3>, Value<T4>),
 ) {
-    T1::construct(
+    T1::constructor(
         ret.with(|__p| __p.0.as_pointer()),
         (a0.0.as_pointer().bind_rvalue(),),
     );
-    T2::construct(
+    T2::constructor(
         ret.with(|__p| __p.1.as_pointer()),
         (a0.1.as_pointer().bind_rvalue(),),
     );
 }
 
 fn f24<
-    T1: ConstructibleFrom<(LvalueRef<Const<T3>>,)> + ByteRepr,
-    T2: ConstructibleFrom<(LvalueRef<Const<T4>>,)> + ByteRepr,
+    T1: Constructor<(LvalueRef<Const<T3>>,)> + ByteRepr,
+    T2: Constructor<(LvalueRef<Const<T4>>,)> + ByteRepr,
     T3: ByteRepr,
     T4: ByteRepr,
 >(
     ret: Ptr<(Value<T1>, Value<T2>)>,
     a0: (Value<T3>, Value<T4>),
 ) {
-    T1::construct(
+    T1::constructor(
         ret.with(|__p| __p.0.as_pointer()),
         (a0.0.as_pointer().bind_lvalue_const(),),
     );
-    T2::construct(
+    T2::constructor(
         ret.with(|__p| __p.1.as_pointer()),
         (a0.1.as_pointer().bind_lvalue_const(),),
     );
@@ -214,19 +214,19 @@ fn f28<T1: Cpp17EqualityComparable<T1>, T2: Cpp17EqualityComparable<T2>>(
 }
 
 fn f34<
-    T1: ConstructibleFrom<(LvalueRef<T3>,)> + ByteRepr,
-    T2: ConstructibleFrom<(LvalueRef<T4>,)> + ByteRepr,
+    T1: Constructor<(LvalueRef<T3>,)> + ByteRepr,
+    T2: Constructor<(LvalueRef<T4>,)> + ByteRepr,
     T3: ByteRepr,
     T4: ByteRepr,
 >(
     ret: Ptr<(Value<T1>, Value<T2>)>,
     a0: &mut (Value<T3>, Value<T4>),
 ) {
-    T1::construct(
+    T1::constructor(
         ret.with(|__p| __p.0.as_pointer()),
         (a0.0.as_pointer().bind_lvalue(),),
     );
-    T2::construct(
+    T2::constructor(
         ret.with(|__p| __p.1.as_pointer()),
         (a0.1.as_pointer().bind_lvalue(),),
     );

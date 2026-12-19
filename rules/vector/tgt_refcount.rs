@@ -215,7 +215,7 @@ fn f91<
 }
 
 fn f92<
-    T1: ConstructibleFrom<(<T3 as Indirection>::IndirectionResult,)>
+    T1: Cpp17EmplaceConstructible<T2, (<T3 as Indirection>::IndirectionResult,)>
         + Cpp17MoveInsertable<T2>
         + MoveAssignable
         + Cpp17Erasable<T2>
@@ -278,7 +278,7 @@ fn f99<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> P
 }
 
 fn f101<
-    T1: ConstructibleFrom<(<T3 as Indirection>::IndirectionResult,)>
+    T1: Cpp17EmplaceConstructible<T2, (<T3 as Indirection>::IndirectionResult,)>
         + Cpp17MoveInsertable<T2>
         + MoveAssignable
         + Cpp17Erasable<T2>
@@ -611,7 +611,7 @@ fn f143<
 }
 
 fn f144<
-    T1: ConstructibleFrom<(<T3 as Indirection>::IndirectionResult,)>
+    T1: Cpp17EmplaceConstructible<T2, (<T3 as Indirection>::IndirectionResult,)>
         + Cpp17MoveInsertable<T2>
         + MoveAssignable
         + Cpp17Erasable<T2>

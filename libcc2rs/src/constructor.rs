@@ -1,6 +1,9 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use std::cell::RefCell;
+use std::rc::Rc;
+
 use crate::capture::{
     Destructible, DestructibleUnsafe, TriviallyDestructible, TriviallyDestructibleUnsafe,
 };
@@ -415,7 +418,11 @@ impl<
 }
 
 macro_rules! impl_copy_construct_by_clone {
-    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
+    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {
+        $crate::constructor::impl_copy_construct_by_clone!(refcount: $(<$($param $(: $bound)?),*> $ty),*);
+        $crate::constructor::impl_copy_construct_by_clone!(unsafe: $(<$($param $(: $bound)?),*> $ty),*);
+    };
+    (refcount: $(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
         impl<$($param $(: $bound)?),*> $crate::Constructor<($crate::LvalueRef<$crate::Const<Self>>,)> for $ty
         where
             $ty: Clone + $crate::ByteRepr,
@@ -424,7 +431,8 @@ macro_rules! impl_copy_construct_by_clone {
                 this.write(src.as_pointer().with(Self::clone));
             }
 }
-
+    )*};
+    (unsafe: $(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
         impl<$($param $(: $bound)?),*> $crate::ConstructorUnsafe<($crate::LvalueRefUnsafe<$crate::Const<Self>>,)> for $ty
         where
             $ty: Clone,
@@ -439,7 +447,11 @@ macro_rules! impl_copy_construct_by_clone {
 pub(crate) use impl_copy_construct_by_clone;
 
 macro_rules! impl_move_construct_by_clone {
-    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
+    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {
+        $crate::constructor::impl_move_construct_by_clone!(refcount: $(<$($param $(: $bound)?),*> $ty),*);
+        $crate::constructor::impl_move_construct_by_clone!(unsafe: $(<$($param $(: $bound)?),*> $ty),*);
+    };
+    (refcount: $(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
         impl<$($param $(: $bound)?),*> $crate::Constructor<($crate::RvalueRef<Self>,)> for $ty
         where
             $ty: Clone + $crate::ByteRepr,
@@ -448,7 +460,8 @@ macro_rules! impl_move_construct_by_clone {
                 this.write(src.as_pointer().with(Self::clone));
             }
 }
-
+    )*};
+    (unsafe: $(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
         impl<$($param $(: $bound)?),*> $crate::ConstructorUnsafe<($crate::RvalueRefUnsafe<Self>,)> for $ty
         where
             $ty: Clone,
@@ -561,7 +574,7 @@ macro_rules! impl_trivially_copyable_by_clone {
 
         impl<$($param $(: $bound)?),*> $crate::constructor::TriviallyCopyConstructibleUnsafe for $ty
         where
-            $ty: Clone,
+            $ty: Clone + $crate::ByteRepr,
         {
             unsafe fn trivial_copy(src: *const Self) -> Self {
                 unsafe { (*src).clone() }
@@ -570,7 +583,7 @@ macro_rules! impl_trivially_copyable_by_clone {
 
         impl<$($param $(: $bound)?),*> $crate::constructor::TriviallyMoveConstructibleUnsafe for $ty
         where
-            $ty: Clone,
+            $ty: Clone + $crate::ByteRepr,
         {
             unsafe fn trivial_move(src: *mut Self) -> Self {
                 unsafe { (*src).clone() }
@@ -863,55 +876,75 @@ impl<T> ConstructorUnsafe<()> for *const T {
     }
 }
 
+// A scalar is constructed from a reference to any type that converts to it,
+// which includes its copy and move.
+macro_rules! impl_scalar_copy_move {
+    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {
+        impl_copy_by_clone!($(<$($param $(: $bound)?),*> $ty),*);
+        impl_move_by_clone!($(<$($param $(: $bound)?),*> $ty),*);
+        impl_trivially_copyable_by_clone!($(<$($param $(: $bound)?),*> $ty),*);
+    };
+}
+
+impl_scalar_copy_move!(
+    <> bool,
+    <> i8,
+    <> u8,
+    <> i16,
+    <> u16,
+    <> i32,
+    <> u32,
+    <> i64,
+    <> u64,
+    <> isize,
+    <> usize,
+    <> f32,
+    <> f64,
+    <T: ByteRepr> Ptr<T>,
+    <T> *mut T,
+    <T> *const T,
+);
+
+// The conversions of a pointer are only in its own model.
+impl_copy_construct_by_clone!(unsafe: <T: ByteRepr> Ptr<T>);
+impl_move_construct_by_clone!(unsafe: <T: ByteRepr> Ptr<T>);
+impl_copy_construct_by_clone!(refcount: <T> *mut T, <T> *const T);
+impl_move_construct_by_clone!(refcount: <T> *mut T, <T> *const T);
+
 impl_trivial_copy_move!(
     (),
-    bool,
-    i8,
-    u8,
-    i16,
-    u16,
-    i32,
-    u32,
-    i64,
-    u64,
     i128,
     u128,
-    isize,
-    usize,
-    f32,
-    f64,
     AnyPtr,
     DataMemberPointer,
     crate::VaArg,
     std::rc::Rc<dyn std::any::Any>,
 );
 
-impl_trivial_copy_move!(<T: ByteRepr> Ptr<T>, <T> *mut T, <T> *const T);
-
-// TODO: copy and move a pair memberwise, with the copy and move members of
-// A and B, and then remove Clone from LvalueRef and RvalueRef.
-impl_copy_construct_by_clone!(<A, B> (A, B));
-impl_move_construct_by_clone!(<A, B> (A, B));
+// TODO: assign a pair memberwise, with the assignment members of A and B, and
+// then remove Clone from LvalueRef and RvalueRef.
 impl_copy_by_clone!(<A, B> (A, B));
 impl_move_by_clone!(<A, B> (A, B));
 
 impl<A: TriviallyCopyConstructible, B: TriviallyCopyConstructible> TriviallyCopyConstructible
-    for (A, B)
-where
-    Self: Clone + ByteRepr,
+    for (Value<A>, Value<B>)
 {
     fn trivial_copy(src: &Self) -> Self {
-        (A::trivial_copy(&src.0), B::trivial_copy(&src.1))
+        (
+            Rc::new(RefCell::new(A::trivial_copy(&src.0.borrow()))),
+            Rc::new(RefCell::new(B::trivial_copy(&src.1.borrow()))),
+        )
     }
 }
 
 impl<A: TriviallyMoveConstructible, B: TriviallyMoveConstructible> TriviallyMoveConstructible
-    for (A, B)
-where
-    Self: Clone + ByteRepr,
+    for (Value<A>, Value<B>)
 {
     fn trivial_move(src: &mut Self) -> Self {
-        (A::trivial_move(&mut src.0), B::trivial_move(&mut src.1))
+        (
+            Rc::new(RefCell::new(A::trivial_move(&mut src.0.borrow_mut()))),
+            Rc::new(RefCell::new(B::trivial_move(&mut src.1.borrow_mut()))),
+        )
     }
 }
 

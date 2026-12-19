@@ -6,28 +6,26 @@ use crate::rc::Ptr;
 use crate::reference::{Cv, CvUnsafe, LvalueRef, LvalueRefUnsafe, RvalueRef, RvalueRefUnsafe};
 use crate::reinterpret::ByteRepr;
 
+// [meta.unary.prop]/9: `T::constructor(this, (args,...))` direct-initializes
+// the object that `this` points to from `args`.
 pub trait Constructor<Args>: ByteRepr + Sized {
     fn constructor(this: Ptr<Self>, args: Args);
 }
 
 pub trait ConstructorUnsafe<Args>: Sized {
     /// # Safety
-    /// `self` is storage for an object, and `args` refer to live objects.
+    /// `this` is storage for an object, and `args` refer to live objects.
     unsafe fn constructor(this: *mut Self, args: Args);
 }
 
 // [concept.constructible]: destructible<T> && is_constructible_v<T, Args...>.
-// `T::construct(this, (args,...))` direct-initializes the object that `this`
-// points to from `args`.
-pub trait ConstructibleFrom<Args>: Destructible {
-    fn construct(this: Ptr<Self>, args: Args);
-}
+pub trait ConstructibleFrom<Args>: Destructible + Constructor<Args> {}
 
-pub trait ConstructibleFromUnsafe<Args>: DestructibleUnsafe {
-    /// # Safety
-    /// `this` is storage for an object, and `args` refer to live objects.
-    unsafe fn construct(this: *mut Self, args: Args);
-}
+impl<T: Destructible + Constructor<Args>, Args> ConstructibleFrom<Args> for T {}
+
+pub trait ConstructibleFromUnsafe<Args>: DestructibleUnsafe + ConstructorUnsafe<Args> {}
+
+impl<T: DestructibleUnsafe + ConstructorUnsafe<Args>, Args> ConstructibleFromUnsafe<Args> for T {}
 
 // [concept.assignable]: `{ lhs = std::forward<Rhs>(rhs) } -> same_as<T &>`.
 // `T::assign_from(this, rhs)` assigns `rhs` to the object that `this` refers
@@ -261,13 +259,13 @@ macro_rules! scalar_requirements {
         scalar_requirements!(@unsafe <$($param),*> $ty, RvalueRefUnsafe);
     )*};
     (@refcount <$($param:ident),*> $ty:ty, $reference:ident) => {
-        impl<$($param,)* M: Cv> ConstructibleFrom<($reference<M>,)> for $ty
+        impl<$($param,)* M: Cv> Constructor<($reference<M>,)> for $ty
         where
-            $ty: Destructible,
+            $ty: ByteRepr,
             M::Object: ConversionFunction<$ty>,
         {
             #[inline]
-            fn construct(this: Ptr<Self>, (from,): ($reference<M>,)) {
+            fn constructor(this: Ptr<Self>, (from,): ($reference<M>,)) {
                 <M::Object as ConversionFunction<$ty>>::convert(this, RvalueRef::bind(from.as_pointer()));
             }
         }
@@ -288,12 +286,12 @@ macro_rules! scalar_requirements {
         }
     };
     (@unsafe <$($param:ident),*> $ty:ty, $reference:ident) => {
-        impl<$($param,)* M: CvUnsafe> ConstructibleFromUnsafe<($reference<M>,)> for $ty
+        impl<$($param,)* M: CvUnsafe> ConstructorUnsafe<($reference<M>,)> for $ty
         where
             M::Object: ConversionFunctionUnsafe<$ty>,
         {
             #[inline]
-            unsafe fn construct(this: *mut Self, (from,): ($reference<M>,)) {
+            unsafe fn constructor(this: *mut Self, (from,): ($reference<M>,)) {
                 unsafe {
                     <M::Object as ConversionFunctionUnsafe<$ty>>::convert(
                         this,

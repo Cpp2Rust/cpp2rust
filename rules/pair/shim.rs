@@ -3,8 +3,8 @@
 
 use crate::{
     ArgRepr, AsPointer, AssignableFrom, AssignableFromUnsafe, ByteRepr, Const,
-    ConstReferenceBinding, ConstructibleFrom, ConstructibleFromUnsafe, FnPtrArg, LvalueRef,
-    LvalueRefUnsafe, Ptr, ReferenceBinding, RvalueRef, RvalueRefUnsafe, Value, record_from_repr,
+    ConstReferenceBinding, Constructor, ConstructorUnsafe, FnPtrArg, LvalueRef, LvalueRefUnsafe,
+    Ptr, ReferenceBinding, RvalueRef, RvalueRefUnsafe, Value, record_from_repr,
 };
 
 pub trait TupleElement<const N: usize> {
@@ -109,21 +109,21 @@ impl<A: 'static, B: 'static> FnPtrArg for (A, B) {
 // with the value category and the constness of the other pair.
 macro_rules! pair_requirements {
     ($($reference:ident, $cv:ident, $bind:ident;)*) => {$(
-        impl<A, B, U1, U2> ConstructibleFrom<($reference<pair_requirements!(@cv $cv, (Value<U1>, Value<U2>))>,)>
+        impl<A, B, U1, U2> Constructor<($reference<pair_requirements!(@cv $cv, (Value<U1>, Value<U2>))>,)>
             for (Value<A>, Value<B>)
         where
-            A: ConstructibleFrom<($reference<pair_requirements!(@cv $cv, U1)>,)> + ByteRepr,
-            B: ConstructibleFrom<($reference<pair_requirements!(@cv $cv, U2)>,)> + ByteRepr,
+            A: Constructor<($reference<pair_requirements!(@cv $cv, U1)>,)> + ByteRepr,
+            B: Constructor<($reference<pair_requirements!(@cv $cv, U2)>,)> + ByteRepr,
             U1: ByteRepr,
             U2: ByteRepr,
         {
-            fn construct(
+            fn constructor(
                 this: Ptr<Self>,
                 (from,): ($reference<pair_requirements!(@cv $cv, (Value<U1>, Value<U2>))>,),
             ) {
                 let from = from.as_pointer();
-                A::construct(this.with(|p| p.0.as_pointer()), (from.with(|p| p.0.as_pointer()).$bind(),));
-                B::construct(this.with(|p| p.1.as_pointer()), (from.with(|p| p.1.as_pointer()).$bind(),));
+                A::constructor(this.with(|p| p.0.as_pointer()), (from.with(|p| p.0.as_pointer()).$bind(),));
+                B::constructor(this.with(|p| p.1.as_pointer()), (from.with(|p| p.1.as_pointer()).$bind(),));
             }
         }
 
@@ -161,20 +161,20 @@ pair_requirements!(
 
 macro_rules! pair_requirements_unsafe {
     ($($reference:ident, $cv:ident, $raw:ident, $bind:ident;)*) => {$(
-        impl<A, B, U1, U2> ConstructibleFromUnsafe<($reference<pair_requirements!(@cv $cv, (U1, U2))>,)>
+        impl<A, B, U1, U2> ConstructorUnsafe<($reference<pair_requirements!(@cv $cv, (U1, U2))>,)>
             for (A, B)
         where
-            A: ConstructibleFromUnsafe<($reference<pair_requirements!(@cv $cv, U1)>,)>,
-            B: ConstructibleFromUnsafe<($reference<pair_requirements!(@cv $cv, U2)>,)>,
+            A: ConstructorUnsafe<($reference<pair_requirements!(@cv $cv, U1)>,)>,
+            B: ConstructorUnsafe<($reference<pair_requirements!(@cv $cv, U2)>,)>,
         {
-            unsafe fn construct(
+            unsafe fn constructor(
                 this: *mut Self,
                 (from,): ($reference<pair_requirements!(@cv $cv, (U1, U2))>,),
             ) {
                 let from = from.as_ptr().cast::<(U1, U2)>();
                 unsafe {
-                    A::construct(&raw mut (*this).0, ((&raw $raw (*from).0).$bind(),));
-                    B::construct(&raw mut (*this).1, ((&raw $raw (*from).1).$bind(),));
+                    A::constructor(&raw mut (*this).0, ((&raw $raw (*from).0).$bind(),));
+                    B::constructor(&raw mut (*this).1, ((&raw $raw (*from).1).$bind(),));
                 }
             }
         }

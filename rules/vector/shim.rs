@@ -5,9 +5,9 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use crate::{
-    AllocatorTraits, AllocatorTraitsUnsafe, ArgRepr, AsPointer, ByteRepr, Const, ConstructibleFrom,
-    ConstructibleFromUnsafe, Constructor, ConstructorUnsafe, CopyAssignable, CopyAssignableUnsafe,
-    CopyConstructible, CopyConstructibleUnsafe, Cpp17CopyInsertable, Cpp17CopyInsertableUnsafe,
+    AllocatorTraits, AllocatorTraitsUnsafe, ArgRepr, AsPointer, ByteRepr, Const, Constructor,
+    ConstructorUnsafe, CopyAssignable, CopyAssignableUnsafe, CopyConstructible,
+    CopyConstructibleUnsafe, Cpp17CopyInsertable, Cpp17CopyInsertableUnsafe,
     Cpp17DefaultInsertable, Cpp17DefaultInsertableUnsafe, Cpp17EmplaceConstructible,
     Cpp17EmplaceConstructibleUnsafe, Cpp17EqualityComparable, Cpp17EqualityComparableUnsafe,
     Cpp17Erasable, Cpp17ErasableUnsafe, Cpp17MoveInsertable, Cpp17MoveInsertableUnsafe,
@@ -261,7 +261,6 @@ impl<
 
     // Inserts the elements of [first, last), each constructed from the element
     // that the iterator points to.
-    // TODO: construct the elements through A::construct.
     pub fn insert_iterators<I: CppInputIterator<U> + IteratorTraits, U: ByteRepr>(
         this: LvalueRef<Self>,
         pos: ParameterObject<RandomAccessIterator<T>>,
@@ -1495,7 +1494,6 @@ impl<
     /// # Safety
     /// `this` points to a live vector, `pos` into it, and `[first, last)` is
     /// a range of live objects outside of it.
-    // TODO: construct the elements through A::construct.
     pub unsafe fn insert_iterators<I: CppInputIteratorUnsafe<U> + IteratorTraits, U>(
         this: LvalueRefUnsafe<Self>,
         pos: ParameterObjectUnsafe<RandomAccessIteratorUnsafe<T>>,
@@ -2661,7 +2659,7 @@ pub trait RangeInsertion<T: ByteRepr, A: ByteRepr, I: Indirection + ByteRepr, U:
 }
 
 impl<
-    T: ConstructibleFrom<(<I as Indirection>::IndirectionResult,)>
+    T: Cpp17EmplaceConstructible<A, (<I as Indirection>::IndirectionResult,)>
         + Cpp17MoveInsertable<A>
         + MoveAssignable
         + Cpp17Erasable<A>
@@ -2682,6 +2680,7 @@ impl<
         let (_, old_len, _) = CxxVector::<T, A>::raw(LvalueRef::bind(this.clone()));
         let it = first.as_pointer();
         let last = last.as_pointer();
+        let alloc = CxxVector::<T, A>::allocator(LvalueRef::bind(this.clone()));
         while <I as NotEqualComparable>::is_not_equal(
             LvalueRef::bind(it.clone()),
             LvalueRef::bind(last.clone()),
@@ -2690,7 +2689,7 @@ impl<
                 it.clone(),
             )));
             CxxVector::<T, A>::append_with(LvalueRef::bind(this.clone()), 1, |dst| {
-                T::construct(dst, (from.take().unwrap(),))
+                construct_at(alloc.clone(), dst, (from.take().unwrap(),))
             });
             PrefixIncrement::prefix_increment(LvalueRef::<I>::bind(it.clone()));
         }
@@ -2699,7 +2698,6 @@ impl<
         if pos == old_len || n == 0 {
             return;
         }
-        let alloc = CxxVector::<T, A>::allocator(LvalueRef::bind(this.clone()));
         let tmp = allocate_with(alloc.clone(), n);
         relocate(alloc.clone(), start.offset(old_len), tmp.clone(), n);
         CxxVector::<T, A>::set_len(LvalueRef::bind(this.clone()), old_len);
@@ -2715,7 +2713,7 @@ impl<
 
 impl<
     C: ForwardIteratorCategory,
-    T: ConstructibleFrom<(<I as Indirection>::IndirectionResult,)>
+    T: Cpp17EmplaceConstructible<A, (<I as Indirection>::IndirectionResult,)>
         + Cpp17MoveInsertable<A>
         + MoveAssignable
         + Cpp17Erasable<A>
@@ -2745,8 +2743,10 @@ impl<
             PrefixIncrement::prefix_increment(LvalueRef::<I>::bind(it.clone()));
         }
         let mut from = from.into_iter();
-        CxxVector::<T, A>::insert_with(this, pos, from.len(), |dst| {
-            T::construct(dst, (from.next().unwrap(),))
+        let this = this.as_pointer();
+        let alloc = CxxVector::<T, A>::allocator(LvalueRef::bind(this.clone()));
+        CxxVector::<T, A>::insert_with(LvalueRef::bind(this), pos, from.len(), |dst| {
+            construct_at(alloc.clone(), dst, (from.next().unwrap(),))
         });
     }
 }
@@ -2764,7 +2764,7 @@ pub trait RangeInsertionUnsafe<T, A, I: IndirectionUnsafe, U> {
 }
 
 impl<
-    T: ConstructibleFromUnsafe<(<I as IndirectionUnsafe>::IndirectionResult,)>
+    T: Cpp17EmplaceConstructibleUnsafe<A, (<I as IndirectionUnsafe>::IndirectionResult,)>
         + Cpp17MoveInsertableUnsafe<A>
         + MoveAssignableUnsafe
         + Cpp17ErasableUnsafe<A>
@@ -2783,6 +2783,7 @@ impl<
         let this = this.as_ptr();
         unsafe {
             let old_len = (*this).len;
+            let alloc = &raw mut (*this).alloc;
             let it = first.as_ptr();
             let last = last.as_ptr();
             while <I as NotEqualComparableUnsafe>::is_not_equal(
@@ -2793,7 +2794,7 @@ impl<
                     LvalueRefUnsafe::<Const<I>>::bind(it),
                 ));
                 CxxVectorUnsafe::<T, A>::append_with(LvalueRefUnsafe::bind(this), 1, |dst| {
-                    T::construct(dst, (from.take().unwrap(),))
+                    construct_at_unsafe(alloc, dst, (from.take().unwrap(),))
                 });
                 PrefixIncrementUnsafe::prefix_increment(LvalueRefUnsafe::<I>::bind(it));
             }
@@ -2801,7 +2802,6 @@ impl<
             if pos == old_len || n == 0 {
                 return;
             }
-            let alloc = &raw mut (*this).alloc;
             let tmp = allocate_with_unsafe(alloc, n);
             relocate_unsafe(alloc, (*this).start.add(old_len), tmp, n);
             (*this).len = old_len;
@@ -2818,7 +2818,7 @@ impl<
 
 impl<
     C: ForwardIteratorCategory,
-    T: ConstructibleFromUnsafe<(<I as IndirectionUnsafe>::IndirectionResult,)>
+    T: Cpp17EmplaceConstructibleUnsafe<A, (<I as IndirectionUnsafe>::IndirectionResult,)>
         + Cpp17MoveInsertableUnsafe<A>
         + MoveAssignableUnsafe
         + Cpp17ErasableUnsafe<A>
@@ -2848,9 +2848,14 @@ impl<
                 PrefixIncrementUnsafe::prefix_increment(LvalueRefUnsafe::<I>::bind(it));
             }
             let mut from = from.into_iter();
-            CxxVectorUnsafe::<T, A>::insert_with(this, pos, from.len(), |dst| {
-                T::construct(dst, (from.next().unwrap(),))
-            });
+            let this = this.as_ptr();
+            let alloc = &raw mut (*this).alloc;
+            CxxVectorUnsafe::<T, A>::insert_with(
+                LvalueRefUnsafe::bind(this),
+                pos,
+                from.len(),
+                |dst| construct_at_unsafe(alloc, dst, (from.next().unwrap(),)),
+            );
         }
     }
 }

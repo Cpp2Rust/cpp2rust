@@ -91,29 +91,29 @@ where
 }
 
 unsafe fn f23<
-    T1: ConstructibleFrom<(RvalueRef<T3>,)>,
-    T2: ConstructibleFrom<(RvalueRef<T4>,)>,
+    T1: Constructor<(RvalueRef<T3>,)>,
+    T2: Constructor<(RvalueRef<T4>,)>,
     T3: ZeroInitialization,
     T4: ZeroInitialization,
 >(
     ret: *mut (T1, T2),
     a0: &mut (T3, T4),
 ) {
-    T1::construct(&raw mut (*ret).0, ((&raw mut a0.0).bind_rvalue(),));
-    T2::construct(&raw mut (*ret).1, ((&raw mut a0.1).bind_rvalue(),));
+    T1::constructor(&raw mut (*ret).0, ((&raw mut a0.0).bind_rvalue(),));
+    T2::constructor(&raw mut (*ret).1, ((&raw mut a0.1).bind_rvalue(),));
 }
 
 unsafe fn f24<
-    T1: ConstructibleFrom<(LvalueRef<Const<T3>>,)>,
-    T2: ConstructibleFrom<(LvalueRef<Const<T4>>,)>,
+    T1: Constructor<(LvalueRef<Const<T3>>,)>,
+    T2: Constructor<(LvalueRef<Const<T4>>,)>,
     T3: ZeroInitialization,
     T4: ZeroInitialization,
 >(
     ret: *mut (T1, T2),
     a0: &(T3, T4),
 ) {
-    T1::construct(&raw mut (*ret).0, ((&raw const a0.0).bind_lvalue_const(),));
-    T2::construct(&raw mut (*ret).1, ((&raw const a0.1).bind_lvalue_const(),));
+    T1::constructor(&raw mut (*ret).0, ((&raw const a0.0).bind_lvalue_const(),));
+    T2::constructor(&raw mut (*ret).1, ((&raw const a0.1).bind_lvalue_const(),));
 }
 
 unsafe fn f25<
@@ -210,14 +210,14 @@ unsafe fn f33<T1: Cpp17EqualityComparable<T1>, T2: Cpp17EqualityComparable<T2>>(
 }
 
 unsafe fn f34<
-    T1: ConstructibleFrom<(LvalueRef<T3>,)>,
-    T2: ConstructibleFrom<(LvalueRef<T4>,)>,
+    T1: Constructor<(LvalueRef<T3>,)>,
+    T2: Constructor<(LvalueRef<T4>,)>,
     T3: ZeroInitialization,
     T4: ZeroInitialization,
 >(
     ret: *mut (T1, T2),
     a0: &mut (T3, T4),
 ) {
-    T1::construct(&raw mut (*ret).0, ((&raw mut a0.0).bind_lvalue(),));
-    T2::construct(&raw mut (*ret).1, ((&raw mut a0.1).bind_lvalue(),));
+    T1::constructor(&raw mut (*ret).0, ((&raw mut a0.0).bind_lvalue(),));
+    T2::constructor(&raw mut (*ret).1, ((&raw mut a0.1).bind_lvalue(),));
 }

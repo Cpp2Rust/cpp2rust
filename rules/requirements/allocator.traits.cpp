@@ -5,6 +5,7 @@
 
 #include <type_traits>
 
+#include "type.traits.cpp"
 #include "utility.requirements.cpp"
 
 namespace cpp2rust_requirements {
@@ -30,6 +31,13 @@ auto construct_with(Self &a, C *p, Args &&...args) ->
     typename std::enable_if<Type<Self, C, Args...>::value>::type {
   Cpp17AllocatorConstruct::construct<Self, C, Args...>(
       a, p, static_cast<Args &&>(args)...);
+}
+
+// impl<A, C: Constructor<Args>> ConstructWith<A, C, Args> for FalseType
+template <class Self, class C, class... Args>
+auto construct_at(Self &, C *, Args &&...args) ->
+    typename std::enable_if<!Type<Self, C, Args...>::value>::type {
+  Constructor::constructor<C, Args...>(static_cast<Args &&>(args)...);
 }
 } // namespace optional_clauses
 } // namespace HasConstruct
