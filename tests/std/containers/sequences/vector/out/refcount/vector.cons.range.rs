@@ -380,6 +380,20 @@ fn main_0() -> i32 {
     ({ test_6() });
     return 0;
 }
+impl Constructor<(LvalueRef<i32>,)> for Foo {
+    fn constructor(__return: Ptr<Self>, __args: (LvalueRef<i32>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Foo::constructor_1(__return.clone(), (args.read()));
+    }
+}
+impl Constructor<(LvalueRef<(Value<i32>, Value<i32>)>,)> for Foo {
+    fn constructor(__return: Ptr<Self>, __args: (LvalueRef<(Value<i32>, Value<i32>)>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Foo::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
+    }
+}
 impl Indirection<LvalueRef<Const<Self>>> for p10_input_iterators_Input {
     type IndirectionResult = LvalueRef<i32>;
     fn indirection(a: LvalueRef<Const<Self>>) -> LvalueRef<i32> {

@@ -591,4 +591,31 @@ fn main_0() -> i32 {
     );
     return 0;
 }
+impl Constructor<(LvalueRef<i32>,)> for Degrees {
+    fn constructor(__return: Ptr<Self>, __args: (LvalueRef<i32>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Degrees::constructor_1(__return.clone(), (args.read()));
+    }
+}
+impl Constructor<(LvalueRef<(Value<i32>, Value<i32>)>,)> for Entry {
+    fn constructor(__return: Ptr<Self>, __args: (LvalueRef<(Value<i32>, Value<i32>)>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Entry::constructor_1(__return.clone(), LvalueRef::bind((args).clone()));
+    }
+}
+impl Constructor<(LvalueRef<Const<(Value<i32>, Value<i32>)>>,)> for Entry {
+    fn constructor(__return: Ptr<Self>, __args: (LvalueRef<Const<(Value<i32>, Value<i32>)>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Entry::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
+    }
+}
+impl ConversionFunction<i64> for Reading {
+    fn convert(__return: Ptr<i64>, from: RvalueRef<Self>) {
+        let from = from.as_pointer();
+        __return.write(({ Self::to_i64(LvalueRef::bind((from).clone())) }));
+    }
+}
 pub fn __cpp2rust_init_globals() {}
