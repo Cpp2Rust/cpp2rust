@@ -89,7 +89,8 @@ public:
   }
 
   bool VisitExpr(clang::Expr *expr) {
-    if (expr->isTypeDependent() || expr->isValueDependent()) {
+    if (expr->getType().isNull() || expr->isTypeDependent() ||
+        expr->isValueDependent()) {
       return true;
     }
     AddKey(ExprKey(ctx_, expr));
