@@ -10,6 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct S {
     pub v: i32,
@@ -55,6 +56,7 @@ pub unsafe fn operator_lt_7(mut a: i32, b: LvalueRef<Const<S>>) -> bool {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct V {
     pub v: i32,

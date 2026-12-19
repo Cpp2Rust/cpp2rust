@@ -8,6 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Item {
@@ -31,9 +32,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, (CxxVector<Item>), |v| {
-        DefaultConstructible::default_constructor((v.clone()))
-    });
+    object!(v, (CxxVector<Item>), |v| Constructor::construct(
+        (v.clone()),
+        ()
+    ));
     CxxVector::push_back_rvalue(
         (v.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(Item { key: 3, value: 30 }))).as_pointer()).bind_rvalue(),
@@ -173,5 +175,12 @@ fn main_0() -> i32 {
         })
     );
     return 0;
+}
+impl Constructor<(RvalueRef<Self>,)> for Item {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write((*args.upgrade().deref()));
+    }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -8,6 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct node {
@@ -19,6 +20,7 @@ pub struct node {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct pair_t {
@@ -81,18 +83,19 @@ pub fn ret_struct_ref_11(p: LvalueRef<pair_t>) -> pair_t {
 }
 pub fn ret_vec_12(__return: Ptr<CxxVector<i32>>, v: ParameterObject<CxxVector<i32>>) {
     let v = v.as_pointer();
-    MoveConstructible::move_constructor((__return.clone()), ((v).clone()).bind_rvalue());
+    Constructor::construct((__return.clone()), (((v).clone()).bind_rvalue(),));
     return;
 }
 pub fn ret_vec_local_13(__return: Ptr<CxxVector<i32>>) {
-    object!(v, (CxxVector<i32>), |v| {
-        DefaultConstructible::default_constructor((v.clone()))
-    });
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
+        (v.clone()),
+        ()
+    ));
     CxxVector::push_back_rvalue(
         (v.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
     );
-    MoveConstructible::move_constructor((__return.clone()), (v.as_pointer()).bind_rvalue());
+    Constructor::construct((__return.clone()), ((v.as_pointer()).bind_rvalue(),));
     return;
 }
 pub fn ret_loop_14(mut n: Ptr<node>) -> Ptr<node> {

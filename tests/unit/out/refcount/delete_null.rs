@@ -17,9 +17,8 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(
-    Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
-)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct Counter {
@@ -34,9 +33,8 @@ impl Destructible for Counter {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(
-    Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
-)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct Reader {
@@ -51,17 +49,8 @@ impl Destructible for Reader {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(
-    Clone,
-    CppRecord,
-    VaArg,
-    TriviallyDefaultConstructible,
-    Destructible,
-    Memberwise,
-    CopyConstructible,
-    MoveConstructible,
-    Swappable,
-)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Destructible, Memberwise)]
 #[memberwise(move_assign, copy_assign)]
 #[byte_size(4)]
 pub struct Wrapper {

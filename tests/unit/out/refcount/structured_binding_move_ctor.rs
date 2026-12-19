@@ -12,10 +12,9 @@ thread_local!(
 thread_local!(
     pub static moves_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1, i32, i32)]
-#[constructor(constructor_2, LvalueRef<Const<Movable >>)]
-#[constructor(constructor_3, RvalueRef<Movable >)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(8)]
 pub struct Movable {
     #[offset(0)]
@@ -45,10 +44,9 @@ impl Movable {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 #[byte_size(48)]
 pub struct Holder {
     #[offset(0)]
@@ -62,20 +60,31 @@ impl Holder {
     pub fn extract(this: RvalueRef<Self>, __return: Ptr<Holder>) {
         let this = this.as_pointer();
         {
-            MoveConstructible::move_constructor(
+            Constructor::construct(
                 (field_ptr!(__return.clone(), xs)),
-                (field_ptr!(this, xs)).bind_rvalue(),
+                ((field_ptr!(this, xs)).bind_rvalue(),),
             );
-            MoveConstructible::move_constructor(
+            Constructor::construct(
                 (field_ptr!(__return.clone(), ys)),
-                (field_ptr!(this, ys)).bind_rvalue(),
+                ((field_ptr!(this, ys)).bind_rvalue(),),
             );
         };
         return;
     }
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Holder>) {
+        let _a0 = _a0.as_pointer();
+        Constructor::construct(
+            (field_ptr!(this, xs)),
+            ((field_ptr!(_a0, xs)).bind_rvalue(),),
+        );
+        Constructor::construct(
+            (field_ptr!(this, ys)),
+            ((field_ptr!(_a0, ys)).bind_rvalue(),),
+        );
+    }
     pub fn constructor_1(this: Ptr<Self>) {
-        DefaultConstructible::default_constructor((field_ptr!(this, xs)));
-        DefaultConstructible::default_constructor((field_ptr!(this, ys)));
+        Constructor::construct((field_ptr!(this, xs)), ());
+        Constructor::construct((field_ptr!(this, ys)), ());
     }
 }
 pub fn main() {
@@ -95,7 +104,7 @@ fn main_0() -> i32 {
     assert!(({ (*m.borrow()).x } == 0));
     assert!(({ (*m.borrow()).y } == 0));
     object!(h, (Holder), |h| {
-        Constructor::constructor(
+        Constructor::construct(
             (field_ptr!(h.clone(), xs)),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])))).decay()),
@@ -104,7 +113,7 @@ fn main_0() -> i32 {
             .as_pointer())
             .bind_parameter_object(),),
         );
-        Constructor::constructor(
+        Constructor::construct(
             (field_ptr!(h.clone(), ys)),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 ((Rc::new(RefCell::new(Box::<[_]>::from([4, 5])))).decay()),

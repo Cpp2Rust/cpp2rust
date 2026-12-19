@@ -8,6 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(12)]
 pub struct Inner {
@@ -20,6 +21,7 @@ pub struct Inner {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Header {
@@ -30,10 +32,9 @@ pub struct Header {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 #[byte_size(104)]
 pub struct Outer {
     #[offset(0)]
@@ -72,11 +73,24 @@ impl Outer {
             ((Rc::new(RefCell::new((k + this.with(|__s| __s.x))))).as_pointer()).bind_rvalue(),
         );
     }
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Outer>) {
+        let _a0 = _a0.as_pointer();
+        field!(this, x).write({ (*_a0.upgrade().deref()).x });
+        field!(this, inner).write({ (*_a0.upgrade().deref()).inner.clone() });
+        field!(this, items).write(Box::<[_]>::from(std::array::from_fn::<_, 3, _>(
+            |__i: usize| ((*_a0.upgrade().deref()).items[(__i) as usize]).clone(),
+        )));
+        Constructor::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
+        field!(this, cursor).write({ (*_a0.upgrade().deref()).cursor.clone() });
+        field!(this, buf).write(Box::<[_]>::from(std::array::from_fn::<_, 4, _>(
+            |__i: usize| (*_a0.upgrade().deref()).buf[(__i) as usize],
+        )));
+    }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, x).write(0_i32);
         field!(this, inner).write(<Inner>::default());
         field!(this, items).write((0..3).map(|_| <Inner>::default()).collect::<Box<[Inner]>>());
-        DefaultConstructible::default_constructor((field_ptr!(this, v)));
+        Constructor::construct((field_ptr!(this, v)), ());
         field!(this, cursor).write(Ptr::<i32>::null());
         field!(this, buf).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
     }
@@ -101,7 +115,7 @@ fn main_0() -> i32 {
             <Inner>::default(),
             <Inner>::default(),
         ]));
-        DefaultConstructible::default_constructor((field_ptr!(o.clone(), v)));
+        Constructor::construct((field_ptr!(o.clone(), v)), ());
         (field_ptr!(o.clone(), cursor)).write(Ptr::<i32>::null());
         (field_ptr!(o.clone(), buf)).write(Box::<[_]>::from([0; 4]));
     });

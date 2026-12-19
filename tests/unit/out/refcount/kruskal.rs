@@ -8,6 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct Edge {
@@ -109,10 +110,8 @@ pub fn quicksort_1(arr: LvalueRef<Option<Value<Box<[Edge]>>>>, mut start: i32, m
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
-#[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[memberwise(move_assign)]
 #[byte_size(24)]
 pub struct DisjointSet {
     #[offset(0)]
@@ -221,6 +220,14 @@ impl DisjointSet {
                 );
         }
     }
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<DisjointSet>) {
+        let _a0 = _a0.as_pointer();
+        field!(this, rank)
+            .write(field!(_a0, rank).with_mut(|__v: &mut Option<Value<Box<[i32]>>>| __v.take()));
+        field!(this, parent)
+            .write(field!(_a0, parent).with_mut(|__v: &mut Option<Value<Box<[i32]>>>| __v.take()));
+        field!(this, n).write({ (*_a0.upgrade().deref()).n });
+    }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, rank).write(None);
         field!(this, parent).write(None);
@@ -229,10 +236,8 @@ impl DisjointSet {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
-#[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[memberwise(move_assign)]
 #[byte_size(16)]
 pub struct Graph {
     #[offset(0)]
@@ -244,6 +249,13 @@ pub struct Graph {
     pub E: i32,
 }
 impl Graph {
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Graph>) {
+        let _a0 = _a0.as_pointer();
+        field!(this, edges)
+            .write(field!(_a0, edges).with_mut(|__v: &mut Option<Value<Box<[Edge]>>>| __v.take()));
+        field!(this, V).write({ (*_a0.upgrade().deref()).V });
+        field!(this, E).write({ (*_a0.upgrade().deref()).E });
+    }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, edges).write(None);
         field!(this, V).write(0_i32);
@@ -367,5 +379,11 @@ fn main_0() -> i32 {
     let mut total_weight: f64 = ({ MSTKruskal_2(LvalueRef::bind(graph.as_pointer())) });
     assert!((total_weight == 19_f64));
     return 0;
+}
+impl Constructor<()> for Edge {
+    fn construct(__return: Ptr<Self>, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
 }
 pub fn __cpp2rust_init_globals() {}

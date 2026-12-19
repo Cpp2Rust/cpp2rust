@@ -10,7 +10,7 @@ pub fn f_0(bytes: ParameterObject<CxxInitializerList<i32>>) -> usize {
     let bytes = bytes.as_pointer();
     let mut buf: Ptr<CxxVector<i32>> = {
         let __p = Ptr::alloc(<CxxVector<i32>>::zero_init());
-        Constructor::constructor(
+        Constructor::construct(
             (__p.clone()),
             (
                 ((Rc::new(RefCell::new((*bytes.upgrade().deref()).clone()))).as_pointer())
@@ -50,7 +50,7 @@ fn main_0() -> i32 {
             }) == 3_usize)
         )
     };
-    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([4, 5, 6,])))).decay()),

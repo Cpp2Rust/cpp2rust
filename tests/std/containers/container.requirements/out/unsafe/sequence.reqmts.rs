@@ -10,6 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p38_insert_range_by_conversion_function_Ratio {
     pub num: i32,
@@ -25,9 +26,10 @@ pub unsafe fn test_0() {
         p38_insert_range_by_conversion_function_Ratio { num: 1 },
         p38_insert_range_by_conversion_function_Ratio { num: 2 },
     ];
-    object!(longs, (CxxVector<i64>), |longs| {
-        DefaultConstructible::default_constructor((longs))
-    });
+    object!(longs, (CxxVector<i64>), |longs| Constructor::construct(
+        (longs),
+        ()
+    ));
     {
         temporary!(__tmp_1: RandomAccessIterator<i64> = ZeroInitialization::zero_init());
         temporary!(__tmp_0: RandomAccessIterator<i64> = ZeroInitialization::zero_init());
@@ -37,13 +39,13 @@ pub unsafe fn test_0() {
                 (&mut longs).bind_lvalue(),
                 (temporary!(
                     __tmp_0,
-                    CopyConstructible::copy_constructor(
+                    Constructor::construct(
                         (&raw mut __tmp_0),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_1,
                             (&raw mut __tmp_1).write(CxxVector::end((&mut longs).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -60,6 +62,7 @@ pub unsafe fn test_0() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p38_insert_range_best_conversion_function_Level {
     pub raw_: i32,
@@ -79,9 +82,10 @@ pub unsafe fn test_1() {
         p38_insert_range_best_conversion_function_Level { raw_: 3 },
         p38_insert_range_best_conversion_function_Level { raw_: 4 },
     ];
-    object!(ints, (CxxVector<i32>), |ints| {
-        DefaultConstructible::default_constructor((ints))
-    });
+    object!(ints, (CxxVector<i32>), |ints| Constructor::construct(
+        (ints),
+        ()
+    ));
     {
         temporary!(__tmp_3: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_2: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
@@ -91,13 +95,13 @@ pub unsafe fn test_1() {
                 (&mut ints).bind_lvalue(),
                 (temporary!(
                     __tmp_2,
-                    CopyConstructible::copy_constructor(
+                    Constructor::construct(
                         (&raw mut __tmp_2),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_3,
                             (&raw mut __tmp_3).write(CxxVector::end((&mut ints).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -112,7 +116,7 @@ pub unsafe fn test_1() {
     );
 }
 pub unsafe fn test_2() {
-    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v),
         (
             (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
@@ -171,7 +175,7 @@ pub unsafe fn test_2() {
     );
 }
 pub unsafe fn test_3() {
-    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v),
         (
             (&mut (CxxInitializerList::new((&mut ([1, 2, 3, 4, 5,]) as *const i32), 5)))
@@ -189,9 +193,9 @@ pub unsafe fn test_3() {
             (&mut v).bind_lvalue(),
             (temporary!(
                 __tmp_8,
-                CopyConstructible::copy_constructor(
+                Constructor::construct(
                     (&raw mut __tmp_8),
-                    (temporary!(
+                    ((temporary!(
                         __tmp_9,
                         Addition::addition(
                             (&raw mut __tmp_9),
@@ -203,15 +207,15 @@ pub unsafe fn test_3() {
                             (&(1_isize)).bind_lvalue_const()
                         )
                     ))
-                    .bind_lvalue_const()
+                    .bind_lvalue_const(),)
                 )
             ))
             .bind_parameter_object(),
             (temporary!(
                 __tmp_11,
-                CopyConstructible::copy_constructor(
+                Constructor::construct(
                     (&raw mut __tmp_11),
-                    (temporary!(
+                    ((temporary!(
                         __tmp_12,
                         Addition::addition(
                             (&raw mut __tmp_12),
@@ -223,7 +227,7 @@ pub unsafe fn test_3() {
                             (&(3_isize)).bind_lvalue_const()
                         )
                     ))
-                    .bind_lvalue_const()
+                    .bind_lvalue_const(),)
                 )
             ))
             .bind_parameter_object(),
@@ -274,27 +278,27 @@ pub unsafe fn test_3() {
                         (&mut v).bind_lvalue(),
                         (temporary!(
                             __tmp_17,
-                            CopyConstructible::copy_constructor(
+                            Constructor::construct(
                                 (&raw mut __tmp_17),
-                                (temporary!(
+                                ((temporary!(
                                     __tmp_18,
                                     (&raw mut __tmp_18)
                                         .write(CxxVector::begin((&mut v).bind_lvalue()))
                                 ))
-                                .bind_lvalue_const()
+                                .bind_lvalue_const(),)
                             )
                         ))
                         .bind_parameter_object(),
                         (temporary!(
                             __tmp_19,
-                            CopyConstructible::copy_constructor(
+                            Constructor::construct(
                                 (&raw mut __tmp_19),
-                                (temporary!(
+                                ((temporary!(
                                     __tmp_20,
                                     (&raw mut __tmp_20)
                                         .write(CxxVector::begin((&mut v).bind_lvalue()))
                                 ))
-                                .bind_lvalue_const()
+                                .bind_lvalue_const(),)
                             )
                         ))
                         .bind_parameter_object()
@@ -325,9 +329,9 @@ pub unsafe fn test_3() {
                         (&mut v).bind_lvalue(),
                         (temporary!(
                             __tmp_23,
-                            CopyConstructible::copy_constructor(
+                            Constructor::construct(
                                 (&raw mut __tmp_23),
-                                (temporary!(
+                                ((temporary!(
                                     __tmp_24,
                                     Addition::addition(
                                         (&raw mut __tmp_24),
@@ -340,20 +344,20 @@ pub unsafe fn test_3() {
                                         (&(1_isize)).bind_lvalue_const()
                                     )
                                 ))
-                                .bind_lvalue_const()
+                                .bind_lvalue_const(),)
                             )
                         ))
                         .bind_parameter_object(),
                         (temporary!(
                             __tmp_26,
-                            CopyConstructible::copy_constructor(
+                            Constructor::construct(
                                 (&raw mut __tmp_26),
-                                (temporary!(
+                                ((temporary!(
                                     __tmp_27,
                                     (&raw mut __tmp_27)
                                         .write(CxxVector::end((&mut v).bind_lvalue()))
                                 ))
-                                .bind_lvalue_const()
+                                .bind_lvalue_const(),)
                             )
                         ))
                         .bind_parameter_object()
@@ -370,7 +374,7 @@ pub unsafe fn test_3() {
     };
 }
 pub unsafe fn test_4() {
-    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v),
         (
             (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
@@ -398,18 +402,9 @@ pub unsafe fn test_4() {
     );
 }
 #[repr(C)]
-#[derive(
-    TypeTraits,
-    CppRecord,
-    DefaultInitializable,
-    TriviallyDestructible,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-    Constructors,
-)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<p67_assign_fill_Element >>)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, MoveAssignable)]
 pub struct p67_assign_fill_Element {
     pub value: i32,
 }
@@ -435,7 +430,7 @@ impl CopyAssignable for p67_assign_fill_Element {
 }
 pub unsafe fn test_5() {
     object!(v, (CxxVector<p67_assign_fill_Element>), |v| {
-        DefaultConstructible::default_constructor((v))
+        Constructor::construct((v), ())
     });
     {
         temporary!(__tmp_29: p67_assign_fill_Element = ZeroInitialization::zero_init());
@@ -511,7 +506,7 @@ pub unsafe fn test_5() {
     );
 }
 pub unsafe fn test_6() {
-    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v),
         (
             (&mut (CxxInitializerList::new((&mut ([4, 5,]) as *const i32), 2)))
@@ -551,6 +546,20 @@ impl ConversionFunction<i32> for p38_insert_range_best_conversion_function_Level
     unsafe fn convert(__return: *mut i32, from: RvalueRef<Self>) {
         let from = (from.as_ptr() as *mut Self);
         __return.write((Self::to_i16(LvalueRef::bind(&(*from))) as i32));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for p67_assign_fill_Element {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        p67_assign_fill_Element::constructor_2(__return, LvalueRef::bind(args));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for p67_assign_fill_Element {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        p67_assign_fill_Element::constructor_2(__return, LvalueRef::bind(args));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

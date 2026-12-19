@@ -11,10 +11,9 @@ pub static mut alive_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 pub static mut copies_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moves_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultConstructible, Swappable, Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<Buffer >>)]
-#[constructor(constructor_3, RvalueRef<Buffer >)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord)]
 pub struct Buffer {
     pub data: [i32; 4],
     pub size: i32,

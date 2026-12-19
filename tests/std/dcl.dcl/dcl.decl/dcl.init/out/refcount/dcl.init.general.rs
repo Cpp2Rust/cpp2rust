@@ -8,6 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p6_1_zero_initialized_pointer_to_member_HasTwoInts {
@@ -18,6 +19,7 @@ pub struct p6_1_zero_initialized_pointer_to_member_HasTwoInts {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p6_1_zero_initialized_pointer_to_member_HoldsSelector {
@@ -119,6 +121,7 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(24)]
 pub struct p6_2_zero_initialized_class_Inner {
@@ -132,6 +135,7 @@ pub struct p6_2_zero_initialized_class_Inner {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(96)]
 pub struct p6_2_zero_initialized_class_Outer {
@@ -194,6 +198,7 @@ pub fn test_15() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct p6_3_zero_initialized_union_Number {
@@ -226,6 +231,7 @@ pub fn test_17() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p6_4_zero_initialized_array_Pair {
@@ -333,20 +339,10 @@ pub fn test_21() {
 thread_local!(
     pub static constructed_22: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    TypeTraits,
-    CppRecord,
-    Destructible,
-    TriviallyDestructible,
-    Memberwise,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
-#[constructor(constructor_2, LvalueRef<Const<p7_2_default_initialized_array_S >>)]
 #[byte_size(4)]
 pub struct p7_2_default_initialized_array_S {
     #[offset(0)]
@@ -366,10 +362,10 @@ impl p7_2_default_initialized_array_S {
         (*constructed_22.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Memberwise, Swappable)]
-#[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
+#[memberwise(move_assign, copy_assign)]
 #[byte_size(8)]
 pub struct p7_2_default_initialized_array_WithArray {
     #[offset(0)]
@@ -378,10 +374,34 @@ pub struct p7_2_default_initialized_array_WithArray {
     pub items: Box<[p7_2_default_initialized_array_S]>,
 }
 impl p7_2_default_initialized_array_WithArray {
-    pub fn constructor_1(this: Ptr<Self>) {
+    pub fn constructor_2(
+        this: Ptr<Self>,
+        _a0: LvalueRef<Const<p7_2_default_initialized_array_WithArray>>,
+    ) {
+        let _a0 = _a0.as_pointer();
         for __tmp_0 in 0..2 {
-            p7_2_default_initialized_array_S::constructor_1(
+            p7_2_default_initialized_array_S::constructor_2(
                 field_ptr!(this, items).decay().offset(__tmp_0),
+                LvalueRef::bind(array_field_ptr!(_a0, items).offset(__tmp_0)),
+            );
+        }
+    }
+    pub fn constructor_3(
+        this: Ptr<Self>,
+        _a0: RvalueRef<p7_2_default_initialized_array_WithArray>,
+    ) {
+        let _a0 = _a0.as_pointer();
+        for __tmp_1 in 0..2 {
+            p7_2_default_initialized_array_S::constructor_2(
+                field_ptr!(this, items).decay().offset(__tmp_1),
+                LvalueRef::bind(array_field_ptr!(_a0, items).offset(__tmp_1)),
+            );
+        }
+    }
+    pub fn constructor_1(this: Ptr<Self>) {
+        for __tmp_2 in 0..2 {
+            p7_2_default_initialized_array_S::constructor_1(
+                field_ptr!(this, items).decay().offset(__tmp_2),
             );
         }
     }
@@ -390,8 +410,8 @@ pub fn test_23() {
     let items: Value<Box<[p7_2_default_initialized_array_S]>> = Rc::new(RefCell::new(
         (0..3).map(|_| ZeroInitialization::zero_init()).collect(),
     ));
-    for __tmp_1 in 0..3 {
-        p7_2_default_initialized_array_S::constructor_1(items.as_pointer().decay().offset(__tmp_1));
+    for __tmp_3 in 0..3 {
+        p7_2_default_initialized_array_S::constructor_1(items.as_pointer().decay().offset(__tmp_3));
     }
     assert!(({ (*items.borrow())[(0) as usize].value } == 7));
     assert!(({ (*items.borrow())[(2) as usize].value } == 7));
@@ -400,14 +420,14 @@ pub fn test_23() {
             .map(|_| (0..3).map(|_| ZeroInitialization::zero_init()).collect())
             .collect(),
     ));
-    for __tmp_2 in 0..2 {
-        for __tmp_3 in 0..3 {
+    for __tmp_4 in 0..2 {
+        for __tmp_5 in 0..3 {
             p7_2_default_initialized_array_S::constructor_1(
                 grid.as_pointer()
                     .decay()
-                    .offset(__tmp_2)
+                    .offset(__tmp_4)
                     .decay()
-                    .offset(__tmp_3),
+                    .offset(__tmp_5),
             );
         }
     }
@@ -436,8 +456,8 @@ pub fn test_23() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct p9_1_2_zero_then_default_initialized_WithDefaultMember {
     #[offset(0)]
@@ -462,8 +482,8 @@ impl Default for p9_1_2_zero_then_default_initialized_WithDefaultMember {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     #[offset(0)]
@@ -481,8 +501,8 @@ impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
     #[offset(0)]

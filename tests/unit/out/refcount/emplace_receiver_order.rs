@@ -31,11 +31,11 @@ fn main_0() -> i32 {
             'for_body: {
                 object!(rows, (CxxVector<CxxVector<i32>>), |rows| {
                     temporary!(__tmp_0: Value<Box<[ CxxVector<i32> ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
-                    Constructor::constructor(
+                    Constructor::construct(
                         (rows.clone()),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
                             (temporary!(__tmp_0, {
-                                Constructor::constructor(
+                                Constructor::construct(
                                     (__tmp_0.as_pointer().decay().offset(0)),
                                     (((Rc::new(RefCell::new(CxxInitializerList::new(
                                         ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3]))))
@@ -66,7 +66,7 @@ fn main_0() -> i32 {
                                 let __v: Value<CxxVector<i32>> =
                                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                                 {
-                                    DefaultConstructible::default_constructor((__v.as_pointer()));
+                                    Constructor::construct((__v.as_pointer()), ());
                                     let __pos: Value<RandomAccessIterator<i32>> =
                                         Rc::new(RefCell::new(CxxVector::end(
                                             (__v.as_pointer()).bind_lvalue(),
@@ -119,7 +119,7 @@ fn main_0() -> i32 {
                                 let __v: Value<CxxVector<i32>> =
                                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                                 {
-                                    DefaultConstructible::default_constructor((__v.as_pointer()));
+                                    Constructor::construct((__v.as_pointer()), ());
                                     let __pos: Value<RandomAccessIterator<i32>> =
                                         Rc::new(RefCell::new(CxxVector::end(
                                             (__v.as_pointer()).bind_lvalue(),

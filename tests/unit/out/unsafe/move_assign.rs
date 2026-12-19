@@ -8,11 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(
-    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Swappable, Constructors,
-)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_3, RvalueRef<MoveOnly >)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
 pub struct MoveOnly {
     pub v: i32,
 }
@@ -39,8 +35,7 @@ impl MoveAssignable for MoveOnly {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
 pub struct ConstMoveAssign {
     pub mark: i32,
 }
@@ -120,9 +115,10 @@ unsafe fn main_0() -> i32 {
         assign!(a = RvalueRef(*_o))
     });
     assert!(((a.v) == (6)));
-    object!(vec_, (CxxVector<MoveOnly>), |vec_| {
-        DefaultConstructible::default_constructor((vec_))
-    });
+    object!(vec_, (CxxVector<MoveOnly>), |vec_| Constructor::construct(
+        (vec_),
+        ()
+    ));
     {
         temporary!(__tmp_3: MoveOnly = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
@@ -143,5 +139,12 @@ unsafe fn main_0() -> i32 {
     assert!(((m1.mark) == (1)));
     assert!(((m2.mark) == (10)));
     return 0;
+}
+impl Constructor<(RvalueRef<Self>,)> for MoveOnly {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        MoveOnly::constructor_3(__return, RvalueRef::bind(args));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

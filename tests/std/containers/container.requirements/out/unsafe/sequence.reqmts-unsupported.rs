@@ -16,7 +16,7 @@ pub unsafe fn test_0() {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     object!(pairs, (CxxVector<(Option<Box<i32>>, i32)>), |pairs| {
-        DefaultConstructible::default_constructor((pairs))
+        Constructor::construct((pairs), ())
     });
     {
         temporary!(__tmp_1: RandomAccessIterator<(Option<Box<i32>>, i32)> = ZeroInitialization::zero_init());
@@ -28,13 +28,13 @@ pub unsafe fn test_0() {
                 (&mut pairs).bind_lvalue(),
                 (temporary!(
                     __tmp_0,
-                    CopyConstructible::copy_constructor(
+                    Constructor::construct(
                         (&raw mut __tmp_0),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_1,
                             (&raw mut __tmp_1).write(CxxVector::end((&mut pairs).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -60,7 +60,7 @@ pub unsafe fn test_1() {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     object!(pairs, (CxxVector<(Option<Box<i32>>, i32)>), |pairs| {
-        DefaultConstructible::default_constructor((pairs))
+        Constructor::construct((pairs), ())
     });
     CxxVector::push_back_rvalue((&mut pairs).bind_lvalue(), (&mut source).bind_rvalue());
     assert!(

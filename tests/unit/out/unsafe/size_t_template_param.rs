@@ -14,8 +14,8 @@ pub unsafe fn array_ref_0(a: *mut [u64; 3]) -> u64 {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, *const u64 )]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct PtrCtor_unsigned_long_ {
     pub v: u64,
 }
@@ -27,8 +27,8 @@ impl PtrCtor_unsigned_long_ {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, LvalueRef<Const<u64 >>)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct RefCtor_unsigned_long_ {
     pub v: u64,
 }

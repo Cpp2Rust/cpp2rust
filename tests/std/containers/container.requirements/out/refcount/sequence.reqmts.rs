@@ -8,6 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p38_insert_range_by_conversion_function_Ratio {
@@ -26,9 +27,10 @@ pub fn test_0() {
             p38_insert_range_by_conversion_function_Ratio { num: 1 },
             p38_insert_range_by_conversion_function_Ratio { num: 2 },
         ])));
-    object!(longs, (CxxVector<i64>), |longs| {
-        DefaultConstructible::default_constructor((longs.clone()))
-    });
+    object!(longs, (CxxVector<i64>), |longs| Constructor::construct(
+        (longs.clone()),
+        ()
+    ));
     {
         temporary!(__tmp_1: Value<RandomAccessIterator<i64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_0: Value<RandomAccessIterator<i64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -39,14 +41,14 @@ pub fn test_0() {
                 (longs.as_pointer()).bind_lvalue(),
                 (temporary!(
                     __tmp_0,
-                    CopyConstructible::copy_constructor(
+                    Constructor::construct(
                         (__tmp_0.as_pointer()),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_1,
                             (__tmp_1.as_pointer())
                                 .write(CxxVector::end((longs.as_pointer()).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -64,6 +66,7 @@ pub fn test_0() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p38_insert_range_best_conversion_function_Level {
@@ -86,9 +89,10 @@ pub fn test_1() {
             p38_insert_range_best_conversion_function_Level { raw_: 3 },
             p38_insert_range_best_conversion_function_Level { raw_: 4 },
         ])));
-    object!(ints, (CxxVector<i32>), |ints| {
-        DefaultConstructible::default_constructor((ints.clone()))
-    });
+    object!(ints, (CxxVector<i32>), |ints| Constructor::construct(
+        (ints.clone()),
+        ()
+    ));
     {
         temporary!(__tmp_3: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_2: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -99,14 +103,14 @@ pub fn test_1() {
                 (ints.as_pointer()).bind_lvalue(),
                 (temporary!(
                     __tmp_2,
-                    CopyConstructible::copy_constructor(
+                    Constructor::construct(
                         (__tmp_2.as_pointer()),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_3,
                             (__tmp_3.as_pointer())
                                 .write(CxxVector::end((ints.as_pointer()).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -122,7 +126,7 @@ pub fn test_1() {
     );
 }
 pub fn test_2() {
-    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay()),
@@ -189,7 +193,7 @@ pub fn test_2() {
     );
 }
 pub fn test_3() {
-    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4, 5,])))).decay()),
@@ -209,9 +213,9 @@ pub fn test_3() {
             (v.as_pointer()).bind_lvalue(),
             (temporary!(
                 __tmp_8,
-                CopyConstructible::copy_constructor(
+                Constructor::construct(
                     (__tmp_8.as_pointer()),
-                    (temporary!(__tmp_9, {
+                    ((temporary!(__tmp_9, {
                         let __n: Value<isize> = Rc::new(RefCell::new((1_isize)));
                         Addition::addition(
                             (__tmp_9.as_pointer()),
@@ -224,15 +228,15 @@ pub fn test_3() {
                             __n.as_pointer().bind_lvalue_const(),
                         )
                     }))
-                    .bind_lvalue_const()
+                    .bind_lvalue_const(),)
                 )
             ))
             .bind_parameter_object(),
             (temporary!(
                 __tmp_11,
-                CopyConstructible::copy_constructor(
+                Constructor::construct(
                     (__tmp_11.as_pointer()),
-                    (temporary!(__tmp_12, {
+                    ((temporary!(__tmp_12, {
                         let __n: Value<isize> = Rc::new(RefCell::new((3_isize)));
                         Addition::addition(
                             (__tmp_12.as_pointer()),
@@ -245,7 +249,7 @@ pub fn test_3() {
                             __n.as_pointer().bind_lvalue_const(),
                         )
                     }))
-                    .bind_lvalue_const()
+                    .bind_lvalue_const(),)
                 )
             ))
             .bind_parameter_object(),
@@ -298,27 +302,27 @@ pub fn test_3() {
                         (v.as_pointer()).bind_lvalue(),
                         (temporary!(
                             __tmp_17,
-                            CopyConstructible::copy_constructor(
+                            Constructor::construct(
                                 (__tmp_17.as_pointer()),
-                                (temporary!(
+                                ((temporary!(
                                     __tmp_18,
                                     (__tmp_18.as_pointer())
                                         .write(CxxVector::begin((v.as_pointer()).bind_lvalue()))
                                 ))
-                                .bind_lvalue_const()
+                                .bind_lvalue_const(),)
                             )
                         ))
                         .bind_parameter_object(),
                         (temporary!(
                             __tmp_19,
-                            CopyConstructible::copy_constructor(
+                            Constructor::construct(
                                 (__tmp_19.as_pointer()),
-                                (temporary!(
+                                ((temporary!(
                                     __tmp_20,
                                     (__tmp_20.as_pointer())
                                         .write(CxxVector::begin((v.as_pointer()).bind_lvalue()))
                                 ))
-                                .bind_lvalue_const()
+                                .bind_lvalue_const(),)
                             )
                         ))
                         .bind_parameter_object()
@@ -349,9 +353,9 @@ pub fn test_3() {
                         (v.as_pointer()).bind_lvalue(),
                         (temporary!(
                             __tmp_23,
-                            CopyConstructible::copy_constructor(
+                            Constructor::construct(
                                 (__tmp_23.as_pointer()),
-                                (temporary!(__tmp_24, {
+                                ((temporary!(__tmp_24, {
                                     let __n: Value<isize> = Rc::new(RefCell::new((1_isize)));
                                     Addition::addition(
                                         (__tmp_24.as_pointer()),
@@ -365,20 +369,20 @@ pub fn test_3() {
                                         __n.as_pointer().bind_lvalue_const(),
                                     )
                                 }))
-                                .bind_lvalue_const()
+                                .bind_lvalue_const(),)
                             )
                         ))
                         .bind_parameter_object(),
                         (temporary!(
                             __tmp_26,
-                            CopyConstructible::copy_constructor(
+                            Constructor::construct(
                                 (__tmp_26.as_pointer()),
-                                (temporary!(
+                                ((temporary!(
                                     __tmp_27,
                                     (__tmp_27.as_pointer())
                                         .write(CxxVector::end((v.as_pointer()).bind_lvalue()))
                                 ))
-                                .bind_lvalue_const()
+                                .bind_lvalue_const(),)
                             )
                         ))
                         .bind_parameter_object()
@@ -395,7 +399,7 @@ pub fn test_3() {
     };
 }
 pub fn test_4() {
-    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay()),
@@ -433,18 +437,9 @@ pub fn test_4() {
             && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (3_usize)).read()) == 9))
     );
 }
-#[derive(
-    TypeTraits,
-    CppRecord,
-    DefaultInitializable,
-    TriviallyDestructible,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-    Constructors,
-)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<p67_assign_fill_Element >>)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, MoveAssignable)]
 #[byte_size(4)]
 pub struct p67_assign_fill_Element {
     #[offset(0)]
@@ -472,7 +467,7 @@ impl CopyAssignable for p67_assign_fill_Element {
 }
 pub fn test_5() {
     object!(v, (CxxVector<p67_assign_fill_Element>), |v| {
-        DefaultConstructible::default_constructor((v.clone()))
+        Constructor::construct((v.clone()), ())
     });
     {
         temporary!(__tmp_29: Value<p67_assign_fill_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -558,7 +553,7 @@ pub fn test_5() {
     );
 }
 pub fn test_6() {
-    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([4, 5,])))).decay()),
@@ -599,6 +594,20 @@ impl ConversionFunction<i32> for p38_insert_range_best_conversion_function_Level
     fn convert(__return: Ptr<i32>, from: RvalueRef<Self>) {
         let from = from.as_pointer();
         __return.write((({ Self::to_i16(LvalueRef::bind((from).clone())) }) as i32));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for p67_assign_fill_Element {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        p67_assign_fill_Element::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for p67_assign_fill_Element {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        p67_assign_fill_Element::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
     }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -12,9 +12,8 @@ pub static mut visits_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
-#[constructor(constructor_2, LvalueRef<i32 >, i32 )]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct Item {
     pub value: i32,
 }
@@ -51,8 +50,8 @@ pub static mut temporary_calls_4: std::cell::LazyCell<i32> =
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct Temporary {
     pub n: i32,
     pub data: [i32; 2],
@@ -67,8 +66,8 @@ impl Temporary {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct Nested {
     pub inner: Temporary,
 }
@@ -94,10 +93,8 @@ pub unsafe fn make_nested_6() -> Nested {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
-#[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[memberwise(move_assign)]
 pub struct Owner {
     pub ptr: Option<Box<Temporary>>,
 }
@@ -120,10 +117,13 @@ impl Owner {
             .n,
         );
     }
+    pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<Owner>) {
+        let _a0 = (_a0.as_ptr() as *mut Owner);
+        (&raw mut (*this).ptr).write(((*_a0).ptr).take());
+    }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
 pub struct Noncopy {
     pub n: i32,
 }
@@ -140,9 +140,8 @@ impl Default for Noncopy {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
-#[constructor(constructor_2, LvalueRef<Const<i32 >>)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct Held {
     pub ptr: *const i32,
 }
@@ -1579,6 +1578,18 @@ unsafe fn main_0() -> i32 {
                 }))
     );
     return 0;
+}
+impl Constructor<()> for Item {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
+}
+impl Constructor<()> for Held {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const made_0);

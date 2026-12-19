@@ -33,6 +33,7 @@ pub unsafe fn test_double_cast_2() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Command {
     pub data: *mut ::libc::c_void,

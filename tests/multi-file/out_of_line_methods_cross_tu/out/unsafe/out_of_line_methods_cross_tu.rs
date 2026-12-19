@@ -10,7 +10,8 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct S {
     pub v: i32,
@@ -22,7 +23,9 @@ impl S {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct M {
     pub v: i32,
 }
@@ -30,7 +33,8 @@ impl M {}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Memberwise, CopyConstructible, Movable)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct D {
     pub n: i32,
@@ -43,7 +47,8 @@ pub unsafe trait Base {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultInitializable, Copyable)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Destructible, CopyAssignable, MoveAssignable)]
 pub struct Derived {
     pub factor: i32,
 }
@@ -51,6 +56,7 @@ impl Derived {}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Pair {
     pub first: i32,
@@ -155,21 +161,6 @@ pub unsafe fn move_m_1(mut x: i32) -> i32 {
 impl Derived {}
 pub unsafe fn pair_sum_2(mut p: *const Pair) -> i32 {
     return (((*p).first) + ((*p).second));
-}
-impl Constructor<()> for D {
-    unsafe fn constructor(this: *mut Self, _: ()) {
-        unreachable!("D::default_constructor is never defined")
-    }
-}
-impl Constructor<(LvalueRef<Const<Self>>,)> for M {
-    unsafe fn constructor(this: *mut Self, _: (LvalueRef<Const<Self>>,)) {
-        unreachable!("M::copy_constructor is never defined")
-    }
-}
-impl Constructor<(RvalueRef<Self>,)> for M {
-    unsafe fn constructor(this: *mut Self, _: (RvalueRef<Self>,)) {
-        unreachable!("M::move_constructor is never defined")
-    }
 }
 unsafe impl Base for Derived {
     unsafe fn apply(&mut self, x: i32) -> i32 {

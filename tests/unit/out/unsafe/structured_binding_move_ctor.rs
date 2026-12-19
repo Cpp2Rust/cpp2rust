@@ -10,10 +10,9 @@ use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1, i32, i32)]
-#[constructor(constructor_2, LvalueRef<Const<Movable >>)]
-#[constructor(constructor_3, RvalueRef<Movable >)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct Movable {
     pub x: i32,
     pub y: i32,
@@ -41,10 +40,9 @@ impl Movable {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct Holder {
     pub xs: CxxVector<i32>,
     pub ys: CxxVector<i32>,
@@ -53,20 +51,25 @@ impl Holder {
     pub unsafe fn extract(this: RvalueRef<Self>, __return: *mut Holder) {
         let this = (this.as_ptr() as *mut Holder);
         {
-            MoveConstructible::move_constructor(
+            Constructor::construct(
                 (&raw mut (*__return).xs),
-                (&mut (*this).xs).bind_rvalue(),
+                ((&mut (*this).xs).bind_rvalue(),),
             );
-            MoveConstructible::move_constructor(
+            Constructor::construct(
                 (&raw mut (*__return).ys),
-                (&mut (*this).ys).bind_rvalue(),
+                ((&mut (*this).ys).bind_rvalue(),),
             );
         };
         return;
     }
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Holder>) {
+        let _a0 = (_a0.as_ptr() as *mut Holder);
+        Constructor::construct((&raw mut (*this).xs), ((&mut (*_a0).xs).bind_rvalue(),));
+        Constructor::construct((&raw mut (*this).ys), ((&mut (*_a0).ys).bind_rvalue(),));
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor((&raw mut (*this).xs));
-        DefaultConstructible::default_constructor((&raw mut (*this).ys));
+        Constructor::construct((&raw mut (*this).xs), ());
+        Constructor::construct((&raw mut (*this).ys), ());
     }
 }
 pub fn main() {
@@ -85,14 +88,14 @@ unsafe fn main_0() -> i32 {
     assert!(((m.x) == (0)));
     assert!(((m.y) == (0)));
     object!(h, (Holder), |h| {
-        Constructor::constructor(
+        Constructor::construct(
             (&raw mut (*h).xs),
             (
                 (&mut (CxxInitializerList::new((&mut ([1, 2, 3]) as *const i32), 3)))
                     .bind_parameter_object(),
             ),
         );
-        Constructor::constructor(
+        Constructor::construct(
             (&raw mut (*h).ys),
             (
                 (&mut (CxxInitializerList::new((&mut ([4, 5]) as *const i32), 2)))

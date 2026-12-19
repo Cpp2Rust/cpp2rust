@@ -14,9 +14,10 @@ pub fn fn_0(v: LvalueRef<CxxVector<i32>>, v3: ParameterObject<CxxVector<i32>>) {
         ((Rc::new(RefCell::new(20))).as_pointer()).bind_rvalue(),
     );
     let mut x: i32 = 0_i32;
-    object!(v2, (CxxVector<i32>), |v2| {
-        DefaultConstructible::default_constructor((v2.clone()))
-    });
+    object!(v2, (CxxVector<i32>), |v2| Constructor::construct(
+        (v2.clone()),
+        ()
+    ));
     let mut v4: Ptr<CxxVector<i32>> = (v3).clone();
     CxxVector::push_back_rvalue(
         (v2.as_pointer()).bind_lvalue(),
@@ -63,12 +64,14 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, (CxxVector<i32>), |v| {
-        DefaultConstructible::default_constructor((v.clone()))
-    });
-    object!(v2, (CxxVector<i32>), |v2| {
-        DefaultConstructible::default_constructor((v2.clone()))
-    });
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
+        (v.clone()),
+        ()
+    ));
+    object!(v2, (CxxVector<i32>), |v2| Constructor::construct(
+        (v2.clone()),
+        ()
+    ));
     CxxVector::push_back_rvalue(
         (v.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(4))).as_pointer()).bind_rvalue(),
@@ -94,9 +97,9 @@ fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_0,
-                CopyConstructible::copy_constructor(
+                Constructor::construct(
                     (__tmp_0.as_pointer()),
-                    (v2.as_pointer()).bind_lvalue_const()
+                    ((v2.as_pointer()).bind_lvalue_const(),)
                 )
             );
             fn_0(

@@ -14,9 +14,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, (CxxVector<i32>), |v| {
-        DefaultConstructible::default_constructor((v))
-    });
+    object!(v, (CxxVector<i32>), |v| Constructor::construct((v), ()));
     CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (10)).bind_rvalue());
     (*CxxVector::front((&mut v).bind_lvalue())) += 5;
     assert!(((*CxxVector::front((&mut v).bind_lvalue())) == (15)));

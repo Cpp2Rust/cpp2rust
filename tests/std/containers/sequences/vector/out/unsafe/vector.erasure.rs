@@ -8,7 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn test_0() {
-    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v),
         (
             (&mut (CxxInitializerList::new((&mut ([1, 2, 1, 3, 1,]) as *const i32), 5)))
@@ -33,6 +33,7 @@ pub unsafe fn test_0() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_erase_records_Item {
     pub key: i32,
@@ -50,7 +51,7 @@ impl p1_erase_records_Item {
 }
 pub unsafe fn test_1() {
     object!(v, (CxxVector<p1_erase_records_Item>), |v| {
-        Constructor::constructor(
+        Constructor::construct(
             (v),
             ((&mut (CxxInitializerList::new(
                 (&mut ([
@@ -114,6 +115,20 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>
             LvalueRef::bind(&raw const (*a)),
             LvalueRef::bind(b),
         ));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for p1_erase_records_Item {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for p1_erase_records_Item {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

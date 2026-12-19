@@ -18,6 +18,7 @@ pub unsafe fn operator_eq_0(
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Defaulted {
     pub a: i32,
@@ -49,6 +50,7 @@ pub unsafe fn operator_eq_2(
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct DefaultedOrd {
@@ -74,6 +76,7 @@ pub unsafe fn operator_add_5(x: LvalueRef<Const<Inline>>, y: LvalueRef<Const<Inl
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Inline {
     pub a: i32,
@@ -81,6 +84,7 @@ pub struct Inline {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct OutOfLine {
     pub a: i32,
@@ -131,6 +135,7 @@ pub unsafe fn operator_eq_10(
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Tmpl_int_ {
     pub v: i32,
@@ -138,6 +143,7 @@ pub struct Tmpl_int_ {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Tmpl_long_ {
     pub v: i64,
@@ -153,6 +159,7 @@ pub unsafe fn operator_eq_11(
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct TmplDefaulted_int_ {
     pub v: i32,

@@ -10,6 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Edge {
     pub u: i32,
@@ -175,10 +176,8 @@ pub unsafe fn quicksort_1(arr: LvalueRef<Option<Box<[Edge]>>>, mut start: i32, m
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
-#[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[memberwise(move_assign)]
 pub struct DisjointSet {
     pub rank: Option<Box<[i32]>>,
     pub parent: Option<Box<[i32]>>,
@@ -276,6 +275,12 @@ impl DisjointSet {
                 + (1));
         }
     }
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<DisjointSet>) {
+        let _a0 = (_a0.as_ptr() as *mut DisjointSet);
+        (&raw mut (*this).rank).write(((*_a0).rank).take());
+        (&raw mut (*this).parent).write(((*_a0).parent).take());
+        (&raw mut (*this).n).write((*_a0).n);
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).rank).write(None);
         (&raw mut (*this).parent).write(None);
@@ -285,16 +290,20 @@ impl DisjointSet {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
-#[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[memberwise(move_assign)]
 pub struct Graph {
     pub edges: Option<Box<[Edge]>>,
     pub V: i32,
     pub E: i32,
 }
 impl Graph {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Graph>) {
+        let _a0 = (_a0.as_ptr() as *mut Graph);
+        (&raw mut (*this).edges).write(((*_a0).edges).take());
+        (&raw mut (*this).V).write((*_a0).V);
+        (&raw mut (*this).E).write((*_a0).E);
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).edges).write(None);
         (&raw mut (*this).V).write(0_i32);
@@ -421,5 +430,11 @@ unsafe fn main_0() -> i32 {
     let mut total_weight: f64 = MSTKruskal_2(LvalueRef::bind(&mut graph));
     assert!(((total_weight) == (19_f64)));
     return 0;
+}
+impl Constructor<()> for Edge {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

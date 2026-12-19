@@ -10,6 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct P {
     pub x: i32,
@@ -28,9 +29,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, (CxxVector<i32>), |v| {
-        DefaultConstructible::default_constructor((v))
-    });
+    object!(v, (CxxVector<i32>), |v| Constructor::construct((v), ()));
     CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (1)).bind_rvalue());
     CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (2)).bind_rvalue());
     CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (3)).bind_rvalue());
@@ -46,19 +45,16 @@ unsafe fn main_0() -> i32 {
             (__tmp_0,) => {
                 let __it = (temporary!(
                     __tmp_2,
-                    CopyConstructible::copy_constructor(
+                    Constructor::construct(
                         (&raw mut __tmp_2),
-                        (&mut v_begin).bind_lvalue_const()
+                        ((&mut v_begin).bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object()
                 .as_ptr();
                 let __last = (temporary!(
                     __tmp_3,
-                    CopyConstructible::copy_constructor(
-                        (&raw mut __tmp_3),
-                        (&mut v_end).bind_lvalue_const()
-                    )
+                    Constructor::construct((&raw mut __tmp_3), ((&mut v_end).bind_lvalue_const(),))
                 ))
                 .bind_parameter_object()
                 .as_ptr();
@@ -71,7 +67,7 @@ unsafe fn main_0() -> i32 {
                 ) {
                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                 }
-                MoveConstructible::move_constructor((it), __it.bind_rvalue());
+                Constructor::construct((it), (__it.bind_rvalue(),));
             }
         }
     });
@@ -138,9 +134,9 @@ unsafe fn main_0() -> i32 {
                                     ) {
                                         PrefixIncrement::prefix_increment(__it.bind_lvalue());
                                     }
-                                    MoveConstructible::move_constructor(
+                                    Constructor::construct(
                                         (&raw mut __tmp_5),
-                                        __it.bind_rvalue(),
+                                        (__it.bind_rvalue(),),
                                     );
                                 }
                             }
@@ -155,7 +151,7 @@ unsafe fn main_0() -> i32 {
                 )))
         )
     };
-    object!(w, (CxxVector<i32>), |w| Constructor::constructor(
+    object!(w, (CxxVector<i32>), |w| Constructor::construct(
         (w),
         (
             (&mut (CxxInitializerList::new((&mut ([1, 2, 3, 4, 5,]) as *const i32), 5)))
@@ -207,10 +203,7 @@ unsafe fn main_0() -> i32 {
                                 ) {
                                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                                 }
-                                MoveConstructible::move_constructor(
-                                    (&raw mut __tmp_10),
-                                    __it.bind_rvalue(),
-                                );
+                                Constructor::construct((&raw mut __tmp_10), (__it.bind_rvalue(),));
                             }
                         }
                     }
@@ -276,10 +269,7 @@ unsafe fn main_0() -> i32 {
                                 ) {
                                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                                 }
-                                MoveConstructible::move_constructor(
-                                    (&raw mut __tmp_17),
-                                    __it.bind_rvalue(),
-                                );
+                                Constructor::construct((&raw mut __tmp_17), (__it.bind_rvalue(),));
                             }
                         }
                     }
@@ -347,10 +337,7 @@ unsafe fn main_0() -> i32 {
                                 ) {
                                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                                 }
-                                MoveConstructible::move_constructor(
-                                    (&raw mut __tmp_23),
-                                    __it.bind_rvalue(),
-                                );
+                                Constructor::construct((&raw mut __tmp_23), (__it.bind_rvalue(),));
                             }
                         }
                     }
@@ -372,7 +359,7 @@ unsafe fn main_0() -> i32 {
             ))
         )
     };
-    object!(p, (CxxVector<P>), |p| Constructor::constructor(
+    object!(p, (CxxVector<P>), |p| Constructor::construct(
         (p),
         ((&mut (CxxInitializerList::new(
             (&mut ([P { x: 0 }, P { x: 1 }, P { x: 2 },]) as *const P),
@@ -416,10 +403,7 @@ unsafe fn main_0() -> i32 {
                                 ) {
                                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                                 }
-                                MoveConstructible::move_constructor(
-                                    (&raw mut __tmp_31),
-                                    __it.bind_rvalue(),
-                                );
+                                Constructor::construct((&raw mut __tmp_31), (__it.bind_rvalue(),));
                             }
                         }
                     }
@@ -452,6 +436,20 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for 
             LvalueRef::bind(&raw const (*a)),
             LvalueRef::bind(b),
         ));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for P {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for P {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

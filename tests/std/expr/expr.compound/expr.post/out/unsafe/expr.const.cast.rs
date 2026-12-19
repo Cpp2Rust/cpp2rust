@@ -10,6 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p4_reference_const_cast_Pair {
     pub x: i32,
@@ -29,7 +30,7 @@ pub unsafe fn test_1() {
     let cpair: *const p4_reference_const_cast_Pair = &pair;
     (*(&raw const (*cpair)).cast_mut()).x = 2;
     assert!(((pair.x) == (2)));
-    object!(vec_, (CxxVector<i32>), |vec_| Constructor::constructor(
+    object!(vec_, (CxxVector<i32>), |vec_| Constructor::construct(
         (vec_),
         (
             (&mut (CxxInitializerList::new((&mut ([1,]) as *const i32), 1)))

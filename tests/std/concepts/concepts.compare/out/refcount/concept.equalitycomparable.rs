@@ -11,6 +11,7 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p1_3_not_equal_Meters {
@@ -71,6 +72,7 @@ pub fn test_1() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p1_2_reversed_operands_Meters {
@@ -138,6 +140,7 @@ pub fn test_2() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p1_different_types_Meters {
@@ -153,7 +156,7 @@ impl p1_different_types_Meters {
 }
 pub fn test_3() {
     object!(lengths, (CxxVector<p1_different_types_Meters>), |lengths| {
-        Constructor::constructor(
+        Constructor::construct(
             (lengths.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 ((Rc::new(RefCell::new(Box::<[_]>::from([
@@ -198,10 +201,7 @@ pub fn test_3() {
                     ) {
                         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                     }
-                    MoveConstructible::move_constructor(
-                        (found.clone()),
-                        __it.as_pointer().bind_rvalue(),
-                    );
+                    Constructor::construct((found.clone()), (__it.as_pointer().bind_rvalue(),));
                 }
             }
         }
@@ -263,9 +263,9 @@ pub fn test_3() {
                                         __it.as_pointer().bind_lvalue(),
                                     );
                                 }
-                                MoveConstructible::move_constructor(
+                                Constructor::construct(
                                     (__tmp_9.as_pointer()),
-                                    __it.as_pointer().bind_rvalue(),
+                                    (__it.as_pointer().bind_rvalue(),),
                                 );
                             }
                         }
@@ -284,6 +284,7 @@ pub fn test_3() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p1_not_equal_only_Code {
@@ -344,6 +345,20 @@ impl Cpp17EqualityComparable<i32, LvalueRef<Self>, LvalueRef<Const<i32>>>
         __return.write(
             ({ Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
         );
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for p1_different_types_Meters {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write((*args.upgrade().deref()));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for p1_different_types_Meters {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write((*args.upgrade().deref()));
     }
 }
 pub fn __cpp2rust_init_globals() {

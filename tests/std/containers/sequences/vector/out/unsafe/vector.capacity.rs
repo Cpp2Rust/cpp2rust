@@ -10,8 +10,8 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct Foo {
     pub v: i32,
     pub w: i32,
@@ -27,7 +27,7 @@ impl Default for Foo {
     }
 }
 pub unsafe fn test_0() {
-    object!(v, (CxxVector<Foo>), |v| Constructor::constructor(
+    object!(v, (CxxVector<Foo>), |v| Constructor::construct(
         (v),
         ((1_usize),)
     ));
@@ -47,13 +47,14 @@ pub unsafe fn test_0() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p18_copy_insertable_only_Fixed {
     pub v: i32,
 }
 pub unsafe fn test_1() {
     object!(v, (CxxVector<p18_copy_insertable_only_Fixed>), |v| {
-        Constructor::constructor(
+        Constructor::construct(
             (v),
             ((&mut (CxxInitializerList::new(
                 (&mut ([p18_copy_insertable_only_Fixed { v: 1 }])
@@ -110,5 +111,32 @@ unsafe fn main_0() -> i32 {
     test_0();
     test_1();
     return 0;
+}
+impl Constructor<(RvalueRef<Self>,)> for Foo {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for p18_copy_insertable_only_Fixed {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<()> for Foo {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for p18_copy_insertable_only_Fixed {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

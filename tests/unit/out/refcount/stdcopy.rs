@@ -8,8 +8,8 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, i32)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct Degrees {
     #[offset(0)]
@@ -22,6 +22,7 @@ impl Degrees {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Counter {
@@ -30,8 +31,8 @@ pub struct Counter {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct Tally {
     #[offset(0)]
@@ -106,22 +107,17 @@ fn main_0() -> i32 {
                     PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
                 }
-                MoveConstructible::move_constructor(
-                    (__v.as_pointer()),
-                    __out.as_pointer().bind_rvalue(),
-                );
+                Constructor::construct((__v.as_pointer()), (__out.as_pointer().bind_rvalue(),));
             };
         }
     };
-    object!(widened, (CxxVector<i64>), |widened| {
-        Constructor::constructor(
-            (widened.clone()),
-            (
-                (3_usize),
-                ((Rc::new(RefCell::new(0_i64))).as_pointer()).bind_lvalue_const(),
-            ),
+    object!(widened, (CxxVector<i64>), |widened| Constructor::construct(
+        (widened.clone()),
+        (
+            (3_usize),
+            ((Rc::new(RefCell::new(0_i64))).as_pointer()).bind_lvalue_const()
         )
-    });
+    ));
     {
         temporary!(__tmp_3: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_4: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -153,10 +149,7 @@ fn main_0() -> i32 {
                     PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
                 }
-                MoveConstructible::move_constructor(
-                    (__v.as_pointer()),
-                    __out.as_pointer().bind_rvalue(),
-                );
+                Constructor::construct((__v.as_pointer()), (__out.as_pointer().bind_rvalue(),));
             };
         }
     };
@@ -167,7 +160,7 @@ fn main_0() -> i32 {
     );
     object!(constructed, (CxxVector<Degrees>), |constructed| {
         temporary!(__tmp_6: Value<Degrees > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Constructor::constructor(
+        Constructor::construct(
             (constructed.clone()),
             (
                 (3_usize),
@@ -207,10 +200,7 @@ fn main_0() -> i32 {
                     PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
                 }
-                MoveConstructible::move_constructor(
-                    (__v.as_pointer()),
-                    __out.as_pointer().bind_rvalue(),
-                );
+                Constructor::construct((__v.as_pointer()), (__out.as_pointer().bind_rvalue(),));
             };
         }
     };
@@ -224,7 +214,7 @@ fn main_0() -> i32 {
     );
     let wide: Value<Box<[i64]>> = Rc::new(RefCell::new(Box::<[_]>::from([7_i64, 8_i64])));
     object!(floating, (CxxVector<f64>), |floating| {
-        Constructor::constructor(
+        Constructor::construct(
             (floating.clone()),
             (
                 (2_usize),
@@ -263,10 +253,7 @@ fn main_0() -> i32 {
                     PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
                 }
-                MoveConstructible::move_constructor(
-                    (__v.as_pointer()),
-                    __out.as_pointer().bind_rvalue(),
-                );
+                Constructor::construct((__v.as_pointer()), (__out.as_pointer().bind_rvalue(),));
             };
         }
     };
@@ -278,7 +265,7 @@ fn main_0() -> i32 {
         Counter { hits: 2 },
     ])));
     object!(tallies, (CxxVector<Tally>), |tallies| {
-        Constructor::constructor((tallies.clone()), ((2_usize),))
+        Constructor::construct((tallies.clone()), ((2_usize),))
     });
     {
         temporary!(__tmp_13: Value<Ptr< Counter > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -311,10 +298,7 @@ fn main_0() -> i32 {
                     PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
                 }
-                MoveConstructible::move_constructor(
-                    (__v.as_pointer()),
-                    __out.as_pointer().bind_rvalue(),
-                );
+                Constructor::construct((__v.as_pointer()), (__out.as_pointer().bind_rvalue(),));
             };
         }
     };
@@ -359,10 +343,7 @@ fn main_0() -> i32 {
                     PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
                 }
-                MoveConstructible::move_constructor(
-                    (__v.as_pointer()),
-                    __out.as_pointer().bind_rvalue(),
-                );
+                Constructor::construct((__v.as_pointer()), (__out.as_pointer().bind_rvalue(),));
             };
         }
     };
@@ -422,6 +403,26 @@ impl AssignableFrom<LvalueRef<Const<Counter>>> for Tally {
             })
             .as_pointer(),
         )
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for Degrees {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write((*args.upgrade().deref()));
+    }
+}
+impl Constructor<()> for Tally {
+    fn construct(__return: Ptr<Self>, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Degrees {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write((*args.upgrade().deref()));
     }
 }
 pub fn __cpp2rust_init_globals() {}

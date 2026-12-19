@@ -10,6 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p6_1_zero_initialized_pointer_to_member_HasTwoInts {
     pub first: i32,
@@ -18,6 +19,7 @@ pub struct p6_1_zero_initialized_pointer_to_member_HasTwoInts {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p6_1_zero_initialized_pointer_to_member_HoldsSelector {
     pub selector: DataMemberPointer,
@@ -117,6 +119,7 @@ static mut counter_11: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| un
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p6_2_zero_initialized_class_Inner {
     pub number: i32,
@@ -126,6 +129,7 @@ pub struct p6_2_zero_initialized_class_Inner {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p6_2_zero_initialized_class_Outer {
     pub letter: libc::c_char,
@@ -183,6 +187,7 @@ pub unsafe fn test_15() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub union p6_3_zero_initialized_union_Number {
     pub integer: i32,
@@ -199,6 +204,7 @@ pub unsafe fn test_17() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p6_4_zero_initialized_array_Pair {
     pub first: i32,
@@ -290,20 +296,10 @@ pub unsafe fn test_21() {
 }
 pub static mut constructed_22: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    TypeTraits,
-    CppRecord,
-    Destructible,
-    TriviallyDestructible,
-    Memberwise,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
-#[constructor(constructor_2, LvalueRef<Const<p7_2_default_initialized_array_S >>)]
 pub struct p7_2_default_initialized_array_S {
     pub value: i32,
 }
@@ -322,34 +318,58 @@ impl p7_2_default_initialized_array_S {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Memberwise, Swappable)]
-#[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
+#[memberwise(move_assign, copy_assign)]
 pub struct p7_2_default_initialized_array_WithArray {
     pub items: [p7_2_default_initialized_array_S; 2],
 }
 impl p7_2_default_initialized_array_WithArray {
-    pub unsafe fn constructor_1(this: *mut Self) {
+    pub unsafe fn constructor_2(
+        this: *mut Self,
+        _a0: LvalueRef<Const<p7_2_default_initialized_array_WithArray>>,
+    ) {
+        let _a0 = (_a0.as_ptr() as *const p7_2_default_initialized_array_WithArray);
         for __tmp_0 in 0..2 {
-            p7_2_default_initialized_array_S::constructor_1(
+            p7_2_default_initialized_array_S::constructor_2(
                 &raw mut (*&raw mut (*this).items)[__tmp_0],
+                LvalueRef::bind(&(*_a0).items[(__tmp_0)]),
+            );
+        }
+    }
+    pub unsafe fn constructor_3(
+        this: *mut Self,
+        _a0: RvalueRef<p7_2_default_initialized_array_WithArray>,
+    ) {
+        let _a0 = (_a0.as_ptr() as *mut p7_2_default_initialized_array_WithArray);
+        for __tmp_1 in 0..2 {
+            p7_2_default_initialized_array_S::constructor_2(
+                &raw mut (*&raw mut (*this).items)[__tmp_1],
+                LvalueRef::bind(&(*_a0).items[(__tmp_1)]),
+            );
+        }
+    }
+    pub unsafe fn constructor_1(this: *mut Self) {
+        for __tmp_2 in 0..2 {
+            p7_2_default_initialized_array_S::constructor_1(
+                &raw mut (*&raw mut (*this).items)[__tmp_2],
             );
         }
     }
 }
 pub unsafe fn test_23() {
     let mut items: [p7_2_default_initialized_array_S; 3] = ZeroInitialization::zero_init();
-    for __tmp_1 in 0..3 {
-        p7_2_default_initialized_array_S::constructor_1(&raw mut (*&raw mut items)[__tmp_1]);
+    for __tmp_3 in 0..3 {
+        p7_2_default_initialized_array_S::constructor_1(&raw mut (*&raw mut items)[__tmp_3]);
     }
     assert!(((items[(0) as usize].value) == (7)));
     assert!(((items[(2) as usize].value) == (7)));
     let mut grid: [[p7_2_default_initialized_array_S; 3]; 2] = ZeroInitialization::zero_init();
-    for __tmp_2 in 0..2 {
-        for __tmp_3 in 0..3 {
+    for __tmp_4 in 0..2 {
+        for __tmp_5 in 0..3 {
             p7_2_default_initialized_array_S::constructor_1(
-                &raw mut (*&raw mut (*&raw mut grid)[__tmp_2])[__tmp_3],
+                &raw mut (*&raw mut (*&raw mut grid)[__tmp_4])[__tmp_5],
             );
         }
     }
@@ -389,8 +409,8 @@ pub unsafe fn test_23() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct p9_1_2_zero_then_default_initialized_WithDefaultMember {
     pub zeroed: i32,
     pub five: i32,
@@ -413,8 +433,8 @@ impl Default for p9_1_2_zero_then_default_initialized_WithDefaultMember {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     pub untouched: i32,
 }
@@ -431,8 +451,8 @@ impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
     pub number: i32,
     pub member: p9_1_2_zero_then_default_initialized_LeavesMemberAlone,

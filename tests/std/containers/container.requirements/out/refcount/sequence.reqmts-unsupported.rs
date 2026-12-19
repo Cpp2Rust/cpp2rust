@@ -17,7 +17,7 @@ pub fn test_0() {
     object!(
         pairs,
         (CxxVector<(Value<Option<Value<i32>>>, Value<i32>)>),
-        |pairs| DefaultConstructible::default_constructor((pairs.clone()))
+        |pairs| Constructor::construct((pairs.clone()), ())
     );
     {
         temporary!(__tmp_1: Value<RandomAccessIterator<(Value<Option<Value<i32>>>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -29,14 +29,14 @@ pub fn test_0() {
                 (pairs.as_pointer()).bind_lvalue(),
                 (temporary!(
                     __tmp_0,
-                    CopyConstructible::copy_constructor(
+                    Constructor::construct(
                         (__tmp_0.as_pointer()),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_1,
                             (__tmp_1.as_pointer())
                                 .write(CxxVector::end((pairs.as_pointer()).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -70,7 +70,7 @@ pub fn test_1() {
     object!(
         pairs,
         (CxxVector<(Value<Option<Value<i32>>>, Value<i32>)>),
-        |pairs| DefaultConstructible::default_constructor((pairs.clone()))
+        |pairs| Constructor::construct((pairs.clone()), ())
     );
     CxxVector::push_back_rvalue(
         (pairs.as_pointer()).bind_lvalue(),

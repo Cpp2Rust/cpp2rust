@@ -10,18 +10,18 @@ use std::rc::Rc;
 pub unsafe fn second_row_0() -> *mut i32 {
     object!(rows, (CxxVector<CxxVector<i32>>), |rows| {
         temporary!(__tmp_0: [ CxxVector<i32> ; 2] = ZeroInitialization::zero_init());
-        Constructor::constructor(
+        Constructor::construct(
             (rows),
             ((&mut (CxxInitializerList::new(
                 (temporary!(__tmp_0, {
-                    Constructor::constructor(
+                    Constructor::construct(
                         (&raw mut (*&raw mut __tmp_0)[0]),
                         (
                             (&mut (CxxInitializerList::new((&mut ([1, 2, 3]) as *const i32), 3)))
                                 .bind_parameter_object(),
                         ),
                     );
-                    Constructor::constructor(
+                    Constructor::construct(
                         (&raw mut (*&raw mut __tmp_0)[1]),
                         (
                             (&mut (CxxInitializerList::new((&mut ([4, 5, 6]) as *const i32), 3)))

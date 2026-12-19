@@ -10,6 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Inner {
     pub x: i32,
@@ -18,14 +19,16 @@ pub struct Inner {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
-#[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[memberwise(move_assign)]
 pub struct Outer {
     pub inner: Option<Box<Inner>>,
 }
 impl Outer {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Outer>) {
+        let _a0 = (_a0.as_ptr() as *mut Outer);
+        (&raw mut (*this).inner).write(((*_a0).inner).take());
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).inner).write(None);
     }

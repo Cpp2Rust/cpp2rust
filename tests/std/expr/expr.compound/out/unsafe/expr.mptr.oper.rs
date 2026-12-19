@@ -10,6 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p3_arrow_star_HasTwoInts {
     pub first: i32,
@@ -39,6 +40,7 @@ pub unsafe fn test_0() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p4_object_expression_sequenced_first_HasValue {
     pub value: i32,
@@ -78,6 +80,7 @@ pub unsafe fn test_7() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p6_data_member_of_lvalue_is_lvalue_HasTwoInts {
     pub first: i32,
@@ -109,16 +112,9 @@ pub unsafe fn test_8() {
 pub static mut copyCount_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moveCount_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    TypeTraits,
-    CppRecord,
-    TriviallyDefaultConstructible,
-    Destructible,
-    TriviallyDestructible,
-    Constructors,
-)]
-#[constructor(constructor_2, LvalueRef<Const<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves >>)]
-#[constructor(constructor_3, RvalueRef<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves >)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, TriviallyDefaultConstructible, Destructible, TriviallyDestructible)]
 pub struct p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {}
 impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
     pub unsafe fn constructor_2(
@@ -137,19 +133,34 @@ impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
     }
 }
 #[repr(C)]
-#[derive(
-    TypeTraits,
-    CppRecord,
-    TriviallyDefaultConstructible,
-    Destructible,
-    TriviallyDestructible,
-    Memberwise,
-)]
-#[memberwise(copy_constructor, move_constructor)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, TriviallyDefaultConstructible, Destructible, TriviallyDestructible)]
 pub struct p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
     pub member: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves,
 }
-impl p6_data_member_of_rvalue_is_xvalue_HoldsCounted {}
+impl p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
+    pub unsafe fn constructor_2(
+        this: *mut Self,
+        _a0: LvalueRef<Const<p6_data_member_of_rvalue_is_xvalue_HoldsCounted>>,
+    ) {
+        let _a0 = (_a0.as_ptr() as *const p6_data_member_of_rvalue_is_xvalue_HoldsCounted);
+        p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::constructor_2(
+            &raw mut (*this).member,
+            LvalueRef::bind(&(*_a0).member),
+        );
+    }
+    pub unsafe fn constructor_3(
+        this: *mut Self,
+        _a0: RvalueRef<p6_data_member_of_rvalue_is_xvalue_HoldsCounted>,
+    ) {
+        let _a0 = (_a0.as_ptr() as *mut p6_data_member_of_rvalue_is_xvalue_HoldsCounted);
+        p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::constructor_3(
+            &raw mut (*this).member,
+            RvalueRef::bind(&mut (*_a0).member),
+        );
+    }
+}
 pub unsafe fn test_11() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(::std::mem::offset_of!(
         p6_data_member_of_rvalue_is_xvalue_HoldsCounted,

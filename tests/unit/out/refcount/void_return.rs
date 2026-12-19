@@ -18,17 +18,17 @@ pub fn f1_0(
         {
             let __first = (temporary!(
                 __tmp_0,
-                CopyConstructible::copy_constructor(
+                Constructor::construct(
                     (__tmp_0.as_pointer()),
-                    ((first).clone()).bind_lvalue_const()
+                    (((first).clone()).bind_lvalue_const(),)
                 )
             ))
             .bind_parameter_object();
             let __last = (temporary!(
                 __tmp_1,
-                CopyConstructible::copy_constructor(
+                Constructor::construct(
                     (__tmp_1.as_pointer()),
-                    ((last).clone()).bind_lvalue_const()
+                    (((last).clone()).bind_lvalue_const(),)
                 )
             ))
             .bind_parameter_object();
@@ -90,7 +90,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 3, 0, 2, 8, 7,])))).decay()),

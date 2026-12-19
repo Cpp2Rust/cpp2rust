@@ -10,6 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Chunk {
     pub data: i32,
@@ -17,6 +18,7 @@ pub struct Chunk {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Writer {
     pub output: *mut CxxVector<Chunk>,
@@ -25,18 +27,28 @@ pub struct Writer {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct JPEGData {
     pub com_data: CxxVector<CxxVector<u8>>,
     pub app_data: CxxVector<CxxVector<u8>>,
 }
 impl JPEGData {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<JPEGData>) {
+        let _a0 = (_a0.as_ptr() as *mut JPEGData);
+        Constructor::construct(
+            (&raw mut (*this).com_data),
+            ((&mut (*_a0).com_data).bind_rvalue(),),
+        );
+        Constructor::construct(
+            (&raw mut (*this).app_data),
+            ((&mut (*_a0).app_data).bind_rvalue(),),
+        );
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor((&raw mut (*this).com_data));
-        DefaultConstructible::default_constructor((&raw mut (*this).app_data));
+        Constructor::construct((&raw mut (*this).com_data), ());
+        Constructor::construct((&raw mut (*this).app_data), ());
     }
 }
 pub unsafe fn push_param_0(mut dest: *mut CxxVector<CxxVector<u8>>) {
@@ -44,11 +56,7 @@ pub unsafe fn push_param_0(mut dest: *mut CxxVector<CxxVector<u8>>) {
         temporary!(__tmp_0: CxxVector<u8> = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (dest).bind_lvalue(),
-            (temporary!(
-                __tmp_0,
-                DefaultConstructible::default_constructor((&raw mut __tmp_0))
-            ))
-            .bind_rvalue(),
+            (temporary!(__tmp_0, Constructor::construct((&raw mut __tmp_0), ()))).bind_rvalue(),
         )
     };
 }
@@ -67,7 +75,7 @@ pub unsafe fn push_local_from_field_1(mut jpg: *mut JPEGData, mut cond: bool) {
         CxxVector::push_back_rvalue(
             (dest).bind_lvalue(),
             (temporary!(__tmp_1, {
-                Constructor::constructor((&raw mut __tmp_1), ());
+                Constructor::construct((&raw mut __tmp_1), ());
                 let mut __pos =
                     CxxVector::<u8, CxxAllocator<u8>>::end((&raw mut __tmp_1).bind_lvalue());
                 CxxVector::<u8, CxxAllocator<u8>>::insert_iterators(
@@ -106,7 +114,7 @@ pub unsafe fn emplace_local_from_field_4(mut jpg: *mut JPEGData, mut cond: bool)
             let mut __init: CxxVector<u8> = {
                 let mut __v: CxxVector<u8> = ZeroInitialization::zero_init();
                 {
-                    Constructor::constructor((&raw mut __v), ());
+                    Constructor::construct((&raw mut __v), ());
                     let mut __pos =
                         CxxVector::<u8, CxxAllocator<u8>>::end((&raw mut __v).bind_lvalue());
                     CxxVector::<u8, CxxAllocator<u8>>::insert_iterators(
@@ -148,10 +156,8 @@ pub unsafe fn self_ref_push_6(mut comps: *mut CxxVector<Chunk>) {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
-#[constructor(constructor_2, i32)]
-#[constructor(constructor_3, i32, i32)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct Pair {
     pub first: i32,
     pub second: i32,
@@ -342,17 +348,21 @@ pub unsafe fn emplace_ref_self_read_13(values: LvalueRef<CxxVector<i64>>) -> Lva
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct Bytes {
     pub v: CxxVector<CxxVector<u8>>,
     pub b: [u8; 3],
 }
 impl Bytes {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Bytes>) {
+        let _a0 = (_a0.as_ptr() as *mut Bytes);
+        Constructor::construct((&raw mut (*this).v), ((&mut (*_a0).v).bind_rvalue(),));
+        (&raw mut (*this).b).write(std::array::from_fn::<_, 3, _>(|__i: usize| (*_a0).b[(__i)]));
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor((&raw mut (*this).v));
+        Constructor::construct((&raw mut (*this).v), ());
         (&raw mut (*this).b).write([0_u8; 3]);
     }
 }
@@ -366,7 +376,7 @@ pub unsafe fn emplace_from_element_14(mut v: *mut CxxVector<CxxVector<u8>>) {
             let mut __init: CxxVector<u8> = {
                 let mut __v: CxxVector<u8> = ZeroInitialization::zero_init();
                 {
-                    Constructor::constructor((&raw mut __v), ());
+                    Constructor::construct((&raw mut __v), ());
                     let mut __pos =
                         CxxVector::<u8, CxxAllocator<u8>>::end((&raw mut __v).bind_lvalue());
                     CxxVector::<u8, CxxAllocator<u8>>::insert_iterators(
@@ -390,6 +400,7 @@ pub unsafe fn emplace_from_element_14(mut v: *mut CxxVector<CxxVector<u8>>) {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Plain {
     pub a: i32,
@@ -415,8 +426,8 @@ pub static mut all_counted_16: std::cell::LazyCell<*mut CxxVector<Counted>> =
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, i32)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct Counted {
     pub seen: usize,
 }
@@ -454,7 +465,7 @@ pub unsafe fn emplace_from_sibling_18(mut s: *mut Bytes) {
             let mut __init: CxxVector<u8> = {
                 let mut __v: CxxVector<u8> = ZeroInitialization::zero_init();
                 {
-                    Constructor::constructor((&raw mut __v), ());
+                    Constructor::construct((&raw mut __v), ());
                     let mut __pos =
                         CxxVector::<u8, CxxAllocator<u8>>::end((&raw mut __v).bind_lvalue());
                     CxxVector::<u8, CxxAllocator<u8>>::insert_iterators(
@@ -511,7 +522,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(vecs, (CxxVector<CxxVector<u8>>), |vecs| {
-        DefaultConstructible::default_constructor((vecs))
+        Constructor::construct((vecs), ())
     });
     push_param_0((&mut vecs as *mut CxxVector<CxxVector<u8>>));
     assert!(((CxxVector::size((&mut vecs).bind_lvalue_const())) == (1_usize)));
@@ -551,9 +562,10 @@ unsafe fn main_0() -> i32 {
             == (3))
     );
     assert!((CxxVector::empty((&mut jpg.app_data).bind_lvalue_const())));
-    object!(chunks, (CxxVector<Chunk>), |chunks| {
-        DefaultConstructible::default_constructor((chunks))
-    });
+    object!(chunks, (CxxVector<Chunk>), |chunks| Constructor::construct(
+        (chunks),
+        ()
+    ));
     shrink_through_ptr_2((&mut chunks as *mut CxxVector<Chunk>));
     assert!((CxxVector::empty((&mut chunks).bind_lvalue_const())));
     let mut w: Writer = <Writer>::default();
@@ -593,9 +605,10 @@ unsafe fn main_0() -> i32 {
     self_ref_push_6((&mut chunks as *mut CxxVector<Chunk>));
     assert!(((CxxVector::size((&mut chunks).bind_lvalue_const())) == (3_usize)));
     assert!((((*CxxVector::element((&mut chunks).bind_lvalue(), (2_usize))).data) == (42)));
-    object!(pairs, (CxxVector<Pair>), |pairs| {
-        DefaultConstructible::default_constructor((pairs))
-    });
+    object!(pairs, (CxxVector<Pair>), |pairs| Constructor::construct(
+        (pairs),
+        ()
+    ));
     emplace_ctor_args_7((&mut pairs as *mut CxxVector<Pair>));
     assert!(((CxxVector::size((&mut pairs).bind_lvalue_const())) == (3_usize)));
     assert!(
@@ -630,16 +643,18 @@ unsafe fn main_0() -> i32 {
             .second)
                 == (-1_i32)))
     );
-    object!(values, (CxxVector<i64>), |values| {
-        DefaultConstructible::default_constructor((values))
-    });
+    object!(values, (CxxVector<i64>), |values| Constructor::construct(
+        (values),
+        ()
+    ));
     emplace_scalar_9((&mut values as *mut CxxVector<i64>), 7);
     assert!(((CxxVector::size((&mut values).bind_lvalue_const())) == (2_usize)));
     assert!(((*CxxVector::element((&mut values).bind_lvalue(), (0_usize))) == (0_i64)));
     assert!(((*CxxVector::element((&mut values).bind_lvalue(), (1_usize))) == (7_i64)));
-    object!(ints, (CxxVector<i32>), |ints| {
-        DefaultConstructible::default_constructor((ints))
-    });
+    object!(ints, (CxxVector<i32>), |ints| Constructor::construct(
+        (ints),
+        ()
+    ));
     {
         let mut __init: i32 = 0;
         let __elem = CxxVector::emplace_back(
@@ -673,7 +688,7 @@ unsafe fn main_0() -> i32 {
     (*(ints_queue).push_mut(2)) += 3;
     assert!((((ints_queue)[0]) == (5)));
     object!(more_pairs, (CxxVector<Pair>), |more_pairs| {
-        DefaultConstructible::default_constructor((more_pairs))
+        Constructor::construct((more_pairs), ())
     });
     emplace_ref_through_ptr_10((&mut more_pairs as *mut CxxVector<Pair>));
     assert!(
@@ -685,7 +700,7 @@ unsafe fn main_0() -> i32 {
             && (((*CxxVector::element((&mut more_pairs).bind_lvalue(), (1_usize))).second) == (1)))
     );
     object!(self_values, (CxxVector<i64>), |self_values| {
-        Constructor::constructor(
+        Constructor::construct(
             (self_values),
             (
                 (&mut (CxxInitializerList::new((&mut ([7_i64]) as *const i64), 1)))
@@ -694,7 +709,7 @@ unsafe fn main_0() -> i32 {
         )
     });
     object!(self_pairs, (CxxVector<Pair>), |self_pairs| {
-        DefaultConstructible::default_constructor((self_pairs))
+        Constructor::construct((self_pairs), ())
     });
     {
         let mut __init: Pair = {
@@ -730,11 +745,11 @@ unsafe fn main_0() -> i32 {
     );
     object!(rows, (CxxVector<CxxVector<u8>>), |rows| {
         temporary!(__tmp_11: [ CxxVector<u8> ; 1] = ZeroInitialization::zero_init());
-        Constructor::constructor(
+        Constructor::construct(
             (rows),
             ((&mut (CxxInitializerList::new(
                 (temporary!(__tmp_11, {
-                    Constructor::constructor(
+                    Constructor::construct(
                         (&raw mut (*&raw mut __tmp_11)[0]),
                         ((&mut (CxxInitializerList::new(
                             (&mut ([1_u8, 2_u8, 3_u8]) as *const u8),
@@ -758,7 +773,7 @@ unsafe fn main_0() -> i32 {
                 == (3)))
     );
     object!(bytes, (Bytes), |bytes| {
-        DefaultConstructible::default_constructor((&raw mut (*bytes).v));
+        Constructor::construct((&raw mut (*bytes).v), ());
         (&raw mut (*bytes).b).write([4_u8, 5_u8, 6_u8]);
     });
     emplace_from_sibling_18((&mut bytes as *mut Bytes));
@@ -770,9 +785,10 @@ unsafe fn main_0() -> i32 {
             )) as i32)
                 == (6)))
     );
-    object!(plains, (CxxVector<Plain>), |plains| {
-        DefaultConstructible::default_constructor((plains))
-    });
+    object!(plains, (CxxVector<Plain>), |plains| Constructor::construct(
+        (plains),
+        ()
+    ));
     emplace_plain_15((&mut plains as *mut CxxVector<Plain>));
     assert!(
         ((((*CxxVector::element((&mut plains).bind_lvalue(), (0_usize))).a) == (1))
@@ -780,7 +796,7 @@ unsafe fn main_0() -> i32 {
                 == (3_f64)))
     );
     object!(counted, (CxxVector<Counted>), |counted| {
-        DefaultConstructible::default_constructor((counted))
+        Constructor::construct((counted), ())
     });
     (*std::cell::LazyCell::force_mut(&mut *&raw mut all_counted_16)) =
         (&mut counted as *mut CxxVector<Counted>);
@@ -792,7 +808,7 @@ unsafe fn main_0() -> i32 {
                 == (1_usize)))
     );
     object!(pointers, (CxxVector<*mut Chunk>), |pointers| {
-        DefaultConstructible::default_constructor((pointers))
+        Constructor::construct((pointers), ())
     });
     push_addresses_19(
         (&mut pointers as *mut CxxVector<*mut Chunk>),
@@ -808,6 +824,41 @@ unsafe fn main_0() -> i32 {
                     as *mut Chunk)))
     );
     return 0;
+}
+impl Constructor<(RvalueRef<Self>,)> for Chunk {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for Chunk {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Pair {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Plain {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Counted {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const all_counted_16);

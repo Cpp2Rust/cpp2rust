@@ -6,9 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_3, RvalueRef<MoveOnly >)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct MoveOnly {
     #[offset(0)]
@@ -24,10 +22,7 @@ impl MoveOnly {
         field!(o, v).write(0);
     }
 }
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1)]
-#[constructor(constructor_2, RvalueRef<ConstMove >)]
-#[constructor(constructor_3, RvalueRef<Const<ConstMove >>)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct ConstMove {
     #[offset(0)]
@@ -51,10 +46,9 @@ impl Default for ConstMove {
         { ConstMove { mark: 0 } }
     }
 }
-#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<ThrowingMove >>)]
-#[constructor(constructor_3, RvalueRef<ThrowingMove >)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(12)]
 pub struct ThrowingMove {
     #[offset(0)]
@@ -86,10 +80,8 @@ impl ThrowingMove {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<NoexceptMove >>)]
-#[constructor(constructor_3, RvalueRef<NoexceptMove >)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(12)]
 pub struct NoexceptMove {
     #[offset(0)]
@@ -167,9 +159,10 @@ fn main_0() -> i32 {
         )
     };
     assert!(({ (*e.borrow()).v } == 0));
-    object!(vec_, (CxxVector<MoveOnly>), |vec_| {
-        DefaultConstructible::default_constructor((vec_.clone()))
-    });
+    object!(vec_, (CxxVector<MoveOnly>), |vec_| Constructor::construct(
+        (vec_.clone()),
+        ()
+    ));
     {
         temporary!(__tmp_2: Value<MoveOnly > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
@@ -223,9 +216,10 @@ fn main_0() -> i32 {
     object!(g1, MoveOnly::constructor_3(RvalueRef::bind(g.as_pointer())));
     assert!(({ (*g1.borrow()).v } == 3));
     assert!(({ (*g.borrow()).v } == 0));
-    object!(nv, (CxxVector<NoexceptMove>), |nv| {
-        DefaultConstructible::default_constructor((nv.clone()))
-    });
+    object!(nv, (CxxVector<NoexceptMove>), |nv| Constructor::construct(
+        (nv.clone()),
+        ()
+    ));
     {
         temporary!(__tmp_3: Value<NoexceptMove > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
@@ -247,5 +241,19 @@ fn main_0() -> i32 {
                 == 0))
     );
     return 0;
+}
+impl Constructor<(RvalueRef<Self>,)> for MoveOnly {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        MoveOnly::constructor_3(__return.clone(), RvalueRef::bind((args).clone()));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for NoexceptMove {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        NoexceptMove::constructor_3(__return.clone(), RvalueRef::bind((args).clone()));
+    }
 }
 pub fn __cpp2rust_init_globals() {}

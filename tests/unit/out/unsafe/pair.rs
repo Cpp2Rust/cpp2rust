@@ -24,11 +24,11 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_1: (i32, i32) = ZeroInitialization::zero_init());
         match ((temporary!(__tmp_1 = ((5), (6))) as *mut (i32, i32)),) {
             (__tmp_0,) => {
-                <f64 as ConstructibleFrom<_>>::construct(
+                <f64 as Constructor<_>>::construct(
                     &raw mut (*(p3)).0,
                     ((&raw mut (*__tmp_0).0).bind_rvalue(),),
                 );
-                <i32 as ConstructibleFrom<_>>::construct(
+                <i32 as Constructor<_>>::construct(
                     &raw mut (*(p3)).1,
                     ((&raw mut (*__tmp_0).1).bind_rvalue(),),
                 );
@@ -42,7 +42,7 @@ unsafe fn main_0() -> i32 {
     object!(
         const_ptr_pairs,
         (CxxVector<(*const i32, u64)>),
-        |const_ptr_pairs| Constructor::constructor((const_ptr_pairs), ((1_usize),))
+        |const_ptr_pairs| Constructor::construct((const_ptr_pairs), ((1_usize),))
     );
     {
         temporary!(__tmp_4: (*const i32, u32) = ZeroInitialization::zero_init());
@@ -86,8 +86,8 @@ unsafe fn main_0() -> i32 {
     let mut a: (i32, i32) = ((1), (2));
     let mut pa: *mut i32 = (&mut (a).0 as *mut i32);
     object!(b, ((i32, i32)), |b| {
-        MoveConstructible::move_constructor(&raw mut (*(b)).0, (&raw mut (a).0).bind_rvalue());
-        MoveConstructible::move_constructor(&raw mut (*(b)).1, (&raw mut (a).1).bind_rvalue());
+        Constructor::construct(&raw mut (*(b)).0, ((&raw mut (a).0).bind_rvalue(),));
+        Constructor::construct(&raw mut (*(b)).1, ((&raw mut (a).1).bind_rvalue(),));
     });
     (*pa) = 9;
     assert!((((b).0) == (1)));
