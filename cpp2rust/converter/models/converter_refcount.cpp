@@ -3112,6 +3112,11 @@ ConverterRefCount::ConvertCopyThroughPointer(const std::string &ptr) {
   return std::format("copy_constructed({})", ptr);
 }
 
+std::string
+ConverterRefCount::ConvertCloneThroughPointer(const std::string &ptr) {
+  return std::format("{}.with(Clone::clone)", ptr);
+}
+
 std::string ConverterRefCount::ConvertTake(clang::Expr *arg) {
   auto moved_from =
       IsImplicitReturnMove(arg) ? "" : GetMovedFromValue(arg->getType());
