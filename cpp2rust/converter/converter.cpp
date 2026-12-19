@@ -1470,18 +1470,6 @@ void Converter::EmitDerives(const clang::RecordDecl *decl) {
     }
     StrCat(")]");
   }
-  if (auto *record = clang::dyn_cast<clang::CXXRecordDecl>(decl);
-      record && IsCpp17Allocator(record)) {
-    StrCat("#[derive(Cpp17Allocator)]");
-    for (auto *name : {"value_type", "size_type", "difference_type"}) {
-      if (auto type = GetAllocatorMemberType(record, name); !type.isNull()) {
-        StrCat(std::format("#[{}({})]", name, GetUnboxedTypeAsString(type)));
-      }
-    }
-    for (auto *fact : GetTrueAllocatorFacts(GetSema(), record)) {
-      StrCat(std::format("#[{}]", fact));
-    }
-  }
 }
 
 void Converter::EmitReprC(clang::RecordDecl *decl) {
@@ -1543,7 +1531,6 @@ bool Converter::VisitCXXRecordDecl(clang::CXXRecordDecl *decl) {
 
   if (!decl->isUnion()) {
     DefineImplicitMembers(*sema_, decl);
-    InstantiateAllocatorMembers(*sema_, decl);
   }
   EmitRustStructOrUnion(decl);
   return false;
