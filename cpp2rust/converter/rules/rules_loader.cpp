@@ -484,9 +484,10 @@ class RequirementInstantiator {
 public:
   RequirementInstantiator(
       clang::Sema &sema, std::set<std::vector<const void *>> &instantiated,
-      std::vector<const clang::FunctionDecl *> &instantiations)
+      std::vector<const clang::FunctionDecl *> &instantiations,
+      std::vector<RuleRegistry::RequirementImpl> &impls)
       : sema_(sema), ctx_(sema.Context), instantiated_(instantiated),
-        instantiations_(instantiations) {}
+        instantiations_(instantiations), impls_(impls) {}
 
   void Instantiate(const clang::Expr *expr) {
     if (!llvm::isa<clang::CallExpr, clang::CXXConstructExpr,
@@ -495,16 +496,15 @@ public:
     }
     if (auto *call = llvm::dyn_cast<clang::CallExpr>(expr)) {
       if (auto *callee = call->getDirectCallee()) {
-        if (auto *requirement = RuleRegistry::GetEnclosingRequirement(callee)) {
-          InstantiateNested(requirement, callee);
-          if (auto *concept_ns =
-                  RuleRegistry::GetConcept(ctx_, requirement->getName())) {
-            InstantiateNested(concept_ns, callee);
-          }
-          return;
+        auto *enclosing = RuleRegistry::GetEnclosingRequirement(callee);
+        if (!enclosing) {
+          enclosing = RuleRegistry::GetEnclosingConcept(callee);
         }
-        if (auto *concept_ns = RuleRegistry::GetEnclosingConcept(callee)) {
-          InstantiateNested(concept_ns, callee);
+        if (enclosing) {
+          auto types = RuleRegistry::GetRequirementTypes(callee);
+          types.front() =
+              types.front().getNonReferenceType().getUnqualifiedType();
+          InstantiateTrait(enclosing->getName(), types);
           return;
         }
       }
@@ -534,48 +534,82 @@ private:
     use_ = use;
     for (unsigned i = 0; i < rule->generics.size(); ++i) {
       for (const auto &bound : rule->generics[i]) {
-        auto *requirement =
-            RuleRegistry::GetRequirement(ctx_, bound.trait_name);
-        auto *concept_ns = RuleRegistry::GetConcept(ctx_, bound.trait_name);
-        if (!requirement && !concept_ns) {
+        if (!RuleRegistry::GetRequirement(ctx_, bound.trait_name) &&
+            !RuleRegistry::GetConcept(ctx_, bound.trait_name)) {
           continue;
         }
         std::vector<clang::QualType> types{GenericType(i + 1)};
         for (const auto &arg : bound.types) {
           AppendTypes(arg, types);
         }
-        for (auto *ns : {requirement, concept_ns}) {
-          if (ns) {
-            InstantiateAll(ns, types);
-          }
-        }
+        InstantiateTrait(bound.trait_name, types);
       }
     }
   }
 
-  void InstantiateAll(clang::NamespaceDecl *requirement,
-                      llvm::ArrayRef<clang::QualType> types) {
+  void InstantiateTrait(llvm::StringRef trait,
+                        llvm::ArrayRef<clang::QualType> types) {
+    if (auto *requirement = RuleRegistry::GetRequirement(ctx_, trait)) {
+      AddImpl(InstantiateAll(requirement, types));
+    }
+    if (auto *concept_ns = RuleRegistry::GetConcept(ctx_, trait)) {
+      InstantiateAll(concept_ns, types);
+    }
+  }
+
+  RuleRegistry::RequirementImpl
+  InstantiateAll(clang::NamespaceDecl *requirement,
+                 llvm::ArrayRef<clang::QualType> types) {
+    RuleRegistry::RequirementImpl impl{requirement, nullptr, types.vec(), {}};
+    if (!instantiated_.insert(Key(requirement, types)).second) {
+      return impl;
+    }
+    auto *clauses = RuleRegistry::GetOptionalClauses(requirement);
     for (auto *decl : requirement->decls()) {
       if (auto *tmpl = llvm::dyn_cast<clang::FunctionTemplateDecl>(decl)) {
-        InstantiateFunction(requirement->getName(), tmpl, types,
-                            /*required=*/true);
+        impl.methods.push_back(InstantiateFunction(requirement->getName(), tmpl,
+                                                   types, /*required=*/true));
+      } else if (auto *alias =
+                     llvm::dyn_cast<clang::TypeAliasTemplateDecl>(decl)) {
+        impl.params = alias->getTemplateParameters();
       } else if (auto *optional = llvm::dyn_cast<clang::NamespaceDecl>(decl)) {
         for (auto *nested : optional->decls()) {
-          if (auto *tmpl =
-                  llvm::dyn_cast<clang::FunctionTemplateDecl>(nested)) {
-            InstantiateFunction(requirement->getName(), tmpl, types,
-                                /*required=*/false);
+          auto *tmpl = llvm::dyn_cast<clang::FunctionTemplateDecl>(nested);
+          if (!tmpl) {
+            continue;
+          }
+          auto *function = InstantiateFunction(requirement->getName(), tmpl,
+                                               types, /*required=*/false);
+          if (function && optional != clauses) {
+            impl.methods.push_back(function);
           }
         }
       }
     }
+    if (!impl.methods.empty()) {
+      auto *method = impl.methods.front();
+      impl.params = method->getPrimaryTemplate()->getTemplateParameters();
+      impl.types = RuleRegistry::GetRequirementTypes(method);
+    }
+    return impl;
   }
 
-  void InstantiateNested(clang::NamespaceDecl *requirement,
-                         const clang::FunctionDecl *callee) {
-    auto types = RuleRegistry::GetRequirementTypes(callee);
-    types.front() = types.front().getNonReferenceType().getUnqualifiedType();
-    InstantiateAll(requirement, types);
+  void AddImpl(RuleRegistry::RequirementImpl impl) {
+    auto key = Key(impl.trait, impl.types);
+    if (impl.params && llvm::none_of(impls_, [&](const auto &other) {
+          return Key(other.trait, other.types) == key;
+        })) {
+      impls_.push_back(std::move(impl));
+    }
+  }
+
+  static std::vector<const void *> Key(const clang::NamespaceDecl *requirement,
+                                       llvm::ArrayRef<clang::QualType> types) {
+    std::vector<const void *> key{requirement};
+    for (auto type : types) {
+      key.push_back(type.getCanonicalType().getAsOpaquePtr());
+    }
+    return key;
   }
 
   clang::QualType GenericType(unsigned n) {
@@ -658,17 +692,9 @@ private:
     return type.getCanonicalType();
   }
 
-  void InstantiateFunction(llvm::StringRef trait,
-                           clang::FunctionTemplateDecl *tmpl,
-                           llvm::ArrayRef<clang::QualType> types,
-                           bool required) {
-    std::vector<const void *> key{tmpl};
-    for (auto type : types) {
-      key.push_back(type.getCanonicalType().getAsOpaquePtr());
-    }
-    if (!instantiated_.insert(std::move(key)).second) {
-      return;
-    }
+  const clang::FunctionDecl *
+  InstantiateFunction(llvm::StringRef trait, clang::FunctionTemplateDecl *tmpl,
+                      llvm::ArrayRef<clang::QualType> types, bool required) {
     std::string name = (trait + "::" + tmpl->getName() + "<").str();
     for (size_t i = 0; i < types.size(); ++i) {
       name += (i ? ", " : "") + types[i].getCanonicalType().getAsString();
@@ -691,22 +717,24 @@ private:
                                  name);
       }
       log() << "optional clause skipped: " << name << '\n';
-      return;
+      return nullptr;
     }
     if (llvm::is_contained(instantiations_, specialization)) {
-      return;
+      return specialization;
     }
     sema_.InstantiateFunctionDefinition(loc, specialization,
                                         /*Recursive=*/true,
                                         /*DefinitionRequired=*/true);
     log() << "requirement instantiated: " << name << '\n';
     instantiations_.push_back(specialization);
+    return specialization;
   }
 
   clang::Sema &sema_;
   clang::ASTContext &ctx_;
   std::set<std::vector<const void *>> &instantiated_;
   std::vector<const clang::FunctionDecl *> &instantiations_;
+  std::vector<RuleRegistry::RequirementImpl> &impls_;
   RuleUse use_;
 };
 
@@ -919,7 +947,8 @@ void PragmaHandler::HandlePragma(clang::Preprocessor &PP,
   auto instantiated = instantiations_.size();
   if (is_cxx && !loaded_rules_.empty()) {
     RuleRegistry::Load(sema, model_);
-    RequirementInstantiator instantiator(sema, instantiated_, instantiations_);
+    RequirementInstantiator instantiator(sema, instantiated_, instantiations_,
+                                         impls_);
     size_t traversed = 0;
     for (size_t i = 0;; ++i) {
       for (; traversed < instantiations_.size(); ++traversed) {

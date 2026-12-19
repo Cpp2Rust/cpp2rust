@@ -60,7 +60,7 @@ private:
   Model model_;
   bool first_;
   const std::string &rules_dir_;
-  std::vector<const clang::FunctionDecl *> requirements_;
+  std::vector<RuleRegistry::RequirementImpl> requirements_;
 };
 
 class FrontendActionFactory : public clang::tooling::FrontendActionFactory {

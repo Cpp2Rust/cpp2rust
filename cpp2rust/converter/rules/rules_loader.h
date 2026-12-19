@@ -19,6 +19,7 @@
 #include <vector>
 
 #include "converter/factory.h"
+#include "converter/rules/registry.h"
 
 namespace cpp2rust::RulesLoader {
 
@@ -49,9 +50,9 @@ llvm::json::Object ReadIndex(const std::filesystem::path &path);
 class PragmaHandler : public clang::PragmaHandler {
 public:
   PragmaHandler(clang::CompilerInstance &CI, Model model,
-                std::vector<const clang::FunctionDecl *> &instantiations)
+                std::vector<RuleRegistry::RequirementImpl> &impls)
       : clang::PragmaHandler(kPragmaName), CI_(CI), model_(model),
-        instantiations_(instantiations) {}
+        impls_(impls) {}
 
   void HandlePragma(clang::Preprocessor &PP, clang::PragmaIntroducer introducer,
                     clang::Token &tok) override;
@@ -63,7 +64,8 @@ private:
   std::unordered_set<std::string> loaded_rules_;
   std::unordered_set<std::string> loaded_requirements_;
   std::set<std::vector<const void *>> instantiated_;
-  std::vector<const clang::FunctionDecl *> &instantiations_;
+  std::vector<const clang::FunctionDecl *> instantiations_;
+  std::vector<RuleRegistry::RequirementImpl> &impls_;
 };
 
 } // namespace cpp2rust::RulesLoader

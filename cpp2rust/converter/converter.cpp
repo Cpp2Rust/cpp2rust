@@ -550,22 +550,24 @@ void Converter::EmitRequirementImpls() {
   if (!requirements_) {
     return;
   }
-  for (const auto *method : *requirements_) {
-    if (!RuleRegistry::GetEnclosingRequirement(method) ||
-        RuleRegistry::IsOptionalClause(method)) {
-      continue;
-    }
-    auto *self =
-        RuleRegistry::GetRequirementTypes(method).front()->getAsTagDecl();
+  for (const auto &impl : *requirements_) {
+    auto *self = impl.types.front()->getAsTagDecl();
     if (!self || !IsUserDefinedDecl(self)) {
       continue;
     }
-    StrCat(GetRequirementImplHeader(method));
-    ScopedValue push_fn(curr_function_,
-                        const_cast<clang::FunctionDecl *>(method));
+    auto self_name = GetUnboxedTypeAsString(impl.types.front());
+    clang::FunctionDecl *first_method =
+        impl.methods.empty()
+            ? nullptr
+            : const_cast<clang::FunctionDecl *>(impl.methods.front());
+    ScopedValue push_fn(curr_function_, first_method);
+    StrCat(std::format("impl {} for {}", GetRequirementTraitPath(impl),
+                       self_name));
     PushBrace impl_brace(*this);
-    EmitRequirementAliases(method);
-    EmitRequirementMethod(method);
+    EmitRequirementAliases(impl);
+    for (const auto *method : impl.methods) {
+      EmitRequirementMethod(method);
+    }
   }
 }
 
@@ -579,9 +581,9 @@ std::string Converter::GetRequirementArgAsString(clang::QualType type) {
 }
 
 std::vector<std::string>
-Converter::GetRequirementTraitArgs(const clang::FunctionDecl *method) {
-  auto types = RuleRegistry::GetRequirementTypes(method);
-  auto *params = method->getPrimaryTemplate()->getTemplateParameters();
+Converter::GetRequirementTraitArgs(const RuleRegistry::RequirementImpl &impl) {
+  const auto &types = impl.types;
+  auto *params = impl.params;
   size_t pack = types.size();
   for (unsigned i = 0; i < params->size(); ++i) {
     if (params->getParam(i)->isParameterPack()) {
@@ -603,37 +605,28 @@ Converter::GetRequirementTraitArgs(const clang::FunctionDecl *method) {
 }
 
 std::string
-Converter::GetRequirementTraitPath(const clang::FunctionDecl *method,
-                                   std::vector<std::string> args) {
-  auto trait = RuleRegistry::GetEnclosingRequirement(method)->getName().str();
-  if (!args.empty()) {
+Converter::GetRequirementTraitPath(const RuleRegistry::RequirementImpl &impl) {
+  auto trait = impl.trait->getName().str();
+  if (auto args = GetRequirementTraitArgs(impl); !args.empty()) {
     trait += "<" + llvm::join(args, ", ") + ">";
   }
   return trait;
 }
 
-std::string
-Converter::GetRequirementImplHeader(const clang::FunctionDecl *method) {
-  auto self =
-      GetUnboxedTypeAsString(RuleRegistry::GetRequirementTypes(method).front());
-  ScopedValue push_fn(curr_function_,
-                      const_cast<clang::FunctionDecl *>(method));
-  return std::format(
-      "impl {} for {}",
-      GetRequirementTraitPath(method, GetRequirementTraitArgs(method)), self);
-}
-
-void Converter::EmitRequirementAliases(const clang::FunctionDecl *method) {
-  auto types = RuleRegistry::GetRequirementTypes(method);
-  for (auto *decl : RuleRegistry::GetEnclosingRequirement(method)->decls()) {
+void Converter::EmitRequirementAliases(
+    const RuleRegistry::RequirementImpl &impl) {
+  const auto &types = impl.types;
+  for (auto *decl : impl.trait->decls()) {
     auto *alias = llvm::dyn_cast<clang::TypeAliasTemplateDecl>(decl);
     if (!alias) {
       continue;
     }
     auto loc = alias->getLocation();
     clang::TemplateArgumentListInfo args(loc, loc);
-    auto count =
-        std::min<size_t>(alias->getTemplateParameters()->size(), types.size());
+    auto *params = alias->getTemplateParameters();
+    auto count = params->hasParameterPack()
+                     ? types.size()
+                     : std::min<size_t>(params->size(), types.size());
     for (auto type : llvm::ArrayRef(types).take_front(count)) {
       args.addArgument(
           clang::TemplateArgumentLoc(clang::TemplateArgument(type),
@@ -647,11 +640,13 @@ void Converter::EmitRequirementAliases(const clang::FunctionDecl *method) {
                                alias->getName() + " is not met");
     }
     StrCat(std::format("type {} = {};", alias->getName().str(),
-                       GetRequirementArgAsString(type.getCanonicalType())));
+                       GetRequirementArgAsString(type)));
   }
 }
 
 void Converter::EmitRequirementMethod(const clang::FunctionDecl *method) {
+  ScopedValue push_fn(curr_function_,
+                      const_cast<clang::FunctionDecl *>(method));
   auto *body = clang::cast<clang::CompoundStmt>(method->getBody());
   assert(body->size() == 1 && "a requirement is one statement");
   auto *stmt = body->body_front();
@@ -718,8 +713,6 @@ void Converter::EmitRequirementMethod(const clang::FunctionDecl *method) {
                          GetReferredObjectPointer(name, param->getType())));
     }
   }
-  ScopedValue push_fn(curr_function_,
-                      const_cast<clang::FunctionDecl *>(method));
   PushExprKind push(*this, ExprKind::Void);
   ConvertFullExpression([&] {
     if (storage) {
@@ -729,6 +722,7 @@ void Converter::EmitRequirementMethod(const clang::FunctionDecl *method) {
     HoistMaterializedTempBindings hoist_temps(*this);
     if (result->isVoidType()) {
       Convert(expr);
+      StrCat(token::kSemiColon);
       return;
     }
     if (result->isReferenceType()) {
