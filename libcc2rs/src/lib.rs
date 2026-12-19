@@ -152,16 +152,16 @@ pub use format::*;
 
 pub use libcc2rs_macros::{
     ByteRepr, Constructors, ConstructorsUnsafe, CopyAssignable, CopyAssignableUnsafe,
-    CopyConstructible, CopyConstructibleUnsafe, Copyable, CopyableUnsafe, Cpp17Allocator,
-    Cpp17AllocatorUnsafe, CppRecord, CppRecordUnsafe, DefaultConstructible,
-    DefaultConstructibleUnsafe, DefaultInitializable, DefaultInitializableUnsafe, Destructible,
-    DestructibleUnsafe, FnPtrArg, Memberwise, MemberwiseUnsafe, Movable, MovableUnsafe,
-    MoveAssignable, MoveAssignableUnsafe, MoveConstructible, MoveConstructibleUnsafe, Record,
-    Swappable, SwappableUnsafe, Trivial, TrivialUnsafe, TriviallyCopyable, TriviallyCopyableUnsafe,
-    TriviallyDefaultConstructible, TriviallyDefaultConstructibleUnsafe, TriviallyDestructible,
-    TriviallyDestructibleUnsafe, TypeTraits, VaArg, ZeroInitialization, ZeroInitializationUnsafe,
-    assign, assign_unsafe, goto, goto_block, lambda, lambda_unsafe, operators, operators_unsafe,
-    switch, temporary, temporary_unsafe,
+    CopyConstructible, CopyConstructibleUnsafe, Copyable, CopyableUnsafe, CppRecord,
+    CppRecordUnsafe, DefaultConstructible, DefaultConstructibleUnsafe, DefaultInitializable,
+    DefaultInitializableUnsafe, Destructible, DestructibleUnsafe, FnPtrArg, Memberwise,
+    MemberwiseUnsafe, Movable, MovableUnsafe, MoveAssignable, MoveAssignableUnsafe,
+    MoveConstructible, MoveConstructibleUnsafe, Record, Swappable, SwappableUnsafe, Trivial,
+    TrivialUnsafe, TriviallyCopyable, TriviallyCopyableUnsafe, TriviallyDefaultConstructible,
+    TriviallyDefaultConstructibleUnsafe, TriviallyDestructible, TriviallyDestructibleUnsafe,
+    TypeTraits, VaArg, ZeroInitialization, ZeroInitializationUnsafe, assign, assign_unsafe, goto,
+    goto_block, lambda, lambda_unsafe, operators, operators_unsafe, switch, temporary,
+    temporary_unsafe,
 };
 
 // The unsafe model's names, without the Unsafe suffix that tells them apart
