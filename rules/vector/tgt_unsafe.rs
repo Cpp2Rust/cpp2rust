@@ -3,7 +3,10 @@
 
 use libcc2rs::unsafe_model::*;
 
-unsafe fn t5<T1, T2: ZeroInitialization>() -> CxxVector<T1, T2> {
+unsafe fn t5<
+    T1: Cpp17Erasable<T2>,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize> + ZeroInitialization,
+>() -> CxxVector<T1, T2> {
     ZeroInitialization::zero_init()
 }
 

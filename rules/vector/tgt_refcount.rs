@@ -5,7 +5,10 @@ use libcc2rs::*;
 use std::cell::RefCell;
 use std::rc::Rc;
 
-fn t5<T1: ByteRepr, T2: ZeroInitialization>() -> CxxVector<T1, T2> {
+fn t5<
+    T1: Cpp17Erasable<T2> + ByteRepr,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize> + ZeroInitialization,
+>() -> CxxVector<T1, T2> {
     CxxVector::zero_init()
 }
 
