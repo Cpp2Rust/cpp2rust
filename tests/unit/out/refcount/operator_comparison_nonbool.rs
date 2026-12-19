@@ -428,7 +428,7 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
     fn less(__return: Ptr<i32>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
-        __return.write(({ operator_lt_2({ (*a.upgrade().deref()) }, { (*b.upgrade().deref()) }) }));
+        __return.write(({ operator_lt_2(a.read(), b.read()) }));
     }
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Mixed {
@@ -446,7 +446,7 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
     fn less(__return: Ptr<MyBool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
-        __return.write(({ operator_lt_7({ (*a.upgrade().deref()) }, { (*b.upgrade().deref()) }) }));
+        __return.write(({ operator_lt_7(a.read(), b.read()) }));
     }
 }
 impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for RefInt {

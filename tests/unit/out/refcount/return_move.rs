@@ -79,7 +79,7 @@ pub fn ret_struct_param_10(mut p: pair_t) -> pair_t {
 }
 pub fn ret_struct_ref_11(p: LvalueRef<pair_t>) -> pair_t {
     let p = p.as_pointer();
-    return (*p.upgrade().deref()).clone();
+    return p.read();
 }
 pub fn ret_vec_12(__return: Ptr<CxxVector<i32>>, v: ParameterObject<CxxVector<i32>>) {
     let v = v.as_pointer();

@@ -498,7 +498,7 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for p10_input_iterators_Input {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()).clone());
+        __return.write(args.read());
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for p10_non_trivial_input_iterators_Input {
@@ -515,7 +515,7 @@ impl Constructor<(RvalueRef<Self>,)> for p10_input_iterators_Input {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()).clone());
+        __return.write(args.read());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for p10_non_trivial_input_iterators_Input {

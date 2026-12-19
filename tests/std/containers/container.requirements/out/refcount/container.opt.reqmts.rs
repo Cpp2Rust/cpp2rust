@@ -505,28 +505,28 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for p4_less_than_comparable_elements
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()));
+        __return.write(args.read());
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for p4_user_three_way_elements_Version {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()));
+        __return.write(args.read());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for p4_less_than_comparable_elements_Key {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()));
+        __return.write(args.read());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for p4_user_three_way_elements_Version {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()));
+        __return.write(args.read());
     }
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>

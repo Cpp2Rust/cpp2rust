@@ -1386,7 +1386,7 @@ impl AssignableFrom<LvalueRef<Self>> for table28_equal_operator_Ticket {
         let rhs = rhs.as_pointer();
         LvalueRef::bind(
             ({
-                lhs.write({ (*rhs.upgrade().deref()) });
+                lhs.write(rhs.read());
                 lhs
             })
             .clone(),
@@ -1456,9 +1456,7 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
     fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
-        __return.write(
-            ({ Self::operator_lt(LvalueRef::bind((a).clone()), { (*b.upgrade().deref()) }) }),
-        );
+        __return.write(({ Self::operator_lt(LvalueRef::bind((a).clone()), b.read()) }));
     }
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -1556,70 +1554,70 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for table28_equal_operator_Ticket {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()));
+        __return.write(args.read());
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for table28_result_convertible_to_bool_Ticket {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()));
+        __return.write(args.read());
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for table28_result_convertible_to_bool_Badge {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()));
+        __return.write(args.read());
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for table29_member_operator_Version {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()));
+        __return.write(args.read());
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for table29_result_convertible_to_bool_Priority {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()));
+        __return.write(args.read());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for table28_equal_operator_Ticket {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()));
+        __return.write(args.read());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for table28_result_convertible_to_bool_Ticket {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()));
+        __return.write(args.read());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for table28_result_convertible_to_bool_Badge {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()));
+        __return.write(args.read());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for table29_member_operator_Version {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()));
+        __return.write(args.read());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for table29_result_convertible_to_bool_Priority {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()));
+        __return.write(args.read());
     }
 }
 pub fn __cpp2rust_init_globals() {

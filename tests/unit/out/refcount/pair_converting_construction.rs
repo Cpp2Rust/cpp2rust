@@ -614,14 +614,14 @@ impl Constructor<(LvalueRef<Const<Celsius>>,)> for Holder {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Celsius>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        Holder::constructor_1(__return.clone(), { (*args.upgrade().deref()) });
+        Holder::constructor_1(__return.clone(), args.read());
     }
 }
 impl Constructor<(RvalueRef<Celsius>,)> for Holder {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Celsius>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        Holder::constructor_1(__return.clone(), { (*args.upgrade().deref()) });
+        Holder::constructor_1(__return.clone(), args.read());
     }
 }
 impl Constructor<(LvalueRef<Const<i32>>,)> for Fallback {

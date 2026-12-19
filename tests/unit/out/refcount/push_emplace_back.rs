@@ -697,6 +697,24 @@ fn main_0() -> i32 {
         (CxxVector::element((chunks.as_pointer()).bind_lvalue(), (2_usize)).with(|__s| __s.data)
             == 42)
     );
+    object!(reserved, (CxxVector<Chunk>), |reserved| {
+        Constructor::construct((reserved.clone()), ())
+    });
+    CxxVector::reserve((reserved.as_pointer()).bind_lvalue(), (2_usize));
+    CxxVector::push_back(
+        (reserved.as_pointer()).bind_lvalue(),
+        (CxxVector::element((chunks.as_pointer()).bind_lvalue(), (1_usize))).bind_lvalue_const(),
+    );
+    ({ self_ref_push_6((reserved.as_pointer())) });
+    assert!((CxxVector::size((reserved.as_pointer()).bind_lvalue_const()) == 2_usize));
+    assert!(
+        ((CxxVector::element((reserved.as_pointer()).bind_lvalue(), (0_usize))
+            .with(|__s| __s.data)
+            == 99)
+            && (CxxVector::element((reserved.as_pointer()).bind_lvalue(), (1_usize))
+                .with(|__s| __s.data)
+                == 99))
+    );
     object!(pairs, (CxxVector<Pair>), |pairs| Constructor::construct(
         (pairs.clone()),
         ()
@@ -975,35 +993,35 @@ impl Constructor<(RvalueRef<Self>,)> for Chunk {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()));
+        __return.write(args.read());
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Chunk {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()));
+        __return.write(args.read());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Pair {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()));
+        __return.write(args.read());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Plain {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()).clone());
+        __return.write(args.read());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Counted {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()));
+        __return.write(args.read());
     }
 }
 pub fn __cpp2rust_init_globals() {

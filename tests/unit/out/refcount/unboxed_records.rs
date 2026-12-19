@@ -76,7 +76,7 @@ pub fn first_2(mut p: Ptr<i32>) -> i32 {
 }
 pub fn consume_3(cookie: LvalueRef<Const<Cookie>>) -> i32 {
     let cookie = cookie.as_pointer();
-    let mut c: Cookie = (*cookie.upgrade().deref()).clone();
+    let mut c: Cookie = cookie.read();
     let mut sum: i32 = 0;
     {
         let mut i: i32 = 0;

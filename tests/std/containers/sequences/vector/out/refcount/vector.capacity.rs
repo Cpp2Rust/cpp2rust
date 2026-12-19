@@ -131,14 +131,14 @@ impl Constructor<(RvalueRef<Self>,)> for Foo {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()));
+        __return.write(args.read());
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for p18_copy_insertable_only_Fixed {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()));
+        __return.write(args.read());
     }
 }
 impl Constructor<()> for Foo {
@@ -151,7 +151,7 @@ impl Constructor<(RvalueRef<Self>,)> for p18_copy_insertable_only_Fixed {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()));
+        __return.write(args.read());
     }
 }
 pub fn __cpp2rust_init_globals() {}

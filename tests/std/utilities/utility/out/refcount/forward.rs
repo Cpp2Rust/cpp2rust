@@ -111,7 +111,7 @@ impl Constructor<(RvalueRef<Self>,)> for p9_move_trivially_copyable_Point {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()));
+        __return.write(args.read());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for p10_move_constructor_A {

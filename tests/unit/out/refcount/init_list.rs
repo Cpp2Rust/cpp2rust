@@ -34,7 +34,7 @@ impl Holder {
     pub fn operator_assign_1(this: LvalueRef<Self>, o: RvalueRef<Pair>) -> LvalueRef<Holder> {
         let this = this.as_pointer();
         let o = o.as_pointer();
-        field!(this, p).write({ (*o.upgrade().deref()) });
+        field!(this, p).write(o.read());
         return LvalueRef::bind((this).clone());
     }
     pub fn constructor_1(this: Ptr<Self>) {

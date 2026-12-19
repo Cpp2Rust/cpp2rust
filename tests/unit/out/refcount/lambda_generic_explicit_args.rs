@@ -60,19 +60,19 @@ fn main_0() -> i32 {
             let acc: Ptr<i32> = acc.as_pointer();
         },
         || {
-            let __rhs = ({ sum_0({ (*v.upgrade().deref()) }, { (*v.upgrade().deref()) }) });
+            let __rhs = ({ sum_0(v.read(), v.read()) });
             {
                 acc.with_mut(|__v| *__v = *__v + __rhs)
             };
         },
         || {
-            let __rhs = ({ sum_0({ (*v.upgrade().deref()) }, { (*v.upgrade().deref()) }) });
+            let __rhs = ({ sum_0(v.read(), v.read()) });
             {
                 acc.with_mut(|__v| *__v = *__v + __rhs)
             };
         },
         || {
-            let __rhs = ({ sum_0({ (*v.upgrade().deref()) }, { (*v.upgrade().deref()) }) });
+            let __rhs = ({ sum_0(v.read(), v.read()) });
             {
                 acc.with_mut(|__v| *__v = *__v + __rhs)
             };

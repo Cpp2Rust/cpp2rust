@@ -605,6 +605,20 @@ unsafe fn main_0() -> i32 {
     self_ref_push_6((&mut chunks as *mut CxxVector<Chunk>));
     assert!(((CxxVector::size((&mut chunks).bind_lvalue_const())) == (3_usize)));
     assert!((((*CxxVector::element((&mut chunks).bind_lvalue(), (2_usize))).data) == (42)));
+    object!(reserved, (CxxVector<Chunk>), |reserved| {
+        Constructor::construct((reserved), ())
+    });
+    CxxVector::reserve((&mut reserved).bind_lvalue(), (2_usize));
+    CxxVector::push_back(
+        (&mut reserved).bind_lvalue(),
+        (&mut *CxxVector::element((&mut chunks).bind_lvalue(), (1_usize))).bind_lvalue_const(),
+    );
+    self_ref_push_6((&mut reserved as *mut CxxVector<Chunk>));
+    assert!(((CxxVector::size((&mut reserved).bind_lvalue_const())) == (2_usize)));
+    assert!(
+        ((((*CxxVector::element((&mut reserved).bind_lvalue(), (0_usize))).data) == (99))
+            && (((*CxxVector::element((&mut reserved).bind_lvalue(), (1_usize))).data) == (99)))
+    );
     object!(pairs, (CxxVector<Pair>), |pairs| Constructor::construct(
         (pairs),
         ()
