@@ -22,10 +22,6 @@ struct Member<decltype(void(static_cast<Self &(*)()>(nullptr)().construct(
 template <class Self, class C, class... Args>
 using Type = typename Member<void, Self, C, Args...>::type;
 
-template <class Self, class C, class... Args> void check() {
-  return (void)Type<Self, C, Args...>();
-}
-
 namespace optional_clauses {
 // impl<A: Cpp17AllocatorConstruct<C, Args>> ConstructWith<A, C, Args>
 //     for TrueType
@@ -49,8 +45,6 @@ struct Member<decltype(void(static_cast<Self &(*)()>(nullptr)().destroy(
 template <class Self, class C>
 using Type = typename Member<void, Self, C>::type;
 
-template <class Self, class C> void check() { return (void)Type<Self, C>(); }
-
 namespace optional_clauses {
 // impl<A: Cpp17AllocatorDestroy<C>> DestroyWith<A, C> for TrueType
 template <class Self, class C>
@@ -65,13 +59,29 @@ auto destroy_with(Self &a, C *p) ->
 
 namespace cpp2rust_concepts {
 
+// [allocator.traits.members]/6
+namespace HasConstruct {
+template <class Self, class C, class... Args> void check() {
+  return (void)cpp2rust_requirements::HasConstruct::Type<Self, C, Args...>();
+}
+} // namespace HasConstruct
+
+// [allocator.traits.members]/7
+namespace HasDestroy {
+template <class Self, class C> void check() {
+  return (void)cpp2rust_requirements::HasDestroy::Type<Self, C>();
+}
+} // namespace HasDestroy
+
 // [allocator.traits]
 namespace AllocatorTraits {
 template <class Self>
 void check(Self &a,
            typename cpp2rust_requirements::Cpp17Allocator::SizeType<Self> n) {
-  return cpp2rust_requirements::Cpp17Allocator::deallocate<Self>(
-      a, cpp2rust_requirements::Cpp17Allocator::allocate<Self>(a, n), n);
+  return (void)cpp2rust_requirements::Cpp17Allocator::DifferenceType<Self>(),
+         (void)cpp2rust_requirements::Cpp17Allocator::IsAlwaysEqual<Self>(),
+         cpp2rust_requirements::Cpp17Allocator::deallocate<Self>(
+             a, cpp2rust_requirements::Cpp17Allocator::allocate<Self>(a, n), n);
 }
 } // namespace AllocatorTraits
 

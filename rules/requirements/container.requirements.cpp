@@ -12,7 +12,7 @@ namespace cpp2rust_concepts {
 // [container.alloc.reqmts]/2.5
 namespace Cpp17EmplaceConstructible {
 template <class Self, class A, class... Args> void check() {
-  return cpp2rust_requirements::HasConstruct::check<A, Self, Args...>();
+  return HasConstruct::check<A, Self, Args...>();
 }
 } // namespace Cpp17EmplaceConstructible
 
@@ -49,7 +49,7 @@ template <class Self, class A> void check() {
 // [container.alloc.reqmts]/2.6
 namespace Cpp17Erasable {
 template <class Self, class A> void check() {
-  return cpp2rust_requirements::HasDestroy::check<A, Self>();
+  return HasDestroy::check<A, Self>();
 }
 } // namespace Cpp17Erasable
 

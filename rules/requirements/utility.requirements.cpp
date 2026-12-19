@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include <memory>
 #include <type_traits>
 
 #include "type.traits.cpp"
@@ -59,65 +60,27 @@ void boolean_testable(L a, R b) {
 namespace Cpp17Allocator {
 template <class Self> using ValueType = typename Self::value_type;
 
-template <class Self, class = void> struct DifferenceTypeOf {
-  using type = decltype(static_cast<ValueType<Self> *>(nullptr) -
-                        static_cast<ValueType<Self> *>(nullptr));
-};
 template <class Self>
-struct DifferenceTypeOf<
-    Self,
-    decltype(void(static_cast<typename Self::difference_type *>(nullptr)))> {
-  using type = typename Self::difference_type;
-};
-template <class Self>
-using DifferenceType = typename DifferenceTypeOf<Self>::type;
+using DifferenceType = typename std::allocator_traits<Self>::difference_type;
 
-template <class Self, class = void> struct SizeTypeOf {
-  using type = typename std::make_unsigned<DifferenceType<Self>>::type;
-};
 template <class Self>
-struct SizeTypeOf<Self, decltype(void(static_cast<typename Self::size_type *>(
-                            nullptr)))> {
-  using type = typename Self::size_type;
-};
-template <class Self> using SizeType = typename SizeTypeOf<Self>::type;
+using SizeType = typename std::allocator_traits<Self>::size_type;
 
-template <class Self, class = void>
-struct CopyAssignmentOf : std::false_type {};
 template <class Self>
-struct CopyAssignmentOf<
-    Self, decltype(void(Self::propagate_on_container_copy_assignment::value))>
-    : std::integral_constant<
-          bool, Self::propagate_on_container_copy_assignment::value> {};
-template <class Self>
-using PropagateOnContainerCopyAssignment =
-    typename CopyAssignmentOf<Self>::type;
+using PropagateOnContainerCopyAssignment = typename std::allocator_traits<
+    Self>::propagate_on_container_copy_assignment::type;
 
-template <class Self, class = void>
-struct MoveAssignmentOf : std::false_type {};
 template <class Self>
-struct MoveAssignmentOf<
-    Self, decltype(void(Self::propagate_on_container_move_assignment::value))>
-    : std::integral_constant<
-          bool, Self::propagate_on_container_move_assignment::value> {};
-template <class Self>
-using PropagateOnContainerMoveAssignment =
-    typename MoveAssignmentOf<Self>::type;
+using PropagateOnContainerMoveAssignment = typename std::allocator_traits<
+    Self>::propagate_on_container_move_assignment::type;
 
-template <class Self, class = void> struct SwapOf : std::false_type {};
 template <class Self>
-struct SwapOf<Self, decltype(void(Self::propagate_on_container_swap::value))>
-    : std::integral_constant<bool, Self::propagate_on_container_swap::value> {};
-template <class Self>
-using PropagateOnContainerSwap = typename SwapOf<Self>::type;
+using PropagateOnContainerSwap =
+    typename std::allocator_traits<Self>::propagate_on_container_swap::type;
 
-template <class Self, class = void>
-struct AlwaysEqualOf
-    : std::integral_constant<bool, std::is_empty<Self>::value> {};
 template <class Self>
-struct AlwaysEqualOf<Self, decltype(void(Self::is_always_equal::value))>
-    : std::integral_constant<bool, Self::is_always_equal::value> {};
-template <class Self> using IsAlwaysEqual = typename AlwaysEqualOf<Self>::type;
+using IsAlwaysEqual =
+    typename std::allocator_traits<Self>::is_always_equal::type;
 
 template <class Self>
 auto allocate(Self &a, SizeType<Self> n) -> ValueType<Self> * {
@@ -144,9 +107,9 @@ auto max_size(const Self &a)
 }
 
 template <class Self>
-auto select_on_container_copy_construction(const Self &a)
-    -> decltype(static_cast<Self>(a.select_on_container_copy_construction())) {
-  return a.select_on_container_copy_construction();
+auto select_on_container_copy_construction(const Self &a) -> decltype(void(
+    static_cast<Self>(a.select_on_container_copy_construction()))) {
+  Self selected(a.select_on_container_copy_construction());
 }
 } // namespace optional_members
 } // namespace Cpp17Allocator

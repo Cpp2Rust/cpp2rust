@@ -55,6 +55,10 @@ public:
         ctx_.getSourceManager().isInSystemHeader(DefinitionLocation(decl))) {
       return true;
     }
+    if (auto *function = llvm::dyn_cast_or_null<clang::FunctionDecl>(decl);
+        function && function->isDeleted()) {
+      return true;
+    }
     return RecursiveASTVisitor::TraverseDecl(decl);
   }
 
