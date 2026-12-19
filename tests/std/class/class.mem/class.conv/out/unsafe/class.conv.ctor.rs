@@ -65,11 +65,11 @@ pub unsafe fn test_1() {
         copied,
         ((p1_implicit_conversion_by_constructor_Meters, i64)),
         |copied| {
-            <p1_implicit_conversion_by_constructor_Meters as ConstructibleFrom<_>>::construct(
+            <p1_implicit_conversion_by_constructor_Meters as Constructor<_>>::constructor(
                 &raw mut (*(copied)).0,
                 ((&raw const (source).0).bind_lvalue_const(),),
             );
-            <i64 as ConstructibleFrom<_>>::construct(
+            <i64 as Constructor<_>>::constructor(
                 &raw mut (*(copied)).1,
                 ((&raw const (source).1).bind_lvalue_const(),),
             );
@@ -83,8 +83,11 @@ pub unsafe fn test_1() {
             temporary!(__tmp_1: (i32, i32) = ZeroInitialization::zero_init());
             match ((temporary!(__tmp_1 = ((6), (7))) as *mut (i32, i32)),) {
                 (__tmp_0,) => {
-                    <p1_implicit_conversion_by_constructor_Meters  as ConstructibleFrom<_>>::construct(&raw mut (*(moved)).0, ((&raw mut (( * __tmp_0 ) ).0).bind_rvalue(),));
-                    <i64 as ConstructibleFrom<_>>::construct(
+                    <p1_implicit_conversion_by_constructor_Meters as Constructor<_>>::constructor(
+                        &raw mut (*(moved)).0,
+                        ((&raw mut (*__tmp_0).0).bind_rvalue(),),
+                    );
+                    <i64 as Constructor<_>>::constructor(
                         &raw mut (*(moved)).1,
                         ((&raw mut (*__tmp_0).1).bind_rvalue(),),
                     );
@@ -119,11 +122,11 @@ pub unsafe fn test_2() {
             temporary!(__tmp_3: (i32, i32) = ZeroInitialization::zero_init());
             match ((temporary!(__tmp_3 = ((5), (6))) as *mut (i32, i32)),) {
                 (__tmp_2,) => {
-                    <p2_explicit_constructor_Celsius as ConstructibleFrom<_>>::construct(
+                    <p2_explicit_constructor_Celsius as Constructor<_>>::constructor(
                         &raw mut (*(converted)).0,
                         ((&raw mut (*__tmp_2).0).bind_rvalue(),),
                     );
-                    <i32 as ConstructibleFrom<_>>::construct(
+                    <i32 as Constructor<_>>::constructor(
                         &raw mut (*(converted)).1,
                         ((&raw mut (*__tmp_2).1).bind_rvalue(),),
                     );
@@ -200,22 +203,22 @@ unsafe fn main_0() -> i32 {
     test_3();
     return 0;
 }
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for p1_implicit_conversion_by_constructor_Meters {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<i32>>,)) {
+impl Constructor<(LvalueRef<Const<i32>>,)> for p1_implicit_conversion_by_constructor_Meters {
+    unsafe fn constructor(__return: *mut Self, __args: (LvalueRef<Const<i32>>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *const i32);
         p1_implicit_conversion_by_constructor_Meters::constructor_1(__return, (*args));
     }
 }
-impl ConstructibleFrom<(RvalueRef<i32>,)> for p1_implicit_conversion_by_constructor_Meters {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<i32>,)) {
+impl Constructor<(RvalueRef<i32>,)> for p1_implicit_conversion_by_constructor_Meters {
+    unsafe fn constructor(__return: *mut Self, __args: (RvalueRef<i32>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut i32);
         p1_implicit_conversion_by_constructor_Meters::constructor_1(__return, (*args));
     }
 }
-impl ConstructibleFrom<(RvalueRef<i32>,)> for p2_explicit_constructor_Celsius {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<i32>,)) {
+impl Constructor<(RvalueRef<i32>,)> for p2_explicit_constructor_Celsius {
+    unsafe fn constructor(__return: *mut Self, __args: (RvalueRef<i32>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut i32);
         p2_explicit_constructor_Celsius::constructor_1(__return, (*args));

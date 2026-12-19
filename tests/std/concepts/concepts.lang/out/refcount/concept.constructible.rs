@@ -53,11 +53,11 @@ pub fn test_0() {
         converted,
         ((Value<p1_constructible_from_Meters>, Value<i32>)),
         |converted| {
-            <p1_constructible_from_Meters as ConstructibleFrom<_>>::construct(
+            <p1_constructible_from_Meters as Constructor<_>>::constructor(
                 (converted.clone()).with(|__p| __p.0.as_pointer()),
                 ((*source.borrow()).0.as_pointer().bind_lvalue(),),
             );
-            <i32 as ConstructibleFrom<_>>::construct(
+            <i32 as Constructor<_>>::constructor(
                 (converted.clone()).with(|__p| __p.1.as_pointer()),
                 ((*source.borrow()).1.as_pointer().bind_lvalue(),),
             );
@@ -120,8 +120,8 @@ fn main_0() -> i32 {
     ({ test_1() });
     return 0;
 }
-impl ConstructibleFrom<(LvalueRef<i32>,)> for p1_constructible_from_Meters {
-    fn construct(__return: Ptr<Self>, __args: (LvalueRef<i32>,)) {
+impl Constructor<(LvalueRef<i32>,)> for p1_constructible_from_Meters {
+    fn constructor(__return: Ptr<Self>, __args: (LvalueRef<i32>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         p1_constructible_from_Meters::constructor_1(__return.clone(), (args.read()));

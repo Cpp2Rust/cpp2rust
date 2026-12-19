@@ -118,11 +118,11 @@ pub unsafe fn test_2() {
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
     object!(converted, ((i64, Option<Box<i32>>)), |converted| {
-        <i64 as ConstructibleFrom<_>>::construct(
+        <i64 as Constructor<_>>::constructor(
             &raw mut (*(converted)).0,
             ((&raw mut (source).0).bind_rvalue(),),
         );
-        <Option<Box<i32>> as ConstructibleFrom<_>>::construct(
+        <Option<Box<i32>> as Constructor<_>>::constructor(
             &raw mut (*(converted)).1,
             ((&raw mut (source).1).bind_rvalue(),),
         );

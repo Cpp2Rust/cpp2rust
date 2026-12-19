@@ -189,11 +189,11 @@ pub fn size_t_in_rules_3() {
         ),)
         {
             (__tmp_10,) => {
-                <u64 as ConstructibleFrom<_>>::construct(
+                <u64 as Constructor<_>>::constructor(
                     (p2.clone()).with(|__p| __p.0.as_pointer()),
                     ((*__tmp_10.upgrade().deref()).0.as_pointer().bind_rvalue(),),
                 );
-                <u64 as ConstructibleFrom<_>>::construct(
+                <u64 as Constructor<_>>::constructor(
                     (p2.clone()).with(|__p| __p.1.as_pointer()),
                     ((*__tmp_10.upgrade().deref()).1.as_pointer().bind_rvalue(),),
                 );
@@ -205,11 +205,11 @@ pub fn size_t_in_rules_3() {
         Rc::new(RefCell::new((6))),
     )));
     object!(p3, ((Value<u64>, Value<u64>)), |p3| {
-        <u64 as ConstructibleFrom<_>>::construct(
+        <u64 as Constructor<_>>::constructor(
             (p3.clone()).with(|__p| __p.0.as_pointer()),
             ((*pi.borrow()).0.as_pointer().bind_lvalue_const(),),
         );
-        <u64 as ConstructibleFrom<_>>::construct(
+        <u64 as Constructor<_>>::constructor(
             (p3.clone()).with(|__p| __p.1.as_pointer()),
             ((*pi.borrow()).1.as_pointer().bind_lvalue_const(),),
         );

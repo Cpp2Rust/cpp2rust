@@ -431,45 +431,4 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
-impl ConstructibleFrom<(LvalueRef<i32>,)> for Degrees {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<i32>,)) {
-        let (args,) = __args;
-        let args = (args.as_ptr() as *mut i32);
-        Degrees::constructor_1(__return, (*args));
-    }
-}
-impl ConstructibleFrom<(LvalueRef<Counter>,)> for Observer {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Counter>,)) {
-        let (args,) = __args;
-        let args = (args.as_ptr() as *mut Counter);
-        Observer::constructor_1(__return, LvalueRef::bind(args));
-    }
-}
-impl ConstructibleFrom<(LvalueRef<Const<Counter>>,)> for Observer {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Counter>>,)) {
-        let (args,) = __args;
-        let args = (args.as_ptr() as *const Counter);
-        Observer::constructor_2(__return, LvalueRef::bind(args));
-    }
-}
-impl ConstructibleFrom<(LvalueRef<(i32, i32)>,)> for Entry {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<(i32, i32)>,)) {
-        let (args,) = __args;
-        let args = (args.as_ptr() as *mut (i32, i32));
-        Entry::constructor_1(__return, LvalueRef::bind(args));
-    }
-}
-impl ConstructibleFrom<(LvalueRef<Const<(i32, i32)>>,)> for Entry {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<(i32, i32)>>,)) {
-        let (args,) = __args;
-        let args = (args.as_ptr() as *const (i32, i32));
-        Entry::constructor_2(__return, LvalueRef::bind(args));
-    }
-}
-impl ConversionFunction<i64> for Reading {
-    unsafe fn convert(__return: *mut i64, from: RvalueRef<Self>) {
-        let from = (from.as_ptr() as *mut Self);
-        __return.write(Self::to_i64(LvalueRef::bind(&(*from))));
-    }
-}
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -126,11 +126,11 @@ pub unsafe fn size_t_in_rules_3() {
         temporary!(__tmp_7: (i32, i32) = ZeroInitialization::zero_init());
         match ((temporary!(__tmp_7 = ((3), (4))) as *mut (i32, i32)),) {
             (__tmp_6,) => {
-                <u64 as ConstructibleFrom<_>>::construct(
+                <u64 as Constructor<_>>::constructor(
                     &raw mut (*(p2)).0,
                     ((&raw mut (*__tmp_6).0).bind_rvalue(),),
                 );
-                <u64 as ConstructibleFrom<_>>::construct(
+                <u64 as Constructor<_>>::constructor(
                     &raw mut (*(p2)).1,
                     ((&raw mut (*__tmp_6).1).bind_rvalue(),),
                 );
@@ -139,11 +139,11 @@ pub unsafe fn size_t_in_rules_3() {
     });
     let mut pi: (i32, i32) = ((5), (6));
     object!(p3, ((u64, u64)), |p3| {
-        <u64 as ConstructibleFrom<_>>::construct(
+        <u64 as Constructor<_>>::constructor(
             &raw mut (*(p3)).0,
             ((&raw const (pi).0).bind_lvalue_const(),),
         );
-        <u64 as ConstructibleFrom<_>>::construct(
+        <u64 as Constructor<_>>::constructor(
             &raw mut (*(p3)).1,
             ((&raw const (pi).1).bind_lvalue_const(),),
         );

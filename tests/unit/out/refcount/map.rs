@@ -928,11 +928,11 @@ fn main_0() -> i32 {
                     ),)
                     {
                         (__tmp_73,) => {
-                            <i32 as ConstructibleFrom<_>>::construct(
+                            <i32 as Constructor<_>>::constructor(
                                 (__v.as_pointer()).with(|__p| __p.0.as_pointer()),
                                 ((*__tmp_73.upgrade().deref()).0.as_pointer().bind_rvalue(),),
                             );
-                            <i32 as ConstructibleFrom<_>>::construct(
+                            <i32 as Constructor<_>>::constructor(
                                 (__v.as_pointer()).with(|__p| __p.1.as_pointer()),
                                 ((*__tmp_73.upgrade().deref()).1.as_pointer().bind_rvalue(),),
                             );

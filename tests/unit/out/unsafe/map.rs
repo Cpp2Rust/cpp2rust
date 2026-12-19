@@ -429,11 +429,11 @@ unsafe fn main_0() -> i32 {
             let mut __v: (i32, i32) = ZeroInitialization::zero_init();
             match ((temporary!(__tmp_20 = ((4), (5))) as *mut (i32, i32)),) {
                 (__tmp_19,) => {
-                    <i32 as ConstructibleFrom<_>>::construct(
+                    <i32 as Constructor<_>>::constructor(
                         &raw mut (*(&raw mut __v)).0,
                         ((&raw mut (*__tmp_19).0).bind_rvalue(),),
                     );
-                    <i32 as ConstructibleFrom<_>>::construct(
+                    <i32 as Constructor<_>>::constructor(
                         &raw mut (*(&raw mut __v)).1,
                         ((&raw mut (*__tmp_19).1).bind_rvalue(),),
                     );

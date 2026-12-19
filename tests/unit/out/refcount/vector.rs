@@ -1113,11 +1113,4 @@ fn main_0() -> i32 {
     }
     return 0;
 }
-impl ConstructibleFrom<(LvalueRef<i32>,)> for Wrapped {
-    fn construct(__return: Ptr<Self>, __args: (LvalueRef<i32>,)) {
-        let (args,) = __args;
-        let args = args.as_pointer();
-        Wrapped::constructor_1(__return.clone(), (args.read()));
-    }
-}
 pub fn __cpp2rust_init_globals() {}

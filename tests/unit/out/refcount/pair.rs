@@ -33,11 +33,11 @@ fn main_0() -> i32 {
         ),)
         {
             (__tmp_0,) => {
-                <f64 as ConstructibleFrom<_>>::construct(
+                <f64 as Constructor<_>>::constructor(
                     (p3.clone()).with(|__p| __p.0.as_pointer()),
                     ((*__tmp_0.upgrade().deref()).0.as_pointer().bind_rvalue(),),
                 );
-                <i32 as ConstructibleFrom<_>>::construct(
+                <i32 as Constructor<_>>::constructor(
                     (p3.clone()).with(|__p| __p.1.as_pointer()),
                     ((*__tmp_0.upgrade().deref()).1.as_pointer().bind_rvalue(),),
                 );

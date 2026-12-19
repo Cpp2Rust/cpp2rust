@@ -76,11 +76,11 @@ pub fn test_1() {
             )
         ),
         |copied| {
-            <p1_implicit_conversion_by_constructor_Meters as ConstructibleFrom<_>>::construct(
+            <p1_implicit_conversion_by_constructor_Meters as Constructor<_>>::constructor(
                 (copied.clone()).with(|__p| __p.0.as_pointer()),
                 ((*source.borrow()).0.as_pointer().bind_lvalue_const(),),
             );
-            <i64 as ConstructibleFrom<_>>::construct(
+            <i64 as Constructor<_>>::constructor(
                 (copied.clone()).with(|__p| __p.1.as_pointer()),
                 ((*source.borrow()).1.as_pointer().bind_lvalue_const(),),
             );
@@ -110,8 +110,11 @@ pub fn test_1() {
             ),)
             {
                 (__tmp_0,) => {
-                    <p1_implicit_conversion_by_constructor_Meters  as ConstructibleFrom<_>>::construct((moved.clone()).with(|__p| __p.0.as_pointer()), (((*__tmp_0.upgrade().deref()) ).0.as_pointer().bind_rvalue(),));
-                    <i64 as ConstructibleFrom<_>>::construct(
+                    <p1_implicit_conversion_by_constructor_Meters as Constructor<_>>::constructor(
+                        (moved.clone()).with(|__p| __p.0.as_pointer()),
+                        ((*__tmp_0.upgrade().deref()).0.as_pointer().bind_rvalue(),),
+                    );
+                    <i64 as Constructor<_>>::constructor(
                         (moved.clone()).with(|__p| __p.1.as_pointer()),
                         ((*__tmp_0.upgrade().deref()).1.as_pointer().bind_rvalue(),),
                     );
@@ -158,11 +161,11 @@ pub fn test_2() {
             ),)
             {
                 (__tmp_2,) => {
-                    <p2_explicit_constructor_Celsius as ConstructibleFrom<_>>::construct(
+                    <p2_explicit_constructor_Celsius as Constructor<_>>::constructor(
                         (converted.clone()).with(|__p| __p.0.as_pointer()),
                         ((*__tmp_2.upgrade().deref()).0.as_pointer().bind_rvalue(),),
                     );
-                    <i32 as ConstructibleFrom<_>>::construct(
+                    <i32 as Constructor<_>>::constructor(
                         (converted.clone()).with(|__p| __p.1.as_pointer()),
                         ((*__tmp_2.upgrade().deref()).1.as_pointer().bind_rvalue(),),
                     );
@@ -250,8 +253,8 @@ fn main_0() -> i32 {
     ({ test_3() });
     return 0;
 }
-impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for p1_implicit_conversion_by_constructor_Meters {
-    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<i32>>,)) {
+impl Constructor<(LvalueRef<Const<i32>>,)> for p1_implicit_conversion_by_constructor_Meters {
+    fn constructor(__return: Ptr<Self>, __args: (LvalueRef<Const<i32>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         p1_implicit_conversion_by_constructor_Meters::constructor_1(
@@ -260,8 +263,8 @@ impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for p1_implicit_conversion_by_c
         );
     }
 }
-impl ConstructibleFrom<(RvalueRef<i32>,)> for p1_implicit_conversion_by_constructor_Meters {
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<i32>,)) {
+impl Constructor<(RvalueRef<i32>,)> for p1_implicit_conversion_by_constructor_Meters {
+    fn constructor(__return: Ptr<Self>, __args: (RvalueRef<i32>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         p1_implicit_conversion_by_constructor_Meters::constructor_1(
@@ -270,8 +273,8 @@ impl ConstructibleFrom<(RvalueRef<i32>,)> for p1_implicit_conversion_by_construc
         );
     }
 }
-impl ConstructibleFrom<(RvalueRef<i32>,)> for p2_explicit_constructor_Celsius {
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<i32>,)) {
+impl Constructor<(RvalueRef<i32>,)> for p2_explicit_constructor_Celsius {
+    fn constructor(__return: Ptr<Self>, __args: (RvalueRef<i32>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         p2_explicit_constructor_Celsius::constructor_1(__return.clone(), (args.read()));

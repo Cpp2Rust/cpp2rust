@@ -589,16 +589,4 @@ fn main_0() -> i32 {
     ({ test_6() });
     return 0;
 }
-impl ConversionFunction<i64> for p38_insert_range_by_conversion_function_Ratio {
-    fn convert(__return: Ptr<i64>, from: RvalueRef<Self>) {
-        let from = from.as_pointer();
-        __return.write((({ Self::to_i32(LvalueRef::bind((from).clone())) }) as i64));
-    }
-}
-impl ConversionFunction<i32> for p38_insert_range_best_conversion_function_Level {
-    fn convert(__return: Ptr<i32>, from: RvalueRef<Self>) {
-        let from = from.as_pointer();
-        __return.write((({ Self::to_i16(LvalueRef::bind((from).clone())) }) as i32));
-    }
-}
 pub fn __cpp2rust_init_globals() {}

@@ -342,20 +342,6 @@ unsafe fn main_0() -> i32 {
     test_6();
     return 0;
 }
-impl ConstructibleFrom<(LvalueRef<i32>,)> for Foo {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<i32>,)) {
-        let (args,) = __args;
-        let args = (args.as_ptr() as *mut i32);
-        Foo::constructor_1(__return, (*args));
-    }
-}
-impl ConstructibleFrom<(LvalueRef<(i32, i32)>,)> for Foo {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<(i32, i32)>,)) {
-        let (args,) = __args;
-        let args = (args.as_ptr() as *mut (i32, i32));
-        Foo::constructor_2(__return, LvalueRef::bind(args));
-    }
-}
 impl Indirection<LvalueRef<Const<Self>>> for p10_input_iterators_Input {
     type IndirectionResult = LvalueRef<i32>;
     unsafe fn indirection(a: LvalueRef<Const<Self>>) -> LvalueRef<i32> {

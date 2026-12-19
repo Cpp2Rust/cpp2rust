@@ -24,11 +24,11 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_1: (i32, i32) = ZeroInitialization::zero_init());
         match ((temporary!(__tmp_1 = ((5), (6))) as *mut (i32, i32)),) {
             (__tmp_0,) => {
-                <f64 as ConstructibleFrom<_>>::construct(
+                <f64 as Constructor<_>>::constructor(
                     &raw mut (*(p3)).0,
                     ((&raw mut (*__tmp_0).0).bind_rvalue(),),
                 );
-                <i32 as ConstructibleFrom<_>>::construct(
+                <i32 as Constructor<_>>::constructor(
                     &raw mut (*(p3)).1,
                     ((&raw mut (*__tmp_0).1).bind_rvalue(),),
                 );

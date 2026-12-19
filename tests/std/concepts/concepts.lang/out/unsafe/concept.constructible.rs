@@ -49,11 +49,11 @@ pub unsafe fn test_0() {
         converted,
         ((p1_constructible_from_Meters, i32)),
         |converted| {
-            <p1_constructible_from_Meters as ConstructibleFrom<_>>::construct(
+            <p1_constructible_from_Meters as Constructor<_>>::constructor(
                 &raw mut (*(converted)).0,
                 ((&raw mut (source).0).bind_lvalue(),),
             );
-            <i32 as ConstructibleFrom<_>>::construct(
+            <i32 as Constructor<_>>::constructor(
                 &raw mut (*(converted)).1,
                 ((&raw mut (source).1).bind_lvalue(),),
             );
@@ -115,8 +115,8 @@ unsafe fn main_0() -> i32 {
     test_1();
     return 0;
 }
-impl ConstructibleFrom<(LvalueRef<i32>,)> for p1_constructible_from_Meters {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<i32>,)) {
+impl Constructor<(LvalueRef<i32>,)> for p1_constructible_from_Meters {
+    unsafe fn constructor(__return: *mut Self, __args: (LvalueRef<i32>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut i32);
         p1_constructible_from_Meters::constructor_1(__return, (*args));
