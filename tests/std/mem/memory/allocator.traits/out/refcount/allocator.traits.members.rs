@@ -8,9 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Cpp17Allocator)]
-#[value_type(Counted)]
-#[derive(Constructors)]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct Alloc_Counted_ {
@@ -52,9 +50,7 @@ impl Default for Alloc_Counted_ {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Cpp17Allocator)]
-#[value_type(i32)]
-#[derive(Constructors)]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct Alloc_int_ {
@@ -223,7 +219,7 @@ pub fn test_6() {
 pub fn test_7() {
     let a: Value<Alloc_int_> = Rc::new(RefCell::new(<Alloc_int_>::default()));
     assert!(
-        (<Alloc_int_>::max_size((a.as_pointer()).bind_lvalue_const())
+        (<Alloc_int_ as AllocatorTraits>::max_size((a.as_pointer()).bind_lvalue_const())
             == (((-1_i32 as usize) as u64).wrapping_div((::std::mem::size_of::<i32>() as u64))
                 as <Alloc_int_ as AllocatorTraits>::SizeType))
     );
@@ -232,7 +228,7 @@ pub fn test_8() {
     let a: Value<Alloc_int_> = Rc::new(RefCell::new(<Alloc_int_>::default()));
     (*a.borrow_mut()).id = 3;
     object!(b, (Alloc_int_), |b| {
-        <Alloc_int_>::select_on_container_copy_construction(
+        <Alloc_int_ as AllocatorTraits>::select_on_container_copy_construction(
             (b.clone()),
             (a.as_pointer()).bind_lvalue_const(),
         )
@@ -275,9 +271,7 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Cpp17Allocator)]
-#[value_type(i32)]
-#[derive(Constructors)]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct FullAlloc_int_ {
@@ -391,6 +385,130 @@ fn main_0() -> i32 {
     ({ test_13() });
     ({ test_14() });
     return 0;
+}
+impl HasDestroy<Counted> for Alloc_Counted_ {
+    type Type = FalseType;
+}
+impl Cpp17Allocator for Alloc_Counted_ {
+    type ValueType = Counted;
+    type DifferenceType = isize;
+    type SizeType = usize;
+    type PropagateOnContainerCopyAssignment = FalseType;
+    type PropagateOnContainerMoveAssignment = FalseType;
+    type PropagateOnContainerSwap = FalseType;
+    type IsAlwaysEqual = FalseType;
+    fn allocate(a: LvalueRef<Self>, n: usize) -> Ptr<Counted> {
+        let a = a.as_pointer();
+        ({ Self::allocate(LvalueRef::bind((a).clone()), n) })
+    }
+    fn deallocate(a: LvalueRef<Self>, p: Ptr<Counted>, n: usize) {
+        let a = a.as_pointer();
+        &({ Self::deallocate(LvalueRef::bind((a).clone()), (p).clone(), n) });
+    }
+}
+impl Cpp17Allocator for Alloc_int_ {
+    type ValueType = i32;
+    type DifferenceType = isize;
+    type SizeType = usize;
+    type PropagateOnContainerCopyAssignment = FalseType;
+    type PropagateOnContainerMoveAssignment = FalseType;
+    type PropagateOnContainerSwap = FalseType;
+    type IsAlwaysEqual = FalseType;
+    fn allocate(a: LvalueRef<Self>, n: usize) -> Ptr<i32> {
+        let a = a.as_pointer();
+        ({ Self::allocate(LvalueRef::bind((a).clone()), n) })
+    }
+    fn deallocate(a: LvalueRef<Self>, p: Ptr<i32>, n: usize) {
+        let a = a.as_pointer();
+        &({ Self::deallocate(LvalueRef::bind((a).clone()), (p).clone(), n) });
+    }
+}
+impl HasDestroy<i32> for Alloc_int_ {
+    type Type = FalseType;
+}
+impl HasDestroy<i32> for FullAlloc_int_ {
+    type Type = TrueType;
+}
+impl Cpp17Allocator for FullAlloc_int_ {
+    type ValueType = i32;
+    type DifferenceType = isize;
+    type SizeType = usize;
+    type PropagateOnContainerCopyAssignment = FalseType;
+    type PropagateOnContainerMoveAssignment = FalseType;
+    type PropagateOnContainerSwap = FalseType;
+    type IsAlwaysEqual = FalseType;
+    fn allocate(a: LvalueRef<Self>, n: usize) -> Ptr<i32> {
+        let a = a.as_pointer();
+        ({ Self::allocate(LvalueRef::bind((a).clone()), n) })
+    }
+    fn deallocate(a: LvalueRef<Self>, p: Ptr<i32>, n: usize) {
+        let a = a.as_pointer();
+        &({ Self::deallocate(LvalueRef::bind((a).clone()), (p).clone(), n) });
+    }
+    fn max_size(a: LvalueRef<Const<Self>>) -> usize {
+        let a = a.as_pointer();
+        ({ Self::max_size(LvalueRef::bind((a).clone())) })
+    }
+    fn select_on_container_copy_construction(__return: Ptr<Self>, a: LvalueRef<Const<Self>>) {
+        let a = a.as_pointer();
+        __return
+            .write(({ Self::select_on_container_copy_construction(LvalueRef::bind((a).clone())) }));
+    }
+}
+impl HasConstruct<Counted, ()> for Alloc_Counted_ {
+    type Type = FalseType;
+}
+impl HasConstruct<Counted, (RvalueRef<Counted>,)> for Alloc_Counted_ {
+    type Type = FalseType;
+}
+impl HasConstruct<Counted, (LvalueRef<Const<Counted>>,)> for Alloc_Counted_ {
+    type Type = FalseType;
+}
+impl HasConstruct<i32, (RvalueRef<i32>,)> for Alloc_int_ {
+    type Type = FalseType;
+}
+impl HasConstruct<i32, (LvalueRef<Const<i32>>,)> for Alloc_int_ {
+    type Type = FalseType;
+}
+impl Cpp17AllocatorDestroy<i32> for FullAlloc_int_ {
+    fn destroy(a: LvalueRef<Self>, p: Ptr<i32>) {
+        let a = a.as_pointer();
+        &({ Self::destroy(LvalueRef::bind((a).clone()), (p).clone()) });
+    }
+}
+impl HasConstruct<i32, (RvalueRef<i32>,)> for FullAlloc_int_ {
+    type Type = TrueType;
+}
+impl HasConstruct<i32, (LvalueRef<Const<i32>>,)> for FullAlloc_int_ {
+    type Type = TrueType;
+}
+impl Cpp17AllocatorConstruct<i32, (RvalueRef<i32>,)> for FullAlloc_int_ {
+    fn construct(a: LvalueRef<Self>, p: Ptr<i32>, __args: (RvalueRef<i32>,)) {
+        let (args,) = __args;
+        let a = a.as_pointer();
+        let args = args.as_pointer();
+        &({
+            Self::construct(
+                LvalueRef::bind((a).clone()),
+                (p).clone(),
+                LvalueRef::bind((args).clone()),
+            )
+        });
+    }
+}
+impl Cpp17AllocatorConstruct<i32, (LvalueRef<Const<i32>>,)> for FullAlloc_int_ {
+    fn construct(a: LvalueRef<Self>, p: Ptr<i32>, __args: (LvalueRef<Const<i32>>,)) {
+        let (args,) = __args;
+        let a = a.as_pointer();
+        let args = args.as_pointer();
+        &({
+            Self::construct(
+                LvalueRef::bind((a).clone()),
+                (p).clone(),
+                LvalueRef::bind((args).clone()),
+            )
+        });
+    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = defaults_0.with(|_| ());

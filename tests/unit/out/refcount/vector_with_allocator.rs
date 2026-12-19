@@ -8,9 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Cpp17Allocator)]
-#[value_type(i32)]
-#[is_always_equal]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct TestAllocator_int_ {}
 impl TestAllocator_int_ {
@@ -25,9 +23,7 @@ impl TestAllocator_int_ {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Cpp17Allocator)]
-#[value_type(f64)]
-#[is_always_equal]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct TestAllocator_double_ {}
 impl TestAllocator_double_ {
@@ -493,5 +489,60 @@ fn main_0() -> i32 {
         ) == 103_usize)
     );
     return 0;
+}
+impl HasDestroy<i32> for TestAllocator_int_ {
+    type Type = FalseType;
+}
+impl Cpp17Allocator for TestAllocator_int_ {
+    type ValueType = i32;
+    type DifferenceType = isize;
+    type SizeType = usize;
+    type PropagateOnContainerCopyAssignment = FalseType;
+    type PropagateOnContainerMoveAssignment = FalseType;
+    type PropagateOnContainerSwap = FalseType;
+    type IsAlwaysEqual = TrueType;
+    fn allocate(a: LvalueRef<Self>, n: usize) -> Ptr<i32> {
+        let a = a.as_pointer();
+        ({ Self::allocate(LvalueRef::bind((a).clone()), n) })
+    }
+    fn deallocate(a: LvalueRef<Self>, p: Ptr<i32>, n: usize) {
+        let a = a.as_pointer();
+        &({ Self::deallocate(LvalueRef::bind((a).clone()), (p).clone(), n) });
+    }
+}
+impl HasDestroy<f64> for TestAllocator_double_ {
+    type Type = FalseType;
+}
+impl Cpp17Allocator for TestAllocator_double_ {
+    type ValueType = f64;
+    type DifferenceType = isize;
+    type SizeType = usize;
+    type PropagateOnContainerCopyAssignment = FalseType;
+    type PropagateOnContainerMoveAssignment = FalseType;
+    type PropagateOnContainerSwap = FalseType;
+    type IsAlwaysEqual = TrueType;
+    fn allocate(a: LvalueRef<Self>, n: usize) -> Ptr<f64> {
+        let a = a.as_pointer();
+        ({ Self::allocate(LvalueRef::bind((a).clone()), n) })
+    }
+    fn deallocate(a: LvalueRef<Self>, p: Ptr<f64>, n: usize) {
+        let a = a.as_pointer();
+        &({ Self::deallocate(LvalueRef::bind((a).clone()), (p).clone(), n) });
+    }
+}
+impl HasConstruct<i32, (RvalueRef<i32>,)> for TestAllocator_int_ {
+    type Type = FalseType;
+}
+impl HasConstruct<i32, ()> for TestAllocator_int_ {
+    type Type = FalseType;
+}
+impl HasConstruct<i32, (LvalueRef<Const<i32>>,)> for TestAllocator_int_ {
+    type Type = FalseType;
+}
+impl HasConstruct<f64, (LvalueRef<Const<f64>>,)> for TestAllocator_double_ {
+    type Type = FalseType;
+}
+impl HasConstruct<f64, (RvalueRef<f64>,)> for TestAllocator_double_ {
+    type Type = FalseType;
 }
 pub fn __cpp2rust_init_globals() {}

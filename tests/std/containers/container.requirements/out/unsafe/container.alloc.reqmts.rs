@@ -15,9 +15,7 @@ pub static mut next_id_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(||
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Cpp17Allocator)]
-#[value_type(i32)]
-#[derive(Constructors)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 #[constructor(constructor_2, i32)]
 pub struct Alloc_int_ {
@@ -212,10 +210,7 @@ pub static mut always_equal_allocations_9: std::cell::LazyCell<i32> =
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Cpp17Allocator)]
-#[value_type(i32)]
-#[is_always_equal]
-#[derive(Constructors)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
 #[constructor(constructor_1)]
 pub struct p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
     pub id: i32,
@@ -280,9 +275,7 @@ pub static mut empty_allocations_12: std::cell::LazyCell<i32> =
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial, Cpp17Allocator)]
-#[value_type(i32)]
-#[is_always_equal]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p91_move_assignment_empty_allocator_EmptyAlloc_int_ {}
 impl p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
     pub unsafe fn allocate(this: LvalueRef<Self>, mut n: usize) -> *mut i32 {
@@ -432,6 +425,80 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>
             }),
         );
     }
+}
+impl HasDestroy<i32> for Alloc_int_ {
+    type Type = FalseType;
+}
+impl Cpp17Allocator for Alloc_int_ {
+    type ValueType = i32;
+    type DifferenceType = isize;
+    type SizeType = usize;
+    type PropagateOnContainerCopyAssignment = FalseType;
+    type PropagateOnContainerMoveAssignment = FalseType;
+    type PropagateOnContainerSwap = FalseType;
+    type IsAlwaysEqual = FalseType;
+    unsafe fn allocate(a: LvalueRef<Self>, n: usize) -> *mut i32 {
+        let a = (a.as_ptr() as *mut Self);
+        Self::allocate(LvalueRef::bind(&raw mut (*a)), n)
+    }
+    unsafe fn deallocate(a: LvalueRef<Self>, p: *mut i32, n: usize) {
+        let a = (a.as_ptr() as *mut Self);
+        &(Self::deallocate(LvalueRef::bind(&raw mut (*a)), p, n));
+    }
+}
+impl HasDestroy<i32> for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
+    type Type = FalseType;
+}
+impl Cpp17Allocator for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
+    type ValueType = i32;
+    type DifferenceType = isize;
+    type SizeType = usize;
+    type PropagateOnContainerCopyAssignment = FalseType;
+    type PropagateOnContainerMoveAssignment = FalseType;
+    type PropagateOnContainerSwap = FalseType;
+    type IsAlwaysEqual = TrueType;
+    unsafe fn allocate(a: LvalueRef<Self>, n: usize) -> *mut i32 {
+        let a = (a.as_ptr() as *mut Self);
+        Self::allocate(LvalueRef::bind(&raw mut (*a)), n)
+    }
+    unsafe fn deallocate(a: LvalueRef<Self>, p: *mut i32, n: usize) {
+        let a = (a.as_ptr() as *mut Self);
+        &(Self::deallocate(LvalueRef::bind(&raw mut (*a)), p, n));
+    }
+}
+impl HasDestroy<i32> for p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
+    type Type = FalseType;
+}
+impl Cpp17Allocator for p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
+    type ValueType = i32;
+    type DifferenceType = isize;
+    type SizeType = usize;
+    type PropagateOnContainerCopyAssignment = FalseType;
+    type PropagateOnContainerMoveAssignment = FalseType;
+    type PropagateOnContainerSwap = FalseType;
+    type IsAlwaysEqual = TrueType;
+    unsafe fn allocate(a: LvalueRef<Self>, n: usize) -> *mut i32 {
+        let a = (a.as_ptr() as *mut Self);
+        Self::allocate(LvalueRef::bind(&raw mut (*a)), n)
+    }
+    unsafe fn deallocate(a: LvalueRef<Self>, p: *mut i32, n: usize) {
+        let a = (a.as_ptr() as *mut Self);
+        &(Self::deallocate(LvalueRef::bind(&raw mut (*a)), p, n));
+    }
+}
+impl HasConstruct<i32, (RvalueRef<i32>,)> for Alloc_int_ {
+    type Type = FalseType;
+}
+impl HasConstruct<i32, (LvalueRef<Const<i32>>,)> for Alloc_int_ {
+    type Type = FalseType;
+}
+impl HasConstruct<i32, (RvalueRef<i32>,)>
+    for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_
+{
+    type Type = FalseType;
+}
+impl HasConstruct<i32, (RvalueRef<i32>,)> for p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
+    type Type = FalseType;
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const allocations_0);
