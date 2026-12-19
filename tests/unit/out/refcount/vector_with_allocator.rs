@@ -510,9 +510,6 @@ impl Cpp17Allocator for TestAllocator_int_ {
         &({ Self::deallocate(LvalueRef::bind((a).clone()), (p).clone(), n) });
     }
 }
-impl HasDestroy<f64> for TestAllocator_double_ {
-    type Type = FalseType;
-}
 impl Cpp17Allocator for TestAllocator_double_ {
     type ValueType = f64;
     type DifferenceType = isize;
@@ -543,6 +540,9 @@ impl HasConstruct<f64, (LvalueRef<Const<f64>>,)> for TestAllocator_double_ {
     type Type = FalseType;
 }
 impl HasConstruct<f64, (RvalueRef<f64>,)> for TestAllocator_double_ {
+    type Type = FalseType;
+}
+impl HasDestroy<f64> for TestAllocator_double_ {
     type Type = FalseType;
 }
 pub fn __cpp2rust_init_globals() {}

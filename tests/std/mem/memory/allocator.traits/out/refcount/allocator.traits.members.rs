@@ -386,9 +386,6 @@ fn main_0() -> i32 {
     ({ test_14() });
     return 0;
 }
-impl HasDestroy<Counted> for Alloc_Counted_ {
-    type Type = FalseType;
-}
 impl Cpp17Allocator for Alloc_Counted_ {
     type ValueType = Counted;
     type DifferenceType = isize;
@@ -405,6 +402,9 @@ impl Cpp17Allocator for Alloc_Counted_ {
         let a = a.as_pointer();
         &({ Self::deallocate(LvalueRef::bind((a).clone()), (p).clone(), n) });
     }
+}
+impl HasDestroy<Counted> for Alloc_Counted_ {
+    type Type = FalseType;
 }
 impl Cpp17Allocator for Alloc_int_ {
     type ValueType = i32;
