@@ -671,4 +671,10 @@ impl ConversionFunction<i32> for Meters {
         __return.write(({ Self::to_i32(LvalueRef::bind((from).clone())) }));
     }
 }
+impl Constructor<()> for Gauge {
+    fn construct(__return: Ptr<Self>, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
+}
 pub fn __cpp2rust_init_globals() {}

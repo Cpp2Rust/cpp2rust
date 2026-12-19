@@ -463,6 +463,12 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Elem {
         __return.write((*args).clone());
     }
 }
+impl Constructor<()> for Counted {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
+}
 impl Constructor<()> for Elem {
     unsafe fn construct(__return: *mut Self, __args: ()) {
         let () = __args;

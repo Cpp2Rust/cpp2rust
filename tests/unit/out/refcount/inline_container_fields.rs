@@ -660,6 +660,12 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Elem {
         __return.write((*args.upgrade().deref()).clone());
     }
 }
+impl Constructor<()> for Counted {
+    fn construct(__return: Ptr<Self>, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
+}
 impl Constructor<()> for Elem {
     fn construct(__return: Ptr<Self>, __args: ()) {
         let () = __args;
