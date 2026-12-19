@@ -7842,8 +7842,8 @@ Converter::PushExprKind::PushExprKind(Converter &c, ExprKind k, bool enabled,
 
   // In the order of ExprKind.
   static constexpr const char *kNames[] = {
-      "Callee", "LValue", "RValue", "FreshRValue", "XValue",
-      "AddrOf", "Object", "Void",   "Reference",
+      "AddrOf",    "Callee", "FreshRValue", "LValue", "Object",
+      "Reference", "RValue", "Void",        "XValue",
   };
   log() << "PushExprKind " << file << ':' << line << " [";
   for (auto kind : c.curr_expr_kind_) {

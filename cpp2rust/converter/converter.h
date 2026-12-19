@@ -1387,15 +1387,15 @@ protected:
   std::string hoisted_records_;
 
   enum class ExprKind : uint8_t {
-    Callee,
-    LValue,
-    RValue,
-    FreshRValue,
-    XValue,
     AddrOf,
+    Callee,
+    FreshRValue,
+    LValue,
     Object,
-    Void,
     Reference,
+    RValue,
+    Void,
+    XValue,
   };
 
   bool isLValue() const;
