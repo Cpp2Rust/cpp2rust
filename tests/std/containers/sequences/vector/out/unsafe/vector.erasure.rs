@@ -21,11 +21,8 @@ pub unsafe fn test_0() {
     );
     assert!(
         ((((CxxVector::size((&mut v).bind_lvalue_const())) == (2_usize))
-            && ((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr()
-                as *mut i32))
-                == (2)))
-            && ((*((CxxVector::element((&mut v).bind_lvalue(), (1_usize))).as_ptr() as *mut i32))
-                == (3)))
+            && ((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).read()) == (2)))
+            && ((CxxVector::element((&mut v).bind_lvalue(), (1_usize)).read()) == (3)))
     );
     assert!(
         ((CxxVector::erase_value((&mut v).bind_lvalue(), (&mut (4)).bind_lvalue_const()))

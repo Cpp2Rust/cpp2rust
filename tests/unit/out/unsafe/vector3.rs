@@ -105,8 +105,7 @@ unsafe fn main_0() -> i32 {
                     (&mut __end2).bind_lvalue_const(),
                 ) {
                     let mut i: i32 =
-                        (*((Indirection::indirection((&mut __begin2).bind_lvalue_const())).as_ptr()
-                            as *mut i32));
+                        (Indirection::indirection((&mut __begin2).bind_lvalue_const()).read());
                     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, ((i) + (3)));
                 }
             }
@@ -143,8 +142,7 @@ unsafe fn main_0() -> i32 {
                     (&mut __end2).bind_lvalue_const(),
                 ) {
                     let mut i: i32 =
-                        (*((Indirection::indirection((&mut __begin2).bind_lvalue_const())).as_ptr()
-                            as *mut i32));
+                        (Indirection::indirection((&mut __begin2).bind_lvalue_const()).read());
                     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (i));
                 }
             }

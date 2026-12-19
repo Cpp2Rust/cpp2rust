@@ -118,12 +118,8 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Value<SafePointer>>>)
     ({ (*x3.borrow()).as_pointer().bind_lvalue() })
         .as_pointer()
         .write(
-            ((({ (*x3.borrow()).as_pointer().bind_lvalue() })
-                .as_pointer()
-                .read())
-                + (({ (*x4.borrow()).as_pointer().bind_lvalue() })
-                    .as_pointer()
-                    .read())),
+            ((({ (*x3.borrow()).as_pointer().bind_lvalue() }).read())
+                + (({ (*x4.borrow()).as_pointer().bind_lvalue() }).read())),
         );
     match (x4.as_pointer(),) {
         (__tmp_2,) => {
@@ -163,12 +159,11 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Value<SafePointer>>>)
     .write(
         ({
             ({
-                (((({ (*safe_ptr.upgrade().deref()).as_pointer().bind_lvalue() })
+                ((({ (*safe_ptr.upgrade().deref()).as_pointer().bind_lvalue() })
                     .as_pointer()
                     .with(|__s| (__s).ptr.clone()))
                 .as_pointer()
-                .bind_lvalue())
-                .as_pointer()
+                .bind_lvalue()
                 .read())
             } + {
                 ({ (*pair.borrow()).as_pointer().bind_lvalue() })
@@ -195,12 +190,11 @@ pub fn Consume_1(safe_ptr: ParameterObject<Option<Value<SafePointer>>>) -> i32 {
     let _dtor_p = std::mem::DropGuard::new(p.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    return ((((({ (*x.borrow()).as_pointer().bind_lvalue() })
+    return (((({ (*x.borrow()).as_pointer().bind_lvalue() })
         .as_pointer()
         .with(|__s| (__s).ptr.clone()))
     .as_pointer()
-    .bind_lvalue())
-    .as_pointer()
+    .bind_lvalue()
     .read())
         + ({ (*p.borrow()).as_pointer() }).with(|__s| __s.x));
 }
@@ -398,12 +392,7 @@ fn main_0() -> i32 {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     (p.as_pointer()).write((Ptr::alloc(2)).to_owned_opt());
-    assert!(
-        ((({ (*p.borrow()).as_pointer().bind_lvalue() })
-            .as_pointer()
-            .read())
-            == 2)
-    );
+    assert!(((({ (*p.borrow()).as_pointer().bind_lvalue() }).read()) == 2));
     (p.as_pointer()).write(None);
     assert!(({ (*p.borrow()).is_none() }));
     ({ unique_ptr_that_wraps_container_3() });

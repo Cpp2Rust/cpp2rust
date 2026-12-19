@@ -32,9 +32,7 @@ fn main_0() -> i32 {
     assert!((((elem!(bytes, 7).read()) as i32) == 8));
     elem!(bytes, 4).write(255_u8);
     assert!(
-        (((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (1_usize)))
-            .as_pointer()
-            .read())
+        ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (1_usize)).read())
             == 134678271_u32)
     );
     return 0;

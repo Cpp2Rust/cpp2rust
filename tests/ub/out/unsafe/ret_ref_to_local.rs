@@ -20,7 +20,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut bar: i32 = (*((foo_0()).as_ptr() as *const i32));
+    let mut bar: i32 = (foo_0().read());
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

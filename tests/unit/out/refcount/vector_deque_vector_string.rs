@@ -334,10 +334,7 @@ fn main_0() -> i32 {
         (d.as_pointer()).decay().offset(__n).bind_lvalue()
     })
     .as_pointer();
-    assert!(
-        (((((d.as_pointer()).decay().bind_lvalue()).as_pointer().read()) == 5)
-            && ((c.read()) == 2))
-    );
+    assert!(((((d.as_pointer()).decay().bind_lvalue().read()) == 5) && ((c.read()) == 2)));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

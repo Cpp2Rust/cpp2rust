@@ -124,20 +124,18 @@ fn main_0() -> i32 {
         (CxxVector::size((field_ptr!(__decomp_3.as_pointer(), ys)).bind_lvalue_const()) == 2_usize)
     );
     assert!(
-        (((CxxVector::element(
+        ((CxxVector::element(
             (field_ptr!(__decomp_3.as_pointer(), xs)).bind_lvalue(),
             (2_usize)
-        ))
-        .as_pointer()
+        )
         .read())
             == 3)
     );
     assert!(
-        (((CxxVector::element(
+        ((CxxVector::element(
             (field_ptr!(__decomp_3.as_pointer(), ys)).bind_lvalue(),
             (0_usize)
-        ))
-        .as_pointer()
+        )
         .read())
             == 4)
     );

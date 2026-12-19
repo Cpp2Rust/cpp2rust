@@ -250,12 +250,12 @@ impl DisjointSet {
     }
     pub unsafe fn find(this: LvalueRef<Self>, mut x: i32) -> i32 {
         let this = (this.as_ptr() as *mut DisjointSet);
-        if ((*((((*this).parent)
+        if ((((*this).parent)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
             .add((x as usize))
-            .bind_lvalue())
-        .as_ptr() as *mut i32))
+            .bind_lvalue()
+            .read())
             != (x))
         {
             (*((((*this).parent)
@@ -264,21 +264,21 @@ impl DisjointSet {
                 .add((x as usize))
                 .bind_lvalue())
             .as_ptr() as *mut i32)) = ({
-                let _x: i32 = (*((((*this).parent)
+                let _x: i32 = (((*this).parent)
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
                     .add((x as usize))
-                    .bind_lvalue())
-                .as_ptr() as *mut i32));
+                    .bind_lvalue()
+                    .read());
                 DisjointSet::find(LvalueRef::bind(this), _x)
             });
         }
-        return (*((((*this).parent)
+        return (((*this).parent)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
             .add((x as usize))
-            .bind_lvalue())
-        .as_ptr() as *mut i32));
+            .bind_lvalue()
+            .read());
     }
     pub unsafe fn merge(this: LvalueRef<Self>, mut x: i32, mut y: i32) {
         let this = (this.as_ptr() as *mut DisjointSet);
@@ -287,18 +287,18 @@ impl DisjointSet {
         if ((xset) == (yset)) {
             return;
         }
-        if ((*((((*this).rank)
+        if ((((*this).rank)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
             .add((xset as usize))
-            .bind_lvalue())
-        .as_ptr() as *mut i32))
-            < (*((((*this).rank)
+            .bind_lvalue()
+            .read())
+            < (((*this).rank)
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
                 .add((yset as usize))
-                .bind_lvalue())
-            .as_ptr() as *mut i32)))
+                .bind_lvalue()
+                .read()))
         {
             (*((((*this).parent)
                 .as_deref()
@@ -306,18 +306,18 @@ impl DisjointSet {
                 .add((xset as usize))
                 .bind_lvalue())
             .as_ptr() as *mut i32)) = yset;
-        } else if ((*((((*this).rank)
+        } else if ((((*this).rank)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
             .add((xset as usize))
-            .bind_lvalue())
-        .as_ptr() as *mut i32))
-            > (*((((*this).rank)
+            .bind_lvalue()
+            .read())
+            > (((*this).rank)
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
                 .add((yset as usize))
-                .bind_lvalue())
-            .as_ptr() as *mut i32)))
+                .bind_lvalue()
+                .read()))
         {
             (*((((*this).parent)
                 .as_deref()
@@ -337,12 +337,12 @@ impl DisjointSet {
                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
                 .add((xset as usize))
                 .bind_lvalue())
-            .as_ptr() as *mut i32)) = ((*((((*this).rank)
+            .as_ptr() as *mut i32)) = ((((*this).rank)
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
                 .add((xset as usize))
-                .bind_lvalue())
-            .as_ptr() as *mut i32))
+                .bind_lvalue()
+                .read())
                 + (1));
         }
     }

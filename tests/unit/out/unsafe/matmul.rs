@@ -100,7 +100,7 @@ pub unsafe fn matmul_1(
                                 let mut k: i32 = 0;
                                 'loop_: while ((k) < (p1)) {
                                     'for_body: {
-                                        sum += ((*(((*(((*m1)
+                                        sum += (((*(((*m1)
                                             .as_deref()
                                             .map_or(::std::ptr::null_mut(), |s| {
                                                 s.as_ptr() as *mut Option<Box<[i32]>>
@@ -114,10 +114,9 @@ pub unsafe fn matmul_1(
                                                 s.as_ptr() as *mut i32
                                             })
                                             .add((k as usize))
-                                            .bind_lvalue())
-                                        .as_ptr()
-                                            as *mut i32))
-                                            * (*(((*(((*m2)
+                                            .bind_lvalue()
+                                            .read())
+                                            * ((*(((*m2)
                                                 .as_deref()
                                                 .map_or(::std::ptr::null_mut(), |s| {
                                                     s.as_ptr() as *mut Option<Box<[i32]>>
@@ -131,9 +130,8 @@ pub unsafe fn matmul_1(
                                                     s.as_ptr() as *mut i32
                                                 })
                                                 .add((j as usize))
-                                                .bind_lvalue())
-                                            .as_ptr()
-                                                as *mut i32)));
+                                                .bind_lvalue()
+                                                .read()));
                                     }
                                     k.prefix_inc();
                                 }
@@ -200,7 +198,7 @@ unsafe fn main_0() -> i32 {
         })
     });
     assert!(
-        ((*(((*(((m3)
+        (((*(((m3)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr()
                 as *mut Option<Box<[i32]>>)
@@ -210,8 +208,8 @@ unsafe fn main_0() -> i32 {
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
             .add((0_usize))
-            .bind_lvalue())
-        .as_ptr() as *mut i32))
+            .bind_lvalue()
+            .read())
             == (20))
     );
     return 0;

@@ -2315,23 +2315,19 @@ pub fn test_stable_containers_58() {
     });
     printf!(
         b"containers %u %u %d %u %u %u %d %d %d %d %u\n",
-        (((CxxVector::element(
+        ((CxxVector::element(
             (buf.as_pointer()).bind_lvalue(),
             ({ ((*k.borrow()) as usize) })
-        ))
-        .as_pointer()
+        )
         .read()) as u32),
         { (*a.borrow())[((*k.borrow()) as usize)] },
         ({ (*s.borrow())[((*k.borrow()) as usize)] } as i32),
-        ((CxxVector::element(
+        (CxxVector::element(
             (field_ptr!(owner.as_pointer(), counts)).bind_lvalue(),
             ({ ((*k.borrow()) as usize) })
-        ))
-        .as_pointer()
+        )
         .read()),
-        ((CxxVector::element(((vr).clone()).bind_lvalue(), ({ ((*k.borrow()) as usize) })))
-            .as_pointer()
-            .read()),
+        (CxxVector::element(((vr).clone()).bind_lvalue(), ({ ((*k.borrow()) as usize) })).read()),
         (CxxVector::element(
             (ps.as_pointer()).bind_lvalue(),
             ({ ((*k.borrow()) as usize) })

@@ -94,13 +94,13 @@ unsafe fn main_0() -> i32 {
         c"calls=%d size=%zu last=%d\n".as_ptr() as *const libc::c_char,
         (calls),
         (CxxVector::size((&mut rows).bind_lvalue_const())),
-        (*((CxxVector::element(
+        (CxxVector::element(
             ((CxxVector::element((&mut rows).bind_lvalue(), (1_usize))).as_ptr()
                 as *mut CxxVector<i32>)
                 .bind_lvalue(),
             (2_usize),
-        ))
-        .as_ptr() as *mut i32)),
+        )
+        .read()),
     );
     0
 }

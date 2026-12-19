@@ -50,11 +50,10 @@ fn main_0() -> i32 {
         (CxxVector::size((field_ptr!(arr.decay().offset(1), data)).bind_lvalue_const()) == 1_usize)
     );
     assert!(
-        (((CxxVector::element(
+        ((CxxVector::element(
             (field_ptr!(arr.decay().offset(1), data)).bind_lvalue(),
             (0_usize)
-        ))
-        .as_pointer()
+        )
         .read())
             == 42)
     );

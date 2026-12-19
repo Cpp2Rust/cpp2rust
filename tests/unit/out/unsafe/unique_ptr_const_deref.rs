@@ -23,11 +23,11 @@ impl Holder {
     }
 }
 pub unsafe fn read_val_0(mut h: *const Holder) -> i32 {
-    return (*((((*h).val)
+    return (((*h).val)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
-        .bind_lvalue())
-    .as_ptr() as *mut i32));
+        .bind_lvalue()
+        .read());
 }
 pub unsafe fn write_val_1(mut h: *const Holder, mut v: i32) {
     (*((((*h).val)

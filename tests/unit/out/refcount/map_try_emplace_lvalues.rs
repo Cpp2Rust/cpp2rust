@@ -1542,7 +1542,6 @@ fn main_0() -> i32 {
                         let k: Value<i32> = Rc::new(RefCell::new(((*__begin2.borrow()).read())));
                         assert!(
                             ((({ (*values.borrow_mut()).subscript((k.as_pointer()), || 0_i32) })
-                                .as_pointer()
                                 .read())
                                 == (if (hit != 0) {
                                     42
@@ -2690,7 +2689,6 @@ fn main_0() -> i32 {
                         let k: Value<i32> = Rc::new(RefCell::new(((*__begin2.borrow()).read())));
                         assert!(
                             ((({ (*values.borrow_mut()).subscript((k.as_pointer()), || 0_i32) })
-                                .as_pointer()
                                 .read())
                                 == (if (hit != 0) {
                                     42

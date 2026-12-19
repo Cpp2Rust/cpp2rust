@@ -178,15 +178,9 @@ fn main_0() -> i32 {
                     b"receiver=%d hint=%d source=%d inserted=%d\n",
                     (*a.borrow()),
                     (*b.borrow()),
-                    ((CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize)))
-                        .as_pointer()
-                        .read()),
-                    ((CxxVector::element_const(
-                        ((inserted).clone()).bind_lvalue_const(),
-                        (2_usize)
-                    ))
-                    .as_pointer()
-                    .read())
+                    (CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize)).read()),
+                    (CxxVector::element_const(((inserted).clone()).bind_lvalue_const(), (2_usize))
+                        .read())
                 );
             }
             select_receiver.prefix_dec();

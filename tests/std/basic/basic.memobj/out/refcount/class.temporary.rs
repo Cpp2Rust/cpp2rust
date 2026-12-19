@@ -223,7 +223,6 @@ pub fn test_14() {
             temporary!(__tmp_4 = Rc::new(RefCell::new(5)));
             same_13(LvalueRef::bind(__tmp_4.as_pointer()))
         })
-        .as_pointer()
         .read())
     };
     assert!((seen == 5));
@@ -233,7 +232,6 @@ pub fn test_14() {
             temporary!(__tmp_5 = Rc::new(RefCell::new((2.5_f64 as i32))));
             same_13(LvalueRef::bind(__tmp_5.as_pointer()))
         })
-        .as_pointer()
         .read())
     };
     assert!((seen == 2));
@@ -1271,10 +1269,7 @@ pub fn test_50() {
             ((Rc::new(RefCell::new(5))).as_pointer()).bind_rvalue(),
         );
         assert!(
-            (((CxxVector::element((numbers.as_pointer()).bind_lvalue(), (0_usize)))
-                .as_pointer()
-                .read())
-                == 5)
+            ((CxxVector::element((numbers.as_pointer()).bind_lvalue(), (0_usize)).read()) == 5)
         );
     }
     assert!((({ count_4() }) == 2));

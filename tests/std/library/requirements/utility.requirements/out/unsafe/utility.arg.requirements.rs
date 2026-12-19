@@ -909,7 +909,7 @@ pub unsafe fn test_3() {
                 == (3))
         )
     };
-    assert!(((*(((downloads).subscript(&(new_version), || 0_i32)).as_ptr() as *mut i32)) == (8)));
+    assert!((((downloads).subscript(&(new_version), || 0_i32).read()) == (8)));
 }
 #[repr(C)]
 #[derive(TypeTraits)]

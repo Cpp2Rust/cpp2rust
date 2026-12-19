@@ -337,10 +337,7 @@ pub unsafe fn nested_5() {
             ) as usize))
     );
     (*(((ib as u64).wrapping_add((::std::mem::size_of::<i32>() as u64))) as *mut i32)) = 20;
-    assert!(
-        ((*((CxxVector::element((&mut b.items).bind_lvalue(), (1_usize))).as_ptr() as *mut i32))
-            == (20))
-    );
+    assert!(((CxxVector::element((&mut b.items).bind_lvalue(), (1_usize)).read()) == (20)));
     assert!(
         ((ib as *mut i32)
             == (&mut (*((CxxVector::element((&mut b.items).bind_lvalue(), (0_usize))).as_ptr()
@@ -394,13 +391,13 @@ pub unsafe fn nested_5() {
     );
     (*(((iv as u64).wrapping_add((::std::mem::size_of::<i32>() as u64))) as *mut i32)) = 9;
     assert!(
-        ((*((CxxVector::element(
+        ((CxxVector::element(
             ((CxxVector::element((&mut vv).bind_lvalue(), (1_usize))).as_ptr()
                 as *mut CxxVector<i32>)
                 .bind_lvalue(),
             (1_usize)
-        ))
-        .as_ptr() as *mut i32))
+        )
+        .read())
             == (9))
     );
     assert!(

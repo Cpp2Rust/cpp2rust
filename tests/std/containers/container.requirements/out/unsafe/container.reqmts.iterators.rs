@@ -26,10 +26,7 @@ pub unsafe fn test_0() {
             == (&mut (*((CxxVector::element((&mut dst).bind_lvalue(), (0_usize))).as_ptr()
                 as *mut i32)) as *mut i32))
     );
-    assert!(
-        ((*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32))
-            == (1))
-    );
+    assert!(((Indirection::indirection((&mut it).bind_lvalue_const()).read()) == (1)));
 }
 pub unsafe fn test_1() {
     object!(src, (CxxVector<i32>), |src| Constructor::constructor(
@@ -52,10 +49,7 @@ pub unsafe fn test_1() {
                 as *mut i32)) as *mut i32))
     );
     PrefixIncrement::prefix_increment((&mut it).bind_lvalue());
-    assert!(
-        ((*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32))
-            == (2))
-    );
+    assert!(((Indirection::indirection((&mut it).bind_lvalue_const()).read()) == (2)));
 }
 pub unsafe fn test_2() {
     object!(a, (CxxVector<i32>), |a| Constructor::constructor(
@@ -90,9 +84,7 @@ pub unsafe fn test_2() {
                 as *mut i32)) as *mut i32))
     );
     (*((Indirection::indirection((&mut it_a).bind_lvalue_const())).as_ptr() as *mut i32)) = 10;
-    assert!(
-        ((*((CxxVector::element((&mut b).bind_lvalue(), (0_usize))).as_ptr() as *mut i32)) == (10))
-    );
+    assert!(((CxxVector::element((&mut b).bind_lvalue(), (0_usize)).read()) == (10)));
 }
 pub fn main() {
     unsafe {

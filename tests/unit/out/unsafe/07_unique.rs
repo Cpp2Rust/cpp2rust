@@ -66,11 +66,11 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((*(((f)
+        (((f)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
-            .bind_lvalue())
-        .as_ptr() as *mut i32))
+            .bind_lvalue()
+            .read())
             == (10))
     );
     return 0;

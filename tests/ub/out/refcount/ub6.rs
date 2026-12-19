@@ -70,7 +70,6 @@ pub fn any_2(arr: LvalueRef<Option<Value<Box<[Ptr<i32>]>>>>, n1: LvalueRef<i32>)
                             .offset((i as usize))
                             .bind_lvalue()
                     })
-                    .as_pointer()
                     .read())
                     .read())
                         == 0);

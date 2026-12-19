@@ -75,18 +75,18 @@ unsafe fn main_0() -> i32 {
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
         .bind_lvalue())
-    .as_ptr() as *mut i32)) = (*(((a)
+    .as_ptr() as *mut i32)) = ((a)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
-        .bind_lvalue())
-    .as_ptr() as *mut i32));
+        .bind_lvalue()
+        .read());
     assert!(
         (((sum)
-            + (*(((b)
+            + ((b)
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
-                .bind_lvalue())
-            .as_ptr() as *mut i32)))
+                .bind_lvalue()
+                .read()))
             == (135))
     );
     return 0;

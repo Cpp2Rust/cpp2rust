@@ -2282,6 +2282,8 @@ void Converter::ConvertVAArgCall(clang::CallExpr *expr) {
 }
 
 bool Converter::VisitCallExpr(clang::CallExpr *expr) {
+  bool as_reference = isReference();
+  PushExprKind push(*this, ExprKind::RValue, as_reference);
   if ((IsReturnSlotCall(expr) || IsSlotRuleCall(expr)) &&
       ConvertInBlockStorage(expr)) {
     return false;
@@ -2297,6 +2299,11 @@ bool Converter::VisitCallExpr(clang::CallExpr *expr) {
     str = std::move(buf).str();
   }
   if (!isVoid() && IsReferenceToObject(GetReturnTypeOfFunction(expr))) {
+    if (as_reference && (!temps || temps->temporary_bindings.empty())) {
+      StrCat(str);
+      MarkUnreadReference();
+      return false;
+    }
     str = GetReferredObjectPointer(std::format("({})", str),
                                    GetReturnTypeOfFunction(expr));
   }
@@ -3175,6 +3182,19 @@ bool Converter::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
   auto type = expr->getType();
   switch (expr->getCastKind()) {
   case clang::CastKind::CK_LValueToRValue: {
+    if (clang::isa<clang::CallExpr>(sub_expr->IgnoreParens())) {
+      PushExprKind push(*this, ExprKind::Reference);
+      auto str = ToString(sub_expr);
+      if (isUnreadReference()) {
+        EmitFresh(std::format("({}.read())", str));
+        break;
+      }
+      StrCat(str);
+      if (!isFresh()) {
+        SetValueFreshness(type);
+      }
+      break;
+    }
     PushExprKind push(*this, ExprKind::RValue);
     Convert(sub_expr);
     // The value may have been copied out already.
@@ -7790,6 +7810,11 @@ bool Converter::isCallee() const {
   return !curr_expr_kind_.empty() && curr_expr_kind_.back() == ExprKind::Callee;
 }
 
+bool Converter::isReference() const {
+  return !curr_expr_kind_.empty() &&
+         curr_expr_kind_.back() == ExprKind::Reference;
+}
+
 bool Converter::ShouldReplaceWithMappedBody(
     const clang::ValueDecl *decl) const {
   return !clang::isa<clang::FunctionDecl>(decl) || !isAddrOf();
@@ -7817,8 +7842,8 @@ Converter::PushExprKind::PushExprKind(Converter &c, ExprKind k, bool enabled,
 
   // In the order of ExprKind.
   static constexpr const char *kNames[] = {
-      "Callee", "LValue", "RValue", "FreshRValue",
-      "XValue", "AddrOf", "Object", "Void",
+      "Callee", "LValue", "RValue", "FreshRValue", "XValue",
+      "AddrOf", "Object", "Void",   "Reference",
   };
   log() << "PushExprKind " << file << ':' << line << " [";
   for (auto kind : c.curr_expr_kind_) {

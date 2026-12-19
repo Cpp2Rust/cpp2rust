@@ -110,7 +110,6 @@ pub fn matmul_1(
                                             .offset((k as usize))
                                             .bind_lvalue()
                                         })
-                                        .as_pointer()
                                         .read())
                                             * (({
                                                 (*({
@@ -126,7 +125,6 @@ pub fn matmul_1(
                                                 .offset((j as usize))
                                                 .bind_lvalue()
                                             })
-                                            .as_pointer()
                                             .read()));
                                     }
                                     k.prefix_inc();
@@ -202,7 +200,6 @@ fn main_0() -> i32 {
             .offset((0_usize))
             .bind_lvalue()
         })
-        .as_pointer()
         .read())
             == 20)
     );

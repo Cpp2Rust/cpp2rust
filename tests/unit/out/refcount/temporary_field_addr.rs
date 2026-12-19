@@ -96,9 +96,7 @@ pub fn sum_1(values: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut value: i32 =
-                ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
-                    .as_pointer()
-                    .read());
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).read());
             total += value;
         }
     }
@@ -138,7 +136,7 @@ fn main_0() -> i32 {
     };
     let mut element: i32 = {
         temporary!(__tmp_5: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ((CxxVector::at(
+        (CxxVector::at(
             (match temporary!(
                 __tmp_5,
                 ({ make_0(__tmp_5.as_pointer(), LvalueRef::bind(calls.as_pointer()),) })
@@ -147,8 +145,7 @@ fn main_0() -> i32 {
             })
             .bind_lvalue(),
             ({ (((*calls.borrow()) - 2) as usize) }),
-        ))
-        .as_pointer()
+        )
         .read())
     };
     let mut length: usize = {

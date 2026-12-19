@@ -1395,6 +1395,7 @@ protected:
     AddrOf,
     Object,
     Void,
+    Reference,
   };
 
   bool isLValue() const;
@@ -1405,6 +1406,7 @@ protected:
   bool isObject() const;
   bool isVoid() const;
   bool isCallee() const;
+  bool isReference() const;
 
   struct PushExprKind {
     Converter &c;
@@ -1427,6 +1429,7 @@ protected:
     NotFresh,
     Unknown,
     Pending,
+    UnreadReference,
   };
   ComputedExprType computed_expr_type_ = ComputedExprType::Unknown;
 
@@ -1436,10 +1439,16 @@ protected:
   }
 
   bool isRead() const { return computed_expr_type_ == ComputedExprType::Read; }
+  bool isUnreadReference() const {
+    return computed_expr_type_ == ComputedExprType::UnreadReference;
+  }
 
   void MarkFresh() { computed_expr_type_ = ComputedExprType::Fresh; }
   void MarkRead() { computed_expr_type_ = ComputedExprType::Read; }
   void MarkNotFresh() { computed_expr_type_ = ComputedExprType::NotFresh; }
+  void MarkUnreadReference() {
+    computed_expr_type_ = ComputedExprType::UnreadReference;
+  }
   // Emits str, which evaluates to a new value.
   void EmitFresh(std::string_view str);
   // str, cloned unless the expression it was converted from is fresh.

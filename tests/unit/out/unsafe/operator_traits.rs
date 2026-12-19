@@ -584,9 +584,7 @@ unsafe fn main_0() -> i32 {
                 == (10))
         )
     };
-    assert!(
-        ((*(((m).subscript_move((&mut (Lt { v: 2 })), || 0_i32)).as_ptr() as *mut i32)) == (20))
-    );
+    assert!((((m).subscript_move((&mut (Lt { v: 2 })), || 0_i32).read()) == (20)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

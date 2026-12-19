@@ -129,10 +129,8 @@ unsafe fn main_0() -> i32 {
                     c"receiver=%d hint=%d source=%d inserted=%d\n".as_ptr() as *const libc::c_char,
                     (a),
                     (b),
-                    (*((CxxVector::element((&mut v).bind_lvalue(), (2_usize))).as_ptr()
-                        as *mut i32)),
-                    (*((CxxVector::element_const((inserted).bind_lvalue_const(), (2_usize)))
-                        .as_ptr() as *const i32)),
+                    (CxxVector::element((&mut v).bind_lvalue(), (2_usize)).read()),
+                    (CxxVector::element_const((inserted).bind_lvalue_const(), (2_usize)).read()),
                 );
             }
             select_receiver.prefix_dec();

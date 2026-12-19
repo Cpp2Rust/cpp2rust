@@ -44,16 +44,10 @@ fn main_0() -> i32 {
     write!((libcc2rs::cout().bind_lvalue()).as_pointer(), "{:} a", i,);
     (libcc2rs::cout().bind_lvalue()).as_pointer().write_all(
         &([
-            (&[
-                ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)))
-                    .as_pointer()
-                    .read()) as u8,
-            ] as &[u8]),
-            (&[
-                ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (1_usize)))
-                    .as_pointer()
-                    .read()) as u8,
-            ] as &[u8]),
+            (&[(CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)).read()) as u8]
+                as &[u8]),
+            (&[(CxxVector::element((vec_.as_pointer()).bind_lvalue(), (1_usize)).read()) as u8]
+                as &[u8]),
             (&[('o' as i8) as u8] as &[u8]),
             (&(*str.borrow())
                 .split_last()
@@ -82,17 +76,11 @@ fn main_0() -> i32 {
     );
     (libcc2rs::cout().bind_lvalue()).as_pointer().write_all(
         &([
-            (&[
-                ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)))
-                    .as_pointer()
-                    .read()) as u8,
-            ] as &[u8]),
+            (&[(CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)).read()) as u8]
+                as &[u8]),
             (&[('\n' as i8) as u8] as &[u8]),
-            (&[
-                ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (1_usize)))
-                    .as_pointer()
-                    .read()) as u8,
-            ] as &[u8]),
+            (&[(CxxVector::element((vec_.as_pointer()).bind_lvalue(), (1_usize)).read()) as u8]
+                as &[u8]),
             (&[('\n' as i8) as u8] as &[u8]),
         ]
         .concat()),

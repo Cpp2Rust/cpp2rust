@@ -388,9 +388,7 @@ pub fn nested_5() {
     )
     .write(20);
     assert!(
-        (((CxxVector::element((field_ptr!(b.as_pointer(), items)).bind_lvalue(), (1_usize)))
-            .as_pointer()
-            .read())
+        ((CxxVector::element((field_ptr!(b.as_pointer(), items)).bind_lvalue(), (1_usize)).read())
             == 20)
     );
     assert!(
@@ -456,12 +454,11 @@ pub fn nested_5() {
     )
     .write(9);
     assert!(
-        (((CxxVector::element(
+        ((CxxVector::element(
             ((CxxVector::element((vv.as_pointer()).bind_lvalue(), (1_usize))).as_pointer())
                 .bind_lvalue(),
             (1_usize)
-        ))
-        .as_pointer()
+        )
         .read())
             == 9)
     );

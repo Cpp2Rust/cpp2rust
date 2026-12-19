@@ -26,9 +26,7 @@ unsafe fn main_0() -> i32 {
     let r: *const i32 =
         &(*((CxxVector::element((&mut v).bind_lvalue(), (1_usize))).as_ptr() as *mut i32));
     (*((Indirection::indirection((&mut p).bind_lvalue_const())).as_ptr() as *mut i32)) = (*r);
-    assert!(
-        ((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr() as *mut i32)) == (2))
-    );
+    assert!(((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).read()) == (2)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -35,12 +35,7 @@ fn main_0() -> i32 {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     ({ change_0(LvalueRef::bind(n.as_pointer())) });
-    assert!(
-        ((({ (*n.borrow()).as_pointer().bind_lvalue() })
-            .as_pointer()
-            .read())
-            == 20)
-    );
+    assert!(((({ (*n.borrow()).as_pointer().bind_lvalue() }).read()) == 20));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

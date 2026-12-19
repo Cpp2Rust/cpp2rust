@@ -1876,13 +1876,11 @@ pub unsafe fn test_stable_containers_58() {
     });
     libc::printf(
         c"containers %u %u %d %u %u %u %d %d %d %d %u\n".as_ptr() as *const libc::c_char,
-        ((*((CxxVector::element((&mut buf).bind_lvalue(), (k as usize))).as_ptr() as *mut u8))
-            as u32),
+        ((CxxVector::element((&mut buf).bind_lvalue(), (k as usize)).read()) as u32),
         (a[(k as usize)]),
         (s[(k as usize)] as i32),
-        (*((CxxVector::element((&mut owner.counts).bind_lvalue(), (k as usize))).as_ptr()
-            as *mut u32)),
-        (*((CxxVector::element((vr).bind_lvalue(), (k as usize))).as_ptr() as *mut u32)),
+        (CxxVector::element((&mut owner.counts).bind_lvalue(), (k as usize)).read()),
+        (CxxVector::element((vr).bind_lvalue(), (k as usize)).read()),
         ((*((CxxVector::element((&mut ps).bind_lvalue(), (k as usize))).as_ptr() as *mut Pair_60))
             .u),
         (compound),

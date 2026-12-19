@@ -115,16 +115,16 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Box<SafePointe
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
         .bind_lvalue())
-    .as_ptr() as *mut i32)) = ((*(((x3)
+    .as_ptr() as *mut i32)) = (((x3)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
-        .bind_lvalue())
-    .as_ptr() as *mut i32))
-        + (*(((x4)
+        .bind_lvalue()
+        .read())
+        + ((x4)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
-            .bind_lvalue())
-        .as_ptr() as *mut i32)));
+            .bind_lvalue()
+            .read()));
     {
         (x4) = (x3).take();
         (&raw mut (x4)).bind_lvalue()
@@ -163,7 +163,7 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Box<SafePointe
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
         .bind_lvalue())
-    .as_ptr() as *mut i32)) = (((*((((*(((*safe_ptr)
+    .as_ptr() as *mut i32)) = (((((*(((*safe_ptr)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| {
             v as *const SafePointer as *mut SafePointer
@@ -173,8 +173,8 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Box<SafePointe
         .ptr)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
-        .bind_lvalue())
-    .as_ptr() as *mut i32))
+        .bind_lvalue()
+        .read())
         + ((*(((pair)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const Pair as *mut Pair)
@@ -200,7 +200,7 @@ pub unsafe fn Consume_1(safe_ptr: ParameterObject<Option<Box<SafePointer>>>) -> 
     let _dtor_p = std::mem::DropGuard::new(&raw mut p, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    return ((*((((*(((x)
+    return ((((*(((x)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| {
             v as *const SafePointer as *mut SafePointer
@@ -210,8 +210,8 @@ pub unsafe fn Consume_1(safe_ptr: ParameterObject<Option<Box<SafePointer>>>) -> 
         .ptr)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
-        .bind_lvalue())
-    .as_ptr() as *mut i32))
+        .bind_lvalue()
+        .read())
         + ((*(p)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const Pair as *mut Pair))
@@ -440,11 +440,11 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((*(((p)
+        (((p)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
-            .bind_lvalue())
-        .as_ptr() as *mut i32))
+            .bind_lvalue()
+            .read())
             == (2))
     );
     (p) = None;

@@ -61,7 +61,6 @@ pub fn test_0() {
             .as_pointer()
             .bind_lvalue()
         })
-        .as_pointer()
         .read())
             == 1)
     );
@@ -115,7 +114,6 @@ pub fn test_1() {
             .as_pointer()
             .bind_lvalue()
         })
-        .as_pointer()
         .read())
             == 1)
     );

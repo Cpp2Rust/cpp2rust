@@ -36,18 +36,18 @@ unsafe fn main_0() -> i32 {
     (*g_ptr.offset((0) as isize)) = 13;
     (*g_ptr.offset((1) as isize)) = 14;
     assert!(
-        (((*(((g)
+        ((((g)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
             .add((0_usize))
-            .bind_lvalue())
-        .as_ptr() as *mut i32))
-            + (*(((g)
+            .bind_lvalue()
+            .read())
+            + ((g)
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
                 .add((1_usize))
-                .bind_lvalue())
-            .as_ptr() as *mut i32)))
+                .bind_lvalue()
+                .read()))
             == (27))
     );
     return 0;

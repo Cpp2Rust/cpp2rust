@@ -25,16 +25,7 @@ pub unsafe fn test_0() {
             (&raw mut (source).1).bind_rvalue(),
         );
     });
-    assert!(
-        ((*(((*(((&raw const (*(&mut target as *const (Option<Box<i32>>, i32))).0)
-            .bind_lvalue_const())
-        .as_ptr() as *mut Option<Box<i32>>))
-            .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
-            .bind_lvalue())
-        .as_ptr() as *mut i32))
-            == (1))
-    );
+    assert!((( ( ((( * (((&raw const (*((& mut target  as *const (Option<Box<i32>>, i32)))).0).bind_lvalue_const()).as_ptr() as *mut Option<Box<i32>> ) ) ).as_deref().map_or(::std::ptr::null_mut(), |v| v as *const i32  as *mut i32 ).bind_lvalue() .read()) ) == ( 1 ) ) ));
     assert!(
         ((*(((&raw const (*(&mut target as *const (Option<Box<i32>>, i32))).1).bind_lvalue_const())
             .as_ptr() as *mut i32))
@@ -63,14 +54,12 @@ pub unsafe fn test_1() {
         .is_null())
     );
     assert!(
-        ((*(((*(((&raw const (*(&mut moved as *const (Option<Box<i32>>, i32))).0)
-            .bind_lvalue_const())
-        .as_ptr() as *mut Option<Box<i32>>))
+        (((*(((&raw const (*(&mut moved as *const (Option<Box<i32>>, i32))).0).bind_lvalue_const())
+            .as_ptr() as *mut Option<Box<i32>>))
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
-            .bind_lvalue())
-        .as_ptr() as *mut i32))
-            == (3))
+            .bind_lvalue()
+            .read()) == (3))
     );
     assert!(
         ((*(((&raw const (*(&mut moved as *const (Option<Box<i32>>, i32))).1).bind_lvalue_const())
@@ -124,14 +113,14 @@ pub unsafe fn test_1() {
             .as_ptr() as *mut CxxVector<i32>)))
                 .bind_lvalue_const()
         )) == (2_usize))
-            && ((*((CxxVector::element(
+            && ((CxxVector::element(
                 (&mut (*(((&raw const (*(&mut copied as *const (CxxVector<i32>, i32))).0)
                     .bind_lvalue_const())
                 .as_ptr() as *mut CxxVector<i32>)))
                     .bind_lvalue(),
                 (1_usize)
-            ))
-            .as_ptr() as *mut i32))
+            )
+            .read())
                 == (7)))
     );
     let mut referent: i32 = 5;
@@ -203,13 +192,13 @@ pub unsafe fn test_2() {
             == (original))
     );
     assert!(
-        ((*(((*(((&raw const (*(&mut converted as *const (i64, Option<Box<i32>>))).1)
+        (((*(((&raw const (*(&mut converted as *const (i64, Option<Box<i32>>))).1)
             .bind_lvalue_const())
         .as_ptr() as *mut Option<Box<i32>>))
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
-            .bind_lvalue())
-        .as_ptr() as *mut i32))
+            .bind_lvalue()
+            .read())
             == (81))
     );
     assert!((( (( * (((&raw const (*((& mut source  as *const (i32, Option<Box<i32>>)))).1).bind_lvalue_const()).as_ptr() as *mut Option<Box<i32>> ) ) ).as_deref_mut().map_or(::std::ptr::null_mut(), |v| v as *mut i32 ) ).is_null() ));
@@ -253,16 +242,7 @@ pub unsafe fn test_3() {
             == (4_i64))
     );
     assert!((( ( (( * (((&raw const (*((& mut target  as *const (i64, Option<Box<i32>>)))).1).bind_lvalue_const()).as_ptr() as *mut Option<Box<i32>> ) ) ).as_deref_mut().map_or(::std::ptr::null_mut(), |v| v as *mut i32 ) ) == ( original ) ) ));
-    assert!(
-        ((*(((*(((&raw const (*(&mut target as *const (i64, Option<Box<i32>>))).1)
-            .bind_lvalue_const())
-        .as_ptr() as *mut Option<Box<i32>>))
-            .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
-            .bind_lvalue())
-        .as_ptr() as *mut i32))
-            == (9))
-    );
+    assert!((( ( ((( * (((&raw const (*((& mut target  as *const (i64, Option<Box<i32>>)))).1).bind_lvalue_const()).as_ptr() as *mut Option<Box<i32>> ) ) ).as_deref().map_or(::std::ptr::null_mut(), |v| v as *const i32  as *mut i32 ).bind_lvalue() .read()) ) == ( 9 ) ) ));
     assert!((( (( * (((&raw const (*((& mut source  as *const (i32, Option<Box<i32>>)))).1).bind_lvalue_const()).as_ptr() as *mut Option<Box<i32>> ) ) ).as_deref_mut().map_or(::std::ptr::null_mut(), |v| v as *mut i32 ) ).is_null() ));
 }
 pub unsafe fn test_4() {

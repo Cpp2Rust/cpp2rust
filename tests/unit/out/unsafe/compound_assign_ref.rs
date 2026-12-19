@@ -19,7 +19,7 @@ unsafe fn main_0() -> i32 {
     });
     CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (10)).bind_rvalue());
     (*((CxxVector::front((&mut v).bind_lvalue())).as_ptr() as *mut i32)) += 5;
-    assert!(((*((CxxVector::front((&mut v).bind_lvalue())).as_ptr() as *mut i32)) == (15)));
+    assert!(((CxxVector::front((&mut v).bind_lvalue()).read()) == (15)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

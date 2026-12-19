@@ -15,8 +15,8 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut p: (f64, i32) = ((1.5_f64), (2));
-    let mut first: f64 = (*(((p).get_mut::<0>().bind_lvalue()).as_ptr() as *mut f64));
-    let mut second: i32 = (*(((p).get_mut::<1>().bind_lvalue()).as_ptr() as *mut i32));
+    let mut first: f64 = ((p).get_mut::<0>().bind_lvalue().read());
+    let mut second: i32 = ((p).get_mut::<1>().bind_lvalue().read());
     let ref_: *mut i32 = (((p).get_mut::<1>().bind_lvalue()).as_ptr() as *mut i32);
     (*ref_) = 7;
     assert!(((first) == (1.5_f64)));

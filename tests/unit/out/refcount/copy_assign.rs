@@ -488,12 +488,8 @@ fn main_0() -> i32 {
     assign!(e2 = e1);
     assert!(
         (((CxxVector::size((field_ptr!(e2.as_pointer(), w)).bind_lvalue_const()) == 1_usize)
-            && (((CxxVector::element(
-                (field_ptr!(e2.as_pointer(), w)).bind_lvalue(),
-                (0_usize)
-            ))
-            .as_pointer()
-            .read())
+            && ((CxxVector::element((field_ptr!(e2.as_pointer(), w)).bind_lvalue(), (0_usize))
+                .read())
                 == 5))
             && (CxxVector::size((field_ptr!(e1.as_pointer(), w)).bind_lvalue_const()) == 1_usize))
     );

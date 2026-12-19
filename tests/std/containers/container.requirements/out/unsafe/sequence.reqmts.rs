@@ -108,11 +108,8 @@ pub unsafe fn test_0() {
         }
     };
     assert!(
-        (((*((CxxVector::element((&mut longs).bind_lvalue(), (0_usize))).as_ptr() as *mut i64))
-            == (1_i64))
-            && ((*((CxxVector::element((&mut longs).bind_lvalue(), (1_usize))).as_ptr()
-                as *mut i64))
-                == (2_i64)))
+        (((CxxVector::element((&mut longs).bind_lvalue(), (0_usize)).read()) == (1_i64))
+            && ((CxxVector::element((&mut longs).bind_lvalue(), (1_usize)).read()) == (2_i64)))
     );
 }
 #[repr(C)]
@@ -175,11 +172,8 @@ pub unsafe fn test_1() {
         }
     };
     assert!(
-        (((*((CxxVector::element((&mut ints).bind_lvalue(), (0_usize))).as_ptr() as *mut i32))
-            == (3))
-            && ((*((CxxVector::element((&mut ints).bind_lvalue(), (1_usize))).as_ptr()
-                as *mut i32))
-                == (4)))
+        (((CxxVector::element((&mut ints).bind_lvalue(), (0_usize)).read()) == (3))
+            && ((CxxVector::element((&mut ints).bind_lvalue(), (1_usize)).read()) == (4)))
     );
 }
 pub unsafe fn test_2() {
@@ -215,10 +209,8 @@ pub unsafe fn test_2() {
         )
     };
     assert!(
-        (((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr() as *mut i32))
-            == (4))
-            && ((*((CxxVector::element((&mut v).bind_lvalue(), (1_usize))).as_ptr() as *mut i32))
-                == (5)))
+        (((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).read()) == (4))
+            && ((CxxVector::element((&mut v).bind_lvalue(), (1_usize)).read()) == (5)))
     );
     {
         temporary!(__tmp_7: [ i32 ; 4] = ZeroInitialization::zero_init());
@@ -240,11 +232,8 @@ pub unsafe fn test_2() {
     };
     assert!(
         ((((CxxVector::size((&mut v).bind_lvalue_const())) == (4_usize))
-            && ((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr()
-                as *mut i32))
-                == (6)))
-            && ((*((CxxVector::element((&mut v).bind_lvalue(), (3_usize))).as_ptr() as *mut i32))
-                == (9)))
+            && ((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).read()) == (6)))
+            && ((CxxVector::element((&mut v).bind_lvalue(), (3_usize)).read()) == (9)))
     );
 }
 pub unsafe fn test_3() {
@@ -325,21 +314,14 @@ pub unsafe fn test_3() {
                     )
                 ))
                 .bind_lvalue_const()
-            )) && ((*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr()
-                as *mut i32))
-                == (4)))
+            )) && ((Indirection::indirection((&mut it).bind_lvalue_const()).read()) == (4)))
         )
     };
     assert!(
         (((((CxxVector::size((&mut v).bind_lvalue_const())) == (3_usize))
-            && ((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr()
-                as *mut i32))
-                == (1)))
-            && ((*((CxxVector::element((&mut v).bind_lvalue(), (1_usize))).as_ptr()
-                as *mut i32))
-                == (4)))
-            && ((*((CxxVector::element((&mut v).bind_lvalue(), (2_usize))).as_ptr() as *mut i32))
-                == (5)))
+            && ((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).read()) == (1)))
+            && ((CxxVector::element((&mut v).bind_lvalue(), (1_usize)).read()) == (4)))
+            && ((CxxVector::element((&mut v).bind_lvalue(), (2_usize)).read()) == (5)))
     );
     {
         temporary!(__tmp_18: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
@@ -465,11 +447,8 @@ pub unsafe fn test_4() {
     );
     assert!(
         ((((CxxVector::size((&mut v).bind_lvalue_const())) == (2_usize))
-            && ((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr()
-                as *mut i32))
-                == (4)))
-            && ((*((CxxVector::element((&mut v).bind_lvalue(), (1_usize))).as_ptr() as *mut i32))
-                == (5)))
+            && ((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).read()) == (4)))
+            && ((CxxVector::element((&mut v).bind_lvalue(), (1_usize)).read()) == (5)))
     );
     CxxVector::assign_list(
         (&mut v).bind_lvalue(),
@@ -478,11 +457,8 @@ pub unsafe fn test_4() {
     );
     assert!(
         ((((CxxVector::size((&mut v).bind_lvalue_const())) == (4_usize))
-            && ((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr()
-                as *mut i32))
-                == (6)))
-            && ((*((CxxVector::element((&mut v).bind_lvalue(), (3_usize))).as_ptr() as *mut i32))
-                == (9)))
+            && ((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).read()) == (6)))
+            && ((CxxVector::element((&mut v).bind_lvalue(), (3_usize)).read()) == (9)))
     );
 }
 #[repr(C)]
@@ -625,9 +601,8 @@ pub unsafe fn test_6() {
         ((CxxVector::front_const((&v).bind_lvalue_const())).as_ptr() as *const i32);
     assert!(
         (((*first) == (4))
-            && ((*((CxxVector::front_const((&v).bind_lvalue_const())).as_ptr() as *const i32))
-                == (*((CxxVector::element_const((&v).bind_lvalue_const(), (0_usize))).as_ptr()
-                    as *const i32))))
+            && ((CxxVector::front_const((&v).bind_lvalue_const()).read())
+                == (CxxVector::element_const((&v).bind_lvalue_const(), (0_usize)).read())))
     );
 }
 pub fn main() {

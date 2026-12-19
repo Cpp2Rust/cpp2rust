@@ -663,12 +663,11 @@ fn main_0() -> i32 {
         )
     };
     assert!(
-        (((match ((Rc::new(RefCell::new(Lt { v: 2 }))).as_pointer(),) {
+        ((match ((Rc::new(RefCell::new(Lt { v: 2 }))).as_pointer(),) {
             (__tmp_24,) => {
                 ({ (*m.borrow_mut()).subscript_move((__tmp_24), || 0_i32) })
             }
-        })
-        .as_pointer()
+        }
         .read())
             == 20)
     );

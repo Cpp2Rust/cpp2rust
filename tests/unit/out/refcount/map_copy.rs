@@ -35,12 +35,11 @@ fn main_0() -> i32 {
         .write(20)
     };
     assert!(
-        (((match ((Rc::new(RefCell::new(1))).as_pointer(),) {
+        ((match ((Rc::new(RefCell::new(1))).as_pointer(),) {
             (__tmp_4,) => {
                 ({ (*a.borrow_mut()).subscript_move((__tmp_4), || 0_i32) })
             }
-        })
-        .as_pointer()
+        }
         .read())
             == 10)
     );
@@ -68,12 +67,11 @@ fn main_0() -> i32 {
         .write(4)
     };
     assert!(
-        (((match ((Rc::new(RefCell::new(2))).as_pointer(),) {
+        ((match ((Rc::new(RefCell::new(2))).as_pointer(),) {
             (__tmp_9,) => {
                 ({ (*x.borrow_mut()).subscript_move((__tmp_9), || 0_i32) })
             }
-        })
-        .as_pointer()
+        }
         .read())
             == 3)
     );

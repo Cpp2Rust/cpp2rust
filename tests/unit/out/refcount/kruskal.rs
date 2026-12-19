@@ -284,23 +284,21 @@ impl DisjointSet {
     }
     pub fn find(this: LvalueRef<Self>, mut x: i32) -> i32 {
         let this = this.as_pointer();
-        if ((((this.with(|__s| __s.parent.clone()))
+        if (((this.with(|__s| __s.parent.clone()))
             .decay()
             .offset((x as usize))
-            .bind_lvalue())
-        .as_pointer()
-        .read())
+            .bind_lvalue()
+            .read())
             != x)
         {
             let __rhs = ({
                 DisjointSet::find(
                     LvalueRef::bind(this.clone()),
-                    (((this.with(|__s| __s.parent.clone()))
+                    ((this.with(|__s| __s.parent.clone()))
                         .decay()
                         .offset((x as usize))
-                        .bind_lvalue())
-                    .as_pointer()
-                    .read()),
+                        .bind_lvalue()
+                        .read()),
                 )
             });
             ((this.with(|__s| __s.parent.clone()))
@@ -310,12 +308,11 @@ impl DisjointSet {
             .as_pointer()
             .write(__rhs);
         }
-        return (((this.with(|__s| __s.parent.clone()))
+        return ((this.with(|__s| __s.parent.clone()))
             .decay()
             .offset((x as usize))
-            .bind_lvalue())
-        .as_pointer()
-        .read());
+            .bind_lvalue()
+            .read());
     }
     pub fn merge(this: LvalueRef<Self>, mut x: i32, mut y: i32) {
         let this = this.as_pointer();
@@ -324,18 +321,16 @@ impl DisjointSet {
         if (xset == yset) {
             return;
         }
-        if ((((this.with(|__s| __s.rank.clone()))
+        if (((this.with(|__s| __s.rank.clone()))
             .decay()
             .offset((xset as usize))
-            .bind_lvalue())
-        .as_pointer()
-        .read())
-            < (((this.with(|__s| __s.rank.clone()))
+            .bind_lvalue()
+            .read())
+            < ((this.with(|__s| __s.rank.clone()))
                 .decay()
                 .offset((yset as usize))
-                .bind_lvalue())
-            .as_pointer()
-            .read()))
+                .bind_lvalue()
+                .read()))
         {
             ((this.with(|__s| __s.parent.clone()))
                 .decay()
@@ -343,18 +338,16 @@ impl DisjointSet {
                 .bind_lvalue())
             .as_pointer()
             .write(yset);
-        } else if ((((this.with(|__s| __s.rank.clone()))
+        } else if (((this.with(|__s| __s.rank.clone()))
             .decay()
             .offset((xset as usize))
-            .bind_lvalue())
-        .as_pointer()
-        .read())
-            > (((this.with(|__s| __s.rank.clone()))
+            .bind_lvalue()
+            .read())
+            > ((this.with(|__s| __s.rank.clone()))
                 .decay()
                 .offset((yset as usize))
-                .bind_lvalue())
-            .as_pointer()
-            .read()))
+                .bind_lvalue()
+                .read()))
         {
             ((this.with(|__s| __s.parent.clone()))
                 .decay()
@@ -375,12 +368,11 @@ impl DisjointSet {
                 .bind_lvalue())
             .as_pointer()
             .write(
-                ((((this.with(|__s| __s.rank.clone()))
+                (((this.with(|__s| __s.rank.clone()))
                     .decay()
                     .offset((xset as usize))
-                    .bind_lvalue())
-                .as_pointer()
-                .read())
+                    .bind_lvalue()
+                    .read())
                     + 1),
             );
         }

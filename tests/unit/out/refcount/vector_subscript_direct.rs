@@ -58,9 +58,7 @@ pub fn sum_ref_1(v: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
         let mut i: usize = 0_usize;
         'loop_: while ({ i } < { CxxVector::size(((v).clone()).bind_lvalue_const()) }) {
             'for_body: {
-                s += ((CxxVector::element_const(((v).clone()).bind_lvalue_const(), (i)))
-                    .as_pointer()
-                    .read());
+                s += (CxxVector::element_const(((v).clone()).bind_lvalue_const(), (i)).read());
             }
             i.prefix_inc();
         }
@@ -84,12 +82,7 @@ fn main_0() -> i32 {
     (CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)))
         .as_pointer()
         .write(10);
-    assert!(
-        (((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)))
-            .as_pointer()
-            .read())
-            == 10)
-    );
+    assert!(((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).read()) == 10));
     {
         (CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)))
             .as_pointer()
@@ -99,38 +92,22 @@ fn main_0() -> i32 {
         .as_pointer()
         .with_mut(|__v| __v.postfix_inc());
     assert!(
-        ((((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)))
-            .as_pointer()
-            .read())
-            == 7)
-            && (((CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize)))
-                .as_pointer()
-                .read())
-                == 4))
+        (((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).read()) == 7)
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize)).read()) == 4))
     );
-    let __rhs = ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)))
-        .as_pointer()
-        .read());
+    let __rhs = (CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).read());
     (CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)))
         .as_pointer()
         .write(__rhs);
-    assert!(
-        (((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)))
-            .as_pointer()
-            .read())
-            == 7)
-    );
+    assert!(((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).read()) == 7));
     (CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)))
         .as_pointer()
         .write(0);
     assert!(
-        (((CxxVector::element(
+        ((CxxVector::element(
             (v.as_pointer()).bind_lvalue(),
-            (((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)))
-                .as_pointer()
-                .read()) as usize)
-        ))
-        .as_pointer()
+            ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).read()) as usize)
+        )
         .read())
             == 7)
     );
@@ -139,18 +116,13 @@ fn main_0() -> i32 {
         .as_pointer()
         .write(3);
     assert!(
-        ((i == 1)
-            && (((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)))
-                .as_pointer()
-                .read())
-                == 3))
+        ((i == 1) && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).read()) == 3))
     );
     assert!(
-        (((CxxVector::element(
+        ((CxxVector::element(
             (v.as_pointer()).bind_lvalue(),
             (({ push_and_index_0(LvalueRef::bind(v.as_pointer()),) }) as usize)
-        ))
-        .as_pointer()
+        )
         .read())
             == 42)
     );
@@ -162,20 +134,12 @@ fn main_0() -> i32 {
     .write(5);
     assert!(
         ((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 5_usize)
-            && (((CxxVector::element((v.as_pointer()).bind_lvalue(), (4_usize)))
-                .as_pointer()
-                .read())
-                == 5))
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (4_usize)).read()) == 5))
     );
     let mut p: Ptr<i32> =
         ((CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize))).as_pointer());
     p.write(9);
-    assert!(
-        (((CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize)))
-            .as_pointer()
-            .read())
-            == 9)
-    );
+    assert!(((CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize)).read()) == 9));
     assert!((({ sum_ref_1(LvalueRef::bind(v.as_pointer()),) }) == ((((3 + 0) + 9) + 42) + 5)));
     object!(h, Holder::constructor_1());
     CxxVector::resize(
@@ -202,11 +166,10 @@ fn main_0() -> i32 {
     )
     .write(5);
     assert!(
-        (((CxxVector::element(
+        ((CxxVector::element(
             (field_ptr!(h.as_pointer(), values)).bind_lvalue(),
             (1_usize)
-        ))
-        .as_pointer()
+        )
         .read())
             == 6)
     );
@@ -222,27 +185,22 @@ fn main_0() -> i32 {
         }) == 6)
     );
     let mut hp: Ptr<Holder> = (h.as_pointer());
-    let __rhs = (((CxxVector::element((field_ptr!(hp, values)).bind_lvalue(), (1_usize)))
-        .as_pointer()
-        .read())
-        + 1);
+    let __rhs =
+        ((CxxVector::element((field_ptr!(hp, values)).bind_lvalue(), (1_usize)).read()) + 1);
     (CxxVector::element((field_ptr!(hp, values)).bind_lvalue(), (0_usize)))
         .as_pointer()
         .write(__rhs);
-    let __rhs = ((CxxVector::element((field_ptr!(hp, values)).bind_lvalue(), (0_usize)))
-        .as_pointer()
-        .read());
+    let __rhs = (CxxVector::element((field_ptr!(hp, values)).bind_lvalue(), (0_usize)).read());
     field!(
         (CxxVector::element((field_ptr!(hp, points)).bind_lvalue(), (0_usize))).as_pointer(),
         x
     )
     .write(__rhs);
     assert!(
-        ((((CxxVector::element(
+        (((CxxVector::element(
             (field_ptr!(h.as_pointer(), values)).bind_lvalue(),
             (0_usize)
-        ))
-        .as_pointer()
+        )
         .read())
             == 7)
             && ((CxxVector::element(
@@ -315,29 +273,26 @@ fn main_0() -> i32 {
     .as_pointer()
     .write(8);
     assert!(
-        ((((CxxVector::element(
+        (((CxxVector::element(
             ((CxxVector::element((grid.as_pointer()).bind_lvalue(), (1_usize))).as_pointer())
                 .bind_lvalue(),
             (2_usize)
-        ))
-        .as_pointer()
+        )
         .read())
             == 8)
-            && (((CxxVector::element(
+            && ((CxxVector::element(
                 ((CxxVector::element((grid.as_pointer()).bind_lvalue(), (0_usize))).as_pointer())
                     .bind_lvalue(),
                 (2_usize)
-            ))
-            .as_pointer()
+            )
             .read())
                 == 0))
     );
-    let __rhs = ((CxxVector::element(
+    let __rhs = (CxxVector::element(
         ((CxxVector::element((grid.as_pointer()).bind_lvalue(), (1_usize))).as_pointer())
             .bind_lvalue(),
         (2_usize),
-    ))
-    .as_pointer()
+    )
     .read());
     (CxxVector::element(
         ((CxxVector::element((grid.as_pointer()).bind_lvalue(), (0_usize))).as_pointer())
@@ -346,12 +301,11 @@ fn main_0() -> i32 {
     ))
     .as_pointer()
     .write(__rhs);
-    let __rhs = ((CxxVector::element(
+    let __rhs = (CxxVector::element(
         ((CxxVector::element((grid.as_pointer()).bind_lvalue(), (0_usize))).as_pointer())
             .bind_lvalue(),
         (1_usize),
-    ))
-    .as_pointer()
+    )
     .read());
     {
         (CxxVector::element(
@@ -363,20 +317,18 @@ fn main_0() -> i32 {
         .with_mut(|__v| *__v = *__v + __rhs)
     };
     assert!(
-        ((((CxxVector::element(
+        (((CxxVector::element(
             ((CxxVector::element((grid.as_pointer()).bind_lvalue(), (0_usize))).as_pointer())
                 .bind_lvalue(),
             (1_usize)
-        ))
-        .as_pointer()
+        )
         .read())
             == 8)
-            && (((CxxVector::element(
+            && ((CxxVector::element(
                 ((CxxVector::element((grid.as_pointer()).bind_lvalue(), (1_usize))).as_pointer())
                     .bind_lvalue(),
                 (0_usize)
-            ))
-            .as_pointer()
+            )
             .read())
                 == 8))
     );

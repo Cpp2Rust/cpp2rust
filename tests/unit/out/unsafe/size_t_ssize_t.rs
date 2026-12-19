@@ -90,7 +90,7 @@ pub unsafe fn size_t_in_rules_3() {
         }
         (&raw mut (ar3)).bind_lvalue()
     };
-    assert!(((*(((&mut (ar3)[1]).bind_lvalue()).as_ptr() as *mut u64)) == (2_u64)));
+    assert!((((&mut (ar3)[1]).bind_lvalue().read()) == (2_u64)));
     let mut mx: usize = ((<u64>::MAX) as usize);
     let mut mn: usize = ((<u64>::MIN) as usize);
     assert!(((mx) > (mn)));
@@ -131,7 +131,7 @@ pub unsafe fn size_t_in_rules_3() {
     });
     assert!((((m2).len()) == (2_usize)));
     let mut p: (u64, u64) = ((1 as u64), (2 as u64));
-    assert!(((*(((p).get_mut::<0>().bind_lvalue()).as_ptr() as *mut u64)) == (1_u64)));
+    assert!((((p).get_mut::<0>().bind_lvalue().read()) == (1_u64)));
     object!(p2, ((u64, u64)), |p2| {
         temporary!(__tmp_7: (i32, i32) = ZeroInitialization::zero_init());
         match ((temporary!(__tmp_7 = ((3), (4))) as *mut (i32, i32)),) {
@@ -217,12 +217,12 @@ pub unsafe fn size_t_in_rules_3() {
         .bind_lvalue())
     .as_ptr() as *mut u64)) = 4_u64;
     assert!(
-        ((*(((ua)
+        (((ua)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut u64)
             .add((1_usize))
-            .bind_lvalue())
-        .as_ptr() as *mut u64))
+            .bind_lvalue()
+            .read())
             == (4_u64))
     );
     let mut u: Option<Box<u64>> = None;
@@ -243,11 +243,11 @@ pub unsafe fn size_t_in_rules_3() {
             .cast::<usize>();
     assert!(
         (((*up) == (3_usize))
-            && ((*(((u)
+            && (((u)
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |v| v as *const u64 as *mut u64)
-                .bind_lvalue())
-            .as_ptr() as *mut u64))
+                .bind_lvalue()
+                .read())
                 == (3_u64)))
     );
     object!(v, (CxxVector<u64>), |v| Constructor::constructor(
@@ -299,9 +299,7 @@ pub unsafe fn size_t_in_rules_3() {
     });
     assert!(
         (((CxxVector::size((&mut v).bind_lvalue_const())) == (4_usize))
-            && ((*((CxxVector::element((&mut v2).bind_lvalue(), (1_usize))).as_ptr()
-                as *mut u64))
-                == (2_u64)))
+            && ((CxxVector::element((&mut v2).bind_lvalue(), (1_usize)).read()) == (2_u64)))
     );
     let mut k: usize = 9_usize;
     CxxVector::push_back(
@@ -376,7 +374,7 @@ pub unsafe fn size_t_in_rules_3() {
             as *mut u64)))
             .cast::<usize>();
     (*elem) = k;
-    k = ((*((CxxVector::back((&mut v).bind_lvalue())).as_ptr() as *mut u64)) as usize);
+    k = ((CxxVector::back((&mut v).bind_lvalue()).read()) as usize);
     (m2).emplace(((k as u64), (k as u64)));
     {
         temporary!(__tmp_18: BidirectionalIterator<(u64, u64)> = ZeroInitialization::zero_init());
@@ -507,10 +505,7 @@ pub unsafe fn size_t_in_rules_3() {
             .bind_lvalue_const(),),
         )
     });
-    assert!(
-        ((*((Indirection::indirection((&mut ci).bind_lvalue_const())).as_ptr() as *const u64))
-            == (9_u64))
-    );
+    assert!(((Indirection::indirection((&mut ci).bind_lvalue_const()).read()) == (9_u64)));
 }
 pub fn main() {
     unsafe {

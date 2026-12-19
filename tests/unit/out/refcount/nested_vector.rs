@@ -28,11 +28,10 @@ fn main_0() -> i32 {
         (v2.as_pointer()).bind_lvalue_const(),
     );
     assert!(
-        (((CxxVector::at(
+        ((CxxVector::at(
             ((CxxVector::back((v1.as_pointer()).bind_lvalue())).as_pointer()).bind_lvalue(),
             (0_usize)
-        ))
-        .as_pointer()
+        )
         .read())
             == 1)
     );

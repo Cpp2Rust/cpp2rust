@@ -111,8 +111,7 @@ fn main_0() -> i32 {
                     (__end2.as_pointer()).bind_lvalue_const(),
                 ) {
                     let mut i: i32 =
-                        ((Indirection::indirection((__begin2.as_pointer()).bind_lvalue_const()))
-                            .as_pointer()
+                        (Indirection::indirection((__begin2.as_pointer()).bind_lvalue_const())
                             .read());
                     printf!(b"%d\n", (i + 3));
                 }
@@ -152,8 +151,7 @@ fn main_0() -> i32 {
                     (__end2.as_pointer()).bind_lvalue_const(),
                 ) {
                     let mut i: i32 =
-                        ((Indirection::indirection((__begin2.as_pointer()).bind_lvalue_const()))
-                            .as_pointer()
+                        (Indirection::indirection((__begin2.as_pointer()).bind_lvalue_const())
                             .read());
                     printf!(b"%d\n", i);
                 }

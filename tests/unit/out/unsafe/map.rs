@@ -57,25 +57,25 @@ unsafe fn main_0() -> i32 {
     (*(((m).subscript_move((&mut (1_i16)), || 0_u32)).as_ptr() as *mut u32)) = 2_u32;
     (*(((m).subscript_move((&mut (2_i16)), || 0_u32)).as_ptr() as *mut u32)) = 3_u32;
     assert!((((m).len()) == (3_usize)));
-    assert!(((*(((m).subscript_move((&mut (0_i16)), || 0_u32)).as_ptr() as *mut u32)) == (1_u32)));
-    assert!(((*(((m).subscript_move((&mut (1_i16)), || 0_u32)).as_ptr() as *mut u32)) == (2_u32)));
-    assert!(((*(((m).subscript_move((&mut (2_i16)), || 0_u32)).as_ptr() as *mut u32)) == (3_u32)));
+    assert!((((m).subscript_move((&mut (0_i16)), || 0_u32).read()) == (1_u32)));
+    assert!((((m).subscript_move((&mut (1_i16)), || 0_u32).read()) == (2_u32)));
+    assert!((((m).subscript_move((&mut (2_i16)), || 0_u32).read()) == (3_u32)));
     let mut x: i32 = 4;
     (*(((m).subscript_move((&mut (1_i16)), || 0_u32)).as_ptr() as *mut u32)) = (x as u32);
     assert!((((m).len()) == (3_usize)));
-    assert!(((*(((m).subscript_move((&mut (0_i16)), || 0_u32)).as_ptr() as *mut u32)) == (1_u32)));
-    assert!(((*(((m).subscript_move((&mut (1_i16)), || 0_u32)).as_ptr() as *mut u32)) == (4_u32)));
-    assert!(((*(((m).subscript_move((&mut (2_i16)), || 0_u32)).as_ptr() as *mut u32)) == (3_u32)));
-    foo_0((*(((m).subscript_move((&mut (0_i16)), || 0_u32)).as_ptr() as *mut u32)));
-    assert!(((*(((m).subscript_move((&mut (0_i16)), || 0_u32)).as_ptr() as *mut u32)) == (1_u32)));
+    assert!((((m).subscript_move((&mut (0_i16)), || 0_u32).read()) == (1_u32)));
+    assert!((((m).subscript_move((&mut (1_i16)), || 0_u32).read()) == (4_u32)));
+    assert!((((m).subscript_move((&mut (2_i16)), || 0_u32).read()) == (3_u32)));
+    foo_0(((m).subscript_move((&mut (0_i16)), || 0_u32).read()));
+    assert!((((m).subscript_move((&mut (0_i16)), || 0_u32).read()) == (1_u32)));
     bar_1(LvalueRef::bind(
         &mut (*(((m).subscript_move((&mut (2_i16)), || 0_u32)).as_ptr() as *mut u32)),
     ));
-    assert!(((*(((m).subscript_move((&mut (2_i16)), || 0_u32)).as_ptr() as *mut u32)) == (4_u32)));
+    assert!((((m).subscript_move((&mut (2_i16)), || 0_u32).read()) == (4_u32)));
     (*(((m).subscript_move((&mut (0_i16)), || 0_u32)).as_ptr() as *mut u32)) =
-        (*(((m).subscript_move((&mut (0_i16)), || 0_u32)).as_ptr() as *mut u32))
-            .wrapping_add((*(((m).subscript_move((&mut (2_i16)), || 0_u32)).as_ptr() as *mut u32)));
-    assert!(((*(((m).subscript_move((&mut (0_i16)), || 0_u32)).as_ptr() as *mut u32)) == (5_u32)));
+        ((m).subscript_move((&mut (0_i16)), || 0_u32).read())
+            .wrapping_add(((m).subscript_move((&mut (2_i16)), || 0_u32).read()));
+    assert!((((m).subscript_move((&mut (0_i16)), || 0_u32).read()) == (5_u32)));
     object!(end, (BidirectionalIterator<(i16, u32)>), |end| (end)
         .write((m).end()));
     object!(it, (BidirectionalIterator<(i16, u32)>), |it| (it)
@@ -174,7 +174,7 @@ unsafe fn main_0() -> i32 {
             .bind_lvalue_const())
         .as_ptr() as *mut u32)) as *mut u32);
     let mut x5: u32 = (*p);
-    assert!(((*(((m).subscript_move((&mut (4_i16)), || 0_u32)).as_ptr() as *mut u32)) == (5_u32)));
+    assert!((((m).subscript_move((&mut (4_i16)), || 0_u32).read()) == (5_u32)));
     assert!(
         ((*(((&raw const (*(Indirection::indirection((&mut it4).bind_lvalue_const()).as_ptr()
             as *const (i16, u32)))
@@ -186,7 +186,7 @@ unsafe fn main_0() -> i32 {
     assert!(((*p) == (5_u32)));
     assert!(((x5) == (5_u32)));
     (*p).prefix_inc();
-    assert!(((*(((m).subscript_move((&mut (4_i16)), || 0_u32)).as_ptr() as *mut u32)) == (6_u32)));
+    assert!((((m).subscript_move((&mut (4_i16)), || 0_u32).read()) == (6_u32)));
     assert!(
         ((*(((&raw const (*(Indirection::indirection((&mut it4).bind_lvalue_const()).as_ptr()
             as *const (i16, u32)))
@@ -360,26 +360,29 @@ unsafe fn main_0() -> i32 {
     let mut key0: (i32, i64) = ((1), (1 as i64));
     let mut value: f64 = 2_f64;
     (*(((other_map).subscript(&(key0), || 0_f64)).as_ptr() as *mut f64)) = value;
-    value = (*(((other_map).subscript(&(key0), || 0_f64)).as_ptr() as *mut f64));
+    value = ((other_map).subscript(&(key0), || 0_f64).read());
     assert!((((other_map).len()) == (1_usize)));
-    assert!(((*(((other_map).subscript(&(key0), || 0_f64)).as_ptr() as *mut f64)) == (value)));
+    assert!((((other_map).subscript(&(key0), || 0_f64).read()) == (value)));
     assert!((((m).len()) == (3_usize)));
     let mut k: i32 = 0;
     assert!(
-        ((*(((&raw mut (*(m).get(&(k as i16)).expect("out of range!")).1).bind_lvalue()).as_ptr()
-            as *mut u32))
+        (((&raw mut (*(m).get(&(k as i16)).expect("out of range!")).1)
+            .bind_lvalue()
+            .read())
             == (5_u32))
     );
     k.prefix_inc();
     assert!(
-        ((*(((&raw mut (*(m).get(&(k as i16)).expect("out of range!")).1).bind_lvalue()).as_ptr()
-            as *mut u32))
+        (((&raw mut (*(m).get(&(k as i16)).expect("out of range!")).1)
+            .bind_lvalue()
+            .read())
             == (4_u32))
     );
     k.prefix_inc();
     assert!(
-        ((*(((&raw mut (*(m).get(&(k as i16)).expect("out of range!")).1).bind_lvalue()).as_ptr()
-            as *mut u32))
+        (((&raw mut (*(m).get(&(k as i16)).expect("out of range!")).1)
+            .bind_lvalue()
+            .read())
             == (4_u32))
     );
     let mut m2: Map<i32, (i32, bool)> = Map::new();
@@ -548,8 +551,8 @@ unsafe fn main_0() -> i32 {
         })
     };
     assert!((((m3).len()) == (2_usize)));
-    assert!(((*(((m3).subscript_move((&mut (1)), || 0_i32)).as_ptr() as *mut i32)) == (2)));
-    assert!(((*(((m3).subscript_move((&mut (4)), || 0_i32)).as_ptr() as *mut i32)) == (5)));
+    assert!((((m3).subscript_move((&mut (1)), || 0_i32).read()) == (2)));
+    assert!((((m3).subscript_move((&mut (4)), || 0_i32).read()) == (5)));
     object!(hinted, (BidirectionalIterator<(i32, i32)>), |hinted| {
         temporary!(__tmp_22: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
         temporary!(__tmp_21: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
@@ -615,7 +618,7 @@ unsafe fn main_0() -> i32 {
             .bind_lvalue_const())
         .as_ptr() as *mut bool)) as bool)
     );
-    assert!(((*(((m3).subscript_move((&mut (8)), || 0_i32)).as_ptr() as *mut i32)) == (9)));
+    assert!((((m3).subscript_move((&mut (8)), || 0_i32).read()) == (9)));
     assert!((((m3).len()) == (4_usize)));
     let mut points: Map<i32, (i32, Point)> = Map::new();
     let _dtor_points = std::mem::DropGuard::new(&raw mut points, |__p| unsafe {
@@ -708,14 +711,15 @@ unsafe fn main_0() -> i32 {
     (*(((ptr_counts).subscript(&(ptr_key), || 0_i32)).as_ptr() as *mut i32)) = 2;
     (*(((ptr_counts).subscript(&(ptr_key), || 0_i32)).as_ptr() as *mut i32)) += 3;
     assert!((((ptr_counts).len()) == (2_usize)));
-    assert!(((*(((ptr_counts).subscript(&(ptr_key), || 0_i32)).as_ptr() as *mut i32)) == (5)));
+    assert!((((ptr_counts).subscript(&(ptr_key), || 0_i32).read()) == (5)));
     ptr_key = (&mut pk1 as *mut i32);
-    assert!(((*(((ptr_counts).subscript(&(ptr_key), || 0_i32)).as_ptr() as *mut i32)) == (1)));
+    assert!((((ptr_counts).subscript(&(ptr_key), || 0_i32).read()) == (1)));
     (*(((ptr_counts).subscript_move((&mut (&mut pk2 as *mut i32)), || 0_i32)).as_ptr()
         as *mut i32)) += 1;
     assert!(
-        ((*(((ptr_counts).subscript_move((&mut (&mut pk2 as *mut i32)), || 0_i32)).as_ptr()
-            as *mut i32))
+        (((ptr_counts)
+            .subscript_move((&mut (&mut pk2 as *mut i32)), || 0_i32)
+            .read())
             == (6))
     );
     assert!((((pk1) == (0)) && ((pk2) == (0))));
@@ -740,16 +744,12 @@ unsafe fn main_0() -> i32 {
             (((t).subscript_move((&mut (1_i64)), || 0_i32)).as_ptr() as *mut i32).bind_lvalue(),
             (((t).subscript_move((&mut (2_i64)), || 0_i32)).as_ptr() as *mut i32).bind_lvalue(),
         );
-        let mut x: i32 = ((*(((t).subscript_move((&mut (1_i64)), || 0_i32)).as_ptr() as *mut i32))
-            + (*(((t).subscript_move((&mut (2_i64)), || 0_i32)).as_ptr() as *mut i32)));
+        let mut x: i32 = (((t).subscript_move((&mut (1_i64)), || 0_i32).read())
+            + ((t).subscript_move((&mut (2_i64)), || 0_i32).read()));
         assert!(
-            (((((x) == (10))
-                && ((*(((t).subscript_move((&mut (1_i64)), || 0_i32)).as_ptr() as *mut i32))
-                    == (4)))
-                && ((*(((t).subscript_move((&mut (2_i64)), || 0_i32)).as_ptr() as *mut i32))
-                    == (6)))
-                && ((*(((t).subscript_move((&mut (3_i64)), || 0_i32)).as_ptr() as *mut i32))
-                    == (2)))
+            (((((x) == (10)) && (((t).subscript_move((&mut (1_i64)), || 0_i32).read()) == (4)))
+                && (((t).subscript_move((&mut (2_i64)), || 0_i32).read()) == (6)))
+                && (((t).subscript_move((&mut (3_i64)), || 0_i32).read()) == (2)))
         );
     }
     return 0;

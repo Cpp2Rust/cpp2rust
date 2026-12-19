@@ -78,7 +78,7 @@ unsafe fn main_0() -> i32 {
     let mut x4: i32 = 20;
     let mut p1: *mut i32 = (&mut x1 as *mut i32);
     let mut p2: *mut i32 = (&mut x2 as *mut i32);
-    let mut r1: i32 = (*(({
+    let mut r1: i32 = ({
         let __a: *const _ = (&mut x1);
         let __b: *const _ = (&mut x2);
         if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
@@ -86,9 +86,9 @@ unsafe fn main_0() -> i32 {
         } else {
             __a.bind_lvalue_const()
         }
-    })
-    .as_ptr() as *const i32));
-    let mut r2: i32 = (*(({
+    }
+    .read());
+    let mut r2: i32 = ({
         let __a: *const _ = (&mut x3);
         let __b: *const _ = (&mut x4);
         if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
@@ -96,9 +96,9 @@ unsafe fn main_0() -> i32 {
         } else {
             __a.bind_lvalue_const()
         }
-    })
-    .as_ptr() as *const i32));
-    let mut r3: i32 = (*(({
+    }
+    .read());
+    let mut r3: i32 = ({
         let __a: *const _ = (p1);
         let __b: *const _ = (&mut x2);
         if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
@@ -106,9 +106,9 @@ unsafe fn main_0() -> i32 {
         } else {
             __a.bind_lvalue_const()
         }
-    })
-    .as_ptr() as *const i32));
-    let mut r4: i32 = (*(({
+    }
+    .read());
+    let mut r4: i32 = ({
         let __a: *const _ = (p2);
         let __b: *const _ = (&mut x3);
         if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
@@ -116,8 +116,8 @@ unsafe fn main_0() -> i32 {
         } else {
             __a.bind_lvalue_const()
         }
-    })
-    .as_ptr() as *const i32));
+    }
+    .read());
     let mut r5: i32 = {
         temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
@@ -175,7 +175,7 @@ unsafe fn main_0() -> i32 {
     });
     assert!(((max) == (values.as_mut_ptr().offset((1) as isize))));
     assert!(
-        (((*(({
+        ((({
             let __a: *const _ = ((pick_3(0)).as_ptr() as *mut i32);
             let __b: *const _ = ((pick_3(1)).as_ptr() as *mut i32);
             if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
@@ -183,13 +183,13 @@ unsafe fn main_0() -> i32 {
             } else {
                 __a.bind_lvalue_const()
             }
-        })
-        .as_ptr() as *const i32))
+        }
+        .read())
             == (2))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) == (2)))
     );
     assert!(
-        (((*(({
+        ((({
             let __a: *const _ = ((pick_3(1)).as_ptr() as *mut i32);
             let __b: *const _ = ((pick_3(0)).as_ptr() as *mut i32);
             if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
@@ -197,8 +197,8 @@ unsafe fn main_0() -> i32 {
             } else {
                 __a.bind_lvalue_const()
             }
-        })
-        .as_ptr() as *const i32))
+        }
+        .read())
             == (1))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) == (4)))
     );

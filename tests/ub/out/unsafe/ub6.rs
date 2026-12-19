@@ -47,12 +47,12 @@ pub unsafe fn any_2(arr: LvalueRef<Option<Box<[*mut i32]>>>, n1: LvalueRef<i32>)
         'loop_: while ((i) < (*n1)) {
             'for_body: {
                 out = (out)
-                    || ((*(*(((*arr)
+                    || ((*((*arr)
                         .as_deref()
                         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut *mut i32)
                         .add((i as usize))
-                        .bind_lvalue())
-                    .as_ptr() as *mut *mut i32)))
+                        .bind_lvalue()
+                        .read()))
                         == (0));
             }
             i.prefix_inc();

@@ -694,17 +694,17 @@ unsafe fn main_0() -> i32 {
     });
     Swappable::swap((&mut o1).bind_lvalue(), (&mut o2).bind_lvalue());
     assert!(
-        (((*(((o1.p)
+        ((((o1.p)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
-            .bind_lvalue())
-        .as_ptr() as *mut i32))
+            .bind_lvalue()
+            .read())
             == (2))
-            && ((*(((o2.p)
+            && (((o2.p)
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
-                .bind_lvalue())
-            .as_ptr() as *mut i32))
+                .bind_lvalue()
+                .read())
                 == (1)))
     );
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));

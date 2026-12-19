@@ -1034,12 +1034,11 @@ pub fn test_3() {
         )
     };
     assert!(
-        (((match (new_version.as_pointer(),) {
+        ((match (new_version.as_pointer(),) {
             (__tmp_45,) => {
                 ({ (*downloads.borrow_mut()).subscript((__tmp_45), || 0_i32) })
             }
-        })
-        .as_pointer()
+        }
         .read())
             == 8)
     );

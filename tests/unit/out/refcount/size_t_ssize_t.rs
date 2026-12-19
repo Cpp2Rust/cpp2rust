@@ -102,12 +102,7 @@ pub fn size_t_in_rules_3() {
         }
         (ar3.as_pointer()).bind_lvalue()
     };
-    assert!(
-        ((((ar3.as_pointer()).decay().offset(1).bind_lvalue())
-            .as_pointer()
-            .read())
-            == 2_u64)
-    );
+    assert!((((ar3.as_pointer()).decay().offset(1).bind_lvalue().read()) == 2_u64));
     let mut mx: usize = ((<u64>::MAX) as usize);
     let mut mn: usize = ((<u64>::MIN) as usize);
     assert!((mx > mn));
@@ -193,12 +188,7 @@ pub fn size_t_in_rules_3() {
         Rc::new(RefCell::new((1 as u64))),
         Rc::new(RefCell::new((2 as u64))),
     )));
-    assert!(
-        ((({ (*p.borrow()).get_value::<0>().as_pointer().bind_lvalue() })
-            .as_pointer()
-            .read())
-            == 1_u64)
-    );
+    assert!(((({ (*p.borrow()).get_value::<0>().as_pointer().bind_lvalue() }).read()) == 1_u64));
     object!(p2, ((Value<u64>, Value<u64>)), |p2| {
         temporary!(__tmp_11: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(
@@ -326,12 +316,7 @@ pub fn size_t_in_rules_3() {
     ({ (*ua.borrow()).decay().offset((1_usize)).bind_lvalue() })
         .as_pointer()
         .write(4_u64);
-    assert!(
-        ((({ (*ua.borrow()).decay().offset((1_usize)).bind_lvalue() })
-            .as_pointer()
-            .read())
-            == 4_u64)
-    );
+    assert!(((({ (*ua.borrow()).decay().offset((1_usize)).bind_lvalue() }).read()) == 4_u64));
     let u: Value<Option<Value<u64>>> = Rc::new(RefCell::new(None));
     let _dtor_u = std::mem::DropGuard::new(u.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
@@ -340,10 +325,7 @@ pub fn size_t_in_rules_3() {
     let mut up: Ptr<usize> = ({ (*u.borrow()).as_pointer() }).reinterpret_cast::<usize>();
     assert!(
         (((up.read()) == 3_usize)
-            && ((({ (*u.borrow()).as_pointer().bind_lvalue() })
-                .as_pointer()
-                .read())
-                == 3_u64))
+            && ((({ (*u.borrow()).as_pointer().bind_lvalue() }).read()) == 3_u64))
     );
     object!(v, (CxxVector<u64>), |v| Constructor::constructor(
         (v.clone()),
@@ -397,10 +379,7 @@ pub fn size_t_in_rules_3() {
     });
     assert!(
         ((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 4_usize)
-            && (((CxxVector::element((v2.as_pointer()).bind_lvalue(), (1_usize)))
-                .as_pointer()
-                .read())
-                == 2_u64))
+            && ((CxxVector::element((v2.as_pointer()).bind_lvalue(), (1_usize)).read()) == 2_u64))
     );
     let k: Value<usize> = Rc::new(RefCell::new(9_usize));
     CxxVector::push_back(
@@ -482,9 +461,7 @@ pub fn size_t_in_rules_3() {
         .as_pointer())
     .reinterpret_cast::<usize>();
     elem.write({ (*k.borrow()) });
-    let __rhs = (((CxxVector::back((v.as_pointer()).bind_lvalue()))
-        .as_pointer()
-        .read()) as usize);
+    let __rhs = ((CxxVector::back((v.as_pointer()).bind_lvalue()).read()) as usize);
     (*k.borrow_mut()) = __rhs;
     {
         let mut __tmp_23 = {
@@ -682,12 +659,7 @@ pub fn size_t_in_rules_3() {
             .bind_lvalue_const(),),
         )
     });
-    assert!(
-        (((Indirection::indirection((ci.as_pointer()).bind_lvalue_const()))
-            .as_pointer()
-            .read())
-            == 9_u64)
-    );
+    assert!(((Indirection::indirection((ci.as_pointer()).bind_lvalue_const()).read()) == 9_u64));
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -759,7 +731,7 @@ fn main_0() -> i32 {
     }) as usize);
     let mut hi: usize = (({
         temporary!(__tmp_38: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ((match (temporary!(
+        (match (temporary!(
             __tmp_38 = Rc::new(RefCell::new(
                 (::std::mem::size_of::<i32>() as u64).wrapping_add((sz as u64))
             ))
@@ -775,8 +747,7 @@ fn main_0() -> i32 {
                     ((__tmp_37).clone()).bind_lvalue_const()
                 }
             }
-        })
-        .as_pointer()
+        }
         .read())
     }) as usize);
     assert!((lo == (::std::mem::size_of::<i64>() as usize).wrapping_add(10_usize)));

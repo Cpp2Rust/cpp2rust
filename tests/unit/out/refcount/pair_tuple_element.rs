@@ -15,12 +15,8 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new((1.5_f64))),
         Rc::new(RefCell::new((2))),
     )));
-    let mut first: f64 = (({ (*p.borrow()).get_value::<0>().as_pointer().bind_lvalue() })
-        .as_pointer()
-        .read());
-    let mut second: i32 = (({ (*p.borrow()).get_value::<1>().as_pointer().bind_lvalue() })
-        .as_pointer()
-        .read());
+    let mut first: f64 = (({ (*p.borrow()).get_value::<0>().as_pointer().bind_lvalue() }).read());
+    let mut second: i32 = (({ (*p.borrow()).get_value::<1>().as_pointer().bind_lvalue() }).read());
     let ref_: Ptr<i32> =
         ({ (*p.borrow()).get_value::<1>().as_pointer().bind_lvalue() }).as_pointer();
     ref_.write(7);

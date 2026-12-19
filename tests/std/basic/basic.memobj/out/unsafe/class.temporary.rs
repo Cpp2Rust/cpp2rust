@@ -219,20 +219,20 @@ pub unsafe fn test_14() {
     reset_3();
     let mut seen: i32 = {
         temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
-        (*(({
+        (({
             temporary!(__tmp_4 = 5);
             same_13(LvalueRef::bind(&mut __tmp_4))
         })
-        .as_ptr() as *const i32))
+        .read())
     };
     assert!(((seen) == (5)));
     {
         temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
-        seen = (*(({
+        seen = (({
             temporary!(__tmp_5 = (2.5_f64 as i32));
             same_13(LvalueRef::bind(&mut __tmp_5))
         })
-        .as_ptr() as *const i32))
+        .read())
     };
     assert!(((seen) == (2)));
     let mut alive: bool = {
@@ -1182,11 +1182,7 @@ pub unsafe fn test_50() {
             DefaultConstructible::default_constructor((numbers))
         });
         CxxVector::push_back_rvalue((&mut numbers).bind_lvalue(), (&mut (5)).bind_rvalue());
-        assert!(
-            ((*((CxxVector::element((&mut numbers).bind_lvalue(), (0_usize))).as_ptr()
-                as *mut i32))
-                == (5))
-        );
+        assert!(((CxxVector::element((&mut numbers).bind_lvalue(), (0_usize)).read()) == (5)));
     }
     assert!(((count_4()) == (2)));
 }

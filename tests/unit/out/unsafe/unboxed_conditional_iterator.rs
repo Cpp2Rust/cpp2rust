@@ -159,8 +159,7 @@ pub unsafe fn sum_4(v: LvalueRef<CxxVector<i32>>) -> i32 {
             )
         } {
             'for_body: {
-                s += (*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr()
-                    as *mut i32));
+                s += (Indirection::indirection((&mut it).bind_lvalue_const()).read());
             }
             PrefixIncrement::prefix_increment((&mut it).bind_lvalue());
         }

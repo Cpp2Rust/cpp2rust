@@ -66,12 +66,7 @@ fn main_0() -> i32 {
             ))
         )
     };
-    assert!(
-        (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
-            .as_pointer()
-            .read())
-            == 7)
-    );
+    assert!(((Indirection::indirection((it.as_pointer()).bind_lvalue_const()).read()) == 7));
     {
         temporary!(__tmp_5: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_6: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -143,14 +138,8 @@ fn main_0() -> i32 {
         }
     };
     assert!(
-        ((((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)))
-            .as_pointer()
-            .read())
-            == 4)
-            && (((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)))
-                .as_pointer()
-                .read())
-                == 7))
+        (((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).read()) == 4)
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).read()) == 7))
     );
     return 0;
 }

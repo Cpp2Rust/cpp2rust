@@ -68,18 +68,8 @@ fn main_0() -> i32 {
     });
     ({ (*b.borrow()).as_pointer().bind_lvalue() })
         .as_pointer()
-        .write(
-            (({ (*a.borrow()).as_pointer().bind_lvalue() })
-                .as_pointer()
-                .read()),
-        );
-    assert!(
-        ((sum
-            + (({ (*b.borrow()).as_pointer().bind_lvalue() })
-                .as_pointer()
-                .read()))
-            == 135)
-    );
+        .write((({ (*a.borrow()).as_pointer().bind_lvalue() }).read()));
+    assert!(((sum + (({ (*b.borrow()).as_pointer().bind_lvalue() }).read())) == 135));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

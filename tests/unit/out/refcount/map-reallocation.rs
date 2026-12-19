@@ -154,10 +154,7 @@ fn main_0() -> i32 {
     .as_pointer()
     .write(57005);
     assert!(
-        ((({ (*m.borrow_mut()).subscript((sentinel.as_pointer()), || 0_i32) })
-            .as_pointer()
-            .read())
-            == 57005)
+        ((({ (*m.borrow_mut()).subscript((sentinel.as_pointer()), || 0_i32) }).read()) == 57005)
     );
     assert!(((p.read()) == 57005));
     assert!(({ ((*m.borrow()).len() == (((N + 1) as u32) as usize)) }));

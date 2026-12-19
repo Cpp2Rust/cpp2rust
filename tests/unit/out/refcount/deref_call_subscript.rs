@@ -50,17 +50,15 @@ fn main_0() -> i32 {
     .as_pointer()
     .write(5_u8);
     assert!(
-        ((((CxxVector::element((({ get_1() }).as_pointer()).bind_lvalue(), (1_usize)))
-            .as_pointer()
-            .read()) as i32)
+        (((CxxVector::element((({ get_1() }).as_pointer()).bind_lvalue(), (1_usize)).read())
+            as i32)
             == 4)
     );
     assert!(
-        ((((CxxVector::element(
+        (((CxxVector::element(
             (({ (*v.borrow()).as_pointer().bind_lvalue() }).as_pointer()).bind_lvalue(),
             (2_usize)
-        ))
-        .as_pointer()
+        )
         .read()) as i32)
             == 5)
     );

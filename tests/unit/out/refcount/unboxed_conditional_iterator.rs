@@ -167,9 +167,7 @@ pub fn sum_4(v: LvalueRef<CxxVector<i32>>) -> i32 {
             )
         } {
             'for_body: {
-                s += ((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
-                    .as_pointer()
-                    .read());
+                s += (Indirection::indirection((it.as_pointer()).bind_lvalue_const()).read());
             }
             PrefixIncrement::prefix_increment((it.as_pointer()).bind_lvalue());
         }

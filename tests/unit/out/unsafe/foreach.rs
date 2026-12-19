@@ -36,8 +36,7 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut x: i32 = (*((Indirection::indirection((&mut __begin1).bind_lvalue_const()))
-                .as_ptr() as *mut i32));
+            let mut x: i32 = (Indirection::indirection((&mut __begin1).bind_lvalue_const()).read());
             sum += x;
         }
     }

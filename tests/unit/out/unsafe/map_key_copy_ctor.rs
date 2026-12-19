@@ -90,8 +90,9 @@ unsafe fn main_0() -> i32 {
             != 0
     };
     ok = ((ok as i32)
-        & (((*(((&raw mut (*(m).get(&(b)).expect("out of range!")).1).bind_lvalue()).as_ptr()
-            as *mut i32))
+        & ((((&raw mut (*(m).get(&(b)).expect("out of range!")).1)
+            .bind_lvalue()
+            .read())
             == (20)) as i32))
         != 0;
     ok = ((ok as i32)
@@ -143,8 +144,7 @@ unsafe fn main_0() -> i32 {
     };
     ok = ((ok as i32)
         & ((((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (2))
-            && ((*(((m).subscript(&(a), || 0_i32)).as_ptr() as *mut i32)) == (12)))
-            as i32))
+            && (((m).subscript(&(a), || 0_i32).read()) == (12))) as i32))
         != 0;
     let mut first: *const Key = {
         temporary!(__tmp_4: BidirectionalIterator<(Key, i32)> = ZeroInitialization::zero_init());
@@ -187,8 +187,7 @@ unsafe fn main_0() -> i32 {
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((2) + (5))) as i32))
         != 0;
     ok = ((ok as i32)
-        & (((((n).len()) == (5_usize))
-            && ((*(((n).subscript(&(a), || 0_i32)).as_ptr() as *mut i32)) == (12)))
+        & (((((n).len()) == (5_usize)) && (((n).subscript(&(a), || 0_i32).read()) == (12)))
             as i32))
         != 0;
     {

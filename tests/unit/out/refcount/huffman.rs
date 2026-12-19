@@ -98,37 +98,33 @@ impl MinHeap {
         let mut left: i32 = ((2 * idx) + 1);
         let mut right: i32 = ((2 * idx) + 2);
         if (left < this.with(|__s| __s.size))
-            && ((((this.with(|__s| __s.arr.clone()))
+            && (((this.with(|__s| __s.arr.clone()))
                 .decay()
                 .offset((left as usize))
-                .bind_lvalue())
-            .as_pointer()
-            .read())
+                .bind_lvalue()
+                .read())
             .with(|__s| __s.freq)
-                < (((this.with(|__s| __s.arr.clone()))
+                < ((this.with(|__s| __s.arr.clone()))
                     .decay()
                     .offset((smallest as usize))
-                    .bind_lvalue())
-                .as_pointer()
-                .read())
+                    .bind_lvalue()
+                    .read())
                 .with(|__s| __s.freq))
         {
             smallest = left;
         }
         if (right < this.with(|__s| __s.size))
-            && ((((this.with(|__s| __s.arr.clone()))
+            && (((this.with(|__s| __s.arr.clone()))
                 .decay()
                 .offset((right as usize))
-                .bind_lvalue())
-            .as_pointer()
-            .read())
+                .bind_lvalue()
+                .read())
             .with(|__s| __s.freq)
-                < (((this.with(|__s| __s.arr.clone()))
+                < ((this.with(|__s| __s.arr.clone()))
                     .decay()
                     .offset((smallest as usize))
-                    .bind_lvalue())
-                .as_pointer()
-                .read())
+                    .bind_lvalue()
+                    .read())
                 .with(|__s| __s.freq))
         {
             smallest = right;
@@ -137,20 +133,18 @@ impl MinHeap {
             ({
                 Swap_0(
                     LvalueRef::bind(
-                        (((this.with(|__s| __s.arr.clone()))
+                        ((this.with(|__s| __s.arr.clone()))
                             .decay()
                             .offset((smallest as usize))
-                            .bind_lvalue())
-                        .as_pointer()
-                        .read()),
+                            .bind_lvalue()
+                            .read()),
                     ),
                     LvalueRef::bind(
-                        (((this.with(|__s| __s.arr.clone()))
+                        ((this.with(|__s| __s.arr.clone()))
                             .decay()
                             .offset((idx as usize))
-                            .bind_lvalue())
-                        .as_pointer()
-                        .read()),
+                            .bind_lvalue()
+                            .read()),
                     ),
                 )
             });
@@ -159,12 +153,11 @@ impl MinHeap {
     }
     pub fn ExtractMin(this: LvalueRef<Self>) -> Ptr<MinHeapNode> {
         let this = this.as_pointer();
-        let mut out: Ptr<MinHeapNode> = (((this.with(|__s| __s.arr.clone()))
+        let mut out: Ptr<MinHeapNode> = ((this.with(|__s| __s.arr.clone()))
             .decay()
             .offset((0_usize))
-            .bind_lvalue())
-        .as_pointer()
-        .read());
+            .bind_lvalue()
+            .read());
         field!(this, size).with_mut(|__v| {
             __v.prefix_dec();
         });
@@ -174,12 +167,11 @@ impl MinHeap {
             .bind_lvalue())
         .as_pointer()
         .write(
-            (((this.with(|__s| __s.arr.clone()))
+            ((this.with(|__s| __s.arr.clone()))
                 .decay()
                 .offset((this.with(|__s| __s.size) as usize))
-                .bind_lvalue())
-            .as_pointer()
-            .read()),
+                .bind_lvalue()
+                .read()),
         );
         ({ MinHeap::Heapify(LvalueRef::bind(this.clone()), 0) });
         return out;
@@ -192,12 +184,11 @@ impl MinHeap {
         let mut i: i32 = (this.with(|__s| __s.size) - 1);
         'loop_: while (i != 0)
             && ({ node.with(|__s| __s.freq) } < {
-                (((this.with(|__s| __s.arr.clone()))
+                ((this.with(|__s| __s.arr.clone()))
                     .decay()
                     .offset((((i - 1) / 2) as usize))
-                    .bind_lvalue())
-                .as_pointer()
-                .read())
+                    .bind_lvalue()
+                    .read())
                 .with(|__s| __s.freq)
             })
         {
@@ -207,12 +198,11 @@ impl MinHeap {
                 .bind_lvalue())
             .as_pointer()
             .write(
-                (((this.with(|__s| __s.arr.clone()))
+                ((this.with(|__s| __s.arr.clone()))
                     .decay()
                     .offset((((i - 1) / 2) as usize))
-                    .bind_lvalue())
-                .as_pointer()
-                .read()),
+                    .bind_lvalue()
+                    .read()),
             );
             i = ((i - 1) / 2);
         }
@@ -245,7 +235,6 @@ impl MinHeap {
                                     .offset((i as usize))
                                     .bind_lvalue()
                             })
-                            .as_pointer()
                             .read()),
                             (({
                                 (*freq.upgrade().deref())
@@ -253,7 +242,6 @@ impl MinHeap {
                                     .offset((i as usize))
                                     .bind_lvalue()
                             })
-                            .as_pointer()
                             .read()),
                         )
                     });
@@ -400,7 +388,6 @@ pub fn CollectCode_3(
                             .offset(((next.read()) as usize))
                             .bind_lvalue()
                     })
-                    .as_pointer()
                     .read())
                         * 10),
                 );
@@ -419,7 +406,6 @@ pub fn CollectCode_3(
                                 .offset(((next.read()) as usize))
                                 .bind_lvalue()
                         })
-                        .as_pointer()
                         .read())
                     } + {
                         (({
@@ -428,7 +414,6 @@ pub fn CollectCode_3(
                                 .offset((i as usize))
                                 .bind_lvalue()
                         })
-                        .as_pointer()
                         .read())
                     }),
                 );
@@ -596,30 +581,12 @@ fn main_0() -> i32 {
         )
     }));
     assert!(
-        (((((((({ (*out.borrow()).decay().offset((0_usize)).bind_lvalue() })
-            .as_pointer()
-            .read())
-            == 0)
-            && ((({ (*out.borrow()).decay().offset((1_usize)).bind_lvalue() })
-                .as_pointer()
-                .read())
-                == 100))
-            && ((({ (*out.borrow()).decay().offset((2_usize)).bind_lvalue() })
-                .as_pointer()
-                .read())
-                == 101))
-            && ((({ (*out.borrow()).decay().offset((3_usize)).bind_lvalue() })
-                .as_pointer()
-                .read())
-                == 1100))
-            && ((({ (*out.borrow()).decay().offset((4_usize)).bind_lvalue() })
-                .as_pointer()
-                .read())
-                == 1101))
-            && ((({ (*out.borrow()).decay().offset((5_usize)).bind_lvalue() })
-                .as_pointer()
-                .read())
-                == 111))
+        (((((((({ (*out.borrow()).decay().offset((0_usize)).bind_lvalue() }).read()) == 0)
+            && ((({ (*out.borrow()).decay().offset((1_usize)).bind_lvalue() }).read()) == 100))
+            && ((({ (*out.borrow()).decay().offset((2_usize)).bind_lvalue() }).read()) == 101))
+            && ((({ (*out.borrow()).decay().offset((3_usize)).bind_lvalue() }).read()) == 1100))
+            && ((({ (*out.borrow()).decay().offset((4_usize)).bind_lvalue() }).read()) == 1101))
+            && ((({ (*out.borrow()).decay().offset((5_usize)).bind_lvalue() }).read()) == 111))
     );
     return 0;
 }

@@ -50,11 +50,7 @@ fn main_0() -> i32 {
     let mut ref_4: Ptr<i32> = (i4.as_pointer()).bind_lvalue().as_pointer();
     (ReferenceBinding::bind_lvalue(((ref_3).clone())))
         .as_pointer()
-        .write(
-            ((ReferenceBinding::bind_lvalue(((ref_4).clone())))
-                .as_pointer()
-                .read()),
-        );
+        .write((ReferenceBinding::bind_lvalue(((ref_4).clone())).read()));
     write!(
         (libcc2rs::cout().bind_lvalue()).as_pointer(),
         "{:} {:}\n",

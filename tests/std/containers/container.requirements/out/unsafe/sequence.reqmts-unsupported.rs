@@ -43,17 +43,16 @@ pub unsafe fn test_0() {
         }
     };
     assert!(
-        ((*(((*(((&raw const (*(((CxxVector::element((&mut pairs).bind_lvalue(), (0_usize)))
-            .as_ptr() as *mut (Option<Box<i32>>, i32))
+        (((*(((&raw const (*(((CxxVector::element((&mut pairs).bind_lvalue(), (0_usize))).as_ptr()
+            as *mut (Option<Box<i32>>, i32))
             as *const (Option<Box<i32>>, i32)))
             .0)
             .bind_lvalue_const())
         .as_ptr() as *mut Option<Box<i32>>))
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
-            .bind_lvalue())
-        .as_ptr() as *mut i32))
-            == (1))
+            .bind_lvalue()
+            .read()) == (1))
     );
     assert!(((( * (((&raw const (*((& mut source  as *const (Option<Box<i32>>, i32)))).0).bind_lvalue_const()).as_ptr() as *mut Option<Box<i32>> ) ) ).is_none() ));
     assert!(
@@ -75,17 +74,16 @@ pub unsafe fn test_1() {
     });
     CxxVector::push_back_rvalue((&mut pairs).bind_lvalue(), (&mut source).bind_rvalue());
     assert!(
-        ((*(((*(((&raw const (*(((CxxVector::element((&mut pairs).bind_lvalue(), (0_usize)))
-            .as_ptr() as *mut (Option<Box<i32>>, i32))
+        (((*(((&raw const (*(((CxxVector::element((&mut pairs).bind_lvalue(), (0_usize))).as_ptr()
+            as *mut (Option<Box<i32>>, i32))
             as *const (Option<Box<i32>>, i32)))
             .0)
             .bind_lvalue_const())
         .as_ptr() as *mut Option<Box<i32>>))
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
-            .bind_lvalue())
-        .as_ptr() as *mut i32))
-            == (1))
+            .bind_lvalue()
+            .read()) == (1))
     );
     assert!(((( * (((&raw const (*((& mut source  as *const (Option<Box<i32>>, i32)))).0).bind_lvalue_const()).as_ptr() as *mut Option<Box<i32>> ) ) ).is_none() ));
     assert!(

@@ -88,7 +88,7 @@ unsafe fn main_0() -> i32 {
         .1)
         .bind_lvalue_const())
     .as_ptr() as *mut i32)) = 57005;
-    assert!(((*(((m).subscript(&(sentinel), || 0_i32)).as_ptr() as *mut i32)) == (57005)));
+    assert!((((m).subscript(&(sentinel), || 0_i32).read()) == (57005)));
     assert!(((*p) == (57005)));
     assert!((((m).len()) == ((((N) + (1)) as u32) as usize)));
     let mut prev: i32 = -1_i32;

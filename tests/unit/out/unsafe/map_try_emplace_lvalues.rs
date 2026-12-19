@@ -915,7 +915,7 @@ unsafe fn main_0() -> i32 {
                     ) {
                         let mut k: i32 = (*__begin2);
                         assert!(
-                            ((*(((values).subscript(&(k), || 0_i32)).as_ptr() as *mut i32))
+                            (((values).subscript(&(k), || 0_i32).read())
                                 == (if (hit != 0) {
                                     42
                                 } else {
@@ -1627,7 +1627,7 @@ unsafe fn main_0() -> i32 {
                     ) {
                         let mut k: i32 = (*__begin2);
                         assert!(
-                            ((*(((values).subscript(&(k), || 0_i32)).as_ptr() as *mut i32))
+                            (((values).subscript(&(k), || 0_i32).read())
                                 == (if (hit != 0) {
                                     42
                                 } else {

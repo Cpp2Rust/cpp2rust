@@ -180,21 +180,19 @@ fn main_0() -> i32 {
                 }
                 printf!(
                     b"source=%d inserted=%d calls=%d\n",
-                    ((CxxVector::element(
+                    (CxxVector::element(
                         ((CxxVector::element((rows.as_pointer()).bind_lvalue(), (0_usize)))
                             .as_pointer())
                         .bind_lvalue(),
                         (2_usize)
-                    ))
-                    .as_pointer()
+                    )
                     .read()),
-                    ((CxxVector::element(
+                    (CxxVector::element(
                         ((CxxVector::element((rows.as_pointer()).bind_lvalue(), (1_usize)))
                             .as_pointer())
                         .bind_lvalue(),
                         (2_usize)
-                    ))
-                    .as_pointer()
+                    )
                     .read()),
                     (*calls.borrow())
                 );

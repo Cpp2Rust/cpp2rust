@@ -24,14 +24,8 @@ pub fn test_0() {
     );
     assert!(
         (((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 2_usize)
-            && (((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)))
-                .as_pointer()
-                .read())
-                == 2))
-            && (((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)))
-                .as_pointer()
-                .read())
-                == 3))
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).read()) == 2))
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).read()) == 3))
     );
     assert!(
         (CxxVector::erase_value(

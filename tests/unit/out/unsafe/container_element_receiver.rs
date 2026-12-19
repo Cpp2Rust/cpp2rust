@@ -53,14 +53,12 @@ pub unsafe fn sum_1(v: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
             )
         } {
             'for_body: {
-                total += (*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr()
-                    as *const i32));
+                total += (Indirection::indirection((&mut it).bind_lvalue_const()).read());
             }
             PrefixIncrement::prefix_increment((&mut it).bind_lvalue());
         }
     }
-    return ((total)
-        + (*((CxxVector::at_const((v).bind_lvalue_const(), (0_usize))).as_ptr() as *const i32)));
+    return ((total) + (CxxVector::at_const((v).bind_lvalue_const(), (0_usize)).read()));
 }
 pub fn main() {
     unsafe {
@@ -88,11 +86,9 @@ unsafe fn main_0() -> i32 {
     });
     assert!(((*CxxVector::data((h.ref_).bind_lvalue())) == (1)));
     (*((CxxVector::front((h.ref_).bind_lvalue())).as_ptr() as *mut i32)) = 9;
-    assert!(
-        ((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr() as *mut i32)) == (9))
-    );
+    assert!(((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).read()) == (9)));
     (*((CxxVector::front((h.ref_).bind_lvalue())).as_ptr() as *mut i32)) = 1;
-    assert!(((*((CxxVector::back((&mut h.vec_).bind_lvalue())).as_ptr() as *mut i32)) == (5)));
+    assert!(((CxxVector::back((&mut h.vec_).bind_lvalue()).read()) == (5)));
     let mut p: *mut CxxVector<i32> = (&mut h.vec_ as *mut CxxVector<i32>);
     assert!(((*CxxVector::data((p).bind_lvalue())) == (4)));
     (*((CxxVector::front(
@@ -101,10 +97,7 @@ unsafe fn main_0() -> i32 {
             .bind_lvalue(),
     ))
     .as_ptr() as *mut i32)) = 7;
-    assert!(
-        ((*((CxxVector::element((&mut h.vec_).bind_lvalue(), (0_usize))).as_ptr() as *mut i32))
-            == (7))
-    );
+    assert!(((CxxVector::element((&mut h.vec_).bind_lvalue(), (0_usize)).read()) == (7)));
     let mut m: Map<i32, (i32, CxxVector<i32>)> = Map::new();
     let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
@@ -118,7 +111,7 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_1: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         assert!(
-            ((*((Indirection::indirection(
+            ((Indirection::indirection(
                 (temporary!(
                     __tmp_1,
                     (&raw mut __tmp_1).write(CxxVector::begin(
@@ -128,16 +121,13 @@ unsafe fn main_0() -> i32 {
                     ))
                 ))
                 .bind_lvalue_const()
-            ))
-            .as_ptr() as *mut i32))
+            )
+            .read())
                 == (8))
         )
     };
     let c: *const CxxVector<i32> = &v;
-    assert!(
-        ((*((CxxVector::at_const((c).bind_lvalue_const(), (2_usize))).as_ptr() as *const i32))
-            == (3))
-    );
+    assert!(((CxxVector::at_const((c).bind_lvalue_const(), (2_usize)).read()) == (3)));
     assert!(((sum_1(LvalueRef::bind(&v),)) == (7)));
     return 0;
 }

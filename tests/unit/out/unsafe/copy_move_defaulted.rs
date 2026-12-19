@@ -597,9 +597,7 @@ unsafe fn main_0() -> i32 {
     });
     assert!(
         (((((q.n) == (3)) && ((CxxVector::size((&mut q.data).bind_lvalue_const())) == (3_usize)))
-            && ((*((CxxVector::element((&mut q.data).bind_lvalue(), (2_usize))).as_ptr()
-                as *mut i32))
-                == (3)))
+            && ((CxxVector::element((&mut q.data).bind_lvalue(), (2_usize)).read()) == (3)))
             && (CxxVector::empty((&mut p.data).bind_lvalue_const())))
     );
     object!(r, Buffer::constructor_1(1));
@@ -679,11 +677,11 @@ unsafe fn main_0() -> i32 {
         (((((o2.n) == (5))
             && ((CxxVector::size((&mut o2.data).bind_lvalue_const())) == (1_usize)))
             && ((o2.arr[(1) as usize]) == (6)))
-            && ((*(((o2.p)
+            && (((o2.p)
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
-                .bind_lvalue())
-            .as_ptr() as *mut i32))
+                .bind_lvalue()
+                .read())
                 == (7)))
     );
     assert!(
@@ -697,15 +695,13 @@ unsafe fn main_0() -> i32 {
     assign!(o3 = RvalueRef(o2));
     assert!(
         (((((o3.n) == (5))
-            && ((*((CxxVector::element((&mut o3.data).bind_lvalue(), (0_usize))).as_ptr()
-                as *mut i32))
-                == (5)))
+            && ((CxxVector::element((&mut o3.data).bind_lvalue(), (0_usize)).read()) == (5)))
             && ((o3.arr[(0) as usize]) == (5)))
-            && ((*(((o3.p)
+            && (((o3.p)
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
-                .bind_lvalue())
-            .as_ptr() as *mut i32))
+                .bind_lvalue()
+                .read())
                 == (7)))
     );
     assert!(
@@ -739,8 +735,7 @@ unsafe fn main_0() -> i32 {
     object!(c4, Copyable::constructor_1());
     assign!(c4 = RvalueRef(c3));
     assert!(
-        (((*((CxxVector::element((&mut c4.data).bind_lvalue(), (1_usize))).as_ptr() as *mut i32))
-            == (2))
+        (((CxxVector::element((&mut c4.data).bind_lvalue(), (1_usize)).read()) == (2))
             && (CxxVector::empty((&mut c3.data).bind_lvalue_const())))
     );
     object!(h1, Holder::constructor_1(4));
@@ -757,11 +752,11 @@ unsafe fn main_0() -> i32 {
     });
     assert!(
         (((((h2.inner.x) == (4)) && ((h2.e.v) == (4)))
-            && ((*(((h2.p)
+            && (((h2.p)
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
-                .bind_lvalue())
-            .as_ptr() as *mut i32))
+                .bind_lvalue()
+                .read())
                 == (9)))
             && (((h1.p)
                 .as_deref_mut()
@@ -772,11 +767,11 @@ unsafe fn main_0() -> i32 {
     assign!(h3 = RvalueRef(h2));
     assert!(
         (((((h3.inner.x) == (4)) && ((h3.e.arr[(1) as usize]) == (5)))
-            && ((*(((h3.p)
+            && (((h3.p)
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
-                .bind_lvalue())
-            .as_ptr() as *mut i32))
+                .bind_lvalue()
+                .read())
                 == (9)))
             && (((h2.p)
                 .as_deref_mut()

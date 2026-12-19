@@ -24,8 +24,9 @@ impl Holder {
     }
 }
 pub fn read_val_0(mut h: Ptr<Holder>) -> i32 {
-    return (((h.with(|__s| __s.val.clone())).as_pointer().bind_lvalue())
+    return ((h.with(|__s| __s.val.clone()))
         .as_pointer()
+        .bind_lvalue()
         .read());
 }
 pub fn write_val_1(mut h: Ptr<Holder>, mut v: i32) {

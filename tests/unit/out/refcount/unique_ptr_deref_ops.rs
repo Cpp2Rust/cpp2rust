@@ -34,12 +34,8 @@ fn main_0() -> i32 {
     let _dtor_q = std::mem::DropGuard::new(q.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    let mut sum: i32 = ((({ (*p.borrow()).as_pointer().bind_lvalue() })
-        .as_pointer()
-        .read())
-        + (({ (*q.borrow()).as_pointer().bind_lvalue() })
-            .as_pointer()
-            .read()));
+    let mut sum: i32 = ((({ (*p.borrow()).as_pointer().bind_lvalue() }).read())
+        + (({ (*q.borrow()).as_pointer().bind_lvalue() }).read()));
     assert!((sum == 25));
     return 0;
 }

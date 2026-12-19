@@ -66,8 +66,8 @@ pub unsafe fn string_size_10(s: ParameterObject<Vec<libc::c_char>>) -> usize {
 }
 pub unsafe fn vector_sum_11(v: ParameterObject<CxxVector<i32>>) -> i32 {
     let v = (v.as_ptr() as *mut CxxVector<i32>);
-    return ((*((CxxVector::element((v).bind_lvalue(), (0_usize))).as_ptr() as *mut i32))
-        + (*((CxxVector::element((v).bind_lvalue(), (1_usize))).as_ptr() as *mut i32)));
+    return ((CxxVector::element((v).bind_lvalue(), (0_usize)).read())
+        + (CxxVector::element((v).bind_lvalue(), (1_usize)).read()));
 }
 pub unsafe fn is_less_12(mut o: libcc2rs::StrongOrdering) -> bool {
     return libcc2rs::is_lt((o));

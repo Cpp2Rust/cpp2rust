@@ -161,18 +161,9 @@ fn main_0() -> i32 {
     });
     assert!((CxxVector::size((v1.as_pointer()).bind_lvalue_const()) == 3_usize));
     assert!(
-        (((((CxxVector::element((v1.as_pointer()).bind_lvalue(), (0_usize)))
-            .as_pointer()
-            .read())
-            == 1_u32)
-            && (((CxxVector::element((v1.as_pointer()).bind_lvalue(), (1_usize)))
-                .as_pointer()
-                .read())
-                == 2_u32))
-            && (((CxxVector::element((v1.as_pointer()).bind_lvalue(), (2_usize)))
-                .as_pointer()
-                .read())
-                == 3_u32))
+        ((((CxxVector::element((v1.as_pointer()).bind_lvalue(), (0_usize)).read()) == 1_u32)
+            && ((CxxVector::element((v1.as_pointer()).bind_lvalue(), (1_usize)).read()) == 2_u32))
+            && ((CxxVector::element((v1.as_pointer()).bind_lvalue(), (2_usize)).read()) == 3_u32))
     );
     object!(v2, (CxxVector<u64>), |v2| {
         temporary!(__tmp_2: Value<Ptr< u32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -197,18 +188,9 @@ fn main_0() -> i32 {
     });
     assert!((CxxVector::size((v2.as_pointer()).bind_lvalue_const()) == 3_usize));
     assert!(
-        (((((CxxVector::element((v2.as_pointer()).bind_lvalue(), (0_usize)))
-            .as_pointer()
-            .read())
-            == 1_u64)
-            && (((CxxVector::element((v2.as_pointer()).bind_lvalue(), (1_usize)))
-                .as_pointer()
-                .read())
-                == 2_u64))
-            && (((CxxVector::element((v2.as_pointer()).bind_lvalue(), (2_usize)))
-                .as_pointer()
-                .read())
-                == 3_u64))
+        ((((CxxVector::element((v2.as_pointer()).bind_lvalue(), (0_usize)).read()) == 1_u64)
+            && ((CxxVector::element((v2.as_pointer()).bind_lvalue(), (1_usize)).read()) == 2_u64))
+            && ((CxxVector::element((v2.as_pointer()).bind_lvalue(), (2_usize)).read()) == 3_u64))
     );
     object!(v3, (CxxVector<i32>), |v3| {
         temporary!(__tmp_4: Value<Ptr< u32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -233,18 +215,9 @@ fn main_0() -> i32 {
     });
     assert!((CxxVector::size((v3.as_pointer()).bind_lvalue_const()) == 3_usize));
     assert!(
-        (((((CxxVector::element((v3.as_pointer()).bind_lvalue(), (0_usize)))
-            .as_pointer()
-            .read())
-            == 1)
-            && (((CxxVector::element((v3.as_pointer()).bind_lvalue(), (1_usize)))
-                .as_pointer()
-                .read())
-                == 2))
-            && (((CxxVector::element((v3.as_pointer()).bind_lvalue(), (2_usize)))
-                .as_pointer()
-                .read())
-                == 3))
+        ((((CxxVector::element((v3.as_pointer()).bind_lvalue(), (0_usize)).read()) == 1)
+            && ((CxxVector::element((v3.as_pointer()).bind_lvalue(), (1_usize)).read()) == 2))
+            && ((CxxVector::element((v3.as_pointer()).bind_lvalue(), (2_usize)).read()) == 3))
     );
     let src1: Value<Box<[u32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1_u32, 2_u32, 3_u32])));
     object!(v4, (CxxVector<u32>), |v4| {
@@ -270,18 +243,9 @@ fn main_0() -> i32 {
     });
     assert!((CxxVector::size((v4.as_pointer()).bind_lvalue_const()) == 3_usize));
     assert!(
-        (((((CxxVector::element((v4.as_pointer()).bind_lvalue(), (0_usize)))
-            .as_pointer()
-            .read())
-            == 1_u32)
-            && (((CxxVector::element((v4.as_pointer()).bind_lvalue(), (1_usize)))
-                .as_pointer()
-                .read())
-                == 2_u32))
-            && (((CxxVector::element((v4.as_pointer()).bind_lvalue(), (2_usize)))
-                .as_pointer()
-                .read())
-                == 3_u32))
+        ((((CxxVector::element((v4.as_pointer()).bind_lvalue(), (0_usize)).read()) == 1_u32)
+            && ((CxxVector::element((v4.as_pointer()).bind_lvalue(), (1_usize)).read()) == 2_u32))
+            && ((CxxVector::element((v4.as_pointer()).bind_lvalue(), (2_usize)).read()) == 3_u32))
     );
     let mut lit_end: Ptr<i8> = (Ptr::<i8>::from_string_literal(b"abc")).to_end();
     assert!(((((lit_end.offset(-((1) as isize))).read()) as i32) == (('\0' as i8) as i32)));
@@ -315,13 +279,8 @@ fn main_0() -> i32 {
     });
     assert!((CxxVector::size((v5.as_pointer()).bind_lvalue_const()) == 5_usize));
     assert!(
-        (((((CxxVector::element((v5.as_pointer()).bind_lvalue(), (0_usize)))
-            .as_pointer()
-            .read()) as i32)
-            == 10)
-            && ((((CxxVector::element((v5.as_pointer()).bind_lvalue(), (4_usize)))
-                .as_pointer()
-                .read()) as i32)
+        ((((CxxVector::element((v5.as_pointer()).bind_lvalue(), (0_usize)).read()) as i32) == 10)
+            && (((CxxVector::element((v5.as_pointer()).bind_lvalue(), (4_usize)).read()) as i32)
                 == 50))
     );
     let m: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
@@ -636,14 +595,8 @@ fn main_0() -> i32 {
         }
     });
     assert!(
-        ((((CxxVector::element((v8.as_pointer()).bind_lvalue(), (0_usize)))
-            .as_pointer()
-            .read())
-            == 40_i64)
-            && (((CxxVector::element((v8.as_pointer()).bind_lvalue(), (1_usize)))
-                .as_pointer()
-                .read())
-                == 50_i64))
+        (((CxxVector::element((v8.as_pointer()).bind_lvalue(), (0_usize)).read()) == 40_i64)
+            && ((CxxVector::element((v8.as_pointer()).bind_lvalue(), (1_usize)).read()) == 50_i64))
     );
     let counters: Value<Box<[Counter]>> = Rc::new(RefCell::new(Box::<[_]>::from([
         Counter { hits: 1 },
@@ -795,12 +748,11 @@ fn main_0() -> i32 {
                 .as_pointer()
                 .with(|__s| __s.key)
                 == 3))
-            && (((match ((Rc::new(RefCell::new(3))).as_pointer(),) {
+            && ((match ((Rc::new(RefCell::new(3))).as_pointer(),) {
                 (__tmp_35,) => {
                     ({ (*m.borrow_mut()).subscript_move((__tmp_35), || 0_i32) })
                 }
-            })
-            .as_pointer()
+            }
             .read())
                 == 31))
     );
@@ -839,12 +791,11 @@ fn main_0() -> i32 {
         ((!((CxxVector::element((v12.as_pointer()).bind_lvalue(), (0_usize)))
             .as_pointer()
             .with(|__s| __s.mutated)))
-            && (((match ((Rc::new(RefCell::new(3))).as_pointer(),) {
+            && ((match ((Rc::new(RefCell::new(3))).as_pointer(),) {
                 (__tmp_38,) => {
                     ({ (*m.borrow_mut()).subscript_move((__tmp_38), || 0_i32) })
                 }
-            })
-            .as_pointer()
+            }
             .read())
                 == 31))
     );

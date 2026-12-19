@@ -178,20 +178,20 @@ unsafe fn main_0() -> i32 {
                 }
                 libc::printf(
                     c"source=%d inserted=%d calls=%d\n".as_ptr() as *const libc::c_char,
-                    (*((CxxVector::element(
+                    (CxxVector::element(
                         ((CxxVector::element((&mut rows).bind_lvalue(), (0_usize))).as_ptr()
                             as *mut CxxVector<i32>)
                             .bind_lvalue(),
                         (2_usize),
-                    ))
-                    .as_ptr() as *mut i32)),
-                    (*((CxxVector::element(
+                    )
+                    .read()),
+                    (CxxVector::element(
                         ((CxxVector::element((&mut rows).bind_lvalue(), (1_usize))).as_ptr()
                             as *mut CxxVector<i32>)
                             .bind_lvalue(),
                         (2_usize),
-                    ))
-                    .as_ptr() as *mut i32)),
+                    )
+                    .read()),
                     (calls),
                 );
             }

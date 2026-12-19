@@ -65,12 +65,8 @@ pub fn string_size_10(s: ParameterObject<Vec<i8>>) -> usize {
 }
 pub fn vector_sum_11(v: ParameterObject<CxxVector<i32>>) -> i32 {
     let v = v.as_pointer();
-    return (((CxxVector::element(((v).clone()).bind_lvalue(), (0_usize)))
-        .as_pointer()
-        .read())
-        + ((CxxVector::element(((v).clone()).bind_lvalue(), (1_usize)))
-            .as_pointer()
-            .read()));
+    return ((CxxVector::element(((v).clone()).bind_lvalue(), (0_usize)).read())
+        + (CxxVector::element(((v).clone()).bind_lvalue(), (1_usize)).read()));
 }
 pub fn is_less_12(o: libcc2rs::StrongOrdering) -> bool {
     let o: Value<libcc2rs::StrongOrdering> = Rc::new(RefCell::new(o));

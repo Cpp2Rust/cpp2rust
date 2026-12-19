@@ -253,7 +253,7 @@ thread_local!(
         temporary!(__tmp_20: Value<Item > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (({
             temporary!(
-                __tmp_15 = Rc::new(RefCell::new(Box::<[_]>::from([((match (
+                __tmp_15 = Rc::new(RefCell::new(Box::<[_]>::from([(match (
                     temporary!(__tmp_17 = Rc::new(RefCell::new(7))),
                     temporary!(__tmp_19 = Rc::new(RefCell::new(8))),
                 ) {
@@ -267,15 +267,14 @@ thread_local!(
                             ((__tmp_16).clone()).bind_lvalue_const()
                         }
                     }
-                })
-                .as_pointer()
+                }
                 .read()),])))
             );
             read_array_7(__tmp_15.decay())
         }) + ({
             temporary!(
                 __tmp_20 = Rc::new(RefCell::new(Item {
-                    value: ((match (
+                    value: (match (
                         temporary!(__tmp_22 = Rc::new(RefCell::new(9))),
                         temporary!(__tmp_24 = Rc::new(RefCell::new(10))),
                     ) {
@@ -289,8 +288,7 @@ thread_local!(
                                 ((__tmp_21).clone()).bind_lvalue_const()
                             }
                         }
-                    })
-                    .as_pointer()
+                    }
                     .read()),
                 }))
             );

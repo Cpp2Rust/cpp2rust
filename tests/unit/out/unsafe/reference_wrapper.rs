@@ -44,7 +44,7 @@ unsafe fn main_0() -> i32 {
     let mut ref_3: *mut i32 = (&mut i3).bind_lvalue().as_ptr();
     let mut ref_4: *mut i32 = (&mut i4).bind_lvalue().as_ptr();
     (*((ReferenceBinding::bind_lvalue((ref_3))).as_ptr() as *mut i32)) =
-        (*((ReferenceBinding::bind_lvalue((ref_4))).as_ptr() as *mut i32));
+        (ReferenceBinding::bind_lvalue((ref_4)).read());
     write!(
         (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)),
         "{:} {:}\n",

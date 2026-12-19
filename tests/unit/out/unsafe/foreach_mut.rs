@@ -30,8 +30,7 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut x: i32 = (*((Indirection::indirection((&mut __begin1).bind_lvalue_const()))
-                .as_ptr() as *mut i32));
+            let mut x: i32 = (Indirection::indirection((&mut __begin1).bind_lvalue_const()).read());
             sum += (*x.prefix_inc());
         }
     }
@@ -44,8 +43,7 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let x: i32 = (*((Indirection::indirection((&mut __begin1).bind_lvalue_const())).as_ptr()
-                as *mut i32));
+            let x: i32 = (Indirection::indirection((&mut __begin1).bind_lvalue_const()).read());
             sum += x;
         }
     }
@@ -109,8 +107,8 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut p: *mut i32 = (*((Indirection::indirection((&mut __begin1).bind_lvalue_const()))
-                .as_ptr() as *mut *mut i32));
+            let mut p: *mut i32 =
+                (Indirection::indirection((&mut __begin1).bind_lvalue_const()).read());
             (*p) += 5;
         }
     }
@@ -124,8 +122,8 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let p: *mut i32 = (*((Indirection::indirection((&mut __begin1).bind_lvalue_const()))
-                .as_ptr() as *mut *mut i32));
+            let p: *mut i32 =
+                (Indirection::indirection((&mut __begin1).bind_lvalue_const()).read());
             sum += (*p);
         }
     }
@@ -139,8 +137,8 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut p: *mut i32 = (*((Indirection::indirection((&mut __begin1).bind_lvalue_const()))
-                .as_ptr() as *mut *mut i32));
+            let mut p: *mut i32 =
+                (Indirection::indirection((&mut __begin1).bind_lvalue_const()).read());
             (*p) += 5;
         }
     }
@@ -155,9 +153,7 @@ unsafe fn main_0() -> i32 {
             (&mut __end1).bind_lvalue_const(),
         ) {
             let mut p: *const i32 =
-                (*((Indirection::indirection((&mut __begin1).bind_lvalue_const())).as_ptr()
-                    as *mut *mut i32))
-                    .cast_const();
+                (Indirection::indirection((&mut __begin1).bind_lvalue_const()).read()).cast_const();
             sum += (*p);
         }
     }

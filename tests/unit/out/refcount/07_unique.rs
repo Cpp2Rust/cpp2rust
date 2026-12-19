@@ -63,12 +63,7 @@ fn main_0() -> i32 {
             }
         }
     };
-    assert!(
-        ((({ (*f.borrow()).as_pointer().bind_lvalue() })
-            .as_pointer()
-            .read())
-            == 10)
-    );
+    assert!(((({ (*f.borrow()).as_pointer().bind_lvalue() }).read()) == 10));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

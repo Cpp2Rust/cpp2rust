@@ -27,12 +27,8 @@ fn main_0() -> i32 {
     elem!(g_ptr, 0).write(13);
     elem!(g_ptr, 1).write(14);
     assert!(
-        (((({ (*g.borrow()).decay().offset((0_usize)).bind_lvalue() })
-            .as_pointer()
-            .read())
-            + (({ (*g.borrow()).decay().offset((1_usize)).bind_lvalue() })
-                .as_pointer()
-                .read()))
+        (((({ (*g.borrow()).decay().offset((0_usize)).bind_lvalue() }).read())
+            + (({ (*g.borrow()).decay().offset((1_usize)).bind_lvalue() }).read()))
             == 27)
     );
     return 0;

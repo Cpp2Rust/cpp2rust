@@ -352,10 +352,7 @@ fn main_0() -> i32 {
     };
     assert!(
         ((({ MyContainer_int_::size(LvalueRef::bind(imc.as_pointer()),) }) == 1_usize)
-            && ((({ MyContainer_int_::back_4(LvalueRef::bind(imc.as_pointer()),) })
-                .as_pointer()
-                .read())
-                == 1))
+            && ((({ MyContainer_int_::back_4(LvalueRef::bind(imc.as_pointer()),) }).read()) == 1))
     );
     ({ MyContainer_int_::pop_back(LvalueRef::bind(imc.as_pointer())) });
     assert!(({ MyContainer_int_::empty(LvalueRef::bind(imc.as_pointer()),) }));
@@ -373,9 +370,8 @@ fn main_0() -> i32 {
     };
     assert!(
         ((({ MyContainer_char_::size(LvalueRef::bind(cmc.as_pointer()),) }) == 1_usize)
-            && (((({ MyContainer_char_::back_4(LvalueRef::bind(cmc.as_pointer()),) })
-                .as_pointer()
-                .read()) as i32)
+            && (((({ MyContainer_char_::back_4(LvalueRef::bind(cmc.as_pointer()),) }).read())
+                as i32)
                 == (('a' as i8) as i32)))
     );
     ({ MyContainer_char_::pop_back(LvalueRef::bind(cmc.as_pointer())) });
@@ -394,9 +390,8 @@ fn main_0() -> i32 {
     };
     assert!(
         ((({ MyContainer_float_::size(LvalueRef::bind(fmc.as_pointer()),) }) == 1_usize)
-            && (((({ MyContainer_float_::back_4(LvalueRef::bind(fmc.as_pointer()),) })
-                .as_pointer()
-                .read()) as f64)
+            && (((({ MyContainer_float_::back_4(LvalueRef::bind(fmc.as_pointer()),) }).read())
+                as f64)
                 == 1_f64))
     );
     ({ MyContainer_float_::pop_back(LvalueRef::bind(fmc.as_pointer())) });

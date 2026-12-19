@@ -48,7 +48,6 @@ pub fn Consume_1(arr: ParameterObject<Option<Value<Box<[i32]>>>>, mut N: i32) ->
                 .offset((i as usize))
                 .bind_lvalue()
         })
-        .as_pointer()
         .read());
     }
     return sum;

@@ -143,9 +143,7 @@ fn main_0() -> i32 {
         'loop_: while (i < N) {
             'for_body: {
                 assert!(
-                    (((CxxVector::element((v2.as_pointer()).bind_lvalue(), (i as usize)))
-                        .as_pointer()
-                        .read())
+                    ((CxxVector::element((v2.as_pointer()).bind_lvalue(), (i as usize)).read())
                         == i)
                 );
             }
@@ -170,15 +168,11 @@ fn main_0() -> i32 {
         'loop_: while (i < N) {
             'for_body: {
                 assert!(
-                    (((CxxVector::element((v2.as_pointer()).bind_lvalue(), (i as usize)))
-                        .as_pointer()
-                        .read())
+                    ((CxxVector::element((v2.as_pointer()).bind_lvalue(), (i as usize)).read())
                         == (i + 1))
                 );
                 assert!(
-                    (((CxxVector::element((v1.as_pointer()).bind_lvalue(), (i as usize)))
-                        .as_pointer()
-                        .read())
+                    ((CxxVector::element((v1.as_pointer()).bind_lvalue(), (i as usize)).read())
                         == i)
                 );
             }
@@ -233,7 +227,7 @@ fn main_0() -> i32 {
                     'loop_: while (j < 10) {
                         'for_body: {
                             assert!(
-                                (((CxxVector::element(
+                                ((CxxVector::element(
                                     ((CxxVector::element(
                                         (m1.as_pointer()).bind_lvalue(),
                                         (i as usize)
@@ -241,13 +235,12 @@ fn main_0() -> i32 {
                                     .as_pointer())
                                     .bind_lvalue(),
                                     (j as usize)
-                                ))
-                                .as_pointer()
+                                )
                                 .read())
                                     == 0)
                             );
                             assert!(
-                                (((CxxVector::element(
+                                ((CxxVector::element(
                                     ((CxxVector::element(
                                         (m2.as_pointer()).bind_lvalue(),
                                         (i as usize)
@@ -255,8 +248,7 @@ fn main_0() -> i32 {
                                     .as_pointer())
                                     .bind_lvalue(),
                                     (j as usize)
-                                ))
-                                .as_pointer()
+                                )
                                 .read())
                                     == 0)
                             );
@@ -318,7 +310,7 @@ fn main_0() -> i32 {
                     'loop_: while (j < 10) {
                         'for_body: {
                             assert!(
-                                (((CxxVector::element(
+                                ((CxxVector::element(
                                     ((CxxVector::element(
                                         (m1.as_pointer()).bind_lvalue(),
                                         (i as usize)
@@ -326,13 +318,12 @@ fn main_0() -> i32 {
                                     .as_pointer())
                                     .bind_lvalue(),
                                     (j as usize)
-                                ))
-                                .as_pointer()
+                                )
                                 .read())
                                     == 0)
                             );
                             assert!(
-                                (((CxxVector::element(
+                                ((CxxVector::element(
                                     ((CxxVector::element(
                                         (m2.as_pointer()).bind_lvalue(),
                                         (i as usize)
@@ -340,8 +331,7 @@ fn main_0() -> i32 {
                                     .as_pointer())
                                     .bind_lvalue(),
                                     (j as usize)
-                                ))
-                                .as_pointer()
+                                )
                                 .read())
                                     == 1)
                             );
@@ -378,9 +368,7 @@ fn main_0() -> i32 {
             'for_body: {
                 assert!(
                     ({
-                        ((({ (*map2.borrow_mut()).subscript((i.as_pointer()), || 0_i32) })
-                            .as_pointer()
-                            .read())
+                        ((({ (*map2.borrow_mut()).subscript((i.as_pointer()), || 0_i32) }).read())
                             == (*i.borrow()))
                     })
                 );
@@ -399,17 +387,13 @@ fn main_0() -> i32 {
             'for_body: {
                 assert!(
                     ({
-                        ((({ (*map1.borrow_mut()).subscript((i.as_pointer()), || 0_i32) })
-                            .as_pointer()
-                            .read())
+                        ((({ (*map1.borrow_mut()).subscript((i.as_pointer()), || 0_i32) }).read())
                             == (*i.borrow()))
                     })
                 );
                 assert!(
                     ({
-                        ((({ (*map2.borrow_mut()).subscript((i.as_pointer()), || 0_i32) })
-                            .as_pointer()
-                            .read())
+                        ((({ (*map2.borrow_mut()).subscript((i.as_pointer()), || 0_i32) }).read())
                             == ((*i.borrow()) + 1))
                     })
                 );
@@ -567,9 +551,7 @@ fn main_0() -> i32 {
         'loop_: while (i < N) {
             'for_body: {
                 assert!(
-                    (((CxxVector::element((v4.as_pointer()).bind_lvalue(), (i as usize)))
-                        .as_pointer()
-                        .read())
+                    ((CxxVector::element((v4.as_pointer()).bind_lvalue(), (i as usize)).read())
                         == (i + 1))
                 );
                 (CxxVector::element((v4.as_pointer()).bind_lvalue(), (i as usize)))
@@ -586,15 +568,11 @@ fn main_0() -> i32 {
         'loop_: while (i < N) {
             'for_body: {
                 assert!(
-                    (((CxxVector::element((v4.as_pointer()).bind_lvalue(), (i as usize)))
-                        .as_pointer()
-                        .read())
+                    ((CxxVector::element((v4.as_pointer()).bind_lvalue(), (i as usize)).read())
                         == (i + 2))
                 );
                 assert!(
-                    (((CxxVector::element((v2.as_pointer()).bind_lvalue(), (i as usize)))
-                        .as_pointer()
-                        .read())
+                    ((CxxVector::element((v2.as_pointer()).bind_lvalue(), (i as usize)).read())
                         == (i + 1))
                 );
             }

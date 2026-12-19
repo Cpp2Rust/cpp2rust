@@ -60,15 +60,15 @@ unsafe fn main_0() -> i32 {
     ))
     .as_ptr() as *mut u8)) = 5_u8;
     assert!(
-        (((*((CxxVector::element(
+        (((CxxVector::element(
             ((get_1()).as_ptr() as *mut CxxVector<u8>).bind_lvalue(),
             (1_usize)
-        ))
-        .as_ptr() as *mut u8)) as i32)
+        )
+        .read()) as i32)
             == (4))
     );
     assert!(
-        (((*((CxxVector::element(
+        (((CxxVector::element(
             (((v)
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |v| v as *const CxxVector<u8>
@@ -77,8 +77,8 @@ unsafe fn main_0() -> i32 {
             .as_ptr() as *mut CxxVector<u8>)
                 .bind_lvalue(),
             (2_usize)
-        ))
-        .as_ptr() as *mut u8)) as i32)
+        )
+        .read()) as i32)
             == (5))
     );
     return 0;

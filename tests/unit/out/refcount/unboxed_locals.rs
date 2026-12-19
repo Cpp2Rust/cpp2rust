@@ -40,9 +40,7 @@ pub fn total_2(v: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut x: i32 =
-                ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
-                    .as_pointer()
-                    .read());
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).read());
             s += x;
         }
     }
@@ -166,10 +164,7 @@ fn main_0() -> i32 {
         (vec_.as_pointer()).bind_lvalue(),
         (four.as_pointer()).bind_lvalue_const(),
     );
-    let __rhs = (((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (3_usize)))
-        .as_pointer()
-        .read())
-        + 1);
+    let __rhs = ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (3_usize)).read()) + 1);
     (CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)))
         .as_pointer()
         .write(__rhs);
@@ -178,19 +173,13 @@ fn main_0() -> i32 {
         .with_mut(|__v| __v.postfix_inc());
     assert!(
         (((CxxVector::size((vec_.as_pointer()).bind_lvalue_const()) == 4_usize)
-            && (((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)))
-                .as_pointer()
-                .read())
-                == 5))
-            && (((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (1_usize)))
-                .as_pointer()
-                .read())
-                == 2))
+            && ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)).read()) == 5))
+            && ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (1_usize)).read()) == 2))
     );
     let high: Value<i32> = Rc::new(RefCell::new(3));
     let mut low: i32 = {
         temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        ((match (temporary!(__tmp_1 = Rc::new(RefCell::new(2))),) {
+        (match (temporary!(__tmp_1 = Rc::new(RefCell::new(2))),) {
             (__tmp_0,) => {
                 if LessThanComparable::is_less(
                     ((__tmp_0).clone()).clone().bind_lvalue_const(),
@@ -201,8 +190,7 @@ fn main_0() -> i32 {
                     (high.as_pointer()).bind_lvalue_const()
                 }
             }
-        })
-        .as_pointer()
+        }
         .read())
     };
     assert!((low == 2));
@@ -229,12 +217,7 @@ fn main_0() -> i32 {
             7,
         )
     });
-    assert!(
-        (((CxxVector::element((elem_ptr.as_pointer()).bind_lvalue(), (1_usize)))
-            .as_pointer()
-            .read())
-            == 7)
-    );
+    assert!(((CxxVector::element((elem_ptr.as_pointer()).bind_lvalue(), (1_usize)).read()) == 7));
     object!(data, (CxxVector<i32>), |data| Constructor::constructor(
         (data.clone()),
         (
@@ -243,12 +226,7 @@ fn main_0() -> i32 {
         )
     ));
     ({ set_0(CxxVector::data((data.as_pointer()).bind_lvalue()), 8) });
-    assert!(
-        (((CxxVector::element((data.as_pointer()).bind_lvalue(), (0_usize)))
-            .as_pointer()
-            .read())
-            == 8)
-    );
+    assert!(((CxxVector::element((data.as_pointer()).bind_lvalue(), (0_usize)).read()) == 8));
     object!(square, Square::constructor_1());
     let mut shape: PtrDyn<dyn Shape> = (square.as_pointer()).to_dyn::<dyn Shape>(|w| w);
     assert!((({ (*shape.upgrade().deref_mut()).scale(3,) }) == 6));

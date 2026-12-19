@@ -31,11 +31,11 @@ unsafe fn main_0() -> i32 {
     });
     change_0(LvalueRef::bind(&mut n));
     assert!(
-        ((*(((n)
+        (((n)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
-            .bind_lvalue())
-        .as_ptr() as *mut i32))
+            .bind_lvalue()
+            .read())
             == (20))
     );
     let mut empty: Option<Box<i32>> = None;

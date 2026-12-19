@@ -37,12 +37,12 @@ pub unsafe fn Consume_1(arr: ParameterObject<Option<Box<[i32]>>>, mut N: i32) ->
     let mut sum: i32 = 0;
     let mut i: i32 = -1_i32;
     'loop_: while ((*i.prefix_inc()) < (N)) {
-        sum += (*(((*arr)
+        sum += ((*arr)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
             .add((i as usize))
-            .bind_lvalue())
-        .as_ptr() as *mut i32));
+            .bind_lvalue()
+            .read());
     }
     return sum;
 }

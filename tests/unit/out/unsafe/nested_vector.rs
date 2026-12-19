@@ -26,12 +26,12 @@ unsafe fn main_0() -> i32 {
     ));
     CxxVector::push_back((&mut v1).bind_lvalue(), (&mut v2).bind_lvalue_const());
     assert!(
-        ((*((CxxVector::at(
+        ((CxxVector::at(
             ((CxxVector::back((&mut v1).bind_lvalue())).as_ptr() as *mut CxxVector<i32>)
                 .bind_lvalue(),
             (0_usize)
-        ))
-        .as_ptr() as *mut i32))
+        )
+        .read())
             == (1))
     );
     return 0;

@@ -286,7 +286,7 @@ unsafe fn main_0() -> i32 {
         (&mut (d)[__n]).bind_lvalue()
     })
     .as_ptr() as *mut i32);
-    assert!((((*(((&mut (d)[0]).bind_lvalue()).as_ptr() as *mut i32)) == (5)) && ((*c) == (2))));
+    assert!(((((&mut (d)[0]).bind_lvalue().read()) == (5)) && ((*c) == (2))));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

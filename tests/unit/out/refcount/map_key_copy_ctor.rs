@@ -127,7 +127,6 @@ fn main_0() -> i32 {
                     .as_pointer()
                     .bind_lvalue()
             })
-            .as_pointer()
             .read())
                 == 20) as i32))
             != 0
@@ -210,10 +209,9 @@ fn main_0() -> i32 {
     ok = {
         ((ok as i32)
             & (((copies_0.with(|rc| *rc.borrow()) == 2)
-                && (((match (a.as_pointer(),) {
+                && ((match (a.as_pointer(),) {
                     (__tmp_12,) => ({ (*m.borrow_mut()).subscript((__tmp_12), || 0_i32) }),
-                })
-                .as_pointer()
+                }
                 .read())
                     == 12)) as i32))
             != 0
@@ -284,10 +282,9 @@ fn main_0() -> i32 {
     ok = {
         ((ok as i32)
             & ((((*n.borrow()).len() == 5_usize)
-                && (((match (a.as_pointer(),) {
+                && ((match (a.as_pointer(),) {
                     (__tmp_17,) => ({ (*n.borrow_mut()).subscript((__tmp_17), || 0_i32) }),
-                })
-                .as_pointer()
+                }
                 .read())
                     == 12)) as i32))
             != 0
