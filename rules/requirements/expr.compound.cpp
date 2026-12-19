@@ -1,163 +1,9 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-#include <type_traits>
+#pragma once
 
 namespace cpp2rust_requirements {
-
-// [meta.rel]/5: To test() { return declval<From>(); }
-namespace ConvertibleTo {
-template <class Self, class To> void convert(Self &&from) {
-  To t = static_cast<Self &&>(from);
-}
-} // namespace ConvertibleTo
-
-// [class.conv.fct], [dcl.init.general]/16.6.3
-namespace ConversionFunction {
-template <class Self, class To>
-auto convert(Self &&from)
-    -> decltype(void(static_cast<To>(static_cast<Self &&>(from)))) {
-  To t(static_cast<Self &&>(from));
-}
-} // namespace ConversionFunction
-
-// [utility.arg.requirements] Table 28
-namespace Cpp17EqualityComparable {
-template <class Self, class U = Self, class L = const Self &,
-          class R = const U &>
-using EqualResult = decltype(static_cast<L (*)()>(nullptr)() ==
-                             static_cast<R (*)()>(nullptr)());
-
-template <class Self, class U = Self, class L = const Self &,
-          class R = const U &>
-void equal(L a, R b) {
-  EqualResult<Self, U, L, R> t = a == b;
-}
-
-namespace optional_clauses {
-// type EqualResult: BooleanTestable
-template <class Self, class U = Self, class L = const Self &,
-          class R = const U &>
-void boolean_testable(L a, R b) {
-  ConvertibleTo::convert<EqualResult<Self, U, L, R>, bool>(a == b);
-}
-} // namespace optional_clauses
-} // namespace Cpp17EqualityComparable
-
-// [cmp.concept]
-namespace NotEqualComparable {
-template <class Self, class U = Self, class L = const Self &,
-          class R = const U &>
-using NotEqualResult = decltype(static_cast<L (*)()>(nullptr)() !=
-                                static_cast<R (*)()>(nullptr)());
-
-template <class Self, class U = Self, class L = const Self &,
-          class R = const U &>
-void not_equal(L a, R b) {
-  NotEqualResult<Self, U, L, R> t = a != b;
-}
-
-namespace optional_clauses {
-// type NotEqualResult: BooleanTestable
-template <class Self, class U = Self, class L = const Self &,
-          class R = const U &>
-void boolean_testable(L a, R b) {
-  ConvertibleTo::convert<NotEqualResult<Self, U, L, R>, bool>(a != b);
-}
-} // namespace optional_clauses
-} // namespace NotEqualComparable
-
-// [utility.arg.requirements] Table 29
-namespace LessThanComparable {
-template <class Self, class U = Self, class L = const Self &,
-          class R = const U &>
-using Result =
-    decltype(static_cast<L (*)()>(nullptr)() < static_cast<R (*)()>(nullptr)());
-
-template <class Self, class U = Self, class L = const Self &,
-          class R = const U &>
-void less(L a, R b) {
-  Result<Self, U, L, R> t = a < b;
-}
-
-namespace optional_clauses {
-// type Result: BooleanTestable
-template <class Self, class U = Self, class L = const Self &,
-          class R = const U &>
-void boolean_testable(L a, R b) {
-  ConvertibleTo::convert<Result<Self, U, L, R>, bool>(a < b);
-}
-} // namespace optional_clauses
-} // namespace LessThanComparable
-
-// [cmp.concept]
-namespace GreaterThanComparable {
-template <class Self, class U = Self, class L = const Self &,
-          class R = const U &>
-using GreaterResult =
-    decltype(static_cast<L (*)()>(nullptr)() > static_cast<R (*)()>(nullptr)());
-
-template <class Self, class U = Self, class L = const Self &,
-          class R = const U &>
-void greater(L a, R b) {
-  GreaterResult<Self, U, L, R> t = a > b;
-}
-
-namespace optional_clauses {
-// type GreaterResult: BooleanTestable
-template <class Self, class U = Self, class L = const Self &,
-          class R = const U &>
-void boolean_testable(L a, R b) {
-  ConvertibleTo::convert<GreaterResult<Self, U, L, R>, bool>(a > b);
-}
-} // namespace optional_clauses
-} // namespace GreaterThanComparable
-
-// [cmp.concept]
-namespace LessEqualComparable {
-template <class Self, class U = Self, class L = const Self &,
-          class R = const U &>
-using LessEqualResult = decltype(static_cast<L (*)()>(nullptr)() <=
-                                 static_cast<R (*)()>(nullptr)());
-
-template <class Self, class U = Self, class L = const Self &,
-          class R = const U &>
-void less_equal(L a, R b) {
-  LessEqualResult<Self, U, L, R> t = a <= b;
-}
-
-namespace optional_clauses {
-// type LessEqualResult: BooleanTestable
-template <class Self, class U = Self, class L = const Self &,
-          class R = const U &>
-void boolean_testable(L a, R b) {
-  ConvertibleTo::convert<LessEqualResult<Self, U, L, R>, bool>(a <= b);
-}
-} // namespace optional_clauses
-} // namespace LessEqualComparable
-
-// [cmp.concept]
-namespace GreaterEqualComparable {
-template <class Self, class U = Self, class L = const Self &,
-          class R = const U &>
-using GreaterEqualResult = decltype(static_cast<L (*)()>(nullptr)() >=
-                                    static_cast<R (*)()>(nullptr)());
-
-template <class Self, class U = Self, class L = const Self &,
-          class R = const U &>
-void greater_equal(L a, R b) {
-  GreaterEqualResult<Self, U, L, R> t = a >= b;
-}
-
-namespace optional_clauses {
-// type GreaterEqualResult: BooleanTestable
-template <class Self, class U = Self, class L = const Self &,
-          class R = const U &>
-void boolean_testable(L a, R b) {
-  ConvertibleTo::convert<GreaterEqualResult<Self, U, L, R>, bool>(a >= b);
-}
-} // namespace optional_clauses
-} // namespace GreaterEqualComparable
 
 // [expr.unary.op]/1
 namespace Indirection {
@@ -169,18 +15,6 @@ auto indirection(L a) -> IndirectionResult<Self, L> {
   return *a;
 }
 } // namespace Indirection
-
-// [over.ref]
-namespace ClassMemberAccess {
-template <class Self, class L = const Self &>
-using ClassMemberAccessResult =
-    decltype(static_cast<L (*)()>(nullptr)().operator->());
-
-template <class Self, class L = const Self &>
-auto class_member_access(L a) -> ClassMemberAccessResult<Self, L> {
-  return a.operator->();
-}
-} // namespace ClassMemberAccess
 
 // [expr.unary.op]/3
 namespace AddressOf {
@@ -486,7 +320,7 @@ auto subscripting(L a, R b) -> SubscriptingResult<Self, U, L, R> {
 }
 } // namespace Subscripting
 
-// [expr.assign]
+// [expr.ass]
 namespace MultiplicationAssignment {
 template <class Self, class U = Self, class L = Self &, class R = const U &>
 using MultiplicationAssignmentResult =
@@ -500,7 +334,7 @@ auto multiplication_assignment(L a, R b)
 }
 } // namespace MultiplicationAssignment
 
-// [expr.assign]
+// [expr.ass]
 namespace DivisionAssignment {
 template <class Self, class U = Self, class L = Self &, class R = const U &>
 using DivisionAssignmentResult = decltype(static_cast<L (*)()>(nullptr)() /=
@@ -512,7 +346,7 @@ auto division_assignment(L a, R b) -> DivisionAssignmentResult<Self, U, L, R> {
 }
 } // namespace DivisionAssignment
 
-// [expr.assign]
+// [expr.ass]
 namespace RemainderAssignment {
 template <class Self, class U = Self, class L = Self &, class R = const U &>
 using RemainderAssignmentResult = decltype(static_cast<L (*)()>(nullptr)() %=
@@ -525,7 +359,7 @@ auto remainder_assignment(L a, R b)
 }
 } // namespace RemainderAssignment
 
-// [expr.assign]
+// [expr.ass]
 namespace AdditionAssignment {
 template <class Self, class U = Self, class L = Self &, class R = const U &>
 using AdditionAssignmentResult = decltype(static_cast<L (*)()>(nullptr)() +=
@@ -537,7 +371,7 @@ auto addition_assignment(L a, R b) -> AdditionAssignmentResult<Self, U, L, R> {
 }
 } // namespace AdditionAssignment
 
-// [expr.assign]
+// [expr.ass]
 namespace SubtractionAssignment {
 template <class Self, class U = Self, class L = Self &, class R = const U &>
 using SubtractionAssignmentResult = decltype(static_cast<L (*)()>(nullptr)() -=
@@ -550,7 +384,7 @@ auto subtraction_assignment(L a, R b)
 }
 } // namespace SubtractionAssignment
 
-// [expr.assign]
+// [expr.ass]
 namespace LeftShiftAssignment {
 template <class Self, class U = Self, class L = Self &, class R = const U &>
 using LeftShiftAssignmentResult = decltype(static_cast<L (*)()>(nullptr)() <<=
@@ -563,7 +397,7 @@ auto left_shift_assignment(L a, R b)
 }
 } // namespace LeftShiftAssignment
 
-// [expr.assign]
+// [expr.ass]
 namespace RightShiftAssignment {
 template <class Self, class U = Self, class L = Self &, class R = const U &>
 using RightShiftAssignmentResult = decltype(static_cast<L (*)()>(nullptr)() >>=
@@ -576,7 +410,7 @@ auto right_shift_assignment(L a, R b)
 }
 } // namespace RightShiftAssignment
 
-// [expr.assign]
+// [expr.ass]
 namespace BitwiseAndAssignment {
 template <class Self, class U = Self, class L = Self &, class R = const U &>
 using BitwiseAndAssignmentResult = decltype(static_cast<L (*)()>(nullptr)() &=
@@ -589,7 +423,7 @@ auto bitwise_and_assignment(L a, R b)
 }
 } // namespace BitwiseAndAssignment
 
-// [expr.assign]
+// [expr.ass]
 namespace BitwiseXorAssignment {
 template <class Self, class U = Self, class L = Self &, class R = const U &>
 using BitwiseXorAssignmentResult = decltype(static_cast<L (*)()>(nullptr)() ^=
@@ -602,7 +436,7 @@ auto bitwise_xor_assignment(L a, R b)
 }
 } // namespace BitwiseXorAssignment
 
-// [expr.assign]
+// [expr.ass]
 namespace BitwiseOrAssignment {
 template <class Self, class U = Self, class L = Self &, class R = const U &>
 using BitwiseOrAssignmentResult = decltype(static_cast<L (*)()>(nullptr)() |=
@@ -615,179 +449,4 @@ auto bitwise_or_assignment(L a, R b)
 }
 } // namespace BitwiseOrAssignment
 
-// [meta.unary.prop]/9
-namespace ConstructibleFrom {
-template <class Self, class... Args> void construct(Args &&...args) {
-  Self t(static_cast<Args &&>(args)...);
-}
-
-namespace optional_clauses {
-// impl<M: Cv> ConstructibleFrom<(LvalueRef<M>,)> for i64
-//     where M::Object: ConversionFunction<i64>
-template <class Self, class Arg>
-auto from_class(Arg &&arg) -> typename std::enable_if<
-    std::is_scalar<Self>::value &&
-    std::is_class<typename std::remove_reference<Arg>::type>::value>::type {
-  ConversionFunction::convert<Arg, Self>(static_cast<Arg &&>(arg));
-}
-} // namespace optional_clauses
-} // namespace ConstructibleFrom
-
-// [concept.assignable]
-namespace AssignableFrom {
-template <class Self, class Rhs> Self &assign_from(Self &lhs, Rhs &&rhs) {
-  return lhs = static_cast<Rhs &&>(rhs);
-}
-} // namespace AssignableFrom
-
 } // namespace cpp2rust_requirements
-
-namespace cpp2rust_concepts {
-
-// [concept.booleantestable]
-namespace BooleanTestable {
-template <class Self> void check(Self &&a) {
-  return (void)cpp2rust_requirements::ConvertibleTo::convert<Self, bool>(
-      static_cast<Self &&>(a));
-}
-} // namespace BooleanTestable
-
-// [concept.equalitycomparable]
-namespace WeaklyEqualityComparableWith {
-template <class Self, class U = Self> void check(Self &a, U &b) {
-  return (void)cpp2rust_requirements::Cpp17EqualityComparable::equal<
-             Self, U, const Self &, const U &>(a, b),
-         (void)cpp2rust_requirements::NotEqualComparable::not_equal<
-             Self, U, const Self &, const U &>(a, b),
-         (void)cpp2rust_requirements::Cpp17EqualityComparable::equal<
-             U, Self, const U &, const Self &>(b, a),
-         (void)cpp2rust_requirements::NotEqualComparable::not_equal<
-             U, Self, const U &, const Self &>(b, a);
-}
-} // namespace WeaklyEqualityComparableWith
-
-// [concept.equalitycomparable]
-namespace EqualityComparable {
-template <class Self> void check(Self &a) {
-  return WeaklyEqualityComparableWith::check<Self, Self>(a, a);
-}
-} // namespace EqualityComparable
-
-// [concept.equalitycomparable]
-namespace EqualityComparableWith {
-template <class Self, class U> void check(Self &a, U &b) {
-  return EqualityComparable::check<Self>(a), EqualityComparable::check<U>(b),
-         WeaklyEqualityComparableWith::check<Self, U>(a, b);
-}
-} // namespace EqualityComparableWith
-
-// [cmp.concept]
-namespace PartiallyOrderedWith {
-template <class Self, class U = Self> void check(Self &a, U &b) {
-  return (void)cpp2rust_requirements::LessThanComparable::less<
-             Self, U, const Self &, const U &>(a, b),
-         (void)cpp2rust_requirements::GreaterThanComparable::greater<
-             Self, U, const Self &, const U &>(a, b),
-         (void)cpp2rust_requirements::LessEqualComparable::less_equal<
-             Self, U, const Self &, const U &>(a, b),
-         (void)cpp2rust_requirements::GreaterEqualComparable::greater_equal<
-             Self, U, const Self &, const U &>(a, b),
-         (void)cpp2rust_requirements::LessThanComparable::less<
-             U, Self, const U &, const Self &>(b, a),
-         (void)cpp2rust_requirements::GreaterThanComparable::greater<
-             U, Self, const U &, const Self &>(b, a),
-         (void)cpp2rust_requirements::LessEqualComparable::less_equal<
-             U, Self, const U &, const Self &>(b, a),
-         (void)cpp2rust_requirements::GreaterEqualComparable::greater_equal<
-             U, Self, const U &, const Self &>(b, a);
-}
-} // namespace PartiallyOrderedWith
-
-// [concept.totallyordered]
-namespace TotallyOrdered {
-template <class Self> void check(Self &a) {
-  return EqualityComparable::check<Self>(a),
-         PartiallyOrderedWith::check<Self, Self>(a, a);
-}
-} // namespace TotallyOrdered
-
-// [concept.totallyordered]
-namespace TotallyOrderedWith {
-template <class Self, class U> void check(Self &a, U &b) {
-  return TotallyOrdered::check<Self>(a), TotallyOrdered::check<U>(b),
-         EqualityComparableWith::check<Self, U>(a, b),
-         PartiallyOrderedWith::check<Self, U>(a, b);
-}
-} // namespace TotallyOrderedWith
-
-// [iterator.iterators]
-namespace CppIterator {
-template <class Self, class T> void check(Self &a) {
-  return (void)cpp2rust_requirements::Indirection::indirection<Self,
-                                                               const Self &>(a),
-         (void)cpp2rust_requirements::PrefixIncrement::prefix_increment<Self,
-                                                                        Self &>(
-             a),
-         (void)cpp2rust_requirements::PostfixIncrement::postfix_increment<
-             Self, Self &>(a);
-}
-} // namespace CppIterator
-
-// [input.iterators]
-namespace CppInputIterator {
-template <class Self, class T> void check(Self &a) {
-  return CppIterator::check<Self, T>(a), EqualityComparable::check<Self>(a);
-}
-} // namespace CppInputIterator
-
-// [output.iterators]
-namespace CppOutputIterator {
-template <class Self, class T> void check(Self &a) {
-  return CppIterator::check<Self, T>(a);
-}
-} // namespace CppOutputIterator
-
-// [forward.iterators]
-namespace CppForwardIterator {
-template <class Self, class T> void check(Self &a) {
-  return CppInputIterator::check<Self, T>(a);
-}
-} // namespace CppForwardIterator
-
-// [bidirectional.iterators]
-namespace CppBidirectionalIterator {
-template <class Self, class T> void check(Self &a) {
-  return CppForwardIterator::check<Self, T>(a),
-         (void)cpp2rust_requirements::PrefixDecrement::prefix_decrement<Self,
-                                                                        Self &>(
-             a),
-         (void)cpp2rust_requirements::PostfixDecrement::postfix_decrement<
-             Self, Self &>(a);
-}
-} // namespace CppBidirectionalIterator
-
-// [random.access.iterators]
-namespace CppRandomAccessIterator {
-template <class Self, class T,
-          class Difference = decltype(static_cast<char *>(nullptr) -
-                                      static_cast<char *>(nullptr))>
-void check(Self &a, Difference n) {
-  return CppBidirectionalIterator::check<Self, T>(a),
-         TotallyOrdered::check<Self>(a),
-         (void)cpp2rust_requirements::AdditionAssignment::addition_assignment<
-             Self, Difference, Self &, const Difference &>(a, n),
-         (void)cpp2rust_requirements::SubtractionAssignment::
-             subtraction_assignment<Self, Difference, Self &,
-                                    const Difference &>(a, n),
-         (void)cpp2rust_requirements::Addition::addition<
-             Self, Difference, const Self &, const Difference &>(a, n),
-         (void)cpp2rust_requirements::Subtraction::subtraction<
-             Self, Difference, const Self &, const Difference &>(a, n),
-         (void)cpp2rust_requirements::Subtraction::subtraction<
-             Self, Self, const Self &, const Self &>(a, a),
-         (void)cpp2rust_requirements::Subscripting::subscripting<
-             Self, Difference, const Self &, const Difference &>(a, n);
-}
-} // namespace CppRandomAccessIterator
-
-} // namespace cpp2rust_concepts

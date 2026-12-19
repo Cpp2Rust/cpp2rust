@@ -1,25 +1,16 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+#pragma once
+
 #include <compare>
 
-#include "src.cpp"
+#include "cmp-cxx20.cpp"
+#include "utility.requirements.cpp"
 
 namespace cpp2rust_requirements {
 
-// [cmp.concept]
-namespace ThreeWayComparable {
-template <class Self>
-using Category = decltype(static_cast<const Self &(*)()>(nullptr)() <=>
-                          static_cast<const Self &(*)()>(nullptr)());
-
-template <class Self>
-auto three_way(const Self &a, const Self &b) -> Category<Self> {
-  return a <=> b;
-}
-} // namespace ThreeWayComparable
-
-// [expr.syn3way]
+// [expos.only.entity]
 namespace IsThreeWayComparable {
 namespace optional_clauses {
 // impl<T: ThreeWayComparable> SynthThreeWay<T> for TrueType
@@ -39,15 +30,3 @@ void synth_three_way(const Self &a, const Self &b) {
 } // namespace IsThreeWayComparable
 
 } // namespace cpp2rust_requirements
-
-namespace cpp2rust_concepts {
-
-// [cmp.concept]
-namespace ThreeWayComparable {
-template <class Self> void check(Self &a) {
-  return EqualityComparable::check<Self>(a),
-         PartiallyOrderedWith::check<Self, Self>(a, a);
-}
-} // namespace ThreeWayComparable
-
-} // namespace cpp2rust_concepts

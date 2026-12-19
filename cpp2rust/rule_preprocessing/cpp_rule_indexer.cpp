@@ -410,6 +410,20 @@ StandardRange RuleFileStandards(const fs::path &src_path) {
   return range;
 }
 
+StandardRange RequirementFileStandards(const fs::path &src_path) {
+  auto stem = src_path.stem().string();
+  StandardRange range;
+  auto suffix = stem.rfind("-cxx");
+  if (suffix != std::string::npos && llvm::StringRef(stem)
+                                         .drop_front(suffix + 4)
+                                         .getAsInteger(10, range.since)) {
+    llvm::errs() << "ERROR: unexpected requirement file " << src_path.string()
+                 << '\n';
+    std::exit(EXIT_FAILURE);
+  }
+  return range;
+}
+
 void MergeRules(llvm::json::Object &into, llvm::json::Object &&from) {
   for (auto &[key, entries] : from) {
     for (auto &entry : *entries.getAsArray()) {
@@ -478,9 +492,9 @@ private:
 };
 
 void IndexRequirementFile(clang::ASTContext &ctx, const fs::path &src_path,
+                          const StandardRange &range,
                           llvm::json::Object &requirements) {
   auto &sm = ctx.getSourceManager();
-  auto range = RuleFileStandards(src_path);
   for (auto *decl : ctx.getTranslationUnitDecl()->decls()) {
     if (decl->isImplicit() ||
         !sm.isInMainFile(sm.getExpansionLoc(decl->getLocation()))) {
@@ -541,10 +555,31 @@ void IndexDir(const fs::path &rule_dir, const fs::path &out) {
       }
     }
     MergeRules(cxx_rules, std::move(rules));
-    IndexRequirementFile(ast->getASTContext(), src_path, requirements);
+    IndexRequirementFile(ast->getASTContext(), src_path, range, requirements);
   }
   WriteJson(out, llvm::json::Object{{"c", std::move(c_rules)},
                                     {"cpp", std::move(cxx_rules)},
+                                    {"requirements", std::move(requirements)}});
+}
+
+void IndexRequirements(const fs::path &dir, const fs::path &out) {
+  std::vector<fs::path> srcs;
+  for (const auto &entry : fs::directory_iterator(dir)) {
+    if (entry.path().extension() == ".cpp") {
+      srcs.push_back(entry.path());
+    }
+  }
+  std::ranges::sort(srcs);
+  llvm::json::Object requirements;
+  for (const auto &src_path : srcs) {
+    auto range = RequirementFileStandards(src_path);
+    auto ast = BuildAST(src_path, /*is_c=*/false,
+                        {std::format("-std=c++{}", range.since),
+                         "-Wno-pragma-once-outside-header"});
+    IndexRequirementFile(ast->getASTContext(), src_path, range, requirements);
+  }
+  WriteJson(out, llvm::json::Object{{"c", llvm::json::Object()},
+                                    {"cpp", llvm::json::Object()},
                                     {"requirements", std::move(requirements)}});
 }
 
@@ -583,6 +618,11 @@ llvm::cl::opt<std::string> Dir("dir", llvm::cl::desc("Rule directory to index"),
                                llvm::cl::value_desc("rule-dir"),
                                llvm::cl::cat(cat));
 
+llvm::cl::opt<std::string>
+    Requirements("requirements",
+                 llvm::cl::desc("Directory of requirements to index"),
+                 llvm::cl::value_desc("requirements-dir"), llvm::cl::cat(cat));
+
 llvm::cl::list<std::string> Parts(llvm::cl::Positional,
                                   llvm::cl::desc("<indexes to merge>"),
                                   llvm::cl::ZeroOrMore, llvm::cl::cat(cat));
@@ -604,6 +644,8 @@ int main(int argc, char *argv[]) {
 
   if (!Dir.empty()) {
     cpp2rust::IndexDir(Dir.getValue(), Out.getValue());
+  } else if (!Requirements.empty()) {
+    cpp2rust::IndexRequirements(Requirements.getValue(), Out.getValue());
   } else {
     cpp2rust::MergeIndexes({Parts.begin(), Parts.end()},
                            {CommonHeaders.begin(), CommonHeaders.end()},
