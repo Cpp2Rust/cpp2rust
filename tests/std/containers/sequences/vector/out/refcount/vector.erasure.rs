@@ -55,25 +55,6 @@ impl p1_erase_records_Item {
         return ({ this.with(|__s| __s.key) } == { other.with(|__s| __s.key) });
     }
 }
-operators!(
-    p1_erase_records_Item,
-    is_equal = |__lhs, __rhs| {
-        ({
-            p1_erase_records_Item::operator_eq(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            p1_erase_records_Item::operator_eq(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
 pub fn test_1() {
     object!(v, (CxxVector<p1_erase_records_Item>), |v| {
         Constructor::constructor(
@@ -133,5 +114,17 @@ fn main_0() -> i32 {
     ({ test_0() });
     ({ test_1() });
     return 0;
+}
+impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p1_erase_records_Item
+{
+    type EqualResult = bool;
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(
+            ({ Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
+        );
+    }
 }
 pub fn __cpp2rust_init_globals() {}

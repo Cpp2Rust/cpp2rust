@@ -284,6 +284,18 @@ foreach(_rule_dir IN LISTS rule_subdirs)
   list(APPEND rust_rules_ir_outputs ${_rust_out})
 endforeach()
 
+set(requirements_dir ${PROJECT_SOURCE_DIR}/rules/requirements)
+file(GLOB requirement_srcs CONFIGURE_DEPENDS ${requirements_dir}/*.cpp)
+set(_part ${rules_index_parts_dir}/requirements.json)
+add_custom_command(
+  OUTPUT ${_part}
+  COMMAND ${CMAKE_COMMAND} -E make_directory ${rules_index_parts_dir}
+  COMMAND $<TARGET_FILE:cpp-rule-indexer> --requirements ${requirements_dir} -o ${_part}
+  DEPENDS ${requirement_srcs} ${rule_indexer_sources}
+  VERBATIM
+)
+list(APPEND rules_index_parts ${_part})
+
 set(cpp_rules_index_outputs ${CMAKE_BINARY_DIR}/rules_index/c.json ${CMAKE_BINARY_DIR}/rules_index/cpp.json)
 add_custom_command(
   OUTPUT ${cpp_rules_index_outputs}

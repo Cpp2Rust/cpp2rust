@@ -49,25 +49,6 @@ impl Alloc_int_ {
         p.delete();
     }
 }
-operators!(
-    Alloc_int_,
-    is_equal = |__lhs, __rhs| {
-        ({
-            operator_eq_3(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            operator_eq_3(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
 impl Default for Alloc_int_ {
     fn default() -> Self {
         {
@@ -317,25 +298,6 @@ impl p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
         this.write(<Self as Default>::default());
     }
 }
-operators!(
-    p90_move_assignment_always_equal_AlwaysEqualAlloc_int_,
-    is_equal = |__lhs, __rhs| {
-        ({
-            operator_eq_10(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            operator_eq_10(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
 impl Default for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
     fn default() -> Self {
         { p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ { id: 0 } }
@@ -399,25 +361,6 @@ impl p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
         p.delete();
     }
 }
-operators!(
-    p91_move_assignment_empty_allocator_EmptyAlloc_int_,
-    is_equal = |__lhs, __rhs| {
-        ({
-            operator_eq_13(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            operator_eq_13(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
 pub fn operator_eq_13(
     _a0: LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
     _a1: LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
@@ -515,6 +458,39 @@ fn main_0() -> i32 {
     ({ test_14() });
     ({ test_15() });
     return 0;
+}
+impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Alloc_int_ {
+    type EqualResult = bool;
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return
+            .write(({ operator_eq_3(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }));
+    }
+}
+impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_
+{
+    type EqualResult = bool;
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(
+            ({ operator_eq_10(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
+        );
+    }
+}
+impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p91_move_assignment_empty_allocator_EmptyAlloc_int_
+{
+    type EqualResult = bool;
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(
+            ({ operator_eq_13(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
+        );
+    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = allocations_0.with(|_| ());

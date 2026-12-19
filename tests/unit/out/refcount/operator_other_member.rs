@@ -18,6 +18,7 @@ impl Static {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct S {
@@ -53,47 +54,6 @@ impl S {
         return (this.with(|__s| __s.v) != 0);
     }
 }
-operators!(
-    S,
-    is_equal = |__lhs, __rhs| {
-        ({ ({ S::to_i32(LvalueRef::bind((__lhs).clone())) }) } == {
-            ({ S::to_i32(LvalueRef::bind((__rhs).clone())) })
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ({ ({ S::to_i32(LvalueRef::bind((__lhs).clone())) }) } != {
-            ({ S::to_i32(LvalueRef::bind((__rhs).clone())) })
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({ ({ S::to_i32(LvalueRef::bind((__lhs).clone())) }) } < {
-            ({ S::to_i32(LvalueRef::bind((__rhs).clone())) })
-        })
-    },
-    is_greater = |__lhs, __rhs| {
-        ({ ({ S::to_i32(LvalueRef::bind((__lhs).clone())) }) } > {
-            ({ S::to_i32(LvalueRef::bind((__rhs).clone())) })
-        })
-    },
-    is_less_equal = |__lhs, __rhs| {
-        ({ ({ S::to_i32(LvalueRef::bind((__lhs).clone())) }) } <= {
-            ({ S::to_i32(LvalueRef::bind((__rhs).clone())) })
-        })
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        ({ ({ S::to_i32(LvalueRef::bind((__lhs).clone())) }) } >= {
-            ({ S::to_i32(LvalueRef::bind((__rhs).clone())) })
-        })
-    },
-    comma = |__lhs, __rhs| -> S {
-        ({
-            S::operator_comma(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

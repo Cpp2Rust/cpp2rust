@@ -68,10 +68,6 @@ unary_operator!(
 
 // The type of *it, which the converter resolves as C++ does in the bounds of
 // rules.
-pub type IndirectionResult<I> = <I as Indirection>::IndirectionResult;
-
-pub type IndirectionResultUnsafe<I> = <I as IndirectionUnsafe>::IndirectionResult;
-
 macro_rules! binary_operator {
     ($($name:ident, $name_unsafe:ident, $method:ident, $result:ident, $lhs:ident, $kind:ident;)*) => {$(
         binary_operator!(@trait $kind $name, $name_unsafe, $method, $result, $lhs);
@@ -398,12 +394,12 @@ impl<T: ByteRepr> SubtractionAssignment<isize> for Ptr<T> {
 }
 
 macro_rules! raw_pointer_operators {
-    ($($ptr:ty),*) => {$(
+    ($($ptr:ty => $pointee:ty),*) => {$(
         impl<T: 'static> IndirectionUnsafe for $ptr {
-            type IndirectionResult = LvalueRefUnsafe<T>;
+            type IndirectionResult = LvalueRefUnsafe<$pointee>;
 
             #[inline]
-            unsafe fn indirection(this: LvalueRefUnsafe<Const<$ptr>>) -> LvalueRefUnsafe<T> {
+            unsafe fn indirection(this: LvalueRefUnsafe<Const<$ptr>>) -> LvalueRefUnsafe<$pointee> {
                 LvalueRefUnsafe::bind(unsafe { *this.as_const_ptr() })
             }
         }
@@ -500,7 +496,7 @@ macro_rules! raw_pointer_operators {
     )*};
 }
 
-raw_pointer_operators!(*mut T, *const T);
+raw_pointer_operators!(*mut T => T, *const T => Const<T>);
 
 impl<T: ByteRepr> LogicalNot for Ptr<T> {
     type LogicalNotResult = bool;

@@ -19,31 +19,12 @@ pub struct Key {
     #[offset(4)]
     pub identity: i32,
 }
-operators!(
-    Key,
-    is_equal = |__lhs, __rhs| {
-        ({
-            operator_eq_1(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({
-            operator_lt_2(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
-pub fn operator_lt_2(a: LvalueRef<Const<Key>>, b: LvalueRef<Const<Key>>) -> bool {
+pub fn operator_lt_1(a: LvalueRef<Const<Key>>, b: LvalueRef<Const<Key>>) -> bool {
     let a = a.as_pointer();
     let b = b.as_pointer();
     return ({ a.with(|__s| __s.order) } < { b.with(|__s| __s.order) });
 }
-pub fn operator_eq_1(a: LvalueRef<Const<Key>>, b: LvalueRef<Const<Key>>) -> bool {
+pub fn operator_eq_2(a: LvalueRef<Const<Key>>, b: LvalueRef<Const<Key>>) -> bool {
     let a = a.as_pointer();
     let b = b.as_pointer();
     return ({ a.with(|__s| __s.identity) } == { b.with(|__s| __s.identity) });
@@ -79,7 +60,7 @@ fn main_0() -> i32 {
     }));
     ok = {
         ((ok as i32)
-            & ((operator_eq_1(
+            & ((operator_eq_2(
                 LvalueRef::bind(distinct_a.as_pointer()),
                 LvalueRef::bind(distinct_b.as_pointer()),
             )) as i32))
@@ -209,7 +190,7 @@ fn main_0() -> i32 {
     };
     ok = {
         ((ok as i32)
-            & ((operator_eq_1(
+            & ((operator_eq_2(
                 LvalueRef::bind(distinct_a.as_pointer()),
                 LvalueRef::bind(distinct_b.as_pointer()),
             )) as i32))
@@ -238,7 +219,8 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let entry: Ptr<(Value<Key>, Value<Mapped>)> =
-                Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).as_pointer();
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer();
             if (distinct_count == 0_usize) {
                 ok = {
                     ((ok as i32)
@@ -271,7 +253,7 @@ fn main_0() -> i32 {
     ok = {
         ((ok as i32)
             & (!({
-                operator_eq_1(
+                operator_eq_2(
                     LvalueRef::bind(equivalent_a.as_pointer()),
                     LvalueRef::bind(equivalent_b.as_pointer()),
                 )
@@ -420,7 +402,7 @@ fn main_0() -> i32 {
                 (__end2.as_pointer()).bind_lvalue_const(),
             ) {
                 let entry: Ptr<(Value<Key>, Value<Mapped>)> =
-                    Indirection::indirection((__begin2.as_pointer()).bind_lvalue_const())
+                    (Indirection::indirection((__begin2.as_pointer()).bind_lvalue_const()))
                         .as_pointer();
                 ok = {
                     ((ok as i32)
@@ -437,7 +419,7 @@ fn main_0() -> i32 {
     ok = {
         ((ok as i32)
             & (!({
-                operator_eq_1(
+                operator_eq_2(
                     LvalueRef::bind(equivalent_a.as_pointer()),
                     LvalueRef::bind(equivalent_b.as_pointer()),
                 )
@@ -645,6 +627,15 @@ fn main_0() -> i32 {
             != 0
     };
     return if ok { 0 } else { 1 };
+}
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Key {
+    type Result = bool;
+    fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return
+            .write(({ operator_lt_1(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }));
+    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = default_constructions_0.with(|_| ());

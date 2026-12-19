@@ -21,17 +21,6 @@ impl P {
         return ({ this.with(|__s| __s.x) } == { o.with(|__s| __s.x) });
     }
 }
-operators!(
-    P,
-    is_equal = |__lhs, __rhs| {
-        ({
-            P::operator_eq(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -83,9 +72,7 @@ fn main_0() -> i32 {
                     __it.as_pointer().bind_lvalue_const(),
                     __last.as_pointer().bind_lvalue_const(),
                 ) && !Cpp17EqualityComparable::is_equal(
-                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                        .as_pointer()
-                        .bind_lvalue_const(),
+                    Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                     ((__tmp_0).clone()).clone().bind_lvalue_const(),
                 ) {
                     PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
@@ -179,9 +166,7 @@ fn main_0() -> i32 {
                                     ) && !Cpp17EqualityComparable::is_equal(
                                         Indirection::indirection(
                                             __it.as_pointer().bind_lvalue_const(),
-                                        )
-                                        .as_pointer()
-                                        .bind_lvalue_const(),
+                                        ),
                                         ((__tmp_12).clone()).clone().bind_lvalue_const(),
                                     ) {
                                         PrefixIncrement::prefix_increment(
@@ -254,9 +239,7 @@ fn main_0() -> i32 {
                                     __it.as_pointer().bind_lvalue_const(),
                                     __last.as_pointer().bind_lvalue_const(),
                                 ) && !Cpp17EqualityComparable::is_equal(
-                                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                                        .as_pointer()
-                                        .bind_lvalue_const(),
+                                    Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                                     ((__tmp_17).clone()).clone().bind_lvalue_const(),
                                 ) {
                                     PrefixIncrement::prefix_increment(
@@ -327,9 +310,7 @@ fn main_0() -> i32 {
                                     __it.as_pointer().bind_lvalue_const(),
                                     __last.as_pointer().bind_lvalue_const(),
                                 ) && !Cpp17EqualityComparable::is_equal(
-                                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                                        .as_pointer()
-                                        .bind_lvalue_const(),
+                                    Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                                     ((__tmp_24).clone()).clone().bind_lvalue_const(),
                                 ) {
                                     PrefixIncrement::prefix_increment(
@@ -402,9 +383,7 @@ fn main_0() -> i32 {
                                     __it.as_pointer().bind_lvalue_const(),
                                     __last.as_pointer().bind_lvalue_const(),
                                 ) && !Cpp17EqualityComparable::is_equal(
-                                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                                        .as_pointer()
-                                        .bind_lvalue_const(),
+                                    Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                                     ((__tmp_30).clone()).clone().bind_lvalue_const(),
                                 ) {
                                     PrefixIncrement::prefix_increment(
@@ -480,9 +459,7 @@ fn main_0() -> i32 {
                                     __it.as_pointer().bind_lvalue_const(),
                                     __last.as_pointer().bind_lvalue_const(),
                                 ) && !Cpp17EqualityComparable::is_equal(
-                                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                                        .as_pointer()
-                                        .bind_lvalue_const(),
+                                    Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                                     ((__tmp_38).clone()).clone().bind_lvalue_const(),
                                 ) {
                                     PrefixIncrement::prefix_increment(
@@ -516,5 +493,15 @@ fn main_0() -> i32 {
         )
     };
     return 0;
+}
+impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for P {
+    type EqualResult = bool;
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Self>, b: LvalueRef<Const<Self>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(
+            ({ Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
+        );
+    }
 }
 pub fn __cpp2rust_init_globals() {}

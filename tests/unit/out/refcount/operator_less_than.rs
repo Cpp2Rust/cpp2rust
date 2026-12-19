@@ -25,17 +25,6 @@ impl Pair {
                 && ({ this.with(|__s| __s.y) } < { other.with(|__s| __s.y) }));
     }
 }
-operators!(
-    Pair,
-    is_less = |__lhs: LvalueRef<Pair>, __rhs: LvalueRef<Const<Pair>>| {
-        ({
-            Pair::operator_lt(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

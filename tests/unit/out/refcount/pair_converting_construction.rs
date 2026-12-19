@@ -34,39 +34,6 @@ impl Meters {
         return this.with(|__s| __s.value);
     }
 }
-operators!(
-    Meters,
-    is_equal = |__lhs, __rhs| {
-        ({ ({ Meters::to_i32(LvalueRef::bind((__lhs).clone())) }) } == {
-            ({ Meters::to_i32(LvalueRef::bind((__rhs).clone())) })
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ({ ({ Meters::to_i32(LvalueRef::bind((__lhs).clone())) }) } != {
-            ({ Meters::to_i32(LvalueRef::bind((__rhs).clone())) })
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({ ({ Meters::to_i32(LvalueRef::bind((__lhs).clone())) }) } < {
-            ({ Meters::to_i32(LvalueRef::bind((__rhs).clone())) })
-        })
-    },
-    is_greater = |__lhs, __rhs| {
-        ({ ({ Meters::to_i32(LvalueRef::bind((__lhs).clone())) }) } > {
-            ({ Meters::to_i32(LvalueRef::bind((__rhs).clone())) })
-        })
-    },
-    is_less_equal = |__lhs, __rhs| {
-        ({ ({ Meters::to_i32(LvalueRef::bind((__lhs).clone())) }) } <= {
-            ({ Meters::to_i32(LvalueRef::bind((__rhs).clone())) })
-        })
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        ({ ({ Meters::to_i32(LvalueRef::bind((__lhs).clone())) }) } >= {
-            ({ Meters::to_i32(LvalueRef::bind((__rhs).clone())) })
-        })
-    },
-);
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
@@ -279,22 +246,14 @@ fn main_0() -> i32 {
             ),)
             {
                 (__tmp_0,) => {
-                    {
-                        let (__return, (__arg0,)) = (
-                            (from_moved_pair.clone()).with(|__p| __p.0.as_pointer()),
-                            ((*__tmp_0.upgrade().deref()).0.as_pointer().bind_rvalue(),),
-                        );
-                        let __arg0 = __arg0.as_pointer();
-                        __return.write(((__arg0.read()) as i64));
-                    };
-                    {
-                        let (__return, (__arg0,)) = (
-                            (from_moved_pair.clone()).with(|__p| __p.1.as_pointer()),
-                            ((*__tmp_0.upgrade().deref()).1.as_pointer().bind_rvalue(),),
-                        );
-                        let __arg0 = __arg0.as_pointer();
-                        __return.write(((__arg0.read()) as f64));
-                    };
+                    <i64 as ConstructibleFrom<_>>::construct(
+                        (from_moved_pair.clone()).with(|__p| __p.0.as_pointer()),
+                        ((*__tmp_0.upgrade().deref()).0.as_pointer().bind_rvalue(),),
+                    );
+                    <f64 as ConstructibleFrom<_>>::construct(
+                        (from_moved_pair.clone()).with(|__p| __p.1.as_pointer()),
+                        ((*__tmp_0.upgrade().deref()).1.as_pointer().bind_rvalue(),),
+                    );
                 }
             }
         }
@@ -309,22 +268,14 @@ fn main_0() -> i32 {
         from_copied_pair,
         ((Value<Celsius>, Value<i64>)),
         |from_copied_pair| {
-            {
-                let (__return, (__arg0,)) = (
-                    (from_copied_pair.clone()).with(|__p| __p.0.as_pointer()),
-                    ((*ints.borrow()).0.as_pointer().bind_lvalue_const(),),
-                );
-                let __arg0 = __arg0.as_pointer();
-                Celsius::constructor_1(__return.clone(), (__arg0.read()));
-            };
-            {
-                let (__return, (__arg0,)) = (
-                    (from_copied_pair.clone()).with(|__p| __p.1.as_pointer()),
-                    ((*ints.borrow()).1.as_pointer().bind_lvalue_const(),),
-                );
-                let __arg0 = __arg0.as_pointer();
-                __return.write(((__arg0.read()) as i64));
-            };
+            <Celsius as ConstructibleFrom<_>>::construct(
+                (from_copied_pair.clone()).with(|__p| __p.0.as_pointer()),
+                ((*ints.borrow()).0.as_pointer().bind_lvalue_const(),),
+            );
+            <i64 as ConstructibleFrom<_>>::construct(
+                (from_copied_pair.clone()).with(|__p| __p.1.as_pointer()),
+                ((*ints.borrow()).1.as_pointer().bind_lvalue_const(),),
+            );
         }
     );
     assert!(({ (*(*from_copied_pair.borrow()).0.borrow()).degrees } == 5));
@@ -337,22 +288,14 @@ fn main_0() -> i32 {
         from_operator_pair,
         ((Value<i32>, Value<i32>)),
         |from_operator_pair| {
-            {
-                let (__return, (__arg0,)) = (
-                    (from_operator_pair.clone()).with(|__p| __p.0.as_pointer()),
-                    ((*meters.borrow()).0.as_pointer().bind_lvalue_const(),),
-                );
-                let __arg0 = __arg0.as_pointer();
-                __return.write(({ Meters::to_i32(LvalueRef::bind((__arg0).clone())) }));
-            };
-            {
-                let (__return, (__arg0,)) = (
-                    (from_operator_pair.clone()).with(|__p| __p.1.as_pointer()),
-                    ((*meters.borrow()).1.as_pointer().bind_lvalue_const(),),
-                );
-                let __arg0 = __arg0.as_pointer();
-                __return.write(({ Meters::to_i32(LvalueRef::bind((__arg0).clone())) }));
-            };
+            <i32 as ConstructibleFrom<_>>::construct(
+                (from_operator_pair.clone()).with(|__p| __p.0.as_pointer()),
+                ((*meters.borrow()).0.as_pointer().bind_lvalue_const(),),
+            );
+            <i32 as ConstructibleFrom<_>>::construct(
+                (from_operator_pair.clone()).with(|__p| __p.1.as_pointer()),
+                ((*meters.borrow()).1.as_pointer().bind_lvalue_const(),),
+            );
         }
     );
     assert!(({ ((*(*from_operator_pair.borrow()).0.borrow()) == 8) }));
@@ -377,22 +320,14 @@ fn main_0() -> i32 {
         from_record_pair,
         ((Value<Label>, Value<Owner>)),
         |from_record_pair| {
-            {
-                let (__return, (__arg0,)) = (
-                    (from_record_pair.clone()).with(|__p| __p.0.as_pointer()),
-                    ((*celsius.borrow()).0.as_pointer().bind_lvalue_const(),),
-                );
-                let __arg0 = __arg0.as_pointer();
-                Label::constructor_1(__return.clone(), LvalueRef::bind((__arg0).clone()));
-            };
-            {
-                let (__return, (__arg0,)) = (
-                    (from_record_pair.clone()).with(|__p| __p.1.as_pointer()),
-                    ((*celsius.borrow()).1.as_pointer().bind_lvalue_const(),),
-                );
-                let __arg0 = __arg0.as_pointer();
-                Owner::constructor_1(__return.clone(), LvalueRef::bind((__arg0).clone()));
-            };
+            <Label as ConstructibleFrom<_>>::construct(
+                (from_record_pair.clone()).with(|__p| __p.0.as_pointer()),
+                ((*celsius.borrow()).0.as_pointer().bind_lvalue_const(),),
+            );
+            <Owner as ConstructibleFrom<_>>::construct(
+                (from_record_pair.clone()).with(|__p| __p.1.as_pointer()),
+                ((*celsius.borrow()).1.as_pointer().bind_lvalue_const(),),
+            );
         }
     );
     assert!(({ (*(*from_record_pair.borrow()).0.borrow()).id } == 10));
@@ -425,22 +360,14 @@ fn main_0() -> i32 {
             ),)
             {
                 (__tmp_2,) => {
-                    {
-                        let (__return, (__arg0,)) = (
-                            (from_moved_record_pair.clone()).with(|__p| __p.0.as_pointer()),
-                            ((*__tmp_2.upgrade().deref()).0.as_pointer().bind_rvalue(),),
-                        );
-                        let __arg0 = __arg0.as_pointer();
-                        Label::constructor_1(__return.clone(), LvalueRef::bind((__arg0).clone()));
-                    };
-                    {
-                        let (__return, (__arg0,)) = (
-                            (from_moved_record_pair.clone()).with(|__p| __p.1.as_pointer()),
-                            ((*__tmp_2.upgrade().deref()).1.as_pointer().bind_rvalue(),),
-                        );
-                        let __arg0 = __arg0.as_pointer();
-                        Owner::constructor_2(__return.clone(), RvalueRef::bind((__arg0).clone()));
-                    };
+                    <Label as ConstructibleFrom<_>>::construct(
+                        (from_moved_record_pair.clone()).with(|__p| __p.0.as_pointer()),
+                        ((*__tmp_2.upgrade().deref()).0.as_pointer().bind_rvalue(),),
+                    );
+                    <Owner as ConstructibleFrom<_>>::construct(
+                        (from_moved_record_pair.clone()).with(|__p| __p.1.as_pointer()),
+                        ((*__tmp_2.upgrade().deref()).1.as_pointer().bind_rvalue(),),
+                    );
                 }
             }
         }
@@ -452,22 +379,14 @@ fn main_0() -> i32 {
         from_by_value_pair,
         ((Value<Holder>, Value<Holder>)),
         |from_by_value_pair| {
-            {
-                let (__return, (__arg0,)) = (
-                    (from_by_value_pair.clone()).with(|__p| __p.0.as_pointer()),
-                    ((*celsius.borrow()).0.as_pointer().bind_lvalue_const(),),
-                );
-                let __arg0 = __arg0.as_pointer();
-                Holder::constructor_1(__return.clone(), { (*__arg0.upgrade().deref()) });
-            };
-            {
-                let (__return, (__arg0,)) = (
-                    (from_by_value_pair.clone()).with(|__p| __p.1.as_pointer()),
-                    ((*celsius.borrow()).1.as_pointer().bind_lvalue_const(),),
-                );
-                let __arg0 = __arg0.as_pointer();
-                Holder::constructor_1(__return.clone(), { (*__arg0.upgrade().deref()) });
-            };
+            <Holder as ConstructibleFrom<_>>::construct(
+                (from_by_value_pair.clone()).with(|__p| __p.0.as_pointer()),
+                ((*celsius.borrow()).0.as_pointer().bind_lvalue_const(),),
+            );
+            <Holder as ConstructibleFrom<_>>::construct(
+                (from_by_value_pair.clone()).with(|__p| __p.1.as_pointer()),
+                ((*celsius.borrow()).1.as_pointer().bind_lvalue_const(),),
+            );
         }
     );
     assert!(({ (*(*from_by_value_pair.borrow()).0.borrow()).value } == 10));
@@ -499,22 +418,14 @@ fn main_0() -> i32 {
             ),)
             {
                 (__tmp_4,) => {
-                    {
-                        let (__return, (__arg0,)) = (
-                            (from_moved_by_value_pair.clone()).with(|__p| __p.0.as_pointer()),
-                            ((*__tmp_4.upgrade().deref()).0.as_pointer().bind_rvalue(),),
-                        );
-                        let __arg0 = __arg0.as_pointer();
-                        Holder::constructor_1(__return.clone(), { (*__arg0.upgrade().deref()) });
-                    };
-                    {
-                        let (__return, (__arg0,)) = (
-                            (from_moved_by_value_pair.clone()).with(|__p| __p.1.as_pointer()),
-                            ((*__tmp_4.upgrade().deref()).1.as_pointer().bind_rvalue(),),
-                        );
-                        let __arg0 = __arg0.as_pointer();
-                        Holder::constructor_1(__return.clone(), { (*__arg0.upgrade().deref()) });
-                    };
+                    <Holder as ConstructibleFrom<_>>::construct(
+                        (from_moved_by_value_pair.clone()).with(|__p| __p.0.as_pointer()),
+                        ((*__tmp_4.upgrade().deref()).0.as_pointer().bind_rvalue(),),
+                    );
+                    <Holder as ConstructibleFrom<_>>::construct(
+                        (from_moved_by_value_pair.clone()).with(|__p| __p.1.as_pointer()),
+                        ((*__tmp_4.upgrade().deref()).1.as_pointer().bind_rvalue(),),
+                    );
                 }
             }
         }
@@ -527,22 +438,14 @@ fn main_0() -> i32 {
         from_defaulted_ctor,
         ((Value<Fallback>, Value<i64>)),
         |from_defaulted_ctor| {
-            {
-                let (__return, (__arg0,)) = (
-                    (from_defaulted_ctor.clone()).with(|__p| __p.0.as_pointer()),
-                    ((*ints.borrow()).0.as_pointer().bind_lvalue_const(),),
-                );
-                let __arg0 = __arg0.as_pointer();
-                Fallback::constructor_1(__return.clone(), (__arg0.read()));
-            };
-            {
-                let (__return, (__arg0,)) = (
-                    (from_defaulted_ctor.clone()).with(|__p| __p.1.as_pointer()),
-                    ((*ints.borrow()).1.as_pointer().bind_lvalue_const(),),
-                );
-                let __arg0 = __arg0.as_pointer();
-                __return.write(((__arg0.read()) as i64));
-            };
+            <Fallback as ConstructibleFrom<_>>::construct(
+                (from_defaulted_ctor.clone()).with(|__p| __p.0.as_pointer()),
+                ((*ints.borrow()).0.as_pointer().bind_lvalue_const(),),
+            );
+            <i64 as ConstructibleFrom<_>>::construct(
+                (from_defaulted_ctor.clone()).with(|__p| __p.1.as_pointer()),
+                ((*ints.borrow()).1.as_pointer().bind_lvalue_const(),),
+            );
         }
     );
     assert!(({ (*(*from_defaulted_ctor.borrow()).0.borrow()).value } == 5));
@@ -551,22 +454,14 @@ fn main_0() -> i32 {
         from_default_argument,
         ((Value<Span>, Value<i64>)),
         |from_default_argument| {
-            {
-                let (__return, (__arg0,)) = (
-                    (from_default_argument.clone()).with(|__p| __p.0.as_pointer()),
-                    ((*ints.borrow()).0.as_pointer().bind_lvalue_const(),),
-                );
-                let __arg0 = __arg0.as_pointer();
-                Span::constructor_1(__return.clone(), (__arg0.read()), 10);
-            };
-            {
-                let (__return, (__arg0,)) = (
-                    (from_default_argument.clone()).with(|__p| __p.1.as_pointer()),
-                    ((*ints.borrow()).1.as_pointer().bind_lvalue_const(),),
-                );
-                let __arg0 = __arg0.as_pointer();
-                __return.write(((__arg0.read()) as i64));
-            };
+            <Span as ConstructibleFrom<_>>::construct(
+                (from_default_argument.clone()).with(|__p| __p.0.as_pointer()),
+                ((*ints.borrow()).0.as_pointer().bind_lvalue_const(),),
+            );
+            <i64 as ConstructibleFrom<_>>::construct(
+                (from_default_argument.clone()).with(|__p| __p.1.as_pointer()),
+                ((*ints.borrow()).1.as_pointer().bind_lvalue_const(),),
+            );
         }
     );
     assert!(({ (*(*from_default_argument.borrow()).0.borrow()).total } == 15));
@@ -576,22 +471,14 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new(0_i64)),
     )));
     {
-        {
-            let (__lhs, __arg0) = (
-                (*assigned.borrow()).0.as_pointer(),
-                (*ints.borrow()).0.as_pointer().bind_lvalue_const(),
-            );
-            let __arg0 = __arg0.as_pointer();
-            Gauge::operator_assign_1(LvalueRef::bind((__lhs).clone()), (__arg0.read()));
-        };
-        {
-            let (__lhs, __arg0) = (
-                (*assigned.borrow()).1.as_pointer(),
-                (*ints.borrow()).1.as_pointer().bind_lvalue_const(),
-            );
-            let __arg0 = __arg0.as_pointer();
-            __lhs.write(((__arg0.read()) as i64));
-        };
+        <Gauge as AssignableFrom<_>>::assign_from(
+            (*assigned.borrow()).0.as_pointer().bind_lvalue(),
+            (*ints.borrow()).0.as_pointer().bind_lvalue_const(),
+        );
+        <i64 as AssignableFrom<_>>::assign_from(
+            (*assigned.borrow()).1.as_pointer().bind_lvalue(),
+            (*ints.borrow()).1.as_pointer().bind_lvalue_const(),
+        );
     };
     assert!(({ (*(*assigned.borrow()).0.borrow()).value } == 10));
     assert!(({ ((*(*assigned.borrow()).1.borrow()) == 6_i64) }));
@@ -605,22 +492,14 @@ fn main_0() -> i32 {
         ),)
         {
             (__tmp_6,) => {
-                {
-                    let (__lhs, __arg0) = (
-                        (*assigned.borrow()).0.as_pointer(),
-                        (*__tmp_6.upgrade().deref()).0.as_pointer().bind_rvalue(),
-                    );
-                    let __arg0 = __arg0.as_pointer();
-                    Gauge::operator_assign_1(LvalueRef::bind((__lhs).clone()), (__arg0.read()));
-                };
-                {
-                    let (__lhs, __arg0) = (
-                        (*assigned.borrow()).1.as_pointer(),
-                        (*__tmp_6.upgrade().deref()).1.as_pointer().bind_rvalue(),
-                    );
-                    let __arg0 = __arg0.as_pointer();
-                    __lhs.write(((__arg0.read()) as i64));
-                };
+                <Gauge as AssignableFrom<_>>::assign_from(
+                    (*assigned.borrow()).0.as_pointer().bind_lvalue(),
+                    (*__tmp_6.upgrade().deref()).0.as_pointer().bind_rvalue(),
+                );
+                <i64 as AssignableFrom<_>>::assign_from(
+                    (*assigned.borrow()).1.as_pointer().bind_lvalue(),
+                    (*__tmp_6.upgrade().deref()).1.as_pointer().bind_rvalue(),
+                );
             }
         }
     };
@@ -643,22 +522,14 @@ fn main_0() -> i32 {
         from_template_ctor,
         ((Value<Tag>, Value<Tag>)),
         |from_template_ctor| {
-            {
-                let (__return, (__arg0,)) = (
-                    (from_template_ctor.clone()).with(|__p| __p.0.as_pointer()),
-                    ((*celsius.borrow()).0.as_pointer().bind_lvalue_const(),),
-                );
-                let __arg0 = __arg0.as_pointer();
-                Tag::constructor_1_1(__return.clone(), LvalueRef::bind((__arg0).clone()));
-            };
-            {
-                let (__return, (__arg0,)) = (
-                    (from_template_ctor.clone()).with(|__p| __p.1.as_pointer()),
-                    ((*celsius.borrow()).1.as_pointer().bind_lvalue_const(),),
-                );
-                let __arg0 = __arg0.as_pointer();
-                Tag::constructor_1_1(__return.clone(), LvalueRef::bind((__arg0).clone()));
-            };
+            <Tag as ConstructibleFrom<_>>::construct(
+                (from_template_ctor.clone()).with(|__p| __p.0.as_pointer()),
+                ((*celsius.borrow()).0.as_pointer().bind_lvalue_const(),),
+            );
+            <Tag as ConstructibleFrom<_>>::construct(
+                (from_template_ctor.clone()).with(|__p| __p.1.as_pointer()),
+                ((*celsius.borrow()).1.as_pointer().bind_lvalue_const(),),
+            );
         }
     );
     assert!(({ (*(*from_template_ctor.borrow()).0.borrow()).code } == 110));
@@ -706,5 +577,101 @@ fn main_0() -> i32 {
     assert!(({ (*(*from_string_literals.borrow()).0.borrow()).len } == 2));
     assert!(({ (*(*from_string_literals.borrow()).1.borrow()).len } == 3));
     return 0;
+}
+impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for Celsius {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<i32>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Celsius::constructor_1(__return.clone(), (args.read()));
+    }
+}
+impl ConstructibleFrom<(LvalueRef<Const<Celsius>>,)> for Label {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Celsius>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Label::constructor_1(__return.clone(), LvalueRef::bind((args).clone()));
+    }
+}
+impl ConstructibleFrom<(LvalueRef<Const<Celsius>>,)> for Owner {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Celsius>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Owner::constructor_1(__return.clone(), LvalueRef::bind((args).clone()));
+    }
+}
+impl ConstructibleFrom<(RvalueRef<Celsius>,)> for Label {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Celsius>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Label::constructor_1(__return.clone(), LvalueRef::bind((args).clone()));
+    }
+}
+impl ConstructibleFrom<(RvalueRef<Celsius>,)> for Owner {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Celsius>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Owner::constructor_2(__return.clone(), RvalueRef::bind((args).clone()));
+    }
+}
+impl ConstructibleFrom<(LvalueRef<Const<Celsius>>,)> for Holder {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Celsius>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Holder::constructor_1(__return.clone(), { (*args.upgrade().deref()) });
+    }
+}
+impl ConstructibleFrom<(RvalueRef<Celsius>,)> for Holder {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Celsius>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Holder::constructor_1(__return.clone(), { (*args.upgrade().deref()) });
+    }
+}
+impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for Fallback {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<i32>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Fallback::constructor_1(__return.clone(), (args.read()));
+    }
+}
+impl ConstructibleFrom<(LvalueRef<Const<i32>>,)> for Span {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<i32>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Span::constructor_1(__return.clone(), (args.read()), 10);
+    }
+}
+impl AssignableFrom<LvalueRef<Const<i32>>> for Gauge {
+    fn assign_from(lhs: LvalueRef<Self>, rhs: LvalueRef<Const<i32>>) -> LvalueRef<Self> {
+        let lhs = lhs.as_pointer();
+        let rhs = rhs.as_pointer();
+        LvalueRef::bind(
+            ({ Self::operator_assign_1(LvalueRef::bind((lhs).clone()), (rhs.read())) })
+                .as_pointer(),
+        )
+    }
+}
+impl AssignableFrom<RvalueRef<i32>> for Gauge {
+    fn assign_from(lhs: LvalueRef<Self>, rhs: RvalueRef<i32>) -> LvalueRef<Self> {
+        let lhs = lhs.as_pointer();
+        let rhs = rhs.as_pointer();
+        LvalueRef::bind(
+            ({ Self::operator_assign_1(LvalueRef::bind((lhs).clone()), (rhs.read())) })
+                .as_pointer(),
+        )
+    }
+}
+impl ConstructibleFrom<(LvalueRef<Const<Celsius>>,)> for Tag {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Celsius>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Tag::constructor_1_1(__return.clone(), LvalueRef::bind((args).clone()));
+    }
+}
+impl ConversionFunction<i32> for Meters {
+    fn convert(__return: Ptr<i32>, from: RvalueRef<Self>) {
+        let from = from.as_pointer();
+        __return.write(({ Self::to_i32(LvalueRef::bind((from).clone())) }));
+    }
 }
 pub fn __cpp2rust_init_globals() {}

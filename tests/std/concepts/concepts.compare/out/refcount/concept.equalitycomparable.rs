@@ -36,25 +36,6 @@ impl p1_3_not_equal_Meters {
         return ({ this.with(|__s| __s.value) } != { other.with(|__s| __s.value) });
     }
 }
-operators!(
-    p1_3_not_equal_Meters,
-    is_equal = |__lhs, __rhs| {
-        ({
-            p1_3_not_equal_Meters::operator_eq(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ({
-            p1_3_not_equal_Meters::operator_ne(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
 pub fn test_1() {
     let three: Value<p1_3_not_equal_Meters> =
         Rc::new(RefCell::new(p1_3_not_equal_Meters { value: 3 }));
@@ -103,46 +84,6 @@ impl p1_2_reversed_operands_Meters {
         return ({ this.with(|__s| __s.value) } == { (other.read()) });
     }
 }
-operators!(
-    p1_2_reversed_operands_Meters,
-    i32,
-    is_equal = |__lhs, __rhs| {
-        ({
-            p1_2_reversed_operands_Meters::operator_eq(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            p1_2_reversed_operands_Meters::operator_eq(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
-operators!(
-    i32,
-    p1_2_reversed_operands_Meters,
-    is_equal = |__lhs, __rhs| {
-        ({
-            p1_2_reversed_operands_Meters::operator_eq(
-                LvalueRef::bind((__rhs).clone()),
-                LvalueRef::bind((__lhs).clone()),
-            )
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            p1_2_reversed_operands_Meters::operator_eq(
-                LvalueRef::bind((__rhs).clone()),
-                LvalueRef::bind((__lhs).clone()),
-            )
-        })
-    },
-);
 pub fn test_2() {
     let three: Value<p1_2_reversed_operands_Meters> =
         Rc::new(RefCell::new(p1_2_reversed_operands_Meters { value: 3 }));
@@ -210,46 +151,6 @@ impl p1_different_types_Meters {
         return ({ this.with(|__s| __s.value) } == { (other.read()) });
     }
 }
-operators!(
-    p1_different_types_Meters,
-    i32,
-    is_equal = |__lhs, __rhs| {
-        ({
-            p1_different_types_Meters::operator_eq(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            p1_different_types_Meters::operator_eq(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
-operators!(
-    i32,
-    p1_different_types_Meters,
-    is_equal = |__lhs, __rhs| {
-        ({
-            p1_different_types_Meters::operator_eq(
-                LvalueRef::bind((__rhs).clone()),
-                LvalueRef::bind((__lhs).clone()),
-            )
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            p1_different_types_Meters::operator_eq(
-                LvalueRef::bind((__rhs).clone()),
-                LvalueRef::bind((__lhs).clone()),
-            )
-        })
-    },
-);
 pub fn test_3() {
     object!(lengths, (CxxVector<p1_different_types_Meters>), |lengths| {
         Constructor::constructor(
@@ -292,9 +193,7 @@ pub fn test_3() {
                         __it.as_pointer().bind_lvalue_const(),
                         __last.as_pointer().bind_lvalue_const(),
                     ) && !Cpp17EqualityComparable::is_equal(
-                        Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                            .as_pointer()
-                            .bind_lvalue_const(),
+                        Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                         ((__tmp_4).clone()).clone().bind_lvalue_const(),
                     ) {
                         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
@@ -357,9 +256,7 @@ pub fn test_3() {
                                     __it.as_pointer().bind_lvalue_const(),
                                     __last.as_pointer().bind_lvalue_const(),
                                 ) && !Cpp17EqualityComparable::is_equal(
-                                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                                        .as_pointer()
-                                        .bind_lvalue_const(),
+                                    Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                                     ((__tmp_10).clone()).clone().bind_lvalue_const(),
                                 ) {
                                     PrefixIncrement::prefix_increment(
@@ -403,17 +300,6 @@ impl p1_not_equal_only_Code {
         return ({ this.with(|__s| __s.value) } != { other.with(|__s| __s.value) });
     }
 }
-operators!(
-    p1_not_equal_only_Code,
-    is_not_equal = |__lhs, __rhs| {
-        ({
-            p1_not_equal_only_Code::operator_ne(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
 const _: () = assert!(!(false), "!std::equality_comparable<Code>");
 pub fn test_4() {
     let a: Value<p1_not_equal_only_Code> =
@@ -447,6 +333,18 @@ fn main_0() -> i32 {
     ({ test_3() });
     ({ test_4() });
     return 0;
+}
+impl Cpp17EqualityComparable<i32, LvalueRef<Self>, LvalueRef<Const<i32>>>
+    for p1_different_types_Meters
+{
+    type EqualResult = bool;
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Self>, b: LvalueRef<Const<i32>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(
+            ({ Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
+        );
+    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = not_equal_calls_0.with(|_| ());

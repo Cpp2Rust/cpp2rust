@@ -1,3 +1,5 @@
+// XFAIL: refcount, unsafe
+// https://github.com/Cpp2Rust/cpp2rust/issues/723
 #include <assert.h>
 #include <cstddef>
 #include <cstdint>

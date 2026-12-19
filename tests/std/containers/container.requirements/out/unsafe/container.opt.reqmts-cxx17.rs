@@ -65,12 +65,6 @@ impl ordering_Key {
         return (((*this).v) < ((*o).v));
     }
 }
-operators!(
-    ordering_Key,
-    is_less = |__lhs, __rhs| {
-        ordering_Key::operator_lt(LvalueRef::bind(&raw const (*__lhs)), LvalueRef::bind(__rhs))
-    },
-);
 pub unsafe fn test_1() {
     object!(a, (CxxVector<ordering_Key>), |a| Constructor::constructor(
         (a),
@@ -194,5 +188,16 @@ unsafe fn main_0() -> i32 {
     test_1();
     test_2();
     return 0;
+}
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for ordering_Key {
+    type Result = bool;
+    unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(Self::operator_lt(
+            LvalueRef::bind(&raw const (*a)),
+            LvalueRef::bind(b),
+        ));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

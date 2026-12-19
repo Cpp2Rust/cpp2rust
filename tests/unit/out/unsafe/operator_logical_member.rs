@@ -30,16 +30,6 @@ impl S {
         return (((*this).v) != (0)) || (((*o).v) != (0));
     }
 }
-operators!(
-    S,
-    logical_not = |__lhs| -> bool { S::operator_not(LvalueRef::bind(&raw const (*__lhs)),) },
-    logical_and = |__lhs, __rhs| -> bool {
-        S::operator_and(LvalueRef::bind(&raw const (*__lhs)), LvalueRef::bind(__rhs))
-    },
-    logical_or = |__lhs, __rhs| -> bool {
-        S::operator_or(LvalueRef::bind(&raw const (*__lhs)), LvalueRef::bind(__rhs))
-    },
-);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

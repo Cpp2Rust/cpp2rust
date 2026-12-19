@@ -41,9 +41,7 @@ unsafe fn main_0() -> i32 {
                     __it.bind_lvalue_const(),
                     __last.bind_lvalue_const(),
                 ) && !Cpp17EqualityComparable::is_equal(
-                    Indirection::indirection(__it.bind_lvalue_const())
-                        .as_ptr()
-                        .bind_lvalue_const(),
+                    Indirection::indirection(__it.bind_lvalue_const()),
                     (&(*__tmp_0)).bind_lvalue_const(),
                 ) {
                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
@@ -65,7 +63,10 @@ unsafe fn main_0() -> i32 {
             ))
         )
     };
-    assert!(((*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()) == (7)));
+    assert!(
+        ((*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32))
+            == (7))
+    );
     {
         temporary!(__tmp_5: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_6: RandomAccessIterator<i32> = ZeroInitialization::zero_init());

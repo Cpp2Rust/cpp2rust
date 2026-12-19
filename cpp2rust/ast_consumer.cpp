@@ -17,6 +17,7 @@ void ASTConsumer::HandleTranslationUnit(clang::ASTContext &ctx) {
   RuleRegistry::Load(CI_.getSema(), model_);
   auto converter = CreateConverter(rs_code_, ctx, model_, rules_dir_);
   converter->SetSema(CI_.getSema());
+  converter->SetRequirements(requirements_);
   if (first_) {
     converter->EmitFilePreamble();
   }

@@ -89,12 +89,6 @@ impl Counter {
         return (((*this).v) == ((*o).v));
     }
 }
-operators!(
-    Counter,
-    is_equal = |__lhs, __rhs| {
-        Counter::operator_eq(LvalueRef::bind(&raw const (*__lhs)), LvalueRef::bind(__rhs))
-    },
-);
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]

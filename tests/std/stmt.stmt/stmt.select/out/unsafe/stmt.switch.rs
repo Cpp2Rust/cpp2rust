@@ -62,6 +62,7 @@ pub static mut dtorCount_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_three_way_comparable]
 #[derive(
     Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
 )]
@@ -83,51 +84,6 @@ impl Destructible for p2_condition_variable_lives_for_whole_statement_ConvertsTo
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_6)).prefix_inc();
     }
 }
-operators!(
-    p2_condition_variable_lives_for_whole_statement_ConvertsToInt,
-    is_equal = |__lhs, __rhs| {
-        ((p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(LvalueRef::bind(
-            &raw const (*__lhs),
-        ))) == (p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-            LvalueRef::bind(&raw const (*__rhs)),
-        )))
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ((p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(LvalueRef::bind(
-            &raw const (*__lhs),
-        ))) != (p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-            LvalueRef::bind(&raw const (*__rhs)),
-        )))
-    },
-    is_less = |__lhs, __rhs| {
-        ((p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(LvalueRef::bind(
-            &raw const (*__lhs),
-        ))) < (p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-            LvalueRef::bind(&raw const (*__rhs)),
-        )))
-    },
-    is_greater = |__lhs, __rhs| {
-        ((p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(LvalueRef::bind(
-            &raw const (*__lhs),
-        ))) > (p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-            LvalueRef::bind(&raw const (*__rhs)),
-        )))
-    },
-    is_less_equal = |__lhs, __rhs| {
-        ((p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(LvalueRef::bind(
-            &raw const (*__lhs),
-        ))) <= (p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-            LvalueRef::bind(&raw const (*__rhs)),
-        )))
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        ((p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(LvalueRef::bind(
-            &raw const (*__lhs),
-        ))) >= (p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(
-            LvalueRef::bind(&raw const (*__rhs)),
-        )))
-    },
-);
 pub unsafe fn test_7() {
     {
         let mut selector: p2_condition_variable_lives_for_whole_statement_ConvertsToInt =

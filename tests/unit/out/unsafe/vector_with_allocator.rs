@@ -302,11 +302,6 @@ unsafe fn main_0() -> i32 {
                 (temporary!(__tmp_6 = src.as_mut_ptr())).bind_parameter_object(),
                 (temporary!(__tmp_7 = src.as_mut_ptr().offset((3) as isize)))
                     .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *mut u32);
-                    __return.write((*__arg0));
-                },
             );
         }
     });
@@ -328,11 +323,6 @@ unsafe fn main_0() -> i32 {
                 (temporary!(__tmp_8 = src.as_mut_ptr())).bind_parameter_object(),
                 (temporary!(__tmp_9 = src.as_mut_ptr().offset((3) as isize)))
                     .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *mut u32);
-                    __return.write(((*__arg0) as u64));
-                },
             );
         }
     });
@@ -354,11 +344,6 @@ unsafe fn main_0() -> i32 {
                 (temporary!(__tmp_10 = src.as_mut_ptr())).bind_parameter_object(),
                 (temporary!(__tmp_11 = src.as_mut_ptr().offset((3) as isize)))
                     .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *mut u32);
-                    __return.write(((*__arg0) as i32));
-                },
             );
         }
     });
@@ -380,11 +365,6 @@ unsafe fn main_0() -> i32 {
                 ParameterObject::bind(&raw mut __pos),
                 (temporary!(__tmp_12 = src1.as_ptr())).bind_parameter_object(),
                 (temporary!(__tmp_13 = (src1).as_ptr().add((src1).len()))).bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *const u32);
-                    __return.write((*__arg0));
-                },
             );
         }
     });
@@ -408,11 +388,6 @@ unsafe fn main_0() -> i32 {
                 ParameterObject::bind(&raw mut __pos),
                 (temporary!(__tmp_14 = start)).bind_parameter_object(),
                 (temporary!(__tmp_15 = start.offset((len) as isize))).bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *const u8);
-                    __return.write((*__arg0));
-                },
             );
         }
     });

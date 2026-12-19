@@ -11,6 +11,7 @@
 
 #include <string>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 #include "converter/factory.h"
@@ -47,8 +48,27 @@ std::string InitCppType(Model model, const std::string &dir,
 
 std::string InitAliasName(Model model, const std::string &name);
 
+std::unordered_set<std::string>
+GetBoundTraits(Model model, const std::string &dir, const std::string &name);
+
 clang::QualType GetGenericType(clang::ASTContext &ctx, const clang::Expr *expr,
                                unsigned n);
+
+clang::NamespaceDecl *GetRequirement(clang::ASTContext &ctx,
+                                     llvm::StringRef trait);
+
+clang::NamespaceDecl *GetEnclosingRequirement(const clang::Decl *decl);
+
+clang::NamespaceDecl *GetConcept(clang::ASTContext &ctx, llvm::StringRef trait);
+
+clang::NamespaceDecl *GetEnclosingConcept(const clang::Decl *decl);
+
+clang::NamespaceDecl *GetOptionalClauses(clang::NamespaceDecl *requirement);
+
+bool IsOptionalClause(const clang::Decl *decl);
+
+std::vector<clang::QualType>
+GetRequirementTypes(const clang::FunctionDecl *method);
 
 bool HasExprRule(const clang::FunctionDecl *decl);
 bool IsLibcPassthrough(clang::ASTContext &ctx, const clang::Expr *expr);

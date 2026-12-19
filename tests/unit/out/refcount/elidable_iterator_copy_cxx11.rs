@@ -42,9 +42,7 @@ fn main_0() -> i32 {
                     __it.as_pointer().bind_lvalue_const(),
                     __last.as_pointer().bind_lvalue_const(),
                 ) && !Cpp17EqualityComparable::is_equal(
-                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                        .as_pointer()
-                        .bind_lvalue_const(),
+                    Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                     ((__tmp_0).clone()).clone().bind_lvalue_const(),
                 ) {
                     PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
@@ -67,7 +65,7 @@ fn main_0() -> i32 {
         )
     };
     assert!(
-        ((Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+        (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
             .as_pointer()
             .read())
             == 7)

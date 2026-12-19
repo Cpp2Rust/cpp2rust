@@ -2327,7 +2327,7 @@ pub fn test_stable_containers_58() {
         .write(CxxVector::begin((v.as_pointer()).bind_lvalue())));
     let mut iterator_value: u32 = (({
         match ({ 1_u32 }, {
-            Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer()
+            (Indirection::indirection((it.as_pointer()).bind_lvalue_const())).as_pointer()
         }) {
             (__tmp_153, __tmp_154) => __tmp_154.with_mut(|__tmp_154| {
                 (*__tmp_154) = (((*__tmp_154) as u32).wrapping_add(__tmp_153)) as i32;

@@ -325,11 +325,6 @@ fn main_0() -> i32 {
                     (__tmp_16.as_pointer()).write(CxxVector::end((src.as_pointer()).bind_lvalue()))
                 ))
                 .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = __arg0.as_pointer();
-                    __return.write((__arg0.read()));
-                },
             ));
         }
     };
@@ -842,7 +837,7 @@ fn main_0() -> i32 {
         ))
     });
     {
-        Indirection::indirection((inserted.as_pointer()).bind_lvalue_const())
+        (Indirection::indirection((inserted.as_pointer()).bind_lvalue_const()))
             .as_pointer()
             .with_mut(|__v| *__v = *__v + 1)
     };
@@ -873,7 +868,7 @@ fn main_0() -> i32 {
         }
     );
     {
-        Indirection::indirection((inserted_copy.as_pointer()).bind_lvalue_const())
+        (Indirection::indirection((inserted_copy.as_pointer()).bind_lvalue_const()))
             .as_pointer()
             .with_mut(|__v| *__v = *__v + 1)
     };
@@ -925,16 +920,11 @@ fn main_0() -> i32 {
                 ((Rc::new(RefCell::new(ints.decay()))).as_pointer()).bind_parameter_object(),
                 ((Rc::new(RefCell::new(ints.decay().offset((3) as isize)))).as_pointer())
                     .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = __arg0.as_pointer();
-                    __return.write(((__arg0.read()) as i64));
-                },
             ))
         });
         assert!(
             ((((CxxVector::size((longs.as_pointer()).bind_lvalue_const()) == 5_usize)
-                && ((Indirection::indirection((pos.as_pointer()).bind_lvalue_const())
+                && (((Indirection::indirection((pos.as_pointer()).bind_lvalue_const()))
                     .as_pointer()
                     .read())
                     == 1_i64))
@@ -987,11 +977,6 @@ fn main_0() -> i32 {
                             .write(CxxVector::end((more.as_pointer()).bind_lvalue()))
                     ))
                     .bind_parameter_object(),
-                    |__dst, __src| {
-                        let (__return, (__arg0,)) = (__dst, (__src,));
-                        let __arg0 = __arg0.as_pointer();
-                        __return.write(((__arg0.read()) as i64));
-                    },
                 ));
             }
         };
@@ -1027,11 +1012,6 @@ fn main_0() -> i32 {
                     ((Rc::new(RefCell::new(ints.decay()))).as_pointer()).bind_parameter_object(),
                     ((Rc::new(RefCell::new(ints.decay().offset((2) as isize)))).as_pointer())
                         .bind_parameter_object(),
-                    |__dst, __src| {
-                        let (__return, (__arg0,)) = (__dst, (__src,));
-                        let __arg0 = __arg0.as_pointer();
-                        __return.write(((__arg0.read()) as f64));
-                    },
                 ));
             }
         };
@@ -1067,11 +1047,6 @@ fn main_0() -> i32 {
                     ((Rc::new(RefCell::new(ints.decay()))).as_pointer()).bind_parameter_object(),
                     ((Rc::new(RefCell::new(ints.decay().offset((3) as isize)))).as_pointer())
                         .bind_parameter_object(),
-                    |__dst, __src| {
-                        let (__return, (__arg0,)) = (__dst, (__src,));
-                        let __arg0 = __arg0.as_pointer();
-                        Wrapped::constructor_1(__return.clone(), (__arg0.read()));
-                    },
                 ));
             }
         };
@@ -1125,11 +1100,6 @@ fn main_0() -> i32 {
                             .write(CxxVector::end((more.as_pointer()).bind_lvalue()))
                     ))
                     .bind_parameter_object(),
-                    |__dst, __src| {
-                        let (__return, (__arg0,)) = (__dst, (__src,));
-                        let __arg0 = __arg0.as_pointer();
-                        __return.write((__arg0.read()));
-                    },
                 ));
             }
         };
@@ -1142,5 +1112,12 @@ fn main_0() -> i32 {
         );
     }
     return 0;
+}
+impl ConstructibleFrom<(LvalueRef<i32>,)> for Wrapped {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<i32>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Wrapped::constructor_1(__return.clone(), (args.read()));
+    }
 }
 pub fn __cpp2rust_init_globals() {}

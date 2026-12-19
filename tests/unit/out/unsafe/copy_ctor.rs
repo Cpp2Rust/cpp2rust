@@ -376,11 +376,6 @@ unsafe fn main_0() -> i32 {
                     (&raw mut __tmp_2).write(CxxVector::end((&mut vec_).bind_lvalue()))
                 ))
                 .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *mut Counted);
-                    Counted::constructor_2(__return, LvalueRef::bind(__arg0));
-                },
             );
         }
     });
@@ -428,6 +423,13 @@ unsafe fn main_0() -> i32 {
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((before) + (3))))
     );
     return 0;
+}
+impl ConstructibleFrom<(LvalueRef<Self>,)> for Counted {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        Counted::constructor_2(__return, LvalueRef::bind(args));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const copies_0);

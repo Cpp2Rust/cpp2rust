@@ -212,7 +212,7 @@ fn f91<
 }
 
 fn f92<
-    T1: ConstructibleFrom<(IndirectionResult<T3>,)>
+    T1: ConstructibleFrom<(<T3 as Indirection>::IndirectionResult,)>
         + Cpp17MoveInsertable<T2>
         + MoveAssignable
         + Cpp17Erasable<T2>
@@ -236,7 +236,6 @@ fn f92<
         ParameterObject::bind(__pos.as_pointer()),
         a0,
         a1,
-        |__dst, __src| T1::construct(__dst, (__src,)),
     );
 }
 
@@ -276,7 +275,7 @@ fn f99<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> P
 }
 
 fn f101<
-    T1: ConstructibleFrom<(IndirectionResult<T3>,)>
+    T1: ConstructibleFrom<(<T3 as Indirection>::IndirectionResult,)>
         + Cpp17MoveInsertable<T2>
         + MoveAssignable
         + Cpp17Erasable<T2>
@@ -294,13 +293,7 @@ fn f101<
 ) where
     T3::IteratorCategory: RangeInsertion<T1, T2, T3, T4>,
 {
-    ret.write(CxxVector::insert_iterators(
-        a0,
-        a1,
-        a2,
-        a3,
-        |__dst, __src| T1::construct(__dst, (__src,)),
-    ))
+    ret.write(CxxVector::insert_iterators(a0, a1, a2, a3))
 }
 
 fn f102<
@@ -314,7 +307,10 @@ fn f102<
     CxxVector::resize_value(a0, a1, a2)
 }
 
-fn f103<T1: Cpp17Erasable<T2> + ByteRepr, T2: AllocatorTraits<ValueType = T1, SizeType = usize>>(
+fn f103<
+    T1: Cpp17Erasable<T2> + ByteRepr,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize> + Cpp17EqualityComparable,
+>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: RvalueRef<CxxVector<T1, T2>>,
 ) -> Ptr<CxxVector<T1, T2>>
@@ -333,7 +329,7 @@ fn f104<T1: ByteRepr, T2: ByteRepr>(
 
 fn f105<
     T1: Cpp17Erasable<T2> + CopyConstructible + ZeroInitialization,
-    T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize> + Cpp17EqualityComparable,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: LvalueRef<Const<CxxVector<T1, T2>>>,
@@ -590,7 +586,7 @@ fn f141<
     Constructor::constructor(ret, (a0, a1))
 }
 
-fn f142<T1: ByteRepr, T2: ByteRepr>(
+fn f142<T1: ByteRepr, T2: ByteRepr + Cpp17EqualityComparable>(
     ret: Ptr<CxxVector<T1, T2>>,
     a0: RvalueRef<CxxVector<T1, T2>>,
     a1: LvalueRef<Const<T2>>,
@@ -612,7 +608,7 @@ fn f143<
 }
 
 fn f144<
-    T1: ConstructibleFrom<(IndirectionResult<T3>,)>
+    T1: ConstructibleFrom<(<T3 as Indirection>::IndirectionResult,)>
         + Cpp17MoveInsertable<T2>
         + MoveAssignable
         + Destructible
@@ -637,7 +633,6 @@ fn f144<
         ParameterObject::bind(__pos.as_pointer()),
         a0,
         a1,
-        |__dst, __src| T1::construct(__dst, (__src,)),
     );
 }
 

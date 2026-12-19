@@ -20,6 +20,7 @@ impl Static {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct S {
     pub v: i32,
@@ -53,36 +54,6 @@ impl S {
         return (((*this).v) != (0));
     }
 }
-operators!(
-    S,
-    is_equal = |__lhs, __rhs| {
-        ((S::to_i32(LvalueRef::bind(&raw const (*__lhs))))
-            == (S::to_i32(LvalueRef::bind(&raw const (*__rhs)))))
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ((S::to_i32(LvalueRef::bind(&raw const (*__lhs))))
-            != (S::to_i32(LvalueRef::bind(&raw const (*__rhs)))))
-    },
-    is_less = |__lhs, __rhs| {
-        ((S::to_i32(LvalueRef::bind(&raw const (*__lhs))))
-            < (S::to_i32(LvalueRef::bind(&raw const (*__rhs)))))
-    },
-    is_greater = |__lhs, __rhs| {
-        ((S::to_i32(LvalueRef::bind(&raw const (*__lhs))))
-            > (S::to_i32(LvalueRef::bind(&raw const (*__rhs)))))
-    },
-    is_less_equal = |__lhs, __rhs| {
-        ((S::to_i32(LvalueRef::bind(&raw const (*__lhs))))
-            <= (S::to_i32(LvalueRef::bind(&raw const (*__rhs)))))
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        ((S::to_i32(LvalueRef::bind(&raw const (*__lhs))))
-            >= (S::to_i32(LvalueRef::bind(&raw const (*__rhs)))))
-    },
-    comma = |__lhs, __rhs| -> S {
-        S::operator_comma(LvalueRef::bind(&raw const (*__lhs)), LvalueRef::bind(__rhs))
-    },
-);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
