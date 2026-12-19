@@ -6,7 +6,9 @@ use proc_macro2::{Group, Ident, Punct, Spacing, TokenTree};
 use quote::quote;
 use std::collections::HashSet;
 use syn::parse::{Parse, ParseStream};
-use syn::{Block, Error, ExprClosure, Pat, Result, Stmt, Token, parse_macro_input};
+use syn::{
+    Block, Error, ExprClosure, Local, Pat, Path, Result, Stmt, Token, Type, parse_macro_input,
+};
 
 struct Lambda {
     is_generic: bool,
@@ -146,10 +148,56 @@ fn rewrite_captures(
     Ok(out.into_iter().collect())
 }
 
+fn capture_constructor(local: &Local, name: &str) -> Result<Option<Path>> {
+    local
+        .attrs
+        .iter()
+        .find(|attr| attr.path().is_ident(name))
+        .map(|attr| attr.parse_args())
+        .transpose()
+}
+
+fn construct_capture(
+    ctor: &Path,
+    name: &Ident,
+    ty: &Type,
+    is_move: bool,
+    is_unsafe: bool,
+) -> proc_macro2::TokenStream {
+    let marker = Ident::new(
+        match (is_move, is_unsafe) {
+            (false, false) => "LvalueRef",
+            (false, true) => "LvalueRefUnsafe",
+            (true, false) => "RvalueRef",
+            (true, true) => "RvalueRefUnsafe",
+        },
+        proc_macro2::Span::call_site(),
+    );
+    if is_unsafe {
+        return quote! {{
+            let mut __dst: #ty = <#ty as ::libcc2rs::ZeroInitializationUnsafe>::zero_init();
+            #ctor(&raw mut __dst, ::libcc2rs::#marker::bind(&raw mut self.#name));
+            __dst
+        }};
+    }
+    quote! {{
+        let __dst: #ty = ::std::rc::Rc::new(::std::cell::RefCell::new(
+            ::libcc2rs::ZeroInitialization::zero_init(),
+        ));
+        #ctor(
+            ::libcc2rs::AsPointer::as_pointer(&__dst),
+            ::libcc2rs::#marker::bind(::libcc2rs::AsPointer::as_pointer(&self.#name)),
+        );
+        __dst
+    }}
+}
+
 fn expand_lambda(lambda: Lambda, is_unsafe: bool) -> Result<proc_macro2::TokenStream> {
     let mut names = Vec::new();
     let mut types = Vec::new();
     let mut inits = Vec::new();
+    let mut copies = Vec::new();
+    let mut moves = Vec::new();
     for stmt in &lambda.captures.stmts {
         let Stmt::Local(local) = stmt else {
             return Err(Error::new_spanned(stmt, "expected a `let` for a capture"));
@@ -166,6 +214,25 @@ fn expand_lambda(lambda: Lambda, is_unsafe: bool) -> Result<proc_macro2::TokenSt
         names.push(&name.ident);
         types.push(&pat.ty);
         inits.push(&init.expr);
+        let (name, ty) = (&name.ident, &pat.ty);
+        let copy = capture_constructor(local, "copy_constructor")?
+            .map(|ctor| construct_capture(&ctor, name, ty, false, is_unsafe));
+        let mov = capture_constructor(local, "move_constructor")?
+            .map(|ctor| construct_capture(&ctor, name, ty, true, is_unsafe))
+            .or_else(|| copy.clone());
+        let capture = if is_unsafe {
+            quote! { ::libcc2rs::__capture::CaptureUnsafe(&raw mut self.#name) }
+        } else {
+            quote! { ::libcc2rs::__capture::Capture(&self.#name) }
+        };
+        copies.push(copy.unwrap_or_else(|| quote! { (&&&&#capture).copy_capture() }));
+        moves.push(mov.unwrap_or_else(|| {
+            if is_unsafe {
+                quote! { (&&&#capture).move_capture() }
+            } else {
+                quote! { (&&&&#capture).move_capture() }
+            }
+        }));
     }
 
     let captured: HashSet<String> = names.iter().map(|name| name.to_string()).collect();
@@ -225,9 +292,7 @@ fn expand_lambda(lambda: Lambda, is_unsafe: bool) -> Result<proc_macro2::TokenSt
                     CopyCloneUnsafe as _, CopyCtorUnsafe as _, CopyLambdaUnsafe as _, CopyNoneUnsafe as _,
                 };
                 unsafe {
-                    __Lambda { #(#names: (&&&&::libcc2rs::__capture::CaptureUnsafe(
-                        &raw mut self.#names
-                    )).copy_capture(),)* }
+                    __Lambda { #(#names: #copies,)* }
                 }
             },
             quote! {
@@ -235,9 +300,7 @@ fn expand_lambda(lambda: Lambda, is_unsafe: bool) -> Result<proc_macro2::TokenSt
                     MoveCloneUnsafe as _, MoveNoneUnsafe as _, MoveWithCtorUnsafe as _,
                 };
                 unsafe {
-                    __Lambda { #(#names: (&&&::libcc2rs::__capture::CaptureUnsafe(
-                        &raw mut self.#names
-                    )).move_capture(),)* }
+                    __Lambda { #(#names: #moves,)* }
                 }
             },
         )
@@ -255,15 +318,11 @@ fn expand_lambda(lambda: Lambda, is_unsafe: bool) -> Result<proc_macro2::TokenSt
                 use ::libcc2rs::__capture::{
                     CopyClone as _, CopyCtor as _, CopyLambda as _, CopyNone as _,
                 };
-                __Lambda { #(#names: (&&&&::libcc2rs::__capture::Capture(
-                    &self.#names
-                )).copy_capture(),)* }
+                __Lambda { #(#names: #copies,)* }
             },
             quote! {
                 use ::libcc2rs::__capture::{MoveClone as _, MoveNone as _, MoveWithCtor as _};
-                __Lambda { #(#names: (&&&&::libcc2rs::__capture::Capture(
-                    &self.#names
-                )).move_capture(),)* }
+                __Lambda { #(#names: #moves,)* }
             },
         )
     };

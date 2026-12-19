@@ -37,7 +37,7 @@ pub trait MoveConstructible: Constructor<(RvalueRef<Self>,)> + ByteRepr + Sized 
 
 impl<T: Constructor<(RvalueRef<T>,)> + ByteRepr> MoveConstructible for T {}
 
-pub trait TriviallyMoveConstructible: MoveConstructible {
+pub trait TriviallyMoveConstructible: ByteRepr + Sized {
     fn trivial_move(src: &mut Self) -> Self;
 }
 
@@ -97,7 +97,7 @@ pub trait Cpp17Erasable<A>: Destructible {}
 
 impl<T: Destructible, A> Cpp17Erasable<A> for T {}
 
-pub trait TriviallyCopyConstructible: CopyConstructible {
+pub trait TriviallyCopyConstructible: ByteRepr + Sized {
     fn trivial_copy(src: &Self) -> Self;
 }
 
@@ -117,7 +117,7 @@ pub trait Swappable: ByteRepr + Sized {
     fn swap(this: LvalueRef<Self>, other: LvalueRef<Self>);
 }
 
-pub trait TriviallyDefaultConstructible: DefaultConstructible {}
+pub trait TriviallyDefaultConstructible: Sized {}
 
 pub trait DefaultInitializable: DefaultConstructible + Destructible {}
 
@@ -224,13 +224,13 @@ pub trait Cpp17ErasableUnsafe<A>: DestructibleUnsafe {}
 
 impl<T: DestructibleUnsafe, A> Cpp17ErasableUnsafe<A> for T {}
 
-pub trait TriviallyMoveConstructibleUnsafe: MoveConstructibleUnsafe {
+pub trait TriviallyMoveConstructibleUnsafe: Sized {
     /// # Safety
     /// `src` must point to a live value.
     unsafe fn trivial_move(src: *mut Self) -> Self;
 }
 
-pub trait TriviallyCopyConstructibleUnsafe: CopyConstructibleUnsafe {
+pub trait TriviallyCopyConstructibleUnsafe: Sized {
     /// # Safety
     /// `src` must point to a live value.
     unsafe fn trivial_copy(src: *const Self) -> Self;
@@ -264,7 +264,7 @@ pub trait SwappableUnsafe: Sized {
     unsafe fn swap(this: LvalueRefUnsafe<Self>, other: LvalueRefUnsafe<Self>);
 }
 
-pub trait TriviallyDefaultConstructibleUnsafe: DefaultConstructibleUnsafe {}
+pub trait TriviallyDefaultConstructibleUnsafe: Sized {}
 
 pub trait DefaultInitializableUnsafe: DefaultConstructibleUnsafe + DestructibleUnsafe {}
 

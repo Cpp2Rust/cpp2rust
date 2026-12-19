@@ -11,29 +11,7 @@ pub fn expand(input: TokenStream, op: &str, is_assign: bool, is_unsafe: bool) ->
     impl_trait(&input, op, is_assign, is_unsafe).into()
 }
 
-pub fn expand_copyable(input: TokenStream, is_unsafe: bool) -> TokenStream {
-    let input = parse_macro_input!(input as DeriveInput);
-    let impls = [
-        ("copy", false),
-        ("move", false),
-        ("copy", true),
-        ("move", true),
-    ]
-    .map(|(op, is_assign)| impl_trait(&input, op, is_assign, is_unsafe));
-    let swap = impl_swap(&input, is_unsafe);
-    quote!(#(#impls)* #swap).into()
-}
-
-pub fn expand_movable(input: TokenStream, is_unsafe: bool) -> TokenStream {
-    let input = parse_macro_input!(input as DeriveInput);
-    let impls = [("move", false), ("move", true)]
-        .map(|(op, is_assign)| impl_trait(&input, op, is_assign, is_unsafe));
-    let swap = impl_swap(&input, is_unsafe);
-    quote!(#(#impls)* #swap).into()
-}
-
 pub fn expand_trivially_default_constructible(input: TokenStream, is_unsafe: bool) -> TokenStream {
-    let mut impls = expand_default_constructible(input.clone(), is_unsafe);
     let input = parse_macro_input!(input as DeriveInput);
     let name = &input.ident;
     let (impl_generics, ty_generics, where_clause) = input.generics.split_for_impl();
@@ -47,7 +25,7 @@ pub fn expand_trivially_default_constructible(input: TokenStream, is_unsafe: boo
     } else {
         quote!(<Self as ::libcc2rs::ZeroInitialization>::zero_init())
     };
-    let marker: TokenStream = quote! {
+    quote! {
         impl #impl_generics #tr for #name #ty_generics #where_clause {}
 
         impl #impl_generics ::std::default::Default for #name #ty_generics #where_clause {
@@ -56,9 +34,7 @@ pub fn expand_trivially_default_constructible(input: TokenStream, is_unsafe: boo
             }
         }
     }
-    .into();
-    impls.extend(marker);
-    impls
+    .into()
 }
 
 pub fn expand_default_constructible(input: TokenStream, is_unsafe: bool) -> TokenStream {
@@ -287,14 +263,7 @@ pub fn expand_trivially_copyable(input: TokenStream, is_unsafe: bool) -> TokenSt
             }
         }
     };
-    let base = [
-        ("copy", false),
-        ("move", false),
-        ("copy", true),
-        ("move", true),
-    ]
-    .map(|(op, is_assign)| impl_trait(&input, op, is_assign, is_unsafe));
-    let swap = impl_swap(&input, is_unsafe);
+    let assign = ["copy", "move"].map(|op| impl_trait(&input, op, true, is_unsafe));
     let destroy = if is_unsafe {
         quote! {
             impl #impl_generics ::libcc2rs::DestructibleUnsafe for #name #ty_generics #where_clause {
@@ -309,8 +278,7 @@ pub fn expand_trivially_copyable(input: TokenStream, is_unsafe: bool) -> TokenSt
         }
     };
     quote! {
-        #(#base)*
-        #swap
+        #(#assign)*
         #destroy
         #constructors
         #(impl #impl_generics ::libcc2rs::#markers for #name #ty_generics #where_clause {})*
@@ -318,8 +286,8 @@ pub fn expand_trivially_copyable(input: TokenStream, is_unsafe: bool) -> TokenSt
     .into()
 }
 
-// The C++ defaulted copy and move members of a struct that its memberwise
-// attribute names, which do the operation on each field, in declaration order.
+// The C++ defaulted copy and move assignments of a struct that its memberwise
+// attribute names, which assign each field, in declaration order.
 pub fn expand_memberwise(input: TokenStream, is_unsafe: bool) -> TokenStream {
     let input = parse_macro_input!(input as DeriveInput);
     let mut methods = Vec::new();
@@ -338,52 +306,35 @@ pub fn expand_memberwise(input: TokenStream, is_unsafe: bool) -> TokenStream {
     }
     let mut impls = Vec::new();
     for method in methods {
-        let (op, is_assign) = match method.to_string().as_str() {
-            "copy_constructor" => ("copy", false),
-            "move_constructor" => ("move", false),
-            "copy_assign" => ("copy", true),
-            "move_assign" => ("move", true),
+        let op = match method.to_string().as_str() {
+            "copy_assign" => "copy",
+            "move_assign" => "move",
             _ => {
                 return syn::Error::new(method.span(), "unknown memberwise member")
                     .to_compile_error()
                     .into();
             }
         };
-        impls.push(impl_memberwise(&input, op, is_assign, is_unsafe));
+        impls.push(impl_memberwise(&input, op, is_unsafe));
     }
     quote!(#(#impls)*).into()
 }
 
-fn impl_memberwise(
-    input: &DeriveInput,
-    op: &str,
-    is_assign: bool,
-    is_unsafe: bool,
-) -> TokenStream2 {
+fn impl_memberwise(input: &DeriveInput, op: &str, is_unsafe: bool) -> TokenStream2 {
     let syn::Data::Struct(data) = &input.data else {
         return syn::Error::new_spanned(input, "memberwise derives need a struct")
             .to_compile_error();
     };
     let members: Vec<_> = data.fields.members().collect();
-    let field_types: Vec<_> = data.fields.iter().map(|field| &field.ty).collect();
     let name = &input.ident;
     let (impl_generics, ty_generics, where_clause) = input.generics.split_for_impl();
     let is_move = op == "move";
     let trait_name = format_ident!(
-        "{}{}{}",
+        "{}Assignable{}",
         if is_move { "Move" } else { "Copy" },
-        if is_assign {
-            "Assignable"
-        } else {
-            "Constructible"
-        },
         if is_unsafe { "Unsafe" } else { "" }
     );
-    let method = if is_assign {
-        format_ident!("{}_assign", op)
-    } else {
-        format_ident!("{}_constructor", op)
-    };
+    let method = format_ident!("{}_assign", op);
     let tr = quote!(::libcc2rs::#trait_name);
     if is_unsafe {
         let (src_ty, marker, object, src_field) = if is_move {
@@ -401,29 +352,6 @@ fn impl_memberwise(
                 quote!(&raw const),
             )
         };
-        if !is_assign {
-            let field_src = |ty: &syn::Type| {
-                if is_move {
-                    quote!(::libcc2rs::RvalueRefUnsafe<#ty>)
-                } else {
-                    quote!(::libcc2rs::LvalueRefUnsafe<::libcc2rs::Const<#ty>>)
-                }
-            };
-            let field_srcs: Vec<_> = field_types.iter().map(|ty| field_src(ty)).collect();
-            return quote! {
-                impl #impl_generics ::libcc2rs::ConstructorUnsafe<(#src_ty,)> for #name #ty_generics #where_clause {
-                    unsafe fn construct(this: *mut Self, (src,): (#src_ty,)) {
-                        let src = src.#object();
-                        #(unsafe {
-                            <#field_types as ::libcc2rs::ConstructorUnsafe<(#field_srcs,)>>::construct(
-                                &raw mut (*this).#members,
-                                (#marker::bind(#src_field (*src).#members),),
-                            )
-                        };)*
-                    }
-                }
-            };
-        }
         return quote! {
             impl #impl_generics #tr for #name #ty_generics #where_clause {
                 unsafe fn #method(
@@ -453,29 +381,6 @@ fn impl_memberwise(
             quote!(::libcc2rs::LvalueRef),
         )
     };
-    if !is_assign {
-        let field_srcs: Vec<_> = field_types
-            .iter()
-            .map(|ty| {
-                if is_move {
-                    quote!(::libcc2rs::RvalueRef<#ty>)
-                } else {
-                    quote!(::libcc2rs::LvalueRef<::libcc2rs::Const<#ty>>)
-                }
-            })
-            .collect();
-        return quote! {
-            impl #impl_generics ::libcc2rs::Constructor<(#src_ty,)> for #name #ty_generics #where_clause {
-                fn construct(this: ::libcc2rs::Ptr<Self>, (src,): (#src_ty,)) {
-                    let src = src.as_pointer();
-                    #(<#field_types as ::libcc2rs::Constructor<(#field_srcs,)>>::construct(
-                        ::libcc2rs::field_ptr!(this, #members),
-                        (#marker::bind(::libcc2rs::field_ptr!(src, #members)),),
-                    );)*
-                }
-            }
-        };
-    }
     quote! {
         impl #impl_generics #tr for #name #ty_generics #where_clause {
             fn #method(
