@@ -71,7 +71,8 @@ void test() {
   assert(it == v.begin() + 1 && *it == 4);
   assert(v.size() == 3 && v[0] == 1 && v[1] == 4 && v[2] == 5);
   assert(v.erase(v.begin(), v.begin()) == v.begin() && v.size() == 3);
-  assert(v.erase(v.begin() + 1, v.end()) == v.end() && v.size() == 1);
+  it = v.erase(v.begin() + 1, v.end());
+  assert(it == v.end() && v.size() == 1);
 }
 } // namespace p52_erase_range
 

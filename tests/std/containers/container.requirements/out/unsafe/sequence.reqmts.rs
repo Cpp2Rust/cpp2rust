@@ -7,6 +7,50 @@ use std::collections::BTreeMap;
 use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
+pub unsafe fn test_0() {
+    let mut source: (Option<Box<i32>>, i32) = (
+        (Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32)))),
+        (2),
+    );
+    let _dtor_source = std::mem::DropGuard::new(&raw mut source, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
+    object!(pairs, (CxxVector<(Option<Box<i32>>, i32)>), |pairs| {
+        DefaultConstructible::default_constructor((pairs))
+    });
+    {
+        temporary!(__tmp_1: RandomAccessIterator<(Option<Box<i32>>, i32)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: RandomAccessIterator<(Option<Box<i32>>, i32)> = ZeroInitialization::zero_init());
+        {
+            let mut __v: RandomAccessIterator<(Option<Box<i32>>, i32)> =
+                ZeroInitialization::zero_init();
+            (&raw mut __v).write(CxxVector::insert_rvalue(
+                (&mut pairs).bind_lvalue(),
+                (temporary!(
+                    __tmp_0,
+                    CopyConstructible::copy_constructor(
+                        (&raw mut __tmp_0),
+                        (temporary!(
+                            __tmp_1,
+                            (&raw mut __tmp_1).write(CxxVector::end((&mut pairs).bind_lvalue()))
+                        ))
+                        .bind_lvalue_const()
+                    )
+                ))
+                .bind_parameter_object(),
+                (&mut source).bind_rvalue(),
+            ));
+        }
+    };
+    assert!(
+        ((*((*CxxVector::element((&mut pairs).bind_lvalue(), (0_usize))).0)
+            .as_deref()
+            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+            == (1))
+    );
+    assert!((((source).0).is_none()));
+    assert!((((source).1) == (2)));
+}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -20,7 +64,7 @@ impl p38_insert_range_by_conversion_function_Ratio {
         return (*this).num;
     }
 }
-pub unsafe fn test_0() {
+pub unsafe fn test_1() {
     let mut ratios: [p38_insert_range_by_conversion_function_Ratio; 2] = [
         p38_insert_range_by_conversion_function_Ratio { num: 1 },
         p38_insert_range_by_conversion_function_Ratio { num: 2 },
@@ -29,19 +73,19 @@ pub unsafe fn test_0() {
         DefaultConstructible::default_constructor((longs))
     });
     {
-        temporary!(__tmp_1: RandomAccessIterator<i64> = ZeroInitialization::zero_init());
-        temporary!(__tmp_0: RandomAccessIterator<i64> = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: RandomAccessIterator<i64> = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: RandomAccessIterator<i64> = ZeroInitialization::zero_init());
         {
             let mut __v: RandomAccessIterator<i64> = ZeroInitialization::zero_init();
             (&raw mut __v).write(CxxVector::insert_iterators(
                 (&mut longs).bind_lvalue(),
                 (temporary!(
-                    __tmp_0,
+                    __tmp_2,
                     CopyConstructible::copy_constructor(
-                        (&raw mut __tmp_0),
+                        (&raw mut __tmp_2),
                         (temporary!(
-                            __tmp_1,
-                            (&raw mut __tmp_1).write(CxxVector::end((&mut longs).bind_lvalue()))
+                            __tmp_3,
+                            (&raw mut __tmp_3).write(CxxVector::end((&mut longs).bind_lvalue()))
                         ))
                         .bind_lvalue_const()
                     )
@@ -74,7 +118,7 @@ impl p38_insert_range_best_conversion_function_Level {
         return (((*this).raw_ as i64) * (100_i64));
     }
 }
-pub unsafe fn test_1() {
+pub unsafe fn test_2() {
     let mut levels: [p38_insert_range_best_conversion_function_Level; 2] = [
         p38_insert_range_best_conversion_function_Level { raw_: 3 },
         p38_insert_range_best_conversion_function_Level { raw_: 4 },
@@ -83,19 +127,19 @@ pub unsafe fn test_1() {
         DefaultConstructible::default_constructor((ints))
     });
     {
-        temporary!(__tmp_3: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_2: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         {
             let mut __v: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
             (&raw mut __v).write(CxxVector::insert_iterators(
                 (&mut ints).bind_lvalue(),
                 (temporary!(
-                    __tmp_2,
+                    __tmp_4,
                     CopyConstructible::copy_constructor(
-                        (&raw mut __tmp_2),
+                        (&raw mut __tmp_4),
                         (temporary!(
-                            __tmp_3,
-                            (&raw mut __tmp_3).write(CxxVector::end((&mut ints).bind_lvalue()))
+                            __tmp_5,
+                            (&raw mut __tmp_5).write(CxxVector::end((&mut ints).bind_lvalue()))
                         ))
                         .bind_lvalue_const()
                     )
@@ -111,7 +155,7 @@ pub unsafe fn test_1() {
             && ((*CxxVector::element((&mut ints).bind_lvalue(), (1_usize))) == (4)))
     );
 }
-pub unsafe fn test_2() {
+pub unsafe fn test_3() {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
         (
@@ -120,8 +164,8 @@ pub unsafe fn test_2() {
         )
     ));
     {
-        temporary!(__tmp_5: [ i32 ; 2] = ZeroInitialization::zero_init());
-        temporary!(__tmp_4: CxxInitializerList<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_7: [ i32 ; 2] = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: CxxInitializerList<i32> = ZeroInitialization::zero_init());
         assert!(
             ((CxxVector::size(
                 ({
@@ -129,8 +173,8 @@ pub unsafe fn test_2() {
                     CxxVector::assign_list(
                         LvalueRef::<CxxVector<i32, CxxAllocator<i32>>>::bind(__this),
                         (temporary!(
-                            __tmp_4 = CxxInitializerList::new(
-                                (temporary!(__tmp_5 = [4, 5,]) as *const i32),
+                            __tmp_6 = CxxInitializerList::new(
+                                (temporary!(__tmp_7 = [4, 5,]) as *const i32),
                                 2
                             )
                         ))
@@ -147,15 +191,15 @@ pub unsafe fn test_2() {
             && ((*CxxVector::element((&mut v).bind_lvalue(), (1_usize))) == (5)))
     );
     {
-        temporary!(__tmp_7: [ i32 ; 4] = ZeroInitialization::zero_init());
-        temporary!(__tmp_6: CxxInitializerList<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_9: [ i32 ; 4] = ZeroInitialization::zero_init());
+        temporary!(__tmp_8: CxxInitializerList<i32> = ZeroInitialization::zero_init());
         {
             let __this = (&mut v).bind_lvalue().as_ptr();
             CxxVector::assign_list(
                 LvalueRef::<CxxVector<i32, CxxAllocator<i32>>>::bind(__this),
                 (temporary!(
-                    __tmp_6 = CxxInitializerList::new(
-                        (temporary!(__tmp_7 = [6, 7, 8, 9,]) as *const i32),
+                    __tmp_8 = CxxInitializerList::new(
+                        (temporary!(__tmp_9 = [6, 7, 8, 9,]) as *const i32),
                         4
                     )
                 ))
@@ -170,7 +214,7 @@ pub unsafe fn test_2() {
             && ((*CxxVector::element((&mut v).bind_lvalue(), (3_usize))) == (9)))
     );
 }
-pub unsafe fn test_3() {
+pub unsafe fn test_4() {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
         (
@@ -179,25 +223,25 @@ pub unsafe fn test_3() {
         )
     ));
     object!(it, (RandomAccessIterator<i32>), |it| {
-        temporary!(__tmp_10: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_9: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_8: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_13: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_12: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_11: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_10: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_15: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_14: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_13: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         (it).write(CxxVector::erase_range(
             (&mut v).bind_lvalue(),
             (temporary!(
-                __tmp_8,
+                __tmp_10,
                 CopyConstructible::copy_constructor(
-                    (&raw mut __tmp_8),
+                    (&raw mut __tmp_10),
                     (temporary!(
-                        __tmp_9,
+                        __tmp_11,
                         Addition::addition(
-                            (&raw mut __tmp_9),
+                            (&raw mut __tmp_11),
                             (temporary!(
-                                __tmp_10,
-                                (&raw mut __tmp_10).write(CxxVector::begin((&mut v).bind_lvalue()))
+                                __tmp_12,
+                                (&raw mut __tmp_12).write(CxxVector::begin((&mut v).bind_lvalue()))
                             ))
                             .bind_lvalue_const(),
                             (&(1_isize)).bind_lvalue_const()
@@ -208,16 +252,16 @@ pub unsafe fn test_3() {
             ))
             .bind_parameter_object(),
             (temporary!(
-                __tmp_11,
+                __tmp_13,
                 CopyConstructible::copy_constructor(
-                    (&raw mut __tmp_11),
+                    (&raw mut __tmp_13),
                     (temporary!(
-                        __tmp_12,
+                        __tmp_14,
                         Addition::addition(
-                            (&raw mut __tmp_12),
+                            (&raw mut __tmp_14),
                             (temporary!(
-                                __tmp_13,
-                                (&raw mut __tmp_13).write(CxxVector::begin((&mut v).bind_lvalue()))
+                                __tmp_15,
+                                (&raw mut __tmp_15).write(CxxVector::begin((&mut v).bind_lvalue()))
                             ))
                             .bind_lvalue_const(),
                             (&(3_isize)).bind_lvalue_const()
@@ -230,18 +274,18 @@ pub unsafe fn test_3() {
         ))
     });
     {
-        temporary!(__tmp_15: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_14: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_17: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_16: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         assert!(
             ((Cpp17EqualityComparable::is_equal(
                 (&mut it).bind_lvalue_const(),
                 (temporary!(
-                    __tmp_14,
+                    __tmp_16,
                     Addition::addition(
-                        (&raw mut __tmp_14),
+                        (&raw mut __tmp_16),
                         (temporary!(
-                            __tmp_15,
-                            (&raw mut __tmp_15).write(CxxVector::begin((&mut v).bind_lvalue()))
+                            __tmp_17,
+                            (&raw mut __tmp_17).write(CxxVector::begin((&mut v).bind_lvalue()))
                         ))
                         .bind_lvalue_const(),
                         (&(1_isize)).bind_lvalue_const()
@@ -260,31 +304,18 @@ pub unsafe fn test_3() {
             && ((*CxxVector::element((&mut v).bind_lvalue(), (2_usize))) == (5)))
     );
     {
-        temporary!(__tmp_18: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_17: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_20: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_19: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_16: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_22: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_21: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_18: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_23: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         assert!(
             ((Cpp17EqualityComparable::is_equal(
                 (temporary!(
-                    __tmp_16,
-                    (&raw mut __tmp_16).write(CxxVector::erase_range(
+                    __tmp_18,
+                    (&raw mut __tmp_18).write(CxxVector::erase_range(
                         (&mut v).bind_lvalue(),
-                        (temporary!(
-                            __tmp_17,
-                            CopyConstructible::copy_constructor(
-                                (&raw mut __tmp_17),
-                                (temporary!(
-                                    __tmp_18,
-                                    (&raw mut __tmp_18)
-                                        .write(CxxVector::begin((&mut v).bind_lvalue()))
-                                ))
-                                .bind_lvalue_const()
-                            )
-                        ))
-                        .bind_parameter_object(),
                         (temporary!(
                             __tmp_19,
                             CopyConstructible::copy_constructor(
@@ -297,79 +328,98 @@ pub unsafe fn test_3() {
                                 .bind_lvalue_const()
                             )
                         ))
+                        .bind_parameter_object(),
+                        (temporary!(
+                            __tmp_21,
+                            CopyConstructible::copy_constructor(
+                                (&raw mut __tmp_21),
+                                (temporary!(
+                                    __tmp_22,
+                                    (&raw mut __tmp_22)
+                                        .write(CxxVector::begin((&mut v).bind_lvalue()))
+                                ))
+                                .bind_lvalue_const()
+                            )
+                        ))
                         .bind_parameter_object()
                     ))
                 ))
                 .bind_lvalue_const(),
                 (temporary!(
-                    __tmp_21,
-                    (&raw mut __tmp_21).write(CxxVector::begin((&mut v).bind_lvalue()))
+                    __tmp_23,
+                    (&raw mut __tmp_23).write(CxxVector::begin((&mut v).bind_lvalue()))
                 ))
                 .bind_lvalue_const()
             )) && ((CxxVector::size((&mut v).bind_lvalue_const())) == (3_usize)))
         )
     };
     {
-        temporary!(__tmp_25: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_24: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_23: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_27: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_26: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_22: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_25: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_29: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_28: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_24: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        &mut *MoveAssignable::move_assign(
+            (&mut it).bind_lvalue(),
+            (temporary!(
+                __tmp_24,
+                (&raw mut __tmp_24).write(CxxVector::erase_range(
+                    (&mut v).bind_lvalue(),
+                    (temporary!(
+                        __tmp_25,
+                        CopyConstructible::copy_constructor(
+                            (&raw mut __tmp_25),
+                            (temporary!(
+                                __tmp_26,
+                                Addition::addition(
+                                    (&raw mut __tmp_26),
+                                    (temporary!(
+                                        __tmp_27,
+                                        (&raw mut __tmp_27)
+                                            .write(CxxVector::begin((&mut v).bind_lvalue()))
+                                    ))
+                                    .bind_lvalue_const(),
+                                    (&(1_isize)).bind_lvalue_const()
+                                )
+                            ))
+                            .bind_lvalue_const()
+                        )
+                    ))
+                    .bind_parameter_object(),
+                    (temporary!(
+                        __tmp_28,
+                        CopyConstructible::copy_constructor(
+                            (&raw mut __tmp_28),
+                            (temporary!(
+                                __tmp_29,
+                                (&raw mut __tmp_29).write(CxxVector::end((&mut v).bind_lvalue()))
+                            ))
+                            .bind_lvalue_const()
+                        )
+                    ))
+                    .bind_parameter_object()
+                ))
+            ))
+            .bind_rvalue(),
+        )
+        .as_ptr()
+    };
+    {
+        temporary!(__tmp_30: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         assert!(
             ((Cpp17EqualityComparable::is_equal(
+                (&mut it).bind_lvalue_const(),
                 (temporary!(
-                    __tmp_22,
-                    (&raw mut __tmp_22).write(CxxVector::erase_range(
-                        (&mut v).bind_lvalue(),
-                        (temporary!(
-                            __tmp_23,
-                            CopyConstructible::copy_constructor(
-                                (&raw mut __tmp_23),
-                                (temporary!(
-                                    __tmp_24,
-                                    Addition::addition(
-                                        (&raw mut __tmp_24),
-                                        (temporary!(
-                                            __tmp_25,
-                                            (&raw mut __tmp_25)
-                                                .write(CxxVector::begin((&mut v).bind_lvalue()))
-                                        ))
-                                        .bind_lvalue_const(),
-                                        (&(1_isize)).bind_lvalue_const()
-                                    )
-                                ))
-                                .bind_lvalue_const()
-                            )
-                        ))
-                        .bind_parameter_object(),
-                        (temporary!(
-                            __tmp_26,
-                            CopyConstructible::copy_constructor(
-                                (&raw mut __tmp_26),
-                                (temporary!(
-                                    __tmp_27,
-                                    (&raw mut __tmp_27)
-                                        .write(CxxVector::end((&mut v).bind_lvalue()))
-                                ))
-                                .bind_lvalue_const()
-                            )
-                        ))
-                        .bind_parameter_object()
-                    ))
-                ))
-                .bind_lvalue_const(),
-                (temporary!(
-                    __tmp_28,
-                    (&raw mut __tmp_28).write(CxxVector::end((&mut v).bind_lvalue()))
+                    __tmp_30,
+                    (&raw mut __tmp_30).write(CxxVector::end((&mut v).bind_lvalue()))
                 ))
                 .bind_lvalue_const()
             )) && ((CxxVector::size((&mut v).bind_lvalue_const())) == (1_usize)))
         )
     };
 }
-pub unsafe fn test_4() {
+pub unsafe fn test_5() {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
         (
@@ -433,40 +483,40 @@ impl CopyAssignable for p67_assign_fill_Element {
         return LvalueRef::bind(&mut (*this));
     }
 }
-pub unsafe fn test_5() {
+pub unsafe fn test_6() {
     object!(v, (CxxVector<p67_assign_fill_Element>), |v| {
         DefaultConstructible::default_constructor((v))
     });
     {
-        temporary!(__tmp_29: p67_assign_fill_Element = ZeroInitialization::zero_init());
-        CxxVector::push_back_rvalue(
-            (&mut v).bind_lvalue(),
-            (temporary!(
-                __tmp_29,
-                p67_assign_fill_Element::constructor_1(&raw mut __tmp_29, 1)
-            ))
-            .bind_rvalue(),
-        )
-    };
-    {
-        temporary!(__tmp_30: p67_assign_fill_Element = ZeroInitialization::zero_init());
-        CxxVector::push_back_rvalue(
-            (&mut v).bind_lvalue(),
-            (temporary!(
-                __tmp_30,
-                p67_assign_fill_Element::constructor_1(&raw mut __tmp_30, 2)
-            ))
-            .bind_rvalue(),
-        )
-    };
-    {
         temporary!(__tmp_31: p67_assign_fill_Element = ZeroInitialization::zero_init());
+        CxxVector::push_back_rvalue(
+            (&mut v).bind_lvalue(),
+            (temporary!(
+                __tmp_31,
+                p67_assign_fill_Element::constructor_1(&raw mut __tmp_31, 1)
+            ))
+            .bind_rvalue(),
+        )
+    };
+    {
+        temporary!(__tmp_32: p67_assign_fill_Element = ZeroInitialization::zero_init());
+        CxxVector::push_back_rvalue(
+            (&mut v).bind_lvalue(),
+            (temporary!(
+                __tmp_32,
+                p67_assign_fill_Element::constructor_1(&raw mut __tmp_32, 2)
+            ))
+            .bind_rvalue(),
+        )
+    };
+    {
+        temporary!(__tmp_33: p67_assign_fill_Element = ZeroInitialization::zero_init());
         CxxVector::assign_fill(
             (&mut v).bind_lvalue(),
             (3_usize),
             (temporary!(
-                __tmp_31,
-                p67_assign_fill_Element::constructor_1(&raw mut __tmp_31, 7)
+                __tmp_33,
+                p67_assign_fill_Element::constructor_1(&raw mut __tmp_33, 7)
             ))
             .bind_lvalue_const(),
         )
@@ -477,13 +527,13 @@ pub unsafe fn test_5() {
             && (((*CxxVector::element((&mut v).bind_lvalue(), (2_usize))).value) == (7)))
     );
     {
-        temporary!(__tmp_32: p67_assign_fill_Element = ZeroInitialization::zero_init());
+        temporary!(__tmp_34: p67_assign_fill_Element = ZeroInitialization::zero_init());
         CxxVector::assign_fill(
             (&mut v).bind_lvalue(),
             (1_usize),
             (temporary!(
-                __tmp_32,
-                p67_assign_fill_Element::constructor_1(&raw mut __tmp_32, 8)
+                __tmp_34,
+                p67_assign_fill_Element::constructor_1(&raw mut __tmp_34, 8)
             ))
             .bind_lvalue_const(),
         )
@@ -493,13 +543,13 @@ pub unsafe fn test_5() {
             && (((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))).value) == (8)))
     );
     {
-        temporary!(__tmp_33: p67_assign_fill_Element = ZeroInitialization::zero_init());
+        temporary!(__tmp_35: p67_assign_fill_Element = ZeroInitialization::zero_init());
         CxxVector::assign_fill(
             (&mut v).bind_lvalue(),
             (5_usize),
             (temporary!(
-                __tmp_33,
-                p67_assign_fill_Element::constructor_1(&raw mut __tmp_33, 9)
+                __tmp_35,
+                p67_assign_fill_Element::constructor_1(&raw mut __tmp_35, 9)
             ))
             .bind_lvalue_const(),
         )
@@ -510,7 +560,7 @@ pub unsafe fn test_5() {
             && (((*CxxVector::element((&mut v).bind_lvalue(), (4_usize))).value) == (9)))
     );
 }
-pub unsafe fn test_6() {
+pub unsafe fn test_7() {
     object!(v, (CxxVector<i32>), |v| Constructor::constructor(
         (v),
         (
@@ -524,6 +574,27 @@ pub unsafe fn test_6() {
             && ((*CxxVector::front_const((&v).bind_lvalue_const()))
                 == (*CxxVector::element_const((&v).bind_lvalue_const(), (0_usize)))))
     );
+}
+pub unsafe fn test_8() {
+    let mut source: (Option<Box<i32>>, i32) = (
+        (Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32)))),
+        (2),
+    );
+    let _dtor_source = std::mem::DropGuard::new(&raw mut source, |__p| unsafe {
+        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
+    });
+    object!(pairs, (CxxVector<(Option<Box<i32>>, i32)>), |pairs| {
+        DefaultConstructible::default_constructor((pairs))
+    });
+    CxxVector::push_back_rvalue((&mut pairs).bind_lvalue(), (&mut source).bind_rvalue());
+    assert!(
+        ((*((*CxxVector::element((&mut pairs).bind_lvalue(), (0_usize))).0)
+            .as_deref()
+            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+            == (1))
+    );
+    assert!((((source).0).is_none()));
+    assert!((((source).1) == (2)));
 }
 pub fn main() {
     unsafe {
@@ -539,6 +610,8 @@ unsafe fn main_0() -> i32 {
     test_4();
     test_5();
     test_6();
+    test_7();
+    test_8();
     return 0;
 }
 impl ConversionFunction<i64> for p38_insert_range_by_conversion_function_Ratio {
