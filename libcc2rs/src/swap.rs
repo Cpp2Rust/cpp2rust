@@ -137,7 +137,7 @@ impl<T: CopyConstructibleUnsafe> ConstructCopyUnsafe<T> for &&ConstructUnsafe<T>
     }
 }
 
-pub fn swap_by_move<T>(this: crate::LvalueRef<T>, other: crate::LvalueRef<T>)
+pub fn swap<T>(this: crate::LvalueRef<T>, other: crate::LvalueRef<T>)
 where
     T: MoveConstructible + MoveAssignable + Destructible + ZeroInitialization,
 {
@@ -154,10 +154,8 @@ where
 
 /// # Safety
 /// `other` must point to a live value.
-pub unsafe fn swap_by_move_unsafe<T>(
-    this: crate::LvalueRefUnsafe<T>,
-    other: crate::LvalueRefUnsafe<T>,
-) where
+pub unsafe fn swap_unsafe<T>(this: crate::LvalueRefUnsafe<T>, other: crate::LvalueRefUnsafe<T>)
+where
     T: MoveConstructibleUnsafe + MoveAssignableUnsafe + DestructibleUnsafe,
 {
     let mut tmp = MaybeUninit::<T>::uninit();

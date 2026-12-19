@@ -87,8 +87,8 @@ pub use initialization::{ZeroInitialization, ZeroInitializationUnsafe};
 
 mod swap;
 pub use swap::{
-    copy_constructed, copy_constructed_unsafe, move_constructed, move_constructed_unsafe,
-    swap_by_move, swap_by_move_unsafe,
+    copy_constructed, copy_constructed_unsafe, move_constructed, move_constructed_unsafe, swap,
+    swap_unsafe,
 };
 // Used by cpp_move! and cpp_move_unsafe!.
 #[doc(hidden)]
@@ -312,7 +312,7 @@ pub mod unsafe_model {
     pub use crate::move_if_noexcept_unsafe as move_if_noexcept;
     pub use crate::object_unsafe as object;
     pub use crate::operators_unsafe as operators;
-    pub use crate::swap_by_move_unsafe as swap_by_move;
+    pub use crate::swap_unsafe as swap;
     pub use crate::temporary_unsafe as temporary;
     pub use crate::*;
 }

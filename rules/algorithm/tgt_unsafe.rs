@@ -163,12 +163,7 @@ unsafe fn f9<T1: MoveConstructible + MoveAssignable + Destructible>(
     a0: LvalueRef<T1>,
     a1: LvalueRef<T1>,
 ) {
-    let mut __tmp = std::mem::MaybeUninit::<T1>::uninit();
-    let __tmp = __tmp.as_mut_ptr();
-    Constructor::construct(__tmp, (a0.as_ptr().bind_rvalue(),));
-    MoveAssignable::move_assign(a0, a1.as_ptr().bind_rvalue());
-    MoveAssignable::move_assign(a1, __tmp.bind_rvalue());
-    Destructible::destroy(__tmp.bind_lvalue());
+    swap(a0, a1)
 }
 
 unsafe fn f10<
