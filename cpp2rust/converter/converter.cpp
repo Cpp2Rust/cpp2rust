@@ -5650,14 +5650,20 @@ void Converter::ConvertCapturelessLambda(const clang::CXXRecordDecl *decl) {
 
 void Converter::ConvertLambdaCapture(const clang::FieldDecl *field,
                                      clang::Expr *init) {
-  if (auto *record = field->getType()->getAsCXXRecordDecl();
+  auto type = field->getType();
+  std::string dims;
+  for (; type->isArrayType();
+       type = ctx_.getAsArrayType(type)->getElementType()) {
+    dims += std::format(", {}", GetArraySize(type));
+  }
+  if (auto *record = type->getAsCXXRecordDecl();
       record && IsUserDefinedDecl(record) && !record->isLambda()) {
     for (bool is_move : {false, true}) {
       if (auto *ctor = GetConvertedCopyOrMoveConstructor(record, is_move);
           ctor && ctor->isMoveConstructor() == is_move) {
-        StrCat(std::format("#[{}({}::{})]",
+        StrCat(std::format("#[{}({}::{}{})]",
                            is_move ? "move_constructor" : "copy_constructor",
-                           GetRecordName(record), GetCtorName(ctor)));
+                           GetRecordName(record), GetCtorName(ctor), dims));
       }
     }
   }

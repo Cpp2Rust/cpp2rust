@@ -3,11 +3,12 @@
 
 use proc_macro::TokenStream;
 use proc_macro2::{Group, Ident, Punct, Spacing, TokenTree};
-use quote::quote;
+use quote::{format_ident, quote};
 use std::collections::HashSet;
 use syn::parse::{Parse, ParseStream};
 use syn::{
-    Block, Error, ExprClosure, Local, Pat, Path, Result, Stmt, Token, Type, parse_macro_input,
+    Block, Error, ExprClosure, LitInt, Local, Pat, Path, Result, Stmt, Token, Type,
+    parse_macro_input,
 };
 
 struct Lambda {
@@ -148,7 +149,23 @@ fn rewrite_captures(
     Ok(out.into_iter().collect())
 }
 
-fn capture_constructor(local: &Local, name: &str) -> Result<Option<Path>> {
+struct CaptureConstructor {
+    path: Path,
+    dims: Vec<LitInt>,
+}
+
+impl Parse for CaptureConstructor {
+    fn parse(input: ParseStream) -> Result<Self> {
+        let path = input.parse()?;
+        let mut dims = Vec::new();
+        while input.parse::<Option<Token![,]>>()?.is_some() {
+            dims.push(input.parse()?);
+        }
+        Ok(CaptureConstructor { path, dims })
+    }
+}
+
+fn capture_constructor(local: &Local, name: &str) -> Result<Option<CaptureConstructor>> {
     local
         .attrs
         .iter()
@@ -157,8 +174,22 @@ fn capture_constructor(local: &Local, name: &str) -> Result<Option<Path>> {
         .transpose()
 }
 
+fn in_loops(
+    body: proc_macro2::TokenStream,
+    indices: &[Ident],
+    dims: &[LitInt],
+) -> proc_macro2::TokenStream {
+    indices
+        .iter()
+        .zip(dims)
+        .rev()
+        .fold(body, |body, (index, dim)| {
+            quote! { for #index in 0..#dim { #body } }
+        })
+}
+
 fn construct_capture(
-    ctor: &Path,
+    ctor: &CaptureConstructor,
     name: &Ident,
     ty: &Type,
     is_move: bool,
@@ -173,21 +204,44 @@ fn construct_capture(
         },
         proc_macro2::Span::call_site(),
     );
+    let CaptureConstructor { path, dims } = ctor;
+    let indices: Vec<Ident> = (0..dims.len()).map(|i| format_ident!("__i{i}")).collect();
     if is_unsafe {
+        let construct = in_loops(
+            quote! {
+                #path(
+                    &raw mut __dst #([#indices])*,
+                    ::libcc2rs::#marker::bind(&raw mut self.#name #([#indices])*),
+                );
+            },
+            &indices,
+            dims,
+        );
         return quote! {{
             let mut __dst: #ty = <#ty as ::libcc2rs::ZeroInitializationUnsafe>::zero_init();
-            #ctor(&raw mut __dst, ::libcc2rs::#marker::bind(&raw mut self.#name));
+            #construct
             __dst
         }};
     }
+    let zero = dims.iter().rev().fold(
+        quote! { ::libcc2rs::ZeroInitialization::zero_init() },
+        |elem, dim| quote! { (0..#dim).map(|_| #elem).collect() },
+    );
+    let construct = in_loops(
+        quote! {
+            #path(
+                ::libcc2rs::AsPointer::as_pointer(&__dst) #(.decay().offset(#indices))*,
+                ::libcc2rs::#marker::bind(
+                    ::libcc2rs::AsPointer::as_pointer(&self.#name) #(.decay().offset(#indices))*,
+                ),
+            );
+        },
+        &indices,
+        dims,
+    );
     quote! {{
-        let __dst: #ty = ::std::rc::Rc::new(::std::cell::RefCell::new(
-            ::libcc2rs::ZeroInitialization::zero_init(),
-        ));
-        #ctor(
-            ::libcc2rs::AsPointer::as_pointer(&__dst),
-            ::libcc2rs::#marker::bind(::libcc2rs::AsPointer::as_pointer(&self.#name)),
-        );
+        let __dst: #ty = ::std::rc::Rc::new(::std::cell::RefCell::new(#zero));
+        #construct
         __dst
     }}
 }

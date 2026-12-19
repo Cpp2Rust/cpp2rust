@@ -78,7 +78,7 @@ fn impl_swap(input: &DeriveInput, is_unsafe: bool) -> TokenStream2 {
         quote! {
             impl #impl_generics ::libcc2rs::SwappableUnsafe for #name #ty_generics #where_clause {
                 unsafe fn swap(this: ::libcc2rs::LvalueRefUnsafe<Self>, other: ::libcc2rs::LvalueRefUnsafe<Self>) {
-                    unsafe { ::libcc2rs::swap_by_move_unsafe(this, other) }
+                    unsafe { ::libcc2rs::swap_unsafe(this, other) }
                 }
             }
         }
@@ -86,7 +86,7 @@ fn impl_swap(input: &DeriveInput, is_unsafe: bool) -> TokenStream2 {
         quote! {
             impl #impl_generics ::libcc2rs::Swappable for #name #ty_generics #where_clause {
                 fn swap(this: ::libcc2rs::LvalueRef<Self>, other: ::libcc2rs::LvalueRef<Self>) {
-                    ::libcc2rs::swap_by_move(this, other)
+                    ::libcc2rs::swap(this, other)
                 }
             }
         }
