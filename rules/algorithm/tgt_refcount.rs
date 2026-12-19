@@ -169,8 +169,16 @@ fn f8<
     Constructor::construct(ret, (__best.as_pointer().bind_rvalue(),));
 }
 
-fn f9<T1: Swappable>(a0: LvalueRef<T1>, a1: LvalueRef<T1>) {
-    Swappable::swap(a0, a1)
+fn f9<T1: MoveConstructible + MoveAssignable + Destructible + ZeroInitialization>(
+    a0: LvalueRef<T1>,
+    a1: LvalueRef<T1>,
+) {
+    object!(__tmp, T1, |__this| Constructor::construct(
+        __this,
+        (a0.as_pointer().bind_rvalue(),)
+    ));
+    MoveAssignable::move_assign(a0, a1.as_pointer().bind_rvalue());
+    MoveAssignable::move_assign(a1, __tmp.as_pointer().bind_rvalue());
 }
 
 fn f10<
