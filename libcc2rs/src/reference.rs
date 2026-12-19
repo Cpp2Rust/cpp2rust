@@ -49,6 +49,14 @@ macro_rules! reference {
             pub fn as_pointer(&self) -> Ptr<T::Object> {
                 self.0.clone()
             }
+
+            #[inline]
+            pub fn read(&self) -> T::Object
+            where
+                T::Object: crate::TriviallyCopyable,
+            {
+                self.0.read()
+            }
         }
 
         // TODO: remove, with the copy of a pair by Clone (constructor.rs).
@@ -318,6 +326,22 @@ macro_rules! reference_unsafe {
             #[inline]
             pub fn as_const_ptr(&self) -> *const T {
                 self.0.cast()
+            }
+        }
+
+        impl<T: CvUnsafe> $name<T> {
+            /// # Safety
+            /// The reference is bound to a live object.
+            #[inline]
+            pub unsafe fn read(&self) -> T::Object
+            where
+                T::Object: crate::TriviallyCopyableUnsafe,
+            {
+                unsafe {
+                    <T::Object as crate::constructor::TriviallyCopyConstructibleUnsafe>::trivial_copy(
+                        self.0.cast(),
+                    )
+                }
             }
         }
 
