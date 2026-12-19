@@ -19,13 +19,13 @@ unsafe fn f2<T1: CopyConstructible, T2: CopyConstructible>(
     ret: *mut (T1, T2),
     a0: LvalueRef<Const<(T1, T2)>>,
 ) {
-    CopyConstructible::copy_constructor(
+    Constructor::construct(
         &raw mut (*ret).0,
-        (&raw const (*a0.as_const_ptr()).0).bind_lvalue_const(),
+        ((&raw const (*a0.as_const_ptr()).0).bind_lvalue_const(),),
     );
-    CopyConstructible::copy_constructor(
+    Constructor::construct(
         &raw mut (*ret).1,
-        (&raw const (*a0.as_const_ptr()).1).bind_lvalue_const(),
+        ((&raw const (*a0.as_const_ptr()).1).bind_lvalue_const(),),
     );
 }
 fn f7<T1, T2>(a0: T1, a1: T2) -> (T1, T2) {
@@ -39,8 +39,8 @@ fn f10<T1, T2>(a0: T1, a1: T2) -> (T1, T2) {
 }
 
 unsafe fn f12<T1: MoveConstructible, T2: MoveConstructible>(ret: *mut (T1, T2), a0: &mut (T1, T2)) {
-    MoveConstructible::move_constructor(&raw mut (*ret).0, (&raw mut a0.0).bind_rvalue());
-    MoveConstructible::move_constructor(&raw mut (*ret).1, (&raw mut a0.1).bind_rvalue());
+    Constructor::construct(&raw mut (*ret).0, ((&raw mut a0.0).bind_rvalue(),));
+    Constructor::construct(&raw mut (*ret).1, ((&raw mut a0.1).bind_rvalue(),));
 }
 
 unsafe fn f13<'a, T1: CopyAssignable, T2: CopyAssignable>(
@@ -91,8 +91,8 @@ where
 }
 
 unsafe fn f23<
-    T1: ConstructibleFrom<(RvalueRef<T3>,)>,
-    T2: ConstructibleFrom<(RvalueRef<T4>,)>,
+    T1: Constructor<(RvalueRef<T3>,)>,
+    T2: Constructor<(RvalueRef<T4>,)>,
     T3: ZeroInitialization,
     T4: ZeroInitialization,
 >(
@@ -104,8 +104,8 @@ unsafe fn f23<
 }
 
 unsafe fn f24<
-    T1: ConstructibleFrom<(LvalueRef<Const<T3>>,)>,
-    T2: ConstructibleFrom<(LvalueRef<Const<T4>>,)>,
+    T1: Constructor<(LvalueRef<Const<T3>>,)>,
+    T2: Constructor<(LvalueRef<Const<T4>>,)>,
     T3: ZeroInitialization,
     T4: ZeroInitialization,
 >(
@@ -210,8 +210,8 @@ unsafe fn f33<T1: Cpp17EqualityComparable<T1>, T2: Cpp17EqualityComparable<T2>>(
 }
 
 unsafe fn f34<
-    T1: ConstructibleFrom<(LvalueRef<T3>,)>,
-    T2: ConstructibleFrom<(LvalueRef<T4>,)>,
+    T1: Constructor<(LvalueRef<T3>,)>,
+    T2: Constructor<(LvalueRef<T4>,)>,
     T3: ZeroInitialization,
     T4: ZeroInitialization,
 >(

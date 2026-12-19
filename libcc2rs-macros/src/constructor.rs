@@ -68,7 +68,7 @@ pub fn expand_default_constructible(input: TokenStream, is_unsafe: bool) -> Toke
     if is_unsafe {
         quote! {
             impl #impl_generics ::libcc2rs::ConstructorUnsafe<()> for #name #ty_generics #where_clause {
-                unsafe fn constructor(this: *mut Self, _: ()) {
+                unsafe fn construct(this: *mut Self, _: ()) {
                     unsafe {
                         ::std::ptr::write(
                             this,
@@ -81,7 +81,7 @@ pub fn expand_default_constructible(input: TokenStream, is_unsafe: bool) -> Toke
     } else {
         quote! {
             impl #impl_generics ::libcc2rs::Constructor<()> for #name #ty_generics #where_clause {
-                fn constructor(this: ::libcc2rs::Ptr<Self>, _: ()) {
+                fn construct(this: ::libcc2rs::Ptr<Self>, _: ()) {
                     this.write(<Self as ::libcc2rs::ZeroInitialization>::zero_init());
                 }
             }
@@ -160,7 +160,7 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
             quote!(unsafe {
                 <Self as ::libcc2rs::ConstructorUnsafe<(
                     ::libcc2rs::LvalueRefUnsafe<::libcc2rs::Const<Self>>,
-                )>>::constructor(
+                )>>::construct(
                     this, (::libcc2rs::LvalueRefUnsafe::bind(src.as_ptr()),)
                 )
             })
@@ -182,7 +182,7 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
         if !is_assign {
             return quote! {
                 impl #impl_generics ::libcc2rs::ConstructorUnsafe<(#src_ty,)> for #name #ty_generics #where_clause {
-                    unsafe fn constructor(this: *mut Self, (src,): (#src_ty,)) {
+                    unsafe fn construct(this: *mut Self, (src,): (#src_ty,)) {
                         #body
                     }
                 }
@@ -207,7 +207,7 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
         let body = if is_move && !is_assign {
             quote!(<Self as ::libcc2rs::Constructor<(
                 ::libcc2rs::LvalueRef<::libcc2rs::Const<Self>>,
-            )>>::constructor(
+            )>>::construct(
                 this,
                 (::libcc2rs::LvalueRef::bind(src.as_pointer()),),
             ))
@@ -228,7 +228,7 @@ fn impl_trait(input: &DeriveInput, op: &str, is_assign: bool, is_unsafe: bool) -
         if !is_assign {
             return quote! {
                 impl #impl_generics ::libcc2rs::Constructor<(#src_ty,)> for #name #ty_generics #where_clause {
-                    fn constructor(this: ::libcc2rs::Ptr<Self>, (src,): (#src_ty,)) {
+                    fn construct(this: ::libcc2rs::Ptr<Self>, (src,): (#src_ty,)) {
                         #body
                     }
                 }
@@ -412,10 +412,10 @@ fn impl_memberwise(
             let field_srcs: Vec<_> = field_types.iter().map(|ty| field_src(ty)).collect();
             return quote! {
                 impl #impl_generics ::libcc2rs::ConstructorUnsafe<(#src_ty,)> for #name #ty_generics #where_clause {
-                    unsafe fn constructor(this: *mut Self, (src,): (#src_ty,)) {
+                    unsafe fn construct(this: *mut Self, (src,): (#src_ty,)) {
                         let src = src.#object();
                         #(unsafe {
-                            <#field_types as ::libcc2rs::ConstructorUnsafe<(#field_srcs,)>>::constructor(
+                            <#field_types as ::libcc2rs::ConstructorUnsafe<(#field_srcs,)>>::construct(
                                 &raw mut (*this).#members,
                                 (#marker::bind(#src_field (*src).#members),),
                             )
@@ -466,9 +466,9 @@ fn impl_memberwise(
             .collect();
         return quote! {
             impl #impl_generics ::libcc2rs::Constructor<(#src_ty,)> for #name #ty_generics #where_clause {
-                fn constructor(this: ::libcc2rs::Ptr<Self>, (src,): (#src_ty,)) {
+                fn construct(this: ::libcc2rs::Ptr<Self>, (src,): (#src_ty,)) {
                     let src = src.as_pointer();
-                    #(<#field_types as ::libcc2rs::Constructor<(#field_srcs,)>>::constructor(
+                    #(<#field_types as ::libcc2rs::Constructor<(#field_srcs,)>>::construct(
                         ::libcc2rs::field_ptr!(this, #members),
                         (#marker::bind(::libcc2rs::field_ptr!(src, #members)),),
                     );)*

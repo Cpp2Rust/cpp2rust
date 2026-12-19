@@ -72,7 +72,7 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
         let names: Vec<_> = (0..types.len()).map(|i| format_ident!("a{}", i)).collect();
         quote! {
             impl #impl_generics ::libcc2rs::#constructor<(#(#types,)*)> for #self_ty #where_clause {
-                #fn_kw constructor(this: #ptr_ty, (#(#names,)*): (#(#types,)*)) {
+                #fn_kw construct(this: #ptr_ty, (#(#names,)*): (#(#types,)*)) {
                     #[allow(unused_unsafe)]
                     unsafe { <#self_ty>::#method(this, #(#names),*) }
                 }

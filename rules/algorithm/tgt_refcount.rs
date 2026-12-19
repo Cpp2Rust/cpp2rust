@@ -58,7 +58,7 @@ fn f2<
         PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
         PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
     }
-    MoveConstructible::move_constructor(ret, __out.as_pointer().bind_rvalue());
+    Constructor::construct(ret, (__out.as_pointer().bind_rvalue(),));
 }
 
 fn f3<
@@ -82,7 +82,7 @@ fn f3<
     ) {
         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
     }
-    MoveConstructible::move_constructor(ret, __it.as_pointer().bind_rvalue());
+    Constructor::construct(ret, (__it.as_pointer().bind_rvalue(),));
 }
 
 fn f6<T1: CppRandomAccessIterator<T3>, T2, T3: Clone + ByteRepr>(
@@ -141,9 +141,9 @@ fn f8<
 ) {
     let __it = a0;
     let __last = a1;
-    object!(__best, T1, |__this| CopyConstructible::copy_constructor(
+    object!(__best, T1, |__this| Constructor::construct(
         __this,
-        __it.as_pointer().bind_lvalue_const()
+        (__it.as_pointer().bind_lvalue_const(),)
     ));
     if NotEqualComparable::is_not_equal(
         __it.as_pointer().bind_lvalue_const(),
@@ -166,7 +166,7 @@ fn f8<
             PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
         }
     }
-    MoveConstructible::move_constructor(ret, __best.as_pointer().bind_rvalue());
+    Constructor::construct(ret, (__best.as_pointer().bind_rvalue(),));
 }
 
 fn f9<T1: Swappable>(a0: LvalueRef<T1>, a1: LvalueRef<T1>) {
@@ -189,11 +189,11 @@ fn f10<
         __it.as_pointer().bind_lvalue_const(),
         __last.as_pointer().bind_lvalue_const(),
     ) {
-        MoveConstructible::move_constructor(ret, __last.as_pointer().bind_rvalue());
+        Constructor::construct(ret, (__last.as_pointer().bind_rvalue(),));
     } else {
-        object!(__write, T1, |__this| CopyConstructible::copy_constructor(
+        object!(__write, T1, |__this| Constructor::construct(
             __this,
-            __it.as_pointer().bind_lvalue_const()
+            (__it.as_pointer().bind_lvalue_const(),)
         ));
         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
         while NotEqualComparable::is_not_equal(
@@ -213,7 +213,7 @@ fn f10<
             PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
         }
         PrefixIncrement::prefix_increment(__write.as_pointer().bind_lvalue());
-        MoveConstructible::move_constructor(ret, __write.as_pointer().bind_rvalue());
+        Constructor::construct(ret, (__write.as_pointer().bind_rvalue(),));
     }
 }
 
