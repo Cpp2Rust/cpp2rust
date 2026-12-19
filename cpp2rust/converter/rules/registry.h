@@ -53,6 +53,8 @@ GetBoundTraits(Model model, const std::string &dir, const std::string &name);
 
 clang::QualType GetGenericType(clang::ASTContext &ctx, const clang::Expr *expr,
                                unsigned n);
+clang::QualType GetGenericType(clang::ASTContext &ctx, clang::QualType type,
+                               unsigned n);
 
 clang::NamespaceDecl *GetRequirement(clang::ASTContext &ctx,
                                      llvm::StringRef trait);

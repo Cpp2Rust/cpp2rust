@@ -598,6 +598,41 @@ void TypeRule::dump() const {
   }
 }
 
+static std::vector<std::vector<Bound>>
+ParseGenericsJSON(const llvm::json::Object &obj) {
+  std::vector<std::vector<Bound>> all;
+  if (auto *generics = obj.getObject("generics")) {
+    for (auto &[key, val] : *generics) {
+      auto *arr = val.getAsArray();
+      if (!arr) {
+        continue;
+      }
+      std::vector<Bound> bounds;
+      for (auto &b : *arr) {
+        auto *bound = b.getAsObject();
+        if (!bound) {
+          continue;
+        }
+        Bound parsed;
+        parsed.trait_name = bound->getString("trait").value_or("").str();
+        if (auto *args = bound->getArray("args")) {
+          for (auto &arg : *args) {
+            parsed.types.push_back(ParseBoundArgJSON(arg));
+            if (parsed.types.back().kind == BoundArg::Kind::kGeneric) {
+              parsed.args.push_back(parsed.types.back().generic);
+            }
+          }
+        }
+        bounds.push_back(std::move(parsed));
+      }
+      size_t id = atoi(llvm::StringRef(key).data() + 1) - 1; // starts in T1
+      all.resize(std::max(all.size(), id + 1));
+      all[id] = std::move(bounds);
+    }
+  }
+  return all;
+}
+
 ExprRule ParseExprRuleJSON(const llvm::json::Object &obj) {
   ExprRule ir;
 
@@ -635,35 +670,7 @@ ExprRule ParseExprRuleJSON(const llvm::json::Object &obj) {
     ir.returns_place = *v;
   }
 
-  if (auto *generics = obj.getObject("generics")) {
-    for (auto &[key, val] : *generics) {
-      auto *arr = val.getAsArray();
-      if (!arr) {
-        continue;
-      }
-      std::vector<Bound> bounds;
-      for (auto &b : *arr) {
-        auto *bound = b.getAsObject();
-        if (!bound) {
-          continue;
-        }
-        Bound parsed;
-        parsed.trait_name = bound->getString("trait").value_or("").str();
-        if (auto *args = bound->getArray("args")) {
-          for (auto &arg : *args) {
-            parsed.types.push_back(ParseBoundArgJSON(arg));
-            if (parsed.types.back().kind == BoundArg::Kind::kGeneric) {
-              parsed.args.push_back(parsed.types.back().generic);
-            }
-          }
-        }
-        bounds.push_back(std::move(parsed));
-      }
-      size_t id = atoi(llvm::StringRef(key).data() + 1) - 1; // starts in T1
-      ir.generics.resize(std::max(ir.generics.size(), id + 1));
-      ir.generics[id] = std::move(bounds);
-    }
-  }
+  ir.generics = ParseGenericsJSON(obj);
 
   if (auto *body = obj.getArray("body")) {
     ir.body = ParseBodyFragmentsJSON(*body);
@@ -678,6 +685,7 @@ TypeRule ParseTypeRuleJSON(const llvm::json::Object &obj) {
     rule.initializer = ParseBodyFragmentsJSON(*init);
   if (auto generic = obj.getInteger("generic"))
     rule.generic = *generic;
+  rule.generics = ParseGenericsJSON(obj);
   rule.type_info = ParseTypeInfoJSON(obj);
   if (auto *defaulted = obj.getArray("defaulted")) {
     for (const auto &elem : *defaulted) {

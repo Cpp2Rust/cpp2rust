@@ -25,6 +25,7 @@
 #include <set>
 #include <string>
 #include <unordered_set>
+#include <variant>
 #include <vector>
 
 #include "converter/converter_lib.h"
@@ -36,12 +37,14 @@ namespace cpp2rust::RulesLoader {
 
 namespace {
 
+using RuleUse = std::variant<const clang::Expr *, clang::QualType>;
+
 class RuleUsageCollector
     : public clang::RecursiveASTVisitor<RuleUsageCollector> {
 public:
   RuleUsageCollector(clang::Sema &sema, std::unordered_set<std::string> &keys,
-                     std::vector<const clang::Expr *> &exprs)
-      : ctx_(sema.Context), sema_(sema), keys_(keys), exprs_(exprs) {}
+                     std::vector<RuleUse> &uses)
+      : ctx_(sema.Context), sema_(sema), keys_(keys), uses_(uses) {}
 
   bool shouldVisitTemplateInstantiations() const { return true; }
 
@@ -75,7 +78,6 @@ public:
         IsConvertibleCXXRecordDecl(decl) &&
         (decl->isStruct() || decl->isClass()) && !decl->isAbstract()) {
       DefineImplicitMembers(sema_, decl);
-      InstantiateAllocatorMembers(sema_, decl);
     }
     return true;
   }
@@ -86,7 +88,7 @@ public:
     }
     AddKey(ExprKey(ctx_, expr));
     AddType(expr->getType());
-    exprs_.push_back(expr);
+    uses_.push_back(expr);
     return true;
   }
 
@@ -232,6 +234,9 @@ private:
         if (ctx_.getSourceManager().isInSystemHeader(record->getLocation())) {
           AddSpecialMembers(record);
         }
+        if (record->hasDefinition()) {
+          uses_.push_back(type);
+        }
         AddIterator(type, record);
       }
       return;
@@ -299,7 +304,7 @@ private:
   clang::ASTContext &ctx_;
   clang::Sema &sema_;
   std::unordered_set<std::string> &keys_;
-  std::vector<const clang::Expr *> &exprs_;
+  std::vector<RuleUse> &uses_;
   llvm::DenseSet<const void *> seen_;
 };
 
@@ -504,11 +509,29 @@ public:
         }
       }
     }
-    auto [rule, bindings] = RuleRegistry::Search(ctx_, expr);
+    InstantiateBounds(expr);
+  }
+
+  void Instantiate(clang::QualType type) {
+    auto [rule, bindings] = RuleRegistry::Search(ctx_, type);
+    if (llvm::any_of(bindings, [&](const auto &arg) {
+          return arg.getKind() == clang::TemplateArgument::Type &&
+                 !sema_.isCompleteType(
+                     type->getAsCXXRecordDecl()->getLocation(),
+                     arg.getAsType());
+        })) {
+      return;
+    }
+    InstantiateBounds(type);
+  }
+
+private:
+  template <typename Use> void InstantiateBounds(Use use) {
+    auto [rule, bindings] = RuleRegistry::Search(ctx_, use);
     if (!rule) {
       return;
     }
-    expr_ = expr;
+    use_ = use;
     for (unsigned i = 0; i < rule->generics.size(); ++i) {
       for (const auto &bound : rule->generics[i]) {
         auto *requirement =
@@ -530,20 +553,19 @@ public:
     }
   }
 
-private:
   void InstantiateAll(clang::NamespaceDecl *requirement,
                       llvm::ArrayRef<clang::QualType> types) {
     for (auto *decl : requirement->decls()) {
       if (auto *tmpl = llvm::dyn_cast<clang::FunctionTemplateDecl>(decl)) {
         InstantiateFunction(requirement->getName(), tmpl, types,
                             /*required=*/true);
-      }
-    }
-    if (auto *optional = RuleRegistry::GetOptionalClauses(requirement)) {
-      for (auto *decl : optional->decls()) {
-        if (auto *tmpl = llvm::dyn_cast<clang::FunctionTemplateDecl>(decl)) {
-          InstantiateFunction(requirement->getName(), tmpl, types,
-                              /*required=*/false);
+      } else if (auto *optional = llvm::dyn_cast<clang::NamespaceDecl>(decl)) {
+        for (auto *nested : optional->decls()) {
+          if (auto *tmpl =
+                  llvm::dyn_cast<clang::FunctionTemplateDecl>(nested)) {
+            InstantiateFunction(requirement->getName(), tmpl, types,
+                                /*required=*/false);
+          }
         }
       }
     }
@@ -557,7 +579,9 @@ private:
   }
 
   clang::QualType GenericType(unsigned n) {
-    return RuleRegistry::GetGenericType(ctx_, expr_, n);
+    return std::visit(
+        [&](auto use) { return RuleRegistry::GetGenericType(ctx_, use, n); },
+        use_);
   }
 
   void AppendTypes(const TranslationRule::BoundArg &arg,
@@ -683,7 +707,7 @@ private:
   clang::ASTContext &ctx_;
   std::set<std::vector<const void *>> &instantiated_;
   std::vector<const clang::FunctionDecl *> &instantiations_;
-  const clang::Expr *expr_ = nullptr;
+  RuleUse use_;
 };
 
 } // namespace
@@ -887,11 +911,12 @@ void PragmaHandler::HandlePragma(clang::Preprocessor &PP,
   sema.PerformPendingInstantiations();
 
   std::unordered_set<std::string> keys;
-  std::vector<const clang::Expr *> exprs;
-  RuleUsageCollector collector(sema, keys, exprs);
+  std::vector<RuleUse> uses;
+  RuleUsageCollector collector(sema, keys, uses);
   collector.TraverseDecl(ctx.getTranslationUnitDecl());
 
   bool is_cxx = ctx.getLangOpts().CPlusPlus;
+  auto instantiated = instantiations_.size();
   if (is_cxx && !loaded_rules_.empty()) {
     RuleRegistry::Load(sema, model_);
     RequirementInstantiator instantiator(sema, instantiated_, instantiations_);
@@ -901,17 +926,18 @@ void PragmaHandler::HandlePragma(clang::Preprocessor &PP,
         collector.TraverseStmt(
             const_cast<clang::Stmt *>(instantiations_[traversed]->getBody()));
       }
-      if (i == exprs.size()) {
+      if (i == uses.size()) {
         break;
       }
-      instantiator.Instantiate(exprs[i]);
+      auto next = uses[i];
+      std::visit([&](auto use) { instantiator.Instantiate(use); }, next);
     }
   }
 
   keys_.insert(keys.begin(), keys.end());
   auto text = BuildRulesEpilogue(keys_, ctx.getLangOpts(), model_,
                                  loaded_rules_, loaded_requirements_);
-  if (text.empty()) {
+  if (text.empty() && instantiations_.size() == instantiated) {
     return;
   }
   if (is_cxx) {
