@@ -217,6 +217,42 @@ void test() {
 }
 } // namespace p6_construct_member
 
+// N4950 [allocator.traits.members]/6: T does not have to be constructible from
+// args if a.construct(p, args...) is well-formed.
+namespace p6_construct_member_not_constructible {
+struct Point {
+  int x;
+  Point() = default;
+};
+
+template <class T> struct PointAlloc {
+  using value_type = T;
+
+  T *allocate(std::size_t n) { return new T[n]; }
+
+  void deallocate(T *p, std::size_t n) { delete[] p; }
+
+  void construct(T *p, int x) { p->x = x; }
+};
+
+template <class T>
+bool operator==(const PointAlloc<T> &, const PointAlloc<T> &) {
+  return true;
+}
+
+void test() {
+  static_assert(!std::is_constructible<Point, int &>::value, "");
+  int src[] = {1, 2, 3};
+  std::vector<Point, PointAlloc<Point>> v(src, src + 3);
+  assert(v.size() == 3);
+  assert(v[0].x == 1 && v[1].x == 2 && v[2].x == 3);
+  Point p;
+  p.x = 4;
+  v.push_back(p);
+  assert(v.size() == 4 && v[0].x == 1 && v[3].x == 4);
+}
+} // namespace p6_construct_member_not_constructible
+
 // N4950 [allocator.traits.members]/7: destroy(a, p) calls a.destroy(p) if that
 // is well-formed.
 namespace p7_destroy_member {
@@ -256,6 +292,7 @@ int main() {
   p8_max_size_without_member::test();
   p9_select_without_member::test();
   p6_construct_member::test();
+  p6_construct_member_not_constructible::test();
   p7_destroy_member::test();
   p8_max_size_member::test();
   p9_select_member::test();

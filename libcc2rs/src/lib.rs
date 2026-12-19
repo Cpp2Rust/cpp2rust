@@ -194,7 +194,6 @@ pub mod unsafe_model {
     pub use crate::ByteRepr;
     pub use crate::ClassMemberAccessUnsafe as ClassMemberAccess;
     pub use crate::CommaUnsafe as Comma;
-    pub use crate::ConstructWithUnsafe as ConstructWith;
     pub use crate::ConstructibleFromUnsafe as ConstructibleFrom;
     pub use crate::ConstructorUnsafe as Constructor;
     pub use crate::ConstructorsUnsafe as Constructors;
@@ -225,7 +224,6 @@ pub mod unsafe_model {
     pub use crate::CxxVectorUnsafe as CxxVector;
     pub use crate::DefaultConstructibleUnsafe as DefaultConstructible;
     pub use crate::DefaultInitializableUnsafe as DefaultInitializable;
-    pub use crate::DestroyWithUnsafe as DestroyWith;
     pub use crate::DestructibleUnsafe as Destructible;
     pub use crate::DivisionAssignmentUnsafe as DivisionAssignment;
     pub use crate::DivisionUnsafe as Division;

@@ -584,7 +584,11 @@ private:
           }
           auto *function = InstantiateFunction(requirement->getName(), tmpl,
                                                types, /*required=*/false);
-          if (function && optional != clauses) {
+          if (optional == clauses) {
+            continue;
+          }
+          impl.params = tmpl->getTemplateParameters();
+          if (function) {
             impl.methods.push_back(function);
           }
         }

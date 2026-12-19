@@ -19,8 +19,8 @@ use crate::type_traits::{
 };
 use crate::void::AnyPtr;
 use crate::{
-    AllocatorTraits, AllocatorTraitsUnsafe, ConstructWith, ConstructWithUnsafe, DestroyWith,
-    DestroyWithUnsafe, HasConstruct, HasDestroy,
+    AllocatorTraits, AllocatorTraitsUnsafe, Cpp17AllocatorConstruct, Cpp17AllocatorConstructUnsafe,
+    Cpp17AllocatorDestroy, Cpp17AllocatorDestroyUnsafe,
 };
 
 pub trait DefaultConstructible: Constructor<()> + Sized {
@@ -90,8 +90,7 @@ pub trait Cpp17EmplaceConstructible<A: ByteRepr, Args>: ByteRepr + Sized {
 
 impl<T: ByteRepr, A, Args> Cpp17EmplaceConstructible<A, Args> for T
 where
-    A: AllocatorTraits + HasConstruct<T, Args>,
-    <A as HasConstruct<T, Args>>::Type: ConstructWith<A, T, Args>,
+    A: AllocatorTraits + Cpp17AllocatorConstruct<T, Args>,
 {
     fn emplace_construct(a: LvalueRef<A>, p: Ptr<T>, args: Args) {
         <A as AllocatorTraits>::construct(a, p, args)
@@ -138,8 +137,8 @@ pub trait Cpp17Erasable<A: ByteRepr>: ByteRepr + Sized {
 
 impl<T: ByteRepr, A> Cpp17Erasable<A> for T
 where
-    A: AllocatorTraits + HasDestroy<T>,
-    <A as HasDestroy<T>>::Type: DestroyWith<A, T>,
+    T: Destructible,
+    A: AllocatorTraits + Cpp17AllocatorDestroy<T>,
 {
     fn erase(a: LvalueRef<A>, p: Ptr<T>) {
         <A as AllocatorTraits>::destroy(a, p)
@@ -266,8 +265,7 @@ pub trait Cpp17EmplaceConstructibleUnsafe<A, Args>: Sized {
 
 impl<T, A, Args> Cpp17EmplaceConstructibleUnsafe<A, Args> for T
 where
-    A: AllocatorTraitsUnsafe + HasConstruct<T, Args>,
-    <A as HasConstruct<T, Args>>::Type: ConstructWithUnsafe<A, T, Args>,
+    A: AllocatorTraitsUnsafe + Cpp17AllocatorConstructUnsafe<T, Args>,
 {
     unsafe fn emplace_construct(a: LvalueRefUnsafe<A>, p: *mut T, args: Args) {
         unsafe { <A as AllocatorTraitsUnsafe>::construct(a, p, args) }
@@ -317,8 +315,8 @@ pub trait Cpp17ErasableUnsafe<A>: Sized {
 
 impl<T, A> Cpp17ErasableUnsafe<A> for T
 where
-    A: AllocatorTraitsUnsafe + HasDestroy<T>,
-    <A as HasDestroy<T>>::Type: DestroyWithUnsafe<A, T>,
+    T: DestructibleUnsafe,
+    A: AllocatorTraitsUnsafe + Cpp17AllocatorDestroyUnsafe<T>,
 {
     unsafe fn erase(a: LvalueRefUnsafe<A>, p: *mut T) {
         unsafe { <A as AllocatorTraitsUnsafe>::destroy(a, p) }

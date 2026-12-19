@@ -399,9 +399,7 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
-impl HasDestroy<i32> for TestAllocator_int_ {
-    type Type = FalseType;
-}
+impl Cpp17AllocatorDestroy<i32> for TestAllocator_int_ {}
 impl Cpp17Allocator for TestAllocator_int_ {
     type ValueType = i32;
     type DifferenceType = isize;
@@ -419,9 +417,7 @@ impl Cpp17Allocator for TestAllocator_int_ {
         &(Self::deallocate(LvalueRef::bind(&raw mut (*a)), p, n));
     }
 }
-impl HasDestroy<f64> for TestAllocator_double_ {
-    type Type = FalseType;
-}
+impl Cpp17AllocatorDestroy<f64> for TestAllocator_double_ {}
 impl Cpp17Allocator for TestAllocator_double_ {
     type ValueType = f64;
     type DifferenceType = isize;
@@ -439,19 +435,51 @@ impl Cpp17Allocator for TestAllocator_double_ {
         &(Self::deallocate(LvalueRef::bind(&raw mut (*a)), p, n));
     }
 }
-impl HasConstruct<i32, (RvalueRef<i32>,)> for TestAllocator_int_ {
-    type Type = FalseType;
+impl Cpp17AllocatorConstruct<i32, (RvalueRef<i32>,)> for TestAllocator_int_ {
+    unsafe fn construct_at(__return: *mut i32, a: LvalueRef<Self>, __args: (RvalueRef<i32>,)) {
+        let (args,) = __args;
+        let a = (a.as_ptr() as *mut Self);
+        let args = (args.as_ptr() as *mut i32);
+        __return.write((*args));
+    }
 }
-impl HasConstruct<i32, ()> for TestAllocator_int_ {
-    type Type = FalseType;
+impl Cpp17AllocatorConstruct<i32, ()> for TestAllocator_int_ {
+    unsafe fn construct_at(__return: *mut i32, a: LvalueRef<Self>, __args: ()) {
+        let () = __args;
+        let a = (a.as_ptr() as *mut Self);
+        __return.write(0_i32);
+    }
 }
-impl HasConstruct<i32, (LvalueRef<Const<i32>>,)> for TestAllocator_int_ {
-    type Type = FalseType;
+impl Cpp17AllocatorConstruct<i32, (LvalueRef<Const<i32>>,)> for TestAllocator_int_ {
+    unsafe fn construct_at(
+        __return: *mut i32,
+        a: LvalueRef<Self>,
+        __args: (LvalueRef<Const<i32>>,),
+    ) {
+        let (args,) = __args;
+        let a = (a.as_ptr() as *mut Self);
+        let args = (args.as_ptr() as *const i32);
+        __return.write((*args));
+    }
 }
-impl HasConstruct<f64, (LvalueRef<Const<f64>>,)> for TestAllocator_double_ {
-    type Type = FalseType;
+impl Cpp17AllocatorConstruct<f64, (LvalueRef<Const<f64>>,)> for TestAllocator_double_ {
+    unsafe fn construct_at(
+        __return: *mut f64,
+        a: LvalueRef<Self>,
+        __args: (LvalueRef<Const<f64>>,),
+    ) {
+        let (args,) = __args;
+        let a = (a.as_ptr() as *mut Self);
+        let args = (args.as_ptr() as *const f64);
+        __return.write((*args));
+    }
 }
-impl HasConstruct<f64, (RvalueRef<f64>,)> for TestAllocator_double_ {
-    type Type = FalseType;
+impl Cpp17AllocatorConstruct<f64, (RvalueRef<f64>,)> for TestAllocator_double_ {
+    unsafe fn construct_at(__return: *mut f64, a: LvalueRef<Self>, __args: (RvalueRef<f64>,)) {
+        let (args,) = __args;
+        let a = (a.as_ptr() as *mut Self);
+        let args = (args.as_ptr() as *mut f64);
+        __return.write((*args));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -4,11 +4,11 @@
 use std::ops::Div;
 
 use crate::{
-    AnyPtr, BoolConstant, ByteRepr, Const, Constructor, ConstructorUnsafe, CopyAssignable,
-    CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe, Cpp17EqualityComparable,
-    Cpp17EqualityComparableUnsafe, Destructible, DestructibleUnsafe, FalseType, LvalueRef,
-    LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe, NumericLimits, Ptr, RvalueRef,
-    RvalueRefUnsafe, Swappable, SwappableUnsafe, TrueType, ZeroInitializationUnsafe,
+    AnyPtr, BoolConstant, ByteRepr, Const, CopyAssignable, CopyAssignableUnsafe, CopyConstructible,
+    CopyConstructibleUnsafe, Cpp17EqualityComparable, Cpp17EqualityComparableUnsafe, Destructible,
+    DestructibleUnsafe, FalseType, LvalueRef, LvalueRefUnsafe, MoveAssignable,
+    MoveAssignableUnsafe, NumericLimits, Ptr, RvalueRef, RvalueRefUnsafe, Swappable,
+    SwappableUnsafe, TrueType, ZeroInitializationUnsafe,
 };
 
 // [allocator.requirements.general]: an allocator class. The member types are
@@ -88,110 +88,54 @@ pub trait Cpp17AllocatorUnsafe: CopyConstructibleUnsafe {
     }
 }
 
-// Whether an allocator class declares a member construct(p, args...) for C and
-// Args, or a member destroy(p) for C.
-pub trait HasConstruct<C, Args> {
-    type Type: BoolConstant;
-}
-
-pub trait HasDestroy<C> {
-    type Type: BoolConstant;
-}
-
-// a.construct(c, args)
+// [allocator.traits.members]/6: `construct` is a.construct(p, args...) if the
+// allocator class has it, and construct_at(p, args...) otherwise.
 pub trait Cpp17AllocatorConstruct<C: ByteRepr, Args>: ByteRepr + Sized {
-    fn construct(this: LvalueRef<Self>, p: Ptr<C>, args: Args);
+    fn construct(this: LvalueRef<Self>, p: Ptr<C>, args: Args) {
+        Self::construct_at(p, this, args)
+    }
+
+    // C is not constructible from Args, and the class overrides `construct`.
+    fn construct_at(__return: Ptr<C>, _this: LvalueRef<Self>, _args: Args) {
+        unreachable!("C is not constructible from Args")
+    }
 }
 
-// a.destroy(c)
+// [allocator.traits.members]/7: a.destroy(p) if the allocator class has it, and
+// destroy_at(p) otherwise.
 pub trait Cpp17AllocatorDestroy<C: ByteRepr>: ByteRepr + Sized {
-    fn destroy(this: LvalueRef<Self>, p: Ptr<C>);
+    fn destroy(_this: LvalueRef<Self>, p: Ptr<C>)
+    where
+        C: Destructible,
+    {
+        C::destroy(LvalueRef::bind(p))
+    }
 }
 
 pub trait Cpp17AllocatorConstructUnsafe<C, Args>: Sized {
     /// # Safety
     /// `this` refers to a live allocator, `p` is storage for a `C`, and `args` refer to live
     /// objects.
-    unsafe fn construct(this: LvalueRefUnsafe<Self>, p: *mut C, args: Args);
+    unsafe fn construct(this: LvalueRefUnsafe<Self>, p: *mut C, args: Args) {
+        unsafe { Self::construct_at(p, this, args) }
+    }
+
+    // C is not constructible from Args, and the class overrides `construct`.
+    /// # Safety
+    /// `__return` is storage for a `C`, `this` refers to a live allocator, and `args` refer to
+    /// live objects.
+    unsafe fn construct_at(__return: *mut C, _this: LvalueRefUnsafe<Self>, _args: Args) {
+        unreachable!("C is not constructible from Args")
+    }
 }
 
 pub trait Cpp17AllocatorDestroyUnsafe<C>: Sized {
     /// # Safety
     /// `this` refers to a live allocator, and `p` points to a live `C`.
-    unsafe fn destroy(this: LvalueRefUnsafe<Self>, p: *mut C);
-}
-
-// [allocator.traits.members]/6-7: the member of the allocator class if it
-// declares it, and the constructor or destructor of C otherwise.
-pub trait ConstructWith<A: ByteRepr, C: ByteRepr, Args> {
-    fn construct(a: LvalueRef<A>, p: Ptr<C>, args: Args);
-}
-
-impl<A: Cpp17AllocatorConstruct<C, Args>, C: ByteRepr, Args> ConstructWith<A, C, Args>
-    for TrueType
-{
-    fn construct(a: LvalueRef<A>, p: Ptr<C>, args: Args) {
-        A::construct(a, p, args)
-    }
-}
-
-impl<A: ByteRepr, C: Constructor<Args> + ByteRepr, Args> ConstructWith<A, C, Args> for FalseType {
-    fn construct(_: LvalueRef<A>, p: Ptr<C>, args: Args) {
-        C::constructor(p, args)
-    }
-}
-
-pub trait DestroyWith<A: ByteRepr, C: ByteRepr> {
-    fn destroy(a: LvalueRef<A>, p: Ptr<C>);
-}
-
-impl<A: Cpp17AllocatorDestroy<C>, C: ByteRepr> DestroyWith<A, C> for TrueType {
-    fn destroy(a: LvalueRef<A>, p: Ptr<C>) {
-        A::destroy(a, p)
-    }
-}
-
-impl<A: ByteRepr, C: Destructible + ByteRepr> DestroyWith<A, C> for FalseType {
-    fn destroy(_: LvalueRef<A>, p: Ptr<C>) {
-        C::destroy(LvalueRef::bind(p))
-    }
-}
-
-pub trait ConstructWithUnsafe<A, C, Args> {
-    /// # Safety
-    /// `a` refers to a live allocator, `p` is storage for a `C`, and `args` refer to live
-    /// objects.
-    unsafe fn construct(a: LvalueRefUnsafe<A>, p: *mut C, args: Args);
-}
-
-impl<A: Cpp17AllocatorConstructUnsafe<C, Args>, C, Args> ConstructWithUnsafe<A, C, Args>
-    for TrueType
-{
-    unsafe fn construct(a: LvalueRefUnsafe<A>, p: *mut C, args: Args) {
-        unsafe { A::construct(a, p, args) }
-    }
-}
-
-impl<A, C: ConstructorUnsafe<Args>, Args> ConstructWithUnsafe<A, C, Args> for FalseType {
-    unsafe fn construct(_: LvalueRefUnsafe<A>, p: *mut C, args: Args) {
-        unsafe { C::constructor(p, args) }
-    }
-}
-
-pub trait DestroyWithUnsafe<A, C> {
-    /// # Safety
-    /// `a` refers to a live allocator, and `p` points to a live `C`.
-    unsafe fn destroy(a: LvalueRefUnsafe<A>, p: *mut C);
-}
-
-impl<A: Cpp17AllocatorDestroyUnsafe<C>, C> DestroyWithUnsafe<A, C> for TrueType {
-    unsafe fn destroy(a: LvalueRefUnsafe<A>, p: *mut C) {
-        unsafe { A::destroy(a, p) }
-    }
-}
-
-impl<A, C: DestructibleUnsafe> DestroyWithUnsafe<A, C> for FalseType {
-    unsafe fn destroy(_: LvalueRefUnsafe<A>, p: *mut C) {
+    unsafe fn destroy(_this: LvalueRefUnsafe<Self>, p: *mut C)
+    where
+        C: DestructibleUnsafe,
+    {
         unsafe { C::destroy(LvalueRefUnsafe::bind(p)) }
     }
 }
@@ -228,13 +172,12 @@ pub trait AllocatorTraits: ByteRepr + Sized {
 
     fn construct<C: ByteRepr, Args>(a: LvalueRef<Self>, p: Ptr<C>, args: Args)
     where
-        Self: HasConstruct<C, Args>,
-        <Self as HasConstruct<C, Args>>::Type: ConstructWith<Self, C, Args>;
+        Self: Cpp17AllocatorConstruct<C, Args>;
 
     fn destroy<C: ByteRepr>(a: LvalueRef<Self>, p: Ptr<C>)
     where
-        Self: HasDestroy<C>,
-        <Self as HasDestroy<C>>::Type: DestroyWith<Self, C>;
+        Self: Cpp17AllocatorDestroy<C>,
+        C: Destructible;
 
     fn max_size(a: LvalueRef<Const<Self>>) -> Self::SizeType;
 
@@ -274,20 +217,17 @@ impl<A: Cpp17Allocator> AllocatorTraits for A {
 
     fn construct<C: ByteRepr, Args>(a: LvalueRef<Self>, p: Ptr<C>, args: Args)
     where
-        Self: HasConstruct<C, Args>,
-        <Self as HasConstruct<C, Args>>::Type: ConstructWith<Self, C, Args>,
+        Self: Cpp17AllocatorConstruct<C, Args>,
     {
-        <<Self as HasConstruct<C, Args>>::Type as ConstructWith<Self, C, Args>>::construct(
-            a, p, args,
-        )
+        <Self as Cpp17AllocatorConstruct<C, Args>>::construct(a, p, args)
     }
 
     fn destroy<C: ByteRepr>(a: LvalueRef<Self>, p: Ptr<C>)
     where
-        Self: HasDestroy<C>,
-        <Self as HasDestroy<C>>::Type: DestroyWith<Self, C>,
+        Self: Cpp17AllocatorDestroy<C>,
+        C: Destructible,
     {
-        <<Self as HasDestroy<C>>::Type as DestroyWith<Self, C>>::destroy(a, p)
+        <Self as Cpp17AllocatorDestroy<C>>::destroy(a, p)
     }
 
     fn max_size(a: LvalueRef<Const<Self>>) -> Self::SizeType {
@@ -337,15 +277,14 @@ pub trait AllocatorTraitsUnsafe: Sized {
     /// objects.
     unsafe fn construct<C, Args>(a: LvalueRefUnsafe<Self>, p: *mut C, args: Args)
     where
-        Self: HasConstruct<C, Args>,
-        <Self as HasConstruct<C, Args>>::Type: ConstructWithUnsafe<Self, C, Args>;
+        Self: Cpp17AllocatorConstructUnsafe<C, Args>;
 
     /// # Safety
     /// `a` refers to a live allocator, and `p` points to a live `C`.
     unsafe fn destroy<C>(a: LvalueRefUnsafe<Self>, p: *mut C)
     where
-        Self: HasDestroy<C>,
-        <Self as HasDestroy<C>>::Type: DestroyWithUnsafe<Self, C>;
+        Self: Cpp17AllocatorDestroyUnsafe<C>,
+        C: DestructibleUnsafe;
 
     /// # Safety
     /// `a` must refer to a live allocator.
@@ -396,22 +335,17 @@ impl<A: Cpp17AllocatorUnsafe> AllocatorTraitsUnsafe for A {
 
     unsafe fn construct<C, Args>(a: LvalueRefUnsafe<Self>, p: *mut C, args: Args)
     where
-        Self: HasConstruct<C, Args>,
-        <Self as HasConstruct<C, Args>>::Type: ConstructWithUnsafe<Self, C, Args>,
+        Self: Cpp17AllocatorConstructUnsafe<C, Args>,
     {
-        unsafe {
-            <<Self as HasConstruct<C, Args>>::Type as ConstructWithUnsafe<Self, C, Args>>::construct(
-                a, p, args,
-            )
-        }
+        unsafe { <Self as Cpp17AllocatorConstructUnsafe<C, Args>>::construct(a, p, args) }
     }
 
     unsafe fn destroy<C>(a: LvalueRefUnsafe<Self>, p: *mut C)
     where
-        Self: HasDestroy<C>,
-        <Self as HasDestroy<C>>::Type: DestroyWithUnsafe<Self, C>,
+        Self: Cpp17AllocatorDestroyUnsafe<C>,
+        C: DestructibleUnsafe,
     {
-        unsafe { <<Self as HasDestroy<C>>::Type as DestroyWithUnsafe<Self, C>>::destroy(a, p) }
+        unsafe { <Self as Cpp17AllocatorDestroyUnsafe<C>>::destroy(a, p) }
     }
 
     unsafe fn max_size(a: LvalueRefUnsafe<Const<Self>>) -> Self::SizeType {

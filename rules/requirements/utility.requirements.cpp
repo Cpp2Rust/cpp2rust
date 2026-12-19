@@ -114,19 +114,43 @@ auto select_on_container_copy_construction(const Self &a) -> decltype(void(
 } // namespace optional_members
 } // namespace Cpp17Allocator
 
-// [allocator.requirements.general]: a.construct(c, args)
+// [allocator.traits.members]/6: a.construct(p, args...) if it is well-formed,
+// and construct_at(p, args...) otherwise.
 namespace Cpp17AllocatorConstruct {
+namespace optional_members {
 template <class Self, class C, class... Args>
-void construct(Self &a, C *p, Args &&...args) {
+auto construct(Self &a, C *p, Args &&...args)
+    -> decltype(void(a.construct(p, static_cast<Args &&>(args)...))) {
   return (void)a.construct(p, static_cast<Args &&>(args)...);
 }
+
+template <class Self, class C, class... Args>
+auto construct_at(Self &a, Args &&...args) ->
+    typename std::enable_if<std::is_constructible<C, Args...>::value>::type {
+  C t(static_cast<Args &&>(args)...);
+}
+} // namespace optional_members
+
+namespace optional_clauses {
+// impl<T, C: Constructor<Args>> Cpp17AllocatorConstruct<C, Args>
+//     for CxxAllocator<T>
+template <class Self, class C, class... Args>
+auto constructor(Args &&...args) ->
+    typename std::enable_if<std::is_constructible<C, Args...>::value>::type {
+  Constructor::constructor<C, Args...>(static_cast<Args &&>(args)...);
+}
+} // namespace optional_clauses
 } // namespace Cpp17AllocatorConstruct
 
-// [allocator.requirements.general]: a.destroy(c)
+// [allocator.traits.members]/7: a.destroy(p) if it is well-formed, and
+// destroy_at(p) otherwise.
 namespace Cpp17AllocatorDestroy {
-template <class Self, class C> void destroy(Self &a, C *p) {
+namespace optional_members {
+template <class Self, class C>
+auto destroy(Self &a, C *p) -> decltype(void(a.destroy(p))) {
   return (void)a.destroy(p);
 }
+} // namespace optional_members
 } // namespace Cpp17AllocatorDestroy
 
 } // namespace cpp2rust_requirements

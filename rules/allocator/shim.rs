@@ -29,13 +29,15 @@ impl<T> crate::IsCopyConstructible for CxxAllocator<T> {
     type Type = crate::TrueType;
 }
 
-impl<T, C, Args> crate::HasConstruct<C, Args> for CxxAllocator<T> {
-    type Type = crate::FalseType;
+impl<T: ByteRepr, C: Constructor<Args>, Args> crate::Cpp17AllocatorConstruct<C, Args>
+    for CxxAllocator<T>
+{
+    fn construct(_this: LvalueRef<Self>, p: Ptr<C>, args: Args) {
+        C::constructor(p, args)
+    }
 }
 
-impl<T, C> crate::HasDestroy<C> for CxxAllocator<T> {
-    type Type = crate::FalseType;
-}
+impl<T: ByteRepr, C: ByteRepr> crate::Cpp17AllocatorDestroy<C> for CxxAllocator<T> {}
 
 impl<T: ByteRepr> ByteRepr for CxxAllocator<T> {}
 
@@ -128,13 +130,15 @@ impl<T> crate::IsCopyConstructible for CxxAllocatorUnsafe<T> {
     type Type = crate::TrueType;
 }
 
-impl<T, C, Args> crate::HasConstruct<C, Args> for CxxAllocatorUnsafe<T> {
-    type Type = crate::FalseType;
+impl<T, C: ConstructorUnsafe<Args>, Args> crate::Cpp17AllocatorConstructUnsafe<C, Args>
+    for CxxAllocatorUnsafe<T>
+{
+    unsafe fn construct(_this: LvalueRefUnsafe<Self>, p: *mut C, args: Args) {
+        unsafe { C::constructor(p, args) }
+    }
 }
 
-impl<T, C> crate::HasDestroy<C> for CxxAllocatorUnsafe<T> {
-    type Type = crate::FalseType;
-}
+impl<T, C> crate::Cpp17AllocatorDestroyUnsafe<C> for CxxAllocatorUnsafe<T> {}
 
 impl<T> ConstructorUnsafe<()> for CxxAllocatorUnsafe<T> {
     unsafe fn constructor(this: *mut Self, _: ()) {

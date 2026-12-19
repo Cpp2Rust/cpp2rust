@@ -426,9 +426,7 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>
         );
     }
 }
-impl HasDestroy<i32> for Alloc_int_ {
-    type Type = FalseType;
-}
+impl Cpp17AllocatorDestroy<i32> for Alloc_int_ {}
 impl Cpp17Allocator for Alloc_int_ {
     type ValueType = i32;
     type DifferenceType = isize;
@@ -446,9 +444,7 @@ impl Cpp17Allocator for Alloc_int_ {
         &(Self::deallocate(LvalueRef::bind(&raw mut (*a)), p, n));
     }
 }
-impl HasDestroy<i32> for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
-    type Type = FalseType;
-}
+impl Cpp17AllocatorDestroy<i32> for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {}
 impl Cpp17Allocator for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
     type ValueType = i32;
     type DifferenceType = isize;
@@ -466,9 +462,7 @@ impl Cpp17Allocator for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
         &(Self::deallocate(LvalueRef::bind(&raw mut (*a)), p, n));
     }
 }
-impl HasDestroy<i32> for p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
-    type Type = FalseType;
-}
+impl Cpp17AllocatorDestroy<i32> for p91_move_assignment_empty_allocator_EmptyAlloc_int_ {}
 impl Cpp17Allocator for p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
     type ValueType = i32;
     type DifferenceType = isize;
@@ -486,19 +480,45 @@ impl Cpp17Allocator for p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
         &(Self::deallocate(LvalueRef::bind(&raw mut (*a)), p, n));
     }
 }
-impl HasConstruct<i32, (RvalueRef<i32>,)> for Alloc_int_ {
-    type Type = FalseType;
+impl Cpp17AllocatorConstruct<i32, (RvalueRef<i32>,)> for Alloc_int_ {
+    unsafe fn construct_at(__return: *mut i32, a: LvalueRef<Self>, __args: (RvalueRef<i32>,)) {
+        let (args,) = __args;
+        let a = (a.as_ptr() as *mut Self);
+        let args = (args.as_ptr() as *mut i32);
+        __return.write((*args));
+    }
 }
-impl HasConstruct<i32, (LvalueRef<Const<i32>>,)> for Alloc_int_ {
-    type Type = FalseType;
+impl Cpp17AllocatorConstruct<i32, (LvalueRef<Const<i32>>,)> for Alloc_int_ {
+    unsafe fn construct_at(
+        __return: *mut i32,
+        a: LvalueRef<Self>,
+        __args: (LvalueRef<Const<i32>>,),
+    ) {
+        let (args,) = __args;
+        let a = (a.as_ptr() as *mut Self);
+        let args = (args.as_ptr() as *const i32);
+        __return.write((*args));
+    }
 }
-impl HasConstruct<i32, (RvalueRef<i32>,)>
+impl Cpp17AllocatorConstruct<i32, (RvalueRef<i32>,)>
     for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_
 {
-    type Type = FalseType;
+    unsafe fn construct_at(__return: *mut i32, a: LvalueRef<Self>, __args: (RvalueRef<i32>,)) {
+        let (args,) = __args;
+        let a = (a.as_ptr() as *mut Self);
+        let args = (args.as_ptr() as *mut i32);
+        __return.write((*args));
+    }
 }
-impl HasConstruct<i32, (RvalueRef<i32>,)> for p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
-    type Type = FalseType;
+impl Cpp17AllocatorConstruct<i32, (RvalueRef<i32>,)>
+    for p91_move_assignment_empty_allocator_EmptyAlloc_int_
+{
+    unsafe fn construct_at(__return: *mut i32, a: LvalueRef<Self>, __args: (RvalueRef<i32>,)) {
+        let (args,) = __args;
+        let a = (a.as_ptr() as *mut Self);
+        let args = (args.as_ptr() as *mut i32);
+        __return.write((*args));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const allocations_0);
