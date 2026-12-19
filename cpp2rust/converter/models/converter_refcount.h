@@ -280,6 +280,8 @@ public:
 
   bool VisitCXXNewExpr(clang::CXXNewExpr *expr) override;
 
+  std::string CreateNewStorage(clang::CXXNewExpr *expr) override;
+
   bool VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) override;
 
   std::string ConvertStream(clang::Expr *expr) override;
