@@ -60,14 +60,19 @@ unsafe fn main_0() -> i32 {
         })
         .is_null())
     );
-    let q: *mut Point = {
+    let q: *mut Point = (({
         (a) = Some(Box::new({
             let mut __v: Point = ZeroInitialization::zero_init();
             Point::constructor_1(&raw mut __v, 5, 6);
             __v
         }));
-        (a).as_mut().unwrap().downcast_mut::<Point>().unwrap()
-    };
+        (a).as_mut()
+            .unwrap()
+            .downcast_mut::<DecayT<Point>>()
+            .unwrap()
+            .bind_lvalue()
+    })
+    .as_ptr() as *mut Point);
     assert!((((*q).x) == (5)));
     assert!(
         (((*match (&mut a as *mut Option<Box<dyn std::any::Any>>)

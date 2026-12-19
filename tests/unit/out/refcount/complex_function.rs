@@ -100,9 +100,7 @@ fn main_0() -> i32 {
         r3.with_mut(|__v| *__v = *__v + __rhs)
     };
     let mut x4: i32 = ((({ foo_0({ (*x3.borrow()) }) }) + (({ ptr_1((x3.as_pointer())) }).read()))
-        + (({ bar_2(LvalueRef::bind(x2.as_pointer())) })
-            .as_pointer()
-            .read()));
+        + (({ bar_2(LvalueRef::bind(x2.as_pointer())) }).read()));
     let a: Value<X1> = Rc::new(RefCell::new(X1 { v: 0 }));
     let b: Value<X2> = Rc::new(RefCell::new(X2 { v: a.as_pointer() }));
     let mut c: X3 = X3 {
@@ -198,7 +196,6 @@ fn main_0() -> i32 {
             v
         )))
     })
-    .as_pointer()
     .read());
     let mut bar_inc: i32 = ({ bar_2(LvalueRef::bind(x1.as_pointer())) })
         .as_pointer()
@@ -206,11 +203,7 @@ fn main_0() -> i32 {
     bar_inc = ({ bar_2(LvalueRef::bind(x1.as_pointer())) })
         .as_pointer()
         .with_mut(|__v| __v.postfix_inc());
-    bar_inc = (((({ bar_2(LvalueRef::bind(x1.as_pointer())) })
-        .as_pointer()
-        .read())
-        + ({ foo_0(x4) }))
-        + 1);
+    bar_inc = (((({ bar_2(LvalueRef::bind(x1.as_pointer())) }).read()) + ({ foo_0(x4) })) + 1);
     {
         ({
             bar_2(LvalueRef::bind(field_ptr!(
@@ -484,7 +477,6 @@ fn main_0() -> i32 {
                     v
                 )))
             })
-            .as_pointer()
             .read()))
             + ({
                 foo_0(

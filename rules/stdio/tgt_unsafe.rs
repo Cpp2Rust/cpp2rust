@@ -39,16 +39,16 @@ unsafe fn f7(a0: *mut ::libc::FILE) -> i32 {
     libc::fflush(a0)
 }
 
-unsafe fn f8() -> *mut ::libc::FILE {
-    c_stdout()
+unsafe fn f8() -> LvalueRef<*mut ::libc::FILE> {
+    c_stdout_var().bind_lvalue()
 }
 
-unsafe fn f9() -> *mut ::libc::FILE {
-    c_stderr()
+unsafe fn f9() -> LvalueRef<*mut ::libc::FILE> {
+    c_stderr_var().bind_lvalue()
 }
 
-unsafe fn f10() -> *mut ::libc::FILE {
-    c_stdin()
+unsafe fn f10() -> LvalueRef<*mut ::libc::FILE> {
+    c_stdin_var().bind_lvalue()
 }
 
 unsafe fn f11(a0: i32, a1: *mut ::libc::FILE) -> i32 {

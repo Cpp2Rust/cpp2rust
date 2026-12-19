@@ -13,8 +13,7 @@ use std::path::{Path, PathBuf};
 
 use crate::ir::{
     Access, BodyFragment, Bound, DefaultedType, Elems, ElemsKind, FileIr, FnIr, GenericCallInner,
-    MethodCallInner, Model, PlaceholderInner, RefExprInner, ReferenceMarker, RuleIr, RulesIR,
-    TypeInfo, TypeIr,
+    MethodCallInner, Model, PlaceholderInner, ReferenceMarker, RuleIr, RulesIR, TypeInfo, TypeIr,
 };
 
 /// Classify a type AST node as refcount pointer (`Ptr<T>`), unsafe pointer
@@ -407,9 +406,7 @@ impl<'a> FragmentCtx<'a> {
                     });
                     return;
                 }
-                let mut access = self
-                    .builder
-                    .classify_access(token, param.is_refcount_pointer);
+                let mut access = self.builder.classify_access(token);
                 if param.is_mut_ref && self.text_buf.ends_with('*') {
                     self.text_buf.pop();
                 }
@@ -666,7 +663,6 @@ impl<'a> FnIrBuilder<'a> {
                 ty: ty_str,
                 is_refcount_pointer,
                 is_unsafe_pointer,
-                is_reference: matches!(&ty, ast::Type::RefType(_)),
                 derives: Vec::new(),
                 cpp_type: None,
                 elems: None,
@@ -741,7 +737,7 @@ impl<'a> FnIrBuilder<'a> {
         generics
     }
 
-    fn classify_rw_from_name_ref(&self, name_ref: &ast::NameRef, is_ptr: bool) -> Access {
+    fn classify_rw_from_name_ref(&self, name_ref: &ast::NameRef) -> Access {
         name_ref
             .syntax()
             .ancestors()
@@ -774,8 +770,7 @@ impl<'a> FnIrBuilder<'a> {
                                 {
                                     return None;
                                 }
-                            // Every Ptr method takes &self.
-                            Some(if is_ptr { Access::Borrow } else { Access::Unknown })
+                            Some(Access::Unknown)
                         },
                         ast::ReturnExpr(_) => {
                             panic!("return statements are not supported in rule bodies");
@@ -804,40 +799,6 @@ impl<'a> FnIrBuilder<'a> {
             .any(|a| a.kind() == SyntaxKind::EXTERN_BLOCK)
     }
 
-    fn returns_place(&self, params: &[ParamInfo]) -> bool {
-        fn is_place(expr: ast::Expr, params: &[ParamInfo], projected: bool) -> bool {
-            match expr {
-                ast::Expr::FieldExpr(e) => {
-                    e.expr().is_some_and(|base| is_place(base, params, true))
-                }
-                ast::Expr::IndexExpr(e) => {
-                    e.base().is_some_and(|base| is_place(base, params, true))
-                }
-                ast::Expr::ParenExpr(e) => e
-                    .expr()
-                    .is_some_and(|inner| is_place(inner, params, projected)),
-                ast::Expr::PrefixExpr(e) => {
-                    e.op_kind() == Some(ast::UnaryOp::Deref)
-                        && e.expr()
-                            .is_some_and(|inner| is_place(inner, params, projected))
-                }
-                ast::Expr::PathExpr(e) => {
-                    projected
-                        && e.path()
-                            .and_then(|path| path.as_single_name_ref())
-                            .is_some_and(|name| params.iter().any(|p| p.name == name.text()))
-                }
-                _ => false,
-            }
-        }
-        self.fn_item
-            .body()
-            .and_then(|body| body.stmt_list())
-            .filter(|stmt_list| stmt_list.statements().next().is_none())
-            .and_then(|stmt_list| stmt_list.tail_expr())
-            .is_some_and(|tail| is_place(tail, params, false))
-    }
-
     fn returns_mut_ref(&self) -> bool {
         self.fn_item
             .ret_type()
@@ -845,12 +806,12 @@ impl<'a> FnIrBuilder<'a> {
             .is_some_and(|ty| matches!(ty, ast::Type::RefType(r) if r.mut_token().is_some()))
     }
 
-    fn classify_access(&self, token: &ra_ap_syntax::SyntaxToken, is_ptr: bool) -> Access {
+    fn classify_access(&self, token: &ra_ap_syntax::SyntaxToken) -> Access {
         let Some(name_ref) = token.parent().and_then(ast::NameRef::cast) else {
             // Inside a macro invocation. Phase 2 will resolve this.
             return Access::Unknown;
         };
-        self.classify_rw_from_name_ref(&name_ref, is_ptr)
+        self.classify_rw_from_name_ref(&name_ref)
     }
 
     fn trim_whitespaces(fragments: &mut Vec<BodyFragment>) {
@@ -873,13 +834,6 @@ impl<'a> FnIrBuilder<'a> {
             return Vec::new();
         };
         let stmt_list = body.stmt_list().unwrap();
-        let tail = stmt_list.tail_expr();
-        let ref_tail = tail.as_ref().and_then(|tail| self.ref_tail(tail, params));
-        let setup = ref_tail
-            .as_ref()
-            .map(|(_, place)| Self::place_lets(&stmt_list, place))
-            .unwrap_or_default();
-
         let mut ctx = FragmentCtx::new(self, params, generic_names);
         for child in stmt_list.syntax().children_with_tokens() {
             if let ra_ap_syntax::NodeOrToken::Token(ref t) = child
@@ -888,110 +842,9 @@ impl<'a> FnIrBuilder<'a> {
             {
                 continue;
             }
-            if ref_tail.is_some()
-                && let ra_ap_syntax::NodeOrToken::Node(ref node) = child
-                && (tail.as_ref().is_some_and(|tail| tail.syntax() == node)
-                    || setup.iter().any(|stmt| stmt.syntax() == node))
-            {
-                continue;
-            }
             ctx.visit(child);
         }
-        let mut fragments = ctx.finish();
-
-        // The reference that the rule returns is a fragment of its own, after
-        // the statements that compute it.
-        if let Some((prefix, place)) = ref_tail {
-            let mut setup_ctx = FragmentCtx::new(self, params, generic_names);
-            for stmt in &setup {
-                setup_ctx.visit(ra_ap_syntax::NodeOrToken::Node(stmt.syntax().clone()));
-            }
-            let mut inner_ctx = FragmentCtx::new(self, params, generic_names);
-            inner_ctx.visit(ra_ap_syntax::NodeOrToken::Node(place));
-            fragments.push(BodyFragment::RefExpr {
-                ref_expr: RefExprInner {
-                    prefix,
-                    setup: setup_ctx.finish(),
-                    inner: inner_ctx.finish(),
-                },
-            });
-        }
-        fragments
-    }
-
-    /// The trailing `let` statements whose variables only the place that the
-    /// rule returns a reference to uses, e.g., as the index of an element.
-    fn place_lets(
-        stmt_list: &ast::StmtList,
-        place: &ra_ap_syntax::SyntaxNode,
-    ) -> Vec<ast::LetStmt> {
-        let mut users = vec![place.clone()];
-        let mut lets = Vec::new();
-        let stmts: Vec<_> = stmt_list.statements().collect();
-        for stmt in stmts.iter().rev() {
-            let ast::Stmt::LetStmt(let_stmt) = stmt else {
-                break;
-            };
-            let Some(ast::Pat::IdentPat(pat)) = let_stmt.pat() else {
-                break;
-            };
-            let Some(name) = pat.name() else { break };
-            let uses_name = |node: &ra_ap_syntax::SyntaxNode| {
-                node.descendants_with_tokens().any(|t| {
-                    t.as_token()
-                        .is_some_and(|t| t.kind() == SyntaxKind::IDENT && t.text() == name.text())
-                })
-            };
-            if !users.iter().any(uses_name) {
-                break;
-            }
-            users.push(let_stmt.syntax().clone());
-            lets.push(let_stmt.clone());
-        }
-        lets.reverse();
-        lets
-    }
-
-    /// The prefix and the operand of the reference that a tail expression
-    /// returns: `&mut place`, or a reference parameter returned as is.
-    fn ref_tail(
-        &self,
-        tail: &ast::Expr,
-        params: &[ParamInfo],
-    ) -> Option<(String, ra_ap_syntax::SyntaxNode)> {
-        if let ast::Expr::RefExpr(ref_expr) = tail {
-            let mut prefix = String::from("&");
-            if ref_expr.raw_token().is_some() {
-                prefix.push_str("raw ");
-            }
-            if ref_expr.mut_token().is_some() {
-                prefix.push_str("mut");
-            } else if ref_expr.const_token().is_some() {
-                prefix.push_str("const");
-            }
-            return Some((
-                prefix.trim_end().to_string(),
-                ref_expr.expr()?.syntax().clone(),
-            ));
-        }
-        let ast::Type::RefType(ret) = self.fn_item.ret_type()?.ty()? else {
-            return None;
-        };
-        let ast::Expr::PathExpr(path) = tail else {
-            return None;
-        };
-        let name = path.path()?.as_single_name_ref()?;
-        params
-            .iter()
-            .any(|p| p.name == name.text() && p.ty.starts_with('&'))
-            .then(|| {
-                let prefix = if ret.mut_token().is_some() {
-                    "&mut"
-                } else {
-                    "&"
-                };
-                (prefix.to_string(), tail.syntax().clone())
-            })
+        ctx.finish()
     }
 
     fn build(&self, path: &Path) -> FnIr {
@@ -1014,7 +867,6 @@ impl<'a> FnIrBuilder<'a> {
                         ty: p.ty.clone(),
                         is_refcount_pointer: p.is_refcount_pointer,
                         is_unsafe_pointer: p.is_unsafe_pointer,
-                        is_reference: false,
                         derives: Vec::new(),
                         cpp_type: p.cpp_type.clone(),
                         elems: None,
@@ -1056,7 +908,6 @@ impl<'a> FnIrBuilder<'a> {
             multi_statement,
             body,
             is_extern: self.is_extern().then_some(true),
-            returns_place: self.returns_place(&params),
         };
         ir.validate(&format!("{}:{}", path.display(), fn_name));
         ir
@@ -1131,7 +982,6 @@ impl<'a> TypeIrBuilder<'a> {
                 ty: ty.syntax().text().to_string(),
                 is_refcount_pointer,
                 is_unsafe_pointer,
-                is_reference: false,
                 derives: Vec::new(),
                 cpp_type: None,
                 elems: elems(&ty),

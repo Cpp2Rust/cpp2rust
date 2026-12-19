@@ -20,9 +20,9 @@ unsafe fn main_0() -> i32 {
         let __a: *const _ = (&mut a0);
         let __b: *const _ = (&mut a1);
         if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
-            __b
+            __b.bind_lvalue_const()
         } else {
-            __a
+            __a.bind_lvalue_const()
         }
     };
     return 0;

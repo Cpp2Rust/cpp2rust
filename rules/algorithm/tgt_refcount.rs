@@ -35,7 +35,7 @@ fn f1<T1: CppRandomAccessIterator<T2>, T2: LessThanComparable + Clone + ByteRepr
 
 fn f2<
     T1: CppInputIterator<T3>,
-    T2: CppIterator<T4>,
+    T2: CppIterator<T4> + Indirection<IndirectionResult = LvalueRef<T4>>,
     T3: ByteRepr,
     T4: AssignableFrom<IndirectionResult<T1>> + ByteRepr,
 >(
@@ -61,7 +61,11 @@ fn f2<
     MoveConstructible::move_constructor(ret, __out.as_pointer().bind_rvalue());
 }
 
-fn f3<T1: CppInputIterator<T3>, T2: ByteRepr, T3: Cpp17EqualityComparable<T2> + ByteRepr>(
+fn f3<
+    T1: CppInputIterator<T3> + Indirection<IndirectionResult = LvalueRef<T3>>,
+    T2: ByteRepr,
+    T3: Cpp17EqualityComparable<T2> + ByteRepr,
+>(
     ret: Ptr<T1>,
     a0: ParameterObject<T1>,
     a1: ParameterObject<T1>,
@@ -125,7 +129,7 @@ fn f6<T1: CppRandomAccessIterator<T3>, T2, T3: Clone + ByteRepr>(
     reorder(__order, __at);
 }
 
-fn f8<T1: CppInputIterator<T2> + ZeroInitialization, T2: LessThanComparable>(
+fn f8<T1: CppForwardIterator<T2> + ZeroInitialization, T2: LessThanComparable>(
     ret: Ptr<T1>,
     a0: ParameterObject<T1>,
     a1: ParameterObject<T1>,
@@ -169,7 +173,7 @@ fn f9<T1: Swappable>(a0: LvalueRef<T1>, a1: LvalueRef<T1>) {
 }
 
 fn f10<
-    T1: CppInputIterator<T2> + ZeroInitialization,
+    T1: CppForwardIterator<T2> + ZeroInitialization,
     T2: Cpp17EqualityComparable<T2> + TriviallyCopyable + ByteRepr,
 >(
     ret: Ptr<T1>,
@@ -218,7 +222,7 @@ fn f10<
 }
 
 fn f12<
-    T1: CppInputIterator<T3>,
+    T1: CppForwardIterator<T3>,
     T2: ByteRepr,
     T3: AssignableFrom<LvalueRef<Const<T2>>> + ByteRepr,
 >(
@@ -240,7 +244,7 @@ fn f12<
     }
 }
 
-fn f13<T1: CppInputIterator<i8>>(
+fn f13<T1: CppInputIterator<i8> + Indirection<IndirectionResult = LvalueRef<i8>>>(
     a0: ParameterObject<T1>,
     a1: ParameterObject<T1>,
     a2: Ptr<::std::fs::File>,
@@ -302,25 +306,25 @@ where
     reorder(__order, __at);
 }
 
-fn f16<T1: LessThanComparable>(a0: Ptr<T1>, a1: Ptr<T1>) -> Ptr<T1> {
+fn f16<T1: LessThanComparable>(a0: Ptr<T1>, a1: Ptr<T1>) -> LvalueRef<Const<T1>> {
     if LessThanComparable::is_less(
         a1.clone().bind_lvalue_const(),
         a0.clone().bind_lvalue_const(),
     ) {
-        a1
+        a1.bind_lvalue_const()
     } else {
-        a0
+        a0.bind_lvalue_const()
     }
 }
 
-fn f17<T1: LessThanComparable>(a0: Ptr<T1>, a1: Ptr<T1>) -> Ptr<T1> {
+fn f17<T1: LessThanComparable>(a0: Ptr<T1>, a1: Ptr<T1>) -> LvalueRef<Const<T1>> {
     if LessThanComparable::is_less(
         a0.clone().bind_lvalue_const(),
         a1.clone().bind_lvalue_const(),
     ) {
-        a1
+        a1.bind_lvalue_const()
     } else {
-        a0
+        a0.bind_lvalue_const()
     }
 }
 

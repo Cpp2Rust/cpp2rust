@@ -46,7 +46,8 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
         let mut i: u32 = 0_u32;
         'loop_: while ((i) < (len)) {
             'for_body: {
-                (*CxxVector::element((&mut items).bind_lvalue(), (i as usize))) = i;
+                (*((CxxVector::element((&mut items).bind_lvalue(), (i as usize))).as_ptr()
+                    as *mut u32)) = i;
             }
             i.prefix_inc();
         }
@@ -126,9 +127,9 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                             (&mut items).bind_lvalue(),
                             (temporary!(
                                 __tmp_5,
-                                CopyConstructible::copy_constructor(
+                                Constructor::constructor(
                                     (&raw mut __tmp_5),
-                                    (&mut it).bind_lvalue_const()
+                                    ((&mut it).bind_lvalue_const(),)
                                 )
                             ))
                             .bind_parameter_object(),
@@ -158,9 +159,9 @@ pub unsafe fn sum_4(v: LvalueRef<CxxVector<i32>>) -> i32 {
             )
         } {
             'for_body: {
-                s += (*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr());
+                s += (Indirection::indirection((&mut it).bind_lvalue_const()).read());
             }
-            PrefixIncrement::prefix_increment((&mut it).bind_lvalue()).as_ptr();
+            PrefixIncrement::prefix_increment((&mut it).bind_lvalue());
         }
     }
     return s;

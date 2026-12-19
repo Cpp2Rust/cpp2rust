@@ -55,7 +55,10 @@ pub unsafe fn add_to_total_8(mut x: i32) {
 }
 pub unsafe fn pair_sum_9(p: ParameterObject<(i32, i32)>) -> i32 {
     let p = (p.as_ptr() as *mut (i32, i32));
-    return (((*p).0) + ((*p).1));
+    return ((*(((&raw const (*(p as *const (i32, i32))).0).bind_lvalue_const()).as_ptr()
+        as *mut i32))
+        + (*(((&raw const (*(p as *const (i32, i32))).1).bind_lvalue_const()).as_ptr()
+            as *mut i32)));
 }
 pub unsafe fn string_size_10(s: ParameterObject<Vec<libc::c_char>>) -> usize {
     let s = (s.as_ptr() as *mut Vec<libc::c_char>);
@@ -63,8 +66,8 @@ pub unsafe fn string_size_10(s: ParameterObject<Vec<libc::c_char>>) -> usize {
 }
 pub unsafe fn vector_sum_11(v: ParameterObject<CxxVector<i32>>) -> i32 {
     let v = (v.as_ptr() as *mut CxxVector<i32>);
-    return ((*CxxVector::element((v).bind_lvalue(), (0_usize)))
-        + (*CxxVector::element((v).bind_lvalue(), (1_usize))));
+    return ((CxxVector::element((v).bind_lvalue(), (0_usize)).read())
+        + (CxxVector::element((v).bind_lvalue(), (1_usize)).read()));
 }
 pub unsafe fn is_less_12(mut o: libcc2rs::StrongOrdering) -> bool {
     return libcc2rs::is_lt((o));
@@ -180,7 +183,10 @@ unsafe fn main_0() -> i32 {
     assert!(
         ({
             let __a = libcc2rs::PartialOrdering::from((*op));
-            let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_LESS));
+            let __b = libcc2rs::PartialOrdering::from(
+                (*(((&raw const libcc2rs::STRONG_ORDERING_LESS).bind_lvalue_const()).as_ptr()
+                    as *const libcc2rs::StrongOrdering)),
+            );
             libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
                 && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
                 && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)

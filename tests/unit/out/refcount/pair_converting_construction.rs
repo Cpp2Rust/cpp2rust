@@ -235,8 +235,18 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new((-1_i32 as i64))),
         Rc::new(RefCell::new((2_u32))),
     )));
-    assert!(({ ((*(*widened.borrow()).0.borrow()) == -1_i64) }));
-    assert!(({ ((*(*widened.borrow()).1.borrow()) == 2_u32) }));
+    assert!(
+        ((({ (*widened.borrow()).0.as_pointer().bind_lvalue_const() })
+            .as_pointer()
+            .read())
+            == -1_i64)
+    );
+    assert!(
+        ((({ (*widened.borrow()).1.as_pointer().bind_lvalue_const() })
+            .as_pointer()
+            .read())
+            == 2_u32)
+    );
     let from_ints: Value<(Value<Celsius>, Value<Celsius>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(
             ({
@@ -253,8 +263,18 @@ fn main_0() -> i32 {
             }),
         )),
     )));
-    assert!(({ (*(*from_ints.borrow()).0.borrow()).degrees } == 1));
-    assert!(({ (*(*from_ints.borrow()).1.borrow()).degrees } == 2));
+    assert!(
+        (({ (*from_ints.borrow()).0.as_pointer().bind_lvalue_const() })
+            .as_pointer()
+            .with(|__s| __s.degrees)
+            == 1)
+    );
+    assert!(
+        (({ (*from_ints.borrow()).1.as_pointer().bind_lvalue_const() })
+            .as_pointer()
+            .with(|__s| __s.degrees)
+            == 2)
+    );
     let m: Value<Meters> = Rc::new(RefCell::new(Meters { value: 7 }));
     let from_operators: Value<(Value<i32>, Value<i64>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(
@@ -264,8 +284,28 @@ fn main_0() -> i32 {
             (({ Meters::to_i32(LvalueRef::bind(m.as_pointer())) }) as i64),
         )),
     )));
-    assert!(({ ((*(*from_operators.borrow()).0.borrow()) == 7) }));
-    assert!(({ ((*(*from_operators.borrow()).1.borrow()) == 7_i64) }));
+    assert!(
+        ((({
+            (*from_operators.borrow())
+                .0
+                .as_pointer()
+                .bind_lvalue_const()
+        })
+        .as_pointer()
+        .read())
+            == 7)
+    );
+    assert!(
+        ((({
+            (*from_operators.borrow())
+                .1
+                .as_pointer()
+                .bind_lvalue_const()
+        })
+        .as_pointer()
+        .read())
+            == 7_i64)
+    );
     object!(
         from_moved_pair,
         ((Value<i64>, Value<f64>)),
@@ -299,8 +339,28 @@ fn main_0() -> i32 {
             }
         }
     );
-    assert!(({ ((*(*from_moved_pair.borrow()).0.borrow()) == 3_i64) }));
-    assert!(({ ((*(*from_moved_pair.borrow()).1.borrow()) == 4_f64) }));
+    assert!(
+        ((({
+            (*from_moved_pair.borrow())
+                .0
+                .as_pointer()
+                .bind_lvalue_const()
+        })
+        .as_pointer()
+        .read())
+            == 3_i64)
+    );
+    assert!(
+        ((({
+            (*from_moved_pair.borrow())
+                .1
+                .as_pointer()
+                .bind_lvalue_const()
+        })
+        .as_pointer()
+        .read())
+            == 4_f64)
+    );
     let ints: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new((5))),
         Rc::new(RefCell::new((6))),
@@ -327,8 +387,28 @@ fn main_0() -> i32 {
             };
         }
     );
-    assert!(({ (*(*from_copied_pair.borrow()).0.borrow()).degrees } == 5));
-    assert!(({ ((*(*from_copied_pair.borrow()).1.borrow()) == 6_i64) }));
+    assert!(
+        (({
+            (*from_copied_pair.borrow())
+                .0
+                .as_pointer()
+                .bind_lvalue_const()
+        })
+        .as_pointer()
+        .with(|__s| __s.degrees)
+            == 5)
+    );
+    assert!(
+        ((({
+            (*from_copied_pair.borrow())
+                .1
+                .as_pointer()
+                .bind_lvalue_const()
+        })
+        .as_pointer()
+        .read())
+            == 6_i64)
+    );
     let meters: Value<(Value<Meters>, Value<Meters>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new((Meters { value: 8 }))),
         Rc::new(RefCell::new((Meters { value: 9 }))),
@@ -355,8 +435,28 @@ fn main_0() -> i32 {
             };
         }
     );
-    assert!(({ ((*(*from_operator_pair.borrow()).0.borrow()) == 8) }));
-    assert!(({ ((*(*from_operator_pair.borrow()).1.borrow()) == 9) }));
+    assert!(
+        ((({
+            (*from_operator_pair.borrow())
+                .0
+                .as_pointer()
+                .bind_lvalue_const()
+        })
+        .as_pointer()
+        .read())
+            == 8)
+    );
+    assert!(
+        ((({
+            (*from_operator_pair.borrow())
+                .1
+                .as_pointer()
+                .bind_lvalue_const()
+        })
+        .as_pointer()
+        .read())
+            == 9)
+    );
     let celsius: Value<(Value<Celsius>, Value<Celsius>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(
             ({
@@ -395,9 +495,39 @@ fn main_0() -> i32 {
             };
         }
     );
-    assert!(({ (*(*from_record_pair.borrow()).0.borrow()).id } == 10));
-    assert!(({ (*(*from_record_pair.borrow()).1.borrow()).copied } == 11));
-    assert!(({ (*(*from_record_pair.borrow()).1.borrow()).taken } == 0));
+    assert!(
+        (({
+            (*from_record_pair.borrow())
+                .0
+                .as_pointer()
+                .bind_lvalue_const()
+        })
+        .as_pointer()
+        .with(|__s| __s.id)
+            == 10)
+    );
+    assert!(
+        (({
+            (*from_record_pair.borrow())
+                .1
+                .as_pointer()
+                .bind_lvalue_const()
+        })
+        .as_pointer()
+        .with(|__s| __s.copied)
+            == 11)
+    );
+    assert!(
+        (({
+            (*from_record_pair.borrow())
+                .1
+                .as_pointer()
+                .bind_lvalue_const()
+        })
+        .as_pointer()
+        .with(|__s| __s.taken)
+            == 0)
+    );
     object!(
         from_moved_record_pair,
         ((Value<Label>, Value<Owner>)),
@@ -445,9 +575,39 @@ fn main_0() -> i32 {
             }
         }
     );
-    assert!(({ (*(*from_moved_record_pair.borrow()).0.borrow()).id } == 12));
-    assert!(({ (*(*from_moved_record_pair.borrow()).1.borrow()).taken } == 13));
-    assert!(({ (*(*from_moved_record_pair.borrow()).1.borrow()).copied } == 0));
+    assert!(
+        (({
+            (*from_moved_record_pair.borrow())
+                .0
+                .as_pointer()
+                .bind_lvalue_const()
+        })
+        .as_pointer()
+        .with(|__s| __s.id)
+            == 12)
+    );
+    assert!(
+        (({
+            (*from_moved_record_pair.borrow())
+                .1
+                .as_pointer()
+                .bind_lvalue_const()
+        })
+        .as_pointer()
+        .with(|__s| __s.taken)
+            == 13)
+    );
+    assert!(
+        (({
+            (*from_moved_record_pair.borrow())
+                .1
+                .as_pointer()
+                .bind_lvalue_const()
+        })
+        .as_pointer()
+        .with(|__s| __s.copied)
+            == 0)
+    );
     object!(
         from_by_value_pair,
         ((Value<Holder>, Value<Holder>)),
@@ -470,8 +630,28 @@ fn main_0() -> i32 {
             };
         }
     );
-    assert!(({ (*(*from_by_value_pair.borrow()).0.borrow()).value } == 10));
-    assert!(({ (*(*from_by_value_pair.borrow()).1.borrow()).value } == 11));
+    assert!(
+        (({
+            (*from_by_value_pair.borrow())
+                .0
+                .as_pointer()
+                .bind_lvalue_const()
+        })
+        .as_pointer()
+        .with(|__s| __s.value)
+            == 10)
+    );
+    assert!(
+        (({
+            (*from_by_value_pair.borrow())
+                .1
+                .as_pointer()
+                .bind_lvalue_const()
+        })
+        .as_pointer()
+        .with(|__s| __s.value)
+            == 11)
+    );
     object!(
         from_moved_by_value_pair,
         ((Value<Holder>, Value<Holder>)),
@@ -519,8 +699,28 @@ fn main_0() -> i32 {
             }
         }
     );
-    assert!(({ (*(*from_moved_by_value_pair.borrow()).0.borrow()).value } == 14));
-    assert!(({ (*(*from_moved_by_value_pair.borrow()).1.borrow()).value } == 15));
+    assert!(
+        (({
+            (*from_moved_by_value_pair.borrow())
+                .0
+                .as_pointer()
+                .bind_lvalue_const()
+        })
+        .as_pointer()
+        .with(|__s| __s.value)
+            == 14)
+    );
+    assert!(
+        (({
+            (*from_moved_by_value_pair.borrow())
+                .1
+                .as_pointer()
+                .bind_lvalue_const()
+        })
+        .as_pointer()
+        .with(|__s| __s.value)
+            == 15)
+    );
     object!(defaulted, Fallback::constructor_1(-1_i32));
     assert!(({ (*defaulted.borrow()).value } == -1_i32));
     object!(
@@ -545,8 +745,28 @@ fn main_0() -> i32 {
             };
         }
     );
-    assert!(({ (*(*from_defaulted_ctor.borrow()).0.borrow()).value } == 5));
-    assert!(({ ((*(*from_defaulted_ctor.borrow()).1.borrow()) == 6_i64) }));
+    assert!(
+        (({
+            (*from_defaulted_ctor.borrow())
+                .0
+                .as_pointer()
+                .bind_lvalue_const()
+        })
+        .as_pointer()
+        .with(|__s| __s.value)
+            == 5)
+    );
+    assert!(
+        ((({
+            (*from_defaulted_ctor.borrow())
+                .1
+                .as_pointer()
+                .bind_lvalue_const()
+        })
+        .as_pointer()
+        .read())
+            == 6_i64)
+    );
     object!(
         from_default_argument,
         ((Value<Span>, Value<i64>)),
@@ -569,32 +789,65 @@ fn main_0() -> i32 {
             };
         }
     );
-    assert!(({ (*(*from_default_argument.borrow()).0.borrow()).total } == 15));
-    assert!(({ ((*(*from_default_argument.borrow()).1.borrow()) == 6_i64) }));
+    assert!(
+        (({
+            (*from_default_argument.borrow())
+                .0
+                .as_pointer()
+                .bind_lvalue_const()
+        })
+        .as_pointer()
+        .with(|__s| __s.total)
+            == 15)
+    );
+    assert!(
+        ((({
+            (*from_default_argument.borrow())
+                .1
+                .as_pointer()
+                .bind_lvalue_const()
+        })
+        .as_pointer()
+        .read())
+            == 6_i64)
+    );
     let assigned: Value<(Value<Gauge>, Value<i64>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(<Gauge>::default())),
         Rc::new(RefCell::new(0_i64)),
     )));
-    {
+    ({
         {
-            let (__lhs, __arg0) = (
-                (*assigned.borrow()).0.as_pointer(),
-                (*ints.borrow()).0.as_pointer().bind_lvalue_const(),
-            );
-            let __arg0 = __arg0.as_pointer();
-            Gauge::operator_assign_1(LvalueRef::bind((__lhs).clone()), (__arg0.read()));
-        };
-        {
-            let (__lhs, __arg0) = (
-                (*assigned.borrow()).1.as_pointer(),
-                (*ints.borrow()).1.as_pointer().bind_lvalue_const(),
-            );
-            let __arg0 = __arg0.as_pointer();
-            __lhs.write(((__arg0.read()) as i64));
-        };
-    };
-    assert!(({ (*(*assigned.borrow()).0.borrow()).value } == 10));
-    assert!(({ ((*(*assigned.borrow()).1.borrow()) == 6_i64) }));
+            let (__first, __second) =
+                (assigned.as_pointer()).with(|__p| (__p.0.as_pointer(), __p.1.as_pointer()));
+            {
+                let (__lhs, __arg0) =
+                    (__first, (*ints.borrow()).0.as_pointer().bind_lvalue_const());
+                let __arg0 = __arg0.as_pointer();
+                Gauge::operator_assign_1(LvalueRef::bind((__lhs).clone()), (__arg0.read()));
+            };
+            {
+                let (__lhs, __arg0) = (
+                    __second,
+                    (*ints.borrow()).1.as_pointer().bind_lvalue_const(),
+                );
+                let __arg0 = __arg0.as_pointer();
+                __lhs.write(((__arg0.read()) as i64));
+            };
+            (assigned.as_pointer()).bind_lvalue()
+        }
+    });
+    assert!(
+        (({ (*assigned.borrow()).0.as_pointer().bind_lvalue_const() })
+            .as_pointer()
+            .with(|__s| __s.value)
+            == 10)
+    );
+    assert!(
+        ((({ (*assigned.borrow()).1.as_pointer().bind_lvalue_const() })
+            .as_pointer()
+            .read())
+            == 6_i64)
+    );
     {
         temporary!(__tmp_7: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(
@@ -605,27 +858,47 @@ fn main_0() -> i32 {
         ),)
         {
             (__tmp_6,) => {
-                {
-                    let (__lhs, __arg0) = (
-                        (*assigned.borrow()).0.as_pointer(),
-                        (*__tmp_6.upgrade().deref()).0.as_pointer().bind_rvalue(),
-                    );
-                    let __arg0 = __arg0.as_pointer();
-                    Gauge::operator_assign_1(LvalueRef::bind((__lhs).clone()), (__arg0.read()));
-                };
-                {
-                    let (__lhs, __arg0) = (
-                        (*assigned.borrow()).1.as_pointer(),
-                        (*__tmp_6.upgrade().deref()).1.as_pointer().bind_rvalue(),
-                    );
-                    let __arg0 = __arg0.as_pointer();
-                    __lhs.write(((__arg0.read()) as i64));
-                };
+                ({
+                    {
+                        let (__first, __second) = (assigned.as_pointer())
+                            .with(|__p| (__p.0.as_pointer(), __p.1.as_pointer()));
+                        {
+                            let (__lhs, __arg0) = (
+                                __first,
+                                (*__tmp_6.upgrade().deref()).0.as_pointer().bind_rvalue(),
+                            );
+                            let __arg0 = __arg0.as_pointer();
+                            Gauge::operator_assign_1(
+                                LvalueRef::bind((__lhs).clone()),
+                                (__arg0.read()),
+                            );
+                        };
+                        {
+                            let (__lhs, __arg0) = (
+                                __second,
+                                (*__tmp_6.upgrade().deref()).1.as_pointer().bind_rvalue(),
+                            );
+                            let __arg0 = __arg0.as_pointer();
+                            __lhs.write(((__arg0.read()) as i64));
+                        };
+                        (assigned.as_pointer()).bind_lvalue()
+                    }
+                })
             }
         }
     };
-    assert!(({ (*(*assigned.borrow()).0.borrow()).value } == 14));
-    assert!(({ ((*(*assigned.borrow()).1.borrow()) == 8_i64) }));
+    assert!(
+        (({ (*assigned.borrow()).0.as_pointer().bind_lvalue_const() })
+            .as_pointer()
+            .with(|__s| __s.value)
+            == 14)
+    );
+    assert!(
+        ((({ (*assigned.borrow()).1.as_pointer().bind_lvalue_const() })
+            .as_pointer()
+            .read())
+            == 8_i64)
+    );
     let counter: Value<Counter> = Rc::new(RefCell::new(Counter { hits: 3 }));
     let forwarded_mutable_ref: Value<(Value<Observer>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(
@@ -637,7 +910,17 @@ fn main_0() -> i32 {
         )),
         Rc::new(RefCell::new((0))),
     )));
-    assert!(({ (*(*forwarded_mutable_ref.borrow()).0.borrow()).seen } == 3));
+    assert!(
+        (({
+            (*forwarded_mutable_ref.borrow())
+                .0
+                .as_pointer()
+                .bind_lvalue_const()
+        })
+        .as_pointer()
+        .with(|__s| __s.seen)
+            == 3)
+    );
     assert!(({ (*counter.borrow()).hits } == 4));
     object!(
         from_template_ctor,
@@ -661,8 +944,28 @@ fn main_0() -> i32 {
             };
         }
     );
-    assert!(({ (*(*from_template_ctor.borrow()).0.borrow()).code } == 110));
-    assert!(({ (*(*from_template_ctor.borrow()).1.borrow()).code } == 111));
+    assert!(
+        (({
+            (*from_template_ctor.borrow())
+                .0
+                .as_pointer()
+                .bind_lvalue_const()
+        })
+        .as_pointer()
+        .with(|__s| __s.code)
+            == 110)
+    );
+    assert!(
+        (({
+            (*from_template_ctor.borrow())
+                .1
+                .as_pointer()
+                .bind_lvalue_const()
+        })
+        .as_pointer()
+        .with(|__s| __s.code)
+            == 111)
+    );
     object!(lvalue_source, Celsius::constructor_1(16));
     object!(moved_source, Celsius::constructor_1(17));
     let forwarded_records: Value<(Value<Label>, Value<Owner>)> = Rc::new(RefCell::new((
@@ -684,9 +987,39 @@ fn main_0() -> i32 {
             }),
         )),
     )));
-    assert!(({ (*(*forwarded_records.borrow()).0.borrow()).id } == 16));
-    assert!(({ (*(*forwarded_records.borrow()).1.borrow()).taken } == 17));
-    assert!(({ (*(*forwarded_records.borrow()).1.borrow()).copied } == 0));
+    assert!(
+        (({
+            (*forwarded_records.borrow())
+                .0
+                .as_pointer()
+                .bind_lvalue_const()
+        })
+        .as_pointer()
+        .with(|__s| __s.id)
+            == 16)
+    );
+    assert!(
+        (({
+            (*forwarded_records.borrow())
+                .1
+                .as_pointer()
+                .bind_lvalue_const()
+        })
+        .as_pointer()
+        .with(|__s| __s.taken)
+            == 17)
+    );
+    assert!(
+        (({
+            (*forwarded_records.borrow())
+                .1
+                .as_pointer()
+                .bind_lvalue_const()
+        })
+        .as_pointer()
+        .with(|__s| __s.copied)
+            == 0)
+    );
     let from_string_literals: Value<(Value<Name>, Value<Name>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(
             ({
@@ -703,8 +1036,28 @@ fn main_0() -> i32 {
             }),
         )),
     )));
-    assert!(({ (*(*from_string_literals.borrow()).0.borrow()).len } == 2));
-    assert!(({ (*(*from_string_literals.borrow()).1.borrow()).len } == 3));
+    assert!(
+        (({
+            (*from_string_literals.borrow())
+                .0
+                .as_pointer()
+                .bind_lvalue_const()
+        })
+        .as_pointer()
+        .with(|__s| __s.len)
+            == 2)
+    );
+    assert!(
+        (({
+            (*from_string_literals.borrow())
+                .1
+                .as_pointer()
+                .bind_lvalue_const()
+        })
+        .as_pointer()
+        .with(|__s| __s.len)
+            == 3)
+    );
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

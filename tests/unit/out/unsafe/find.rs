@@ -98,9 +98,9 @@ unsafe fn main_0() -> i32 {
     let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    (*(m).subscript_move((&mut (1)), || 0_f64)) = 1_f64;
-    (*(m).subscript_move((&mut (2)), || 0_f64)) = 2_f64;
-    (*(m).subscript_move((&mut (3)), || 0_f64)) = 3_f64;
+    (*(((m).subscript_move((&mut (1)), || 0_f64)).as_ptr() as *mut f64)) = 1_f64;
+    (*(((m).subscript_move((&mut (2)), || 0_f64)).as_ptr() as *mut f64)) = 2_f64;
+    (*(((m).subscript_move((&mut (3)), || 0_f64)).as_ptr() as *mut f64)) = 3_f64;
     object!(m_begin, (BidirectionalIterator<(i32, f64)>), |m_begin| {
         (m_begin).write((m).begin())
     });

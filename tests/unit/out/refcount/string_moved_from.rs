@@ -117,7 +117,9 @@ fn main_0() -> i32 {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     {
-        (*assigned.borrow_mut()) = ({ std::mem::replace(&mut (*long_word.borrow_mut()), vec![0]) });
+        (assigned.as_pointer())
+            .write(({ std::mem::replace(&mut (*long_word.borrow_mut()), vec![0]) }));
+        (assigned.as_pointer()).bind_lvalue()
     };
     ({
         print_moved_from_0(
@@ -139,8 +141,9 @@ fn main_0() -> i32 {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     {
-        (*assigned_short.borrow_mut()) =
-            ({ std::mem::replace(&mut (*short_word.borrow_mut()), vec![0]) });
+        (assigned_short.as_pointer())
+            .write(({ std::mem::replace(&mut (*short_word.borrow_mut()), vec![0]) }));
+        (assigned_short.as_pointer()).bind_lvalue()
     };
     ({
         print_moved_from_0(
@@ -149,12 +152,16 @@ fn main_0() -> i32 {
             LvalueRef::bind(assigned_short.as_pointer()),
         )
     });
-    word.with_mut(|__b0| {
-        (*__b0).pop();
-        (Ptr::<i8>::from_string_literal(b"again"))
-            .with_slice((5_usize), |__s| (*__b0).extend_from_slice(__s));
-        (*__b0).push(0);
-    });
+    {
+        let __bytes =
+            (Ptr::<i8>::from_string_literal(b"again")).with_slice((5_usize), |__s| __s.to_vec());
+        (word.as_pointer()).with_mut(|__v| {
+            __v.pop();
+            __v.extend_from_slice(&__bytes);
+            __v.push(0);
+        });
+        (word.as_pointer()).bind_lvalue()
+    };
     printf!(
         b"reuse: %zu %s\n",
         ((*word.borrow()).len() - 1),
@@ -199,12 +206,16 @@ fn main_0() -> i32 {
             LvalueRef::bind(reference.as_pointer()),
         )
     });
-    source.with_mut(|__b0| {
-        (*__b0).pop();
-        (Ptr::<i8>::from_string_literal(b"rvalue reference"))
-            .with_slice((16_usize), |__s| (*__b0).extend_from_slice(__s));
-        (*__b0).push(0);
-    });
+    {
+        let __bytes = (Ptr::<i8>::from_string_literal(b"rvalue reference"))
+            .with_slice((16_usize), |__s| __s.to_vec());
+        (source.as_pointer()).with_mut(|__v| {
+            __v.pop();
+            __v.extend_from_slice(&__bytes);
+            __v.push(0);
+        });
+        (source.as_pointer()).bind_lvalue()
+    };
     object!(rvalue_reference, (Vec<i8>), |rvalue_reference| ({
         return_rvalue_reference_4(
             rvalue_reference.clone(),

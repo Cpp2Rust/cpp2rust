@@ -314,11 +314,6 @@ bool ConverterRefCount::VisitReferenceType(clang::ReferenceType *type) {
   return false;
 }
 
-std::string ConverterRefCount::CollapseReference(std::string_view result,
-                                                 clang::QualType, bool) {
-  return std::format("{}.with(|__r| __r.as_pointer())", result);
-}
-
 std::string ConverterRefCount::ConvertFunctionPointerType(
     const clang::FunctionProtoType *proto) {
   PushConversionKind push(*this, ConversionKind::Unboxed);
@@ -994,8 +989,8 @@ void ConverterRefCount::ConvertDeclRefValue(clang::Expr *expr,
 
   if (ShouldReplaceWithMappedBody(decl)) {
     if (auto str = GetMappedAsString(expr); !str.empty()) {
-      if (RuleRegistry::ReturnsReference(expr) && !isAddrOf() &&
-          !Mapper::IsRefExpr(ctx_, expr)) {
+      if (expr->isGLValue() && IsReferredObjectType(expr->getType()) &&
+          !isAddrOf()) {
         EmitPointee(str, expr->getType(), /*fresh=*/true);
         return;
       }
@@ -1144,17 +1139,12 @@ ConverterRefCount::ConvertCallExpr(clang::CallExpr *expr) {
 
 void ConverterRefCount::EmitCallResult(clang::CallExpr *expr, std::string str,
                                        const TempMaterializationCtx *temps) {
-  // The rule of the call, converted last, returned a place.
-  if (std::exchange(returned_place_, false) && Mapper::IsRefExpr(ctx_, expr)) {
-    Converter::EmitCallResult(expr, std::move(str), temps);
-    return;
-  }
   auto wrap = [temps](std::string s) {
     return temps ? temps->Wrap(std::move(s)) : s;
   };
   auto ty = GetReturnTypeOfFunction(expr);
   if (auto *ref = ty->getAs<clang::ReferenceType>();
-      ref && !isAddrOf() && !isVoid() && !ExprMapsValueToPointer(expr)) {
+      ref && !isAddrOf() && !isVoid()) {
     if (isLValue()) {
       pending_deref_.set(wrap(std::move(str)), /*fresh=*/true);
       return;
@@ -1707,7 +1697,7 @@ bool ConverterRefCount::VisitMemberExpr(clang::MemberExpr *expr) {
 
   bool known = Mapper::Contains(ctx_, expr);
 
-  if (known && RuleRegistry::ReturnsPointer(ctx_, expr)) {
+  if (known && expr->isGLValue()) {
     auto str = GetMappedAsString(expr);
     if (isAddrOf()) {
       // The rule of an array gives a pointer to its first element.
@@ -1758,12 +1748,6 @@ bool ConverterRefCount::VisitMemberExpr(clang::MemberExpr *expr) {
   std::string str;
   if (known) {
     str = GetMappedAsString(expr);
-    if (member->getType()->isReferenceType()) {
-      str = std::format("{}.borrow().{}()", str,
-                        IsReferenceToObject(member->getType()) ? "as_pointer"
-                                                               : "clone");
-      borrows_ = true;
-    }
   } else if (clang::isa<clang::FieldDecl>(member)) {
     // The pointer that the reference field holds, which is used in place in
     // an unboxed struct.
@@ -3182,16 +3166,9 @@ struct ArgUses {
 };
 
 std::vector<ArgUses> GetArgUses(const TranslationRule::ExprRule &rule,
-                                size_t num_args, bool discards_ref) {
+                                size_t num_args) {
   std::vector<ArgUses> uses(num_args);
-  // The reference returned to an argument is not a use of it, in place or as
-  // a pointer to it, other than the computation of the index of an element,
-  // which a discarded reference doesn't need.
-  auto body = llvm::ArrayRef(rule.body);
-  if (rule.refExprBase()) {
-    body = rule.refExprEffect();
-  }
-  auto add = [&](const TranslationRule::BodyFragment &frag) {
+  TranslationRule::AnyFragment(rule.body, [&](const auto &frag) {
     auto *ph = std::get_if<TranslationRule::PlaceholderFragment>(&frag);
     if (ph && ph->n < num_args) {
       auto &use = uses[ph->n];
@@ -3202,13 +3179,7 @@ std::vector<ArgUses> GetArgUses(const TranslationRule::ExprRule &rule,
       use.only_moved &= ph->access == TranslationRule::Access::kMove;
     }
     return false;
-  };
-  TranslationRule::AnyFragment(body, add);
-  if (rule.refExprBase() && !discards_ref) {
-    TranslationRule::AnyFragment(rule.refExprSetup(), add);
-    TranslationRule::AnyFragment(
-        llvm::ArrayRef(*rule.refExprOperand()).drop_front(), add);
-  }
+  });
   return uses;
 }
 
@@ -3384,7 +3355,7 @@ std::vector<bool> ConverterRefCount::ArgsToEvaluateFirst(
     clang::Expr *expr, const TranslationRule::ExprRule &rule,
     llvm::ArrayRef<clang::Expr *> args, const std::vector<bool> &bind) {
   auto first = Converter::ArgsToEvaluateFirst(expr, rule, args, bind);
-  auto uses = GetArgUses(rule, args.size(), DiscardsRef(expr, rule));
+  auto uses = GetArgUses(rule, args.size());
   std::vector<const clang::VarDecl *> borrowed;
   bool borrows_library_objects = true;
   for (unsigned i = 0; i < args.size(); ++i) {
@@ -3401,6 +3372,9 @@ std::vector<bool> ConverterRefCount::ArgsToEvaluateFirst(
   if (borrowed.empty()) {
     return first;
   }
+  bool returns_pointer =
+      rule.return_type.is_pointer() ||
+      (expr->isGLValue() && IsReferredObjectType(expr->getType()));
   // Those evaluated after others with side effects stay in order.
   auto num_args = std::min(args.size(), rule.params.size());
   for (unsigned i = 0; i < num_args; ++i) {
@@ -3412,7 +3386,7 @@ std::vector<bool> ConverterRefCount::ArgsToEvaluateFirst(
     // that they outlive the borrows, which end with the call.
     first[i] = uses[i].count && !uses[i].borrow_mut && uses[i].only_read &&
                (!BorrowsNothing(arg, borrowed) ||
-                (rule.return_type.is_pointer() && CreatesTemporary(arg))) &&
+                (returns_pointer && CreatesTemporary(arg))) &&
                (arg->isPRValue() || rule.takesAddress(ctx_, expr, i, arg) ||
                 (arg->isLValue() && uses[i].only_moved));
     if (!first[i] && arg->HasSideEffects(ctx_)) {
@@ -3440,7 +3414,7 @@ std::vector<bool> ConverterRefCount::ArgsToEvaluateFirst(
 void ConverterRefCount::BorrowArgsForCall(clang::Expr *expr,
                                           const TranslationRule::ExprRule &rule,
                                           llvm::ArrayRef<clang::Expr *> args) {
-  auto uses = GetArgUses(rule, args.size(), DiscardsRef(expr, rule));
+  auto uses = GetArgUses(rule, args.size());
   for (unsigned i = 0; i < args.size(); ++i) {
     auto *arg = args[i];
     if (!uses[i].borrow_mut || uses[i].count < 2 ||
@@ -3455,14 +3429,12 @@ void ConverterRefCount::BorrowArgsForCall(clang::Expr *expr,
     } else if (ConvertLValue(arg); !pending_deref_.empty()) {
       ptr = pending_deref_.take();
     } else {
-      // A local value is borrowed in place, unless the call is a place in it,
-      // which can't outlive the borrow.
+      // A local value is borrowed in place.
       auto *ref = clang::dyn_cast<clang::DeclRefExpr>(arg->IgnoreParens());
       auto *var =
           ref ? clang::dyn_cast<clang::VarDecl>(ref->getDecl()) : nullptr;
       if (!var || !var->hasLocalStorage() || IsUnboxedVar(var) ||
-          GetDeclRefType(curr_function_, ref, var)->isReferenceType() ||
-          (expr->isGLValue() && !isAddrOf() && !DiscardsRef(expr, rule))) {
+          GetDeclRefType(curr_function_, ref, var)->isReferenceType()) {
         continue;
       }
       ptr = ConvertDeclRef(ref, var);
@@ -3471,32 +3443,6 @@ void ConverterRefCount::BorrowArgsForCall(clang::Expr *expr,
     mut_borrows_.emplace_back(std::move(ptr), name);
     borrowed_args_.emplace(arg, std::move(name));
   }
-}
-
-// A reference to an unboxed place is the place itself, unless a pointer to
-// it is needed.
-bool ConverterRefCount::ReturnsPointerToArg(clang::Expr *arg) {
-  return isAddrOf() || arg->getType()->isPointerType() || !IsUnboxedPlace(arg);
-}
-
-std::string ConverterRefCount::ConvertPointerToArg(clang::Expr *arg,
-                                                   std::string_view index) {
-  // The receiver of a call through a pointer is the object it points to.
-  if (index.empty() && arg->getType()->isPointerType()) {
-    return ConvertFreshRValue(arg);
-  }
-  if (index.empty()) {
-    PushExprKind push(*this, ExprKind::Object);
-    return ConvertPointerReceiver(arg, {}, std::nullopt);
-  }
-  PushConversionKind push(*this, ConversionKind::Unboxed);
-  auto elems = ConvertObject(arg, ObjectShape::Element);
-  MarkFresh();
-  // A pointer to the elements is one to the first.
-  if (index == "0") {
-    return elems;
-  }
-  return std::format("{}.offset(({}) as isize)", elems, index);
 }
 
 std::string ConverterRefCount::ConvertPointeeType(clang::QualType ptr_type) {

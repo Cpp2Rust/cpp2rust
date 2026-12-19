@@ -19,21 +19,22 @@ pub unsafe fn fn_0(v: LvalueRef<CxxVector<i32>>, v3: ParameterObject<CxxVector<i
     CxxVector::push_back_rvalue((&mut v2).bind_lvalue(), (&mut (0)).bind_rvalue());
     CxxVector::push_back_rvalue((&mut v2).bind_lvalue(), (&mut (1)).bind_rvalue());
     CxxVector::push_back_rvalue((&mut v2).bind_lvalue(), (&mut (3)).bind_rvalue());
-    x = (*CxxVector::element((v).bind_lvalue(), (2_usize)));
-    (*CxxVector::element((&mut v2).bind_lvalue(), (0_usize))) = 1;
-    (*CxxVector::element((if true { (v3) } else { (v) }).bind_lvalue(), (0_usize))) = 7;
-    &mut *CopyAssignable::copy_assign((&mut v2).bind_lvalue(), (v).bind_lvalue_const()).as_ptr();
-    (*CxxVector::element((v4).bind_lvalue(), (1_usize))) = 13;
+    x = (CxxVector::element((v).bind_lvalue(), (2_usize)).read());
+    (*((CxxVector::element((&mut v2).bind_lvalue(), (0_usize))).as_ptr() as *mut i32)) = 1;
+    (*((CxxVector::element((if true { (v3) } else { (v) }).bind_lvalue(), (0_usize))).as_ptr()
+        as *mut i32)) = 7;
+    CopyAssignable::copy_assign((&mut v2).bind_lvalue(), (v).bind_lvalue_const());
+    (*((CxxVector::element((v4).bind_lvalue(), (1_usize))).as_ptr() as *mut i32)) = 13;
     assert!(((x) == (6)));
-    assert!(((*CxxVector::front((v).bind_lvalue())) == (4)));
-    assert!(((*CxxVector::element((v).bind_lvalue(), (1_usize))) == (5)));
-    assert!(((*CxxVector::element((v).bind_lvalue(), (2_usize))) == (6)));
-    assert!(((*CxxVector::back((v).bind_lvalue())) == (20)));
-    assert!(((*CxxVector::element((&mut v2).bind_lvalue(), (0_usize))) == (4)));
-    assert!(((*CxxVector::element((&mut v2).bind_lvalue(), (1_usize))) == (5)));
-    assert!(((*CxxVector::element((&mut v2).bind_lvalue(), (2_usize))) == (6)));
-    assert!(((*CxxVector::element((v3).bind_lvalue(), (0_usize))) == (7)));
-    assert!(((*CxxVector::element((v3).bind_lvalue(), (1_usize))) == (13)));
+    assert!(((CxxVector::front((v).bind_lvalue()).read()) == (4)));
+    assert!(((CxxVector::element((v).bind_lvalue(), (1_usize)).read()) == (5)));
+    assert!(((CxxVector::element((v).bind_lvalue(), (2_usize)).read()) == (6)));
+    assert!(((CxxVector::back((v).bind_lvalue()).read()) == (20)));
+    assert!(((CxxVector::element((&mut v2).bind_lvalue(), (0_usize)).read()) == (4)));
+    assert!(((CxxVector::element((&mut v2).bind_lvalue(), (1_usize)).read()) == (5)));
+    assert!(((CxxVector::element((&mut v2).bind_lvalue(), (2_usize)).read()) == (6)));
+    assert!(((CxxVector::element((v3).bind_lvalue(), (0_usize)).read()) == (7)));
+    assert!(((CxxVector::element((v3).bind_lvalue(), (1_usize)).read()) == (13)));
     CxxVector::push_back_rvalue((v).bind_lvalue(), (&mut (20)).bind_rvalue());
 }
 pub fn main() {

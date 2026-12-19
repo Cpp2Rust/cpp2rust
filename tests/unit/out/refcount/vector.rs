@@ -78,8 +78,12 @@ fn main_0() -> i32 {
     CxxVector::resize((v1.as_pointer()).bind_lvalue(), (100_usize));
     assert!((CxxVector::size((v1.as_pointer()).bind_lvalue_const()) == 100_usize));
     assert!(((CxxVector::element((v1.as_pointer()).bind_lvalue(), (99_usize)).read()) == 0));
-    CxxVector::element((v1.as_pointer()).bind_lvalue(), (0_usize)).write(40);
-    CxxVector::element((v1.as_pointer()).bind_lvalue(), (99_usize)).write(50);
+    (CxxVector::element((v1.as_pointer()).bind_lvalue(), (0_usize)))
+        .as_pointer()
+        .write(40);
+    (CxxVector::element((v1.as_pointer()).bind_lvalue(), (99_usize)))
+        .as_pointer()
+        .write(50);
     assert!(((CxxVector::element((v1.as_pointer()).bind_lvalue(), (0_usize)).read()) == 40));
     assert!(((CxxVector::element((v1.as_pointer()).bind_lvalue(), (99_usize)).read()) == 50));
     object!(v2, (CxxVector<i32>), |v2| {
@@ -109,14 +113,14 @@ fn main_0() -> i32 {
                 (v2.as_pointer()).bind_lvalue(),
                 (temporary!(
                     __tmp_0,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (__tmp_0.as_pointer()),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_1,
                             (__tmp_1.as_pointer())
                                 .write(CxxVector::begin((v2.as_pointer()).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -136,14 +140,14 @@ fn main_0() -> i32 {
                 (v2.as_pointer()).bind_lvalue(),
                 (temporary!(
                     __tmp_2,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (__tmp_2.as_pointer()),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_3,
                             (__tmp_3.as_pointer())
                                 .write(CxxVector::begin((v2.as_pointer()).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -180,9 +184,9 @@ fn main_0() -> i32 {
                 (v2.as_pointer()).bind_lvalue(),
                 (temporary!(
                     __tmp_5,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (__tmp_5.as_pointer()),
-                        (temporary!(__tmp_6, {
+                        ((temporary!(__tmp_6, {
                             let __n: Value<isize> = Rc::new(RefCell::new((1_isize)));
                             Addition::addition(
                                 (__tmp_6.as_pointer()),
@@ -195,7 +199,7 @@ fn main_0() -> i32 {
                                 __n.as_pointer().bind_lvalue_const(),
                             )
                         }))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -217,14 +221,14 @@ fn main_0() -> i32 {
                 (v2.as_pointer()).bind_lvalue(),
                 (temporary!(
                     __tmp_8,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (__tmp_8.as_pointer()),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_9,
                             (__tmp_9.as_pointer())
                                 .write(CxxVector::end((v2.as_pointer()).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -247,9 +251,9 @@ fn main_0() -> i32 {
                 (v2.as_pointer()).bind_lvalue(),
                 (temporary!(
                     __tmp_10,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (__tmp_10.as_pointer()),
-                        (temporary!(__tmp_11, {
+                        ((temporary!(__tmp_11, {
                             let __n: Value<isize> = Rc::new(RefCell::new((2_isize)));
                             Addition::addition(
                                 (__tmp_11.as_pointer()),
@@ -262,7 +266,7 @@ fn main_0() -> i32 {
                                 __n.as_pointer().bind_lvalue_const(),
                             )
                         }))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -303,14 +307,14 @@ fn main_0() -> i32 {
                 (v2.as_pointer()).bind_lvalue(),
                 (temporary!(
                     __tmp_13,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (__tmp_13.as_pointer()),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_14,
                             (__tmp_14.as_pointer())
                                 .write(CxxVector::begin((v2.as_pointer()).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -347,14 +351,14 @@ fn main_0() -> i32 {
                 (v2.as_pointer()).bind_lvalue(),
                 (temporary!(
                     __tmp_17,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (__tmp_17.as_pointer()),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_18,
                             (__tmp_18.as_pointer())
                                 .write(CxxVector::begin((v2.as_pointer()).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -371,14 +375,14 @@ fn main_0() -> i32 {
                 (v2.as_pointer()).bind_lvalue(),
                 (temporary!(
                     __tmp_19,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (__tmp_19.as_pointer()),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_20,
                             (__tmp_20.as_pointer())
                                 .write(CxxVector::begin((v2.as_pointer()).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -400,9 +404,9 @@ fn main_0() -> i32 {
                             (v2.as_pointer()).bind_lvalue(),
                             (temporary!(
                                 __tmp_21,
-                                CopyConstructible::copy_constructor(
+                                Constructor::constructor(
                                     (__tmp_21.as_pointer()),
-                                    (temporary!(__tmp_22, {
+                                    ((temporary!(__tmp_22, {
                                         let __n: Value<isize> = Rc::new(RefCell::new((1_isize)));
                                         Addition::addition(
                                             (__tmp_22.as_pointer()),
@@ -416,7 +420,7 @@ fn main_0() -> i32 {
                                             __n.as_pointer().bind_lvalue_const(),
                                         )
                                     }))
-                                    .bind_lvalue_const()
+                                    .bind_lvalue_const(),)
                                 )
                             ))
                             .bind_parameter_object(),
@@ -517,23 +521,30 @@ fn main_0() -> i32 {
         'loop_: while (i < 200_u32) {
             'for_body: {
                 assert!(
-                    ({
-                        ((*(*CxxVector::element((v7.as_pointer()).bind_lvalue(), (i as usize))
+                    (((({
+                        (*(CxxVector::element((v7.as_pointer()).bind_lvalue(), (i as usize)))
+                            .as_pointer()
                             .upgrade()
                             .deref())
                         .0
-                        .borrow())
-                        .is_null())
-                            && ((*(*CxxVector::element(
-                                (v7.as_pointer()).bind_lvalue(),
-                                (i as usize),
-                            )
-                            .upgrade()
-                            .deref())
-                            .1
-                            .borrow())
-                                == 0)
+                        .as_pointer()
+                        .bind_lvalue_const()
                     })
+                    .as_pointer()
+                    .read())
+                    .is_null())
+                        && ((({
+                            (*(CxxVector::element((v7.as_pointer()).bind_lvalue(), (i as usize)))
+                                .as_pointer()
+                                .upgrade()
+                                .deref())
+                            .1
+                            .as_pointer()
+                            .bind_lvalue_const()
+                        })
+                        .as_pointer()
+                        .read())
+                            == 0))
                 );
             }
             i.prefix_inc();
@@ -572,7 +583,7 @@ fn main_0() -> i32 {
     assert!(((CxxVector::back((v4.as_pointer()).bind_lvalue()).read()).is_null()));
     assert!(((CxxVector::back((v5.as_pointer()).bind_lvalue()).read()).is_null()));
     assert!(((CxxVector::back((v6.as_pointer()).bind_lvalue()).read()) == 2_f64));
-    let ref0: Ptr<f64> = CxxVector::back((v6.as_pointer()).bind_lvalue());
+    let ref0: Ptr<f64> = (CxxVector::back((v6.as_pointer()).bind_lvalue())).as_pointer();
     ref0.write(5_f64);
     assert!(((CxxVector::back((v6.as_pointer()).bind_lvalue()).read()) == 5_f64));
     let mut x0: f64 = (CxxVector::back((v6.as_pointer()).bind_lvalue()).read());
@@ -589,10 +600,11 @@ fn main_0() -> i32 {
         .read())
             == 5_f64)
     );
-    let ref1: Ptr<f64> = CxxVector::at(
+    let ref1: Ptr<f64> = (CxxVector::at(
         (v6.as_pointer()).bind_lvalue(),
         ((s2).wrapping_sub(1_usize)),
-    );
+    ))
+    .as_pointer();
     {
         ref1.with_mut(|__v| *__v = *__v + 1.5_f64)
     };
@@ -759,9 +771,13 @@ fn main_0() -> i32 {
     ));
     let __rhs = ((CxxVector::at((v14.as_pointer()).bind_lvalue(), (1_usize)).read())
         + (CxxVector::back((v14.as_pointer()).bind_lvalue()).read()));
-    CxxVector::at((v14.as_pointer()).bind_lvalue(), (0_usize)).write(__rhs);
+    (CxxVector::at((v14.as_pointer()).bind_lvalue(), (0_usize)))
+        .as_pointer()
+        .write(__rhs);
     {
-        CxxVector::front((v14.as_pointer()).bind_lvalue()).with_mut(|__v| *__v = *__v + 1)
+        (CxxVector::front((v14.as_pointer()).bind_lvalue()))
+            .as_pointer()
+            .with_mut(|__v| *__v = *__v + 1)
     };
     assert!(
         (((CxxVector::element((v14.as_pointer()).bind_lvalue(), (0_usize)).read()) == 6)
@@ -776,14 +792,16 @@ fn main_0() -> i32 {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    let front: Ptr<i32> = CxxVector::front((v15.as_pointer()).bind_lvalue());
+    let front: Ptr<i32> = (CxxVector::front((v15.as_pointer()).bind_lvalue())).as_pointer();
     {
         front.with_mut(|__v| *__v = *__v + 1)
     };
     let mut vp: Ptr<CxxVector<i32>> = (v15.as_pointer());
     let __rhs = (CxxVector::at(((vp).clone()).bind_lvalue(), (0_usize)).read());
-    CxxVector::back(((vp).clone()).bind_lvalue()).write(__rhs);
-    let mut last: Ptr<i32> = (CxxVector::back(((vp).clone()).bind_lvalue()));
+    (CxxVector::back(((vp).clone()).bind_lvalue()))
+        .as_pointer()
+        .write(__rhs);
+    let mut last: Ptr<i32> = ((CxxVector::back(((vp).clone()).bind_lvalue())).as_pointer());
     {
         last.with_mut(|__v| *__v = *__v + 1)
     };
@@ -819,9 +837,9 @@ fn main_0() -> i32 {
             (v16.as_pointer()).bind_lvalue(),
             (temporary!(
                 __tmp_24,
-                CopyConstructible::copy_constructor(
+                Constructor::constructor(
                     (__tmp_24.as_pointer()),
-                    (temporary!(__tmp_25, {
+                    ((temporary!(__tmp_25, {
                         let __n: Value<isize> = Rc::new(RefCell::new((1_isize)));
                         Addition::addition(
                             (__tmp_25.as_pointer()),
@@ -834,7 +852,7 @@ fn main_0() -> i32 {
                             __n.as_pointer().bind_lvalue_const(),
                         )
                     }))
-                    .bind_lvalue_const()
+                    .bind_lvalue_const(),)
                 )
             ))
             .bind_parameter_object(),
@@ -842,7 +860,7 @@ fn main_0() -> i32 {
         ))
     });
     {
-        Indirection::indirection((inserted.as_pointer()).bind_lvalue_const())
+        (Indirection::indirection((inserted.as_pointer()).bind_lvalue_const()))
             .as_pointer()
             .with_mut(|__v| *__v = *__v + 1)
     };
@@ -857,14 +875,14 @@ fn main_0() -> i32 {
                 (v16.as_pointer()).bind_lvalue(),
                 (temporary!(
                     __tmp_27,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (__tmp_27.as_pointer()),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_28,
                             (__tmp_28.as_pointer())
                                 .write(CxxVector::begin((v16.as_pointer()).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -873,7 +891,7 @@ fn main_0() -> i32 {
         }
     );
     {
-        Indirection::indirection((inserted_copy.as_pointer()).bind_lvalue_const())
+        (Indirection::indirection((inserted_copy.as_pointer()).bind_lvalue_const()))
             .as_pointer()
             .with_mut(|__v| *__v = *__v + 1)
     };
@@ -902,9 +920,9 @@ fn main_0() -> i32 {
                 (longs.as_pointer()).bind_lvalue(),
                 (temporary!(
                     __tmp_29,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (__tmp_29.as_pointer()),
-                        (temporary!(__tmp_30, {
+                        ((temporary!(__tmp_30, {
                             let __n: Value<isize> = Rc::new(RefCell::new((1_isize)));
                             Addition::addition(
                                 (__tmp_30.as_pointer()),
@@ -918,7 +936,7 @@ fn main_0() -> i32 {
                                 __n.as_pointer().bind_lvalue_const(),
                             )
                         }))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -934,9 +952,7 @@ fn main_0() -> i32 {
         });
         assert!(
             ((((CxxVector::size((longs.as_pointer()).bind_lvalue_const()) == 5_usize)
-                && ((Indirection::indirection((pos.as_pointer()).bind_lvalue_const())
-                    .as_pointer()
-                    .read())
+                && ((Indirection::indirection((pos.as_pointer()).bind_lvalue_const()).read())
                     == 1_i64))
                 && ((CxxVector::element((longs.as_pointer()).bind_lvalue(), (3_usize)).read())
                     == 3_i64))
@@ -964,14 +980,14 @@ fn main_0() -> i32 {
                     (longs.as_pointer()).bind_lvalue(),
                     (temporary!(
                         __tmp_32,
-                        CopyConstructible::copy_constructor(
+                        Constructor::constructor(
                             (__tmp_32.as_pointer()),
-                            (temporary!(
+                            ((temporary!(
                                 __tmp_33,
                                 (__tmp_33.as_pointer())
                                     .write(CxxVector::end((longs.as_pointer()).bind_lvalue()))
                             ))
-                            .bind_lvalue_const()
+                            .bind_lvalue_const(),)
                         )
                     ))
                     .bind_parameter_object(),
@@ -1013,14 +1029,14 @@ fn main_0() -> i32 {
                     (doubles.as_pointer()).bind_lvalue(),
                     (temporary!(
                         __tmp_36,
-                        CopyConstructible::copy_constructor(
+                        Constructor::constructor(
                             (__tmp_36.as_pointer()),
-                            (temporary!(
+                            ((temporary!(
                                 __tmp_37,
                                 (__tmp_37.as_pointer())
                                     .write(CxxVector::begin((doubles.as_pointer()).bind_lvalue()))
                             ))
-                            .bind_lvalue_const()
+                            .bind_lvalue_const(),)
                         )
                     ))
                     .bind_parameter_object(),
@@ -1053,14 +1069,14 @@ fn main_0() -> i32 {
                     (wrapped.as_pointer()).bind_lvalue(),
                     (temporary!(
                         __tmp_38,
-                        CopyConstructible::copy_constructor(
+                        Constructor::constructor(
                             (__tmp_38.as_pointer()),
-                            (temporary!(
+                            ((temporary!(
                                 __tmp_39,
                                 (__tmp_39.as_pointer())
                                     .write(CxxVector::begin((wrapped.as_pointer()).bind_lvalue()))
                             ))
-                            .bind_lvalue_const()
+                            .bind_lvalue_const(),)
                         )
                     ))
                     .bind_parameter_object(),
@@ -1077,7 +1093,8 @@ fn main_0() -> i32 {
         };
         assert!(
             ((CxxVector::size((wrapped.as_pointer()).bind_lvalue_const()) == 3_usize)
-                && (CxxVector::element((wrapped.as_pointer()).bind_lvalue(), (2_usize))
+                && ((CxxVector::element((wrapped.as_pointer()).bind_lvalue(), (2_usize)))
+                    .as_pointer()
                     .with(|__s| __s.v)
                     == 3))
         );
@@ -1102,14 +1119,14 @@ fn main_0() -> i32 {
                     (same.as_pointer()).bind_lvalue(),
                     (temporary!(
                         __tmp_40,
-                        CopyConstructible::copy_constructor(
+                        Constructor::constructor(
                             (__tmp_40.as_pointer()),
-                            (temporary!(
+                            ((temporary!(
                                 __tmp_41,
                                 (__tmp_41.as_pointer())
                                     .write(CxxVector::begin((same.as_pointer()).bind_lvalue()))
                             ))
-                            .bind_lvalue_const()
+                            .bind_lvalue_const(),)
                         )
                     ))
                     .bind_parameter_object(),

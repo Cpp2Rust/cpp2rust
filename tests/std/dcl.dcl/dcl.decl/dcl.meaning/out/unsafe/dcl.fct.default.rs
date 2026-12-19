@@ -292,11 +292,11 @@ pub unsafe fn test_20() {
             }
         }
     };
-    assert!(((*CxxVector::element((&mut values).bind_lvalue(), (0_usize))) == (5)));
-    assert!(((*CxxVector::element((&mut values).bind_lvalue(), (1_usize))) == (4)));
-    assert!(((*CxxVector::element((&mut values).bind_lvalue(), (2_usize))) == (3)));
-    assert!(((*CxxVector::element((&mut values).bind_lvalue(), (3_usize))) == (1)));
-    assert!(((*CxxVector::element((&mut values).bind_lvalue(), (4_usize))) == (-1_i32)));
+    assert!(((CxxVector::element((&mut values).bind_lvalue(), (0_usize)).read()) == (5)));
+    assert!(((CxxVector::element((&mut values).bind_lvalue(), (1_usize)).read()) == (4)));
+    assert!(((CxxVector::element((&mut values).bind_lvalue(), (2_usize)).read()) == (3)));
+    assert!(((CxxVector::element((&mut values).bind_lvalue(), (3_usize)).read()) == (1)));
+    assert!(((CxxVector::element((&mut values).bind_lvalue(), (4_usize)).read()) == (-1_i32)));
     {
         temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());

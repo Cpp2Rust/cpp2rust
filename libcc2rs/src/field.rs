@@ -24,10 +24,11 @@ use std::ops::DerefMut;
 use std::rc::{Rc, Weak};
 
 use crate::rc::{
-    AsPointer, Decay, ElemStorage, Elems, FieldShape, Ptr, PtrKind, SliceParent, SliceRoot,
+    AsPointer, DecayPointer, ElemStorage, Elems, FieldShape, Ptr, PtrKind, SliceParent, SliceRoot,
     StrongPtr, Value, null_deref, upgrade,
 };
 use crate::reinterpret::{ByteRepr, OriginalAlloc};
+use crate::type_traits::DecayT;
 
 // A struct whose fields can be pointed to. Implemented by #[derive(Record)],
 // from the C offsets of the fields given by their #[offset(...)] attributes.
@@ -529,17 +530,19 @@ where
     }
 }
 
-impl<S, T, G, M> Decay<T> for FieldRef<S, Vec<T>, G, M>
+impl<S, T, G, M> DecayPointer for FieldRef<S, Vec<T>, G, M>
 where
     S: Record,
     T: ByteRepr + 'static,
     G: Fn(&S) -> &Vec<T> + Copy + 'static,
     M: Fn(&mut S) -> &mut Vec<T> + Copy + 'static,
 {
+    type Pointer = Ptr<T>;
+
     // The elements are reached through the struct, rather than through a
     // pointer to the vector, which would be a parent of every access to them.
     #[inline]
-    fn decay(&self) -> Ptr<T> {
+    fn decay(&self) -> Self::Pointer {
         match &self.base.kind {
             PtrKind::Field(_, _, FieldShape::Single) => self.as_pointer().decay(),
             _ => self
@@ -562,15 +565,17 @@ where
     }
 }
 
-impl<S, T, G, M> Decay<T> for FieldRef<S, Box<[T]>, G, M>
+impl<S, T, G, M> DecayPointer for FieldRef<S, Box<[T]>, G, M>
 where
     S: Record,
     T: ByteRepr,
     G: Fn(&S) -> &Box<[T]> + Copy + 'static,
     M: Fn(&mut S) -> &mut Box<[T]> + Copy + 'static,
 {
+    type Pointer = DecayT<Box<[T]>>;
+
     #[inline]
-    fn decay(&self) -> Ptr<T> {
+    fn decay(&self) -> Self::Pointer {
         self.base
             .array_field_ptr(self.get, self.get_mut, self.offset)
     }
@@ -1271,7 +1276,7 @@ impl<T: 'static> Ptr<T> {
 #[cfg(test)]
 mod tests {
     use crate::{
-        AsPointer, ByteRepr, Decay, Place, Ptr, Record, TriviallyCopyable, Value,
+        AsPointer, ByteRepr, DecayPointer, Place, Ptr, Record, TriviallyCopyable, Value,
         ZeroInitialization,
     };
     use std::cell::RefCell;

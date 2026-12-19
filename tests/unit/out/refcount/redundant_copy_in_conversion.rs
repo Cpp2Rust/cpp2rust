@@ -11,10 +11,7 @@ pub fn sink_0(it: ParameterObject<BidirectionalIterator<(Value<i32>, Value<i32>)
     object!(
         cit,
         (BidirectionalIterator<(Value<i32>, Value<i32>)>),
-        |cit| CopyConstructible::copy_constructor(
-            (cit.clone()),
-            ((it).clone()).bind_lvalue_const()
-        )
+        |cit| Constructor::constructor((cit.clone()), (((it).clone()).bind_lvalue_const(),))
     );
     return if {
         temporary!(__tmp_0: Value<BidirectionalIterator<(Value<i32>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -22,20 +19,25 @@ pub fn sink_0(it: ParameterObject<BidirectionalIterator<(Value<i32>, Value<i32>)
             (cit.as_pointer()).bind_lvalue_const(),
             (temporary!(
                 __tmp_0,
-                CopyConstructible::copy_constructor(
+                Constructor::constructor(
                     (__tmp_0.as_pointer()),
-                    ((it).clone()).bind_lvalue_const()
+                    (((it).clone()).bind_lvalue_const(),)
                 )
             ))
             .bind_lvalue_const(),
         )
     } {
-        (*(*Indirection::indirection(((it).clone()).bind_lvalue_const())
+        (({
+            (*Indirection::indirection(((it).clone()).bind_lvalue_const())
+                .as_pointer()
+                .upgrade()
+                .deref())
+            .1
             .as_pointer()
-            .upgrade()
-            .deref())
-        .1
-        .borrow())
+            .bind_lvalue_const()
+        })
+        .as_pointer()
+        .read())
     } else {
         0
     };
@@ -51,9 +53,10 @@ fn main_0() -> i32 {
     });
     {
         temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match (temporary!(__tmp_2 = Rc::new(RefCell::new(0))),) {
+        (match (temporary!(__tmp_2 = Rc::new(RefCell::new(0))),) {
             (__tmp_1,) => ({ (*m.borrow_mut()).subscript_move((__tmp_1), || 0_i32) }),
-        }
+        })
+        .as_pointer()
         .write(1)
     };
     object!(
@@ -77,9 +80,9 @@ fn main_0() -> i32 {
     object!(
         const_it,
         (BidirectionalIterator<(Value<i32>, Value<i32>)>),
-        |const_it| CopyConstructible::copy_constructor(
+        |const_it| Constructor::constructor(
             (const_it.clone()),
-            (it0.as_pointer()).bind_lvalue_const()
+            ((it0.as_pointer()).bind_lvalue_const(),)
         )
     );
     let mut r: i32 = if {
@@ -88,9 +91,9 @@ fn main_0() -> i32 {
             (const_it.as_pointer()).bind_lvalue_const(),
             (temporary!(
                 __tmp_5,
-                CopyConstructible::copy_constructor(
+                Constructor::constructor(
                     (__tmp_5.as_pointer()),
-                    (end.as_pointer()).bind_lvalue_const()
+                    ((end.as_pointer()).bind_lvalue_const(),)
                 )
             ))
             .bind_lvalue_const(),
@@ -148,15 +151,13 @@ fn main_0() -> i32 {
         }
     });
     object!(const_middle, (RandomAccessIterator<u32>), |const_middle| {
-        CopyConstructible::copy_constructor(
+        Constructor::constructor(
             (const_middle.clone()),
-            (middle.as_pointer()).bind_lvalue_const(),
+            ((middle.as_pointer()).bind_lvalue_const(),),
         )
     });
     assert!(
-        ((Indirection::indirection((const_middle.as_pointer()).bind_lvalue_const())
-            .as_pointer()
-            .read())
+        ((Indirection::indirection((const_middle.as_pointer()).bind_lvalue_const()).read())
             == 8_u32)
     );
     assert!(

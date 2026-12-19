@@ -68,12 +68,7 @@ fn main_0() -> i32 {
         .as_pointer()
         .write(9);
     assert!(({ (*s.borrow()).v } == 9));
-    assert!(
-        ((({ S::value_ref_4(LvalueRef::bind(s.as_pointer()),) })
-            .as_pointer()
-            .read())
-            == 9)
-    );
+    assert!(((({ S::value_ref_4(LvalueRef::bind(s.as_pointer()),) }).read()) == 9));
     let cs: Ptr<S> = s.as_pointer();
     assert!(
         ((({ S::f_2(LvalueRef::bind((cs).clone()),) }) as i32) == (Overload_kConstOverload as i32))

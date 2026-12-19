@@ -97,11 +97,31 @@ fn main_0() -> i32 {
     let _dtor_n4 = std::mem::DropGuard::new(n4.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    let mut ptr1: Ptr<node_t> = ({ (*tree.borrow()).as_pointer() });
-    ptr1 = ({ insert_1((ptr1).clone(), ({ (*n1.borrow()).as_pointer() })) });
-    ptr1 = ({ insert_1((ptr1).clone(), ({ (*n2.borrow()).as_pointer() })) });
-    ptr1 = ({ insert_1((ptr1).clone(), ({ (*n3.borrow()).as_pointer() })) });
-    ptr1 = ({ insert_1((ptr1).clone(), ({ (*n4.borrow()).as_pointer() })) });
+    let mut ptr1: Ptr<node_t> = (({ (*tree.borrow()).as_pointer().bind_lvalue() }).as_pointer());
+    ptr1 = ({
+        insert_1(
+            (ptr1).clone(),
+            (({ (*n1.borrow()).as_pointer().bind_lvalue() }).as_pointer()),
+        )
+    });
+    ptr1 = ({
+        insert_1(
+            (ptr1).clone(),
+            (({ (*n2.borrow()).as_pointer().bind_lvalue() }).as_pointer()),
+        )
+    });
+    ptr1 = ({
+        insert_1(
+            (ptr1).clone(),
+            (({ (*n3.borrow()).as_pointer().bind_lvalue() }).as_pointer()),
+        )
+    });
+    ptr1 = ({
+        insert_1(
+            (ptr1).clone(),
+            (({ (*n4.borrow()).as_pointer().bind_lvalue() }).as_pointer()),
+        )
+    });
     assert!(
         ((((((({ find_0((ptr1).clone(), 0,) }).with(|__s| __s.value) == 0)
             && (({ find_0((ptr1).clone(), 1,) }).with(|__s| __s.value) == 1))

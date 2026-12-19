@@ -43,7 +43,7 @@ unsafe fn f1<T1: CppRandomAccessIterator<T2>, T2: LessThanComparable>(
 
 unsafe fn f2<
     T1: CppInputIterator<T3>,
-    T2: CppIterator<T4>,
+    T2: CppIterator<T4> + Indirection<IndirectionResult = LvalueRef<T4>>,
     T3: ZeroInitialization,
     T4: AssignableFrom<IndirectionResult<T1>>,
 >(
@@ -67,7 +67,11 @@ unsafe fn f2<
     MoveConstructible::move_constructor(ret, __out.bind_rvalue());
 }
 
-unsafe fn f3<T1: CppInputIterator<T3>, T2: ByteRepr, T3: Cpp17EqualityComparable<T2>>(
+unsafe fn f3<
+    T1: CppInputIterator<T3> + Indirection<IndirectionResult = LvalueRef<T3>>,
+    T2: ByteRepr,
+    T3: Cpp17EqualityComparable<T2>,
+>(
     ret: *mut T1,
     a0: ParameterObject<T1>,
     a1: ParameterObject<T1>,
@@ -127,7 +131,7 @@ unsafe fn f6<T1: CppRandomAccessIterator<T3>, T2, T3>(
     }
 }
 
-unsafe fn f8<T1: CppInputIterator<T2>, T2: LessThanComparable>(
+unsafe fn f8<T1: CppForwardIterator<T2>, T2: LessThanComparable>(
     ret: *mut T1,
     a0: ParameterObject<T1>,
     a1: ParameterObject<T1>,
@@ -158,7 +162,7 @@ unsafe fn f9<T1: Swappable>(a0: LvalueRef<T1>, a1: LvalueRef<T1>) {
     Swappable::swap(a0, a1)
 }
 
-unsafe fn f10<T1: CppInputIterator<T2>, T2: Cpp17EqualityComparable<T2> + Clone>(
+unsafe fn f10<T1: CppForwardIterator<T2>, T2: Cpp17EqualityComparable<T2> + Clone>(
     ret: *mut T1,
     a0: ParameterObject<T1>,
     a1: ParameterObject<T1>,
@@ -191,7 +195,7 @@ unsafe fn f10<T1: CppInputIterator<T2>, T2: Cpp17EqualityComparable<T2> + Clone>
 }
 
 unsafe fn f12<
-    T1: CppInputIterator<T3>,
+    T1: CppForwardIterator<T3>,
     T2: ZeroInitialization,
     T3: AssignableFrom<LvalueRef<Const<T2>>>,
 >(
@@ -210,7 +214,9 @@ unsafe fn f12<
     }
 }
 
-unsafe fn f13<T1: CppInputIterator<libc::c_char>>(
+unsafe fn f13<
+    T1: CppInputIterator<libc::c_char> + Indirection<IndirectionResult = LvalueRef<libc::c_char>>,
+>(
     a0: ParameterObject<T1>,
     a1: ParameterObject<T1>,
     a2: *mut ::std::fs::File,
@@ -243,23 +249,23 @@ where
     })
 }
 
-unsafe fn f16<T1: LessThanComparable>(a0: *const T1, a1: *const T1) -> *const T1 {
+unsafe fn f16<T1: LessThanComparable>(a0: *const T1, a1: *const T1) -> LvalueRef<Const<T1>> {
     let __a: *const _ = a0;
     let __b: *const _ = a1;
     if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
-        __b
+        __b.bind_lvalue_const()
     } else {
-        __a
+        __a.bind_lvalue_const()
     }
 }
 
-unsafe fn f17<T1: LessThanComparable>(a0: *const T1, a1: *const T1) -> *const T1 {
+unsafe fn f17<T1: LessThanComparable>(a0: *const T1, a1: *const T1) -> LvalueRef<Const<T1>> {
     let __a: *const _ = a0;
     let __b: *const _ = a1;
     if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
-        __b
+        __b.bind_lvalue_const()
     } else {
-        __a
+        __a.bind_lvalue_const()
     }
 }
 

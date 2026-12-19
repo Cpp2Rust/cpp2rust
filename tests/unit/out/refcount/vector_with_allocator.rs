@@ -71,13 +71,18 @@ pub fn fn_1(
         ((Rc::new(RefCell::new(3))).as_pointer()).bind_rvalue(),
     );
     x = (CxxVector::element(((v).clone()).bind_lvalue(), (2_usize)).read());
-    CxxVector::element((v2.as_pointer()).bind_lvalue(), (0_usize)).write(1);
-    CxxVector::element(
+    (CxxVector::element((v2.as_pointer()).bind_lvalue(), (0_usize)))
+        .as_pointer()
+        .write(1);
+    (CxxVector::element(
         (if true { (v3).clone() } else { (v).clone() }).bind_lvalue(),
         (0_usize),
-    )
+    ))
+    .as_pointer()
     .write(7);
-    CxxVector::element(((v4).clone()).bind_lvalue(), (1_usize)).write(13);
+    (CxxVector::element(((v4).clone()).bind_lvalue(), (1_usize)))
+        .as_pointer()
+        .write(13);
     assert!((x == 6));
     assert!(((CxxVector::front(((v).clone()).bind_lvalue()).read()) == 4));
     assert!(((CxxVector::element(((v).clone()).bind_lvalue(), (1_usize)).read()) == 5));
@@ -111,8 +116,12 @@ fn main_0() -> i32 {
     CxxVector::resize((v1.as_pointer()).bind_lvalue(), (100_usize));
     assert!((CxxVector::size((v1.as_pointer()).bind_lvalue_const()) == 100_usize));
     assert!(((CxxVector::element((v1.as_pointer()).bind_lvalue(), (99_usize)).read()) == 0));
-    CxxVector::element((v1.as_pointer()).bind_lvalue(), (0_usize)).write(40);
-    CxxVector::element((v1.as_pointer()).bind_lvalue(), (99_usize)).write(50);
+    (CxxVector::element((v1.as_pointer()).bind_lvalue(), (0_usize)))
+        .as_pointer()
+        .write(40);
+    (CxxVector::element((v1.as_pointer()).bind_lvalue(), (99_usize)))
+        .as_pointer()
+        .write(50);
     assert!(((CxxVector::element((v1.as_pointer()).bind_lvalue(), (0_usize)).read()) == 40));
     assert!(((CxxVector::element((v1.as_pointer()).bind_lvalue(), (99_usize)).read()) == 50));
     object!(v2, (CxxVector<i32, TestAllocator_int_>), |v2| {
@@ -142,14 +151,14 @@ fn main_0() -> i32 {
                 (v2.as_pointer()).bind_lvalue(),
                 (temporary!(
                     __tmp_0,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (__tmp_0.as_pointer()),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_1,
                             (__tmp_1.as_pointer())
                                 .write(CxxVector::begin((v2.as_pointer()).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -169,14 +178,14 @@ fn main_0() -> i32 {
                 (v2.as_pointer()).bind_lvalue(),
                 (temporary!(
                     __tmp_2,
-                    CopyConstructible::copy_constructor(
+                    Constructor::constructor(
                         (__tmp_2.as_pointer()),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_3,
                             (__tmp_3.as_pointer())
                                 .write(CxxVector::begin((v2.as_pointer()).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -277,7 +286,7 @@ fn main_0() -> i32 {
     assert!(((CxxVector::back((v2.as_pointer()).bind_lvalue()).read()) == 3));
     assert!(((CxxVector::back((v3.as_pointer()).bind_lvalue()).read()) == 1));
     assert!(((CxxVector::back((v6.as_pointer()).bind_lvalue()).read()) == 2_f64));
-    let ref0: Ptr<f64> = CxxVector::back((v6.as_pointer()).bind_lvalue());
+    let ref0: Ptr<f64> = (CxxVector::back((v6.as_pointer()).bind_lvalue())).as_pointer();
     ref0.write(5_f64);
     assert!(((CxxVector::back((v6.as_pointer()).bind_lvalue()).read()) == 5_f64));
     let mut x0: f64 = (CxxVector::back((v6.as_pointer()).bind_lvalue()).read());
@@ -294,10 +303,11 @@ fn main_0() -> i32 {
         .read())
             == 5_f64)
     );
-    let ref1: Ptr<f64> = CxxVector::at(
+    let ref1: Ptr<f64> = (CxxVector::at(
         (v6.as_pointer()).bind_lvalue(),
         ((s2).wrapping_sub(1_usize)),
-    );
+    ))
+    .as_pointer();
     {
         ref1.with_mut(|__v| *__v = *__v + 1.5_f64)
     };

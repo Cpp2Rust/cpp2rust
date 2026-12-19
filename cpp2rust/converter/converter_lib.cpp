@@ -1492,14 +1492,15 @@ const RecordTrait *GetMethodTrait(const clang::FunctionDecl *decl) {
              : nullptr;
 }
 
+bool IsReferredObjectType(clang::QualType type) {
+  auto *record = type->getAsCXXRecordDecl();
+  return !type->isFunctionType() && !type->isArrayType() &&
+         !IsVaListType(type) && !(record && IsAbstractUserClass(record));
+}
+
 bool IsReferenceToObject(clang::QualType type) {
-  if (!type->isReferenceType()) {
-    return false;
-  }
-  auto pointee = type->getPointeeType();
-  auto *record = pointee->getAsCXXRecordDecl();
-  return !pointee->isFunctionType() && !pointee->isArrayType() &&
-         !IsVaListType(pointee) && !(record && IsAbstractUserClass(record));
+  return type->isReferenceType() &&
+         IsReferredObjectType(type->getPointeeType());
 }
 
 bool ImplementsConstructor(clang::QualType type) {
@@ -3689,17 +3690,12 @@ std::optional<clang::QualType> GetOperandImplicitConversionTarget(
 
 bool IsTransparentStdCall(clang::ASTContext &ctx, const clang::CallExpr *expr) {
   auto *rule = RuleRegistry::GetExprRule(ctx, expr);
-  if (!rule || rule->body.size() != 1 ||
-      !RuleRegistry::ReturnsReference(expr) ||
+  if (!rule || rule->body.size() != 1 || !expr->isGLValue() ||
       clang::isa<clang::CXXMemberCallExpr>(expr) || expr->getNumArgs() == 0) {
     return false;
   }
-  // The rule returns its argument, or a reference to it.
-  auto *operand = rule->refExprOperand();
-  auto &body = operand ? *operand : rule->body;
-  auto *ph = body.size() == 1
-                 ? std::get_if<TranslationRule::PlaceholderFragment>(&body[0])
-                 : nullptr;
+  // The rule returns its argument.
+  auto *ph = std::get_if<TranslationRule::PlaceholderFragment>(&rule->body[0]);
   return ph && ph->n == 0 &&
          ctx.hasSameUnqualifiedType(expr->getArg(0)->getType(),
                                     expr->getType());

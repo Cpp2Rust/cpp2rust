@@ -84,36 +84,36 @@ fn main_0() -> i32 {
         (x1.as_pointer()).clone().bind_lvalue_const(),
         (x2.as_pointer()).clone().bind_lvalue_const(),
     ) {
-        (x2.as_pointer())
+        (x2.as_pointer()).bind_lvalue_const()
     } else {
-        (x1.as_pointer())
+        (x1.as_pointer()).bind_lvalue_const()
     }
     .read());
     let mut r2: i32 = (if LessThanComparable::is_less(
         (x4.as_pointer()).clone().bind_lvalue_const(),
         (x3.as_pointer()).clone().bind_lvalue_const(),
     ) {
-        (x4.as_pointer())
+        (x4.as_pointer()).bind_lvalue_const()
     } else {
-        (x3.as_pointer())
+        (x3.as_pointer()).bind_lvalue_const()
     }
     .read());
     let mut r3: i32 = (if LessThanComparable::is_less(
         ((p1).clone()).clone().bind_lvalue_const(),
         (x2.as_pointer()).clone().bind_lvalue_const(),
     ) {
-        (x2.as_pointer())
+        (x2.as_pointer()).bind_lvalue_const()
     } else {
-        ((p1).clone())
+        ((p1).clone()).bind_lvalue_const()
     }
     .read());
     let mut r4: i32 = (if LessThanComparable::is_less(
         (x3.as_pointer()).clone().bind_lvalue_const(),
         ((p2).clone()).clone().bind_lvalue_const(),
     ) {
-        (x3.as_pointer())
+        (x3.as_pointer()).bind_lvalue_const()
     } else {
-        ((p2).clone())
+        ((p2).clone()).bind_lvalue_const()
     }
     .read());
     let mut r5: i32 = {
@@ -128,9 +128,9 @@ fn main_0() -> i32 {
                     ((__tmp_0).clone()).clone().bind_lvalue_const(),
                     ((__tmp_2).clone()).clone().bind_lvalue_const(),
                 ) {
-                    ((__tmp_2).clone())
+                    ((__tmp_2).clone()).bind_lvalue_const()
                 } else {
-                    ((__tmp_0).clone())
+                    ((__tmp_0).clone()).bind_lvalue_const()
                 }
             }
         }
@@ -186,9 +186,9 @@ fn main_0() -> i32 {
                     ((__tmp_6).clone()).clone().bind_lvalue_const(),
                     ((__tmp_7).clone()).clone().bind_lvalue_const(),
                 ) {
-                    ((__tmp_7).clone())
+                    ((__tmp_7).clone()).bind_lvalue_const()
                 } else {
-                    ((__tmp_6).clone())
+                    ((__tmp_6).clone()).bind_lvalue_const()
                 }
             }
         }
@@ -203,9 +203,9 @@ fn main_0() -> i32 {
                     ((__tmp_9).clone()).clone().bind_lvalue_const(),
                     ((__tmp_8).clone()).clone().bind_lvalue_const(),
                 ) {
-                    ((__tmp_9).clone())
+                    ((__tmp_9).clone()).bind_lvalue_const()
                 } else {
-                    ((__tmp_8).clone())
+                    ((__tmp_8).clone()).bind_lvalue_const()
                 }
             }
         }
@@ -220,7 +220,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_15: Value<Bag > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_17: Value<Bag > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            ((match (
+            (((match (
                 temporary!(__tmp_11, ({ make_5(__tmp_11.as_pointer(), 1,) })),
                 temporary!(__tmp_13, ({ make_5(__tmp_13.as_pointer(), 2,) })),
             ) {
@@ -229,15 +229,16 @@ fn main_0() -> i32 {
                         ((__tmp_10).clone()).clone().bind_lvalue_const(),
                         ((__tmp_12).clone()).clone().bind_lvalue_const(),
                     ) {
-                        ((__tmp_12).clone())
+                        ((__tmp_12).clone()).bind_lvalue_const()
                     } else {
-                        ((__tmp_10).clone())
+                        ((__tmp_10).clone()).bind_lvalue_const()
                     }
                 }
-            }
+            })
+            .as_pointer()
             .with(|__s| __s.n)
                 == 2)
-                && (match (
+                && ((match (
                     temporary!(__tmp_15, ({ make_5(__tmp_15.as_pointer(), 1,) })),
                     temporary!(__tmp_17, ({ make_5(__tmp_17.as_pointer(), 2,) })),
                 ) {
@@ -246,12 +247,13 @@ fn main_0() -> i32 {
                             ((__tmp_16).clone()).clone().bind_lvalue_const(),
                             ((__tmp_14).clone()).clone().bind_lvalue_const(),
                         ) {
-                            ((__tmp_16).clone())
+                            ((__tmp_16).clone()).bind_lvalue_const()
                         } else {
-                            ((__tmp_14).clone())
+                            ((__tmp_14).clone()).bind_lvalue_const()
                         }
                     }
-                }
+                })
+                .as_pointer()
                 .with(|__s| __s.n)
                     == 1))
         )
@@ -267,7 +269,7 @@ fn main_0() -> i32 {
                     temporary!(__tmp_20: Value<u64 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     largest = (({
                         temporary!(__tmp_20 = Rc::new(RefCell::new((largest as u64))));
-                        (match (temporary!(
+                        ((match (temporary!(
                             __tmp_19 = Rc::new(RefCell::new((({ size_of_2(i,) }) as u64)))
                         ),)
                         {
@@ -276,12 +278,13 @@ fn main_0() -> i32 {
                                     (__tmp_20.as_pointer()).clone().bind_lvalue_const(),
                                     ((__tmp_18).clone()).clone().bind_lvalue_const(),
                                 ) {
-                                    ((__tmp_18).clone())
+                                    ((__tmp_18).clone()).bind_lvalue_const()
                                 } else {
-                                    (__tmp_20.as_pointer())
+                                    (__tmp_20.as_pointer()).bind_lvalue_const()
                                 }
                             }
-                        }
+                        })
+                        .as_pointer()
                         .read())
                     }) as usize)
                 };

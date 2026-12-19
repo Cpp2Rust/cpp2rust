@@ -497,6 +497,8 @@ unsigned GetCtorIndex(clang::CXXConstructorDecl *ctor);
 
 unsigned GetDeclaredCtorIndex(const clang::CXXConstructorDecl *ctor);
 
+bool IsReferredObjectType(clang::QualType type);
+
 bool IsReferenceToObject(clang::QualType type);
 
 // Whether the constructors of type implement Constructor, as do those with

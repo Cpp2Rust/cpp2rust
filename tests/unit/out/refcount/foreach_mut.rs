@@ -39,9 +39,7 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut x: i32 =
-                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const())
-                    .as_pointer()
-                    .read());
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).read());
             sum += (*x.prefix_inc());
         }
     }
@@ -57,9 +55,7 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut x: i32 =
-                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const())
-                    .as_pointer()
-                    .read());
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).read());
             sum += x;
         }
     }
@@ -75,7 +71,8 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let x: Ptr<i32> =
-                Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).as_pointer();
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer();
             {
                 x.with_mut(|__v| *__v = *__v + 10)
             };
@@ -93,7 +90,8 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let x: Ptr<i32> =
-                Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).as_pointer();
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer();
             sum += (x.read());
         }
     }
@@ -103,7 +101,7 @@ fn main_0() -> i32 {
     CxxVector::push_back_rvalue(
         (v2.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(
-            (CxxVector::element((v1.as_pointer()).bind_lvalue(), (0_usize))),
+            ((CxxVector::element((v1.as_pointer()).bind_lvalue(), (0_usize))).as_pointer()),
         )))
         .as_pointer())
         .bind_rvalue(),
@@ -111,7 +109,7 @@ fn main_0() -> i32 {
     CxxVector::push_back_rvalue(
         (v2.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(
-            (CxxVector::element((v1.as_pointer()).bind_lvalue(), (1_usize))),
+            ((CxxVector::element((v1.as_pointer()).bind_lvalue(), (1_usize))).as_pointer()),
         )))
         .as_pointer())
         .bind_rvalue(),
@@ -119,7 +117,7 @@ fn main_0() -> i32 {
     CxxVector::push_back_rvalue(
         (v2.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(
-            (CxxVector::element((v1.as_pointer()).bind_lvalue(), (2_usize))),
+            ((CxxVector::element((v1.as_pointer()).bind_lvalue(), (2_usize))).as_pointer()),
         )))
         .as_pointer())
         .bind_rvalue(),
@@ -136,9 +134,7 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut p: Ptr<i32> =
-                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const())
-                    .as_pointer()
-                    .read());
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).read());
             {
                 p.with_mut(|__v| *__v = *__v + 5)
             };
@@ -156,9 +152,7 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut p: Ptr<i32> =
-                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const())
-                    .as_pointer()
-                    .read());
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).read());
             sum += (p.read());
         }
     }
@@ -174,9 +168,7 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut p: Ptr<i32> =
-                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const())
-                    .as_pointer()
-                    .read());
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).read());
             {
                 p.with_mut(|__v| *__v = *__v + 5)
             };
@@ -194,9 +186,7 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut p: Ptr<i32> =
-                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const())
-                    .as_pointer()
-                    .read());
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).read());
             sum += (p.read());
         }
     }

@@ -57,9 +57,10 @@ unsafe fn main_0() -> i32 {
                 .map_or(::std::ptr::null_mut(), |v| v as *mut i32))
             .is_null()
             {
-                (*(u)
-                    .as_deref()
-                    .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+                ((u).as_deref()
+                    .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
+                    .bind_lvalue()
+                    .read())
             } else {
                 0
             };

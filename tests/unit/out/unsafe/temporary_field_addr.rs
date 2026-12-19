@@ -78,7 +78,7 @@ pub unsafe fn sum_1(values: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
             (&mut __end1).bind_lvalue_const(),
         ) {
             let mut value: i32 =
-                (*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+                (Indirection::indirection((&mut __begin1).bind_lvalue_const()).read());
             total += value;
         }
     }
@@ -115,7 +115,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut element: i32 = {
         temporary!(__tmp_2: Outer = ZeroInitialization::zero_init());
-        (*CxxVector::at(
+        (CxxVector::at(
             (&mut (*temporary!(
                 __tmp_2,
                 make_0(&raw mut __tmp_2, LvalueRef::bind(&mut calls),)
@@ -123,7 +123,8 @@ unsafe fn main_0() -> i32 {
             .values)
                 .bind_lvalue(),
             (((calls) - (2)) as usize),
-        ))
+        )
+        .read())
     };
     let mut length: usize = {
         temporary!(__tmp_3: Outer = ZeroInitialization::zero_init());

@@ -59,14 +59,16 @@ unsafe fn main_0() -> i32 {
                         ParameterObject::bind(&raw mut __pos),
                         (temporary!(
                             __tmp_2 = CxxVector::data(
-                                (&mut *CxxVector::element((alias).bind_lvalue(), (0_usize)))
+                                ((CxxVector::element((alias).bind_lvalue(), (0_usize))).as_ptr()
+                                    as *mut CxxVector<i32>)
                                     .bind_lvalue()
                             )
                         ))
                         .bind_parameter_object(),
                         (temporary!(
                             __tmp_3 = CxxVector::data(
-                                (&mut *CxxVector::element((alias).bind_lvalue(), (0_usize)))
+                                ((CxxVector::element((alias).bind_lvalue(), (0_usize))).as_ptr()
+                                    as *mut CxxVector<i32>)
                                     .bind_lvalue()
                             )
                             .offset((3) as isize)
@@ -92,10 +94,13 @@ unsafe fn main_0() -> i32 {
         c"calls=%d size=%zu last=%d\n".as_ptr() as *const libc::c_char,
         (calls),
         (CxxVector::size((&mut rows).bind_lvalue_const())),
-        (*CxxVector::element(
-            (&mut *CxxVector::element((&mut rows).bind_lvalue(), (1_usize))).bind_lvalue(),
+        (CxxVector::element(
+            ((CxxVector::element((&mut rows).bind_lvalue(), (1_usize))).as_ptr()
+                as *mut CxxVector<i32>)
+                .bind_lvalue(),
             (2_usize),
-        )),
+        )
+        .read()),
     );
     0
 }

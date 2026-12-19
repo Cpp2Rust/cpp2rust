@@ -125,13 +125,13 @@ unsafe fn main_0() -> i32 {
             (&raw const (*(&mut p).bind_lvalue_const().as_const_ptr()).1).bind_lvalue_const(),
         );
     });
-    let x: *mut Elem = &mut *(__decomp_7).get_mut::<0>();
-    let y: *mut Elem = &mut *(__decomp_7).get_mut::<1>();
+    let x: *mut Elem = (((__decomp_7).get_mut::<0>().bind_rvalue()).as_ptr() as *mut Elem);
+    let y: *mut Elem = (((__decomp_7).get_mut::<1>().bind_rvalue()).as_ptr() as *mut Elem);
     assert!(
         ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((before_copies) + (2)))
     );
-    assert!((((*x).v) == (((p).0.v) + (100))));
-    assert!((((*y).v) == (((p).1.v) + (100))));
+    assert!((( ( ( * x ) . v ) == ( ( ( ( * (((&raw const (*((& mut p  as *const (Elem, Elem)))).0).bind_lvalue_const()).as_ptr() as *mut Elem ) ) . v ) + ( 100 ) ) ) ) ));
+    assert!((( ( ( * y ) . v ) == ( ( ( ( * (((&raw const (*((& mut p  as *const (Elem, Elem)))).1).bind_lvalue_const()).as_ptr() as *mut Elem ) ) . v ) + ( 100 ) ) ) ) ));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

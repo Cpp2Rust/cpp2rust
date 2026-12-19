@@ -3,22 +3,22 @@
 
 use libcc2rs::*;
 
-fn f2<T1>(a0: &mut T1) -> &mut T1 {
+fn f2<T1: ByteRepr>(a0: RvalueRef<T1>) -> RvalueRef<T1> {
     a0
 }
 
-fn f3<T1>(a0: &mut T1) -> &mut T1 {
+fn f3<T1: ByteRepr>(a0: LvalueRef<T1>) -> LvalueRef<T1> {
     a0
 }
 
-fn f5<T1>(a0: &mut T1) -> &mut T1 {
+fn f5<T1: ByteRepr>(a0: RvalueRef<T1>) -> RvalueRef<T1> {
     a0
 }
 
-fn f6<T1>(a0: &T1) -> &T1 {
+fn f6<T1: ByteRepr>(a0: LvalueRef<Const<T1>>) -> LvalueRef<Const<T1>> {
     a0
 }
 
-fn f7<T1, T2>(a0: &mut T2) -> &mut T2 {
+fn f7<T1, T2: ByteRepr>(a0: RvalueRef<T2>) -> RvalueRef<T2> {
     a0
 }

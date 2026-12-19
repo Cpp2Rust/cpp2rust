@@ -12,9 +12,17 @@ pub fn change_0(n: LvalueRef<Option<Value<i32>>>) {
     let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    n.with_mut(|__b0| {
-        (*__b0) = (*m.borrow_mut()).take();
-    });
+    match ((n).clone(),) {
+        (__tmp_0,) => {
+            ({
+                {
+                    let __value = (*m.borrow_mut()).take();
+                    (__tmp_0).write(__value);
+                    ((__tmp_0).clone()).bind_lvalue()
+                }
+            })
+        }
+    };
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -26,7 +34,7 @@ fn main_0() -> i32 {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     ({ change_0(LvalueRef::bind(n.as_pointer())) });
-    assert!(((({ (*n.borrow()).as_pointer() }).read()) == 20));
+    assert!(((({ (*n.borrow()).as_pointer().bind_lvalue() }).read()) == 20));
     let empty: Value<Option<Value<i32>>> = Rc::new(RefCell::new(None));
     let _dtor_empty = std::mem::DropGuard::new(empty.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))

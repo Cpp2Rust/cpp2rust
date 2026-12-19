@@ -9,9 +9,11 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn fn_0(__return: *mut Option<Box<i32>>, u: ParameterObject<Option<Box<i32>>>) {
     let u = (u.as_ptr() as *mut Option<Box<i32>>);
-    (*(*u)
+    (*(((*u)
         .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = 10;
+        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
+        .bind_lvalue())
+    .as_ptr() as *mut i32)) = 10;
     __return.write((*u).take());
     return;
 }
@@ -26,22 +28,26 @@ unsafe fn main_0() -> i32 {
     let _dtor_f = std::mem::DropGuard::new(&raw mut f, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    (*(f)
+    (*(((f)
         .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = 9;
+        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
+        .bind_lvalue())
+    .as_ptr() as *mut i32)) = 9;
     let mut f_ptr1: *mut i32 = (f)
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
     (*f_ptr1) = 10;
-    let mut f_ptr2: *mut i32 = (&mut (*(f)
+    let mut f_ptr2: *mut i32 = (&mut (*(((f)
         .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
-        as *mut i32);
+        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
+        .bind_lvalue())
+    .as_ptr() as *mut i32)) as *mut i32);
     (*f_ptr2) = 11;
     {
         temporary!(__tmp_0: Option<Box<i32>> = ZeroInitialization::zero_init());
         {
             (f) = (*(temporary!(__tmp_0 = Some(Box::new(9))))).take();
+            (&raw mut (f)).bind_lvalue()
         }
     };
     {
@@ -56,12 +62,15 @@ unsafe fn main_0() -> i32 {
                 })
             )))
             .take();
+            (&raw mut (f)).bind_lvalue()
         }
     };
     assert!(
-        ((*(f)
+        (((f)
             .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
+            .bind_lvalue()
+            .read())
             == (10))
     );
     return 0;

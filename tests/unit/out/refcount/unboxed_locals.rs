@@ -40,9 +40,7 @@ pub fn total_2(v: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut x: i32 =
-                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const())
-                    .as_pointer()
-                    .read());
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).read());
             s += x;
         }
     }
@@ -167,8 +165,11 @@ fn main_0() -> i32 {
         (four.as_pointer()).bind_lvalue_const(),
     );
     let __rhs = ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (3_usize)).read()) + 1);
-    CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)).write(__rhs);
-    CxxVector::element((vec_.as_pointer()).bind_lvalue(), (1_usize))
+    (CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)))
+        .as_pointer()
+        .write(__rhs);
+    (CxxVector::element((vec_.as_pointer()).bind_lvalue(), (1_usize)))
+        .as_pointer()
         .with_mut(|__v| __v.postfix_inc());
     assert!(
         (((CxxVector::size((vec_.as_pointer()).bind_lvalue_const()) == 4_usize)
@@ -184,9 +185,9 @@ fn main_0() -> i32 {
                     ((__tmp_0).clone()).clone().bind_lvalue_const(),
                     (high.as_pointer()).clone().bind_lvalue_const(),
                 ) {
-                    ((__tmp_0).clone())
+                    ((__tmp_0).clone()).bind_lvalue_const()
                 } else {
-                    (high.as_pointer())
+                    (high.as_pointer()).bind_lvalue_const()
                 }
             }
         }
@@ -212,7 +213,7 @@ fn main_0() -> i32 {
     });
     ({
         set_0(
-            (CxxVector::element((elem_ptr.as_pointer()).bind_lvalue(), (1_usize))),
+            ((CxxVector::element((elem_ptr.as_pointer()).bind_lvalue(), (1_usize))).as_pointer()),
             7,
         )
     });

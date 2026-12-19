@@ -25,17 +25,22 @@ pub unsafe fn matalloc_0(
                 {
                     temporary!(__tmp_2: Option<Box<[i32]>> = ZeroInitialization::zero_init());
                     match (
-                        ((m).as_deref()
+                        ((((m)
+                            .as_deref()
                             .map_or(::std::ptr::null_mut(), |s| {
                                 s.as_ptr() as *mut Option<Box<[i32]>>
                             })
-                            .add((i as usize)) as *mut Option<Box<[i32]>>),
+                            .add((i as usize))
+                            .bind_lvalue())
+                        .as_ptr() as *mut Option<Box<[i32]>>)
+                            as *mut Option<Box<[i32]>>),
                         (temporary!(
                             __tmp_2 = Some((0..(p as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),)
                         ) as *mut Option<Box<[i32]>>),
                     ) {
                         (__tmp_0, __tmp_1) => {
                             (*__tmp_0) = (*__tmp_1).take();
+                            (&raw mut (*__tmp_0)).bind_lvalue()
                         }
                     }
                 };
@@ -43,15 +48,20 @@ pub unsafe fn matalloc_0(
                     let mut j: i32 = 0;
                     'loop_: while ((j) < (p)) {
                         'for_body: {
-                            (*(*(m)
+                            (*(((*(((m)
                                 .as_deref()
                                 .map_or(::std::ptr::null_mut(), |s| {
                                     s.as_ptr() as *mut Option<Box<[i32]>>
                                 })
-                                .add((i as usize)))
-                            .as_deref()
-                            .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                            .add((j as usize))) = e;
+                                .add((i as usize))
+                                .bind_lvalue())
+                            .as_ptr()
+                                as *mut Option<Box<[i32]>>))
+                                .as_deref()
+                                .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
+                                .add((j as usize))
+                                .bind_lvalue())
+                            .as_ptr() as *mut i32)) = e;
                         }
                         j.prefix_inc();
                     }
@@ -90,39 +100,56 @@ pub unsafe fn matmul_1(
                                 let mut k: i32 = 0;
                                 'loop_: while ((k) < (p1)) {
                                     'for_body: {
-                                        sum += ((*(*(*m1)
+                                        sum += (((*(((*m1)
                                             .as_deref()
                                             .map_or(::std::ptr::null_mut(), |s| {
                                                 s.as_ptr() as *mut Option<Box<[i32]>>
                                             })
-                                            .add((i as usize)))
-                                        .as_deref()
-                                        .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                                        .add((k as usize)))
-                                            * (*(*(*m2)
-                                                .as_deref()
-                                                .map_or(::std::ptr::null_mut(), |s| {
-                                                    s.as_ptr() as *mut Option<Box<[i32]>>
-                                                })
-                                                .add((k as usize)))
+                                            .add((i as usize))
+                                            .bind_lvalue())
+                                        .as_ptr()
+                                            as *mut Option<Box<[i32]>>))
                                             .as_deref()
                                             .map_or(::std::ptr::null_mut(), |s| {
                                                 s.as_ptr() as *mut i32
                                             })
-                                            .add((j as usize))));
+                                            .add((k as usize))
+                                            .bind_lvalue()
+                                            .read())
+                                            * ((*(((*m2)
+                                                .as_deref()
+                                                .map_or(::std::ptr::null_mut(), |s| {
+                                                    s.as_ptr() as *mut Option<Box<[i32]>>
+                                                })
+                                                .add((k as usize))
+                                                .bind_lvalue())
+                                            .as_ptr()
+                                                as *mut Option<Box<[i32]>>))
+                                                .as_deref()
+                                                .map_or(::std::ptr::null_mut(), |s| {
+                                                    s.as_ptr() as *mut i32
+                                                })
+                                                .add((j as usize))
+                                                .bind_lvalue()
+                                                .read()));
                                     }
                                     k.prefix_inc();
                                 }
                             }
-                            (*(*(m3)
+                            (*(((*(((m3)
                                 .as_deref()
                                 .map_or(::std::ptr::null_mut(), |s| {
                                     s.as_ptr() as *mut Option<Box<[i32]>>
                                 })
-                                .add((i as usize)))
-                            .as_deref()
-                            .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                            .add((j as usize))) = sum;
+                                .add((i as usize))
+                                .bind_lvalue())
+                            .as_ptr()
+                                as *mut Option<Box<[i32]>>))
+                                .as_deref()
+                                .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
+                                .add((j as usize))
+                                .bind_lvalue())
+                            .as_ptr() as *mut i32)) = sum;
                         }
                         j.prefix_inc();
                     }
@@ -171,14 +198,18 @@ unsafe fn main_0() -> i32 {
         })
     });
     assert!(
-        ((*(*(m3)
+        (((*(((m3)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr()
                 as *mut Option<Box<[i32]>>)
-            .add((0_usize)))
-        .as_deref()
-        .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-        .add((0_usize)))
+            .add((0_usize))
+            .bind_lvalue())
+        .as_ptr() as *mut Option<Box<[i32]>>))
+            .as_deref()
+            .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
+            .add((0_usize))
+            .bind_lvalue()
+            .read())
             == (20))
     );
     return 0;

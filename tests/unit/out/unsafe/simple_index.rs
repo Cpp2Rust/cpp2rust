@@ -21,10 +21,27 @@ unsafe fn main_0() -> i32 {
                 .bind_parameter_object(),
         )
     ));
-    assert!((*(CxxVector::element((&mut v).bind_lvalue(), (0_usize)))));
-    let mut r: *mut bool = CxxVector::element((&mut v).bind_lvalue(), (0_usize));
-    let mut copy: *mut bool = (r);
-    assert!((*(copy)));
+    {
+        temporary!(__tmp_0: VectorBoolReference = ZeroInitialization::zero_init());
+        assert!(
+            (VectorBoolReference::operator_bool(
+                (temporary!(
+                    __tmp_0,
+                    (&raw mut __tmp_0).write(VectorBoolReference::new(
+                        CxxVector::element((&mut v).bind_lvalue(), (0_usize)).as_ptr(),
+                    ))
+                ))
+                .bind_lvalue_const()
+            ))
+        )
+    };
+    object!(r, (VectorBoolReference), |r| (r).write(
+        VectorBoolReference::new(CxxVector::element((&mut v).bind_lvalue(), (0_usize)).as_ptr(),)
+    ));
+    object!(copy, (VectorBoolReference), |copy| {
+        CopyConstructible::copy_constructor((copy), (&mut r).bind_lvalue_const())
+    });
+    assert!((VectorBoolReference::operator_bool((&mut copy).bind_lvalue_const())));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

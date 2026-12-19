@@ -18,21 +18,37 @@ pub fn All_0(arr: LvalueRef<Option<Value<Box<[i32]>>>>, mut N: i32, mut element:
         let mut i: i32 = 0;
         'loop_: while (i < N) {
             'for_body: {
-                ({ (*all.borrow()).decay().offset((i as usize)) }).write(element);
+                ({ (*all.borrow()).decay().offset((i as usize)).bind_lvalue() })
+                    .as_pointer()
+                    .write(element);
             }
             i.prefix_inc();
         }
     }
-    arr.with_mut(|__b0| {
-        (*__b0) = (*all.borrow_mut()).take();
-    });
+    match ((arr).clone(),) {
+        (__tmp_0,) => {
+            ({
+                {
+                    let __value = (*all.borrow_mut()).take();
+                    (__tmp_0).write(__value);
+                    ((__tmp_0).clone()).bind_lvalue()
+                }
+            })
+        }
+    };
 }
 pub fn Consume_1(arr: ParameterObject<Option<Value<Box<[i32]>>>>, mut N: i32) -> i32 {
     let arr = arr.as_pointer();
     let mut sum: i32 = 0;
     let mut i: i32 = -1_i32;
     'loop_: while ((*i.prefix_inc()) < N) {
-        sum += (({ (*arr.upgrade().deref()).decay().offset((i as usize)) }).read());
+        sum += (({
+            (*arr.upgrade().deref())
+                .decay()
+                .offset((i as usize))
+                .bind_lvalue()
+        })
+        .read());
     }
     return sum;
 }
@@ -50,11 +66,11 @@ fn main_0() -> i32 {
     });
     ({ All_0(LvalueRef::bind(arr.as_pointer()), N, 1) });
     {
-        temporary!(__tmp_0: Value<Option<Value<Box<[i32]>>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_1: Value<Option<Value<Box<[i32]>>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
-                temporary!(__tmp_0 = Rc::new(RefCell::new((*arr.borrow_mut()).take())));
-                Consume_1(ParameterObject::bind(__tmp_0.as_pointer()), N)
+                temporary!(__tmp_1 = Rc::new(RefCell::new((*arr.borrow_mut()).take())));
+                Consume_1(ParameterObject::bind(__tmp_1.as_pointer()), N)
             }) == 10)
         )
     };

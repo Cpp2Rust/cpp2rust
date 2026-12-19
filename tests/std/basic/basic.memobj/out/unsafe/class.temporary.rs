@@ -219,20 +219,20 @@ pub unsafe fn test_14() {
     reset_3();
     let mut seen: i32 = {
         temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
-        (*(({
+        (({
             temporary!(__tmp_4 = 5);
             same_13(LvalueRef::bind(&mut __tmp_4))
         })
-        .as_ptr() as *const i32))
+        .read())
     };
     assert!(((seen) == (5)));
     {
         temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
-        seen = (*(({
+        seen = (({
             temporary!(__tmp_5 = (2.5_f64 as i32));
             same_13(LvalueRef::bind(&mut __tmp_5))
         })
-        .as_ptr() as *const i32))
+        .read())
     };
     assert!(((seen) == (2)));
     let mut alive: bool = {
@@ -1137,7 +1137,7 @@ pub unsafe fn test_50() {
     let mut alive: bool = {
         temporary!(__tmp_62: Tracked = ZeroInitialization::zero_init());
         temporary!(__tmp_64: Tracked = ZeroInitialization::zero_init());
-        (((*match (
+        (((*((match (
             (temporary!(__tmp_62, Tracked::constructor_1(&raw mut __tmp_62, 1)) as *const Tracked),
             (temporary!(__tmp_64, Tracked::constructor_1(&raw mut __tmp_64, 2)) as *const Tracked),
         ) {
@@ -1145,13 +1145,15 @@ pub unsafe fn test_50() {
                 let __a: *const _ = (__tmp_61);
                 let __b: *const _ = (__tmp_63);
                 if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
-                    __b
+                    __b.bind_lvalue_const()
                 } else {
-                    __a
+                    __a.bind_lvalue_const()
                 }
             }
         })
-        .id) == (2))
+        .as_ptr() as *const Tracked))
+            .id)
+            == (2))
             && ((count_4()) == (0))
     };
     assert!((alive));
@@ -1171,13 +1173,16 @@ pub unsafe fn test_50() {
         };
         assert!(
             (((count_4()) == (1))
-                && (((*CxxVector::element((&mut values).bind_lvalue(), (0_usize))).id) == (3)))
+                && (((*((CxxVector::element((&mut values).bind_lvalue(), (0_usize))).as_ptr()
+                    as *mut Tracked))
+                    .id)
+                    == (3)))
         );
         object!(numbers, (CxxVector<i32>), |numbers| {
             DefaultConstructible::default_constructor((numbers))
         });
         CxxVector::push_back_rvalue((&mut numbers).bind_lvalue(), (&mut (5)).bind_rvalue());
-        assert!(((*CxxVector::element((&mut numbers).bind_lvalue(), (0_usize))) == (5)));
+        assert!(((CxxVector::element((&mut numbers).bind_lvalue(), (0_usize)).read()) == (5)));
     }
     assert!(((count_4()) == (2)));
 }

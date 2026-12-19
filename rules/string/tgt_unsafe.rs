@@ -50,13 +50,13 @@ unsafe fn f4(
     a0: &mut Vec<libc::c_char>,
     a1: *mut libc::c_char,
     a2: usize,
-) -> &mut Vec<libc::c_char> {
+) -> LvalueRef<Vec<libc::c_char>> {
     a0.splice(a0.len().saturating_sub(1)..a0.len(), {
         let mut v = ::std::slice::from_raw_parts(a1, a2).to_vec();
         v.push(0);
         v
     });
-    a0
+    (&raw mut *a0).bind_lvalue()
 }
 fn f5(a0: Vec<libc::c_char>) -> *const libc::c_char {
     a0.as_ptr()
@@ -112,9 +112,9 @@ unsafe fn f14(
     a2: usize,
     a3: *const libc::c_char,
     a4: usize,
-) -> &mut Vec<libc::c_char> {
+) -> LvalueRef<Vec<libc::c_char>> {
     a0.splice(a1..a1 + a2, ::std::slice::from_raw_parts(a3, a4).to_vec());
-    a0
+    (&raw mut *a0).bind_lvalue()
 }
 unsafe fn f15(ret: *mut RandomAccessIterator<libc::c_char>, a0: &mut Vec<libc::c_char>) {
     ret.write(RandomAccessIterator::Vec(a0.as_mut_ptr().add(a0.len() - 1)))
@@ -147,12 +147,12 @@ unsafe fn f18(a0: Vec<libc::c_char>, a1: *const libc::c_char) -> bool {
 fn f19(a0: Vec<libc::c_char>) -> usize {
     (a0.len() - 1)
 }
-fn f21(a0: &mut Vec<libc::c_char>, a1: usize, a2: libc::c_char) -> &mut Vec<libc::c_char> {
+fn f21(a0: &mut Vec<libc::c_char>, a1: usize, a2: libc::c_char) -> LvalueRef<Vec<libc::c_char>> {
     a0.splice(
         a0.len() - 1..a0.len() - 1,
         ::std::vec::from_elem(a2, a1 as usize),
     );
-    a0
+    (&raw mut *a0).bind_lvalue()
 }
 
 fn f22(a0: Vec<libc::c_char>) -> bool {
@@ -172,11 +172,11 @@ fn f25(a0: &mut Vec<libc::c_char>) {
     a0.shrink_to_fit()
 }
 
-fn f26(a0: &mut Vec<libc::c_char>, a1: usize) -> &mut libc::c_char {
+fn f26(a0: &mut Vec<libc::c_char>, a1: usize) -> LvalueRef<libc::c_char> {
     if a1 >= a0.len() - 1 {
         panic!("out of bounds access")
     }
-    &mut a0[a1]
+    (&mut a0[a1]).bind_lvalue()
 }
 
 fn f27(a0: Vec<libc::c_char>) -> Vec<libc::c_char> {
@@ -187,17 +187,17 @@ unsafe fn f28(ret: *mut Vec<libc::c_char>, a0: &mut Vec<libc::c_char>) {
     ret.write(std::mem::replace(&mut *a0, vec![0]))
 }
 
-fn f29(a0: &mut Vec<libc::c_char>, a1: Vec<libc::c_char>) -> &mut Vec<libc::c_char> {
+fn f29(a0: &mut Vec<libc::c_char>, a1: Vec<libc::c_char>) -> LvalueRef<Vec<libc::c_char>> {
     *a0 = a1;
-    a0
+    (&raw mut *a0).bind_lvalue()
 }
 
-unsafe fn f30<'a>(
-    a0: &'a mut Vec<libc::c_char>,
+unsafe fn f30(
+    a0: &mut Vec<libc::c_char>,
     a1: &mut Vec<libc::c_char>,
-) -> &'a mut Vec<libc::c_char> {
+) -> LvalueRef<Vec<libc::c_char>> {
     *a0 = move_constructed(&mut *a1);
-    a0
+    (&raw mut *a0).bind_lvalue()
 }
 
 unsafe fn f31(a0: Vec<libc::c_char>, a1: *const libc::c_char) -> bool {

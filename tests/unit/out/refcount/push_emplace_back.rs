@@ -167,7 +167,7 @@ pub fn nested_emplace_move_5(mut bw: Ptr<Writer>) {
 pub fn self_ref_push_6(mut comps: Ptr<CxxVector<Chunk>>) {
     CxxVector::push_back(
         ((comps).clone()).bind_lvalue(),
-        (CxxVector::front(((comps).clone()).bind_lvalue())).bind_lvalue_const(),
+        ((CxxVector::front(((comps).clone()).bind_lvalue())).as_pointer()).bind_lvalue_const(),
     );
 }
 #[derive(TypeTraits)]
@@ -242,17 +242,20 @@ pub fn emplace_ctor_args_7(mut pairs: Ptr<CxxVector<Pair>>) {
 }
 pub fn emplace_deque_8(mut queue: Ptr<Vec<Pair>>) {
     {
-        let mut __tmp_6 = {
-            {
-                let __v: Value<Pair> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Pair::constructor_3(__v.as_pointer(), 6, 7);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
+        let __init: Pair = {
+            let __v: Value<Pair> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Pair::constructor_3(__v.as_pointer(), 6, 7);
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
         };
-        queue.with_mut(|__v: &mut Vec<Pair>| __v.push(__tmp_6));
+        (queue).with_mut(|__v| __v.push(__init));
+        let __n = (queue).with(|__v| __v.len()) - 1;
+        (queue).decay().offset(__n).bind_lvalue()
     };
     {
-        queue.with_mut(|__v: &mut Vec<Pair>| __v.push(<Pair>::default()));
+        let __init: Pair = <Pair>::default();
+        (queue).with_mut(|__v| __v.push(__init));
+        let __n = (queue).with(|__v| __v.len()) - 1;
+        (queue).decay().offset(__n).bind_lvalue()
     };
 }
 pub fn emplace_scalar_9(mut values: Ptr<CxxVector<i64>>, x: i32) {
@@ -277,7 +280,7 @@ pub fn emplace_scalar_9(mut values: Ptr<CxxVector<i64>>, x: i32) {
     });
 }
 pub fn emplace_ref_through_ptr_10(mut pairs: Ptr<CxxVector<Pair>>) {
-    let p: Ptr<Pair> = {
+    let p: Ptr<Pair> = ({
         let __init: Value<Pair> = Rc::new(RefCell::new({
             let __v: Value<Pair> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Pair::constructor_3(__v.as_pointer(), 1, 2);
@@ -288,11 +291,12 @@ pub fn emplace_ref_through_ptr_10(mut pairs: Ptr<CxxVector<Pair>>) {
             ((pairs).clone()).bind_lvalue(),
             (RvalueRef::<Pair>::bind(__init.as_pointer()),),
         )
-    };
+    })
+    .as_pointer();
     field!(p, second).write(3);
     {
         field!(
-            {
+            ({
                 let __init: Value<Pair> = Rc::new(RefCell::new({
                     let __v: Value<Pair> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                     Pair::constructor_2(__v.as_pointer(), 4);
@@ -303,7 +307,8 @@ pub fn emplace_ref_through_ptr_10(mut pairs: Ptr<CxxVector<Pair>>) {
                     ((pairs).clone()).bind_lvalue(),
                     (RvalueRef::<Pair>::bind(__init.as_pointer()),),
                 )
-            },
+            })
+            .as_pointer(),
             second
         )
         .with_mut(|__v| *__v = *__v + 1)
@@ -311,14 +316,15 @@ pub fn emplace_ref_through_ptr_10(mut pairs: Ptr<CxxVector<Pair>>) {
 }
 pub fn emplace_addr_11(values: LvalueRef<CxxVector<i32>>) -> Ptr<i32> {
     let values = values.as_pointer();
-    return ({
+    return (({
         let __init: Value<i32> = Rc::new(RefCell::new(9));
         object!(@guard __init);
         CxxVector::emplace_back(
             ((values).clone()).bind_lvalue(),
             (RvalueRef::<i32>::bind(__init.as_pointer()),),
         )
-    });
+    })
+    .as_pointer());
 }
 pub fn emplace_self_reads_12(mut values: Ptr<CxxVector<i64>>, mut pairs: Ptr<CxxVector<Pair>>) {
     {
@@ -334,7 +340,8 @@ pub fn emplace_self_reads_12(mut values: Ptr<CxxVector<i64>>, mut pairs: Ptr<Cxx
     ({
         {
             let __init: Value<Pair> = Rc::new(RefCell::new(
-                (*CxxVector::element(((pairs).clone()).bind_lvalue(), (0_usize))
+                (*(CxxVector::element(((pairs).clone()).bind_lvalue(), (0_usize)))
+                    .as_pointer()
                     .upgrade()
                     .deref()),
             ));
@@ -350,7 +357,9 @@ pub fn emplace_self_reads_12(mut values: Ptr<CxxVector<i64>>, mut pairs: Ptr<Cxx
             let __v: Value<Pair> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Pair::constructor_3(
                 __v.as_pointer(),
-                CxxVector::back(((pairs).clone()).bind_lvalue()).with(|__s| __s.first),
+                (CxxVector::back(((pairs).clone()).bind_lvalue()))
+                    .as_pointer()
+                    .with(|__s| __s.first),
                 ((CxxVector::size(((pairs).clone()).bind_lvalue_const())) as i32),
             );
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -364,16 +373,19 @@ pub fn emplace_self_reads_12(mut values: Ptr<CxxVector<i64>>, mut pairs: Ptr<Cxx
 }
 pub fn emplace_ref_self_read_13(values: LvalueRef<CxxVector<i64>>) -> LvalueRef<i64> {
     let values = values.as_pointer();
-    return LvalueRef::bind({
-        let __init: Value<i64> = Rc::new(RefCell::new(
-            (CxxVector::front(((values).clone()).bind_lvalue()).read()),
-        ));
-        object!(@guard __init);
-        CxxVector::emplace_back(
-            ((values).clone()).bind_lvalue(),
-            (RvalueRef::<i64>::bind(__init.as_pointer()),),
-        )
-    });
+    return LvalueRef::bind(
+        ({
+            let __init: Value<i64> = Rc::new(RefCell::new(
+                (CxxVector::front(((values).clone()).bind_lvalue()).read()),
+            ));
+            object!(@guard __init);
+            CxxVector::emplace_back(
+                ((values).clone()).bind_lvalue(),
+                (RvalueRef::<i64>::bind(__init.as_pointer()),),
+            )
+        })
+        .as_pointer(),
+    );
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -399,11 +411,11 @@ impl Bytes {
 }
 pub fn emplace_from_element_14(mut v: Ptr<CxxVector<CxxVector<u8>>>) {
     let p: Value<Ptr<u8>> = Rc::new(RefCell::new(CxxVector::data(
-        (CxxVector::element(((v).clone()).bind_lvalue(), (0_usize))).bind_lvalue(),
+        ((CxxVector::element(((v).clone()).bind_lvalue(), (0_usize))).as_pointer()).bind_lvalue(),
     )));
     {
+        temporary!(__tmp_6: Value<Ptr< u8 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_7: Value<Ptr< u8 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_8: Value<Ptr< u8 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __init: Value<CxxVector<u8>> = Rc::new(RefCell::new({
                 let __v: Value<CxxVector<u8>> =
@@ -416,10 +428,10 @@ pub fn emplace_from_element_14(mut v: Ptr<CxxVector<CxxVector<u8>>>) {
                     CxxVector::insert_iterators(
                         (__v.as_pointer()).bind_lvalue(),
                         ParameterObject::bind(__pos.as_pointer()),
-                        (temporary!(__tmp_7 = Rc::new(RefCell::new((*p.borrow()).clone()))))
+                        (temporary!(__tmp_6 = Rc::new(RefCell::new((*p.borrow()).clone()))))
                             .bind_parameter_object(),
                         (temporary!(
-                            __tmp_8 = Rc::new(RefCell::new((*p.borrow()).offset((3) as isize)))
+                            __tmp_7 = Rc::new(RefCell::new((*p.borrow()).offset((3) as isize)))
                         ))
                         .bind_parameter_object(),
                         |__dst, __src| {
@@ -506,8 +518,8 @@ pub fn emplace_from_sibling_18(mut s: Ptr<Bytes>) {
     let p: Value<Ptr<u8>> = Rc::new(RefCell::new(array_field_ptr!(s, b)));
     let mut v: Ptr<CxxVector<CxxVector<u8>>> = (field_ptr!(s, v));
     {
+        temporary!(__tmp_8: Value<Ptr< u8 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_9: Value<Ptr< u8 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_10: Value<Ptr< u8 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __init: Value<CxxVector<u8>> = Rc::new(RefCell::new({
                 let __v: Value<CxxVector<u8>> =
@@ -520,10 +532,10 @@ pub fn emplace_from_sibling_18(mut s: Ptr<Bytes>) {
                     CxxVector::insert_iterators(
                         (__v.as_pointer()).bind_lvalue(),
                         ParameterObject::bind(__pos.as_pointer()),
-                        (temporary!(__tmp_9 = Rc::new(RefCell::new((*p.borrow()).clone()))))
+                        (temporary!(__tmp_8 = Rc::new(RefCell::new((*p.borrow()).clone()))))
                             .bind_parameter_object(),
                         (temporary!(
-                            __tmp_10 = Rc::new(RefCell::new((*p.borrow()).offset((3) as isize)))
+                            __tmp_9 = Rc::new(RefCell::new((*p.borrow()).offset((3) as isize)))
                         ))
                         .bind_parameter_object(),
                         |__dst, __src| {
@@ -560,7 +572,8 @@ pub fn push_addresses_19(
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let chunk: Ptr<Chunk> =
-                Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).as_pointer();
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer();
             CxxVector::push_back_rvalue(
                 ((dest).clone()).bind_lvalue(),
                 ((Rc::new(RefCell::new((chunk).clone()))).as_pointer()).bind_rvalue(),
@@ -580,7 +593,8 @@ fn main_0() -> i32 {
     assert!((CxxVector::size((vecs.as_pointer()).bind_lvalue_const()) == 1_usize));
     assert!(
         (CxxVector::empty(
-            (CxxVector::element((vecs.as_pointer()).bind_lvalue(), (0_usize))).bind_lvalue_const()
+            ((CxxVector::element((vecs.as_pointer()).bind_lvalue(), (0_usize))).as_pointer())
+                .bind_lvalue_const()
         ))
     );
     object!(jpg, JPEGData::constructor_1());
@@ -590,19 +604,21 @@ fn main_0() -> i32 {
     );
     assert!(
         (CxxVector::size(
-            (CxxVector::element(
+            ((CxxVector::element(
                 (field_ptr!(jpg.as_pointer(), com_data)).bind_lvalue(),
                 (0_usize)
             ))
+            .as_pointer())
             .bind_lvalue_const()
         ) == 3_usize)
     );
     assert!(
         (((CxxVector::element(
-            (CxxVector::element(
+            ((CxxVector::element(
                 (field_ptr!(jpg.as_pointer(), com_data)).bind_lvalue(),
                 (0_usize)
             ))
+            .as_pointer())
             .bind_lvalue(),
             (0_usize)
         )
@@ -611,10 +627,11 @@ fn main_0() -> i32 {
     );
     assert!(
         (((CxxVector::element(
-            (CxxVector::element(
+            ((CxxVector::element(
                 (field_ptr!(jpg.as_pointer(), com_data)).bind_lvalue(),
                 (0_usize)
             ))
+            .as_pointer())
             .bind_lvalue(),
             (1_usize)
         )
@@ -623,10 +640,11 @@ fn main_0() -> i32 {
     );
     assert!(
         (((CxxVector::element(
-            (CxxVector::element(
+            ((CxxVector::element(
                 (field_ptr!(jpg.as_pointer(), com_data)).bind_lvalue(),
                 (0_usize)
             ))
+            .as_pointer())
             .bind_lvalue(),
             (2_usize)
         )
@@ -645,7 +663,9 @@ fn main_0() -> i32 {
     ({ nested_push_move_3((w.as_pointer())) });
     assert!((CxxVector::size((chunks.as_pointer()).bind_lvalue_const()) == 1_usize));
     assert!(
-        (CxxVector::element((chunks.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.data)
+        ((CxxVector::element((chunks.as_pointer()).bind_lvalue(), (0_usize)))
+            .as_pointer()
+            .with(|__s| __s.data)
             == 42)
     );
     ({ emplace_local_from_field_4((jpg.as_pointer()), false) });
@@ -654,19 +674,21 @@ fn main_0() -> i32 {
     );
     assert!(
         (CxxVector::size(
-            (CxxVector::element(
+            ((CxxVector::element(
                 (field_ptr!(jpg.as_pointer(), app_data)).bind_lvalue(),
                 (0_usize)
             ))
+            .as_pointer())
             .bind_lvalue_const()
         ) == 3_usize)
     );
     assert!(
         (((CxxVector::element(
-            (CxxVector::element(
+            ((CxxVector::element(
                 (field_ptr!(jpg.as_pointer(), app_data)).bind_lvalue(),
                 (0_usize)
             ))
+            .as_pointer())
             .bind_lvalue(),
             (0_usize)
         )
@@ -675,10 +697,11 @@ fn main_0() -> i32 {
     );
     assert!(
         (((CxxVector::element(
-            (CxxVector::element(
+            ((CxxVector::element(
                 (field_ptr!(jpg.as_pointer(), app_data)).bind_lvalue(),
                 (0_usize)
             ))
+            .as_pointer())
             .bind_lvalue(),
             (2_usize)
         )
@@ -693,13 +716,17 @@ fn main_0() -> i32 {
     ({ nested_emplace_move_5((w.as_pointer())) });
     assert!((CxxVector::size((chunks.as_pointer()).bind_lvalue_const()) == 2_usize));
     assert!(
-        (CxxVector::element((chunks.as_pointer()).bind_lvalue(), (1_usize)).with(|__s| __s.data)
+        ((CxxVector::element((chunks.as_pointer()).bind_lvalue(), (1_usize)))
+            .as_pointer()
+            .with(|__s| __s.data)
             == 99)
     );
     ({ self_ref_push_6((chunks.as_pointer())) });
     assert!((CxxVector::size((chunks.as_pointer()).bind_lvalue_const()) == 3_usize));
     assert!(
-        (CxxVector::element((chunks.as_pointer()).bind_lvalue(), (2_usize)).with(|__s| __s.data)
+        ((CxxVector::element((chunks.as_pointer()).bind_lvalue(), (2_usize)))
+            .as_pointer()
+            .with(|__s| __s.data)
             == 42)
     );
     object!(pairs, (CxxVector<Pair>), |pairs| {
@@ -708,23 +735,32 @@ fn main_0() -> i32 {
     ({ emplace_ctor_args_7((pairs.as_pointer())) });
     assert!((CxxVector::size((pairs.as_pointer()).bind_lvalue_const()) == 3_usize));
     assert!(
-        ((CxxVector::element((pairs.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.first)
+        (((CxxVector::element((pairs.as_pointer()).bind_lvalue(), (0_usize)))
+            .as_pointer()
+            .with(|__s| __s.first)
             == -1_i32)
-            && (CxxVector::element((pairs.as_pointer()).bind_lvalue(), (0_usize))
+            && ((CxxVector::element((pairs.as_pointer()).bind_lvalue(), (0_usize)))
+                .as_pointer()
                 .with(|__s| __s.second)
                 == -1_i32))
     );
     assert!(
-        ((CxxVector::element((pairs.as_pointer()).bind_lvalue(), (1_usize)).with(|__s| __s.first)
+        (((CxxVector::element((pairs.as_pointer()).bind_lvalue(), (1_usize)))
+            .as_pointer()
+            .with(|__s| __s.first)
             == 3)
-            && (CxxVector::element((pairs.as_pointer()).bind_lvalue(), (1_usize))
+            && ((CxxVector::element((pairs.as_pointer()).bind_lvalue(), (1_usize)))
+                .as_pointer()
                 .with(|__s| __s.second)
                 == 0))
     );
     assert!(
-        ((CxxVector::element((pairs.as_pointer()).bind_lvalue(), (2_usize)).with(|__s| __s.first)
+        (((CxxVector::element((pairs.as_pointer()).bind_lvalue(), (2_usize)))
+            .as_pointer()
+            .with(|__s| __s.first)
             == 4)
-            && (CxxVector::element((pairs.as_pointer()).bind_lvalue(), (2_usize))
+            && ((CxxVector::element((pairs.as_pointer()).bind_lvalue(), (2_usize)))
+                .as_pointer()
                 .with(|__s| __s.second)
                 == 10))
     );
@@ -734,24 +770,30 @@ fn main_0() -> i32 {
     });
     ({ emplace_deque_8((queue.as_pointer())) });
     assert!(
-        ((queue.decay().with(|__s| __s.first) == 6)
-            && (queue.decay().with(|__s| __s.second) == 14))
+        ((((queue.as_pointer()).decay().bind_lvalue())
+            .as_pointer()
+            .with(|__s| __s.first)
+            == 6)
+            && (((queue.as_pointer()).decay().bind_lvalue())
+                .as_pointer()
+                .with(|__s| __s.second)
+                == 14))
     );
     assert!(
-        ({
-            ({
-                let __n = (*queue.borrow()).len() - 1;
-                queue.decay().offset((__n) as isize)
-            }
-            .with(|__s| __s.first)
-                == -1_i32)
-                && ({
-                    let __n = (*queue.borrow()).len() - 1;
-                    queue.decay().offset((__n) as isize)
-                }
-                .with(|__s| __s.second)
-                    == -1_i32)
+        ((({
+            let __n = (queue.as_pointer()).with(|__v| __v.len()) - 1;
+            (queue.as_pointer()).decay().offset(__n).bind_lvalue()
         })
+        .as_pointer()
+        .with(|__s| __s.first)
+            == -1_i32)
+            && (({
+                let __n = (queue.as_pointer()).with(|__v| __v.len()) - 1;
+                (queue.as_pointer()).decay().offset(__n).bind_lvalue()
+            })
+            .as_pointer()
+            .with(|__s| __s.second)
+                == -1_i32))
     );
     object!(values, (CxxVector<i64>), |values| {
         DefaultConstructible::default_constructor((values.clone()))
@@ -771,14 +813,15 @@ fn main_0() -> i32 {
             (RvalueRef::<i32>::bind(__init.as_pointer()),),
         )
     };
-    let r: Ptr<i32> = {
+    let r: Ptr<i32> = ({
         let __init: Value<i32> = Rc::new(RefCell::new(1));
         object!(@guard __init);
         CxxVector::emplace_back(
             (ints.as_pointer()).bind_lvalue(),
             (RvalueRef::<i32>::bind(__init.as_pointer()),),
         )
-    };
+    })
+    .as_pointer();
     r.write(5);
     let mut q: Ptr<i32> = ({ emplace_addr_11(LvalueRef::bind(ints.as_pointer())) });
     {
@@ -794,31 +837,37 @@ fn main_0() -> i32 {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     {
-        {
-            (*ints_queue.borrow_mut()).push(2);
-            let __n = (*ints_queue.borrow()).len() - 1;
-            ints_queue.decay().offset((__n) as isize)
-        }
+        ({
+            let __init: i32 = 2;
+            (ints_queue.as_pointer()).with_mut(|__v| __v.push(__init));
+            let __n = (ints_queue.as_pointer()).with(|__v| __v.len()) - 1;
+            (ints_queue.as_pointer()).decay().offset(__n).bind_lvalue()
+        })
+        .as_pointer()
         .with_mut(|__v| *__v = *__v + 3)
     };
-    assert!(((ints_queue.decay().read()) == 5));
+    assert!((((ints_queue.as_pointer()).decay().bind_lvalue().read()) == 5));
     object!(more_pairs, (CxxVector<Pair>), |more_pairs| {
         DefaultConstructible::default_constructor((more_pairs.clone()))
     });
     ({ emplace_ref_through_ptr_10((more_pairs.as_pointer())) });
     assert!(
-        ((CxxVector::element((more_pairs.as_pointer()).bind_lvalue(), (0_usize))
+        (((CxxVector::element((more_pairs.as_pointer()).bind_lvalue(), (0_usize)))
+            .as_pointer()
             .with(|__s| __s.first)
             == 1)
-            && (CxxVector::element((more_pairs.as_pointer()).bind_lvalue(), (0_usize))
+            && ((CxxVector::element((more_pairs.as_pointer()).bind_lvalue(), (0_usize)))
+                .as_pointer()
                 .with(|__s| __s.second)
                 == 3))
     );
     assert!(
-        ((CxxVector::element((more_pairs.as_pointer()).bind_lvalue(), (1_usize))
+        (((CxxVector::element((more_pairs.as_pointer()).bind_lvalue(), (1_usize)))
+            .as_pointer()
             .with(|__s| __s.first)
             == 4)
-            && (CxxVector::element((more_pairs.as_pointer()).bind_lvalue(), (1_usize))
+            && ((CxxVector::element((more_pairs.as_pointer()).bind_lvalue(), (1_usize)))
+                .as_pointer()
                 .with(|__s| __s.second)
                 == 1))
     );
@@ -862,29 +911,33 @@ fn main_0() -> i32 {
                 == 8_i64))
     );
     assert!(
-        ((CxxVector::element((self_pairs.as_pointer()).bind_lvalue(), (1_usize))
+        (((CxxVector::element((self_pairs.as_pointer()).bind_lvalue(), (1_usize)))
+            .as_pointer()
             .with(|__s| __s.first)
             == 1)
-            && (CxxVector::element((self_pairs.as_pointer()).bind_lvalue(), (1_usize))
+            && ((CxxVector::element((self_pairs.as_pointer()).bind_lvalue(), (1_usize)))
+                .as_pointer()
                 .with(|__s| __s.second)
                 == 4))
     );
     assert!(
-        ((CxxVector::element((self_pairs.as_pointer()).bind_lvalue(), (2_usize))
+        (((CxxVector::element((self_pairs.as_pointer()).bind_lvalue(), (2_usize)))
+            .as_pointer()
             .with(|__s| __s.first)
             == 1)
-            && (CxxVector::element((self_pairs.as_pointer()).bind_lvalue(), (2_usize))
+            && ((CxxVector::element((self_pairs.as_pointer()).bind_lvalue(), (2_usize)))
+                .as_pointer()
                 .with(|__s| __s.second)
                 == 4))
     );
     object!(rows, (CxxVector<CxxVector<u8>>), |rows| {
-        temporary!(__tmp_11: Value<Box<[ CxxVector<u8> ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_10: Value<Box<[ CxxVector<u8> ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
         Constructor::constructor(
             (rows.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                (temporary!(__tmp_11, {
+                (temporary!(__tmp_10, {
                     Constructor::constructor(
-                        (__tmp_11.as_pointer().decay().offset(0)),
+                        (__tmp_10.as_pointer().decay().offset(0)),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
                             ((Rc::new(RefCell::new(Box::<[_]>::from([1_u8, 2_u8, 3_u8])))).decay()),
                             3,
@@ -904,7 +957,8 @@ fn main_0() -> i32 {
     assert!(
         ((CxxVector::size((rows.as_pointer()).bind_lvalue_const()) == 2_usize)
             && (((CxxVector::element(
-                (CxxVector::element((rows.as_pointer()).bind_lvalue(), (1_usize))).bind_lvalue(),
+                ((CxxVector::element((rows.as_pointer()).bind_lvalue(), (1_usize))).as_pointer())
+                    .bind_lvalue(),
                 (2_usize)
             )
             .read()) as i32)
@@ -918,8 +972,12 @@ fn main_0() -> i32 {
     assert!(
         ((CxxVector::size((field_ptr!(bytes.as_pointer(), v)).bind_lvalue_const()) == 1_usize)
             && (((CxxVector::element(
-                (CxxVector::element((field_ptr!(bytes.as_pointer(), v)).bind_lvalue(), (0_usize)))
-                    .bind_lvalue(),
+                ((CxxVector::element(
+                    (field_ptr!(bytes.as_pointer(), v)).bind_lvalue(),
+                    (0_usize)
+                ))
+                .as_pointer())
+                .bind_lvalue(),
                 (2_usize)
             )
             .read()) as i32)
@@ -930,10 +988,12 @@ fn main_0() -> i32 {
     });
     ({ emplace_plain_15((plains.as_pointer())) });
     assert!(
-        ((CxxVector::element((plains.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.a)
+        (((CxxVector::element((plains.as_pointer()).bind_lvalue(), (0_usize)))
+            .as_pointer()
+            .with(|__s| __s.a)
             == 1)
             && ((array_elem!(
-                CxxVector::element((plains.as_pointer()).bind_lvalue(), (0_usize)),
+                (CxxVector::element((plains.as_pointer()).bind_lvalue(), (0_usize))).as_pointer(),
                 b,
                 1
             )
@@ -947,10 +1007,12 @@ fn main_0() -> i32 {
     ({ emplace_counted_17((counted.as_pointer())) });
     ({ emplace_counted_17((counted.as_pointer())) });
     assert!(
-        ((CxxVector::element((counted.as_pointer()).bind_lvalue(), (0_usize))
+        (((CxxVector::element((counted.as_pointer()).bind_lvalue(), (0_usize)))
+            .as_pointer()
             .with(|__s| __s.seen)
             == 0_usize)
-            && (CxxVector::element((counted.as_pointer()).bind_lvalue(), (1_usize))
+            && ((CxxVector::element((counted.as_pointer()).bind_lvalue(), (1_usize)))
+                .as_pointer()
                 .with(|__s| __s.seen)
                 == 1_usize))
     );
@@ -966,9 +1028,11 @@ fn main_0() -> i32 {
     assert!(
         (((CxxVector::size((pointers.as_pointer()).bind_lvalue_const()) == 3_usize)
             && ((CxxVector::element((pointers.as_pointer()).bind_lvalue(), (0_usize)).read())
-                == (CxxVector::element((chunks.as_pointer()).bind_lvalue(), (0_usize)))))
+                == ((CxxVector::element((chunks.as_pointer()).bind_lvalue(), (0_usize)))
+                    .as_pointer())))
             && ((CxxVector::element((pointers.as_pointer()).bind_lvalue(), (2_usize)).read())
-                == (CxxVector::element((chunks.as_pointer()).bind_lvalue(), (2_usize)))))
+                == ((CxxVector::element((chunks.as_pointer()).bind_lvalue(), (2_usize)))
+                    .as_pointer())))
     );
     return 0;
 }

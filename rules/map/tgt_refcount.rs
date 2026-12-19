@@ -15,7 +15,7 @@ fn f1<
 >(
     a0: &mut Map<T1, (Value<T1>, Value<T2>)>,
     a1: Ptr<T1>,
-) -> Ptr<T2> {
+) -> LvalueRef<T2> {
     a0.subscript(a1, || <T2>::default_constructed())
 }
 
@@ -48,8 +48,13 @@ fn f6<
 fn f7<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
     a0: &mut Map<T1, (Value<T1>, Value<T2>)>,
     a1: Ptr<T1>,
-) -> Ptr<T2> {
-    a0.get(&a1).expect("out of range!").borrow().1.as_pointer()
+) -> LvalueRef<T2> {
+    a0.get(&a1)
+        .expect("out of range!")
+        .borrow()
+        .1
+        .as_pointer()
+        .bind_lvalue()
 }
 
 fn f8<
@@ -58,7 +63,7 @@ fn f8<
 >(
     a0: &mut Map<T1, (Value<T1>, Value<T2>)>,
     a1: Ptr<T1>,
-) -> Ptr<T2> {
+) -> LvalueRef<T2> {
     a0.subscript_move(a1, || <T2>::default_constructed())
 }
 
@@ -94,8 +99,13 @@ fn f14<T1: ByteRepr, T2: ByteRepr>(
 fn f15<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
     a0: &mut Map<T1, (Value<T1>, Value<T2>)>,
     a1: Ptr<T1>,
-) -> Ptr<T2> {
-    a0.get(&a1).expect("out of range!").borrow().1.as_pointer()
+) -> LvalueRef<Const<T2>> {
+    a0.get(&a1)
+        .expect("out of range!")
+        .borrow()
+        .1
+        .as_pointer()
+        .bind_lvalue_const()
 }
 
 fn f17<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
@@ -115,22 +125,21 @@ fn f24<T1: ByteRepr, T2: ByteRepr>(
 fn f25<T1: ByteRepr, T2: ByteRepr>(
     a0: LvalueRef<Map<T1, (Value<T1>, Value<T2>)>>,
     a1: RvalueRef<Map<T1, (Value<T1>, Value<T2>)>>,
-) -> Ptr<Map<T1, (Value<T1>, Value<T2>)>>
+) -> LvalueRef<Map<T1, (Value<T1>, Value<T2>)>>
 where
     Map<T1, (Value<T1>, Value<T2>)>: MoveAssignable,
 {
-    MoveAssignable::move_assign(a0, a1).as_pointer()
+    MoveAssignable::move_assign(a0, a1)
 }
 
 fn f26<
     T1: LessThanComparable + CopyConstructible + ZeroInitialization + ByteRepr,
     T2: CopyConstructible + ZeroInitialization + ByteRepr,
 >(
-    a0: &mut Map<T1, (Value<T1>, Value<T2>)>,
+    a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
     a1: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
-) -> &mut Map<T1, (Value<T1>, Value<T2>)> {
-    *a0 = copy_constructed(a1);
-    a0
+) -> LvalueRef<Map<T1, (Value<T1>, Value<T2>)>> {
+    CopyAssignable::copy_assign(a0.bind_lvalue(), a1.bind_lvalue_const())
 }
 
 fn f27<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(

@@ -3,46 +3,46 @@
 
 use libcc2rs::*;
 
-fn f1() -> Ptr<StrongOrdering> {
+fn f1() -> LvalueRef<Const<StrongOrdering>> {
     libcc2rs::strong_ordering_less()
 }
 
-fn f2() -> Ptr<StrongOrdering> {
+fn f2() -> LvalueRef<Const<StrongOrdering>> {
     libcc2rs::strong_ordering_equal()
 }
 
-fn f3() -> Ptr<StrongOrdering> {
+fn f3() -> LvalueRef<Const<StrongOrdering>> {
     libcc2rs::strong_ordering_equivalent()
 }
 
-fn f4() -> Ptr<StrongOrdering> {
+fn f4() -> LvalueRef<Const<StrongOrdering>> {
     libcc2rs::strong_ordering_greater()
 }
 
-fn f11() -> Ptr<WeakOrdering> {
+fn f11() -> LvalueRef<Const<WeakOrdering>> {
     libcc2rs::weak_ordering_less()
 }
 
-fn f12() -> Ptr<WeakOrdering> {
+fn f12() -> LvalueRef<Const<WeakOrdering>> {
     libcc2rs::weak_ordering_equivalent()
 }
 
-fn f13() -> Ptr<WeakOrdering> {
+fn f13() -> LvalueRef<Const<WeakOrdering>> {
     libcc2rs::weak_ordering_greater()
 }
 
-fn f14() -> Ptr<PartialOrdering> {
+fn f14() -> LvalueRef<Const<PartialOrdering>> {
     libcc2rs::partial_ordering_less()
 }
 
-fn f15() -> Ptr<PartialOrdering> {
+fn f15() -> LvalueRef<Const<PartialOrdering>> {
     libcc2rs::partial_ordering_equivalent()
 }
 
-fn f16() -> Ptr<PartialOrdering> {
+fn f16() -> LvalueRef<Const<PartialOrdering>> {
     libcc2rs::partial_ordering_greater()
 }
 
-fn f17() -> Ptr<PartialOrdering> {
+fn f17() -> LvalueRef<Const<PartialOrdering>> {
     libcc2rs::partial_ordering_unordered()
 }

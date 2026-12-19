@@ -150,10 +150,14 @@ pub fn test_1() {
         };
     });
     assert!(
-        ({
-            ((*(*converted.borrow()).0.borrow()) == 4)
-                && ((*(*converted.borrow()).1.borrow()) == 2_i64)
-        })
+        (((({ (*converted.borrow()).0.as_pointer().bind_lvalue_const() })
+            .as_pointer()
+            .read())
+            == 4)
+            && ((({ (*converted.borrow()).1.as_pointer().bind_lvalue_const() })
+                .as_pointer()
+                .read())
+                == 2_i64))
     );
 }
 #[derive(TypeTraits)]

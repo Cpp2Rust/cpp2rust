@@ -112,18 +112,11 @@ unsafe fn main_0() -> i32 {
         data: [1, 2, 3],
         inner: Inner { x: 9 },
     };
-    assert!(
-        ((*((S::operator_index_1(LvalueRef::bind(&raw mut s), 1,)).as_ptr() as *mut i32)) == (2))
-    );
+    assert!(((S::operator_index_1(LvalueRef::bind(&raw mut s), 1,).read()) == (2)));
     (*((S::operator_index_1(LvalueRef::bind(&raw mut s), 1)).as_ptr() as *mut i32)) = 20;
-    assert!(
-        ((*((S::operator_index_1(LvalueRef::bind(&raw mut s), 1,)).as_ptr() as *mut i32)) == (20))
-    );
+    assert!(((S::operator_index_1(LvalueRef::bind(&raw mut s), 1,).read()) == (20)));
     let cs: *const S = &s;
-    assert!(
-        ((*((S::operator_index_2(LvalueRef::bind(&raw const (*cs)), 2,)).as_ptr() as *const i32))
-            == (3))
-    );
+    assert!(((S::operator_index_2(LvalueRef::bind(&raw const (*cs)), 2,).read()) == (3)));
     assert!(
         (((*((S::operator_deref(LvalueRef::bind(&raw mut s),)).as_ptr() as *mut Inner)).x) == (9))
     );
@@ -136,7 +129,7 @@ unsafe fn main_0() -> i32 {
     (*p) = 5;
     assert!(((s.data[(0) as usize]) == (5)));
     let mut t: Table = <Table>::default();
-    assert!(((*((Table::operator_index(1,)).as_ptr() as *mut i32)) == (8)));
+    assert!(((Table::operator_index(1,).read()) == (8)));
     (*((Table::operator_index(1)).as_ptr() as *mut i32)) = 80;
     assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut table_0))[(1) as usize]) == (80)));
     return 0;

@@ -161,46 +161,12 @@ void checkGenerics(const std::string &dir, const std::string &name,
   }
 }
 
-void checkReturn(const std::string &dir, const std::string &name, Model target,
-                 const clang::NamedDecl *decl,
-                 const TranslationRule::ExprRule &rule) {
-  auto function = decl->getAsFunction();
-  auto type =
-      function ? function->getType()
-               : llvm::cast<clang::VarDecl>(decl)->getType()->getPointeeType();
-  auto function_type = type->getAs<clang::FunctionType>();
-  assert(function_type &&
-         "expression rule is neither a function nor a function pointer");
-  if (function_type->getReturnType()->isReferenceType() &&
-      !rule.return_type.is_pointer() && !rule.return_type.is_reference &&
-      !rule.returns_place) {
-    llvm::errs() << "rules/" << dir << ' ' << name
-                 << ": C++ returns a reference but the "
-                 << (target == Model::kRefCount ? "refcount" : "unsafe")
-                 << " target returns by value\n";
-    llvm::report_fatal_error("Expr rule returns a reference by value");
-  }
-  // A pointer to the place that a reference refers to is made from one to an
-  // argument, which a Rust reference to something else doesn't give.
-  if (model_ == Model::kRefCount &&
-      function_type->getReturnType()->isReferenceType() &&
-      rule.return_type.is_reference && !rule.refExprBase()) {
-    llvm::errs() << "rules/" << dir << ' ' << name << ": the "
-                 << (target == Model::kRefCount ? "refcount" : "unsafe")
-                 << " target returns a reference to neither an argument nor "
-                    "an element of one; return a Ptr instead\n";
-    llvm::report_fatal_error("Expr rule returns an opaque reference");
-  }
-}
-
 void addRule(clang::ASTContext &ctx, const std::string &dir,
              const std::string &name, const clang::NamedDecl *decl) {
   auto rule = findRule(Model::kUnsafe, dir, name);
-  auto target = Model::kUnsafe;
   if (model_ == Model::kRefCount) {
     if (auto refcount_rule = findRule(model_, dir, name)) {
       rule = refcount_rule;
-      target = model_;
     }
   }
   assert(rule && "rule has no target");
@@ -220,7 +186,6 @@ void addRule(clang::ASTContext &ctx, const std::string &dir,
     assert(llvm::isa<clang::VarDecl>(decl) &&
            "expression rule is neither a function nor a variable");
   }
-  checkReturn(dir, name, target, decl, expr_rule);
   auto keys = RuleKeys::GetExprKeys(*sema_, decl);
   assert(!keys.empty() && "expression rule has no key");
   for (const auto &key : keys) {
@@ -637,36 +602,6 @@ std::vector<clang::Expr *> GetRuleArgs(clang::ASTContext &ctx,
   return all_args;
 }
 
-clang::Expr *GetReferencedArg(clang::ASTContext &ctx, const clang::Expr *expr,
-                              bool *element) {
-  auto *call = clang::dyn_cast<clang::CallExpr>(expr->IgnoreParens());
-  if (!call || !call->isGLValue()) {
-    return nullptr;
-  }
-  auto *rule = GetExprRule(ctx, call);
-  auto *base = rule ? rule->refExprBase() : nullptr;
-  if (!base) {
-    return nullptr;
-  }
-  if (element) {
-    *element = rule->refExprOperand()->size() > 1;
-  }
-  auto *callee = const_cast<clang::CallExpr *>(call);
-  return GetRuleArgs(ctx, callee, callee->getArgs(),
-                     callee->getNumArgs())[base->n];
-}
-
-clang::Expr *GetReturnedArg(clang::ASTContext &ctx, const clang::Expr *expr) {
-  bool element;
-  auto *arg = GetReferencedArg(ctx, expr, &element);
-  if (!arg || element || GetExprRule(ctx, expr)->refExprEffect().empty()) {
-    return nullptr;
-  }
-  // The argument of a chain of such calls is that of the innermost one.
-  auto *inner = GetReturnedArg(ctx, arg);
-  return inner ? inner : arg;
-}
-
 bool ReturnsInSlot(clang::ASTContext &ctx, const clang::Expr *expr) {
   auto rule = Search(ctx, expr).first;
   return rule && rule->usesRet();
@@ -677,41 +612,6 @@ GetMappedTypeTraits(const clang::CXXRecordDecl *record) {
   auto &ctx = record->getASTContext();
   auto rule = Search(ctx, ctx.getCanonicalTagType(record)).first;
   return rule ? &rule->type_info.derives : nullptr;
-}
-
-bool ReturnsReference(const clang::Expr *expr) {
-  if (ExprHasUserDefinedDecl(expr)) {
-    return false;
-  }
-  auto match = findExpr(expr);
-  return match.rule_decl && match.rule_decl->decl->getAsFunction()
-                                ->getReturnType()
-                                ->isReferenceType();
-}
-
-clang::QualType GetReferenceReturnedByReference(const clang::Expr *expr) {
-  if (ExprHasUserDefinedDecl(expr)) {
-    return {};
-  }
-  auto match = findExpr(expr);
-  if (!match.rule_decl) {
-    return {};
-  }
-  auto *function = match.rule_decl->decl->getAsFunction();
-  if (!function || !function->getReturnType()->isReferenceType()) {
-    return {};
-  }
-  auto pointee = function->getReturnType()->getPointeeType();
-  auto *tmpl = function->getDescribedFunctionTemplate();
-  if (!tmpl || !pointee->isDependentType()) {
-    return {};
-  }
-  clang::MultiLevelTemplateArgumentList args(tmpl, match.args, /*Final=*/false);
-  clang::Sema::InstantiatingTemplate inst(
-      *sema_, expr->getBeginLoc(), const_cast<clang::FunctionDecl *>(function));
-  auto type = sema_->SubstType(pointee, args, expr->getBeginLoc(),
-                               clang::DeclarationName());
-  return !type.isNull() && type->isReferenceType() ? type : clang::QualType();
 }
 
 static bool BindsGenericToReference(const TranslationRule::TypeInfo &param,

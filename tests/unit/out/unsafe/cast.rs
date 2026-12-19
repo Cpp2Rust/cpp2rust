@@ -249,13 +249,13 @@ pub unsafe fn vector_capacity_4() {
     });
     CxxVector::reserve((&mut v).bind_lvalue(), (4_usize));
     CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (1)).bind_rvalue());
-    let mut i0: usize = ((&mut (*CxxVector::element((&mut v).bind_lvalue(), (0_usize))) as *mut i32)
-        as *mut i32 as usize);
+    let mut i0: usize = ((&mut (*((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr()
+        as *mut i32)) as *mut i32) as *mut i32 as usize);
     CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (2)).bind_rvalue());
     CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (3)).bind_rvalue());
     assert!(
-        (((&mut (*CxxVector::element((&mut v).bind_lvalue(), (2_usize))) as *mut i32) as *mut i32
-            as usize)
+        (((&mut (*((CxxVector::element((&mut v).bind_lvalue(), (2_usize))).as_ptr() as *mut i32))
+            as *mut i32) as *mut i32 as usize)
             == ((i0 as u64).wrapping_add(
                 ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64)
             ) as usize))
@@ -264,11 +264,11 @@ pub unsafe fn vector_capacity_4() {
         ((*(((i0 as u64).wrapping_add((::std::mem::size_of::<i32>() as u64))) as *mut i32)) == (2))
     );
     CxxVector::reserve((&mut v).bind_lvalue(), (100_usize));
-    let mut j0: usize = ((&mut (*CxxVector::element((&mut v).bind_lvalue(), (0_usize))) as *mut i32)
-        as *mut i32 as usize);
+    let mut j0: usize = ((&mut (*((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr()
+        as *mut i32)) as *mut i32) as *mut i32 as usize);
     assert!(
-        ((((&mut (*CxxVector::element((&mut v).bind_lvalue(), (2_usize))) as *mut i32) as *mut i32
-            as usize)
+        ((((&mut (*((CxxVector::element((&mut v).bind_lvalue(), (2_usize))).as_ptr() as *mut i32))
+            as *mut i32) as *mut i32 as usize)
             .wrapping_sub(j0))
             == ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize))))
     );
@@ -321,26 +321,27 @@ pub unsafe fn nested_5() {
     CxxVector::reserve((&mut b.items).bind_lvalue(), (4_usize));
     CxxVector::push_back_rvalue((&mut b.items).bind_lvalue(), (&mut (1)).bind_rvalue());
     CxxVector::push_back_rvalue((&mut b.items).bind_lvalue(), (&mut (2)).bind_rvalue());
-    let mut ib: usize = ((&mut (*CxxVector::element((&mut b.items).bind_lvalue(), (0_usize)))
-        as *mut i32) as *mut i32 as usize);
+    let mut ib: usize = ((&mut (*((CxxVector::element((&mut b.items).bind_lvalue(), (0_usize)))
+        .as_ptr() as *mut i32)) as *mut i32) as *mut i32 as usize);
     assert!(
-        (((&mut (*CxxVector::element((&mut b.items).bind_lvalue(), (1_usize))) as *mut i32)
-            as *mut i32 as usize)
+        (((&mut (*((CxxVector::element((&mut b.items).bind_lvalue(), (1_usize))).as_ptr()
+            as *mut i32)) as *mut i32) as *mut i32 as usize)
             == ((ib as u64).wrapping_add((::std::mem::size_of::<i32>() as u64)) as usize))
     );
     CxxVector::push_back_rvalue((&mut b.items).bind_lvalue(), (&mut (3)).bind_rvalue());
     assert!(
-        (((&mut (*CxxVector::element((&mut b.items).bind_lvalue(), (2_usize))) as *mut i32)
-            as *mut i32 as usize)
+        (((&mut (*((CxxVector::element((&mut b.items).bind_lvalue(), (2_usize))).as_ptr()
+            as *mut i32)) as *mut i32) as *mut i32 as usize)
             == ((ib as u64).wrapping_add(
                 ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64)
             ) as usize))
     );
     (*(((ib as u64).wrapping_add((::std::mem::size_of::<i32>() as u64))) as *mut i32)) = 20;
-    assert!(((*CxxVector::element((&mut b.items).bind_lvalue(), (1_usize))) == (20)));
+    assert!(((CxxVector::element((&mut b.items).bind_lvalue(), (1_usize)).read()) == (20)));
     assert!(
         ((ib as *mut i32)
-            == (&mut (*CxxVector::element((&mut b.items).bind_lvalue(), (0_usize))) as *mut i32))
+            == (&mut (*((CxxVector::element((&mut b.items).bind_lvalue(), (0_usize))).as_ptr()
+                as *mut i32)) as *mut i32))
     );
     assert!((((&mut b as *mut Bag) as usize) != (ib)));
     object!(vv, (CxxVector<CxxVector<i32>>), |vv| {
@@ -360,41 +361,56 @@ pub unsafe fn nested_5() {
             ),
         )
     });
-    let mut iv: usize = ((&mut (*CxxVector::element(
-        (&mut *CxxVector::element((&mut vv).bind_lvalue(), (1_usize))).bind_lvalue(),
+    let mut iv: usize = ((&mut (*((CxxVector::element(
+        ((CxxVector::element((&mut vv).bind_lvalue(), (1_usize))).as_ptr() as *mut CxxVector<i32>)
+            .bind_lvalue(),
         (0_usize),
-    )) as *mut i32) as *mut i32 as usize);
+    ))
+    .as_ptr() as *mut i32)) as *mut i32) as *mut i32 as usize);
     assert!(
-        (((&mut (*CxxVector::element(
-            (&mut *CxxVector::element((&mut vv).bind_lvalue(), (1_usize))).bind_lvalue(),
+        (((&mut (*((CxxVector::element(
+            ((CxxVector::element((&mut vv).bind_lvalue(), (1_usize))).as_ptr()
+                as *mut CxxVector<i32>)
+                .bind_lvalue(),
             (2_usize)
-        )) as *mut i32) as *mut i32 as usize)
+        ))
+        .as_ptr() as *mut i32)) as *mut i32) as *mut i32 as usize)
             == ((iv as u64).wrapping_add(
                 ((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64)
             ) as usize))
     );
     assert!(
-        (((&mut (*CxxVector::element(
-            (&mut *CxxVector::element((&mut vv).bind_lvalue(), (0_usize))).bind_lvalue(),
+        (((&mut (*((CxxVector::element(
+            ((CxxVector::element((&mut vv).bind_lvalue(), (0_usize))).as_ptr()
+                as *mut CxxVector<i32>)
+                .bind_lvalue(),
             (0_usize)
-        )) as *mut i32) as *mut i32 as usize)
+        ))
+        .as_ptr() as *mut i32)) as *mut i32) as *mut i32 as usize)
             != (iv))
     );
     (*(((iv as u64).wrapping_add((::std::mem::size_of::<i32>() as u64))) as *mut i32)) = 9;
     assert!(
-        ((*CxxVector::element(
-            (&mut *CxxVector::element((&mut vv).bind_lvalue(), (1_usize))).bind_lvalue(),
+        ((CxxVector::element(
+            ((CxxVector::element((&mut vv).bind_lvalue(), (1_usize))).as_ptr()
+                as *mut CxxVector<i32>)
+                .bind_lvalue(),
             (1_usize)
-        )) == (9))
+        )
+        .read())
+            == (9))
     );
     assert!(
         ((((iv as u64)
             .wrapping_add(((2_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64)))
             as *mut i32)
-            == (&mut (*CxxVector::element(
-                (&mut *CxxVector::element((&mut vv).bind_lvalue(), (1_usize))).bind_lvalue(),
+            == (&mut (*((CxxVector::element(
+                ((CxxVector::element((&mut vv).bind_lvalue(), (1_usize))).as_ptr()
+                    as *mut CxxVector<i32>)
+                    .bind_lvalue(),
                 (2_usize)
-            )) as *mut i32))
+            ))
+            .as_ptr() as *mut i32)) as *mut i32))
     );
 }
 pub unsafe fn struct_fields_6() {

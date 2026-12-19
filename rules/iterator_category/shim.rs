@@ -12,7 +12,7 @@ use crate::{
     PostfixIncrement, PostfixIncrementUnsafe, PrefixDecrement, PrefixDecrementUnsafe,
     PrefixIncrement, PrefixIncrementUnsafe, Ptr, Subscripting, SubscriptingUnsafe, Subtraction,
     SubtractionAssignment, SubtractionAssignmentUnsafe, SubtractionUnsafe, Swappable,
-    SwappableUnsafe, TotallyOrdered, TotallyOrderedUnsafe, Value, ZeroInitializationUnsafe,
+    SwappableUnsafe, TotallyOrdered, TotallyOrderedUnsafe, Value,
 };
 
 pub trait CppIterator<T: ByteRepr>:
@@ -21,7 +21,8 @@ pub trait CppIterator<T: ByteRepr>:
     + Destructible
     + Swappable
     + ByteRepr
-    + Indirection<IndirectionResult = LvalueRef<T>>
+    + IteratorTraits<ValueType = T>
+    + Indirection
     + PrefixIncrement<PrefixIncrementResult = LvalueRef<Self>>
     + PostfixIncrement<PostfixIncrementResult = Self>
 {
@@ -33,7 +34,8 @@ impl<I, T: ByteRepr> CppIterator<T> for I where
         + Destructible
         + Swappable
         + ByteRepr
-        + Indirection<IndirectionResult = LvalueRef<T>>
+        + IteratorTraits<ValueType = T>
+        + Indirection
         + PrefixIncrement<PrefixIncrementResult = LvalueRef<Self>>
         + PostfixIncrement<PostfixIncrementResult = Self>
 {
@@ -47,9 +49,15 @@ pub trait CppOutputIterator<T: ByteRepr>: CppIterator<T> {}
 
 impl<I, T: ByteRepr> CppOutputIterator<T> for I where I: CppIterator<T> {}
 
-pub trait CppForwardIterator<T: ByteRepr>: CppInputIterator<T> + DefaultConstructible {}
+pub trait CppForwardIterator<T: ByteRepr>:
+    CppInputIterator<T> + DefaultConstructible + Indirection<IndirectionResult = LvalueRef<T>>
+{
+}
 
-impl<I, T: ByteRepr> CppForwardIterator<T> for I where I: CppInputIterator<T> + DefaultConstructible {}
+impl<I, T: ByteRepr> CppForwardIterator<T> for I where
+    I: CppInputIterator<T> + DefaultConstructible + Indirection<IndirectionResult = LvalueRef<T>>
+{
+}
 
 pub trait CppBidirectionalIterator<T: ByteRepr>:
     CppForwardIterator<T>
@@ -167,9 +175,9 @@ macro_rules! iterator_traits {
 // [iterator.traits]/5: the iterator category of a pointer is
 // random_access_iterator_tag.
 iterator_traits!(<T: ByteRepr> Ptr<T>, Ptr<T>, LvalueRef<T>, RandomAccessIteratorTag);
-iterator_traits!(<T: ZeroInitializationUnsafe> *mut T, *mut T, LvalueRefUnsafe<T>, RandomAccessIteratorTag);
+iterator_traits!(<T> *mut T, *mut T, LvalueRefUnsafe<T>, RandomAccessIteratorTag);
 iterator_traits!(
-    <T: ZeroInitializationUnsafe> *const T,
+    <T> *const T,
     *const T,
     LvalueRefUnsafe<T>,
     RandomAccessIteratorTag
@@ -181,7 +189,8 @@ pub trait CppIteratorUnsafe<T>:
     + CopyAssignableUnsafe
     + DestructibleUnsafe
     + SwappableUnsafe
-    + IndirectionUnsafe<IndirectionResult = LvalueRefUnsafe<T>>
+    + IteratorTraits<ValueType = T>
+    + IndirectionUnsafe
     + PrefixIncrementUnsafe<PrefixIncrementResult = LvalueRefUnsafe<Self>>
     + PostfixIncrementUnsafe<PostfixIncrementResult = Self>
 {
@@ -193,7 +202,8 @@ impl<I, T> CppIteratorUnsafe<T> for I where
         + CopyAssignableUnsafe
         + DestructibleUnsafe
         + SwappableUnsafe
-        + IndirectionUnsafe<IndirectionResult = LvalueRefUnsafe<T>>
+        + IteratorTraits<ValueType = T>
+        + IndirectionUnsafe
         + PrefixIncrementUnsafe<PrefixIncrementResult = LvalueRefUnsafe<Self>>
         + PostfixIncrementUnsafe<PostfixIncrementResult = Self>
 {
@@ -208,12 +218,16 @@ pub trait CppOutputIteratorUnsafe<T>: CppIteratorUnsafe<T> {}
 impl<I, T> CppOutputIteratorUnsafe<T> for I where I: CppIteratorUnsafe<T> {}
 
 pub trait CppForwardIteratorUnsafe<T>:
-    CppInputIteratorUnsafe<T> + DefaultConstructibleUnsafe
+    CppInputIteratorUnsafe<T>
+    + DefaultConstructibleUnsafe
+    + IndirectionUnsafe<IndirectionResult = LvalueRefUnsafe<T>>
 {
 }
 
 impl<I, T> CppForwardIteratorUnsafe<T> for I where
-    I: CppInputIteratorUnsafe<T> + DefaultConstructibleUnsafe
+    I: CppInputIteratorUnsafe<T>
+        + DefaultConstructibleUnsafe
+        + IndirectionUnsafe<IndirectionResult = LvalueRefUnsafe<T>>
 {
 }
 
@@ -277,6 +291,8 @@ macro_rules! step_operators {
     };
 }
 
+pub(crate) use step_operators;
+
 macro_rules! step_operators_unsafe {
     (increment $($rest:tt)*) => {
         step_operators_unsafe!(@impl prefix_increment postfix_increment $($rest)*);
@@ -305,6 +321,8 @@ macro_rules! step_operators_unsafe {
         );
     };
 }
+
+pub(crate) use step_operators_unsafe;
 
 macro_rules! bidirectional_operators {
     ($ty:ty, |$it:ident| deref: $deref:expr, next: $next:expr, prev: $prev:expr) => {
@@ -383,6 +401,8 @@ macro_rules! iterator_copy_move {
     };
 }
 
+pub(crate) use iterator_copy_move;
+
 macro_rules! iterator_copy_move_unsafe {
     ($ty:ty, |$src:ident| $copy:expr) => {
         impl<T> crate::ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for $ty {
@@ -432,6 +452,8 @@ macro_rules! iterator_copy_move_unsafe {
         }
     };
 }
+
+pub(crate) use iterator_copy_move_unsafe;
 
 pub enum BidirectionalIterator<T> {
     Map(Value<MapNode<T>>),
@@ -524,7 +546,7 @@ iterator_copy_move_unsafe!(BidirectionalIteratorUnsafe<T>, |it| match it {
 });
 
 iterator_traits!(
-    <T: ZeroInitializationUnsafe> BidirectionalIteratorUnsafe<T>,
+    <T> BidirectionalIteratorUnsafe<T>,
     *mut T,
     LvalueRefUnsafe<T>,
     BidirectionalIteratorTag
@@ -658,7 +680,7 @@ iterator_traits!(
     RandomAccessIteratorTag
 );
 iterator_traits!(
-    <T: ZeroInitializationUnsafe> RandomAccessIteratorUnsafe<T>,
+    <T> RandomAccessIteratorUnsafe<T>,
     *mut T,
     LvalueRefUnsafe<T>,
     RandomAccessIteratorTag
