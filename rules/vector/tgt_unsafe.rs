@@ -367,7 +367,7 @@ unsafe fn f110<
 
 unsafe fn f114<
     'a,
-    T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + ZeroInitialization,
+    T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + Destructible + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -380,7 +380,7 @@ unsafe fn f114<
 }
 
 unsafe fn f122<
-    T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + ZeroInitialization,
+    T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + Destructible + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
