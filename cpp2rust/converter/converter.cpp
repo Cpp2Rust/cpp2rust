@@ -552,7 +552,7 @@ void Converter::EmitRequirementImpls() {
   }
   for (const auto &impl : *requirements_) {
     auto *self = impl.types.front()->getAsTagDecl();
-    if (!self || !IsUserDefinedDecl(self)) {
+    if (!self || !IsUserDefinedDecl(self) || IsImplementedByClass(impl)) {
       continue;
     }
     auto self_name = GetUnboxedTypeAsString(impl.types.front());
@@ -569,6 +569,33 @@ void Converter::EmitRequirementImpls() {
       EmitRequirementMethod(method);
     }
   }
+}
+
+// TODO: remove me.
+bool Converter::IsImplementedByClass(
+    const RuleRegistry::RequirementImpl &impl) {
+  if (impl.trait != RuleRegistry::GetRequirement(ctx_, "Constructor")) {
+    return false;
+  }
+  auto self = impl.types.front();
+  auto args = llvm::ArrayRef(impl.types).drop_front();
+  if (args.empty() ||
+      (args.size() == 1 &&
+       (ctx_.hasSameType(args[0],
+                         ctx_.getLValueReferenceType(self.withConst())) ||
+        ctx_.hasSameType(args[0], ctx_.getRValueReferenceType(self))))) {
+    return true;
+  }
+  return llvm::any_of(implemented_constructors_, [&](const auto *ctor) {
+    return ctx_.hasSameType(ctx_.getCanonicalTagType(ctor->getParent()),
+                            self) &&
+           llvm::equal(ctor->parameters(), args,
+                       [&](const auto *param, clang::QualType arg) {
+                         return !arg->isRecordType() &&
+                                ctx_.hasSameUnqualifiedType(param->getType(),
+                                                            arg);
+                       });
+  });
 }
 
 std::string Converter::GetStoragePointerAsString(std::string object) {
@@ -7490,6 +7517,7 @@ void Converter::EmitConstructorAttrs(const clang::CXXRecordDecl *decl) {
       converted_record_traits_.emplace(record, trait->name);
     }
     attrs += std::format("#[constructor({})]", llvm::join(params, ", "));
+    implemented_constructors_.push_back(ctor);
   }
   if (!attrs.empty()) {
     StrCat("#[derive(Constructors)]", attrs);

@@ -432,6 +432,8 @@ public:
 
   void EmitRequirementImpls();
 
+  bool IsImplementedByClass(const RuleRegistry::RequirementImpl &impl);
+
   std::string GetRequirementArgAsString(clang::QualType type);
 
   virtual std::string GetStoragePointerAsString(std::string object);
@@ -1539,6 +1541,7 @@ private:
                                 const clang::QualType *type = nullptr);
   const char *keyword_unsafe_;
   const std::vector<RuleRegistry::RequirementImpl> *requirements_ = nullptr;
+  std::vector<const clang::CXXConstructorDecl *> implemented_constructors_;
   const char *keyword_mut_;
   std::vector<ExprKind> curr_expr_kind_;
   static std::unordered_map<std::string, std::string> inner_structs_;
