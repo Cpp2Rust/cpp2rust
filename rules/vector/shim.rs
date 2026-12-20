@@ -6,7 +6,7 @@ use std::rc::Rc;
 
 use crate::{
     AllocatorTraits, AllocatorTraitsUnsafe, ArgRepr, AsPointer, ByteRepr, Const, Constructor,
-    ConstructorUnsafe, CopyAssignable, CopyAssignableUnsafe, CopyConstructible,
+    ConstructorUnsafe, ConvertibleTo, ConvertibleToUnsafe, CopyAssignable, CopyAssignableUnsafe, CopyConstructible,
     CopyConstructibleUnsafe, Cpp17CopyInsertable, Cpp17CopyInsertableUnsafe,
     Cpp17EqualityComparable, Cpp17EqualityComparableUnsafe, Cpp17Erasable, Cpp17ErasableUnsafe,
     Cpp17MoveInsertable, Cpp17MoveInsertableUnsafe, CppInputIterator, CppInputIteratorUnsafe,
@@ -16,7 +16,7 @@ use crate::{
     InputIteratorTag, IsThreeWayComparable, IteratorTraits, LessThanComparable,
     LessThanComparableUnsafe, LvalueRef, LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe,
     MoveConstructible, MoveConstructibleUnsafe, NotEqualComparable, NotEqualComparableUnsafe,
-    ParameterObject, ParameterObjectUnsafe, PrefixIncrement, PrefixIncrementUnsafe,
+    ParameterObject, ParameterObjectUnsafe, Predicate, PredicateUnsafe, PrefixIncrement, PrefixIncrementUnsafe,
     PropagateCopyAssignment, PropagateCopyAssignmentUnsafe, PropagateMoveAssignment,
     PropagateMoveAssignmentUnsafe, PropagateSwap, PropagateSwapUnsafe, Ptr, RandomAccessIterator,
     RandomAccessIteratorUnsafe, ReferenceBinding, RvalueRef, RvalueRefUnsafe, StrongOrdering,
@@ -410,6 +410,41 @@ impl<
                 LvalueRef::bind(start.offset(i)),
                 LvalueRef::bind(value.clone()),
             ) {
+                continue;
+            }
+            if kept != i {
+                T::move_assign(
+                    LvalueRef::bind(start.offset(kept)),
+                    RvalueRef::bind(start.offset(i)),
+                );
+            }
+            kept += 1;
+        }
+        Self::truncate(LvalueRef::bind(this), kept);
+        len - kept
+    }
+
+    // [vector.erasure]/2
+    pub fn erase_if<P>(this: LvalueRef<Self>, pred: ParameterObject<P>) -> usize
+    where
+        T: MoveAssignable,
+        P: Predicate<LvalueRef<T>>,
+    {
+        let this = this.as_pointer();
+        let pred = pred.as_pointer();
+        let (start, len) = Self::live(LvalueRef::bind(this.clone()));
+        let mut kept = 0;
+        for i in 0..len {
+            let result: Value<P::InvocableResult> = Rc::new(RefCell::new(P::invoke(
+                LvalueRef::bind(pred.clone()),
+                (LvalueRef::bind(start.offset(i)),),
+            )));
+            let value: Value<bool> = Rc::new(RefCell::new(false));
+            <P::InvocableResult as ConvertibleTo<bool>>::convert(
+                value.as_pointer(),
+                RvalueRef::bind(result.as_pointer()),
+            );
+            if *value.borrow() {
                 continue;
             }
             if kept != i {
@@ -1674,6 +1709,45 @@ impl<
                     LvalueRefUnsafe::bind(start.add(i)),
                     LvalueRefUnsafe::bind(value),
                 ) {
+                    continue;
+                }
+                if kept != i {
+                    T::move_assign(
+                        LvalueRefUnsafe::bind(start.add(kept)),
+                        RvalueRefUnsafe::bind(start.add(i)),
+                    );
+                }
+                kept += 1;
+            }
+            Self::truncate(LvalueRefUnsafe::bind(this), kept);
+            len - kept
+        }
+    }
+
+    // [vector.erasure]/2
+    /// # Safety
+    /// `this` points to a live vector, and `pred` to a live object.
+    pub unsafe fn erase_if<P>(this: LvalueRefUnsafe<Self>, pred: ParameterObjectUnsafe<P>) -> usize
+    where
+        T: MoveAssignableUnsafe,
+        P: PredicateUnsafe<LvalueRefUnsafe<T>>,
+    {
+        let this = this.as_ptr();
+        let pred = pred.as_ptr();
+        unsafe {
+            let (start, len) = ((*this).start, (*this).len);
+            let mut kept = 0;
+            for i in 0..len {
+                let mut result = P::invoke(
+                    LvalueRefUnsafe::bind(pred),
+                    (LvalueRefUnsafe::bind(start.add(i)),),
+                );
+                let mut value = false;
+                <P::InvocableResult as ConvertibleToUnsafe<bool>>::convert(
+                    &raw mut value,
+                    RvalueRefUnsafe::bind(&raw mut result),
+                );
+                if value {
                     continue;
                 }
                 if kept != i {
