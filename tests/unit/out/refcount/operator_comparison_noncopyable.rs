@@ -32,25 +32,6 @@ impl S {
         field!(this, data_).write(data);
     }
 }
-operators!(
-    S,
-    is_equal = |__lhs, __rhs| {
-        ({
-            operator_eq_0(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({
-            operator_lt_1(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

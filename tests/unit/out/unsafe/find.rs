@@ -21,12 +21,6 @@ impl P {
         return (((*this).x) == ((*o).x));
     }
 }
-operators!(
-    P,
-    is_equal = |__lhs, __rhs| {
-        P::operator_eq(LvalueRef::bind(&raw const (*__lhs)), LvalueRef::bind(__rhs))
-    },
-);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -72,9 +66,7 @@ unsafe fn main_0() -> i32 {
                     __it.bind_lvalue_const(),
                     __last.bind_lvalue_const(),
                 ) && !Cpp17EqualityComparable::is_equal(
-                    Indirection::indirection(__it.bind_lvalue_const())
-                        .as_ptr()
-                        .bind_lvalue_const(),
+                    Indirection::indirection(__it.bind_lvalue_const()),
                     (&(*__tmp_0)).bind_lvalue_const(),
                 ) {
                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
@@ -141,9 +133,7 @@ unsafe fn main_0() -> i32 {
                                         __it.bind_lvalue_const(),
                                         __last.bind_lvalue_const(),
                                     ) && !Cpp17EqualityComparable::is_equal(
-                                        Indirection::indirection(__it.bind_lvalue_const())
-                                            .as_ptr()
-                                            .bind_lvalue_const(),
+                                        Indirection::indirection(__it.bind_lvalue_const()),
                                         (&(*__tmp_6)).bind_lvalue_const(),
                                     ) {
                                         PrefixIncrement::prefix_increment(__it.bind_lvalue());
@@ -212,9 +202,7 @@ unsafe fn main_0() -> i32 {
                                     __it.bind_lvalue_const(),
                                     __last.bind_lvalue_const(),
                                 ) && !Cpp17EqualityComparable::is_equal(
-                                    Indirection::indirection(__it.bind_lvalue_const())
-                                        .as_ptr()
-                                        .bind_lvalue_const(),
+                                    Indirection::indirection(__it.bind_lvalue_const()),
                                     (&(*__tmp_11)).bind_lvalue_const(),
                                 ) {
                                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
@@ -283,9 +271,7 @@ unsafe fn main_0() -> i32 {
                                     __it.bind_lvalue_const(),
                                     __last.bind_lvalue_const(),
                                 ) && !Cpp17EqualityComparable::is_equal(
-                                    Indirection::indirection(__it.bind_lvalue_const())
-                                        .as_ptr()
-                                        .bind_lvalue_const(),
+                                    Indirection::indirection(__it.bind_lvalue_const()),
                                     (&(*__tmp_18)).bind_lvalue_const(),
                                 ) {
                                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
@@ -356,9 +342,7 @@ unsafe fn main_0() -> i32 {
                                     __it.bind_lvalue_const(),
                                     __last.bind_lvalue_const(),
                                 ) && !Cpp17EqualityComparable::is_equal(
-                                    Indirection::indirection(__it.bind_lvalue_const())
-                                        .as_ptr()
-                                        .bind_lvalue_const(),
+                                    Indirection::indirection(__it.bind_lvalue_const()),
                                     (&(*__tmp_24)).bind_lvalue_const(),
                                 ) {
                                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
@@ -427,9 +411,7 @@ unsafe fn main_0() -> i32 {
                                     __it.bind_lvalue_const(),
                                     __last.bind_lvalue_const(),
                                 ) && !Cpp17EqualityComparable::is_equal(
-                                    Indirection::indirection(__it.bind_lvalue_const())
-                                        .as_ptr()
-                                        .bind_lvalue_const(),
+                                    Indirection::indirection(__it.bind_lvalue_const()),
                                     (&(*__tmp_32)).bind_lvalue_const(),
                                 ) {
                                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
@@ -460,5 +442,16 @@ unsafe fn main_0() -> i32 {
         )
     };
     return 0;
+}
+impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for P {
+    type EqualResult = bool;
+    unsafe fn equal(__return: *mut bool, a: LvalueRef<Self>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *mut Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(Self::operator_eq(
+            LvalueRef::bind(&raw const (*a)),
+            LvalueRef::bind(b),
+        ));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -44,17 +44,6 @@ impl Key {
         return ({ this.with(|__s| __s.k) } < { o.with(|__s| __s.k) });
     }
 }
-operators!(
-    Key,
-    is_less = |__lhs, __rhs| {
-        ({
-            Key::operator_lt(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
 pub fn make_key_3(__return: Ptr<Key>, mut k: i32) {
     (*made_2.with(Value::clone).borrow_mut()).prefix_inc();
     Key::constructor_1(__return.clone(), k);
@@ -352,7 +341,8 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let entry: Ptr<(Value<Key>, Value<i32>)> =
-                Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).as_pointer();
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer();
             sum += ({ { (*(*entry.upgrade().deref()).0.borrow()).k } } * {
                 (*(*entry.upgrade().deref()).1.borrow())
             });
@@ -372,6 +362,16 @@ fn main_0() -> i32 {
         made_2.with(|rc| *rc.borrow())
     );
     return if ok { 0 } else { 1 };
+}
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Key {
+    type Result = bool;
+    fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(
+            ({ Self::operator_lt(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
+        );
+    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = copies_0.with(|_| ());

@@ -51,45 +51,6 @@ impl p1_convertible_to_Ratio {
         return (this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator));
     }
 }
-operators!(
-    p1_convertible_to_Ratio,
-    is_equal = |__lhs, __rhs| {
-        ({ ({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind((__lhs).clone())) }) } == {
-            ({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind((__rhs).clone())) })
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ({ ({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind((__lhs).clone())) }) } != {
-            ({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind((__rhs).clone())) })
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({ ({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind((__lhs).clone())) }) } < {
-            ({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind((__rhs).clone())) })
-        })
-    },
-    is_greater = |__lhs, __rhs| {
-        ({ ({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind((__lhs).clone())) }) } > {
-            ({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind((__rhs).clone())) })
-        })
-    },
-    is_less_equal = |__lhs, __rhs| {
-        ({ ({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind((__lhs).clone())) }) } <= {
-            ({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind((__rhs).clone())) })
-        })
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        ({ ({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind((__lhs).clone())) }) } >= {
-            ({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind((__rhs).clone())) })
-        })
-    },
-    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind((__lhs).clone())) }),
-            &({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind((__rhs).clone())) }),
-        ))
-    },
-);
 const _: () = assert!(true, "std::convertible_to<int, Meters>");
 const _: () = assert!(!(false), "!std::convertible_to<int, Celsius>");
 const _: () = assert!(true, "std::convertible_to<const Ratio &, int>");
@@ -130,26 +91,14 @@ pub fn test_1() {
             ),)
             {
                 (__tmp_0,) => {
-                    {
-                        let (__return, (__arg0,)) = (
-                            (converted.clone()).with(|__p| __p.0.as_pointer()),
-                            ((*__tmp_0.upgrade().deref()).0.as_pointer().bind_rvalue(),),
-                        );
-                        let __arg0 = __arg0.as_pointer();
-                        p1_convertible_to_Meters::constructor_1(__return.clone(), (__arg0.read()));
-                    };
-                    {
-                        let (__return, (__arg0,)) = (
-                            (converted.clone()).with(|__p| __p.1.as_pointer()),
-                            ((*__tmp_0.upgrade().deref()).1.as_pointer().bind_rvalue(),),
-                        );
-                        let __arg0 = __arg0.as_pointer();
-                        __return.write(
-                            ({
-                                p1_convertible_to_Ratio::to_i32(LvalueRef::bind((__arg0).clone()))
-                            }),
-                        );
-                    };
+                    <p1_convertible_to_Meters as ConstructibleFrom<_>>::construct(
+                        (converted.clone()).with(|__p| __p.0.as_pointer()),
+                        ((*__tmp_0.upgrade().deref()).0.as_pointer().bind_rvalue(),),
+                    );
+                    <i32 as ConstructibleFrom<_>>::construct(
+                        (converted.clone()).with(|__p| __p.1.as_pointer()),
+                        ((*__tmp_0.upgrade().deref()).1.as_pointer().bind_rvalue(),),
+                    );
                 }
             }
         }
@@ -167,22 +116,14 @@ pub fn test_2() {
         Rc::new(RefCell::new((2 as i16))),
     )));
     object!(converted, ((Value<i64>, Value<i32>)), |converted| {
-        {
-            let (__return, (__arg0,)) = (
-                (converted.clone()).with(|__p| __p.0.as_pointer()),
-                ((*source.borrow()).0.as_pointer().bind_lvalue(),),
-            );
-            let __arg0 = __arg0.as_pointer();
-            __return.write(((__arg0.read()) as i64));
-        };
-        {
-            let (__return, (__arg0,)) = (
-                (converted.clone()).with(|__p| __p.1.as_pointer()),
-                ((*source.borrow()).1.as_pointer().bind_lvalue(),),
-            );
-            let __arg0 = __arg0.as_pointer();
-            __return.write(((__arg0.read()) as i32));
-        };
+        <i64 as ConstructibleFrom<_>>::construct(
+            (converted.clone()).with(|__p| __p.0.as_pointer()),
+            ((*source.borrow()).0.as_pointer().bind_lvalue(),),
+        );
+        <i32 as ConstructibleFrom<_>>::construct(
+            (converted.clone()).with(|__p| __p.1.as_pointer()),
+            ((*source.borrow()).1.as_pointer().bind_lvalue(),),
+        );
     });
     assert!(
         ({
@@ -200,22 +141,14 @@ pub fn test_2() {
         ),)
         {
             (__tmp_2,) => {
-                {
-                    let (__return, (__arg0,)) = (
-                        (flags.clone()).with(|__p| __p.0.as_pointer()),
-                        ((*__tmp_2.upgrade().deref()).0.as_pointer().bind_rvalue(),),
-                    );
-                    let __arg0 = __arg0.as_pointer();
-                    __return.write(((__arg0.read()) != 0));
-                };
-                {
-                    let (__return, (__arg0,)) = (
-                        (flags.clone()).with(|__p| __p.1.as_pointer()),
-                        ((*__tmp_2.upgrade().deref()).1.as_pointer().bind_rvalue(),),
-                    );
-                    let __arg0 = __arg0.as_pointer();
-                    __return.write(((__arg0.read()) as f64));
-                };
+                <bool as ConstructibleFrom<_>>::construct(
+                    (flags.clone()).with(|__p| __p.0.as_pointer()),
+                    ((*__tmp_2.upgrade().deref()).0.as_pointer().bind_rvalue(),),
+                );
+                <f64 as ConstructibleFrom<_>>::construct(
+                    (flags.clone()).with(|__p| __p.1.as_pointer()),
+                    ((*__tmp_2.upgrade().deref()).1.as_pointer().bind_rvalue(),),
+                );
             }
         }
     });
@@ -229,5 +162,18 @@ fn main_0() -> i32 {
     ({ test_1() });
     ({ test_2() });
     return 0;
+}
+impl ConstructibleFrom<(RvalueRef<i32>,)> for p1_convertible_to_Meters {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<i32>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        p1_convertible_to_Meters::constructor_1(__return.clone(), (args.read()));
+    }
+}
+impl ConversionFunction<i32> for p1_convertible_to_Ratio {
+    fn convert(__return: Ptr<i32>, from: RvalueRef<Self>) {
+        let from = from.as_pointer();
+        __return.write(({ Self::to_i32(LvalueRef::bind((from).clone())) }));
+    }
 }
 pub fn __cpp2rust_init_globals() {}

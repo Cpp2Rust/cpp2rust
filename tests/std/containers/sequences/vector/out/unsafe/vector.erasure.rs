@@ -48,21 +48,6 @@ impl p1_erase_records_Item {
         return (((*this).key) == ((*other).key));
     }
 }
-operators!(
-    p1_erase_records_Item,
-    is_equal = |__lhs, __rhs| {
-        p1_erase_records_Item::operator_eq(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        )
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !(p1_erase_records_Item::operator_eq(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        ))
-    },
-);
 pub unsafe fn test_1() {
     object!(v, (CxxVector<p1_erase_records_Item>), |v| {
         Constructor::constructor(
@@ -117,5 +102,18 @@ unsafe fn main_0() -> i32 {
     test_0();
     test_1();
     return 0;
+}
+impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p1_erase_records_Item
+{
+    type EqualResult = bool;
+    unsafe fn equal(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(Self::operator_eq(
+            LvalueRef::bind(&raw const (*a)),
+            LvalueRef::bind(b),
+        ));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

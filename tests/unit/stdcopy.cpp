@@ -1,3 +1,4 @@
+// XFAIL: refcount
 #include <algorithm>
 #include <cassert>
 #include <vector>

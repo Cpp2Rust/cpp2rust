@@ -32,21 +32,6 @@ impl S {
         (&raw mut (*this).data_).write(data);
     }
 }
-operators!(
-    S,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _x: *const S = __lhs;
-            operator_eq_0(LvalueRef::bind(_x), LvalueRef::bind(__rhs))
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({
-            let _x: *const S = __lhs;
-            operator_lt_1(LvalueRef::bind(_x), LvalueRef::bind(__rhs))
-        })
-    },
-);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

@@ -158,8 +158,14 @@ fn f25<
     a0: &mut (Value<T1>, Value<T2>),
     a1: (Value<T3>, Value<T4>),
 ) -> &mut (Value<T1>, Value<T2>) {
-    T1::assign_from(a0.0.as_pointer(), a1.0.as_pointer().bind_lvalue_const());
-    T2::assign_from(a0.1.as_pointer(), a1.1.as_pointer().bind_lvalue_const());
+    T1::assign_from(
+        a0.0.as_pointer().bind_lvalue(),
+        a1.0.as_pointer().bind_lvalue_const(),
+    );
+    T2::assign_from(
+        a0.1.as_pointer().bind_lvalue(),
+        a1.1.as_pointer().bind_lvalue_const(),
+    );
     a0
 }
 
@@ -173,8 +179,14 @@ fn f26<
     a0: &'a mut (Value<T1>, Value<T2>),
     a1: &mut (Value<T3>, Value<T4>),
 ) -> &'a mut (Value<T1>, Value<T2>) {
-    T1::assign_from(a0.0.as_pointer(), a1.0.as_pointer().bind_rvalue());
-    T2::assign_from(a0.1.as_pointer(), a1.1.as_pointer().bind_rvalue());
+    T1::assign_from(
+        a0.0.as_pointer().bind_lvalue(),
+        a1.0.as_pointer().bind_rvalue(),
+    );
+    T2::assign_from(
+        a0.1.as_pointer().bind_lvalue(),
+        a1.1.as_pointer().bind_rvalue(),
+    );
     a0
 }
 

@@ -416,11 +416,6 @@ fn main_0() -> i32 {
                     (__tmp_2.as_pointer()).write(CxxVector::end((vec_.as_pointer()).bind_lvalue()))
                 ))
                 .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = __arg0.as_pointer();
-                    Counted::constructor_2(__return.clone(), LvalueRef::bind((__arg0).clone()));
-                },
             );
         }
     });
@@ -472,6 +467,13 @@ fn main_0() -> i32 {
             && (copies_0.with(|rc| *rc.borrow()) == (before + 3)))
     );
     return 0;
+}
+impl ConstructibleFrom<(LvalueRef<Self>,)> for Counted {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Counted::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
+    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = copies_0.with(|_| ());

@@ -35,9 +35,9 @@ fn f1<T1: CppRandomAccessIterator<T2>, T2: LessThanComparable + Clone + ByteRepr
 
 fn f2<
     T1: CppInputIterator<T3>,
-    T2: CppIterator<T4>,
+    T2: CppIterator<T4> + Indirection<IndirectionResult = LvalueRef<T4>>,
     T3: ByteRepr,
-    T4: AssignableFrom<IndirectionResult<T1>> + ByteRepr,
+    T4: AssignableFrom<<T1 as Indirection>::IndirectionResult> + ByteRepr,
 >(
     ret: Ptr<T2>,
     a0: ParameterObject<T1>,
@@ -52,7 +52,7 @@ fn f2<
         __last.as_pointer().bind_lvalue_const(),
     ) {
         T4::assign_from(
-            Indirection::indirection(__out.as_pointer().bind_lvalue_const()).as_pointer(),
+            Indirection::indirection(__out.as_pointer().bind_lvalue_const()),
             Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
         );
         PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
@@ -61,7 +61,11 @@ fn f2<
     MoveConstructible::move_constructor(ret, __out.as_pointer().bind_rvalue());
 }
 
-fn f3<T1: CppInputIterator<T3>, T2: ByteRepr, T3: Cpp17EqualityComparable<T2> + ByteRepr>(
+fn f3<
+    T1: CppInputIterator<T3>,
+    T2: ByteRepr,
+    T3: Cpp17EqualityComparable<T2, <T1 as Indirection>::IndirectionResult> + ByteRepr,
+>(
     ret: Ptr<T1>,
     a0: ParameterObject<T1>,
     a1: ParameterObject<T1>,
@@ -73,9 +77,7 @@ fn f3<T1: CppInputIterator<T3>, T2: ByteRepr, T3: Cpp17EqualityComparable<T2> + 
         __it.as_pointer().bind_lvalue_const(),
         __last.as_pointer().bind_lvalue_const(),
     ) && !Cpp17EqualityComparable::is_equal(
-        Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-            .as_pointer()
-            .bind_lvalue_const(),
+        Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
         a2.clone().bind_lvalue_const(),
     ) {
         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
@@ -125,7 +127,14 @@ fn f6<T1: CppRandomAccessIterator<T3>, T2, T3: Clone + ByteRepr>(
     reorder(__order, __at);
 }
 
-fn f8<T1: CppInputIterator<T2> + ZeroInitialization, T2: LessThanComparable>(
+fn f8<
+    T1: CppInputIterator<T2> + ZeroInitialization,
+    T2: LessThanComparable<
+            T2,
+            <T1 as Indirection>::IndirectionResult,
+            <T1 as Indirection>::IndirectionResult,
+        >,
+>(
     ret: Ptr<T1>,
     a0: ParameterObject<T1>,
     a1: ParameterObject<T1>,
@@ -146,12 +155,8 @@ fn f8<T1: CppInputIterator<T2> + ZeroInitialization, T2: LessThanComparable>(
             __last.as_pointer().bind_lvalue_const(),
         ) {
             if LessThanComparable::is_less(
-                Indirection::indirection(__best.as_pointer().bind_lvalue_const())
-                    .as_pointer()
-                    .bind_lvalue_const(),
-                Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                    .as_pointer()
-                    .bind_lvalue_const(),
+                Indirection::indirection(__best.as_pointer().bind_lvalue_const()),
+                Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
             ) {
                 CopyAssignable::copy_assign(
                     __best.as_pointer().bind_lvalue(),
@@ -169,8 +174,10 @@ fn f9<T1: Swappable>(a0: LvalueRef<T1>, a1: LvalueRef<T1>) {
 }
 
 fn f10<
-    T1: CppInputIterator<T2> + ZeroInitialization,
-    T2: Cpp17EqualityComparable<T2> + TriviallyCopyable + ByteRepr,
+    T1: CppInputIterator<T2> + Indirection<IndirectionResult = LvalueRef<T2>> + ZeroInitialization,
+    T2: Cpp17EqualityComparable<T2, LvalueRef<T2>, LvalueRef<T2>>
+        + AssignableFrom<LvalueRef<T2>>
+        + ByteRepr,
 >(
     ret: Ptr<T1>,
     a0: ParameterObject<T1>,
@@ -194,21 +201,14 @@ fn f10<
             __last.as_pointer().bind_lvalue_const(),
         ) {
             if !Cpp17EqualityComparable::is_equal(
-                Indirection::indirection(__write.as_pointer().bind_lvalue_const())
-                    .as_pointer()
-                    .bind_lvalue_const(),
-                Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                    .as_pointer()
-                    .bind_lvalue_const(),
+                Indirection::indirection(__write.as_pointer().bind_lvalue_const()),
+                Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
             ) {
                 PrefixIncrement::prefix_increment(__write.as_pointer().bind_lvalue());
-                Indirection::indirection(__write.as_pointer().bind_lvalue_const())
-                    .as_pointer()
-                    .write(
-                        Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                            .as_pointer()
-                            .read(),
-                    );
+                T2::assign_from(
+                    Indirection::indirection(__write.as_pointer().bind_lvalue_const()),
+                    Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
+                );
             }
             PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
         }
@@ -218,7 +218,7 @@ fn f10<
 }
 
 fn f12<
-    T1: CppInputIterator<T3>,
+    T1: CppInputIterator<T3> + Indirection<IndirectionResult = LvalueRef<T3>>,
     T2: ByteRepr,
     T3: AssignableFrom<LvalueRef<Const<T2>>> + ByteRepr,
 >(
@@ -233,18 +233,21 @@ fn f12<
         __last.as_pointer().bind_lvalue_const(),
     ) {
         T3::assign_from(
-            Indirection::indirection(__it.as_pointer().bind_lvalue_const()).as_pointer(),
+            Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
             a2.clone().bind_lvalue_const(),
         );
         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
     }
 }
 
-fn f13<T1: CppInputIterator<i8>>(
+fn f13<T1: CppInputIterator<T2>, T2: ByteRepr>(
     a0: ParameterObject<T1>,
     a1: ParameterObject<T1>,
     a2: Ptr<::std::fs::File>,
-) -> Ptr<::std::fs::File> {
+) -> Ptr<::std::fs::File>
+where
+    <T1 as Indirection>::IndirectionResult: ConvertibleTo<i8>,
+{
     let __it = a0;
     let __last = a1;
     let mut __bytes: Vec<u8> = Vec::new();
@@ -252,11 +255,12 @@ fn f13<T1: CppInputIterator<i8>>(
         __it.as_pointer().bind_lvalue_const(),
         __last.as_pointer().bind_lvalue_const(),
     ) {
-        __bytes.push(
-            Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                .as_pointer()
-                .read() as u8,
-        );
+        let __c: Value<i8> = Rc::new(RefCell::new(0));
+        let __r: Value<<T1 as Indirection>::IndirectionResult> = Rc::new(RefCell::new(
+            Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
+        ));
+        ConvertibleTo::convert(__c.as_pointer(), __r.as_pointer().bind_rvalue());
+        __bytes.push(__c.as_pointer().read() as u8);
         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
     }
     a2.with(|__out| {

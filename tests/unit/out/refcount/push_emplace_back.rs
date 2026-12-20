@@ -88,11 +88,6 @@ pub fn push_local_from_field_1(mut jpg: Ptr<JPEGData>, mut cond: bool) {
                         __tmp_3 = Rc::new(RefCell::new(head.decay().offset((3) as isize)))
                     ))
                     .bind_parameter_object(),
-                    |__dst, __src| {
-                        let (__return, (__arg0,)) = (__dst, (__src,));
-                        let __arg0 = __arg0.as_pointer();
-                        __return.write((__arg0.read()));
-                    },
                 );
             }))
             .bind_rvalue(),
@@ -137,11 +132,6 @@ pub fn emplace_local_from_field_4(mut jpg: Ptr<JPEGData>, mut cond: bool) {
                             __tmp_5 = Rc::new(RefCell::new(head.decay().offset((3) as isize)))
                         ))
                         .bind_parameter_object(),
-                        |__dst, __src| {
-                            let (__return, (__arg0,)) = (__dst, (__src,));
-                            let __arg0 = __arg0.as_pointer();
-                            __return.write((__arg0.read()));
-                        },
                     );
                 };
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -422,11 +412,6 @@ pub fn emplace_from_element_14(mut v: Ptr<CxxVector<CxxVector<u8>>>) {
                             __tmp_8 = Rc::new(RefCell::new((*p.borrow()).offset((3) as isize)))
                         ))
                         .bind_parameter_object(),
-                        |__dst, __src| {
-                            let (__return, (__arg0,)) = (__dst, (__src,));
-                            let __arg0 = __arg0.as_pointer();
-                            __return.write((__arg0.read()));
-                        },
                     );
                 };
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -526,11 +511,6 @@ pub fn emplace_from_sibling_18(mut s: Ptr<Bytes>) {
                             __tmp_10 = Rc::new(RefCell::new((*p.borrow()).offset((3) as isize)))
                         ))
                         .bind_parameter_object(),
-                        |__dst, __src| {
-                            let (__return, (__arg0,)) = (__dst, (__src,));
-                            let __arg0 = __arg0.as_pointer();
-                            __return.write((__arg0.read()));
-                        },
                     );
                 };
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -560,7 +540,8 @@ pub fn push_addresses_19(
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let chunk: Ptr<Chunk> =
-                Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).as_pointer();
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer();
             CxxVector::push_back_rvalue(
                 ((dest).clone()).bind_lvalue(),
                 ((Rc::new(RefCell::new((chunk).clone()))).as_pointer()).bind_rvalue(),

@@ -56,15 +56,6 @@ impl MoveAssignable for Tracked {
         return LvalueRef::bind(&mut (*this));
     }
 }
-operators!(
-    Tracked,
-    is_less = |__lhs, __rhs| {
-        ({
-            let _a: *const Tracked = __lhs;
-            operator_lt_1(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
-        })
-    },
-);
 impl Default for Tracked {
     fn default() -> Self {
         unsafe { Tracked { v: 0 } }
@@ -95,15 +86,6 @@ impl MoveOnly {
         (&raw mut (*this).v).write(v);
     }
 }
-operators!(
-    MoveOnly,
-    is_less = |__lhs, __rhs| {
-        ({
-            let _a: *const MoveOnly = __lhs;
-            operator_lt_3(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
-        })
-    },
-);
 pub unsafe fn operator_lt_3(a: LvalueRef<Const<MoveOnly>>, b: LvalueRef<Const<MoveOnly>>) -> bool {
     let a = (a.as_ptr() as *const MoveOnly);
     let b = (b.as_ptr() as *const MoveOnly);
@@ -124,28 +106,13 @@ impl Bag {
         DefaultConstructible::default_constructor((&raw mut (*this).items));
     }
 }
-operators!(
-    Bag,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _a: *const Bag = __lhs;
-            operator_eq_4(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({
-            let _a: *const Bag = __lhs;
-            operator_lt_5(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
-        })
-    },
-);
-pub unsafe fn operator_lt_5(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
+pub unsafe fn operator_lt_4(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
     let a = (a.as_ptr() as *const Bag);
     let b = (b.as_ptr() as *const Bag);
     return ((CxxVector::size((&(*a).items).bind_lvalue_const()))
         < (CxxVector::size((&(*b).items).bind_lvalue_const())));
 }
-pub unsafe fn operator_eq_4(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
+pub unsafe fn operator_eq_5(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
     let a = (a.as_ptr() as *const Bag);
     let b = (b.as_ptr() as *const Bag);
     return ((CxxVector::size((&(*a).items).bind_lvalue_const()))
@@ -734,9 +701,7 @@ unsafe fn main_0() -> i32 {
                         __it.bind_lvalue_const(),
                         __last.bind_lvalue_const(),
                     ) && !Cpp17EqualityComparable::is_equal(
-                        Indirection::indirection(__it.bind_lvalue_const())
-                            .as_ptr()
-                            .bind_lvalue_const(),
+                        Indirection::indirection(__it.bind_lvalue_const()),
                         (&(bags[(1) as usize])).bind_lvalue_const(),
                     ) {
                         PrefixIncrement::prefix_increment(__it.bind_lvalue());
@@ -796,12 +761,8 @@ unsafe fn main_0() -> i32 {
                             __last.bind_lvalue_const(),
                         ) {
                             if LessThanComparable::is_less(
-                                Indirection::indirection((&raw mut __tmp_21).bind_lvalue_const())
-                                    .as_ptr()
-                                    .bind_lvalue_const(),
-                                Indirection::indirection(__it.bind_lvalue_const())
-                                    .as_ptr()
-                                    .bind_lvalue_const(),
+                                Indirection::indirection((&raw mut __tmp_21).bind_lvalue_const()),
+                                Indirection::indirection(__it.bind_lvalue_const()),
                             ) {
                                 CopyAssignable::copy_assign(
                                     (&raw mut __tmp_21).bind_lvalue(),
@@ -1037,6 +998,71 @@ unsafe fn main_0() -> i32 {
             && (((*CxxVector::element((&mut moves).bind_lvalue(), (2_usize))).v) == (1)))
     );
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
+}
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Tracked {
+    type Result = bool;
+    unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(
+            ({
+                let _a: *const Self = a;
+                operator_lt_1(LvalueRef::bind(_a), LvalueRef::bind(b))
+            }),
+        );
+    }
+}
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Bag {
+    type Result = bool;
+    unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(
+            ({
+                let _a: *const Self = a;
+                operator_lt_4(LvalueRef::bind(_a), LvalueRef::bind(b))
+            }),
+        );
+    }
+}
+impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for Bag {
+    type EqualResult = bool;
+    unsafe fn equal(__return: *mut bool, a: LvalueRef<Self>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *mut Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(
+            ({
+                let _a: *const Self = a;
+                operator_eq_5(LvalueRef::bind(_a), LvalueRef::bind(b))
+            }),
+        );
+    }
+}
+impl LessThanComparable<Self, LvalueRef<Self>, LvalueRef<Self>> for Bag {
+    type Result = bool;
+    unsafe fn less(__return: *mut bool, a: LvalueRef<Self>, b: LvalueRef<Self>) {
+        let a = (a.as_ptr() as *mut Self);
+        let b = (b.as_ptr() as *mut Self);
+        __return.write(
+            ({
+                let _a: *const Self = a;
+                operator_lt_4(LvalueRef::bind(_a), LvalueRef::bind(b))
+            }),
+        );
+    }
+}
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for MoveOnly {
+    type Result = bool;
+    unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(
+            ({
+                let _a: *const Self = a;
+                operator_lt_3(LvalueRef::bind(_a), LvalueRef::bind(b))
+            }),
+        );
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const copies_0);

@@ -40,7 +40,7 @@ pub fn total_2(v: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut x: i32 =
-                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const())
+                ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                     .as_pointer()
                     .read());
             s += x;

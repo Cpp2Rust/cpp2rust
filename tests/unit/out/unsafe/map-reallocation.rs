@@ -81,7 +81,8 @@ unsafe fn main_0() -> i32 {
             (&mut __end1).bind_lvalue_const(),
         ) {
             let pair: *mut (i32, i32) =
-                &mut (*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+                &mut (*((Indirection::indirection((&mut __begin1).bind_lvalue_const())).as_ptr()
+                    as *mut (i32, i32)));
             assert!((((*pair).0) > (prev)));
             prev = (*pair).0;
         }

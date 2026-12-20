@@ -53,7 +53,8 @@ pub unsafe fn sum_1(v: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
             )
         } {
             'for_body: {
-                total += (*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr());
+                total += (*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr()
+                    as *const i32));
             }
             PrefixIncrement::prefix_increment((&mut it).bind_lvalue()).as_ptr();
         }
@@ -108,7 +109,7 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_1: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         assert!(
-            ((*Indirection::indirection(
+            ((*((Indirection::indirection(
                 (temporary!(
                     __tmp_1,
                     (&raw mut __tmp_1).write(CxxVector::begin(
@@ -118,8 +119,8 @@ unsafe fn main_0() -> i32 {
                     ))
                 ))
                 .bind_lvalue_const()
-            )
-            .as_ptr())
+            ))
+            .as_ptr() as *mut i32))
                 == (8))
         )
     };

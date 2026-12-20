@@ -150,7 +150,8 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let pair: Ptr<(Value<i32>, Value<i32>)> =
-                Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).as_pointer();
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer();
             assert!(({ ({ (*(*pair.upgrade().deref()).0.borrow()) } > { prev }) }));
             prev = (*(*pair.upgrade().deref()).0.borrow());
         }

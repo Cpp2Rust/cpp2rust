@@ -77,9 +77,7 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                             __it.as_pointer().bind_lvalue_const(),
                             __last.as_pointer().bind_lvalue_const(),
                         ) && !Cpp17EqualityComparable::is_equal(
-                            Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                                .as_pointer()
-                                .bind_lvalue_const(),
+                            Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                             (sigma.offset((i) as isize)).clone().bind_lvalue_const(),
                         ) {
                             PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
@@ -165,7 +163,7 @@ pub fn sum_4(v: LvalueRef<CxxVector<i32>>) -> i32 {
             )
         } {
             'for_body: {
-                s += (Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+                s += ((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
                     .as_pointer()
                     .read());
             }

@@ -14,138 +14,31 @@ pub struct S {
     #[offset(0)]
     pub v: u32,
 }
-operators!(
-    S,
-    multiplication_assignment = |__lhs, __rhs| -> LvalueRef<S> {
-        (LvalueRef::bind(
-            ({
-                operator_mul_assign_0(
-                    LvalueRef::bind((__lhs).clone()),
-                    LvalueRef::bind((__rhs).clone()),
-                )
-            })
-            .as_pointer(),
-        ))
-    },
-    division_assignment = |__lhs, __rhs| -> LvalueRef<S> {
-        (LvalueRef::bind(
-            ({
-                operator_div_assign_1(
-                    LvalueRef::bind((__lhs).clone()),
-                    LvalueRef::bind((__rhs).clone()),
-                )
-            })
-            .as_pointer(),
-        ))
-    },
-    remainder_assignment = |__lhs, __rhs| -> LvalueRef<S> {
-        (LvalueRef::bind(
-            ({
-                operator_rem_assign_2(
-                    LvalueRef::bind((__lhs).clone()),
-                    LvalueRef::bind((__rhs).clone()),
-                )
-            })
-            .as_pointer(),
-        ))
-    },
-    addition_assignment = |__lhs, __rhs| -> LvalueRef<S> {
-        (LvalueRef::bind(
-            ({
-                operator_add_assign_3(
-                    LvalueRef::bind((__lhs).clone()),
-                    LvalueRef::bind((__rhs).clone()),
-                )
-            })
-            .as_pointer(),
-        ))
-    },
-    subtraction_assignment = |__lhs, __rhs| -> LvalueRef<S> {
-        (LvalueRef::bind(
-            ({
-                operator_sub_assign_4(
-                    LvalueRef::bind((__lhs).clone()),
-                    LvalueRef::bind((__rhs).clone()),
-                )
-            })
-            .as_pointer(),
-        ))
-    },
-    bitwise_and_assignment = |__lhs, __rhs| -> LvalueRef<S> {
-        (LvalueRef::bind(
-            ({
-                operator_bitand_assign_5(
-                    LvalueRef::bind((__lhs).clone()),
-                    LvalueRef::bind((__rhs).clone()),
-                )
-            })
-            .as_pointer(),
-        ))
-    },
-    bitwise_xor_assignment = |__lhs, __rhs| -> LvalueRef<S> {
-        (LvalueRef::bind(
-            ({
-                operator_bitxor_assign_6(
-                    LvalueRef::bind((__lhs).clone()),
-                    LvalueRef::bind((__rhs).clone()),
-                )
-            })
-            .as_pointer(),
-        ))
-    },
-    bitwise_or_assignment = |__lhs, __rhs| -> LvalueRef<S> {
-        (LvalueRef::bind(
-            ({
-                operator_bitor_assign_7(
-                    LvalueRef::bind((__lhs).clone()),
-                    LvalueRef::bind((__rhs).clone()),
-                )
-            })
-            .as_pointer(),
-        ))
-    },
-);
-operators!(
-    S,
-    i32,
-    left_shift_assignment = |__lhs, __rhs| -> LvalueRef<S> {
-        (LvalueRef::bind(
-            ({ operator_shl_assign_8(LvalueRef::bind((__lhs).clone()), (__rhs.read())) })
-                .as_pointer(),
-        ))
-    },
-    right_shift_assignment = |__lhs, __rhs| -> LvalueRef<S> {
-        (LvalueRef::bind(
-            ({ operator_shr_assign_9(LvalueRef::bind((__lhs).clone()), (__rhs.read())) })
-                .as_pointer(),
-        ))
-    },
-);
-pub fn operator_add_assign_3(a: LvalueRef<S>, b: LvalueRef<Const<S>>) -> LvalueRef<S> {
+pub fn operator_add_assign_0(a: LvalueRef<S>, b: LvalueRef<Const<S>>) -> LvalueRef<S> {
     let a = a.as_pointer();
     let b = b.as_pointer();
     field!(a, v).write({ (a.with(|__s| __s.v)).wrapping_add(b.with(|__s| __s.v)) });
     return LvalueRef::bind((a).clone());
 }
-pub fn operator_sub_assign_4(a: LvalueRef<S>, b: LvalueRef<Const<S>>) -> LvalueRef<S> {
+pub fn operator_sub_assign_1(a: LvalueRef<S>, b: LvalueRef<Const<S>>) -> LvalueRef<S> {
     let a = a.as_pointer();
     let b = b.as_pointer();
     field!(a, v).write({ (a.with(|__s| __s.v)).wrapping_sub(b.with(|__s| __s.v)) });
     return LvalueRef::bind((a).clone());
 }
-pub fn operator_mul_assign_0(a: LvalueRef<S>, b: LvalueRef<Const<S>>) -> LvalueRef<S> {
+pub fn operator_mul_assign_2(a: LvalueRef<S>, b: LvalueRef<Const<S>>) -> LvalueRef<S> {
     let a = a.as_pointer();
     let b = b.as_pointer();
     field!(a, v).write({ (a.with(|__s| __s.v)).wrapping_mul(b.with(|__s| __s.v)) });
     return LvalueRef::bind((a).clone());
 }
-pub fn operator_div_assign_1(a: LvalueRef<S>, b: LvalueRef<Const<S>>) -> LvalueRef<S> {
+pub fn operator_div_assign_3(a: LvalueRef<S>, b: LvalueRef<Const<S>>) -> LvalueRef<S> {
     let a = a.as_pointer();
     let b = b.as_pointer();
     field!(a, v).write({ (a.with(|__s| __s.v)).wrapping_div(b.with(|__s| __s.v)) });
     return LvalueRef::bind((a).clone());
 }
-pub fn operator_rem_assign_2(a: LvalueRef<S>, b: LvalueRef<Const<S>>) -> LvalueRef<S> {
+pub fn operator_rem_assign_4(a: LvalueRef<S>, b: LvalueRef<Const<S>>) -> LvalueRef<S> {
     let a = a.as_pointer();
     let b = b.as_pointer();
     field!(a, v).write({ (a.with(|__s| __s.v)).wrapping_rem(b.with(|__s| __s.v)) });
@@ -160,7 +53,7 @@ pub fn operator_bitand_assign_5(a: LvalueRef<S>, b: LvalueRef<Const<S>>) -> Lval
     };
     return LvalueRef::bind((a).clone());
 }
-pub fn operator_bitor_assign_7(a: LvalueRef<S>, b: LvalueRef<Const<S>>) -> LvalueRef<S> {
+pub fn operator_bitor_assign_6(a: LvalueRef<S>, b: LvalueRef<Const<S>>) -> LvalueRef<S> {
     let a = a.as_pointer();
     let b = b.as_pointer();
     {
@@ -169,7 +62,7 @@ pub fn operator_bitor_assign_7(a: LvalueRef<S>, b: LvalueRef<Const<S>>) -> Lvalu
     };
     return LvalueRef::bind((a).clone());
 }
-pub fn operator_bitxor_assign_6(a: LvalueRef<S>, b: LvalueRef<Const<S>>) -> LvalueRef<S> {
+pub fn operator_bitxor_assign_7(a: LvalueRef<S>, b: LvalueRef<Const<S>>) -> LvalueRef<S> {
     let a = a.as_pointer();
     let b = b.as_pointer();
     {
@@ -199,32 +92,32 @@ pub fn main() {
 fn main_0() -> i32 {
     let a: Value<S> = Rc::new(RefCell::new(S { v: 6_u32 }));
     let b: Value<S> = Rc::new(RefCell::new(S { v: 4_u32 }));
-    operator_add_assign_3(
+    operator_add_assign_0(
         LvalueRef::bind(a.as_pointer()),
         LvalueRef::bind(b.as_pointer()),
     );
     assert!(({ (*a.borrow()).v } == 10_u32));
-    operator_sub_assign_4(
+    operator_sub_assign_1(
         LvalueRef::bind(a.as_pointer()),
         LvalueRef::bind(b.as_pointer()),
     );
     assert!(({ (*a.borrow()).v } == 6_u32));
-    operator_mul_assign_0(
+    operator_mul_assign_2(
         LvalueRef::bind(a.as_pointer()),
         LvalueRef::bind(b.as_pointer()),
     );
     assert!(({ (*a.borrow()).v } == 24_u32));
-    operator_div_assign_1(
+    operator_div_assign_3(
         LvalueRef::bind(a.as_pointer()),
         LvalueRef::bind(b.as_pointer()),
     );
     assert!(({ (*a.borrow()).v } == 6_u32));
-    operator_rem_assign_2(
+    operator_rem_assign_4(
         LvalueRef::bind(a.as_pointer()),
         LvalueRef::bind(b.as_pointer()),
     );
     assert!(({ (*a.borrow()).v } == 2_u32));
-    operator_bitor_assign_7(
+    operator_bitor_assign_6(
         LvalueRef::bind(a.as_pointer()),
         LvalueRef::bind(b.as_pointer()),
     );
@@ -234,7 +127,7 @@ fn main_0() -> i32 {
         LvalueRef::bind(b.as_pointer()),
     );
     assert!(({ (*a.borrow()).v } == 4_u32));
-    operator_bitxor_assign_6(
+    operator_bitxor_assign_7(
         LvalueRef::bind(a.as_pointer()),
         LvalueRef::bind(b.as_pointer()),
     );
@@ -244,10 +137,10 @@ fn main_0() -> i32 {
     assert!(({ (*a.borrow()).v } == 12_u32));
     operator_shr_assign_9(LvalueRef::bind(a.as_pointer()), 1);
     assert!(({ (*a.borrow()).v } == 6_u32));
-    operator_add_assign_3(
+    operator_add_assign_0(
         LvalueRef::bind(
             (({
-                operator_add_assign_3(
+                operator_add_assign_0(
                     LvalueRef::bind(a.as_pointer()),
                     LvalueRef::bind(b.as_pointer()),
                 )

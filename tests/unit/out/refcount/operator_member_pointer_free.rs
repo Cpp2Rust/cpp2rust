@@ -27,18 +27,6 @@ pub struct S {
     #[byte_size(4)]
     pub inner: Inner,
 }
-operators!(
-    S,
-    indirection = |__lhs: LvalueRef<S>| -> LvalueRef<Inner> {
-        (LvalueRef::bind(({ operator_deref_0(LvalueRef::bind((__lhs).clone())) }).as_pointer()))
-    },
-);
-operators!(
-    S,
-    address_of = |__lhs: LvalueRef<S>| -> Ptr<i32> {
-        ({ operator_addr_1(LvalueRef::bind((__lhs).clone())) })
-    },
-);
 pub fn operator_deref_0(s: LvalueRef<S>) -> LvalueRef<Inner> {
     let s = s.as_pointer();
     return LvalueRef::bind(field_ptr!(s, inner));

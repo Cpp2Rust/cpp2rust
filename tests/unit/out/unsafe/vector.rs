@@ -293,11 +293,6 @@ unsafe fn main_0() -> i32 {
                     (&raw mut __tmp_16).write(CxxVector::end((&mut src).bind_lvalue()))
                 ))
                 .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *mut i32);
-                    __return.write((*__arg0));
-                },
             ));
         }
     };
@@ -677,7 +672,7 @@ unsafe fn main_0() -> i32 {
             (&mut (7)).bind_rvalue(),
         ))
     });
-    (*Indirection::indirection((&mut inserted).bind_lvalue_const()).as_ptr()) += 1;
+    (*((Indirection::indirection((&mut inserted).bind_lvalue_const())).as_ptr() as *mut i32)) += 1;
     let mut nine: i32 = 9;
     object!(
         inserted_copy,
@@ -703,7 +698,8 @@ unsafe fn main_0() -> i32 {
             ))
         }
     );
-    (*Indirection::indirection((&mut inserted_copy).bind_lvalue_const()).as_ptr()) += 1;
+    (*((Indirection::indirection((&mut inserted_copy).bind_lvalue_const())).as_ptr()
+        as *mut i32)) += 1;
     assert!(
         ((((*CxxVector::element((&mut v16).bind_lvalue(), (0_usize))) == (10))
             && ((*CxxVector::element((&mut v16).bind_lvalue(), (2_usize))) == (8)))
@@ -747,16 +743,12 @@ unsafe fn main_0() -> i32 {
                 .bind_parameter_object(),
                 (&mut (ints.as_mut_ptr())).bind_parameter_object(),
                 (&mut (ints.as_mut_ptr().offset((3) as isize))).bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *mut i32);
-                    __return.write(((*__arg0) as i64));
-                },
             ))
         });
         assert!(
             (((((CxxVector::size((&mut longs).bind_lvalue_const())) == (5_usize))
-                && ((*Indirection::indirection((&mut pos).bind_lvalue_const()).as_ptr())
+                && ((*((Indirection::indirection((&mut pos).bind_lvalue_const())).as_ptr()
+                    as *mut i64))
                     == (1_i64)))
                 && ((*CxxVector::element((&mut longs).bind_lvalue(), (3_usize))) == (3_i64)))
                 && ((*CxxVector::element((&mut longs).bind_lvalue(), (4_usize))) == (20_i64)))
@@ -800,11 +792,6 @@ unsafe fn main_0() -> i32 {
                         (&raw mut __tmp_35).write(CxxVector::end((&mut more).bind_lvalue()))
                     ))
                     .bind_parameter_object(),
-                    |__dst, __src| {
-                        let (__return, (__arg0,)) = (__dst, (__src,));
-                        let __arg0 = (__arg0.as_ptr() as *mut i32);
-                        __return.write(((*__arg0) as i64));
-                    },
                 ));
             }
         };
@@ -837,11 +824,6 @@ unsafe fn main_0() -> i32 {
                     .bind_parameter_object(),
                     (&mut (ints.as_mut_ptr())).bind_parameter_object(),
                     (&mut (ints.as_mut_ptr().offset((2) as isize))).bind_parameter_object(),
-                    |__dst, __src| {
-                        let (__return, (__arg0,)) = (__dst, (__src,));
-                        let __arg0 = (__arg0.as_ptr() as *mut i32);
-                        __return.write(((*__arg0) as f64));
-                    },
                 ));
             }
         };
@@ -874,11 +856,6 @@ unsafe fn main_0() -> i32 {
                     .bind_parameter_object(),
                     (&mut (ints.as_mut_ptr())).bind_parameter_object(),
                     (&mut (ints.as_mut_ptr().offset((3) as isize))).bind_parameter_object(),
-                    |__dst, __src| {
-                        let (__return, (__arg0,)) = (__dst, (__src,));
-                        let __arg0 = (__arg0.as_ptr() as *mut i32);
-                        Wrapped::constructor_1(__return, (*__arg0));
-                    },
                 ));
             }
         };
@@ -925,11 +902,6 @@ unsafe fn main_0() -> i32 {
                         (&raw mut __tmp_43).write(CxxVector::end((&mut more).bind_lvalue()))
                     ))
                     .bind_parameter_object(),
-                    |__dst, __src| {
-                        let (__return, (__arg0,)) = (__dst, (__src,));
-                        let __arg0 = (__arg0.as_ptr() as *mut i32);
-                        __return.write((*__arg0));
-                    },
                 ));
             }
         };
@@ -940,5 +912,12 @@ unsafe fn main_0() -> i32 {
         );
     }
     return 0;
+}
+impl ConstructibleFrom<(LvalueRef<i32>,)> for Wrapped {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<i32>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut i32);
+        Wrapped::constructor_1(__return, (*args));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

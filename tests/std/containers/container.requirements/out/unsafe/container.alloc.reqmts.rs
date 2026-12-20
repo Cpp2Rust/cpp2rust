@@ -52,21 +52,6 @@ impl Alloc_int_ {
         };
     }
 }
-operators!(
-    Alloc_int_,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _a: *const Alloc_int_ = __lhs;
-            operator_eq_3(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            let _a: *const Alloc_int_ = __lhs;
-            operator_eq_3(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
-        })
-    },
-);
 impl Default for Alloc_int_ {
     fn default() -> Self {
         unsafe {
@@ -258,21 +243,6 @@ impl p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
         this.write(<Self as Default>::default());
     }
 }
-operators!(
-    p90_move_assignment_always_equal_AlwaysEqualAlloc_int_,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _arg0: *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ = __lhs;
-            operator_eq_10(LvalueRef::bind(_arg0), LvalueRef::bind(__rhs))
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            let _arg0: *const p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ = __lhs;
-            operator_eq_10(LvalueRef::bind(_arg0), LvalueRef::bind(__rhs))
-        })
-    },
-);
 impl Default for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
     fn default() -> Self {
         unsafe { p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ { id: 0 } }
@@ -334,21 +304,6 @@ impl p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
         };
     }
 }
-operators!(
-    p91_move_assignment_empty_allocator_EmptyAlloc_int_,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _arg0: *const p91_move_assignment_empty_allocator_EmptyAlloc_int_ = __lhs;
-            operator_eq_13(LvalueRef::bind(_arg0), LvalueRef::bind(__rhs))
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            let _arg0: *const p91_move_assignment_empty_allocator_EmptyAlloc_int_ = __lhs;
-            operator_eq_13(LvalueRef::bind(_arg0), LvalueRef::bind(__rhs))
-        })
-    },
-);
 pub unsafe fn operator_eq_13(
     _a0: LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
     _a1: LvalueRef<Const<p91_move_assignment_empty_allocator_EmptyAlloc_int_>>,
@@ -434,6 +389,49 @@ unsafe fn main_0() -> i32 {
     test_14();
     test_15();
     return 0;
+}
+impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Alloc_int_ {
+    type EqualResult = bool;
+    unsafe fn equal(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(
+            ({
+                let _a: *const Self = a;
+                operator_eq_3(LvalueRef::bind(_a), LvalueRef::bind(b))
+            }),
+        );
+    }
+}
+impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_
+{
+    type EqualResult = bool;
+    unsafe fn equal(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(
+            ({
+                let _arg0: *const Self = a;
+                operator_eq_10(LvalueRef::bind(_arg0), LvalueRef::bind(b))
+            }),
+        );
+    }
+}
+impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p91_move_assignment_empty_allocator_EmptyAlloc_int_
+{
+    type EqualResult = bool;
+    unsafe fn equal(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(
+            ({
+                let _arg0: *const Self = a;
+                operator_eq_13(LvalueRef::bind(_arg0), LvalueRef::bind(b))
+            }),
+        );
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const allocations_0);

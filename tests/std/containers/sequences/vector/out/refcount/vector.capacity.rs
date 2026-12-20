@@ -100,7 +100,8 @@ pub fn test_1() {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let f: Ptr<p18_copy_insertable_only_Fixed> =
-                Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).as_pointer();
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer();
             assert!((f.with(|__s| __s.v) == 1));
         }
     }

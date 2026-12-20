@@ -52,61 +52,6 @@ impl S {
         return ((this.with(|__s| __s.v) + i) + 100);
     }
 }
-operators!(
-    S,
-    i32,
-    multiplication = |__return, __lhs, __rhs| -> i32 {
-        __return.write(({ S::operator_mul_6(LvalueRef::bind((__lhs).clone()), (__rhs.read())) }));
-    },
-    addition = |__return, __lhs, __rhs| -> i32 {
-        __return.write(({ S::operator_add_2(LvalueRef::bind((__lhs).clone()), (__rhs.read())) }));
-    },
-    subscripting = |__lhs, __rhs| -> i32 {
-        ({ S::operator_index_9(LvalueRef::bind((__lhs).clone()), (__rhs.read())) })
-    },
-);
-operators!(
-    S,
-    i32,
-    multiplication = |__return, __lhs: RvalueRef<Const<S>>, __rhs: LvalueRef<Const<i32>>| -> i32 {
-        __return.write(({ S::operator_mul_7(RvalueRef::bind((__lhs).clone()), (__rhs.read())) }));
-    },
-);
-operators!(
-    S,
-    i32,
-    addition = |__return, __lhs: LvalueRef<S>, __rhs: LvalueRef<Const<i32>>| -> i32 {
-        __return.write(({ S::operator_add_1(LvalueRef::bind((__lhs).clone()), (__rhs.read())) }));
-    },
-);
-operators!(
-    S,
-    i32,
-    addition = |__return, __lhs: LvalueRef<Volatile<S>>, __rhs: LvalueRef<Const<i32>>| -> i32 {
-        __return.write(({ S::operator_add_3(LvalueRef::bind((__lhs).clone()), (__rhs.read())) }));
-    },
-);
-operators!(
-    S,
-    i32,
-    subtraction = |__return, __lhs: LvalueRef<S>, __rhs: LvalueRef<Const<i32>>| -> i32 {
-        __return.write(({ S::operator_sub_4(LvalueRef::bind((__lhs).clone()), (__rhs.read())) }));
-    },
-);
-operators!(
-    S,
-    i32,
-    subtraction = |__return, __lhs: RvalueRef<S>, __rhs: LvalueRef<Const<i32>>| -> i32 {
-        __return.write(({ S::operator_sub_5(RvalueRef::bind((__lhs).clone()), (__rhs.read())) }));
-    },
-);
-operators!(
-    S,
-    i32,
-    subscripting = |__lhs: LvalueRef<S>, __rhs: LvalueRef<Const<i32>>| -> i32 {
-        ({ S::operator_index_8(LvalueRef::bind((__lhs).clone()), (__rhs.read())) })
-    },
-);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

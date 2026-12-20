@@ -14,17 +14,6 @@ pub struct S {
     #[offset(0)]
     pub v: i32,
 }
-operators!(
-    S,
-    comma = |__lhs, __rhs| -> S {
-        ({
-            operator_comma_0(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
 pub fn operator_comma_0(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> S {
     let a = a.as_pointer();
     let b = b.as_pointer();
