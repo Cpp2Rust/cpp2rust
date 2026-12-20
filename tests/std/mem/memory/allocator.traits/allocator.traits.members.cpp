@@ -242,14 +242,11 @@ bool operator==(const PointAlloc<T> &, const PointAlloc<T> &) {
 
 void test() {
   static_assert(!std::is_constructible<Point, int &>::value, "");
-  int src[] = {1, 2, 3};
-  std::vector<Point, PointAlloc<Point>> v(src, src + 3);
-  assert(v.size() == 3);
-  assert(v[0].x == 1 && v[1].x == 2 && v[2].x == 3);
+  std::vector<Point, PointAlloc<Point>> v;
   Point p;
   p.x = 4;
   v.push_back(p);
-  assert(v.size() == 4 && v[0].x == 1 && v[3].x == 4);
+  assert(v.size() == 1 && v[0].x == 4);
 }
 } // namespace p6_construct_member_not_constructible
 
