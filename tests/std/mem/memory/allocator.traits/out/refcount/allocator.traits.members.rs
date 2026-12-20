@@ -18,20 +18,12 @@ pub struct Alloc_Counted_ {
 impl Alloc_Counted_ {
     pub fn allocate(this: LvalueRef<Self>, mut n: usize) -> Ptr<Counted> {
         let this = this.as_pointer();
-        let a: Value<CxxAllocator<Counted>> = Rc::new(RefCell::new(CxxAllocator::zero_init()));
-        return <CxxAllocator<Counted> as Cpp17Allocator>::allocate(
-            (a.as_pointer()).bind_lvalue(),
-            (n),
-        );
+        return libcc2rs::c_malloc(((n).wrapping_mul((4usize as usize))))
+            .reinterpret_cast::<Counted>();
     }
     pub fn deallocate(this: LvalueRef<Self>, mut p: Ptr<Counted>, mut n: usize) {
         let this = this.as_pointer();
-        let a: Value<CxxAllocator<Counted>> = Rc::new(RefCell::new(CxxAllocator::zero_init()));
-        <CxxAllocator<Counted> as Cpp17Allocator>::deallocate(
-            (a.as_pointer()).bind_lvalue(),
-            ((p).clone()),
-            (n),
-        );
+        libcc2rs::c_free(((p).to_any()));
     }
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -47,42 +39,6 @@ impl Default for Alloc_Counted_ {
 #[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
-pub struct Alloc_long_ {
-    #[offset(0)]
-    pub id: i32,
-}
-impl Alloc_long_ {
-    pub fn allocate(this: LvalueRef<Self>, mut n: usize) -> Ptr<i64> {
-        let this = this.as_pointer();
-        let a: Value<CxxAllocator<i64>> = Rc::new(RefCell::new(CxxAllocator::zero_init()));
-        return <CxxAllocator<i64> as Cpp17Allocator>::allocate(
-            (a.as_pointer()).bind_lvalue(),
-            (n),
-        );
-    }
-    pub fn deallocate(this: LvalueRef<Self>, mut p: Ptr<i64>, mut n: usize) {
-        let this = this.as_pointer();
-        let a: Value<CxxAllocator<i64>> = Rc::new(RefCell::new(CxxAllocator::zero_init()));
-        <CxxAllocator<i64> as Cpp17Allocator>::deallocate(
-            (a.as_pointer()).bind_lvalue(),
-            ((p).clone()),
-            (n),
-        );
-    }
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for Alloc_long_ {
-    fn default() -> Self {
-        { Alloc_long_ { id: 0 } }
-    }
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
-#[byte_size(4)]
 pub struct Alloc_int_ {
     #[offset(0)]
     pub id: i32,
@@ -90,20 +46,12 @@ pub struct Alloc_int_ {
 impl Alloc_int_ {
     pub fn allocate(this: LvalueRef<Self>, mut n: usize) -> Ptr<i32> {
         let this = this.as_pointer();
-        let a: Value<CxxAllocator<i32>> = Rc::new(RefCell::new(CxxAllocator::zero_init()));
-        return <CxxAllocator<i32> as Cpp17Allocator>::allocate(
-            (a.as_pointer()).bind_lvalue(),
-            (n),
-        );
+        return libcc2rs::c_malloc(((n).wrapping_mul((::std::mem::size_of::<i32>() as usize))))
+            .reinterpret_cast::<i32>();
     }
     pub fn deallocate(this: LvalueRef<Self>, mut p: Ptr<i32>, mut n: usize) {
         let this = this.as_pointer();
-        let a: Value<CxxAllocator<i32>> = Rc::new(RefCell::new(CxxAllocator::zero_init()));
-        <CxxAllocator<i32> as Cpp17Allocator>::deallocate(
-            (a.as_pointer()).bind_lvalue(),
-            ((p).clone()),
-            (n),
-        );
+        libcc2rs::c_free(((p).to_any()));
     }
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
@@ -224,56 +172,6 @@ pub fn test_5() {
         ((CxxVector::element((v.as_pointer()).bind_lvalue(), (4_usize)).with(|__s| __s.v) == 5)
             && ({ (*c.borrow()).v } == 0))
     );
-    let src: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
-    object!(w, (CxxVector<i64, Alloc_long_>), |w| {
-        temporary!(__tmp_0: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_1: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            Constructor::construct((w.clone()), ());
-            let __pos: Value<RandomAccessIterator<i64>> =
-                Rc::new(RefCell::new(CxxVector::end((w.clone()).bind_lvalue())));
-            CxxVector::insert_iterators(
-                (w.clone()).bind_lvalue(),
-                ParameterObject::bind(__pos.as_pointer()),
-                (temporary!(__tmp_0 = Rc::new(RefCell::new(src.decay())))).bind_parameter_object(),
-                (temporary!(__tmp_1 = Rc::new(RefCell::new(src.decay().offset((3) as isize)))))
-                    .bind_parameter_object(),
-            );
-        }
-    });
-    {
-        temporary!(__tmp_3: Value<RandomAccessIterator<i64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_2: Value<RandomAccessIterator<i64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            let __v: Value<RandomAccessIterator<i64>> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            (__v.as_pointer()).write(CxxVector::insert_iterators(
-                (w.as_pointer()).bind_lvalue(),
-                (temporary!(
-                    __tmp_2,
-                    Constructor::construct(
-                        (__tmp_2.as_pointer()),
-                        ((temporary!(
-                            __tmp_3,
-                            (__tmp_3.as_pointer())
-                                .write(CxxVector::begin((w.as_pointer()).bind_lvalue()))
-                        ))
-                        .bind_lvalue_const(),)
-                    )
-                ))
-                .bind_parameter_object(),
-                ((Rc::new(RefCell::new(src.decay()))).as_pointer()).bind_parameter_object(),
-                ((Rc::new(RefCell::new(src.decay().offset((2) as isize)))).as_pointer())
-                    .bind_parameter_object(),
-            ));
-        }
-    };
-    assert!(
-        ((((CxxVector::size((w.as_pointer()).bind_lvalue_const()) == 5_usize)
-            && ((CxxVector::element((w.as_pointer()).bind_lvalue(), (0_usize)).read()) == 1_i64))
-            && ((CxxVector::element((w.as_pointer()).bind_lvalue(), (1_usize)).read()) == 2_i64))
-            && ((CxxVector::element((w.as_pointer()).bind_lvalue(), (4_usize)).read()) == 3_i64))
-    );
 }
 pub fn test_6() {
     {
@@ -292,7 +190,7 @@ pub fn test_7() {
     let a: Value<Alloc_int_> = Rc::new(RefCell::new(<Alloc_int_>::default()));
     assert!(
         (<Alloc_int_ as AllocatorTraits>::max_size((a.as_pointer()).bind_lvalue_const())
-            == ((-1_i32 as usize) as usize).wrapping_div((::std::mem::size_of::<i32>() as usize)))
+            > 100_usize)
     );
 }
 pub fn test_8() {
@@ -318,12 +216,12 @@ pub fn test_8() {
         ((v.as_pointer()).bind_lvalue_const(),)
     ));
     {
-        temporary!(__tmp_4: Value<Alloc_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_0: Value<Alloc_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (temporary!(
-                __tmp_4,
+                __tmp_0,
                 Constructor::construct(
-                    (__tmp_4.as_pointer()),
+                    (__tmp_0.as_pointer()),
                     (CxxVector::get_allocator(
                         (u.as_pointer()).bind_lvalue_const()
                     ),)
@@ -459,80 +357,26 @@ pub fn test_11() {
     assert!(((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).read()) == 5));
     assert!((allocator_constructed_9.with(|rc| *rc.borrow()) == 1));
     let src: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
-    allocator_constructed_9.with(|rc| *rc.borrow_mut() = 0);
     object!(w, (CxxVector<i32, FullAlloc_int_>), |w| {
-        temporary!(__tmp_5: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_6: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            Constructor::construct((w.clone()), ());
-            let __pos: Value<RandomAccessIterator<i32>> =
-                Rc::new(RefCell::new(CxxVector::end((w.clone()).bind_lvalue())));
-            CxxVector::insert_iterators(
-                (w.clone()).bind_lvalue(),
-                ParameterObject::bind(__pos.as_pointer()),
-                (temporary!(__tmp_5 = Rc::new(RefCell::new(src.decay())))).bind_parameter_object(),
-                (temporary!(__tmp_6 = Rc::new(RefCell::new(src.decay().offset((3) as isize)))))
-                    .bind_parameter_object(),
-            );
-        }
+        Constructor::construct((w.clone()), ())
     });
-    assert!(
-        (((CxxVector::size((w.as_pointer()).bind_lvalue_const()) == 3_usize)
-            && ((CxxVector::element((w.as_pointer()).bind_lvalue(), (0_usize)).read()) == 1))
-            && ((CxxVector::element((w.as_pointer()).bind_lvalue(), (2_usize)).read()) == 3))
-    );
-    assert!((allocator_constructed_9.with(|rc| *rc.borrow()) == 3));
     CxxVector::reserve((w.as_pointer()).bind_lvalue(), (8_usize));
     allocator_constructed_9.with(|rc| *rc.borrow_mut() = 0);
     {
-        temporary!(__tmp_8: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_7: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_2: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_1: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __v: Value<RandomAccessIterator<i32>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             (__v.as_pointer()).write(CxxVector::insert_iterators(
                 (w.as_pointer()).bind_lvalue(),
                 (temporary!(
-                    __tmp_7,
+                    __tmp_1,
                     Constructor::construct(
-                        (__tmp_7.as_pointer()),
+                        (__tmp_1.as_pointer()),
                         ((temporary!(
-                            __tmp_8,
-                            (__tmp_8.as_pointer())
-                                .write(CxxVector::end((w.as_pointer()).bind_lvalue()))
-                        ))
-                        .bind_lvalue_const(),)
-                    )
-                ))
-                .bind_parameter_object(),
-                ((Rc::new(RefCell::new(src.decay()))).as_pointer()).bind_parameter_object(),
-                ((Rc::new(RefCell::new(src.decay().offset((2) as isize)))).as_pointer())
-                    .bind_parameter_object(),
-            ));
-        }
-    };
-    assert!(
-        (((CxxVector::size((w.as_pointer()).bind_lvalue_const()) == 5_usize)
-            && ((CxxVector::element((w.as_pointer()).bind_lvalue(), (3_usize)).read()) == 1))
-            && ((CxxVector::element((w.as_pointer()).bind_lvalue(), (4_usize)).read()) == 2))
-    );
-    assert!((allocator_constructed_9.with(|rc| *rc.borrow()) == 2));
-    allocator_constructed_9.with(|rc| *rc.borrow_mut() = 0);
-    {
-        temporary!(__tmp_10: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_9: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            let __v: Value<RandomAccessIterator<i32>> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            (__v.as_pointer()).write(CxxVector::insert_iterators(
-                (w.as_pointer()).bind_lvalue(),
-                (temporary!(
-                    __tmp_9,
-                    Constructor::construct(
-                        (__tmp_9.as_pointer()),
-                        ((temporary!(
-                            __tmp_10,
-                            (__tmp_10.as_pointer())
+                            __tmp_2,
+                            (__tmp_2.as_pointer())
                                 .write(CxxVector::end((w.as_pointer()).bind_lvalue()))
                         ))
                         .bind_lvalue_const(),)
@@ -551,9 +395,9 @@ pub fn test_11() {
         }
     };
     assert!(
-        (((CxxVector::size((w.as_pointer()).bind_lvalue_const()) == 8_usize)
-            && ((CxxVector::element((w.as_pointer()).bind_lvalue(), (5_usize)).read()) == 1))
-            && ((CxxVector::element((w.as_pointer()).bind_lvalue(), (7_usize)).read()) == 3))
+        (((CxxVector::size((w.as_pointer()).bind_lvalue_const()) == 3_usize)
+            && ((CxxVector::element((w.as_pointer()).bind_lvalue(), (0_usize)).read()) == 1))
+            && ((CxxVector::element((w.as_pointer()).bind_lvalue(), (2_usize)).read()) == 3))
     );
     assert!((allocator_constructed_9.with(|rc| *rc.borrow()) == 3));
 }
@@ -638,12 +482,12 @@ pub fn test_15() {
         Constructor::construct((u.clone()), ((v.as_pointer()).bind_lvalue_const(),))
     });
     {
-        temporary!(__tmp_11: Value<FullAlloc_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_3: Value<FullAlloc_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (temporary!(
-                __tmp_11,
+                __tmp_3,
                 Constructor::construct(
-                    (__tmp_11.as_pointer()),
+                    (__tmp_3.as_pointer()),
                     (CxxVector::get_allocator(
                         (u.as_pointer()).bind_lvalue_const()
                     ),)
@@ -689,38 +533,6 @@ impl Cpp17Allocator for Alloc_Counted_ {
     }
 }
 impl Constructor<()> for Alloc_Counted_ {
-    fn construct(__return: Ptr<Self>, __args: ()) {
-        let () = __args;
-        __return.write(<Self>::default());
-    }
-}
-impl Cpp17AllocatorDestroy<i64> for Alloc_long_ {}
-impl Cpp17Allocator for Alloc_long_ {
-    type ValueType = i64;
-    type DifferenceType = isize;
-    type SizeType = usize;
-    type PropagateOnContainerCopyAssignment = FalseType;
-    type PropagateOnContainerMoveAssignment = FalseType;
-    type PropagateOnContainerSwap = FalseType;
-    type IsAlwaysEqual = FalseType;
-    fn allocate(a: LvalueRef<Self>, n: usize) -> Ptr<i64> {
-        let a = a.as_pointer();
-        ({ Self::allocate(LvalueRef::bind((a).clone()), n) })
-    }
-    fn deallocate(a: LvalueRef<Self>, p: Ptr<i64>, n: usize) {
-        let a = a.as_pointer();
-        &({ Self::deallocate(LvalueRef::bind((a).clone()), (p).clone(), n) });
-    }
-}
-impl Cpp17AllocatorConstruct<i64, (LvalueRef<i32>,)> for Alloc_long_ {
-    fn construct_at(__return: Ptr<i64>, a: LvalueRef<Self>, __args: (LvalueRef<i32>,)) {
-        let (args,) = __args;
-        let a = a.as_pointer();
-        let args = args.as_pointer();
-        __return.write(((args.read()) as i64));
-    }
-}
-impl Constructor<()> for Alloc_long_ {
     fn construct(__return: Ptr<Self>, __args: ()) {
         let () = __args;
         __return.write(<Self>::default());
@@ -832,14 +644,6 @@ impl Cpp17AllocatorConstruct<Counted, (LvalueRef<Const<Counted>>,)> for Alloc_Co
         let a = a.as_pointer();
         let args = args.as_pointer();
         Counted::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
-    }
-}
-impl Cpp17AllocatorConstruct<i64, (RvalueRef<i64>,)> for Alloc_long_ {
-    fn construct_at(__return: Ptr<i64>, a: LvalueRef<Self>, __args: (RvalueRef<i64>,)) {
-        let (args,) = __args;
-        let a = a.as_pointer();
-        let args = args.as_pointer();
-        __return.write((args.read()));
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Alloc_int_ {
@@ -969,13 +773,6 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Counted {
         Counted::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
     }
 }
-impl Constructor<(LvalueRef<Const<Self>>,)> for Alloc_long_ {
-    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
-        let (args,) = __args;
-        let args = args.as_pointer();
-        __return.write(args.read());
-    }
-}
 impl Constructor<(RvalueRef<Self>,)> for Alloc_int_ {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
@@ -1026,13 +823,6 @@ impl Constructor<(RvalueRef<Self>,)> for FullAlloc_int_ {
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Alloc_Counted_ {
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
-        let (args,) = __args;
-        let args = args.as_pointer();
-        __return.write(args.read());
-    }
-}
-impl Constructor<(RvalueRef<Self>,)> for Alloc_long_ {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();

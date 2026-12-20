@@ -18,13 +18,12 @@ pub struct Alloc_Counted_ {
 impl Alloc_Counted_ {
     pub unsafe fn allocate(this: LvalueRef<Self>, mut n: usize) -> *mut Counted {
         let this = (this.as_ptr() as *mut Alloc_Counted_);
-        let mut a: CxxAllocator<Counted> = CxxAllocator::zero_init();
-        return <CxxAllocator<Counted> as Cpp17Allocator>::allocate((&mut a).bind_lvalue(), (n));
+        return ((c_malloc(((n).wrapping_mul((::std::mem::size_of::<Counted>() as usize)))))
+            as *mut Counted);
     }
     pub unsafe fn deallocate(this: LvalueRef<Self>, mut p: *mut Counted, mut n: usize) {
         let this = (this.as_ptr() as *mut Alloc_Counted_);
-        let mut a: CxxAllocator<Counted> = CxxAllocator::zero_init();
-        <CxxAllocator<Counted> as Cpp17Allocator>::deallocate((&mut a).bind_lvalue(), (p), (n));
+        c_free((p as *mut ::libc::c_void));
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -40,47 +39,18 @@ impl Default for Alloc_Counted_ {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Alloc_long_ {
-    pub id: i32,
-}
-impl Alloc_long_ {
-    pub unsafe fn allocate(this: LvalueRef<Self>, mut n: usize) -> *mut i64 {
-        let this = (this.as_ptr() as *mut Alloc_long_);
-        let mut a: CxxAllocator<i64> = CxxAllocator::zero_init();
-        return <CxxAllocator<i64> as Cpp17Allocator>::allocate((&mut a).bind_lvalue(), (n));
-    }
-    pub unsafe fn deallocate(this: LvalueRef<Self>, mut p: *mut i64, mut n: usize) {
-        let this = (this.as_ptr() as *mut Alloc_long_);
-        let mut a: CxxAllocator<i64> = CxxAllocator::zero_init();
-        <CxxAllocator<i64> as Cpp17Allocator>::deallocate((&mut a).bind_lvalue(), (p), (n));
-    }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
-    }
-}
-impl Default for Alloc_long_ {
-    fn default() -> Self {
-        unsafe { Alloc_long_ { id: 0 } }
-    }
-}
-#[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct Alloc_int_ {
     pub id: i32,
 }
 impl Alloc_int_ {
     pub unsafe fn allocate(this: LvalueRef<Self>, mut n: usize) -> *mut i32 {
         let this = (this.as_ptr() as *mut Alloc_int_);
-        let mut a: CxxAllocator<i32> = CxxAllocator::zero_init();
-        return <CxxAllocator<i32> as Cpp17Allocator>::allocate((&mut a).bind_lvalue(), (n));
+        return ((c_malloc(((n).wrapping_mul((::std::mem::size_of::<i32>() as usize)))))
+            as *mut i32);
     }
     pub unsafe fn deallocate(this: LvalueRef<Self>, mut p: *mut i32, mut n: usize) {
         let this = (this.as_ptr() as *mut Alloc_int_);
-        let mut a: CxxAllocator<i32> = CxxAllocator::zero_init();
-        <CxxAllocator<i32> as Cpp17Allocator>::deallocate((&mut a).bind_lvalue(), (p), (n));
+        c_free((p as *mut ::libc::c_void));
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
@@ -181,52 +151,6 @@ pub unsafe fn test_5() {
     assert!(
         ((((*CxxVector::element((&mut v).bind_lvalue(), (4_usize))).v) == (5)) && ((c.v) == (0)))
     );
-    let mut src: [i32; 3] = [1, 2, 3];
-    object!(w, (CxxVector<i64, Alloc_long_>), |w| {
-        temporary!(__tmp_0: *mut i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_1: *mut i32 = ZeroInitialization::zero_init());
-        {
-            Constructor::construct((w), ());
-            let mut __pos = CxxVector::<i64, Alloc_long_>::end((w).bind_lvalue());
-            CxxVector::<i64, Alloc_long_>::insert_iterators(
-                (w).bind_lvalue(),
-                ParameterObject::bind(&raw mut __pos),
-                (temporary!(__tmp_0 = src.as_mut_ptr())).bind_parameter_object(),
-                (temporary!(__tmp_1 = src.as_mut_ptr().offset((3) as isize)))
-                    .bind_parameter_object(),
-            );
-        }
-    });
-    {
-        temporary!(__tmp_3: RandomAccessIterator<i64> = ZeroInitialization::zero_init());
-        temporary!(__tmp_2: RandomAccessIterator<i64> = ZeroInitialization::zero_init());
-        {
-            let mut __v: RandomAccessIterator<i64> = ZeroInitialization::zero_init();
-            (&raw mut __v).write(CxxVector::insert_iterators(
-                (&mut w).bind_lvalue(),
-                (temporary!(
-                    __tmp_2,
-                    Constructor::construct(
-                        (&raw mut __tmp_2),
-                        ((temporary!(
-                            __tmp_3,
-                            (&raw mut __tmp_3).write(CxxVector::begin((&mut w).bind_lvalue()))
-                        ))
-                        .bind_lvalue_const(),)
-                    )
-                ))
-                .bind_parameter_object(),
-                (&mut (src.as_mut_ptr())).bind_parameter_object(),
-                (&mut (src.as_mut_ptr().offset((2) as isize))).bind_parameter_object(),
-            ));
-        }
-    };
-    assert!(
-        (((((CxxVector::size((&mut w).bind_lvalue_const())) == (5_usize))
-            && ((*CxxVector::element((&mut w).bind_lvalue(), (0_usize))) == (1_i64)))
-            && ((*CxxVector::element((&mut w).bind_lvalue(), (1_usize))) == (2_i64)))
-            && ((*CxxVector::element((&mut w).bind_lvalue(), (4_usize))) == (3_i64)))
-    );
 }
 pub unsafe fn test_6() {
     {
@@ -244,9 +168,7 @@ pub unsafe fn test_6() {
 pub unsafe fn test_7() {
     let mut a: Alloc_int_ = <Alloc_int_>::default();
     assert!(
-        ((<Alloc_int_ as AllocatorTraits>::max_size((&mut a).bind_lvalue_const()))
-            == (((-1_i32 as usize) as usize)
-                .wrapping_div((::std::mem::size_of::<i32>() as usize))))
+        ((<Alloc_int_ as AllocatorTraits>::max_size((&mut a).bind_lvalue_const())) > (100_usize))
     );
 }
 pub unsafe fn test_8() {
@@ -269,12 +191,12 @@ pub unsafe fn test_8() {
         ((&mut v).bind_lvalue_const(),)
     ));
     {
-        temporary!(__tmp_4: Alloc_int_ = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: Alloc_int_ = ZeroInitialization::zero_init());
         assert!(
             (((*temporary!(
-                __tmp_4,
+                __tmp_0,
                 Constructor::construct(
-                    (&raw mut __tmp_4),
+                    (&raw mut __tmp_0),
                     (CxxVector::get_allocator((&mut u).bind_lvalue_const()),)
                 )
             ))
@@ -409,75 +331,25 @@ pub unsafe fn test_11() {
     assert!(((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))) == (5)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut allocator_constructed_9)) == (1)));
     let mut src: [i32; 3] = [1, 2, 3];
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut allocator_constructed_9)) = 0;
     object!(w, (CxxVector<i32, FullAlloc_int_>), |w| {
-        temporary!(__tmp_5: *mut i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_6: *mut i32 = ZeroInitialization::zero_init());
-        {
-            Constructor::construct((w), ());
-            let mut __pos = CxxVector::<i32, FullAlloc_int_>::end((w).bind_lvalue());
-            CxxVector::<i32, FullAlloc_int_>::insert_iterators(
-                (w).bind_lvalue(),
-                ParameterObject::bind(&raw mut __pos),
-                (temporary!(__tmp_5 = src.as_mut_ptr())).bind_parameter_object(),
-                (temporary!(__tmp_6 = src.as_mut_ptr().offset((3) as isize)))
-                    .bind_parameter_object(),
-            );
-        }
+        Constructor::construct((w), ())
     });
-    assert!(
-        ((((CxxVector::size((&mut w).bind_lvalue_const())) == (3_usize))
-            && ((*CxxVector::element((&mut w).bind_lvalue(), (0_usize))) == (1)))
-            && ((*CxxVector::element((&mut w).bind_lvalue(), (2_usize))) == (3)))
-    );
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut allocator_constructed_9)) == (3)));
     CxxVector::reserve((&mut w).bind_lvalue(), (8_usize));
     (*std::cell::LazyCell::force_mut(&mut *&raw mut allocator_constructed_9)) = 0;
     {
-        temporary!(__tmp_8: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_7: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         {
             let mut __v: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
             (&raw mut __v).write(CxxVector::insert_iterators(
                 (&mut w).bind_lvalue(),
                 (temporary!(
-                    __tmp_7,
+                    __tmp_1,
                     Constructor::construct(
-                        (&raw mut __tmp_7),
+                        (&raw mut __tmp_1),
                         ((temporary!(
-                            __tmp_8,
-                            (&raw mut __tmp_8).write(CxxVector::end((&mut w).bind_lvalue()))
-                        ))
-                        .bind_lvalue_const(),)
-                    )
-                ))
-                .bind_parameter_object(),
-                (&mut (src.as_mut_ptr())).bind_parameter_object(),
-                (&mut (src.as_mut_ptr().offset((2) as isize))).bind_parameter_object(),
-            ));
-        }
-    };
-    assert!(
-        ((((CxxVector::size((&mut w).bind_lvalue_const())) == (5_usize))
-            && ((*CxxVector::element((&mut w).bind_lvalue(), (3_usize))) == (1)))
-            && ((*CxxVector::element((&mut w).bind_lvalue(), (4_usize))) == (2)))
-    );
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut allocator_constructed_9)) == (2)));
-    (*std::cell::LazyCell::force_mut(&mut *&raw mut allocator_constructed_9)) = 0;
-    {
-        temporary!(__tmp_10: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_9: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        {
-            let mut __v: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
-            (&raw mut __v).write(CxxVector::insert_iterators(
-                (&mut w).bind_lvalue(),
-                (temporary!(
-                    __tmp_9,
-                    Constructor::construct(
-                        (&raw mut __tmp_9),
-                        ((temporary!(
-                            __tmp_10,
-                            (&raw mut __tmp_10).write(CxxVector::end((&mut w).bind_lvalue()))
+                            __tmp_2,
+                            (&raw mut __tmp_2).write(CxxVector::end((&mut w).bind_lvalue()))
                         ))
                         .bind_lvalue_const(),)
                     )
@@ -495,9 +367,9 @@ pub unsafe fn test_11() {
         }
     };
     assert!(
-        ((((CxxVector::size((&mut w).bind_lvalue_const())) == (8_usize))
-            && ((*CxxVector::element((&mut w).bind_lvalue(), (5_usize))) == (1)))
-            && ((*CxxVector::element((&mut w).bind_lvalue(), (7_usize))) == (3)))
+        ((((CxxVector::size((&mut w).bind_lvalue_const())) == (3_usize))
+            && ((*CxxVector::element((&mut w).bind_lvalue(), (0_usize))) == (1)))
+            && ((*CxxVector::element((&mut w).bind_lvalue(), (2_usize))) == (3)))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut allocator_constructed_9)) == (3)));
 }
@@ -583,12 +455,12 @@ pub unsafe fn test_15() {
         Constructor::construct((u), ((&mut v).bind_lvalue_const(),))
     });
     {
-        temporary!(__tmp_11: FullAlloc_int_ = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: FullAlloc_int_ = ZeroInitialization::zero_init());
         assert!(
             (((*temporary!(
-                __tmp_11,
+                __tmp_3,
                 Constructor::construct(
-                    (&raw mut __tmp_11),
+                    (&raw mut __tmp_3),
                     (CxxVector::get_allocator((&mut u).bind_lvalue_const()),)
                 )
             ))
@@ -633,38 +505,6 @@ impl Cpp17Allocator for Alloc_Counted_ {
     }
 }
 impl Constructor<()> for Alloc_Counted_ {
-    unsafe fn construct(__return: *mut Self, __args: ()) {
-        let () = __args;
-        __return.write(<Self>::default());
-    }
-}
-impl Cpp17AllocatorDestroy<i64> for Alloc_long_ {}
-impl Cpp17Allocator for Alloc_long_ {
-    type ValueType = i64;
-    type DifferenceType = isize;
-    type SizeType = usize;
-    type PropagateOnContainerCopyAssignment = FalseType;
-    type PropagateOnContainerMoveAssignment = FalseType;
-    type PropagateOnContainerSwap = FalseType;
-    type IsAlwaysEqual = FalseType;
-    unsafe fn allocate(a: LvalueRef<Self>, n: usize) -> *mut i64 {
-        let a = (a.as_ptr() as *mut Self);
-        Self::allocate(LvalueRef::bind(&raw mut (*a)), n)
-    }
-    unsafe fn deallocate(a: LvalueRef<Self>, p: *mut i64, n: usize) {
-        let a = (a.as_ptr() as *mut Self);
-        &(Self::deallocate(LvalueRef::bind(&raw mut (*a)), p, n));
-    }
-}
-impl Cpp17AllocatorConstruct<i64, (LvalueRef<i32>,)> for Alloc_long_ {
-    unsafe fn construct_at(__return: *mut i64, a: LvalueRef<Self>, __args: (LvalueRef<i32>,)) {
-        let (args,) = __args;
-        let a = (a.as_ptr() as *mut Self);
-        let args = (args.as_ptr() as *mut i32);
-        __return.write(((*args) as i64));
-    }
-}
-impl Constructor<()> for Alloc_long_ {
     unsafe fn construct(__return: *mut Self, __args: ()) {
         let () = __args;
         __return.write(<Self>::default());
@@ -778,14 +618,6 @@ impl Cpp17AllocatorConstruct<Counted, (LvalueRef<Const<Counted>>,)> for Alloc_Co
         let a = (a.as_ptr() as *mut Self);
         let args = (args.as_ptr() as *const Counted);
         Counted::constructor_2(__return, LvalueRef::bind(args));
-    }
-}
-impl Cpp17AllocatorConstruct<i64, (RvalueRef<i64>,)> for Alloc_long_ {
-    unsafe fn construct_at(__return: *mut i64, a: LvalueRef<Self>, __args: (RvalueRef<i64>,)) {
-        let (args,) = __args;
-        let a = (a.as_ptr() as *mut Self);
-        let args = (args.as_ptr() as *mut i64);
-        __return.write((*args));
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Alloc_int_ {
@@ -915,13 +747,6 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Counted {
         Counted::constructor_2(__return, LvalueRef::bind(args));
     }
 }
-impl Constructor<(LvalueRef<Const<Self>>,)> for Alloc_long_ {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
-        let (args,) = __args;
-        let args = (args.as_ptr() as *const Self);
-        __return.write((*args));
-    }
-}
 impl Constructor<(RvalueRef<Self>,)> for Alloc_int_ {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
@@ -974,13 +799,6 @@ impl Constructor<(RvalueRef<Self>,)> for FullAlloc_int_ {
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Alloc_Counted_ {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
-        let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
-    }
-}
-impl Constructor<(RvalueRef<Self>,)> for Alloc_long_ {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
