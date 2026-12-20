@@ -7,8 +7,12 @@ use std::any::{Any, TypeId};
 use std::cell::UnsafeCell;
 use std::rc::Rc;
 
+use crate::conversion::{ConvertibleTo, ConvertibleToUnsafe};
 use crate::fn_ptr_arg::{ArgList, ArgRepr, FnPtrArg, FnPtrArgs, record_from_repr};
+use crate::initialization::ZeroInitialization;
+use crate::invocable::{Invocable, InvocableUnsafe, copy_initialize, copy_initialize_unsafe};
 use crate::rc::Ptr;
+use crate::reference::{LvalueRef, LvalueRefUnsafe};
 use crate::reinterpret::ByteRepr;
 use crate::void::{AnyPtr, ErasedPtr};
 
@@ -383,6 +387,69 @@ macro_rules! impl_fn_ptr_call {
     };
 }
 impl_fn_ptr_call!();
+
+// [func.require]: INVOKE of a function pointer calls the function with its
+// parameters copy-initialized from the arguments.
+macro_rules! impl_fn_ptr_invocable {
+    () => {
+        impl_fn_ptr_invocable!(@gen
+            (A0 P0 a0) (A1 P1 a1) (A2 P2 a2) (A3 P3 a3) (A4 P4 a4) (A5 P5 a5)
+            (A6 P6 a6) (A7 P7 a7) (A8 P8 a8) (A9 P9 a9) (A10 P10 a10) (A11 P11 a11)
+            (A12 P12 a12) (A13 P13 a13) (A14 P14 a14) (A15 P15 a15) (A16 P16 a16) (A17 P17 a17)
+            (A18 P18 a18) (A19 P19 a19) (A20 P20 a20) (A21 P21 a21) (A22 P22 a22) (A23 P23 a23)
+        );
+    };
+    (@gen $(($A:ident $P:ident $a:ident))*) => {
+        impl<$($A, $P,)* R> Invocable<($($A,)*)> for FnPtr<fn($($P),*) -> R>
+        where
+            R: FnPtrArg,
+            $($P: FnPtrArg + ByteRepr + ZeroInitialization, $A: ConvertibleTo<$P>,)*
+        {
+            type InvocableResult = R;
+
+            fn invoke(this: LvalueRef<Self>, ($($a,)*): ($($A,)*)) -> R {
+                let function = this.as_pointer().with(FnPtr::clone);
+                function.call($(copy_initialize::<$A, $P>($a)),*)
+            }
+        }
+
+        impl<$($A, $P,)* R> InvocableUnsafe<($($A,)*)> for FnPtr<fn($($P),*) -> R>
+        where
+            R: FnPtrArg,
+            $($P: FnPtrArg, $A: ConvertibleToUnsafe<$P>,)*
+        {
+            type InvocableResult = R;
+
+            unsafe fn invoke(this: LvalueRefUnsafe<Self>, ($($a,)*): ($($A,)*)) -> R {
+                unsafe {
+                    let function = (*this.as_ptr()).clone();
+                    function.call($(copy_initialize_unsafe::<$A, $P>($a)),*)
+                }
+            }
+        }
+
+        impl<$($A, $P,)* R> InvocableUnsafe<($($A,)*)> for Option<unsafe fn($($P),*) -> R>
+        where
+            $($A: ConvertibleToUnsafe<$P>,)*
+        {
+            type InvocableResult = R;
+
+            unsafe fn invoke(this: LvalueRefUnsafe<Self>, ($($a,)*): ($($A,)*)) -> R {
+                unsafe {
+                    let function = (*this.as_ptr()).expect("ub: null fn pointer call");
+                    function($(copy_initialize_unsafe::<$A, $P>($a)),*)
+                }
+            }
+        }
+
+        impl_fn_ptr_invocable!(@peel $(($A $P $a))*);
+    };
+    (@peel) => {};
+    (@peel $head:tt $($tail:tt)*) => {
+        impl_fn_ptr_invocable!(@gen $($tail)*);
+    };
+}
+impl_fn_ptr_invocable!();
 
 #[derive(Clone, Copy)]
 pub struct Generic;
