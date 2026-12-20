@@ -631,8 +631,10 @@ void Converter::EmitRequirementAliases(const clang::FunctionDecl *method) {
     }
     auto loc = alias->getLocation();
     clang::TemplateArgumentListInfo args(loc, loc);
-    auto count =
-        std::min<size_t>(alias->getTemplateParameters()->size(), types.size());
+    auto *params = alias->getTemplateParameters();
+    auto count = params->hasParameterPack()
+                     ? types.size()
+                     : std::min<size_t>(params->size(), types.size());
     for (auto type : llvm::ArrayRef(types).take_front(count)) {
       args.addArgument(
           clang::TemplateArgumentLoc(clang::TemplateArgument(type),
