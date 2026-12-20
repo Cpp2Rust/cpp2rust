@@ -10,8 +10,8 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, i32)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct Degrees {
     pub value: i32,
 }
@@ -23,6 +23,7 @@ impl Degrees {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Counter {
     pub hits: i32,
@@ -30,8 +31,8 @@ pub struct Counter {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct Tally {
     pub seen: i32,
     pub mutated: bool,
@@ -107,13 +108,14 @@ unsafe fn main_0() -> i32 {
                     PrefixIncrement::prefix_increment(__first.bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.bind_lvalue());
                 }
-                MoveConstructible::move_constructor((&raw mut __v), __out.bind_rvalue());
+                Constructor::construct((&raw mut __v), (__out.bind_rvalue(),));
             };
         }
     };
-    object!(widened, (CxxVector<i64>), |widened| {
-        Constructor::constructor((widened), ((3_usize), (&mut (0_i64)).bind_lvalue_const()))
-    });
+    object!(widened, (CxxVector<i64>), |widened| Constructor::construct(
+        (widened),
+        ((3_usize), (&mut (0_i64)).bind_lvalue_const())
+    ));
     {
         temporary!(__tmp_3: *mut i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_4: *mut i32 = ZeroInitialization::zero_init());
@@ -144,7 +146,7 @@ unsafe fn main_0() -> i32 {
                     PrefixIncrement::prefix_increment(__first.bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.bind_lvalue());
                 }
-                MoveConstructible::move_constructor((&raw mut __v), __out.bind_rvalue());
+                Constructor::construct((&raw mut __v), (__out.bind_rvalue(),));
             };
         }
     };
@@ -154,7 +156,7 @@ unsafe fn main_0() -> i32 {
     );
     object!(constructed, (CxxVector<Degrees>), |constructed| {
         temporary!(__tmp_6: Degrees = ZeroInitialization::zero_init());
-        Constructor::constructor(
+        Constructor::construct(
             (constructed),
             (
                 (3_usize),
@@ -193,7 +195,7 @@ unsafe fn main_0() -> i32 {
                     PrefixIncrement::prefix_increment(__first.bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.bind_lvalue());
                 }
-                MoveConstructible::move_constructor((&raw mut __v), __out.bind_rvalue());
+                Constructor::construct((&raw mut __v), (__out.bind_rvalue(),));
             };
         }
     };
@@ -203,7 +205,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut wide: [i64; 2] = [7_i64, 8_i64];
     object!(floating, (CxxVector<f64>), |floating| {
-        Constructor::constructor((floating), ((2_usize), (&mut (0_f64)).bind_lvalue_const()))
+        Constructor::construct((floating), ((2_usize), (&mut (0_f64)).bind_lvalue_const()))
     });
     {
         temporary!(__tmp_10: *mut i64 = ZeroInitialization::zero_init());
@@ -235,14 +237,14 @@ unsafe fn main_0() -> i32 {
                     PrefixIncrement::prefix_increment(__first.bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.bind_lvalue());
                 }
-                MoveConstructible::move_constructor((&raw mut __v), __out.bind_rvalue());
+                Constructor::construct((&raw mut __v), (__out.bind_rvalue(),));
             };
         }
     };
     assert!(((*CxxVector::element((&mut floating).bind_lvalue(), (1_usize))) == (8_f64)));
     let mut counters: [Counter; 2] = [Counter { hits: 1 }, Counter { hits: 2 }];
     object!(tallies, (CxxVector<Tally>), |tallies| {
-        Constructor::constructor((tallies), ((2_usize),))
+        Constructor::construct((tallies), ((2_usize),))
     });
     {
         temporary!(__tmp_13: *mut Counter = ZeroInitialization::zero_init());
@@ -274,7 +276,7 @@ unsafe fn main_0() -> i32 {
                     PrefixIncrement::prefix_increment(__first.bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.bind_lvalue());
                 }
-                MoveConstructible::move_constructor((&raw mut __v), __out.bind_rvalue());
+                Constructor::construct((&raw mut __v), (__out.bind_rvalue(),));
             };
         }
     };
@@ -314,7 +316,7 @@ unsafe fn main_0() -> i32 {
                     PrefixIncrement::prefix_increment(__first.bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.bind_lvalue());
                 }
-                MoveConstructible::move_constructor((&raw mut __v), __out.bind_rvalue());
+                Constructor::construct((&raw mut __v), (__out.bind_rvalue(),));
             };
         }
     };
@@ -363,6 +365,26 @@ impl AssignableFrom<LvalueRef<Const<Counter>>> for Tally {
             ))
             .as_ptr() as *mut Self)),
         )
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for Degrees {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<()> for Tally {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Degrees {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

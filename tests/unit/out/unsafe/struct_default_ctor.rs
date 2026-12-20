@@ -10,8 +10,8 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct S {
     pub a: i32,
     pub b: bool,
@@ -29,6 +29,7 @@ impl Default for S {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct Declared {
     pub v: i32,
@@ -37,8 +38,8 @@ impl Declared {}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct Holder {
     pub items: [S; 2],
 }
@@ -60,8 +61,8 @@ pub static mut kInit_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct FromStatic {
     pub v: i32,
 }
@@ -126,11 +127,6 @@ unsafe fn main_0() -> i32 {
         }
     };
     return 0;
-}
-impl Constructor<()> for Declared {
-    unsafe fn constructor(this: *mut Self, _: ()) {
-        unreachable!("Declared::default_constructor is never defined")
-    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const kInit_0);

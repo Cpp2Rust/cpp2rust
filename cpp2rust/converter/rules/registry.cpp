@@ -457,6 +457,11 @@ clang::QualType GetGenericType(clang::ASTContext &ctx, const clang::Expr *expr,
   return iteratorElementType(ctx, GetGenericType(ctx, expr, iterator));
 }
 
+clang::QualType GetGenericType(clang::ASTContext &ctx, clang::QualType type,
+                               unsigned n) {
+  return Search(ctx, type).second.at(n - 1).getAsType();
+}
+
 static clang::NamespaceDecl *GetNamespaceIn(clang::ASTContext &ctx,
                                             llvm::StringRef outer,
                                             llvm::StringRef trait) {

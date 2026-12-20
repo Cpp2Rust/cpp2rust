@@ -389,6 +389,8 @@ public:
 
   std::string ConvertCopyThroughPointer(const std::string &ptr) override;
 
+  std::string ConvertCloneThroughPointer(const std::string &ptr) override;
+
   std::string ConvertBorrowMut(clang::Expr *arg) override;
 
   // Whether the receiver of a method call translated by a rule is being

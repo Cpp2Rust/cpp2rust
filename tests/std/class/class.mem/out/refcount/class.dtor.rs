@@ -15,10 +15,9 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct p5_cv_semantics_not_applied_under_destruction_Recorder {
     #[offset(0)]
@@ -97,10 +96,9 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct p13_array_elements_in_reverse_order_Tracked {
     #[offset(0)]
@@ -124,19 +122,9 @@ pub fn id_of_5(elems: Ptr<p13_array_elements_in_reverse_order_Tracked>, mut i: i
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(
-    Clone,
-    CppRecord,
-    VaArg,
-    Destructible,
-    Memberwise,
-    CopyConstructible,
-    MoveConstructible,
-    Swappable,
-)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
 #[memberwise(move_assign, copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct p13_array_elements_in_reverse_order_Holder {
     #[offset(0)]
@@ -327,9 +315,8 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(
-    Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
-)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(1)]
 pub struct p14_1_static_array_Checker {}
@@ -355,10 +342,9 @@ impl Destructible for p14_1_static_array_Checker {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct p14_1_static_array_Tracked {
     #[offset(0)]

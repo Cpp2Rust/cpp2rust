@@ -17,7 +17,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(vec_, (CxxVector<i32>), |vec_| Constructor::constructor(
+    object!(vec_, (CxxVector<i32>), |vec_| Constructor::construct(
         (vec_),
         ((4_usize),)
     ));
@@ -28,10 +28,7 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_0,
-                CopyConstructible::copy_constructor(
-                    (&raw mut __tmp_0),
-                    (&mut it).bind_lvalue_const()
-                )
+                Constructor::construct((&raw mut __tmp_0), ((&mut it).bind_lvalue_const(),))
             );
             foo_0(ParameterObject::bind(&mut __tmp_0))
         })

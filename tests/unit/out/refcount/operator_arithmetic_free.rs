@@ -8,6 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct S {
@@ -70,7 +71,7 @@ pub fn operator_inc_7(a: LvalueRef<S>) -> LvalueRef<S> {
 }
 pub fn operator_post_inc_8(a: LvalueRef<S>, mut _a1: i32) -> S {
     let a = a.as_pointer();
-    let mut old: S = (*a.upgrade().deref());
+    let mut old: S = a.read();
     field!(a, v).with_mut(|__v| {
         __v.prefix_inc();
     });
@@ -85,7 +86,7 @@ pub fn operator_dec_9(a: LvalueRef<S>) -> LvalueRef<S> {
 }
 pub fn operator_post_dec_10(a: LvalueRef<S>, mut _a1: i32) -> S {
     let a = a.as_pointer();
-    let mut old: S = (*a.upgrade().deref());
+    let mut old: S = a.read();
     field!(a, v).with_mut(|__v| {
         __v.prefix_dec();
     });

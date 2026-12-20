@@ -10,6 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Data {
     pub v: i32,
@@ -17,10 +18,8 @@ pub struct Data {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
-#[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[memberwise(move_assign)]
 pub struct Holder {
     pub data: Option<Box<Data>>,
     pub n: i32,
@@ -33,6 +32,11 @@ impl Holder {
         } else {
             Some(Box::from_raw((p)))
         };
+    }
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Holder>) {
+        let _a0 = (_a0.as_ptr() as *mut Holder);
+        (&raw mut (*this).data).write(((*_a0).data).take());
+        (&raw mut (*this).n).write((*_a0).n);
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).data).write(None);

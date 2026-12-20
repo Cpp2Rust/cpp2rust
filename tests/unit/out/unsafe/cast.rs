@@ -14,6 +14,7 @@ pub const E_C: E = 2;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Pair {
     pub x: i32,
@@ -22,6 +23,7 @@ pub struct Pair {
 #[repr(C, align(64))]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Wide {
     pub c: libc::c_char,
@@ -29,6 +31,7 @@ pub struct Wide {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Grid {
     pub h: i32,
@@ -38,18 +41,25 @@ pub struct Grid {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct Bag {
     pub n: i32,
     pub items: CxxVector<i32>,
 }
 impl Bag {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Bag>) {
+        let _a0 = (_a0.as_ptr() as *mut Bag);
+        (&raw mut (*this).n).write((*_a0).n);
+        Constructor::construct(
+            (&raw mut (*this).items),
+            ((&mut (*_a0).items).bind_rvalue(),),
+        );
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).n).write(0_i32);
-        DefaultConstructible::default_constructor((&raw mut (*this).items));
+        Constructor::construct((&raw mut (*this).items), ());
     }
 }
 pub unsafe fn adjacent_arrays_0() {
@@ -244,9 +254,7 @@ pub unsafe fn over_aligned_3() {
     };
 }
 pub unsafe fn vector_capacity_4() {
-    object!(v, (CxxVector<i32>), |v| {
-        DefaultConstructible::default_constructor((v))
-    });
+    object!(v, (CxxVector<i32>), |v| Constructor::construct((v), ()));
     CxxVector::reserve((&mut v).bind_lvalue(), (4_usize));
     CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (1)).bind_rvalue());
     let mut i0: usize = ((&mut (*CxxVector::element((&mut v).bind_lvalue(), (0_usize))) as *mut i32)
@@ -345,13 +353,13 @@ pub unsafe fn nested_5() {
     assert!((((&mut b as *mut Bag) as usize) != (ib)));
     object!(vv, (CxxVector<CxxVector<i32>>), |vv| {
         temporary!(__tmp_2: CxxVector<i32> = ZeroInitialization::zero_init());
-        Constructor::constructor(
+        Constructor::construct(
             (vv),
             (
                 (2_usize),
                 (temporary!(
                     __tmp_2,
-                    Constructor::constructor(
+                    Constructor::construct(
                         (&raw mut __tmp_2),
                         ((3_usize), (&mut (5)).bind_lvalue_const())
                     )

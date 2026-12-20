@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_0() {
-    object!(a, (CxxVector<i32>), |a| Constructor::constructor(
+    object!(a, (CxxVector<i32>), |a| Constructor::construct(
         (a.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay()),
@@ -16,7 +16,7 @@ pub fn test_0() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(b, (CxxVector<i32>), |b| Constructor::constructor(
+    object!(b, (CxxVector<i32>), |b| Constructor::construct(
         (b.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 3,])))).decay()),
@@ -25,7 +25,7 @@ pub fn test_0() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(c, (CxxVector<i32>), |c| Constructor::constructor(
+    object!(c, (CxxVector<i32>), |c| Constructor::construct(
         (c.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 0,])))).decay()),
@@ -101,6 +101,7 @@ pub fn test_0() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p4_less_than_comparable_elements_Key {
@@ -119,7 +120,7 @@ impl p4_less_than_comparable_elements_Key {
 }
 pub fn test_1() {
     object!(a, (CxxVector<p4_less_than_comparable_elements_Key>), |a| {
-        Constructor::constructor(
+        Constructor::construct(
             (a.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 ((Rc::new(RefCell::new(Box::<[_]>::from([
@@ -134,7 +135,7 @@ pub fn test_1() {
         )
     });
     object!(b, (CxxVector<p4_less_than_comparable_elements_Key>), |b| {
-        Constructor::constructor(
+        Constructor::construct(
             (b.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 ((Rc::new(RefCell::new(Box::<[_]>::from([
@@ -214,6 +215,7 @@ pub fn test_1() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[is_three_way_comparable]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
@@ -247,7 +249,7 @@ impl p4_user_three_way_elements_Version {
 }
 pub fn test_2() {
     object!(a, (CxxVector<p4_user_three_way_elements_Version>), |a| {
-        Constructor::constructor(
+        Constructor::construct(
             (a.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 ((Rc::new(RefCell::new(Box::<[_]>::from([
@@ -262,7 +264,7 @@ pub fn test_2() {
         )
     });
     object!(b, (CxxVector<p4_user_three_way_elements_Version>), |b| {
-        Constructor::constructor(
+        Constructor::construct(
             (b.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 ((Rc::new(RefCell::new(Box::<[_]>::from([
@@ -306,7 +308,7 @@ pub fn test_2() {
     );
 }
 pub fn test_3() {
-    object!(a, (CxxVector<f64>), |a| Constructor::constructor(
+    object!(a, (CxxVector<f64>), |a| Constructor::construct(
         (a.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from(
@@ -318,7 +320,7 @@ pub fn test_3() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(b, (CxxVector<f64>), |b| Constructor::constructor(
+    object!(b, (CxxVector<f64>), |b| Constructor::construct(
         (b.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from(
@@ -367,11 +369,11 @@ pub fn test_3() {
 pub fn test_4() {
     object!(a, (CxxVector<CxxVector<i32>>), |a| {
         temporary!(__tmp_0: Value<Box<[ CxxVector<i32> ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-        Constructor::constructor(
+        Constructor::construct(
             (a.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 (temporary!(__tmp_0, {
-                    Constructor::constructor(
+                    Constructor::construct(
                         (__tmp_0.as_pointer().decay().offset(0)),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
                             ((Rc::new(RefCell::new(Box::<[_]>::from([1])))).decay()),
@@ -380,7 +382,7 @@ pub fn test_4() {
                         .as_pointer())
                         .bind_parameter_object(),),
                     );
-                    Constructor::constructor(
+                    Constructor::construct(
                         (__tmp_0.as_pointer().decay().offset(1)),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
                             ((Rc::new(RefCell::new(Box::<[_]>::from([2])))).decay()),
@@ -399,11 +401,11 @@ pub fn test_4() {
     });
     object!(b, (CxxVector<CxxVector<i32>>), |b| {
         temporary!(__tmp_1: Value<Box<[ CxxVector<i32> ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-        Constructor::constructor(
+        Constructor::construct(
             (b.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 (temporary!(__tmp_1, {
-                    Constructor::constructor(
+                    Constructor::construct(
                         (__tmp_1.as_pointer().decay().offset(0)),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
                             ((Rc::new(RefCell::new(Box::<[_]>::from([1])))).decay()),
@@ -412,7 +414,7 @@ pub fn test_4() {
                         .as_pointer())
                         .bind_parameter_object(),),
                     );
-                    Constructor::constructor(
+                    Constructor::construct(
                         (__tmp_1.as_pointer().decay().offset(1)),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
                             ((Rc::new(RefCell::new(Box::<[_]>::from([2, 0])))).decay()),
@@ -497,6 +499,34 @@ impl ThreeWayComparable for p4_user_three_way_elements_Version {
         let a = a.as_pointer();
         let b = b.as_pointer();
         ({ Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) })
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for p4_less_than_comparable_elements_Key {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for p4_user_three_way_elements_Version {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for p4_less_than_comparable_elements_Key {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for p4_user_three_way_elements_Version {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
     }
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>

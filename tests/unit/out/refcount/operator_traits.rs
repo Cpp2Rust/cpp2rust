@@ -8,6 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Lt {
@@ -23,6 +24,7 @@ impl Lt {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Eq {
@@ -38,6 +40,7 @@ impl Eq {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[is_three_way_comparable]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
@@ -65,6 +68,7 @@ impl Cmp {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Free {
@@ -83,6 +87,7 @@ pub fn operator_eq_1(a: LvalueRef<Const<Free>>, b: LvalueRef<Const<Free>>) -> bo
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Wrapped_int_ {
@@ -96,7 +101,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let mut w: Wrapped_int_ = Wrapped_int_ { v: 2 };
     assert!((w.v == 2));
-    object!(lts, (CxxVector<Lt>), |lts| Constructor::constructor(
+    object!(lts, (CxxVector<Lt>), |lts| Constructor::construct(
         (lts.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([
@@ -153,7 +158,7 @@ fn main_0() -> i32 {
             && (CxxVector::element((lts.as_pointer()).bind_lvalue(), (2_usize)).with(|__s| __s.v)
                 == 3))
     );
-    object!(eqs, (CxxVector<Eq>), |eqs| Constructor::constructor(
+    object!(eqs, (CxxVector<Eq>), |eqs| Constructor::construct(
         (eqs.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([
@@ -197,9 +202,9 @@ fn main_0() -> i32 {
                     ) {
                         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                     }
-                    MoveConstructible::move_constructor(
+                    Constructor::construct(
                         (__tmp_2.as_pointer()),
-                        __it.as_pointer().bind_rvalue(),
+                        (__it.as_pointer().bind_rvalue(),),
                     );
                 }))
                 .bind_lvalue_const()
@@ -238,9 +243,9 @@ fn main_0() -> i32 {
                     ) {
                         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                     }
-                    MoveConstructible::move_constructor(
+                    Constructor::construct(
                         (__tmp_5.as_pointer()),
-                        __it.as_pointer().bind_rvalue(),
+                        (__it.as_pointer().bind_rvalue(),),
                     );
                 }))
                 .bind_lvalue_const(),
@@ -252,7 +257,7 @@ fn main_0() -> i32 {
             ))
         )
     };
-    object!(cmps, (CxxVector<Cmp>), |cmps| Constructor::constructor(
+    object!(cmps, (CxxVector<Cmp>), |cmps| Constructor::construct(
         (cmps.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([
@@ -335,9 +340,9 @@ fn main_0() -> i32 {
                     ) {
                         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                     }
-                    MoveConstructible::move_constructor(
+                    Constructor::construct(
                         (__tmp_11.as_pointer()),
-                        __it.as_pointer().bind_rvalue(),
+                        (__it.as_pointer().bind_rvalue(),),
                     );
                 }))
                 .bind_lvalue_const()
@@ -347,7 +352,7 @@ fn main_0() -> i32 {
                 == 3)
         )
     };
-    object!(frees, (CxxVector<Free>), |frees| Constructor::constructor(
+    object!(frees, (CxxVector<Free>), |frees| Constructor::construct(
         (frees.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([
@@ -426,9 +431,9 @@ fn main_0() -> i32 {
                     ) {
                         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                     }
-                    MoveConstructible::move_constructor(
+                    Constructor::construct(
                         (__tmp_16.as_pointer()),
-                        __it.as_pointer().bind_rvalue(),
+                        (__it.as_pointer().bind_rvalue(),),
                     );
                 }))
                 .bind_lvalue_const()
@@ -543,6 +548,62 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for 
         let b = b.as_pointer();
         __return
             .write(({ operator_eq_1(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for Lt {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for Eq {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for Cmp {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for Free {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Lt {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Eq {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Cmp {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Free {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
     }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -8,21 +8,21 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn test_0() {
-    object!(a, (CxxVector<i32>), |a| Constructor::constructor(
+    object!(a, (CxxVector<i32>), |a| Constructor::construct(
         (a),
         (
             (&mut (CxxInitializerList::new((&mut ([1, 2,]) as *const i32), 2)))
                 .bind_parameter_object(),
         )
     ));
-    object!(b, (CxxVector<i32>), |b| Constructor::constructor(
+    object!(b, (CxxVector<i32>), |b| Constructor::construct(
         (b),
         (
             (&mut (CxxInitializerList::new((&mut ([1, 2,]) as *const i32), 2)))
                 .bind_parameter_object(),
         )
     ));
-    object!(c, (CxxVector<i32>), |c| Constructor::constructor(
+    object!(c, (CxxVector<i32>), |c| Constructor::construct(
         (c),
         (
             (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
@@ -51,6 +51,7 @@ pub unsafe fn test_0() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct ordering_Key {
     pub v: i32,
@@ -66,7 +67,7 @@ impl ordering_Key {
     }
 }
 pub unsafe fn test_1() {
-    object!(a, (CxxVector<ordering_Key>), |a| Constructor::constructor(
+    object!(a, (CxxVector<ordering_Key>), |a| Constructor::construct(
         (a),
         ((&mut (CxxInitializerList::new(
             (&mut ([ordering_Key { v: 1 }, ordering_Key { v: 2 },]) as *const ordering_Key),
@@ -74,7 +75,7 @@ pub unsafe fn test_1() {
         )))
             .bind_parameter_object(),)
     ));
-    object!(b, (CxxVector<ordering_Key>), |b| Constructor::constructor(
+    object!(b, (CxxVector<ordering_Key>), |b| Constructor::construct(
         (b),
         ((&mut (CxxInitializerList::new(
             (&mut ([ordering_Key { v: 1 }, ordering_Key { v: 3 },]) as *const ordering_Key),
@@ -82,7 +83,7 @@ pub unsafe fn test_1() {
         )))
             .bind_parameter_object(),)
     ));
-    object!(c, (CxxVector<ordering_Key>), |c| Constructor::constructor(
+    object!(c, (CxxVector<ordering_Key>), |c| Constructor::construct(
         (c),
         ((&mut (CxxInitializerList::new(
             (&mut ([
@@ -141,7 +142,7 @@ pub unsafe fn test_1() {
     );
 }
 pub unsafe fn test_2() {
-    object!(a, (CxxVector<f64>), |a| Constructor::constructor(
+    object!(a, (CxxVector<f64>), |a| Constructor::construct(
         (a),
         (
             (&mut (CxxInitializerList::new(
@@ -151,7 +152,7 @@ pub unsafe fn test_2() {
                 .bind_parameter_object(),
         )
     ));
-    object!(b, (CxxVector<f64>), |b| Constructor::constructor(
+    object!(b, (CxxVector<f64>), |b| Constructor::construct(
         (b),
         (
             (&mut (CxxInitializerList::new(
@@ -198,6 +199,20 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
             LvalueRef::bind(&raw const (*a)),
             LvalueRef::bind(b),
         ));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for ordering_Key {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for ordering_Key {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

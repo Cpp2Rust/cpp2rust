@@ -13,12 +13,9 @@ pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_3, LvalueRef<Const<Foo >>)]
-#[constructor(constructor_4, RvalueRef<Foo >)]
 pub struct Foo {
     pub v: i32,
 }
@@ -51,7 +48,7 @@ pub unsafe fn test_2() {
         temporary!(__tmp_0: *mut i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_1: *mut i32 = ZeroInitialization::zero_init());
         {
-            Constructor::constructor((v), ());
+            Constructor::construct((v), ());
             let mut __pos = CxxVector::<Foo, CxxAllocator<Foo>>::end((v).bind_lvalue());
             CxxVector::<Foo, CxxAllocator<Foo>>::insert_iterators(
                 (v).bind_lvalue(),
@@ -90,7 +87,7 @@ pub unsafe fn test_3() {
         temporary!(__tmp_2: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
         temporary!(__tmp_3: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
         {
-            Constructor::constructor((v), ());
+            Constructor::construct((v), ());
             let mut __pos = CxxVector::<Foo, CxxAllocator<Foo>>::end((v).bind_lvalue());
             CxxVector::<Foo, CxxAllocator<Foo>>::insert_iterators(
                 (v).bind_lvalue(),
@@ -113,6 +110,7 @@ pub unsafe fn test_3() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p10_input_iterators_Input {
     pub p: *mut i32,
@@ -167,7 +165,7 @@ pub unsafe fn test_4() {
         temporary!(__tmp_4: p10_input_iterators_Input = ZeroInitialization::zero_init());
         temporary!(__tmp_5: p10_input_iterators_Input = ZeroInitialization::zero_init());
         {
-            Constructor::constructor((v), ());
+            Constructor::construct((v), ());
             let mut __pos = CxxVector::<Foo, CxxAllocator<Foo>>::end((v).bind_lvalue());
             CxxVector::<Foo, CxxAllocator<Foo>>::insert_iterators(
                 (v).bind_lvalue(),
@@ -196,19 +194,10 @@ pub unsafe fn test_4() {
 }
 pub static mut live_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    TypeTraits,
-    CppRecord,
-    DefaultConstructible,
-    Memberwise,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, *mut i32 )]
-#[constructor(constructor_2, LvalueRef<Const<p10_non_trivial_input_iterators_Input >>)]
 pub struct p10_non_trivial_input_iterators_Input {
     pub p: *mut i32,
 }
@@ -294,7 +283,7 @@ pub unsafe fn test_6() {
         temporary!(__tmp_6: p10_non_trivial_input_iterators_Input = ZeroInitialization::zero_init());
         temporary!(__tmp_7: p10_non_trivial_input_iterators_Input = ZeroInitialization::zero_init());
         {
-            Constructor::constructor((v), ());
+            Constructor::construct((v), ());
             let mut __pos = CxxVector::<Foo, CxxAllocator<Foo>>::end((v).bind_lvalue());
             CxxVector::<Foo, CxxAllocator<Foo>>::insert_iterators(
                 (v).bind_lvalue(),
@@ -342,18 +331,32 @@ unsafe fn main_0() -> i32 {
     test_6();
     return 0;
 }
-impl ConstructibleFrom<(LvalueRef<i32>,)> for Foo {
+impl Constructor<(LvalueRef<i32>,)> for Foo {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<i32>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut i32);
         Foo::constructor_1(__return, (*args));
     }
 }
-impl ConstructibleFrom<(LvalueRef<(i32, i32)>,)> for Foo {
+impl Constructor<(LvalueRef<(i32, i32)>,)> for Foo {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<(i32, i32)>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut (i32, i32));
         Foo::constructor_2(__return, LvalueRef::bind(args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Foo {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        Foo::constructor_4(__return, RvalueRef::bind(args));
+    }
+}
+impl Swappable for p10_input_iterators_Input {
+    unsafe fn swap(t: LvalueRef<Self>, u: LvalueRef<Self>) {
+        let t = (t.as_ptr() as *mut Self);
+        let u = (u.as_ptr() as *mut Self);
+        swap((t).bind_lvalue(), (u).bind_lvalue())
     }
 }
 impl Indirection<LvalueRef<Const<Self>>> for p10_input_iterators_Input {
@@ -379,6 +382,13 @@ impl PostfixIncrement<LvalueRef<Self>> for p10_input_iterators_Input {
     unsafe fn postfix_increment(__return: *mut Self, a: LvalueRef<Self>) {
         let a = (a.as_ptr() as *mut Self);
         __return.write(Self::operator_post_inc_3(LvalueRef::bind(&raw mut (*a)), 0));
+    }
+}
+impl Swappable for p10_non_trivial_input_iterators_Input {
+    unsafe fn swap(t: LvalueRef<Self>, u: LvalueRef<Self>) {
+        let t = (t.as_ptr() as *mut Self);
+        let u = (u.as_ptr() as *mut Self);
+        swap((t).bind_lvalue(), (u).bind_lvalue())
     }
 }
 impl Indirection<LvalueRef<Const<Self>>> for p10_non_trivial_input_iterators_Input {
@@ -456,6 +466,34 @@ impl NotEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
             LvalueRef::bind(&raw const (*a)),
             LvalueRef::bind(b),
         ));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for p10_input_iterators_Input {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for p10_non_trivial_input_iterators_Input {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        p10_non_trivial_input_iterators_Input::constructor_2(__return, LvalueRef::bind(args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for p10_input_iterators_Input {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for p10_non_trivial_input_iterators_Input {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        p10_non_trivial_input_iterators_Input::constructor_2(__return, LvalueRef::bind(args));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {

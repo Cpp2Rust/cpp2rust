@@ -64,7 +64,7 @@ unsafe fn f2<
         PrefixIncrement::prefix_increment(__first.bind_lvalue());
         PrefixIncrement::prefix_increment(__out.bind_lvalue());
     }
-    MoveConstructible::move_constructor(ret, __out.bind_rvalue());
+    Constructor::construct(ret, (__out.bind_rvalue(),));
 }
 
 unsafe fn f3<
@@ -87,7 +87,7 @@ unsafe fn f3<
     {
         PrefixIncrement::prefix_increment(__it.bind_lvalue());
     }
-    MoveConstructible::move_constructor(ret, __it.bind_rvalue());
+    Constructor::construct(ret, (__it.bind_rvalue(),));
 }
 
 unsafe fn f6<T1: CppRandomAccessIterator<T3>, T2, T3>(
@@ -143,7 +143,7 @@ unsafe fn f8<
 ) {
     let __it = a0.as_ptr();
     let __last = a1.as_ptr();
-    CopyConstructible::copy_constructor(ret, __it.bind_lvalue_const());
+    Constructor::construct(ret, (__it.bind_lvalue_const(),));
     if NotEqualComparable::is_not_equal(__it.bind_lvalue_const(), __last.bind_lvalue_const()) {
         PrefixIncrement::prefix_increment(__it.bind_lvalue());
         while NotEqualComparable::is_not_equal(__it.bind_lvalue_const(), __last.bind_lvalue_const())
@@ -159,8 +159,11 @@ unsafe fn f8<
     }
 }
 
-unsafe fn f9<T1: Swappable>(a0: LvalueRef<T1>, a1: LvalueRef<T1>) {
-    Swappable::swap(a0, a1)
+unsafe fn f9<T1: MoveConstructible + MoveAssignable + Destructible>(
+    a0: LvalueRef<T1>,
+    a1: LvalueRef<T1>,
+) {
+    swap(a0, a1)
 }
 
 unsafe fn f10<
@@ -174,9 +177,9 @@ unsafe fn f10<
     let __it = a0.as_ptr();
     let __last = a1.as_ptr();
     if Cpp17EqualityComparable::is_equal(__it.bind_lvalue_const(), __last.bind_lvalue_const()) {
-        MoveConstructible::move_constructor(ret, __last.bind_rvalue());
+        Constructor::construct(ret, (__last.bind_rvalue(),));
     } else {
-        CopyConstructible::copy_constructor(ret, __it.bind_lvalue_const());
+        Constructor::construct(ret, (__it.bind_lvalue_const(),));
         PrefixIncrement::prefix_increment(__it.bind_lvalue());
         while NotEqualComparable::is_not_equal(__it.bind_lvalue_const(), __last.bind_lvalue_const())
         {

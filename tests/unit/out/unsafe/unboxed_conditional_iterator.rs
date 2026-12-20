@@ -38,7 +38,7 @@ pub unsafe fn assign_2(mut c: bool, mut v: i32) -> i32 {
     return (((a) * (10)) + (b));
 }
 pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) {
-    object!(items, (CxxVector<u32>), |items| Constructor::constructor(
+    object!(items, (CxxVector<u32>), |items| Constructor::construct(
         (items),
         ((len as usize),)
     ));
@@ -80,7 +80,7 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                         ) {
                             PrefixIncrement::prefix_increment(__it.bind_lvalue());
                         }
-                        MoveConstructible::move_constructor((it), __it.bind_rvalue());
+                        Constructor::construct((it), (__it.bind_rvalue(),));
                     }
                 });
                 {
@@ -124,9 +124,9 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                             (&mut items).bind_lvalue(),
                             (temporary!(
                                 __tmp_5,
-                                CopyConstructible::copy_constructor(
+                                Constructor::construct(
                                     (&raw mut __tmp_5),
-                                    (&mut it).bind_lvalue_const()
+                                    ((&mut it).bind_lvalue_const(),)
                                 )
                             ))
                             .bind_parameter_object(),
@@ -186,7 +186,7 @@ unsafe fn main_0() -> i32 {
             && ((code[(2) as usize]) == (1_u32)))
             && ((code[(3) as usize]) == (0_u32)))
     );
-    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v),
         (
             (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))

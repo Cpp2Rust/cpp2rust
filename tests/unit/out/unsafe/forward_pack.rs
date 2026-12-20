@@ -13,10 +13,9 @@ pub const Overload_kRvalueOverload: Overload = 2;
 pub const Overload_kIntLvalueOverload: Overload = 3;
 pub const Overload_kIntRvalueOverload: Overload = 4;
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<Tracked >>)]
-#[constructor(constructor_3, RvalueRef<Tracked >)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct Tracked {
     pub v: i32,
     pub copies: i32,
@@ -107,15 +106,25 @@ impl Pair {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise)]
-#[memberwise(copy_constructor, move_constructor)]
-#[derive(Constructors)]
-#[constructor(constructor_1_1, LvalueRef<Tracked >, RvalueRef<Tracked >)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct Pair {
     pub a: Tracked,
     pub b: Tracked,
 }
-impl Pair {}
+impl Pair {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<Pair>>) {
+        let _a0 = (_a0.as_ptr() as *const Pair);
+        Tracked::constructor_2(&raw mut (*this).a, LvalueRef::bind(&(*_a0).a));
+        Tracked::constructor_2(&raw mut (*this).b, LvalueRef::bind(&(*_a0).b));
+    }
+    pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<Pair>) {
+        let _a0 = (_a0.as_ptr() as *mut Pair);
+        Tracked::constructor_3(&raw mut (*this).a, RvalueRef::bind(&mut (*_a0).a));
+        Tracked::constructor_3(&raw mut (*this).b, RvalueRef::bind(&mut (*_a0).b));
+    }
+}
 pub unsafe fn forward_pack_into_ctor_8(
     __return: *mut Pair,
     args_0: LvalueRef<Tracked>,

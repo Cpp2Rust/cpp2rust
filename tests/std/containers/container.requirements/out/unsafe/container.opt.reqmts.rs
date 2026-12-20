@@ -8,21 +8,21 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn test_0() {
-    object!(a, (CxxVector<i32>), |a| Constructor::constructor(
+    object!(a, (CxxVector<i32>), |a| Constructor::construct(
         (a),
         (
             (&mut (CxxInitializerList::new((&mut ([1, 2,]) as *const i32), 2)))
                 .bind_parameter_object(),
         )
     ));
-    object!(b, (CxxVector<i32>), |b| Constructor::constructor(
+    object!(b, (CxxVector<i32>), |b| Constructor::construct(
         (b),
         (
             (&mut (CxxInitializerList::new((&mut ([1, 3,]) as *const i32), 2)))
                 .bind_parameter_object(),
         )
     ));
-    object!(c, (CxxVector<i32>), |c| Constructor::constructor(
+    object!(c, (CxxVector<i32>), |c| Constructor::construct(
         (c),
         (
             (&mut (CxxInitializerList::new((&mut ([1, 2, 0,]) as *const i32), 3)))
@@ -89,6 +89,7 @@ pub unsafe fn test_0() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p4_less_than_comparable_elements_Key {
     pub v: i32,
@@ -105,7 +106,7 @@ impl p4_less_than_comparable_elements_Key {
 }
 pub unsafe fn test_1() {
     object!(a, (CxxVector<p4_less_than_comparable_elements_Key>), |a| {
-        Constructor::constructor(
+        Constructor::construct(
             (a),
             ((&mut (CxxInitializerList::new(
                 (&mut ([
@@ -118,7 +119,7 @@ pub unsafe fn test_1() {
         )
     });
     object!(b, (CxxVector<p4_less_than_comparable_elements_Key>), |b| {
-        Constructor::constructor(
+        Constructor::construct(
             (b),
             ((&mut (CxxInitializerList::new(
                 (&mut ([
@@ -191,6 +192,7 @@ pub unsafe fn test_1() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p4_user_three_way_elements_Version {
@@ -222,7 +224,7 @@ impl p4_user_three_way_elements_Version {
 }
 pub unsafe fn test_2() {
     object!(a, (CxxVector<p4_user_three_way_elements_Version>), |a| {
-        Constructor::constructor(
+        Constructor::construct(
             (a),
             ((&mut (CxxInitializerList::new(
                 (&mut ([
@@ -235,7 +237,7 @@ pub unsafe fn test_2() {
         )
     });
     object!(b, (CxxVector<p4_user_three_way_elements_Version>), |b| {
-        Constructor::constructor(
+        Constructor::construct(
             (b),
             ((&mut (CxxInitializerList::new(
                 (&mut ([
@@ -275,7 +277,7 @@ pub unsafe fn test_2() {
     );
 }
 pub unsafe fn test_3() {
-    object!(a, (CxxVector<f64>), |a| Constructor::constructor(
+    object!(a, (CxxVector<f64>), |a| Constructor::construct(
         (a),
         (
             (&mut (CxxInitializerList::new(
@@ -285,7 +287,7 @@ pub unsafe fn test_3() {
                 .bind_parameter_object(),
         )
     ));
-    object!(b, (CxxVector<f64>), |b| Constructor::constructor(
+    object!(b, (CxxVector<f64>), |b| Constructor::construct(
         (b),
         (
             (&mut (CxxInitializerList::new(
@@ -330,18 +332,18 @@ pub unsafe fn test_3() {
 pub unsafe fn test_4() {
     object!(a, (CxxVector<CxxVector<i32>>), |a| {
         temporary!(__tmp_0: [ CxxVector<i32> ; 2] = ZeroInitialization::zero_init());
-        Constructor::constructor(
+        Constructor::construct(
             (a),
             ((&mut (CxxInitializerList::new(
                 (temporary!(__tmp_0, {
-                    Constructor::constructor(
+                    Constructor::construct(
                         (&raw mut (*&raw mut __tmp_0)[0]),
                         (
                             (&mut (CxxInitializerList::new((&mut ([1]) as *const i32), 1)))
                                 .bind_parameter_object(),
                         ),
                     );
-                    Constructor::constructor(
+                    Constructor::construct(
                         (&raw mut (*&raw mut __tmp_0)[1]),
                         (
                             (&mut (CxxInitializerList::new((&mut ([2]) as *const i32), 1)))
@@ -356,18 +358,18 @@ pub unsafe fn test_4() {
     });
     object!(b, (CxxVector<CxxVector<i32>>), |b| {
         temporary!(__tmp_1: [ CxxVector<i32> ; 2] = ZeroInitialization::zero_init());
-        Constructor::constructor(
+        Constructor::construct(
             (b),
             ((&mut (CxxInitializerList::new(
                 (temporary!(__tmp_1, {
-                    Constructor::constructor(
+                    Constructor::construct(
                         (&raw mut (*&raw mut __tmp_1)[0]),
                         (
                             (&mut (CxxInitializerList::new((&mut ([1]) as *const i32), 1)))
                                 .bind_parameter_object(),
                         ),
                     );
-                    Constructor::constructor(
+                    Constructor::construct(
                         (&raw mut (*&raw mut __tmp_1)[1]),
                         (
                             (&mut (CxxInitializerList::new((&mut ([2, 0]) as *const i32), 2)))
@@ -453,6 +455,34 @@ impl ThreeWayComparable for p4_user_three_way_elements_Version {
         let a = (a.as_ptr() as *const Self);
         let b = (b.as_ptr() as *const Self);
         Self::operator_cmp(LvalueRef::bind(&raw const (*a)), LvalueRef::bind(b))
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for p4_less_than_comparable_elements_Key {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for p4_user_three_way_elements_Version {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for p4_less_than_comparable_elements_Key {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for p4_user_three_way_elements_Version {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
     }
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>

@@ -10,10 +10,9 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
 pub struct Tracker {
     pub tag: i32,
 }
@@ -39,16 +38,8 @@ impl Destructible for Tracker {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(
-    Clone,
-    VaArg,
-    CppRecord,
-    DefaultInitializable,
-    Memberwise,
-    CopyConstructible,
-    MoveConstructible,
-    Swappable,
-)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
 #[memberwise(move_assign, copy_assign)]
 pub struct HoldsTracker {
     pub member: Tracker,
@@ -56,6 +47,7 @@ pub struct HoldsTracker {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct TriviallyDestructible {
     pub value: i32,
@@ -159,6 +151,7 @@ pub static mut trivial_9: std::cell::LazyCell<TriviallyDestructible> =
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p3_reverse_completion_order_WithStaticMember {}
 pub static mut member_10: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {

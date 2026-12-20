@@ -14,9 +14,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, (CxxVector<i32>), |v| {
-        DefaultConstructible::default_constructor((v))
-    });
+    object!(v, (CxxVector<i32>), |v| Constructor::construct((v), ()));
     CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (4)).bind_rvalue());
     CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (7)).bind_rvalue());
     object!(it, (RandomAccessIterator<i32>), |it| {
@@ -46,7 +44,7 @@ unsafe fn main_0() -> i32 {
                 ) {
                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                 }
-                MoveConstructible::move_constructor((it), __it.bind_rvalue());
+                Constructor::construct((it), (__it.bind_rvalue(),));
             }
         }
     });

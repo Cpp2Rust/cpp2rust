@@ -8,6 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p4_reference_const_cast_Pair {
@@ -30,7 +31,7 @@ pub fn test_1() {
     let cpair: Ptr<p4_reference_const_cast_Pair> = pair.as_pointer();
     field!(cpair, x).write(2);
     assert!(({ (*pair.borrow()).x } == 2));
-    object!(vec_, (CxxVector<i32>), |vec_| Constructor::constructor(
+    object!(vec_, (CxxVector<i32>), |vec_| Constructor::construct(
         (vec_.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1,])))).decay()),

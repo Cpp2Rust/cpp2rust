@@ -3,8 +3,8 @@
 
 use crate::{
     ArgRepr, AsPointer, AssignableFrom, AssignableFromUnsafe, ByteRepr, Const,
-    ConstReferenceBinding, ConstructibleFrom, ConstructibleFromUnsafe, FnPtrArg, LvalueRef,
-    LvalueRefUnsafe, Ptr, ReferenceBinding, RvalueRef, RvalueRefUnsafe, Value, record_from_repr,
+    ConstReferenceBinding, Constructor, ConstructorUnsafe, FnPtrArg, LvalueRef, LvalueRefUnsafe,
+    Ptr, ReferenceBinding, RvalueRef, RvalueRefUnsafe, Value, record_from_repr,
 };
 
 pub trait TupleElement<const N: usize> {
@@ -109,11 +109,11 @@ impl<A: 'static, B: 'static> FnPtrArg for (A, B) {
 // with the value category and the constness of the other pair.
 macro_rules! pair_requirements {
     ($($reference:ident, $cv:ident, $bind:ident;)*) => {$(
-        impl<A, B, U1, U2> ConstructibleFrom<($reference<pair_requirements!(@cv $cv, (Value<U1>, Value<U2>))>,)>
+        impl<A, B, U1, U2> Constructor<($reference<pair_requirements!(@cv $cv, (Value<U1>, Value<U2>))>,)>
             for (Value<A>, Value<B>)
         where
-            A: ConstructibleFrom<($reference<pair_requirements!(@cv $cv, U1)>,)> + ByteRepr,
-            B: ConstructibleFrom<($reference<pair_requirements!(@cv $cv, U2)>,)> + ByteRepr,
+            A: Constructor<($reference<pair_requirements!(@cv $cv, U1)>,)> + ByteRepr,
+            B: Constructor<($reference<pair_requirements!(@cv $cv, U2)>,)> + ByteRepr,
             U1: ByteRepr,
             U2: ByteRepr,
         {
@@ -161,11 +161,11 @@ pair_requirements!(
 
 macro_rules! pair_requirements_unsafe {
     ($($reference:ident, $cv:ident, $raw:ident, $bind:ident;)*) => {$(
-        impl<A, B, U1, U2> ConstructibleFromUnsafe<($reference<pair_requirements!(@cv $cv, (U1, U2))>,)>
+        impl<A, B, U1, U2> ConstructorUnsafe<($reference<pair_requirements!(@cv $cv, (U1, U2))>,)>
             for (A, B)
         where
-            A: ConstructibleFromUnsafe<($reference<pair_requirements!(@cv $cv, U1)>,)>,
-            B: ConstructibleFromUnsafe<($reference<pair_requirements!(@cv $cv, U2)>,)>,
+            A: ConstructorUnsafe<($reference<pair_requirements!(@cv $cv, U1)>,)>,
+            B: ConstructorUnsafe<($reference<pair_requirements!(@cv $cv, U2)>,)>,
         {
             unsafe fn construct(
                 this: *mut Self,

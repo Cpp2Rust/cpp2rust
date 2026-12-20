@@ -10,33 +10,49 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct Inner {
     pub values: CxxVector<i32>,
 }
 impl Inner {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Inner>) {
+        let _a0 = (_a0.as_ptr() as *mut Inner);
+        Constructor::construct(
+            (&raw mut (*this).values),
+            ((&mut (*_a0).values).bind_rvalue(),),
+        );
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor((&raw mut (*this).values));
+        Constructor::construct((&raw mut (*this).values), ());
     }
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct Outer {
     pub values: CxxVector<i32>,
     pub inner: Inner,
     pub name: [libc::c_char; 8],
 }
 impl Outer {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Outer>) {
+        let _a0 = (_a0.as_ptr() as *mut Outer);
+        Constructor::construct(
+            (&raw mut (*this).values),
+            ((&mut (*_a0).values).bind_rvalue(),),
+        );
+        Inner::constructor_3(&raw mut (*this).inner, RvalueRef::bind(&mut (*_a0).inner));
+        (&raw mut (*this).name).write(std::array::from_fn::<_, 8, _>(|__i: usize| {
+            (*_a0).name[(__i)]
+        }));
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor((&raw mut (*this).values));
+        Constructor::construct((&raw mut (*this).values), ());
         Inner::constructor_1(&raw mut (*this).inner);
         (&raw mut (*this).name).write([(0 as libc::c_char); 8]);
     }
@@ -45,7 +61,7 @@ pub unsafe fn make_0(__return: *mut Outer, calls: LvalueRef<i32>) {
     let calls = (calls.as_ptr() as *mut i32);
     (*calls).prefix_inc();
     {
-        Constructor::constructor(
+        Constructor::construct(
             (&raw mut (*__return).values),
             (
                 (&mut (CxxInitializerList::new((&mut ([1, 2, 3]) as *const i32), 3)))
@@ -53,7 +69,7 @@ pub unsafe fn make_0(__return: *mut Outer, calls: LvalueRef<i32>) {
             ),
         );
         {
-            Constructor::constructor(
+            Constructor::construct(
                 (&raw mut (*&raw mut (*__return).inner).values),
                 (
                     (&mut (CxxInitializerList::new((&mut ([4, 5, 6]) as *const i32), 3)))
@@ -141,7 +157,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_4: Outer = ZeroInitialization::zero_init());
         sum_1(LvalueRef::bind(
             &(*(temporary!(__tmp_4, {
-                Constructor::constructor(
+                Constructor::construct(
                     (&raw mut (*&raw mut __tmp_4).values),
                     (
                         (&mut (CxxInitializerList::new((&mut ([7]) as *const i32), 1)))
@@ -149,7 +165,7 @@ unsafe fn main_0() -> i32 {
                     ),
                 );
                 {
-                    Constructor::constructor(
+                    Constructor::construct(
                         (&raw mut (*&raw mut (*&raw mut __tmp_4).inner).values),
                         (
                             (&mut (CxxInitializerList::new((&mut ([8, 9]) as *const i32), 2)))

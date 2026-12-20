@@ -270,7 +270,7 @@ macro_rules! step_operators {
                 LvalueRef::bind(this)
             },
             $postfix_fn = |__return, this| -> Self {
-                <Self as CopyConstructible>::copy_constructor(__return, LvalueRef::bind(this.clone()));
+                <Self as crate::Constructor<(LvalueRef<Const<Self>>,)>>::construct(__return, (LvalueRef::bind(this.clone()),));
                 this.with_mut(|$it: &mut Self| $step);
             },
         );
@@ -294,10 +294,7 @@ macro_rules! step_operators_unsafe {
             },
             $postfix_fn = |__return, this| -> Self {
                 unsafe {
-                    <Self as CopyConstructibleUnsafe>::copy_constructor(
-                        __return,
-                        LvalueRefUnsafe::bind(this),
-                    );
+                    <Self as crate::ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)>>::construct(__return, (LvalueRefUnsafe::bind(this),));
                 }
                 let $it: &mut Self = unsafe { &mut *this };
                 $step;
@@ -340,13 +337,13 @@ macro_rules! bidirectional_operators_unsafe {
 macro_rules! iterator_copy_move {
     (<T: $bound:tt> $ty:ty, |$src:ident| $copy:expr) => {
         impl<T: $bound> crate::Constructor<(LvalueRef<Const<Self>>,)> for $ty {
-            fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<Self>>,)) {
+            fn construct(this: Ptr<Self>, (src,): (LvalueRef<Const<Self>>,)) {
                 this.write(src.as_pointer().with(|$src: &Self| $copy));
             }
         }
 
         impl<T: $bound> crate::Constructor<(crate::RvalueRef<Self>,)> for $ty {
-            fn constructor(this: Ptr<Self>, (src,): (crate::RvalueRef<Self>,)) {
+            fn construct(this: Ptr<Self>, (src,): (crate::RvalueRef<Self>,)) {
                 this.write(src.as_pointer().with(|$src: &Self| $copy));
             }
         }
@@ -386,14 +383,14 @@ macro_rules! iterator_copy_move {
 macro_rules! iterator_copy_move_unsafe {
     ($ty:ty, |$src:ident| $copy:expr) => {
         impl<T> crate::ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for $ty {
-            unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<Self>>,)) {
+            unsafe fn construct(this: *mut Self, (src,): (LvalueRefUnsafe<Const<Self>>,)) {
                 let $src: &Self = unsafe { &*src.as_const_ptr() };
                 unsafe { std::ptr::write(this, $copy) }
             }
         }
 
         impl<T> crate::ConstructorUnsafe<(crate::RvalueRefUnsafe<Self>,)> for $ty {
-            unsafe fn constructor(this: *mut Self, (src,): (crate::RvalueRefUnsafe<Self>,)) {
+            unsafe fn construct(this: *mut Self, (src,): (crate::RvalueRefUnsafe<Self>,)) {
                 let $src: &Self = unsafe { &*src.as_ptr() };
                 unsafe { std::ptr::write(this, $copy) }
             }
@@ -450,7 +447,7 @@ impl<T> Default for BidirectionalIterator<T> {
 }
 
 impl<T: 'static> crate::Constructor<()> for BidirectionalIterator<T> {
-    fn constructor(this: Ptr<Self>, _: ()) {
+    fn construct(this: Ptr<Self>, _: ()) {
         this.write(Self::default());
     }
 }
@@ -508,7 +505,7 @@ impl<T> Default for BidirectionalIteratorUnsafe<T> {
 }
 
 impl<T> crate::ConstructorUnsafe<()> for BidirectionalIteratorUnsafe<T> {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+    unsafe fn construct(this: *mut Self, _: ()) {
         unsafe { std::ptr::write(this, Self::default()) }
     }
 }
@@ -570,13 +567,13 @@ macro_rules! random_access_iterator {
         }
 
         impl<T: $bound + 'static> crate::Constructor<()> for $name<T> {
-            fn constructor(this: Ptr<Self>, _: ()) {
+            fn construct(this: Ptr<Self>, _: ()) {
                 this.write(Self::default());
             }
         }
 
         impl<T: $bound> crate::ConstructorUnsafe<()> for $name<T> {
-            unsafe fn constructor(this: *mut Self, _: ()) {
+            unsafe fn construct(this: *mut Self, _: ()) {
                 unsafe { std::ptr::write(this, Self::default()) }
             }
         }

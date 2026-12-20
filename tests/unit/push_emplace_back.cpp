@@ -188,6 +188,13 @@ int main() {
   assert(chunks.size() == 3);
   assert(chunks[2].data == 42);
 
+  std::vector<Chunk> reserved;
+  reserved.reserve(2);
+  reserved.push_back(chunks[1]);
+  self_ref_push(&reserved);
+  assert(reserved.size() == 2);
+  assert(reserved[0].data == 99 && reserved[1].data == 99);
+
   std::vector<Pair> pairs;
   emplace_ctor_args(&pairs);
   assert(pairs.size() == 3);

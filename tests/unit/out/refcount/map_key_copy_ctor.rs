@@ -15,10 +15,9 @@ thread_local!(
 thread_local!(
     pub static made_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<Key >>)]
-#[constructor(constructor_3, RvalueRef<Key >)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct Key {
     #[offset(0)]
@@ -246,7 +245,7 @@ fn main_0() -> i32 {
         }
     };
     object!(n, (Map<Key, (Value<Key>, Value<i32>)>), |n| {
-        CopyConstructible::copy_constructor((n.clone()), (m.as_pointer()).bind_lvalue_const())
+        Constructor::construct((n.clone()), ((m.as_pointer()).bind_lvalue_const(),))
     });
     ok = { ((ok as i32) & ((copies_0.with(|rc| *rc.borrow()) == (2 + 5)) as i32)) != 0 };
     ok = {
@@ -371,6 +370,20 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
         __return.write(
             ({ Self::operator_lt(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
         );
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for Key {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Key::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Key {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Key::constructor_3(__return.clone(), RvalueRef::bind((args).clone()));
     }
 }
 pub fn __cpp2rust_init_globals() {

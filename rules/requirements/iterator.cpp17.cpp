@@ -11,7 +11,9 @@ namespace cpp2rust_concepts {
 // [iterator.iterators]
 namespace CppIterator {
 template <class Self, class T> void check(Self &a) {
-  return (void)cpp2rust_requirements::Indirection::indirection<Self,
+  return CopyConstructible::check<Self>(a),
+         cpp2rust_requirements::Swappable::swap<Self>(a, a),
+         (void)cpp2rust_requirements::Indirection::indirection<Self,
                                                                const Self &>(a),
          (void)cpp2rust_requirements::PrefixIncrement::prefix_increment<Self,
                                                                         Self &>(
@@ -38,7 +40,8 @@ template <class Self, class T> void check(Self &a) {
 // [forward.iterators]
 namespace CppForwardIterator {
 template <class Self, class T> void check(Self &a) {
-  return CppInputIterator::check<Self, T>(a);
+  return CppInputIterator::check<Self, T>(a),
+         DefaultConstructible::check<Self>();
 }
 } // namespace CppForwardIterator
 

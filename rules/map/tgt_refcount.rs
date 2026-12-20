@@ -42,7 +42,7 @@ fn f6<
     ret: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
 ) {
-    CopyConstructible::copy_constructor(ret, a0.bind_lvalue_const())
+    Constructor::construct(ret, (a0.bind_lvalue_const(),))
 }
 
 fn f7<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(

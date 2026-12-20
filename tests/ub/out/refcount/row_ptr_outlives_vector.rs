@@ -9,11 +9,11 @@ use std::rc::{Rc, Weak};
 pub fn second_row_0() -> Ptr<i32> {
     object!(rows, (CxxVector<CxxVector<i32>>), |rows| {
         temporary!(__tmp_0: Value<Box<[ CxxVector<i32> ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-        Constructor::constructor(
+        Constructor::construct(
             (rows.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 (temporary!(__tmp_0, {
-                    Constructor::constructor(
+                    Constructor::construct(
                         (__tmp_0.as_pointer().decay().offset(0)),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
                             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])))).decay()),
@@ -22,7 +22,7 @@ pub fn second_row_0() -> Ptr<i32> {
                         .as_pointer())
                         .bind_parameter_object(),),
                     );
-                    Constructor::constructor(
+                    Constructor::construct(
                         (__tmp_0.as_pointer().decay().offset(1)),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
                             ((Rc::new(RefCell::new(Box::<[_]>::from([4, 5, 6])))).decay()),

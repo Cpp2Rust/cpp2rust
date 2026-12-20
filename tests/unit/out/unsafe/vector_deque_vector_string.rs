@@ -15,7 +15,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(v, (CxxVector<Vec<CxxVector<Vec<libc::c_char>>>>), |v| {
-        DefaultConstructible::default_constructor((v))
+        Constructor::construct((v), ())
     });
     {
         let mut __init: Vec<CxxVector<Vec<libc::c_char>>> = Vec::new();
@@ -40,7 +40,7 @@ unsafe fn main_0() -> i32 {
         &mut *__elem
     };
     object!(row, (CxxVector<Vec<libc::c_char>>), |row| {
-        DefaultConstructible::default_constructor((row))
+        Constructor::construct((row), ())
     });
     {
         temporary!(__tmp_0: Vec<libc::c_char> = ZeroInitialization::zero_init());
@@ -91,7 +91,7 @@ unsafe fn main_0() -> i32 {
     (*CxxVector::element((&mut v).bind_lvalue(), (1_usize))).push(((row).clone()));
     (*CxxVector::element((&mut v).bind_lvalue(), (1_usize))).push_mut({
         let mut __v: CxxVector<Vec<libc::c_char>> = ZeroInitialization::zero_init();
-        DefaultConstructible::default_constructor((&raw mut __v));
+        Constructor::construct((&raw mut __v), ());
         __v
     });
     {
@@ -181,7 +181,7 @@ unsafe fn main_0() -> i32 {
     object!(
         copy,
         (CxxVector<Vec<CxxVector<Vec<libc::c_char>>>>),
-        |copy| CopyConstructible::copy_constructor((copy), (&mut v).bind_lvalue_const())
+        |copy| Constructor::construct((copy), ((&mut v).bind_lvalue_const(),))
     );
     {
         temporary!(__tmp_8: Vec<libc::c_char> = ZeroInitialization::zero_init());

@@ -6,10 +6,9 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1)]
-#[constructor(constructor_2, LvalueRef<Const<Counted >>)]
-#[constructor(constructor_3, RvalueRef<Counted >)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(8)]
 pub struct Counted {
     #[offset(0)]
@@ -45,10 +44,9 @@ impl Default for Counted {
 thread_local!(
     pub static drops_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits, CppRecord, Constructors)]
-#[constructor(constructor_1)]
-#[constructor(constructor_2, LvalueRef<Const<Dropped >>)]
-#[constructor(constructor_3, RvalueRef<Dropped >)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord)]
 #[byte_size(1)]
 pub struct Dropped {}
 impl Dropped {
@@ -81,6 +79,8 @@ fn main_0() -> i32 {
     let c: Value<Counted> = Rc::new(RefCell::new(<Counted>::default()));
     let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
         {
+            #[copy_constructor(Counted::constructor_2)]
+            #[move_constructor(Counted::constructor_3)]
             let c: Value<Counted> = Rc::new(RefCell::new({
                 let __v: Value<Counted> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 Counted::constructor_2(__v.as_pointer(), LvalueRef::bind(c.as_pointer()));
@@ -104,6 +104,8 @@ fn main_0() -> i32 {
             ({
                 lambda!(
                     {
+                        #[copy_constructor(Counted::constructor_2)]
+                        #[move_constructor(Counted::constructor_3)]
                         let c: Value<Counted> = Rc::new(RefCell::new({
                             let __v: Value<Counted> =
                                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -132,6 +134,8 @@ fn main_0() -> i32 {
     ));
     let a: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
         {
+            #[copy_constructor(Counted::constructor_2, 2)]
+            #[move_constructor(Counted::constructor_3, 2)]
             let arr: Value<Box<[Counted]>> = Rc::new(RefCell::new({
                 let __v: Value<Box<[Counted]>> = Rc::new(RefCell::new(
                     (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
@@ -159,6 +163,8 @@ fn main_0() -> i32 {
     {
         let m: Value<FnPtr<fn()>> = Rc::new(RefCell::new(lambda!(
             {
+                #[copy_constructor(Dropped::constructor_2)]
+                #[move_constructor(Dropped::constructor_3)]
                 let d: Value<Dropped> = Rc::new(RefCell::new(<Dropped>::default()));
             },
             || {}
@@ -175,6 +181,8 @@ fn main_0() -> i32 {
     {
         let k: Value<FnPtr<fn()>> = Rc::new(RefCell::new(lambda!(
             {
+                #[copy_constructor(Dropped::constructor_2)]
+                #[move_constructor(Dropped::constructor_3)]
                 let d: Value<Dropped> = Rc::new(RefCell::new(<Dropped>::default()));
             },
             || {}
@@ -191,6 +199,8 @@ fn main_0() -> i32 {
     {
         let inner: Value<FnPtr<fn()>> = Rc::new(RefCell::new(lambda!(
             {
+                #[copy_constructor(Dropped::constructor_2)]
+                #[move_constructor(Dropped::constructor_3)]
                 let d: Value<Dropped> = Rc::new(RefCell::new(<Dropped>::default()));
             },
             || {}

@@ -8,6 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Counter {
@@ -40,10 +41,9 @@ impl Counter {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 #[byte_size(40)]
 pub struct S {
     #[offset(0)]
@@ -69,6 +69,15 @@ impl S {
             )
         });
     }
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<S>) {
+        let _a0 = _a0.as_pointer();
+        field!(this, tag).write({ (*_a0.upgrade().deref()).tag });
+        field!(this, c).write({ (*_a0.upgrade().deref()).c });
+        field!(this, arr).write(Box::<[_]>::from(std::array::from_fn::<_, 2, _>(
+            |__i: usize| (*_a0.upgrade().deref()).arr[(__i) as usize],
+        )));
+        Constructor::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
+    }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, tag).write(0_i32);
         field!(this, c).write(<Counter>::default());
@@ -77,7 +86,7 @@ impl S {
                 .map(|_| <Counter>::default())
                 .collect::<Box<[Counter]>>(),
         );
-        DefaultConstructible::default_constructor((field_ptr!(this, v)));
+        Constructor::construct((field_ptr!(this, v)), ());
     }
 }
 pub fn run_0(mut o: Ptr<S>) {
@@ -151,7 +160,7 @@ fn main_0() -> i32 {
         (field_ptr!(local.clone(), tag)).write(0_i32);
         (field_ptr!(local.clone(), c)).write(<Counter>::default());
         (field_ptr!(local.clone(), arr)).write(Box::<[_]>::from([<Counter>::default(); 2]));
-        DefaultConstructible::default_constructor((field_ptr!(local.clone(), v)));
+        Constructor::construct((field_ptr!(local.clone(), v)), ());
     });
     (*local.borrow_mut()).tag = 1;
     ({ run_0((local.as_pointer())) });
@@ -161,7 +170,7 @@ fn main_0() -> i32 {
             (field_ptr!(__p.clone(), tag)).write(0_i32);
             (field_ptr!(__p.clone(), c)).write(<Counter>::default());
             (field_ptr!(__p.clone(), arr)).write(Box::<[_]>::from([<Counter>::default(); 2]));
-            DefaultConstructible::default_constructor((field_ptr!(__p.clone(), v)));
+            Constructor::construct((field_ptr!(__p.clone(), v)), ());
         };
         __p
     };

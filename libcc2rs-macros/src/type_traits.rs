@@ -3,43 +3,7 @@
 
 use proc_macro::TokenStream;
 use quote::quote;
-use syn::punctuated::Punctuated;
-use syn::{Attribute, DeriveInput, Ident, Path, Token, Type, parse_macro_input};
-
-const COPY_CONSTRUCTIBLE_DERIVES: [&str; 4] = [
-    "CopyConstructible",
-    "Copyable",
-    "Trivial",
-    "TriviallyCopyable",
-];
-
-fn derives_copy_constructible(attr: &Attribute) -> bool {
-    attr.path().is_ident("derive")
-        && attr
-            .parse_args_with(Punctuated::<Path, Token![,]>::parse_terminated)
-            .unwrap()
-            .iter()
-            .any(|derive| {
-                let name = derive.segments.last().unwrap().ident.to_string();
-                let name = name.strip_suffix("Unsafe").unwrap_or(&name);
-                COPY_CONSTRUCTIBLE_DERIVES.contains(&name)
-            })
-}
-
-fn is_copy_constructor(attr: &Attribute, name: &Ident) -> bool {
-    if !attr.path().is_ident("constructor") {
-        return false;
-    }
-    let args = attr
-        .parse_args_with(Punctuated::<Type, Token![,]>::parse_terminated)
-        .unwrap();
-    let params: Vec<String> = args
-        .iter()
-        .skip(1)
-        .map(|param| quote!(#param).to_string().replace(' ', ""))
-        .collect();
-    params == [format!("LvalueRef<Const<{name}>>")]
-}
+use syn::{DeriveInput, parse_macro_input};
 
 pub fn expand(input: TokenStream) -> TokenStream {
     let input = parse_macro_input!(input as DeriveInput);
@@ -68,7 +32,7 @@ pub fn expand(input: TokenStream) -> TokenStream {
         input
             .attrs
             .iter()
-            .any(|attr| derives_copy_constructible(attr) || is_copy_constructor(attr, name)),
+            .any(|attr| attr.path().is_ident("is_copy_constructible")),
     );
     quote! {
         impl #impl_generics ::libcc2rs::IsNothrowMoveConstructible for #name #ty_generics #where_clause {

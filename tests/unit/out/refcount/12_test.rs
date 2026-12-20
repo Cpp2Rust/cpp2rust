@@ -11,16 +11,17 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, (CxxVector<CxxVector<i32>>), |v| {
-        DefaultConstructible::default_constructor((v.clone()))
-    });
+    object!(v, (CxxVector<CxxVector<i32>>), |v| Constructor::construct(
+        (v.clone()),
+        ()
+    ));
     {
         temporary!(__tmp_0: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             (v.as_pointer()).bind_lvalue(),
             (temporary!(
                 __tmp_0,
-                Constructor::constructor((__tmp_0.as_pointer()), ((10_usize),))
+                Constructor::construct((__tmp_0.as_pointer()), ((10_usize),))
             ))
             .bind_rvalue(),
         )

@@ -8,6 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Pair {
@@ -16,20 +17,10 @@ pub struct Pair {
     #[offset(4)]
     pub second: i32,
 }
-#[derive(
-    TypeTraits,
-    CppRecord,
-    DefaultInitializable,
-    TriviallyDestructible,
-    Memberwise,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<Counted >>)]
 #[byte_size(4)]
 pub struct Counted {
     #[offset(0)]
@@ -94,7 +85,7 @@ fn main_0() -> i32 {
         assert!((a == 1));
         assert!((b == 2));
     }
-    object!(v1, (CxxVector<i32>), |v1| Constructor::constructor(
+    object!(v1, (CxxVector<i32>), |v1| Constructor::construct(
         (v1.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay()),
@@ -103,16 +94,14 @@ fn main_0() -> i32 {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(v2, (CxxVector<i32>), |v2| {
-        CopyConstructible::copy_constructor(
-            (v2.clone()),
-            ({
-                a = 5;
-                v1.as_pointer()
-            })
-            .bind_lvalue_const(),
-        )
-    });
+    object!(v2, (CxxVector<i32>), |v2| Constructor::construct(
+        (v2.clone()),
+        (({
+            a = 5;
+            v1.as_pointer()
+        })
+        .bind_lvalue_const(),)
+    ));
     CxxVector::push_back_rvalue(
         (v2.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(3))).as_pointer()).bind_rvalue(),

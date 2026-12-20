@@ -41,7 +41,7 @@ fn f3<T1, const T2: usize>(a0: &mut [T1; T2]) -> *mut T1 {
 
 unsafe fn f4<T1: MoveConstructible, const T2: usize>(ret: *mut [T1; T2], a0: &mut [T1; T2]) {
     for __i in 0..T2 {
-        MoveConstructible::move_constructor(&raw mut (*ret)[__i], (&raw mut a0[__i]).bind_rvalue());
+        Constructor::construct(&raw mut (*ret)[__i], ((&raw mut a0[__i]).bind_rvalue(),));
     }
 }
 
@@ -56,7 +56,7 @@ unsafe fn f5<'a, T1: MoveAssignable, const T2: usize>(
 }
 
 unsafe fn f6<T1: CopyConstructible, const T2: usize>(ret: *mut [T1; T2], a0: *const [T1; T2]) {
-    CopyConstructible::copy_constructor(ret, (&raw const *a0).bind_lvalue_const())
+    Constructor::construct(ret, ((&raw const *a0).bind_lvalue_const(),))
 }
 
 unsafe fn f7<'a, T1: CopyAssignable, const T2: usize>(

@@ -1,12 +1,24 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use crate::TriviallyDefaultConstructible;
 use crate::{ByteRepr, CChar, In6Addr, InAddr, Ptr, Record, TriviallyCopyable, ZeroInitialization};
+use crate::{
+    CopyConstructible, DefaultConstructible, MoveConstructible, Swappable,
+    TriviallyDefaultConstructible,
+};
 
 // The fields are at the offsets of the byte representation below.
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, TriviallyDefaultConstructible, TriviallyCopyable,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    DefaultConstructible,
+    TriviallyDefaultConstructible,
+    CopyConstructible,
+    MoveConstructible,
+    Swappable,
+    TriviallyCopyable,
 )]
 #[byte_size(16)]
 pub struct Sockaddr {
@@ -19,7 +31,16 @@ pub struct Sockaddr {
 }
 
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, TriviallyDefaultConstructible, TriviallyCopyable,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    DefaultConstructible,
+    TriviallyDefaultConstructible,
+    CopyConstructible,
+    MoveConstructible,
+    Swappable,
+    TriviallyCopyable,
 )]
 #[byte_size(16)]
 pub struct SockaddrIn {
@@ -36,7 +57,16 @@ pub struct SockaddrIn {
 }
 
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, TriviallyDefaultConstructible, TriviallyCopyable,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    DefaultConstructible,
+    TriviallyDefaultConstructible,
+    CopyConstructible,
+    MoveConstructible,
+    Swappable,
+    TriviallyCopyable,
 )]
 #[byte_size(28)]
 pub struct SockaddrIn6 {
@@ -53,7 +83,16 @@ pub struct SockaddrIn6 {
 }
 
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, TriviallyDefaultConstructible, TriviallyCopyable,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    DefaultConstructible,
+    TriviallyDefaultConstructible,
+    CopyConstructible,
+    MoveConstructible,
+    Swappable,
+    TriviallyCopyable,
 )]
 #[byte_size(110)]
 pub struct SockaddrUn {
@@ -66,7 +105,16 @@ pub struct SockaddrUn {
 }
 
 #[derive(
-    Clone, Record, ByteRepr, ZeroInitialization, TriviallyDefaultConstructible, TriviallyCopyable,
+    Clone,
+    Record,
+    ByteRepr,
+    ZeroInitialization,
+    DefaultConstructible,
+    TriviallyDefaultConstructible,
+    CopyConstructible,
+    MoveConstructible,
+    Swappable,
+    TriviallyCopyable,
 )]
 #[byte_size(128)]
 pub struct SockaddrStorage {

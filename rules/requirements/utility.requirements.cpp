@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include <utility>
+
 #include "type.traits.cpp"
 
 namespace cpp2rust_requirements {
@@ -52,5 +54,10 @@ void boolean_testable(L a, R b) {
 }
 } // namespace optional_clauses
 } // namespace LessThanComparable
+
+// [swappable.requirements]
+namespace Swappable {
+template <class Self> void swap(Self &t, Self &u) { return std::swap(t, u); }
+} // namespace Swappable
 
 } // namespace cpp2rust_requirements

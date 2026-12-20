@@ -1194,6 +1194,7 @@ impl<'a> TypeIrBuilder<'a> {
 
         TypeIr {
             init: init_ctx.finish(),
+            generics: builder.generics(),
             generic,
             defaulted: defaulted_types(&ty, &generic_names),
             type_info: TypeInfo {

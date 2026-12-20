@@ -82,9 +82,10 @@ unsafe fn main_0() -> i32 {
             libc::printf(c"%c\n".as_ptr() as *const libc::c_char, (c as i32));
         }
     }
-    object!(v, (CxxVector<*mut i32>), |v| {
-        DefaultConstructible::default_constructor((v))
-    });
+    object!(v, (CxxVector<*mut i32>), |v| Constructor::construct(
+        (v),
+        ()
+    ));
     CxxVector::push_back_rvalue(
         (&mut v).bind_lvalue(),
         (&mut (Box::leak(Box::new(2)) as *mut i32)).bind_rvalue(),

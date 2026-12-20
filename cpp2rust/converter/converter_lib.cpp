@@ -682,36 +682,47 @@ const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method) {
                ? &kDestructible
                : nullptr;
   }
+  if (clang::isa<clang::CXXConstructorDecl>(method)) {
+    return nullptr;
+  }
   const char *name = GetCopyOrMoveName(method);
-  auto *ctor = clang::dyn_cast<clang::CXXConstructorDecl>(method);
   if (!name || method->isDeleted() || method->isVirtual() ||
-      (!ctor && !CanUseCopyOrMoveName(method, name)) ||
+      !CanUseCopyOrMoveName(method, name) ||
       (!IsUserWrittenMember(method) && !IsTranslatedSpecialMember(method))) {
     return nullptr;
   }
-  if (!ctor && !method->getReturnType()->isLValueReferenceType()) {
+  if (!method->getReturnType()->isLValueReferenceType()) {
     return nullptr;
   }
-  if (ctor && ctor->isDefaultConstructor()) {
-    return &kDefaultConstructible;
-  }
   auto param = method->getParamDecl(0)->getType();
-  bool is_copy =
-      ctor ? ctor->isCopyConstructor() : method->isCopyAssignmentOperator();
+  bool is_copy = method->isCopyAssignmentOperator();
   if (!param->isReferenceType() ||
       param.getNonReferenceType().isConstQualified() != is_copy) {
     return nullptr;
   }
-  if (ctor) {
-    return is_copy ? &kCopyConstructible : &kMoveConstructible;
-  }
   return is_copy ? &kCopyAssignable : &kMoveAssignable;
 }
 
-bool IsConstructibleFromConstructor(const clang::FunctionDecl *decl) {
-  auto *ctor = clang::dyn_cast_or_null<clang::CXXConstructorDecl>(decl);
-  if (!ctor || ctor->isDeleted() || ctor->isVariadic() ||
-      ctor->getNumParams() == 0 || GetRecordTrait(ctor)) {
+static bool IsSpecialConstructor(const clang::CXXConstructorDecl *ctor) {
+  ctor = clang::cast<clang::CXXConstructorDecl>(ctor->getCanonicalDecl());
+  if (!GetCopyOrMoveName(ctor) || ctor->isDeleted() ||
+      (!IsUserWrittenMember(ctor) && !IsTranslatedSpecialMember(ctor))) {
+    return false;
+  }
+  if (ctor->isDefaultConstructor()) {
+    return true;
+  }
+  auto param = ctor->getParamDecl(0)->getType();
+  return param->isReferenceType() &&
+         param.getNonReferenceType().isConstQualified() ==
+             ctor->isCopyConstructor();
+}
+
+static bool HasInitMethod(const clang::CXXConstructorDecl *ctor) {
+  if (IsSpecialConstructor(ctor)) {
+    return true;
+  }
+  if (ctor->isDeleted() || ctor->isVariadic() || ctor->getNumParams() == 0) {
     return false;
   }
   auto *record = ctor->getParent();
@@ -721,10 +732,6 @@ bool IsConstructibleFromConstructor(const clang::FunctionDecl *decl) {
 }
 
 bool IsDerivedCopyOrMove(const clang::CXXMethodDecl *method) {
-  if (auto *ctor = clang::dyn_cast<clang::CXXConstructorDecl>(method);
-      ctor && ctor->isDefaultConstructor()) {
-    return false;
-  }
   return !method->isUserProvided() && GetRecordTrait(method);
 }
 
@@ -1393,9 +1400,7 @@ unsigned GetCtorIndex(clang::CXXConstructorDecl *ctor) {
 
 const RecordTrait *GetMethodTrait(const clang::FunctionDecl *decl) {
   auto *method = clang::dyn_cast_or_null<clang::CXXMethodDecl>(decl);
-  return method && !clang::isa<clang::CXXConstructorDecl>(method)
-             ? GetRecordTrait(method)
-             : nullptr;
+  return method ? GetRecordTrait(method) : nullptr;
 }
 
 bool IsReferenceToObject(clang::QualType type) {
@@ -1408,28 +1413,9 @@ bool IsReferenceToObject(clang::QualType type) {
          !IsVaListType(pointee) && !(record && IsAbstractUserClass(record));
 }
 
-bool ImplementsConstructor(clang::QualType type) {
-  if (IsVaListType(type.getNonReferenceType())) {
-    return false;
-  }
-  type = type.getNonReferenceType().getCanonicalType();
-  if (type->isArithmeticType() && !type->isEnumeralType()) {
-    return true;
-  }
-  if (type->isPointerType()) {
-    return ImplementsConstructor(type->getPointeeType());
-  }
-  auto *record = type->getAsCXXRecordDecl();
-  return record && record->isCompleteDefinition() &&
-         IsUserDefinedDecl(record) && !record->isLambda() &&
-         !record->isAbstract() && !record->isUnion() &&
-         !record->isDependentContext();
-}
-
 std::optional<std::string> GetInitMethod(const clang::FunctionDecl *decl) {
   auto *ctor = clang::dyn_cast_or_null<clang::CXXConstructorDecl>(decl);
-  if (!ctor || IsDerivedCopyOrMove(ctor) ||
-      (!GetRecordTrait(ctor) && !IsConstructibleFromConstructor(ctor))) {
+  if (!ctor || !HasInitMethod(ctor)) {
     return std::nullopt;
   }
   if (ctor->getPrimaryTemplate()) {
@@ -1440,9 +1426,19 @@ std::optional<std::string> GetInitMethod(const clang::FunctionDecl *decl) {
   return std::format("constructor_{}", GetDeclaredCtorIndex(ctor));
 }
 
-bool IsEmittedConstructor(clang::CXXConstructorDecl *ctor) {
-  return IsEmittableMethod(ctor) && IsConvertedConstructor(ctor) &&
-         !IsDerivedCopyOrMove(ctor) && ctor->isDefined();
+clang::CXXConstructorDecl *
+GetConvertedCopyOrMoveConstructor(const clang::CXXRecordDecl *decl,
+                                  bool is_move) {
+  clang::CXXConstructorDecl *copy = nullptr;
+  for (auto *ctor : decl->ctors()) {
+    if (is_move && IsConvertibleMoveConstructor(ctor)) {
+      return ctor;
+    }
+    if (!copy && IsConvertibleCopyConstructor(ctor)) {
+      copy = ctor;
+    }
+  }
+  return copy;
 }
 
 unsigned GetDeclaredCtorIndex(const clang::CXXConstructorDecl *ctor) {
@@ -2397,7 +2393,7 @@ void DefineImplicitMembers(clang::Sema &sema, clang::CXXRecordDecl *decl) {
         sema.DefineImplicitDefaultConstructor(decl->getLocation(), ctor);
       });
     }
-    if (ctor->isCopyConstructor() && ctor->isImplicit() &&
+    if (ctor->isCopyConstructor() && !ctor->isUserProvided() &&
         !ctor->doesThisDeclarationHaveABody() && !ctor->isDeleted()) {
       define(ctor, [&] {
         sema.DefineImplicitCopyConstructor(decl->getLocation(), ctor);
@@ -2405,7 +2401,7 @@ void DefineImplicitMembers(clang::Sema &sema, clang::CXXRecordDecl *decl) {
     }
     if (ctor->isMoveConstructor() && !ctor->isUserProvided() &&
         !ctor->doesThisDeclarationHaveABody() && !ctor->isDeleted() &&
-        NeedsDefaultedMoveConstructor(decl) && !IsDerivedCopyOrMove(ctor)) {
+        NeedsDefaultedMoveConstructor(decl)) {
       define(ctor, [&] {
         sema.DefineImplicitMoveConstructor(decl->getLocation(), ctor);
       });

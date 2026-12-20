@@ -20,6 +20,7 @@ pub unsafe fn test_0() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p10_null_converts_to_null_HasTwoInts {
     pub first: i32,
@@ -28,6 +29,7 @@ pub struct p10_null_converts_to_null_HasTwoInts {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p10_null_converts_to_null_HasChar {
     pub character: libc::c_char,
@@ -40,6 +42,7 @@ pub unsafe fn test_1() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p10_2_data_member_round_trip_HasTwoInts {
     pub first: i32,
@@ -48,6 +51,7 @@ pub struct p10_2_data_member_round_trip_HasTwoInts {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p10_2_data_member_round_trip_HasChar {
     pub character: libc::c_char,

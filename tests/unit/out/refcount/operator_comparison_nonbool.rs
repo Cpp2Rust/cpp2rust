@@ -8,6 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct X {
@@ -34,6 +35,7 @@ pub fn operator_ge_5(mut a: X, mut b: X) -> i32 {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Result {
@@ -42,6 +44,7 @@ pub struct Result {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Custom {
@@ -59,6 +62,7 @@ impl Custom {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Mixed {
@@ -94,9 +98,9 @@ impl Mixed {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[is_three_way_comparable]
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, bool)]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(1)]
 pub struct MyBool {
     #[offset(0)]
@@ -113,6 +117,7 @@ impl MyBool {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Boolish {
@@ -135,10 +140,8 @@ pub fn operator_lt_7(mut a: Boolish, mut b: Boolish) -> MyBool {
 }
 #[derive(TypeTraits)]
 #[is_three_way_comparable]
-#[derive(CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, MoveAssignable)]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, bool)]
 #[byte_size(1)]
 pub struct RefBool {
     #[offset(0)]
@@ -162,6 +165,7 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct RefInt {
@@ -411,10 +415,7 @@ fn main_0() -> i32 {
                     ) {
                         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                     }
-                    MoveConstructible::move_constructor(
-                        (__v.as_pointer()),
-                        __it.as_pointer().bind_rvalue(),
-                    );
+                    Constructor::construct((__v.as_pointer()), (__it.as_pointer().bind_rvalue(),));
                 };
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             } == ris.decay())
@@ -427,7 +428,7 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
     fn less(__return: Ptr<i32>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
-        __return.write(({ operator_lt_2({ (*a.upgrade().deref()) }, { (*b.upgrade().deref()) }) }));
+        __return.write(({ operator_lt_2(a.read(), b.read()) }));
     }
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Mixed {
@@ -445,7 +446,7 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
     fn less(__return: Ptr<MyBool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
         let b = b.as_pointer();
-        __return.write(({ operator_lt_7({ (*a.upgrade().deref()) }, { (*b.upgrade().deref()) }) }));
+        __return.write(({ operator_lt_7(a.read(), b.read()) }));
     }
 }
 impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for RefInt {

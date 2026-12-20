@@ -10,6 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct table28_equal_operator_Ticket {
     pub number: i32,
@@ -28,7 +29,7 @@ pub unsafe fn test_0() {
     object!(
         tickets,
         (CxxVector<table28_equal_operator_Ticket>),
-        |tickets| Constructor::constructor(
+        |tickets| Constructor::construct(
             (tickets),
             ((&mut (CxxInitializerList::new(
                 (&mut ([
@@ -81,10 +82,7 @@ pub unsafe fn test_0() {
                                 ) {
                                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                                 }
-                                MoveConstructible::move_constructor(
-                                    (&raw mut __tmp_0),
-                                    __it.bind_rvalue(),
-                                );
+                                Constructor::construct((&raw mut __tmp_0), (__it.bind_rvalue(),));
                             }
                         }
                     }
@@ -133,10 +131,7 @@ pub unsafe fn test_0() {
                                 ) {
                                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                                 }
-                                MoveConstructible::move_constructor(
-                                    (&raw mut __tmp_5),
-                                    __it.bind_rvalue(),
-                                );
+                                Constructor::construct((&raw mut __tmp_5), (__it.bind_rvalue(),));
                             }
                         }
                     }
@@ -173,9 +168,9 @@ pub unsafe fn test_0() {
                     __it.bind_lvalue_const(),
                     __last.bind_lvalue_const(),
                 ) {
-                    MoveConstructible::move_constructor((last), __last.bind_rvalue());
+                    Constructor::construct((last), (__last.bind_rvalue(),));
                 } else {
-                    CopyConstructible::copy_constructor((last), __it.bind_lvalue_const());
+                    Constructor::construct((last), (__it.bind_lvalue_const(),));
                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                     while NotEqualComparable::is_not_equal(
                         __it.bind_lvalue_const(),
@@ -235,6 +230,7 @@ pub unsafe fn test_0() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct table28_result_convertible_to_bool_Truth {
@@ -249,6 +245,7 @@ impl table28_result_convertible_to_bool_Truth {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct table28_result_convertible_to_bool_Ticket {
     pub number: i32,
@@ -268,6 +265,7 @@ impl table28_result_convertible_to_bool_Ticket {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct table28_result_convertible_to_bool_Badge {
     pub id: i32,
@@ -288,7 +286,7 @@ pub unsafe fn test_1() {
     object!(
         tickets,
         (CxxVector<table28_result_convertible_to_bool_Ticket>),
-        |tickets| Constructor::constructor(
+        |tickets| Constructor::construct(
             (tickets),
             ((&mut (CxxInitializerList::new(
                 (&mut ([
@@ -340,10 +338,7 @@ pub unsafe fn test_1() {
                                 ) {
                                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                                 }
-                                MoveConstructible::move_constructor(
-                                    (&raw mut __tmp_14),
-                                    __it.bind_rvalue(),
-                                );
+                                Constructor::construct((&raw mut __tmp_14), (__it.bind_rvalue(),));
                             }
                         }
                     }
@@ -393,10 +388,7 @@ pub unsafe fn test_1() {
                                 ) {
                                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                                 }
-                                MoveConstructible::move_constructor(
-                                    (&raw mut __tmp_19),
-                                    __it.bind_rvalue(),
-                                );
+                                Constructor::construct((&raw mut __tmp_19), (__it.bind_rvalue(),));
                             }
                         }
                     }
@@ -413,7 +405,7 @@ pub unsafe fn test_1() {
     object!(
         badges,
         (CxxVector<table28_result_convertible_to_bool_Badge>),
-        |badges| Constructor::constructor(
+        |badges| Constructor::construct(
             (badges),
             ((&mut (CxxInitializerList::new(
                 (&mut ([
@@ -461,10 +453,7 @@ pub unsafe fn test_1() {
                                 ) {
                                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                                 }
-                                MoveConstructible::move_constructor(
-                                    (&raw mut __tmp_24),
-                                    __it.bind_rvalue(),
-                                );
+                                Constructor::construct((&raw mut __tmp_24), (__it.bind_rvalue(),));
                             }
                         }
                     }
@@ -510,10 +499,7 @@ pub unsafe fn test_1() {
                                 ) {
                                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                                 }
-                                MoveConstructible::move_constructor(
-                                    (&raw mut __tmp_29),
-                                    __it.bind_rvalue(),
-                                );
+                                Constructor::construct((&raw mut __tmp_29), (__it.bind_rvalue(),));
                             }
                         }
                     }
@@ -532,6 +518,7 @@ pub static mut less_calls_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct table29_member_operator_Version {
     pub major: i32,
@@ -584,7 +571,7 @@ pub unsafe fn test_3() {
     object!(
         versions,
         (CxxVector<table29_member_operator_Version>),
-        |versions| Constructor::constructor(
+        |versions| Constructor::construct(
             (versions),
             ((&mut (CxxInitializerList::new(
                 (&mut ([
@@ -678,10 +665,7 @@ pub unsafe fn test_3() {
                     ))
                     .bind_parameter_object()
                     .as_ptr();
-                    CopyConstructible::copy_constructor(
-                        (&raw mut __tmp_36),
-                        __it.bind_lvalue_const(),
-                    );
+                    Constructor::construct((&raw mut __tmp_36), (__it.bind_lvalue_const(),));
                     if NotEqualComparable::is_not_equal(
                         __it.bind_lvalue_const(),
                         __last.bind_lvalue_const(),
@@ -738,6 +722,7 @@ pub unsafe fn test_3() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct table29_other_operator_shapes_Weight {
     pub grams: i32,
@@ -754,6 +739,7 @@ impl table29_other_operator_shapes_Weight {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct table29_other_operator_shapes_Height {
     pub millimeters: i32,
@@ -769,6 +755,7 @@ pub unsafe fn operator_lt_4(
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct table29_other_operator_shapes_Depth {
     pub millimeters: i32,
@@ -789,6 +776,7 @@ impl table29_other_operator_shapes_Depth {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct table29_other_operator_shapes_Length {
@@ -909,6 +897,7 @@ pub unsafe fn test_5() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct table29_result_convertible_to_bool_Truth {
@@ -923,6 +912,7 @@ impl table29_result_convertible_to_bool_Truth {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct table29_result_convertible_to_bool_Priority {
     pub level: i32,
@@ -985,7 +975,7 @@ pub unsafe fn test_6() {
     object!(
         priorities,
         (CxxVector<table29_result_convertible_to_bool_Priority>),
-        |priorities| Constructor::constructor(
+        |priorities| Constructor::construct(
             (priorities),
             ((&mut (CxxInitializerList::new(
                 (&mut ([
@@ -1071,10 +1061,7 @@ pub unsafe fn test_6() {
                     ))
                     .bind_parameter_object()
                     .as_ptr();
-                    CopyConstructible::copy_constructor(
-                        (&raw mut __tmp_54),
-                        __it.bind_lvalue_const(),
-                    );
+                    Constructor::construct((&raw mut __tmp_54), (__it.bind_lvalue_const(),));
                     if NotEqualComparable::is_not_equal(
                         __it.bind_lvalue_const(),
                         __last.bind_lvalue_const(),
@@ -1108,6 +1095,7 @@ pub unsafe fn test_6() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct pairs_spec_p3_members_order_pairs_Rank {
     pub value: i32,
@@ -1395,6 +1383,76 @@ impl ConvertibleTo<bool> for table29_result_convertible_to_bool_Truth {
     unsafe fn convert(__return: *mut bool, from: RvalueRef<Self>) {
         let from = (from.as_ptr() as *mut Self);
         __return.write(Self::to_bool(LvalueRef::bind(&(*from))));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for table28_equal_operator_Ticket {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for table28_result_convertible_to_bool_Ticket {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for table28_result_convertible_to_bool_Badge {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for table29_member_operator_Version {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for table29_result_convertible_to_bool_Priority {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for table28_equal_operator_Ticket {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for table28_result_convertible_to_bool_Ticket {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for table28_result_convertible_to_bool_Badge {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for table29_member_operator_Version {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for table29_result_convertible_to_bool_Priority {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {

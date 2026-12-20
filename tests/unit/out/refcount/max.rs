@@ -20,20 +20,10 @@ pub fn pick_3(mut i: i32) -> LvalueRef<i32> {
     (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     return LvalueRef::bind(xs_1.with(|v| v.decay()).offset(i));
 }
-#[derive(
-    TypeTraits,
-    CppRecord,
-    DefaultInitializable,
-    TriviallyDestructible,
-    Memberwise,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<Bag >>)]
 #[byte_size(4)]
 pub struct Bag {
     #[offset(0)]
@@ -136,9 +126,10 @@ fn main_0() -> i32 {
             let __last =
                 (temporary!(__tmp_5 = Rc::new(RefCell::new(values.decay().offset((4) as isize)))))
                     .bind_parameter_object();
-            object!(__best, Ptr<i32>, |__this| {
-                CopyConstructible::copy_constructor(__this, __it.as_pointer().bind_lvalue_const())
-            });
+            object!(__best, Ptr<i32>, |__this| Constructor::construct(
+                __this,
+                (__it.as_pointer().bind_lvalue_const(),)
+            ));
             if NotEqualComparable::is_not_equal(
                 __it.as_pointer().bind_lvalue_const(),
                 __last.as_pointer().bind_lvalue_const(),
@@ -160,7 +151,7 @@ fn main_0() -> i32 {
                     PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                 }
             }
-            MoveConstructible::move_constructor((max.clone()), __best.as_pointer().bind_rvalue());
+            Constructor::construct((max.clone()), (__best.as_pointer().bind_rvalue(),));
         }
     });
     assert!(({ ({ (*max.borrow()).clone() } == { values.decay().offset((1) as isize) }) }));

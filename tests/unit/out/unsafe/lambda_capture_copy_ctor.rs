@@ -8,10 +8,9 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1)]
-#[constructor(constructor_2, LvalueRef<Const<Counted >>)]
-#[constructor(constructor_3, RvalueRef<Counted >)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct Counted {
     pub copies: i32,
     pub moves: i32,
@@ -43,10 +42,9 @@ impl Default for Counted {
 }
 pub static mut drops_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Constructors)]
-#[constructor(constructor_1)]
-#[constructor(constructor_2, LvalueRef<Const<Dropped >>)]
-#[constructor(constructor_3, RvalueRef<Dropped >)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord)]
 pub struct Dropped {}
 impl Dropped {
     pub unsafe fn constructor_1(this: *mut Self) {
@@ -80,6 +78,8 @@ unsafe fn main_0() -> i32 {
     let mut c: Counted = <Counted>::default();
     let mut f: FnPtr<fn() -> i32> = lambda!(
         {
+            #[copy_constructor(Counted::constructor_2)]
+            #[move_constructor(Counted::constructor_3)]
             let c: Counted = {
                 let mut __v: Counted = ZeroInitialization::zero_init();
                 Counted::constructor_2(&raw mut __v, LvalueRef::bind(&c));
@@ -102,6 +102,8 @@ unsafe fn main_0() -> i32 {
             __tmp_0,
             lambda!(
                 {
+                    #[copy_constructor(Counted::constructor_2)]
+                    #[move_constructor(Counted::constructor_3)]
                     let c: Counted = {
                         let mut __v: Counted = ZeroInitialization::zero_init();
                         Counted::constructor_2(&raw mut __v, LvalueRef::bind(&c));
@@ -121,6 +123,8 @@ unsafe fn main_0() -> i32 {
     let mut arr: [Counted; 2] = std::array::from_fn::<_, 2, _>(|_| <Counted>::default());
     let mut a: FnPtr<fn() -> i32> = lambda!(
         {
+            #[copy_constructor(Counted::constructor_2, 2)]
+            #[move_constructor(Counted::constructor_3, 2)]
             let arr: [Counted; 2] = {
                 let mut __v: [Counted; 2] = ZeroInitialization::zero_init();
                 for __tmp_1 in 0..2 {
@@ -144,6 +148,8 @@ unsafe fn main_0() -> i32 {
     {
         let mut m: FnPtr<fn()> = lambda!(
             {
+                #[copy_constructor(Dropped::constructor_2)]
+                #[move_constructor(Dropped::constructor_3)]
                 let d: Dropped = <Dropped>::default();
             },
             || {}
@@ -160,6 +166,8 @@ unsafe fn main_0() -> i32 {
     {
         let mut k: FnPtr<fn()> = lambda!(
             {
+                #[copy_constructor(Dropped::constructor_2)]
+                #[move_constructor(Dropped::constructor_3)]
                 let d: Dropped = <Dropped>::default();
             },
             || {}
@@ -176,6 +184,8 @@ unsafe fn main_0() -> i32 {
     {
         let mut inner: FnPtr<fn()> = lambda!(
             {
+                #[copy_constructor(Dropped::constructor_2)]
+                #[move_constructor(Dropped::constructor_3)]
                 let d: Dropped = <Dropped>::default();
             },
             || {}
