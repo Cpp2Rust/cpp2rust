@@ -2569,6 +2569,11 @@ MakeDefaultConstructExpr(clang::ASTContext &ctx,
   return MakeConstructExpr(ctx, ctx.getCanonicalTagType(decl), ctor, args);
 }
 
+bool IsPlacementNew(const clang::CXXNewExpr *expr) {
+  auto *operator_new = expr->getOperatorNew();
+  return operator_new && operator_new->isReservedGlobalPlacementOperator();
+}
+
 clang::CXXConstructExpr *GetArrayNewElementConstruct(clang::ASTContext &ctx,
                                                      clang::CXXNewExpr *expr) {
   auto *record = expr->getAllocatedType()->getAsCXXRecordDecl();

@@ -819,7 +819,8 @@ void AddAccesses(clang::ASTContext &ctx, const clang::Stmt *stmt, bool writes,
     places.emplace_back();
   } else if (auto *new_expr = clang::dyn_cast<clang::CXXNewExpr>(stmt);
              new_expr && new_expr->getOperatorNew() &&
-             IsUserDefinedDecl(new_expr->getOperatorNew())) {
+             (IsPlacementNew(new_expr) ||
+              IsUserDefinedDecl(new_expr->getOperatorNew()))) {
     // A user-defined operator new may access any object. A library one only
     // allocates the object, which its constructor, a child, initializes.
     places.emplace_back();

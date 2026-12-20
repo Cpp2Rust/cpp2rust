@@ -2969,7 +2969,8 @@ bool Converter::HoistsArgs(const CallInfo &info) {
 
 std::string Converter::GetUFCSName(const clang::CXXMethodDecl *method) const {
   if (auto *trait = GetRecordTrait(method)) {
-    return trait->name;
+    return std::format("<{} as {}>", GetRecordName(method->getParent()),
+                       trait->name);
   }
   return GetRecordSpelling(method->getParent());
 }
@@ -5005,6 +5006,9 @@ bool Converter::VisitGNUNullExpr(clang::GNUNullExpr *expr) {
 
 bool Converter::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
   auto pointee = std::exchange(new_pointee_, std::nullopt);
+  if (ConvertNewInStorage(expr)) {
+    return false;
+  }
   if (expr->isArray()) {
     if (auto *init = llvm::dyn_cast_or_null<clang::InitListExpr>(
             expr->getInitializer())) {
@@ -5041,15 +5045,6 @@ bool Converter::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
     if (!curr_init_type_.empty() && curr_init_type_.back()->isPointerType()) {
       StrCat(".as_mut_ptr()");
     }
-  } else if (expr->getInitializer() &&
-             BuildsInStorage(expr->getInitializer())) {
-    PushBrace block(*this);
-    StrCat(std::format(
-        "let __p: *mut {0} = Box::leak(Box::new(<{0}>::"
-        "zero_init()));",
-        GetUnboxedTypeAsString(expr->getAllocatedType().getUnqualifiedType())));
-    ConstructInPlace(expr->getInitializer(), "__p");
-    StrCat("__p");
   } else if (pointee) {
     StrCat(
         std::format("(Box::leak(Box::new({})) as {})",
@@ -5069,6 +5064,37 @@ bool Converter::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
   }
   MarkFresh();
   return false;
+}
+
+bool Converter::ConvertNewInStorage(clang::CXXNewExpr *expr) {
+  auto *init = expr->getInitializer();
+  if (!IsPlacementNew(expr) &&
+      (expr->isArray() || !init || !BuildsInStorage(init))) {
+    return false;
+  }
+  ENSURE(!expr->isArray());
+  PushBrace block(*this);
+  StrCat(CreateNewStorage(expr));
+  if (init) {
+    ConvertFullExpression([&] {
+      BuildOrWriteIntoStorage(expr->getAllocatedType().getUnqualifiedType(),
+                              init, GetReturnSlotReceiver("__p"));
+    });
+    StrCat(token::kSemiColon);
+  }
+  StrCat("__p");
+  MarkFresh();
+  return true;
+}
+
+std::string Converter::CreateNewStorage(clang::CXXNewExpr *expr) {
+  auto type =
+      GetUnboxedTypeAsString(expr->getAllocatedType().getUnqualifiedType());
+  return std::format(
+      "let __p: *mut {} = {};", type,
+      IsPlacementNew(expr)
+          ? std::format("({}).cast()", ConvertRValue(expr->getPlacementArg(0)))
+          : std::format("Box::leak(Box::new(<{}>::zero_init()))", type));
 }
 
 bool Converter::VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) {
