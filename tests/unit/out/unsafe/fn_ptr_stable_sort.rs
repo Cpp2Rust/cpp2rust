@@ -49,54 +49,20 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_0: RandomAccessIterator<Item> = ZeroInitialization::zero_init());
         temporary!(__tmp_1: RandomAccessIterator<Item> = ZeroInitialization::zero_init());
-        {
-            let __first = (temporary!(
+        stable_sort(
+            (temporary!(
                 __tmp_0,
                 (&raw mut __tmp_0).write(CxxVector::begin((&mut v).bind_lvalue()))
             ))
-            .bind_parameter_object()
-            .as_ptr();
-            let __last = (temporary!(
+            .bind_parameter_object(),
+            (temporary!(
                 __tmp_1,
                 (&raw mut __tmp_1).write(CxxVector::end((&mut v).bind_lvalue()))
             ))
-            .bind_parameter_object()
-            .as_ptr();
-            let mut __n: isize = 0;
-            Subtraction::subtraction(
-                &raw mut __n,
-                __last.bind_lvalue_const(),
-                __first.bind_lvalue_const(),
-            );
-            let __at = |__i: isize| -> *mut Item {
-                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
-                    .as_ptr()
-            };
-            let mut __order: Vec<isize> = (0..__n).collect();
-            __order.sort_by(|&__x, &__y| {
-                let __a = __at(__x) as *const Item;
-                let __b = __at(__y) as *const Item;
-                if (Compare_0 as unsafe fn(LvalueRef<Const<Item>>, LvalueRef<Const<Item>>) -> bool)
-                    .call(__a.bind_lvalue_const(), __b.bind_lvalue_const())
-                {
-                    std::cmp::Ordering::Less
-                } else if (Compare_0
-                    as unsafe fn(LvalueRef<Const<Item>>, LvalueRef<Const<Item>>) -> bool)
-                    .call(__b.bind_lvalue_const(), __a.bind_lvalue_const())
-                {
-                    std::cmp::Ordering::Greater
-                } else {
-                    std::cmp::Ordering::Equal
-                }
-            });
-            let __values: Vec<_> = __order
-                .iter()
-                .map(|&__i| std::ptr::read(__at(__i)))
-                .collect();
-            for (__i, __v) in (0..__n).zip(__values) {
-                std::ptr::write(__at(__i), __v);
-            }
-        }
+            .bind_parameter_object(),
+            (Compare_0 as unsafe fn(LvalueRef<Const<Item>>, LvalueRef<Const<Item>>) -> bool)
+                .bind_parameter_object(),
+        )
     };
     assert!((((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))).key) == (1)));
     assert!((((*CxxVector::element((&mut v).bind_lvalue(), (1_usize))).key) == (2)));
@@ -104,55 +70,20 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_2: RandomAccessIterator<Item> = ZeroInitialization::zero_init());
         temporary!(__tmp_3: RandomAccessIterator<Item> = ZeroInitialization::zero_init());
-        {
-            let __first = (temporary!(
+        stable_sort(
+            (temporary!(
                 __tmp_2,
                 (&raw mut __tmp_2).write(CxxVector::begin((&mut v).bind_lvalue()))
             ))
-            .bind_parameter_object()
-            .as_ptr();
-            let __last = (temporary!(
+            .bind_parameter_object(),
+            (temporary!(
                 __tmp_3,
                 (&raw mut __tmp_3).write(CxxVector::end((&mut v).bind_lvalue()))
             ))
-            .bind_parameter_object()
-            .as_ptr();
-            let mut __n: isize = 0;
-            Subtraction::subtraction(
-                &raw mut __n,
-                __last.bind_lvalue_const(),
-                __first.bind_lvalue_const(),
-            );
-            let __at = |__i: isize| -> *mut Item {
-                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
-                    .as_ptr()
-            };
-            let mut __order: Vec<isize> = (0..__n).collect();
-            __order.sort_by(|&__x, &__y| {
-                let __a = __at(__x) as *const Item;
-                let __b = __at(__y) as *const Item;
-                if (CompareDesc_1
-                    as unsafe fn(LvalueRef<Const<Item>>, LvalueRef<Const<Item>>) -> bool)
-                    .call(__a.bind_lvalue_const(), __b.bind_lvalue_const())
-                {
-                    std::cmp::Ordering::Less
-                } else if (CompareDesc_1
-                    as unsafe fn(LvalueRef<Const<Item>>, LvalueRef<Const<Item>>) -> bool)
-                    .call(__b.bind_lvalue_const(), __a.bind_lvalue_const())
-                {
-                    std::cmp::Ordering::Greater
-                } else {
-                    std::cmp::Ordering::Equal
-                }
-            });
-            let __values: Vec<_> = __order
-                .iter()
-                .map(|&__i| std::ptr::read(__at(__i)))
-                .collect();
-            for (__i, __v) in (0..__n).zip(__values) {
-                std::ptr::write(__at(__i), __v);
-            }
-        }
+            .bind_parameter_object(),
+            (CompareDesc_1 as unsafe fn(LvalueRef<Const<Item>>, LvalueRef<Const<Item>>) -> bool)
+                .bind_parameter_object(),
+        )
     };
     assert!((((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))).key) == (3)));
     assert!((((*CxxVector::element((&mut v).bind_lvalue(), (1_usize))).key) == (2)));
