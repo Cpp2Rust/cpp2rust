@@ -780,6 +780,10 @@ public:
 
   virtual bool VisitCXXNewExpr(clang::CXXNewExpr *expr);
 
+  bool ConvertNewInStorage(clang::CXXNewExpr *expr);
+
+  virtual std::string CreateNewStorage(clang::CXXNewExpr *expr);
+
   virtual bool VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr);
 
   virtual bool VisitCXXConstructExpr(clang::CXXConstructExpr *expr);

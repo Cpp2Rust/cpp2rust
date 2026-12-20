@@ -1965,6 +1965,9 @@ std::string ConverterRefCount::ReadField(clang::MemberExpr *expr,
 
 bool ConverterRefCount::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
   auto pointee = std::exchange(new_pointee_, std::nullopt);
+  if (ConvertNewInStorage(expr)) {
+    return false;
+  }
   if (expr->isArray()) {
     if (auto *init = llvm::dyn_cast_or_null<clang::InitListExpr>(
             expr->getInitializer())) {
@@ -2000,14 +2003,6 @@ bool ConverterRefCount::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
           array_size_as_string, default_alloc_type_as_string,
           alloc_type_as_string));
     }
-  } else if (expr->getInitializer() &&
-             BuildsInStorage(expr->getInitializer())) {
-    PushBrace block(*this);
-    StrCat(std::format(
-        "let __p = Ptr::alloc(<{}>::zero_init());",
-        GetUnboxedTypeAsString(expr->getAllocatedType().getUnqualifiedType())));
-    ConstructInPlace(expr->getInitializer(), "__p.clone()");
-    StrCat("__p");
   } else {
     StrCat("Ptr::alloc(");
     if (expr->getInitializer() == nullptr) {
@@ -2022,6 +2017,17 @@ bool ConverterRefCount::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
   }
   MarkFresh();
   return false;
+}
+
+std::string ConverterRefCount::CreateNewStorage(clang::CXXNewExpr *expr) {
+  auto type =
+      GetUnboxedTypeAsString(expr->getAllocatedType().getUnqualifiedType());
+  if (!IsPlacementNew(expr)) {
+    return std::format("let __p = Ptr::alloc(<{}>::zero_init());", type);
+  }
+  PushConversionKind push(*this, ConversionKind::Unboxed);
+  return std::format("let __p = ({}).reinterpret_cast::<{}>();",
+                     ConvertRValue(expr->getPlacementArg(0)), type);
 }
 
 bool ConverterRefCount::VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) {

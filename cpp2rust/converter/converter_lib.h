@@ -487,6 +487,8 @@ MakeDefaultConstructExpr(clang::ASTContext &ctx,
                          const clang::CXXRecordDecl *decl,
                          clang::CXXConstructorDecl *ctor);
 
+bool IsPlacementNew(const clang::CXXNewExpr *expr);
+
 clang::CXXConstructExpr *GetArrayNewElementConstruct(clang::ASTContext &ctx,
                                                      clang::CXXNewExpr *expr);
 
