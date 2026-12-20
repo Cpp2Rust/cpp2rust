@@ -18,8 +18,8 @@ pub struct Alloc_Counted_ {
 impl Alloc_Counted_ {
     pub unsafe fn allocate(this: LvalueRef<Self>, mut n: usize) -> *mut Counted {
         let this = (this.as_ptr() as *mut Alloc_Counted_);
-        return ((c_malloc(((n).wrapping_mul((::std::mem::size_of::<Counted>() as usize)))))
-            as *mut Counted);
+        let mut size: usize = ::std::mem::size_of::<Counted>();
+        return ((c_malloc(((n).wrapping_mul(size)))) as *mut Counted);
     }
     pub unsafe fn deallocate(this: LvalueRef<Self>, mut p: *mut Counted, mut n: usize) {
         let this = (this.as_ptr() as *mut Alloc_Counted_);
@@ -45,8 +45,8 @@ pub struct Alloc_int_ {
 impl Alloc_int_ {
     pub unsafe fn allocate(this: LvalueRef<Self>, mut n: usize) -> *mut i32 {
         let this = (this.as_ptr() as *mut Alloc_int_);
-        return ((c_malloc(((n).wrapping_mul((::std::mem::size_of::<i32>() as usize)))))
-            as *mut i32);
+        let mut size: usize = ::std::mem::size_of::<i32>();
+        return ((c_malloc(((n).wrapping_mul(size)))) as *mut i32);
     }
     pub unsafe fn deallocate(this: LvalueRef<Self>, mut p: *mut i32, mut n: usize) {
         let this = (this.as_ptr() as *mut Alloc_int_);

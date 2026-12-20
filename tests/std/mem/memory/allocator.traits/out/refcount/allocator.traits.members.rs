@@ -18,8 +18,8 @@ pub struct Alloc_Counted_ {
 impl Alloc_Counted_ {
     pub fn allocate(this: LvalueRef<Self>, mut n: usize) -> Ptr<Counted> {
         let this = this.as_pointer();
-        return libcc2rs::c_malloc(((n).wrapping_mul((4usize as usize))))
-            .reinterpret_cast::<Counted>();
+        let mut size: usize = 4usize;
+        return libcc2rs::c_malloc(((n).wrapping_mul(size))).reinterpret_cast::<Counted>();
     }
     pub fn deallocate(this: LvalueRef<Self>, mut p: Ptr<Counted>, mut n: usize) {
         let this = this.as_pointer();
@@ -46,8 +46,8 @@ pub struct Alloc_int_ {
 impl Alloc_int_ {
     pub fn allocate(this: LvalueRef<Self>, mut n: usize) -> Ptr<i32> {
         let this = this.as_pointer();
-        return libcc2rs::c_malloc(((n).wrapping_mul((::std::mem::size_of::<i32>() as usize))))
-            .reinterpret_cast::<i32>();
+        let mut size: usize = ::std::mem::size_of::<i32>();
+        return libcc2rs::c_malloc(((n).wrapping_mul(size))).reinterpret_cast::<i32>();
     }
     pub fn deallocate(this: LvalueRef<Self>, mut p: Ptr<i32>, mut n: usize) {
         let this = this.as_pointer();

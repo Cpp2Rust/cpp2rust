@@ -13,7 +13,8 @@ template <class T> struct Alloc {
   int id = 0;
 
   T *allocate(std::size_t n) {
-    return static_cast<T *>(::operator new(n * sizeof(T)));
+    std::size_t size = sizeof(T);
+    return static_cast<T *>(::operator new(n * size));
   }
 
   void deallocate(T *p, std::size_t n) { ::operator delete(p); }
