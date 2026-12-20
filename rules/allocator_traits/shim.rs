@@ -4,11 +4,11 @@
 use std::ops::Div;
 
 use crate::{
-    AnyPtr, BoolConstant, ByteRepr, Const, CopyAssignable, CopyAssignableUnsafe, CopyConstructible,
-    CopyConstructibleUnsafe, Cpp17EqualityComparable, Cpp17EqualityComparableUnsafe, Destructible,
-    DestructibleUnsafe, FalseType, LvalueRef, LvalueRefUnsafe, MoveAssignable,
-    MoveAssignableUnsafe, NumericLimits, Ptr, RvalueRef, RvalueRefUnsafe, Swappable,
-    SwappableUnsafe, TrueType, ZeroInitializationUnsafe,
+    AnyPtr, BoolConstant, ByteRepr, Const, Constructor, ConstructorUnsafe, CopyAssignable,
+    CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe, Cpp17EqualityComparable,
+    Cpp17EqualityComparableUnsafe, Destructible, DestructibleUnsafe, FalseType, LvalueRef,
+    LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe, NumericLimits, Ptr, RvalueRef,
+    RvalueRefUnsafe, Swappable, SwappableUnsafe, TrueType, ZeroInitializationUnsafe,
 };
 
 // [allocator.requirements.general]: an allocator class. The member types are
@@ -40,7 +40,7 @@ pub trait Cpp17Allocator: CopyConstructible {
     }
 
     fn select_on_container_copy_construction(__return: Ptr<Self>, this: LvalueRef<Const<Self>>) {
-        Self::copy_constructor(__return, this)
+        Constructor::construct(__return, (this,))
     }
 }
 
@@ -84,7 +84,7 @@ pub trait Cpp17AllocatorUnsafe: CopyConstructibleUnsafe {
         __return: *mut Self,
         this: LvalueRefUnsafe<Const<Self>>,
     ) {
-        unsafe { Self::copy_constructor(__return, this) }
+        unsafe { ConstructorUnsafe::construct(__return, (this,)) }
     }
 }
 

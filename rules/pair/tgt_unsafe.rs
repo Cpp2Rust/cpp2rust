@@ -19,13 +19,13 @@ unsafe fn f2<T1: CopyConstructible, T2: CopyConstructible>(
     ret: *mut (T1, T2),
     a0: LvalueRef<Const<(T1, T2)>>,
 ) {
-    CopyConstructible::copy_constructor(
+    Constructor::construct(
         &raw mut (*ret).0,
-        (&raw const (*a0.as_const_ptr()).0).bind_lvalue_const(),
+        ((&raw const (*a0.as_const_ptr()).0).bind_lvalue_const(),),
     );
-    CopyConstructible::copy_constructor(
+    Constructor::construct(
         &raw mut (*ret).1,
-        (&raw const (*a0.as_const_ptr()).1).bind_lvalue_const(),
+        ((&raw const (*a0.as_const_ptr()).1).bind_lvalue_const(),),
     );
 }
 fn f7<T1, T2>(a0: T1, a1: T2) -> (T1, T2) {
@@ -39,8 +39,8 @@ fn f10<T1, T2>(a0: T1, a1: T2) -> (T1, T2) {
 }
 
 unsafe fn f12<T1: MoveConstructible, T2: MoveConstructible>(ret: *mut (T1, T2), a0: &mut (T1, T2)) {
-    MoveConstructible::move_constructor(&raw mut (*ret).0, (&raw mut a0.0).bind_rvalue());
-    MoveConstructible::move_constructor(&raw mut (*ret).1, (&raw mut a0.1).bind_rvalue());
+    Constructor::construct(&raw mut (*ret).0, ((&raw mut a0.0).bind_rvalue(),));
+    Constructor::construct(&raw mut (*ret).1, ((&raw mut a0.1).bind_rvalue(),));
 }
 
 unsafe fn f13<'a, T1: CopyAssignable, T2: CopyAssignable>(
@@ -99,8 +99,8 @@ unsafe fn f23<
     ret: *mut (T1, T2),
     a0: &mut (T3, T4),
 ) {
-    T1::constructor(&raw mut (*ret).0, ((&raw mut a0.0).bind_rvalue(),));
-    T2::constructor(&raw mut (*ret).1, ((&raw mut a0.1).bind_rvalue(),));
+    T1::construct(&raw mut (*ret).0, ((&raw mut a0.0).bind_rvalue(),));
+    T2::construct(&raw mut (*ret).1, ((&raw mut a0.1).bind_rvalue(),));
 }
 
 unsafe fn f24<
@@ -112,8 +112,8 @@ unsafe fn f24<
     ret: *mut (T1, T2),
     a0: &(T3, T4),
 ) {
-    T1::constructor(&raw mut (*ret).0, ((&raw const a0.0).bind_lvalue_const(),));
-    T2::constructor(&raw mut (*ret).1, ((&raw const a0.1).bind_lvalue_const(),));
+    T1::construct(&raw mut (*ret).0, ((&raw const a0.0).bind_lvalue_const(),));
+    T2::construct(&raw mut (*ret).1, ((&raw const a0.1).bind_lvalue_const(),));
 }
 
 unsafe fn f25<
@@ -218,6 +218,6 @@ unsafe fn f34<
     ret: *mut (T1, T2),
     a0: &mut (T3, T4),
 ) {
-    T1::constructor(&raw mut (*ret).0, ((&raw mut a0.0).bind_lvalue(),));
-    T2::constructor(&raw mut (*ret).1, ((&raw mut a0.1).bind_lvalue(),));
+    T1::construct(&raw mut (*ret).0, ((&raw mut a0.0).bind_lvalue(),));
+    T2::construct(&raw mut (*ret).1, ((&raw mut a0.1).bind_lvalue(),));
 }

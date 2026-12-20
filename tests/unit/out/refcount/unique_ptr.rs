@@ -8,10 +8,8 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
-#[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[memberwise(move_assign)]
 #[byte_size(8)]
 pub struct SafePointer {
     #[offset(0)]
@@ -27,12 +25,18 @@ impl SafePointer {
                 __v.prefix_inc();
             });
     }
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<SafePointer>) {
+        let _a0 = _a0.as_pointer();
+        field!(this, ptr)
+            .write(field!(_a0, ptr).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
+    }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, ptr).write(None);
     }
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Pair {
@@ -330,5 +334,11 @@ fn main_0() -> i32 {
     assert!(({ (*p.borrow()).is_none() }));
     ({ unique_ptr_that_wraps_container_3() });
     return 0;
+}
+impl Constructor<()> for Pair {
+    fn construct(__return: Ptr<Self>, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
 }
 pub fn __cpp2rust_init_globals() {}

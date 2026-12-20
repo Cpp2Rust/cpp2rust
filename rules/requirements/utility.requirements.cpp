@@ -5,6 +5,7 @@
 
 #include <memory>
 #include <type_traits>
+#include <utility>
 
 #include "type.traits.cpp"
 
@@ -55,6 +56,11 @@ void boolean_testable(L a, R b) {
 }
 } // namespace optional_clauses
 } // namespace LessThanComparable
+
+// [swappable.requirements]
+namespace Swappable {
+template <class Self> void swap(Self &t, Self &u) { return std::swap(t, u); }
+} // namespace Swappable
 
 // [allocator.requirements.general]
 namespace Cpp17Allocator {
@@ -137,7 +143,7 @@ namespace optional_clauses {
 template <class Self, class C, class... Args>
 auto constructor(Args &&...args) ->
     typename std::enable_if<std::is_constructible<C, Args...>::value>::type {
-  Constructor::constructor<C, Args...>(static_cast<Args &&>(args)...);
+  Constructor::construct<C, Args...>(static_cast<Args &&>(args)...);
 }
 } // namespace optional_clauses
 } // namespace Cpp17AllocatorConstruct

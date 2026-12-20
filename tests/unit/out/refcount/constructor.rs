@@ -11,10 +11,9 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -48,10 +47,8 @@ impl Destructible for S {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, i32, i32)]
-#[constructor(constructor_2, i32)]
-#[constructor(constructor_3)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct Point {
     #[offset(0)]

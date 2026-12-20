@@ -33,7 +33,7 @@ impl<T: ByteRepr, C: Constructor<Args>, Args> crate::Cpp17AllocatorConstruct<C, 
     for CxxAllocator<T>
 {
     fn construct(_this: LvalueRef<Self>, p: Ptr<C>, args: Args) {
-        C::constructor(p, args)
+        C::construct(p, args)
     }
 }
 
@@ -42,7 +42,7 @@ impl<T: ByteRepr, C: ByteRepr> crate::Cpp17AllocatorDestroy<C> for CxxAllocator<
 impl<T: ByteRepr> ByteRepr for CxxAllocator<T> {}
 
 impl<T: ByteRepr> Constructor<()> for CxxAllocator<T> {
-    fn constructor(this: Ptr<Self>, _: ()) {
+    fn construct(this: Ptr<Self>, _: ()) {
         this.write(Self(PhantomData));
     }
 }
@@ -52,13 +52,13 @@ impl<T: ByteRepr> Destructible for CxxAllocator<T> {
 }
 
 impl<T: ByteRepr> Constructor<(RvalueRef<Self>,)> for CxxAllocator<T> {
-    fn constructor(this: Ptr<Self>, _: (RvalueRef<Self>,)) {
+    fn construct(this: Ptr<Self>, _: (RvalueRef<Self>,)) {
         this.write(Self(PhantomData));
     }
 }
 
 impl<T: ByteRepr> Constructor<(LvalueRef<Const<Self>>,)> for CxxAllocator<T> {
-    fn constructor(this: Ptr<Self>, _: (LvalueRef<Const<Self>>,)) {
+    fn construct(this: Ptr<Self>, _: (LvalueRef<Const<Self>>,)) {
         this.write(Self(PhantomData));
     }
 }
@@ -134,14 +134,14 @@ impl<T, C: ConstructorUnsafe<Args>, Args> crate::Cpp17AllocatorConstructUnsafe<C
     for CxxAllocatorUnsafe<T>
 {
     unsafe fn construct(_this: LvalueRefUnsafe<Self>, p: *mut C, args: Args) {
-        unsafe { C::constructor(p, args) }
+        unsafe { C::construct(p, args) }
     }
 }
 
 impl<T, C> crate::Cpp17AllocatorDestroyUnsafe<C> for CxxAllocatorUnsafe<T> {}
 
 impl<T> ConstructorUnsafe<()> for CxxAllocatorUnsafe<T> {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+    unsafe fn construct(this: *mut Self, _: ()) {
         unsafe { this.write(Self(PhantomData)) }
     }
 }
@@ -151,13 +151,13 @@ impl<T> DestructibleUnsafe for CxxAllocatorUnsafe<T> {
 }
 
 impl<T> ConstructorUnsafe<(RvalueRefUnsafe<Self>,)> for CxxAllocatorUnsafe<T> {
-    unsafe fn constructor(this: *mut Self, _: (RvalueRefUnsafe<Self>,)) {
+    unsafe fn construct(this: *mut Self, _: (RvalueRefUnsafe<Self>,)) {
         unsafe { this.write(Self(PhantomData)) }
     }
 }
 
 impl<T> ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for CxxAllocatorUnsafe<T> {
-    unsafe fn constructor(this: *mut Self, _: (LvalueRefUnsafe<Const<Self>>,)) {
+    unsafe fn construct(this: *mut Self, _: (LvalueRefUnsafe<Const<Self>>,)) {
         unsafe { this.write(Self(PhantomData)) }
     }
 }

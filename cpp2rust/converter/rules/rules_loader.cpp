@@ -39,6 +39,18 @@ namespace {
 
 using RuleUse = std::variant<const clang::Expr *, clang::QualType>;
 
+bool IsDefaultInit(const clang::Expr *expr) {
+  if (auto *list = llvm::dyn_cast<clang::InitListExpr>(expr)) {
+    auto *syntactic = list->isSyntacticForm() ? list : list->getSyntacticForm();
+    return syntactic->getNumInits() == 0;
+  }
+  if (auto *construct = llvm::dyn_cast<clang::CXXConstructExpr>(expr)) {
+    return construct->getConstructor()->isDefaultConstructor();
+  }
+  return llvm::isa<clang::ImplicitValueInitExpr, clang::CXXScalarValueInitExpr>(
+      expr);
+}
+
 class RuleUsageCollector
     : public clang::RecursiveASTVisitor<RuleUsageCollector> {
 public:
@@ -52,6 +64,7 @@ public:
 
   bool TraverseDecl(clang::Decl *decl) {
     if (decl && !llvm::isa<clang::TranslationUnitDecl>(decl) &&
+        !decl->getParentFunctionOrMethod() &&
         ctx_.getSourceManager().isInSystemHeader(DefinitionLocation(decl))) {
       return true;
     }
@@ -87,7 +100,8 @@ public:
   }
 
   bool VisitExpr(clang::Expr *expr) {
-    if (expr->isTypeDependent() || expr->isValueDependent()) {
+    if (expr->getType().isNull() || expr->isTypeDependent() ||
+        expr->isValueDependent()) {
       return true;
     }
     AddKey(ExprKey(ctx_, expr));
@@ -494,6 +508,10 @@ public:
         instantiations_(instantiations), impls_(impls) {}
 
   void Instantiate(const clang::Expr *expr) {
+    if (auto type = ctx_.getBaseElementType(expr->getType());
+        type->isRecordType() && IsDefaultInit(expr)) {
+      InstantiateTypeBounds(type, /*default_value=*/true);
+    }
     if (!llvm::isa<clang::CallExpr, clang::CXXConstructExpr,
                    clang::CXXRewrittenBinaryOperator>(expr)) {
       return;
@@ -517,6 +535,13 @@ public:
   }
 
   void Instantiate(clang::QualType type) {
+    InstantiateTypeBounds(type, /*default_value=*/false);
+  }
+
+private:
+  // std::array<T, N> and std::pair<T, U> are valid for a T that is not
+  // DefaultConstructible, as long as no default value is built.
+  void InstantiateTypeBounds(clang::QualType type, bool default_value) {
     auto [rule, bindings] = RuleRegistry::Search(ctx_, type);
     if (llvm::any_of(bindings, [&](const auto &arg) {
           return arg.getKind() == clang::TemplateArgument::Type &&
@@ -526,11 +551,11 @@ public:
         })) {
       return;
     }
-    InstantiateBounds(type);
+    InstantiateBounds(type, default_value);
   }
 
-private:
-  template <typename Use> void InstantiateBounds(Use use) {
+  template <typename Use>
+  void InstantiateBounds(Use use, bool default_value = true) {
     auto [rule, bindings] = RuleRegistry::Search(ctx_, use);
     if (!rule) {
       return;
@@ -538,6 +563,9 @@ private:
     use_ = use;
     for (unsigned i = 0; i < rule->generics.size(); ++i) {
       for (const auto &bound : rule->generics[i]) {
+        if (!default_value && bound.trait_name == "DefaultConstructible") {
+          continue;
+        }
         if (!RuleRegistry::GetRequirement(ctx_, bound.trait_name) &&
             !RuleRegistry::GetConcept(ctx_, bound.trait_name)) {
           continue;

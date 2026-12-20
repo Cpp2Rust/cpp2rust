@@ -10,21 +10,18 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(
-    Clone,
-    VaArg,
-    CppRecord,
-    DefaultInitializable,
-    Memberwise,
-    CopyConstructible,
-    CopyAssignable,
-    MoveAssignable,
-    Swappable,
-)]
-#[memberwise(move_constructor)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, CopyAssignable, MoveAssignable)]
 pub struct Holder {
     pub ref_: *mut CxxVector<i32>,
     pub vec_: CxxVector<i32>,
+}
+impl Holder {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Holder>) {
+        let _a0 = (_a0.as_ptr() as *mut Holder);
+        (&raw mut (*this).ref_).write((*_a0).ref_);
+        Constructor::construct((&raw mut (*this).vec_), ((&mut (*_a0).vec_).bind_rvalue(),));
+    }
 }
 pub unsafe fn pick_0(
     a: LvalueRef<CxxVector<i32>>,
@@ -68,7 +65,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v),
         (
             (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
@@ -77,7 +74,7 @@ unsafe fn main_0() -> i32 {
     ));
     object!(h, (Holder), |h| {
         (&raw mut (*h).ref_).write(&mut v);
-        Constructor::constructor(
+        Constructor::construct(
             (&raw mut (*h).vec_),
             (
                 (&mut (CxxInitializerList::new((&mut ([4, 5]) as *const i32), 2)))

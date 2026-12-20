@@ -9,10 +9,9 @@ use std::rc::{Rc, Weak};
 pub type Overload = u32;
 pub const Overload_kLvalueOverload: Overload = 1;
 pub const Overload_kRvalueOverload: Overload = 2;
-#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<Tracked >>)]
-#[constructor(constructor_3, RvalueRef<Tracked >)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(12)]
 pub struct Tracked {
     #[offset(0)]
@@ -62,18 +61,25 @@ impl Holder {
         Tracked::constructor_3(field_ptr!(this, t), RvalueRef::bind((x).clone()));
     }
 }
-#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise)]
-#[memberwise(copy_constructor, move_constructor)]
-#[derive(Constructors)]
-#[constructor(constructor_1_1, LvalueRef<Tracked >)]
-#[constructor(constructor_1_2, RvalueRef<Tracked >)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(12)]
 pub struct Holder {
     #[offset(0)]
     #[byte_size(12)]
     pub t: Tracked,
 }
-impl Holder {}
+impl Holder {
+    pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<Holder>>) {
+        let _a0 = _a0.as_pointer();
+        Tracked::constructor_2(field_ptr!(this, t), LvalueRef::bind(field_ptr!(_a0, t)));
+    }
+    pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<Holder>) {
+        let _a0 = _a0.as_pointer();
+        Tracked::constructor_3(field_ptr!(this, t), RvalueRef::bind(field_ptr!(_a0, t)));
+    }
+}
 pub fn forward_once_2(x: LvalueRef<Tracked>) -> Overload {
     let x = x.as_pointer();
     return ({ chosen_overload_0(LvalueRef::bind((x).clone())) });

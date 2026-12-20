@@ -6,7 +6,193 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(4)]
+pub struct p38_insert_range_by_conversion_function_Ratio {
+    #[offset(0)]
+    pub num: i32,
+}
+impl p38_insert_range_by_conversion_function_Ratio {
+    pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
+        let this = this.as_pointer();
+        return this.with(|__s| __s.num);
+    }
+}
 pub fn test_0() {
+    let ratios: Value<Box<[p38_insert_range_by_conversion_function_Ratio]>> =
+        Rc::new(RefCell::new(Box::<[_]>::from([
+            p38_insert_range_by_conversion_function_Ratio { num: 1 },
+            p38_insert_range_by_conversion_function_Ratio { num: 2 },
+        ])));
+    object!(longs, (CxxVector<i64>), |longs| Constructor::construct(
+        (longs.clone()),
+        ()
+    ));
+    {
+        temporary!(__tmp_1: Value<RandomAccessIterator<i64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_0: Value<RandomAccessIterator<i64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __v: Value<RandomAccessIterator<i64>> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            (__v.as_pointer()).write(CxxVector::insert_iterators(
+                (longs.as_pointer()).bind_lvalue(),
+                (temporary!(
+                    __tmp_0,
+                    Constructor::construct(
+                        (__tmp_0.as_pointer()),
+                        ((temporary!(
+                            __tmp_1,
+                            (__tmp_1.as_pointer())
+                                .write(CxxVector::end((longs.as_pointer()).bind_lvalue()))
+                        ))
+                        .bind_lvalue_const(),)
+                    )
+                ))
+                .bind_parameter_object(),
+                ((Rc::new(RefCell::new(ratios.decay()))).as_pointer()).bind_parameter_object(),
+                ((Rc::new(RefCell::new(ratios.decay().offset((2) as isize)))).as_pointer())
+                    .bind_parameter_object(),
+            ));
+        }
+    };
+    assert!(
+        (((CxxVector::element((longs.as_pointer()).bind_lvalue(), (0_usize)).read()) == 1_i64)
+            && ((CxxVector::element((longs.as_pointer()).bind_lvalue(), (1_usize)).read())
+                == 2_i64))
+    );
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(4)]
+pub struct p38_insert_range_best_conversion_function_Level {
+    #[offset(0)]
+    pub raw_: i32,
+}
+impl p38_insert_range_best_conversion_function_Level {
+    pub fn to_i16(this: LvalueRef<Const<Self>>) -> i16 {
+        let this = this.as_pointer();
+        return (this.with(|__s| __s.raw_) as i16);
+    }
+    pub fn to_i64(this: LvalueRef<Const<Self>>) -> i64 {
+        let this = this.as_pointer();
+        return ((this.with(|__s| __s.raw_) as i64) * 100_i64);
+    }
+}
+pub fn test_1() {
+    let levels: Value<Box<[p38_insert_range_best_conversion_function_Level]>> =
+        Rc::new(RefCell::new(Box::<[_]>::from([
+            p38_insert_range_best_conversion_function_Level { raw_: 3 },
+            p38_insert_range_best_conversion_function_Level { raw_: 4 },
+        ])));
+    object!(ints, (CxxVector<i32>), |ints| Constructor::construct(
+        (ints.clone()),
+        ()
+    ));
+    {
+        temporary!(__tmp_3: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_2: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __v: Value<RandomAccessIterator<i32>> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            (__v.as_pointer()).write(CxxVector::insert_iterators(
+                (ints.as_pointer()).bind_lvalue(),
+                (temporary!(
+                    __tmp_2,
+                    Constructor::construct(
+                        (__tmp_2.as_pointer()),
+                        ((temporary!(
+                            __tmp_3,
+                            (__tmp_3.as_pointer())
+                                .write(CxxVector::end((ints.as_pointer()).bind_lvalue()))
+                        ))
+                        .bind_lvalue_const(),)
+                    )
+                ))
+                .bind_parameter_object(),
+                ((Rc::new(RefCell::new(levels.decay()))).as_pointer()).bind_parameter_object(),
+                ((Rc::new(RefCell::new(levels.decay().offset((2) as isize)))).as_pointer())
+                    .bind_parameter_object(),
+            ));
+        }
+    };
+    assert!(
+        (((CxxVector::element((ints.as_pointer()).bind_lvalue(), (0_usize)).read()) == 3)
+            && ((CxxVector::element((ints.as_pointer()).bind_lvalue(), (1_usize)).read()) == 4))
+    );
+}
+pub fn test_2() {
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
+        (v.clone()),
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay()),
+            3
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
+    ));
+    {
+        temporary!(__tmp_5: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_4: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            (CxxVector::size(
+                ({
+                    let __this = (v.as_pointer()).bind_lvalue().as_pointer();
+                    CxxVector::assign_list(
+                        LvalueRef::bind(__this.clone()),
+                        (temporary!(
+                            __tmp_4 = Rc::new(RefCell::new(CxxInitializerList::new(
+                                (temporary!(
+                                    __tmp_5 = Rc::new(RefCell::new(Box::<[_]>::from([4, 5,])))
+                                )
+                                .decay()),
+                                2
+                            )))
+                        ))
+                        .bind_parameter_object(),
+                    );
+                    __this
+                })
+                .bind_lvalue_const()
+            ) == 2_usize)
+        )
+    };
+    assert!(
+        (((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).read()) == 4)
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).read()) == 5))
+    );
+    {
+        temporary!(__tmp_7: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..4).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_6: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __this = (v.as_pointer()).bind_lvalue().as_pointer();
+            CxxVector::assign_list(
+                LvalueRef::bind(__this.clone()),
+                (temporary!(
+                    __tmp_6 = Rc::new(RefCell::new(CxxInitializerList::new(
+                        (temporary!(
+                            __tmp_7 = Rc::new(RefCell::new(Box::<[_]>::from([6, 7, 8, 9,])))
+                        )
+                        .decay()),
+                        4
+                    )))
+                ))
+                .bind_parameter_object(),
+            );
+            __this
+        }
+    };
+    assert!(
+        (((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 4_usize)
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).read()) == 6))
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (3_usize)).read()) == 9))
+    );
+}
+pub fn test_3() {
     let source: Value<(Value<Option<Value<i32>>>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(((Ptr::alloc(1)).to_owned_opt()))),
         Rc::new(RefCell::new((2))),
@@ -17,26 +203,26 @@ pub fn test_0() {
     object!(
         pairs,
         (CxxVector<(Value<Option<Value<i32>>>, Value<i32>)>),
-        |pairs| DefaultConstructible::default_constructor((pairs.clone()))
+        |pairs| Constructor::construct((pairs.clone()), ())
     );
     {
-        temporary!(__tmp_1: Value<RandomAccessIterator<(Value<Option<Value<i32>>>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_0: Value<RandomAccessIterator<(Value<Option<Value<i32>>>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_9: Value<RandomAccessIterator<(Value<Option<Value<i32>>>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_8: Value<RandomAccessIterator<(Value<Option<Value<i32>>>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __v: Value<RandomAccessIterator<(Value<Option<Value<i32>>>, Value<i32>)>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             (__v.as_pointer()).write(CxxVector::insert_rvalue(
                 (pairs.as_pointer()).bind_lvalue(),
                 (temporary!(
-                    __tmp_0,
-                    CopyConstructible::copy_constructor(
-                        (__tmp_0.as_pointer()),
-                        (temporary!(
-                            __tmp_1,
-                            (__tmp_1.as_pointer())
+                    __tmp_8,
+                    Constructor::construct(
+                        (__tmp_8.as_pointer()),
+                        ((temporary!(
+                            __tmp_9,
+                            (__tmp_9.as_pointer())
                                 .write(CxxVector::end((pairs.as_pointer()).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -59,190 +245,8 @@ pub fn test_0() {
     assert!(({ (*(*source.borrow()).0.borrow()).is_none() }));
     assert!(({ ((*(*source.borrow()).1.borrow()) == 2) }));
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(4)]
-pub struct p38_insert_range_by_conversion_function_Ratio {
-    #[offset(0)]
-    pub num: i32,
-}
-impl p38_insert_range_by_conversion_function_Ratio {
-    pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
-        return this.with(|__s| __s.num);
-    }
-}
-pub fn test_1() {
-    let ratios: Value<Box<[p38_insert_range_by_conversion_function_Ratio]>> =
-        Rc::new(RefCell::new(Box::<[_]>::from([
-            p38_insert_range_by_conversion_function_Ratio { num: 1 },
-            p38_insert_range_by_conversion_function_Ratio { num: 2 },
-        ])));
-    object!(longs, (CxxVector<i64>), |longs| {
-        DefaultConstructible::default_constructor((longs.clone()))
-    });
-    {
-        temporary!(__tmp_3: Value<RandomAccessIterator<i64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_2: Value<RandomAccessIterator<i64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            let __v: Value<RandomAccessIterator<i64>> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            (__v.as_pointer()).write(CxxVector::insert_iterators(
-                (longs.as_pointer()).bind_lvalue(),
-                (temporary!(
-                    __tmp_2,
-                    CopyConstructible::copy_constructor(
-                        (__tmp_2.as_pointer()),
-                        (temporary!(
-                            __tmp_3,
-                            (__tmp_3.as_pointer())
-                                .write(CxxVector::end((longs.as_pointer()).bind_lvalue()))
-                        ))
-                        .bind_lvalue_const()
-                    )
-                ))
-                .bind_parameter_object(),
-                ((Rc::new(RefCell::new(ratios.decay()))).as_pointer()).bind_parameter_object(),
-                ((Rc::new(RefCell::new(ratios.decay().offset((2) as isize)))).as_pointer())
-                    .bind_parameter_object(),
-            ));
-        }
-    };
-    assert!(
-        (((CxxVector::element((longs.as_pointer()).bind_lvalue(), (0_usize)).read()) == 1_i64)
-            && ((CxxVector::element((longs.as_pointer()).bind_lvalue(), (1_usize)).read())
-                == 2_i64))
-    );
-}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
-#[byte_size(4)]
-pub struct p38_insert_range_best_conversion_function_Level {
-    #[offset(0)]
-    pub raw_: i32,
-}
-impl p38_insert_range_best_conversion_function_Level {
-    pub fn to_i16(this: LvalueRef<Const<Self>>) -> i16 {
-        let this = this.as_pointer();
-        return (this.with(|__s| __s.raw_) as i16);
-    }
-    pub fn to_i64(this: LvalueRef<Const<Self>>) -> i64 {
-        let this = this.as_pointer();
-        return ((this.with(|__s| __s.raw_) as i64) * 100_i64);
-    }
-}
-pub fn test_2() {
-    let levels: Value<Box<[p38_insert_range_best_conversion_function_Level]>> =
-        Rc::new(RefCell::new(Box::<[_]>::from([
-            p38_insert_range_best_conversion_function_Level { raw_: 3 },
-            p38_insert_range_best_conversion_function_Level { raw_: 4 },
-        ])));
-    object!(ints, (CxxVector<i32>), |ints| {
-        DefaultConstructible::default_constructor((ints.clone()))
-    });
-    {
-        temporary!(__tmp_5: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_4: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            let __v: Value<RandomAccessIterator<i32>> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            (__v.as_pointer()).write(CxxVector::insert_iterators(
-                (ints.as_pointer()).bind_lvalue(),
-                (temporary!(
-                    __tmp_4,
-                    CopyConstructible::copy_constructor(
-                        (__tmp_4.as_pointer()),
-                        (temporary!(
-                            __tmp_5,
-                            (__tmp_5.as_pointer())
-                                .write(CxxVector::end((ints.as_pointer()).bind_lvalue()))
-                        ))
-                        .bind_lvalue_const()
-                    )
-                ))
-                .bind_parameter_object(),
-                ((Rc::new(RefCell::new(levels.decay()))).as_pointer()).bind_parameter_object(),
-                ((Rc::new(RefCell::new(levels.decay().offset((2) as isize)))).as_pointer())
-                    .bind_parameter_object(),
-            ));
-        }
-    };
-    assert!(
-        (((CxxVector::element((ints.as_pointer()).bind_lvalue(), (0_usize)).read()) == 3)
-            && ((CxxVector::element((ints.as_pointer()).bind_lvalue(), (1_usize)).read()) == 4))
-    );
-}
-pub fn test_3() {
-    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
-        (v.clone()),
-        (((Rc::new(RefCell::new(CxxInitializerList::new(
-            ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay()),
-            3
-        ))))
-        .as_pointer())
-        .bind_parameter_object(),)
-    ));
-    {
-        temporary!(__tmp_7: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_6: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            (CxxVector::size(
-                ({
-                    let __this = (v.as_pointer()).bind_lvalue().as_pointer();
-                    CxxVector::assign_list(
-                        LvalueRef::bind(__this.clone()),
-                        (temporary!(
-                            __tmp_6 = Rc::new(RefCell::new(CxxInitializerList::new(
-                                (temporary!(
-                                    __tmp_7 = Rc::new(RefCell::new(Box::<[_]>::from([4, 5,])))
-                                )
-                                .decay()),
-                                2
-                            )))
-                        ))
-                        .bind_parameter_object(),
-                    );
-                    __this
-                })
-                .bind_lvalue_const()
-            ) == 2_usize)
-        )
-    };
-    assert!(
-        (((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).read()) == 4)
-            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).read()) == 5))
-    );
-    {
-        temporary!(__tmp_9: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..4).map(|_| ZeroInitialization::zero_init()).collect())));
-        temporary!(__tmp_8: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            let __this = (v.as_pointer()).bind_lvalue().as_pointer();
-            CxxVector::assign_list(
-                LvalueRef::bind(__this.clone()),
-                (temporary!(
-                    __tmp_8 = Rc::new(RefCell::new(CxxInitializerList::new(
-                        (temporary!(
-                            __tmp_9 = Rc::new(RefCell::new(Box::<[_]>::from([6, 7, 8, 9,])))
-                        )
-                        .decay()),
-                        4
-                    )))
-                ))
-                .bind_parameter_object(),
-            );
-            __this
-        }
-    };
-    assert!(
-        (((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 4_usize)
-            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).read()) == 6))
-            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (3_usize)).read()) == 9))
-    );
-}
 pub fn test_4() {
-    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4, 5,])))).decay()),
@@ -262,9 +266,9 @@ pub fn test_4() {
             (v.as_pointer()).bind_lvalue(),
             (temporary!(
                 __tmp_10,
-                CopyConstructible::copy_constructor(
+                Constructor::construct(
                     (__tmp_10.as_pointer()),
-                    (temporary!(__tmp_11, {
+                    ((temporary!(__tmp_11, {
                         let __n: Value<isize> = Rc::new(RefCell::new((1_isize)));
                         Addition::addition(
                             (__tmp_11.as_pointer()),
@@ -277,15 +281,15 @@ pub fn test_4() {
                             __n.as_pointer().bind_lvalue_const(),
                         )
                     }))
-                    .bind_lvalue_const()
+                    .bind_lvalue_const(),)
                 )
             ))
             .bind_parameter_object(),
             (temporary!(
                 __tmp_13,
-                CopyConstructible::copy_constructor(
+                Constructor::construct(
                     (__tmp_13.as_pointer()),
-                    (temporary!(__tmp_14, {
+                    ((temporary!(__tmp_14, {
                         let __n: Value<isize> = Rc::new(RefCell::new((3_isize)));
                         Addition::addition(
                             (__tmp_14.as_pointer()),
@@ -298,7 +302,7 @@ pub fn test_4() {
                             __n.as_pointer().bind_lvalue_const(),
                         )
                     }))
-                    .bind_lvalue_const()
+                    .bind_lvalue_const(),)
                 )
             ))
             .bind_parameter_object(),
@@ -351,27 +355,27 @@ pub fn test_4() {
                         (v.as_pointer()).bind_lvalue(),
                         (temporary!(
                             __tmp_19,
-                            CopyConstructible::copy_constructor(
+                            Constructor::construct(
                                 (__tmp_19.as_pointer()),
-                                (temporary!(
+                                ((temporary!(
                                     __tmp_20,
                                     (__tmp_20.as_pointer())
                                         .write(CxxVector::begin((v.as_pointer()).bind_lvalue()))
                                 ))
-                                .bind_lvalue_const()
+                                .bind_lvalue_const(),)
                             )
                         ))
                         .bind_parameter_object(),
                         (temporary!(
                             __tmp_21,
-                            CopyConstructible::copy_constructor(
+                            Constructor::construct(
                                 (__tmp_21.as_pointer()),
-                                (temporary!(
+                                ((temporary!(
                                     __tmp_22,
                                     (__tmp_22.as_pointer())
                                         .write(CxxVector::begin((v.as_pointer()).bind_lvalue()))
                                 ))
-                                .bind_lvalue_const()
+                                .bind_lvalue_const(),)
                             )
                         ))
                         .bind_parameter_object()
@@ -401,9 +405,9 @@ pub fn test_4() {
                     (v.as_pointer()).bind_lvalue(),
                     (temporary!(
                         __tmp_25,
-                        CopyConstructible::copy_constructor(
+                        Constructor::construct(
                             (__tmp_25.as_pointer()),
-                            (temporary!(__tmp_26, {
+                            ((temporary!(__tmp_26, {
                                 let __n: Value<isize> = Rc::new(RefCell::new((1_isize)));
                                 Addition::addition(
                                     (__tmp_26.as_pointer()),
@@ -417,20 +421,20 @@ pub fn test_4() {
                                     __n.as_pointer().bind_lvalue_const(),
                                 )
                             }))
-                            .bind_lvalue_const()
+                            .bind_lvalue_const(),)
                         )
                     ))
                     .bind_parameter_object(),
                     (temporary!(
                         __tmp_28,
-                        CopyConstructible::copy_constructor(
+                        Constructor::construct(
                             (__tmp_28.as_pointer()),
-                            (temporary!(
+                            ((temporary!(
                                 __tmp_29,
                                 (__tmp_29.as_pointer())
                                     .write(CxxVector::end((v.as_pointer()).bind_lvalue()))
                             ))
-                            .bind_lvalue_const()
+                            .bind_lvalue_const(),)
                         )
                     ))
                     .bind_parameter_object()
@@ -455,7 +459,7 @@ pub fn test_4() {
     };
 }
 pub fn test_5() {
-    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay()),
@@ -493,18 +497,9 @@ pub fn test_5() {
             && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (3_usize)).read()) == 9))
     );
 }
-#[derive(
-    TypeTraits,
-    CppRecord,
-    DefaultInitializable,
-    TriviallyDestructible,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-    Constructors,
-)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<p67_assign_fill_Element >>)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, MoveAssignable)]
 #[byte_size(4)]
 pub struct p67_assign_fill_Element {
     #[offset(0)]
@@ -532,7 +527,7 @@ impl CopyAssignable for p67_assign_fill_Element {
 }
 pub fn test_6() {
     object!(v, (CxxVector<p67_assign_fill_Element>), |v| {
-        DefaultConstructible::default_constructor((v.clone()))
+        Constructor::construct((v.clone()), ())
     });
     {
         temporary!(__tmp_31: Value<p67_assign_fill_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -618,7 +613,7 @@ pub fn test_6() {
     );
 }
 pub fn test_7() {
-    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([4, 5,])))).decay()),
@@ -646,7 +641,7 @@ pub fn test_8() {
     object!(
         pairs,
         (CxxVector<(Value<Option<Value<i32>>>, Value<i32>)>),
-        |pairs| DefaultConstructible::default_constructor((pairs.clone()))
+        |pairs| Constructor::construct((pairs.clone()), ())
     );
     CxxVector::push_back_rvalue(
         (pairs.as_pointer()).bind_lvalue(),
@@ -693,6 +688,20 @@ impl ConversionFunction<i32> for p38_insert_range_best_conversion_function_Level
     fn convert(__return: Ptr<i32>, from: RvalueRef<Self>) {
         let from = from.as_pointer();
         __return.write((({ Self::to_i16(LvalueRef::bind((from).clone())) }) as i32));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for p67_assign_fill_Element {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        p67_assign_fill_Element::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for p67_assign_fill_Element {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        p67_assign_fill_Element::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
     }
 }
 pub fn __cpp2rust_init_globals() {}

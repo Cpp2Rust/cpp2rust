@@ -31,7 +31,8 @@ pub fn identity_hash_6(mut v: bool) -> usize {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct HashHolder_unsigned_long__ptr__bool__ {
     #[offset(0)]
@@ -150,7 +151,7 @@ fn main_0() -> i32 {
             (({
                 temporary!(
                     __tmp_3,
-                    Constructor::constructor(
+                    Constructor::construct(
                         (__tmp_3.as_pointer()),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
                             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay()),

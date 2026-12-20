@@ -11,9 +11,8 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(
-    Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
-)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct Counted {
@@ -28,10 +27,9 @@ impl Destructible for Counted {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 #[byte_size(24)]
 pub struct Holder {
     #[offset(0)]
@@ -39,14 +37,21 @@ pub struct Holder {
     pub items: CxxVector<Counted>,
 }
 impl Holder {
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Holder>) {
+        let _a0 = _a0.as_pointer();
+        Constructor::construct(
+            (field_ptr!(this, items)),
+            ((field_ptr!(_a0, items)).bind_rvalue(),),
+        );
+    }
     pub fn constructor_1(this: Ptr<Self>) {
-        DefaultConstructible::default_constructor((field_ptr!(this, items)));
+        Constructor::construct((field_ptr!(this, items)), ());
     }
 }
 pub fn test_1() {
     destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     {
-        object!(v, (CxxVector<Counted>), |v| Constructor::constructor(
+        object!(v, (CxxVector<Counted>), |v| Constructor::construct(
             (v.clone()),
             ((3_usize),)
         ));
@@ -57,7 +62,7 @@ pub fn test_1() {
 pub fn test_2() {
     {
         object!(h, (Holder), |h| {
-            Constructor::constructor((field_ptr!(h.clone(), items)), ((2_usize),));
+            Constructor::construct((field_ptr!(h.clone(), items)), ((2_usize),));
         });
         destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     }
@@ -67,7 +72,7 @@ pub fn test_3() {
     destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     let mut p: Ptr<CxxVector<Counted>> = {
         let __p = Ptr::alloc(<CxxVector<Counted>>::zero_init());
-        Constructor::constructor((__p.clone()), ((4_usize),));
+        Constructor::construct((__p.clone()), ((4_usize),));
         __p
     };
     assert!((destroyed_0.with(|rc| *rc.borrow()) == 0));
@@ -84,6 +89,26 @@ fn main_0() -> i32 {
     ({ test_2() });
     ({ test_3() });
     return 0;
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for Counted {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write((*args.upgrade().deref()).clone());
+    }
+}
+impl Constructor<()> for Counted {
+    fn construct(__return: Ptr<Self>, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Counted {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write((*args.upgrade().deref()).clone());
+    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = destroyed_0.with(|_| ());

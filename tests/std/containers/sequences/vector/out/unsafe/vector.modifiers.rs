@@ -10,10 +10,8 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<p2_push_back_nothrow_move_Element >>)]
-#[constructor(constructor_3, RvalueRef<p2_push_back_nothrow_move_Element >)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct p2_push_back_nothrow_move_Element {
     pub value: i32,
     pub moves: i32,
@@ -46,7 +44,7 @@ impl p2_push_back_nothrow_move_Element {
 }
 pub unsafe fn test_0() {
     object!(v, (CxxVector<p2_push_back_nothrow_move_Element>), |v| {
-        DefaultConstructible::default_constructor((v))
+        Constructor::construct((v), ())
     });
     {
         temporary!(__tmp_0: p2_push_back_nothrow_move_Element = ZeroInitialization::zero_init());
@@ -82,10 +80,9 @@ pub unsafe fn test_0() {
     );
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<p2_push_back_throwing_move_copyable_Element >>)]
-#[constructor(constructor_3, RvalueRef<p2_push_back_throwing_move_copyable_Element >)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct p2_push_back_throwing_move_copyable_Element {
     pub value: i32,
     pub moves: i32,
@@ -120,7 +117,7 @@ pub unsafe fn test_1() {
     object!(
         v,
         (CxxVector<p2_push_back_throwing_move_copyable_Element>),
-        |v| DefaultConstructible::default_constructor((v))
+        |v| Constructor::construct((v), ())
     );
     {
         temporary!(__tmp_2: p2_push_back_throwing_move_copyable_Element = ZeroInitialization::zero_init());
@@ -156,9 +153,7 @@ pub unsafe fn test_1() {
     );
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_3, RvalueRef<p2_push_back_throwing_move_not_copyable_Element >)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
 pub struct p2_push_back_throwing_move_not_copyable_Element {
     pub value: i32,
     pub moves: i32,
@@ -181,7 +176,7 @@ pub unsafe fn test_2() {
     object!(
         v,
         (CxxVector<p2_push_back_throwing_move_not_copyable_Element>),
-        |v| DefaultConstructible::default_constructor((v))
+        |v| Constructor::construct((v), ())
     );
     {
         temporary!(__tmp_4: p2_push_back_throwing_move_not_copyable_Element = ZeroInitialization::zero_init());
@@ -215,10 +210,9 @@ pub unsafe fn test_2() {
     );
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1)]
-#[constructor(constructor_2, LvalueRef<Const<p2_push_back_vector_of_vectors_Element >>)]
-#[constructor(constructor_3, RvalueRef<p2_push_back_vector_of_vectors_Element >)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct p2_push_back_vector_of_vectors_Element {
     pub copies: i32,
 }
@@ -250,12 +244,12 @@ pub unsafe fn test_3() {
     object!(
         inner,
         (CxxVector<p2_push_back_vector_of_vectors_Element>),
-        |inner| Constructor::constructor((inner), ((1_usize),))
+        |inner| Constructor::construct((inner), ((1_usize),))
     );
     object!(
         v,
         (CxxVector<CxxVector<p2_push_back_vector_of_vectors_Element>>),
-        |v| DefaultConstructible::default_constructor((v))
+        |v| Constructor::construct((v), ())
     );
     CxxVector::push_back((&mut v).bind_lvalue(), (&mut inner).bind_lvalue_const());
     CxxVector::push_back((&mut v).bind_lvalue(), (&mut inner).bind_lvalue_const());
@@ -279,17 +273,9 @@ pub unsafe fn test_3() {
 pub static mut destructions_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut assignments_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    TypeTraits,
-    CppRecord,
-    DefaultConstructible,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-    Constructors,
-)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<p5_erase_range_counts_Element >>)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, MoveAssignable)]
 pub struct p5_erase_range_counts_Element {
     pub value: i32,
 }
@@ -325,7 +311,7 @@ impl Destructible for p5_erase_range_counts_Element {
 }
 pub unsafe fn test_6() {
     object!(v, (CxxVector<p5_erase_range_counts_Element>), |v| {
-        DefaultConstructible::default_constructor((v))
+        Constructor::construct((v), ())
     });
     CxxVector::reserve((&mut v).bind_lvalue(), (5_usize));
     {
@@ -363,9 +349,9 @@ pub unsafe fn test_6() {
                 (&mut v).bind_lvalue(),
                 (temporary!(
                     __tmp_7,
-                    CopyConstructible::copy_constructor(
+                    Constructor::construct(
                         (&raw mut __tmp_7),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_8,
                             Addition::addition(
                                 (&raw mut __tmp_8),
@@ -378,15 +364,15 @@ pub unsafe fn test_6() {
                                 (&(1_isize)).bind_lvalue_const()
                             )
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
                 (temporary!(
                     __tmp_10,
-                    CopyConstructible::copy_constructor(
+                    Constructor::construct(
                         (&raw mut __tmp_10),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_11,
                             Addition::addition(
                                 (&raw mut __tmp_11),
@@ -399,7 +385,7 @@ pub unsafe fn test_6() {
                                 (&(3_isize)).bind_lvalue_const()
                             )
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -428,6 +414,71 @@ unsafe fn main_0() -> i32 {
     test_3();
     test_6();
     return 0;
+}
+impl Constructor<(RvalueRef<Self>,)> for p2_push_back_nothrow_move_Element {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        p2_push_back_nothrow_move_Element::constructor_3(__return, RvalueRef::bind(args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for p2_push_back_throwing_move_copyable_Element {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        p2_push_back_throwing_move_copyable_Element::constructor_3(__return, RvalueRef::bind(args));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for p2_push_back_throwing_move_copyable_Element {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        p2_push_back_throwing_move_copyable_Element::constructor_2(__return, LvalueRef::bind(args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for p2_push_back_throwing_move_not_copyable_Element {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        p2_push_back_throwing_move_not_copyable_Element::constructor_3(
+            __return,
+            RvalueRef::bind(args),
+        );
+    }
+}
+impl Constructor<()> for p2_push_back_vector_of_vectors_Element {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for p5_erase_range_counts_Element {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        p5_erase_range_counts_Element::constructor_2(__return, LvalueRef::bind(args));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for p5_erase_range_counts_Element {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        p5_erase_range_counts_Element::constructor_2(__return, LvalueRef::bind(args));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for p2_push_back_vector_of_vectors_Element {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        p2_push_back_vector_of_vectors_Element::constructor_2(__return, LvalueRef::bind(args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for p2_push_back_vector_of_vectors_Element {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        p2_push_back_vector_of_vectors_Element::constructor_3(__return, RvalueRef::bind(args));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const destructions_4);

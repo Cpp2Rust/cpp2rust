@@ -11,9 +11,8 @@ pub static mut destroyed_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(
-    Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
-)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct Counted {
     pub v: i32,
@@ -27,22 +26,28 @@ impl Destructible for Counted {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct Holder {
     pub items: CxxVector<Counted>,
 }
 impl Holder {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Holder>) {
+        let _a0 = (_a0.as_ptr() as *mut Holder);
+        Constructor::construct(
+            (&raw mut (*this).items),
+            ((&mut (*_a0).items).bind_rvalue(),),
+        );
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor((&raw mut (*this).items));
+        Constructor::construct((&raw mut (*this).items), ());
     }
 }
 pub unsafe fn test_1() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
     {
-        object!(v, (CxxVector<Counted>), |v| Constructor::constructor(
+        object!(v, (CxxVector<Counted>), |v| Constructor::construct(
             (v),
             ((3_usize),)
         ));
@@ -53,7 +58,7 @@ pub unsafe fn test_1() {
 pub unsafe fn test_2() {
     {
         object!(h, (Holder), |h| {
-            Constructor::constructor((&raw mut (*h).items), ((2_usize),));
+            Constructor::construct((&raw mut (*h).items), ((2_usize),));
         });
         (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
     }
@@ -63,7 +68,7 @@ pub unsafe fn test_3() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) = 0;
     let mut p: *mut CxxVector<Counted> = {
         let __p: *mut CxxVector<Counted> = Box::leak(Box::new(<CxxVector<Counted>>::zero_init()));
-        Constructor::constructor((__p), ((4_usize),));
+        Constructor::construct((__p), ((4_usize),));
         __p
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0)) == (0)));
@@ -82,6 +87,26 @@ unsafe fn main_0() -> i32 {
     test_2();
     test_3();
     return 0;
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for Counted {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args).clone());
+    }
+}
+impl Constructor<()> for Counted {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Counted {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args).clone());
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const destroyed_0);

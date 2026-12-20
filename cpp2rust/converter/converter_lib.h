@@ -120,7 +120,6 @@ bool CanUseCopyOrMoveName(const clang::CXXMethodDecl *decl,
 struct RecordTraitSpelling {
   const char *signature = nullptr;
   const char *receiver = nullptr;
-  const char *constructor = nullptr;
 };
 
 // A trait of libcc2rs that C++ classes implement, which has the same name in
@@ -132,27 +131,6 @@ struct RecordTrait {
   RecordTraitSpelling unsafe;
 };
 
-inline constexpr RecordTrait kDefaultConstructible{
-    "default_constructor",
-    "DefaultConstructible",
-    {"fn constructor(this: Ptr<Self>, _: ())", "this.clone()",
-     "Constructor<()>"},
-    {"unsafe fn constructor(this: *mut Self, _: ())", "this",
-     "Constructor<()>"}};
-inline constexpr RecordTrait kCopyConstructible{
-    "copy_constructor",
-    "CopyConstructible",
-    {"fn constructor(this: Ptr<Self>, _: (LvalueRef<Const<Self>>,))",
-     "this.clone()", "Constructor<(LvalueRef<Const<Self>>,)>"},
-    {"unsafe fn constructor(this: *mut Self, _: (LvalueRef<Const<Self>>,))",
-     "this", "Constructor<(LvalueRef<Const<Self>>,)>"}};
-inline constexpr RecordTrait kMoveConstructible{
-    "move_constructor",
-    "MoveConstructible",
-    {"fn constructor(this: Ptr<Self>, _: (RvalueRef<Self>,))", "this.clone()",
-     "Constructor<(RvalueRef<Self>,)>"},
-    {"unsafe fn constructor(this: *mut Self, _: (RvalueRef<Self>,))", "this",
-     "Constructor<(RvalueRef<Self>,)>"}};
 inline constexpr RecordTrait kCopyAssignable{
     "copy_assign",
     "CopyAssignable",
@@ -171,11 +149,6 @@ inline constexpr RecordTrait kMoveAssignable{
     {"unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> "
      "LvalueRef<Self>",
      "this"}};
-inline constexpr RecordTrait kSwappable{
-    "swap",
-    "Swappable",
-    {"fn swap(this: LvalueRef<Self>, _: LvalueRef<Self>)", "this.clone()"},
-    {"unsafe fn swap(this: LvalueRef<Self>, _: LvalueRef<Self>)", "this"}};
 inline constexpr RecordTrait kDestructible{
     "destroy",
     "Destructible",
@@ -185,10 +158,6 @@ inline constexpr RecordTrait kTriviallyDefaultConstructible{
     nullptr, "TriviallyDefaultConstructible"};
 inline constexpr RecordTrait kTriviallyDestructible{nullptr,
                                                     "TriviallyDestructible"};
-inline constexpr RecordTrait kDefaultInitializable{nullptr,
-                                                   "DefaultInitializable"};
-inline constexpr RecordTrait kMovable{nullptr, "Movable"};
-inline constexpr RecordTrait kCopyable{nullptr, "Copyable"};
 inline constexpr RecordTrait kTriviallyCopyable{nullptr, "TriviallyCopyable"};
 inline constexpr RecordTrait kTrivial{nullptr, "Trivial"};
 inline constexpr RecordTrait kMemberwise{nullptr, "Memberwise"};
@@ -197,13 +166,11 @@ const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method);
 
 const RecordTrait *GetMethodTrait(const clang::FunctionDecl *decl);
 
-bool IsConstructibleFromConstructor(const clang::FunctionDecl *decl);
-
 bool SatisfiesStdConcept(clang::Sema &sema, llvm::StringRef name,
                          llvm::ArrayRef<clang::QualType> types);
 
-// Whether method is a C++ defaulted copy or move member that is translated as
-// a memberwise derive of its trait, rather than from its body.
+// Whether method is a C++ defaulted copy or move assignment that is translated
+// as a memberwise derive of its trait, rather than from its body.
 bool IsDerivedCopyOrMove(const clang::CXXMethodDecl *method);
 
 // The trait methods of the members of decl that IsDerivedCopyOrMove.
@@ -266,7 +233,7 @@ bool HasDefaultedCopyConstructor(const clang::RecordDecl *decl);
 
 // Whether copying an object of decl runs a copy constructor that the user
 // wrote, of decl or of an object in it. Such a type has no Clone: it is copied
-// by its copy constructor, through CopyConstructible.
+// by its copy constructor.
 bool HasUserCopyConstructor(const clang::RecordDecl *decl);
 
 bool IsTriviallyCopyable(const clang::RecordDecl *decl);
@@ -345,13 +312,11 @@ unsigned GetDeclaredCtorIndex(const clang::CXXConstructorDecl *ctor);
 
 bool IsReferenceToObject(clang::QualType type);
 
-// Whether the constructors of type implement Constructor, as do those with
-// parameters of type, or of references or pointers to it.
-bool ImplementsConstructor(clang::QualType type);
-
 std::optional<std::string> GetInitMethod(const clang::FunctionDecl *decl);
 
-bool IsEmittedConstructor(clang::CXXConstructorDecl *ctor);
+clang::CXXConstructorDecl *
+GetConvertedCopyOrMoveConstructor(const clang::CXXRecordDecl *decl,
+                                  bool is_move);
 
 clang::CXXConstructorDecl *
 GetUserDefinedDefaultConstructor(const clang::CXXRecordDecl *decl);

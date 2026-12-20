@@ -11,6 +11,7 @@ pub static mut c_0: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| uns
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct S {}
 pub static mut table_size_1: std::cell::LazyCell<usize> =
@@ -18,6 +19,7 @@ pub static mut table_size_1: std::cell::LazyCell<usize> =
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Table_char_ {}
 pub fn main() {

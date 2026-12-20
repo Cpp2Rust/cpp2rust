@@ -47,7 +47,7 @@ impl<T> Constructor<(RvalueRef<Self>,)> for Option<Value<T>>
 where
     Self: ByteRepr,
 {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<Self>,)) {
+    fn construct(this: Ptr<Self>, (src,): (RvalueRef<Self>,)) {
         let value = src.as_pointer().with_mut(Option::take);
         this.with_mut(|dst| *dst = value);
     }
@@ -65,7 +65,7 @@ where
 }
 
 impl<T: ?Sized> ConstructorUnsafe<(RvalueRefUnsafe<Self>,)> for Option<Box<T>> {
-    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<Self>,)) {
+    unsafe fn construct(this: *mut Self, (src,): (RvalueRefUnsafe<Self>,)) {
         let src = src.as_ptr();
         unsafe { std::ptr::write(this, (*src).take()) }
     }

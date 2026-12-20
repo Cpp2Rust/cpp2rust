@@ -22,7 +22,7 @@ pub unsafe fn test_2() {
     assert!(((v) == (7)));
     take_1(RvalueRef::bind((cr).cast_mut()));
     assert!(((v) == (8)));
-    object!(vec_, (CxxVector<i32>), |vec_| Constructor::constructor(
+    object!(vec_, (CxxVector<i32>), |vec_| Constructor::construct(
         (vec_),
         (
             (&mut (CxxInitializerList::new((&mut ([1,]) as *const i32), 1)))

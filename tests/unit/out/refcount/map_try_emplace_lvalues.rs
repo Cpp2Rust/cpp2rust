@@ -14,9 +14,8 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
-#[constructor(constructor_2, LvalueRef<i32 >, i32 )]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct Item {
     #[offset(0)]
@@ -59,8 +58,8 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(12)]
 pub struct Temporary {
     #[offset(0)]
@@ -79,8 +78,8 @@ impl Temporary {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(12)]
 pub struct Nested {
     #[offset(0)]
@@ -108,10 +107,8 @@ pub fn make_nested_6() -> Nested {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
-#[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[memberwise(move_assign)]
 #[byte_size(8)]
 pub struct Owner {
     #[offset(0)]
@@ -133,9 +130,13 @@ impl Owner {
             n
         ));
     }
+    pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<Owner>) {
+        let _a0 = _a0.as_pointer();
+        field!(this, ptr)
+            .write(field!(_a0, ptr).with_mut(|__v: &mut Option<Value<Temporary>>| __v.take()));
+    }
 }
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct Noncopy {
     #[offset(0)]
@@ -153,9 +154,8 @@ impl Default for Noncopy {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
-#[constructor(constructor_2, LvalueRef<Const<i32 >>)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct Held {
     #[offset(0)]
@@ -2987,6 +2987,18 @@ fn main_0() -> i32 {
         })
     );
     return 0;
+}
+impl Constructor<()> for Item {
+    fn construct(__return: Ptr<Self>, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
+}
+impl Constructor<()> for Held {
+    fn construct(__return: Ptr<Self>, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = made_0.with(|_| ());

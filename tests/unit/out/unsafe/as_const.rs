@@ -13,6 +13,7 @@ pub const Overload_kConstOverload: Overload = 2;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct S {
     pub v: i32,

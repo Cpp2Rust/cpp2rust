@@ -1,11 +1,24 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use crate::TriviallyDefaultConstructible;
 use crate::{ByteRepr, Record, TriviallyCopyable, ZeroInitialization};
+use crate::{
+    CopyConstructible, DefaultConstructible, MoveConstructible, Swappable,
+    TriviallyDefaultConstructible,
+};
 use std::mem::{offset_of, size_of};
 
-#[derive(Clone, Record, ZeroInitialization, TriviallyDefaultConstructible, TriviallyCopyable)]
+#[derive(
+    Clone,
+    Record,
+    ZeroInitialization,
+    DefaultConstructible,
+    TriviallyDefaultConstructible,
+    CopyConstructible,
+    MoveConstructible,
+    Swappable,
+    TriviallyCopyable,
+)]
 // The fields have the sizes of those of libc::stat only in x86-64 Linux.
 #[cfg_attr(
     all(target_os = "linux", target_arch = "x86_64"),

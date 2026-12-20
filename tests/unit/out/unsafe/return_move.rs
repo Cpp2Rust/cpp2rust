@@ -10,6 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct node {
     pub value: i32,
@@ -18,6 +19,7 @@ pub struct node {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct pair_t {
     pub a: i32,
@@ -74,15 +76,13 @@ pub unsafe fn ret_struct_ref_11(p: LvalueRef<pair_t>) -> pair_t {
 }
 pub unsafe fn ret_vec_12(__return: *mut CxxVector<i32>, v: ParameterObject<CxxVector<i32>>) {
     let v = (v.as_ptr() as *mut CxxVector<i32>);
-    MoveConstructible::move_constructor((__return), (v).bind_rvalue());
+    Constructor::construct((__return), ((v).bind_rvalue(),));
     return;
 }
 pub unsafe fn ret_vec_local_13(__return: *mut CxxVector<i32>) {
-    object!(v, (CxxVector<i32>), |v| {
-        DefaultConstructible::default_constructor((v))
-    });
+    object!(v, (CxxVector<i32>), |v| Constructor::construct((v), ()));
     CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (1)).bind_rvalue());
-    MoveConstructible::move_constructor((__return), (&mut v).bind_rvalue());
+    Constructor::construct((__return), ((&mut v).bind_rvalue(),));
     return;
 }
 pub unsafe fn ret_loop_14(mut n: *mut node) -> *mut node {

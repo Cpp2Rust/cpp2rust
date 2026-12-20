@@ -11,9 +11,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, (CxxVector<i32>), |v| {
-        DefaultConstructible::default_constructor((v.clone()))
-    });
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
+        (v.clone()),
+        ()
+    ));
     CxxVector::push_back_rvalue(
         (v.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(4))).as_pointer()).bind_rvalue(),
@@ -47,7 +48,7 @@ fn main_0() -> i32 {
                 ) {
                     PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                 }
-                MoveConstructible::move_constructor((it.clone()), __it.as_pointer().bind_rvalue());
+                Constructor::construct((it.clone()), (__it.as_pointer().bind_rvalue(),));
             }
         }
     });

@@ -25,6 +25,7 @@ pub unsafe fn half_3(mut x: f64) -> f64 {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Flag {
     pub v: i32,
@@ -54,6 +55,7 @@ pub unsafe fn imm_7(mut b: bool) -> bool {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct P {
     pub v: i32,

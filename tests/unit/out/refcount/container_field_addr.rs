@@ -8,10 +8,9 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 #[byte_size(32)]
 pub struct S {
     #[offset(0)]
@@ -21,9 +20,14 @@ pub struct S {
     pub v: CxxVector<i32>,
 }
 impl S {
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<S>) {
+        let _a0 = _a0.as_pointer();
+        field!(this, tag).write({ (*_a0.upgrade().deref()).tag });
+        Constructor::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
+    }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, tag).write(0_i32);
-        DefaultConstructible::default_constructor((field_ptr!(this, v)));
+        Constructor::construct((field_ptr!(this, v)), ());
     }
 }
 pub fn add_0(mut v: Ptr<CxxVector<i32>>, k: i32) {

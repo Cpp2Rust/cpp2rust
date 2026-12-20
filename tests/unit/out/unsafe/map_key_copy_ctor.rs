@@ -11,10 +11,9 @@ pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
 pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut made_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<Key >>)]
-#[constructor(constructor_3, RvalueRef<Key >)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct Key {
     pub k: i32,
 }
@@ -156,9 +155,10 @@ unsafe fn main_0() -> i32 {
                 == (first)) as i32))
             != 0
     };
-    object!(n, (Map<Key, (Key, i32)>), |n| {
-        CopyConstructible::copy_constructor((n), (&raw const *(&mut m)).bind_lvalue_const())
-    });
+    object!(n, (Map<Key, (Key, i32)>), |n| Constructor::construct(
+        (n),
+        ((&raw const *(&mut m)).bind_lvalue_const(),)
+    ));
     ok = ((ok as i32)
         & (((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((2) + (5))) as i32))
         != 0;
@@ -240,6 +240,20 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
             LvalueRef::bind(&raw const (*a)),
             LvalueRef::bind(b),
         ));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for Key {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        Key::constructor_2(__return, LvalueRef::bind(args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Key {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        Key::constructor_3(__return, RvalueRef::bind(args));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {

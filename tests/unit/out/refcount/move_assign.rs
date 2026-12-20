@@ -6,11 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(
-    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Swappable, Constructors,
-)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_3, RvalueRef<MoveOnly >)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct MoveOnly {
     #[offset(0)]
@@ -38,8 +34,7 @@ impl MoveAssignable for MoveOnly {
         return LvalueRef::bind((this).clone());
     }
 }
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct ConstMoveAssign {
     #[offset(0)]
@@ -118,9 +113,10 @@ fn main_0() -> i32 {
     assert!(({ (*a.borrow()).v } == 6));
     assign!(a = RvalueRef(a));
     assert!(({ (*a.borrow()).v } == 6));
-    object!(vec_, (CxxVector<MoveOnly>), |vec_| {
-        DefaultConstructible::default_constructor((vec_.clone()))
-    });
+    object!(vec_, (CxxVector<MoveOnly>), |vec_| Constructor::construct(
+        (vec_.clone()),
+        ()
+    ));
     {
         temporary!(__tmp_3: Value<MoveOnly > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
@@ -149,5 +145,12 @@ fn main_0() -> i32 {
     assert!(({ (*m1.borrow()).mark } == 1));
     assert!(({ (*m2.borrow()).mark } == 10));
     return 0;
+}
+impl Constructor<(RvalueRef<Self>,)> for MoveOnly {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        MoveOnly::constructor_3(__return.clone(), RvalueRef::bind((args).clone()));
+    }
 }
 pub fn __cpp2rust_init_globals() {}

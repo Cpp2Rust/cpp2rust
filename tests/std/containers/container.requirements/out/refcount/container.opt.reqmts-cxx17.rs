@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_0() {
-    object!(a, (CxxVector<i32>), |a| Constructor::constructor(
+    object!(a, (CxxVector<i32>), |a| Constructor::construct(
         (a.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay()),
@@ -16,7 +16,7 @@ pub fn test_0() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(b, (CxxVector<i32>), |b| Constructor::constructor(
+    object!(b, (CxxVector<i32>), |b| Constructor::construct(
         (b.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay()),
@@ -25,7 +25,7 @@ pub fn test_0() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(c, (CxxVector<i32>), |c| Constructor::constructor(
+    object!(c, (CxxVector<i32>), |c| Constructor::construct(
         (c.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay()),
@@ -55,6 +55,7 @@ pub fn test_0() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct ordering_Key {
@@ -69,7 +70,7 @@ impl ordering_Key {
     }
 }
 pub fn test_1() {
-    object!(a, (CxxVector<ordering_Key>), |a| Constructor::constructor(
+    object!(a, (CxxVector<ordering_Key>), |a| Constructor::construct(
         (a.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([
@@ -82,7 +83,7 @@ pub fn test_1() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(b, (CxxVector<ordering_Key>), |b| Constructor::constructor(
+    object!(b, (CxxVector<ordering_Key>), |b| Constructor::construct(
         (b.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([
@@ -95,7 +96,7 @@ pub fn test_1() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(c, (CxxVector<ordering_Key>), |c| Constructor::constructor(
+    object!(c, (CxxVector<ordering_Key>), |c| Constructor::construct(
         (c.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([
@@ -156,7 +157,7 @@ pub fn test_1() {
     );
 }
 pub fn test_2() {
-    object!(a, (CxxVector<f64>), |a| Constructor::constructor(
+    object!(a, (CxxVector<f64>), |a| Constructor::construct(
         (a.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from(
@@ -168,7 +169,7 @@ pub fn test_2() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(b, (CxxVector<f64>), |b| Constructor::constructor(
+    object!(b, (CxxVector<f64>), |b| Constructor::construct(
         (b.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from(
@@ -214,6 +215,20 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
         __return.write(
             ({ Self::operator_lt(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
         );
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for ordering_Key {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for ordering_Key {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
     }
 }
 pub fn __cpp2rust_init_globals() {}

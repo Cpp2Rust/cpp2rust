@@ -17,6 +17,7 @@ pub fn inc_1(r: LvalueRef<i32>) {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Pair {
@@ -74,8 +75,8 @@ pub trait Shape {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Destructible, Copyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Destructible, CopyAssignable, MoveAssignable)]
 #[byte_size(16)]
 pub struct Square {
     #[offset(8)]
@@ -154,7 +155,7 @@ fn main_0() -> i32 {
     });
     assert!(((pair.second == 4) && (heap.with(|__s| __s.first) == 3)));
     heap.delete();
-    object!(vec_, (CxxVector<i32>), |vec_| Constructor::constructor(
+    object!(vec_, (CxxVector<i32>), |vec_| Constructor::construct(
         (vec_.clone()),
         (
             (3_usize),
@@ -193,7 +194,7 @@ fn main_0() -> i32 {
         .read())
     };
     assert!((low == 2));
-    object!(by_ref, (CxxVector<i32>), |by_ref| Constructor::constructor(
+    object!(by_ref, (CxxVector<i32>), |by_ref| Constructor::construct(
         (by_ref.clone()),
         (
             (2_usize),
@@ -202,7 +203,7 @@ fn main_0() -> i32 {
     ));
     assert!((({ total_2(LvalueRef::bind(by_ref.as_pointer()),) }) == 6));
     object!(elem_ptr, (CxxVector<i32>), |elem_ptr| {
-        Constructor::constructor(
+        Constructor::construct(
             (elem_ptr.clone()),
             (
                 (2_usize),
@@ -217,7 +218,7 @@ fn main_0() -> i32 {
         )
     });
     assert!(((CxxVector::element((elem_ptr.as_pointer()).bind_lvalue(), (1_usize)).read()) == 7));
-    object!(data, (CxxVector<i32>), |data| Constructor::constructor(
+    object!(data, (CxxVector<i32>), |data| Constructor::construct(
         (data.clone()),
         (
             (2_usize),

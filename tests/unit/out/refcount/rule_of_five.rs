@@ -15,10 +15,9 @@ thread_local!(
 thread_local!(
     pub static moves_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits, CppRecord, DefaultConstructible, Swappable, Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<Buffer >>)]
-#[constructor(constructor_3, RvalueRef<Buffer >)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord)]
 #[byte_size(20)]
 pub struct Buffer {
     #[offset(0)]

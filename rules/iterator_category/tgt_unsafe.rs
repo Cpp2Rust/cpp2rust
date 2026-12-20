@@ -32,11 +32,11 @@ fn t10() -> RandomAccessIteratorTag {
 }
 
 unsafe fn f1<T1: CppIterator<T2>, T2>(ret: *mut T1, a0: LvalueRef<Const<T1>>) {
-    CopyConstructible::copy_constructor(ret, a0)
+    Constructor::construct(ret, (a0,))
 }
 
 unsafe fn f2<T1: CppIterator<T2>, T2>(ret: *mut T1, a0: RvalueRef<T1>) {
-    MoveConstructible::move_constructor(ret, a0)
+    Constructor::construct(ret, (a0,))
 }
 
 unsafe fn f3<'a, T1: CppIterator<T2>, T2>(
@@ -166,7 +166,7 @@ unsafe fn f23<T1: CppRandomAccessIterator<T2>, T2>(
 }
 
 unsafe fn f24<T1, T2: CopyConstructible>(ret: *mut T2, a0: LvalueRef<Const<T2>>) {
-    CopyConstructible::copy_constructor(ret, a0)
+    Constructor::construct(ret, (a0,))
 }
 
 unsafe fn f25<T1: CppIterator<T2>, T2>(a0: RvalueRef<T1>) -> *mut T1 {

@@ -8,8 +8,8 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, i32)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct p1_convertible_to_Meters {
     #[offset(0)]
@@ -22,8 +22,8 @@ impl p1_convertible_to_Meters {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, i32)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct p1_convertible_to_Celsius {
     #[offset(0)]
@@ -36,6 +36,7 @@ impl p1_convertible_to_Celsius {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[is_three_way_comparable]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
@@ -91,11 +92,11 @@ pub fn test_1() {
             ),)
             {
                 (__tmp_0,) => {
-                    <p1_convertible_to_Meters as Constructor<_>>::constructor(
+                    <p1_convertible_to_Meters as Constructor<_>>::construct(
                         (converted.clone()).with(|__p| __p.0.as_pointer()),
                         ((*__tmp_0.upgrade().deref()).0.as_pointer().bind_rvalue(),),
                     );
-                    <i32 as Constructor<_>>::constructor(
+                    <i32 as Constructor<_>>::construct(
                         (converted.clone()).with(|__p| __p.1.as_pointer()),
                         ((*__tmp_0.upgrade().deref()).1.as_pointer().bind_rvalue(),),
                     );
@@ -116,11 +117,11 @@ pub fn test_2() {
         Rc::new(RefCell::new((2 as i16))),
     )));
     object!(converted, ((Value<i64>, Value<i32>)), |converted| {
-        <i64 as Constructor<_>>::constructor(
+        <i64 as Constructor<_>>::construct(
             (converted.clone()).with(|__p| __p.0.as_pointer()),
             ((*source.borrow()).0.as_pointer().bind_lvalue(),),
         );
-        <i32 as Constructor<_>>::constructor(
+        <i32 as Constructor<_>>::construct(
             (converted.clone()).with(|__p| __p.1.as_pointer()),
             ((*source.borrow()).1.as_pointer().bind_lvalue(),),
         );
@@ -141,11 +142,11 @@ pub fn test_2() {
         ),)
         {
             (__tmp_2,) => {
-                <bool as Constructor<_>>::constructor(
+                <bool as Constructor<_>>::construct(
                     (flags.clone()).with(|__p| __p.0.as_pointer()),
                     ((*__tmp_2.upgrade().deref()).0.as_pointer().bind_rvalue(),),
                 );
-                <f64 as Constructor<_>>::constructor(
+                <f64 as Constructor<_>>::construct(
                     (flags.clone()).with(|__p| __p.1.as_pointer()),
                     ((*__tmp_2.upgrade().deref()).1.as_pointer().bind_rvalue(),),
                 );
@@ -164,7 +165,7 @@ fn main_0() -> i32 {
     return 0;
 }
 impl Constructor<(RvalueRef<i32>,)> for p1_convertible_to_Meters {
-    fn constructor(__return: Ptr<Self>, __args: (RvalueRef<i32>,)) {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<i32>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         p1_convertible_to_Meters::constructor_1(__return.clone(), (args.read()));

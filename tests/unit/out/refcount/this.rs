@@ -8,10 +8,8 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, i32 , Pointer<S >)]
-#[constructor(constructor_3, i32 , Pointer<Const<S >>)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
 pub struct S {
     #[offset(0)]
@@ -25,8 +23,7 @@ impl S {
         field!(this, a_).write(a);
         field!(this, self__).write(Ptr::<S>::null());
     }
-    pub fn constructor_2(this: Ptr<Self>, mut a: i32, other: Pointer<S>) {
-        let mut other = other.as_pointer();
+    pub fn constructor_2(this: Ptr<Self>, mut a: i32, mut other: Ptr<S>) {
         field!(this, a_).write(a);
         field!(this, self__).write(Ptr::<S>::null());
         if (this == other) {
@@ -35,26 +32,25 @@ impl S {
             field!(this, self__).write((other).clone());
         }
     }
-    pub fn constructor_3(this: Ptr<Self>, mut a: i32, other: Pointer<Const<S>>) {
-        let mut other = other.as_pointer();
+    pub fn constructor_3(this: Ptr<Self>, mut a: i32, mut other: Ptr<S>) {
         field!(this, a_).write(a);
         field!(this, self__).write(Ptr::<S>::null());
         if (this == other) {
             field!(this, self__).write(Ptr::<S>::null());
         }
     }
-    pub fn returns_this_reference(this: LvalueRef<Self>) -> Ptr<S> {
+    pub fn returns_this_reference(this: LvalueRef<Self>) -> LvalueRef<S> {
         let this = this.as_pointer();
-        return (this).clone();
+        return LvalueRef::bind((this).clone());
     }
     pub fn returns_this_pointer(this: LvalueRef<Self>) -> Ptr<S> {
         let this = this.as_pointer();
         return (this).clone();
     }
-    pub fn inc(this: LvalueRef<Self>) -> Ptr<S> {
+    pub fn inc(this: LvalueRef<Self>) -> LvalueRef<S> {
         let this = this.as_pointer();
         field!(this, a_).with_mut(|__v| __v.postfix_inc());
-        return (this).clone();
+        return LvalueRef::bind((this).clone());
     }
     pub fn set_from_this(this: LvalueRef<Self>) {
         let this = this.as_pointer();
@@ -76,9 +72,9 @@ impl S {
         let this = this.as_pointer();
         ({ bump_0((this).clone()) });
     }
-    pub fn cref(this: LvalueRef<Const<Self>>) -> Ptr<S> {
+    pub fn cref(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<S>> {
         let this = this.as_pointer();
-        return (this).clone();
+        return LvalueRef::bind((this).clone());
     }
     pub fn is(this: LvalueRef<Const<Self>>, mut o: Ptr<S>) -> bool {
         let this = this.as_pointer();
@@ -121,8 +117,8 @@ pub fn bump_0(mut p: Ptr<S>) {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, i32)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct D {
     #[offset(0)]
@@ -142,7 +138,8 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(s, S::constructor_1(1));
-    let ref_: Ptr<S> = ({ S::returns_this_reference(LvalueRef::bind(s.as_pointer())) });
+    let ref_: Ptr<S> =
+        ({ S::returns_this_reference(LvalueRef::bind(s.as_pointer())) }).as_pointer();
     field!(ref_, a_).with_mut(|__v| __v.postfix_inc());
     assert!(({ (*s.borrow()).a_ } == 2));
     let mut ptr: Ptr<S> = ({ S::returns_this_pointer(LvalueRef::bind(s.as_pointer())) });
@@ -152,9 +149,10 @@ fn main_0() -> i32 {
         S::inc(LvalueRef::bind(
             ({
                 S::inc(LvalueRef::bind(
-                    ({ S::inc(LvalueRef::bind(s.as_pointer())) }),
+                    ({ S::inc(LvalueRef::bind(s.as_pointer())) }).as_pointer(),
                 ))
-            }),
+            })
+            .as_pointer(),
         ))
     });
     assert!(({ (*s.borrow()).a_ } == 6));
@@ -169,7 +167,7 @@ fn main_0() -> i32 {
     assert!(({ (*s.borrow()).a_ } == 9));
     object!(d, D::constructor_1(3));
     assert!(({ (*d.borrow()).a_ } == 6));
-    let cr: Ptr<S> = ({ S::cref(LvalueRef::bind(s.as_pointer())) });
+    let cr: Ptr<S> = ({ S::cref(LvalueRef::bind(s.as_pointer())) }).as_pointer();
     assert!((cr.with(|__s| __s.a_) == 9));
     object!(t, S::constructor_1(0));
     assert!(({ S::is(LvalueRef::bind(s.as_pointer()), (s.as_pointer()),) }));
@@ -209,13 +207,10 @@ fn main_0() -> i32 {
     );
     assert!(({ (*s.borrow()).a_ } == { (*other.borrow()).a_ }));
     assert!(({ { (*s.borrow()).self__.clone() } } == { { (*other.borrow()).self__.clone() } }));
-    object!(u, S::constructor_2(1, Pointer::bind((s.as_pointer()))));
+    object!(u, S::constructor_2(1, (s.as_pointer())));
     assert!(({ { (*u.borrow()).self__.clone() } } == { (s.as_pointer()) }));
     object!(s_const, S::constructor_1(100));
-    object!(
-        u1,
-        S::constructor_3(1, Pointer::bind((s_const.as_pointer())))
-    );
+    object!(u1, S::constructor_3(1, (s_const.as_pointer())));
     assert!((({ (*u1.borrow()).self__.clone() }).is_null()));
     return 0;
 }

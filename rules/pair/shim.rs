@@ -117,13 +117,13 @@ macro_rules! pair_requirements {
             U1: ByteRepr,
             U2: ByteRepr,
         {
-            fn constructor(
+            fn construct(
                 this: Ptr<Self>,
                 (from,): ($reference<pair_requirements!(@cv $cv, (Value<U1>, Value<U2>))>,),
             ) {
                 let from = from.as_pointer();
-                A::constructor(this.with(|p| p.0.as_pointer()), (from.with(|p| p.0.as_pointer()).$bind(),));
-                B::constructor(this.with(|p| p.1.as_pointer()), (from.with(|p| p.1.as_pointer()).$bind(),));
+                A::construct(this.with(|p| p.0.as_pointer()), (from.with(|p| p.0.as_pointer()).$bind(),));
+                B::construct(this.with(|p| p.1.as_pointer()), (from.with(|p| p.1.as_pointer()).$bind(),));
             }
         }
 
@@ -167,14 +167,14 @@ macro_rules! pair_requirements_unsafe {
             A: ConstructorUnsafe<($reference<pair_requirements!(@cv $cv, U1)>,)>,
             B: ConstructorUnsafe<($reference<pair_requirements!(@cv $cv, U2)>,)>,
         {
-            unsafe fn constructor(
+            unsafe fn construct(
                 this: *mut Self,
                 (from,): ($reference<pair_requirements!(@cv $cv, (U1, U2))>,),
             ) {
                 let from = from.as_ptr().cast::<(U1, U2)>();
                 unsafe {
-                    A::constructor(&raw mut (*this).0, ((&raw $raw (*from).0).$bind(),));
-                    B::constructor(&raw mut (*this).1, ((&raw $raw (*from).1).$bind(),));
+                    A::construct(&raw mut (*this).0, ((&raw $raw (*from).0).$bind(),));
+                    B::construct(&raw mut (*this).1, ((&raw $raw (*from).1).$bind(),));
                 }
             }
         }

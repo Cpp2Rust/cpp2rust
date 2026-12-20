@@ -17,7 +17,7 @@ fn main_0() -> i32 {
     elem!(buf, 0).write(1);
     elem!(buf, 1).write(2);
     elem!(buf, 2).write(3);
-    Swappable::swap(
+    swap(
         (buf.offset((0) as isize)).bind_lvalue(),
         (buf.offset((2) as isize)).bind_lvalue(),
     );
@@ -25,13 +25,13 @@ fn main_0() -> i32 {
         ((((elem!(buf, 0).read()) == 3) && ((elem!(buf, 1).read()) == 2))
             && ((elem!(buf, 2).read()) == 1))
     );
-    Swappable::swap(
+    swap(
         (buf.offset((1) as isize)).bind_lvalue(),
         (buf.offset((1) as isize)).bind_lvalue(),
     );
     assert!(((elem!(buf, 1).read()) == 2));
     let local: Value<i32> = Rc::new(RefCell::new(4));
-    Swappable::swap(
+    swap(
         (buf.offset((1) as isize)).bind_lvalue(),
         (local.as_pointer()).bind_lvalue(),
     );
@@ -39,7 +39,7 @@ fn main_0() -> i32 {
     let mut other: Ptr<i32> =
         libcc2rs::c_malloc((::std::mem::size_of::<i32>())).reinterpret_cast::<i32>();
     other.write(5);
-    Swappable::swap(
+    swap(
         ((buf).clone()).bind_lvalue(),
         ((other).clone()).bind_lvalue(),
     );
@@ -47,7 +47,7 @@ fn main_0() -> i32 {
     let mut bytes: Ptr<u8> = buf.reinterpret_cast::<u8>();
     elem!(bytes, 0).write(170_u8);
     elem!(bytes, 4).write(187_u8);
-    Swappable::swap(
+    swap(
         (bytes.offset((0) as isize)).bind_lvalue(),
         (bytes.offset((4) as isize)).bind_lvalue(),
     );
@@ -57,7 +57,7 @@ fn main_0() -> i32 {
     let words: Value<Box<[u32]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([16909060_u32, 84281096_u32])));
     let mut halves: Ptr<u16> = words.decay().reinterpret_cast::<u16>();
-    Swappable::swap(
+    swap(
         (halves.offset((0) as isize)).bind_lvalue(),
         (halves.offset((3) as isize)).bind_lvalue(),
     );
@@ -71,7 +71,7 @@ fn main_0() -> i32 {
     let s2: Value<i32> = Rc::new(RefCell::new(2));
     let sp: Value<Ptr<i32>> = Rc::new(RefCell::new((s1.as_pointer())));
     let sq: Value<Ptr<i32>> = Rc::new(RefCell::new((s2.as_pointer())));
-    Swappable::swap(
+    swap(
         (sp.as_pointer()).bind_lvalue(),
         (sq.as_pointer()).bind_lvalue(),
     );
@@ -83,7 +83,7 @@ fn main_0() -> i32 {
     );
     assert!(({ ((*s1.borrow()) == 1) && ((*s2.borrow()) == 2) }));
     let null_ptr: Value<Ptr<i32>> = Rc::new(RefCell::new(Ptr::<i32>::null()));
-    Swappable::swap(
+    swap(
         (null_ptr.as_pointer()).bind_lvalue(),
         (sp.as_pointer()).bind_lvalue(),
     );

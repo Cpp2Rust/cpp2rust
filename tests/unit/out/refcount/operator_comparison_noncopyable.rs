@@ -18,10 +18,7 @@ pub fn operator_lt_1(x: LvalueRef<Const<S>>, y: LvalueRef<Const<S>>) -> bool {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise)]
-#[memberwise(move_constructor)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
@@ -30,6 +27,10 @@ pub struct S {
 impl S {
     pub fn constructor_1(this: Ptr<Self>, mut data: i32) {
         field!(this, data_).write(data);
+    }
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<S>) {
+        let _a0 = _a0.as_pointer();
+        field!(this, data_).write({ (*_a0.upgrade().deref()).data_ });
     }
 }
 pub fn main() {

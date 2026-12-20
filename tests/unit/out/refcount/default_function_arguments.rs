@@ -14,8 +14,8 @@ pub fn baz_1(mut a: Ptr<i32>, mut b: Ptr<i32>) -> bool {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, i32)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct Bar {
     #[offset(0)]
@@ -24,11 +24,6 @@ pub struct Bar {
 impl Bar {
     pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
         field!(this, v).write(v);
-    }
-}
-impl Constructor<()> for Bar {
-    fn constructor(this: Ptr<Self>, _: ()) {
-        Bar::constructor_1(this.clone(), 1);
     }
 }
 thread_local!(
@@ -63,8 +58,8 @@ pub fn first_9(r: Ptr<i32>) -> i32 {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, i32)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct Holder_int_ {
     #[offset(0)]

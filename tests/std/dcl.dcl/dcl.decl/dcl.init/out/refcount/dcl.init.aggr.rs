@@ -9,20 +9,10 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static copies_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    TypeTraits,
-    CppRecord,
-    Destructible,
-    TriviallyDestructible,
-    Memberwise,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<p4_2_elements_from_initializer_clauses_S >>)]
 #[byte_size(4)]
 pub struct p4_2_elements_from_initializer_clauses_S {
     #[offset(0)]
@@ -41,15 +31,10 @@ impl p4_2_elements_from_initializer_clauses_S {
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl Constructor<()> for p4_2_elements_from_initializer_clauses_S {
-    fn constructor(this: Ptr<Self>, _: ()) {
-        p4_2_elements_from_initializer_clauses_S::constructor_1(this.clone(), 0);
-    }
-}
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Memberwise, Swappable)]
-#[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
+#[memberwise(move_assign, copy_assign)]
 #[byte_size(8)]
 pub struct p4_2_elements_from_initializer_clauses_Pair {
     #[offset(0)]
@@ -60,15 +45,43 @@ pub struct p4_2_elements_from_initializer_clauses_Pair {
     pub second: p4_2_elements_from_initializer_clauses_S,
 }
 impl p4_2_elements_from_initializer_clauses_Pair {
+    pub fn constructor_2(
+        this: Ptr<Self>,
+        _a0: LvalueRef<Const<p4_2_elements_from_initializer_clauses_Pair>>,
+    ) {
+        let _a0 = _a0.as_pointer();
+        p4_2_elements_from_initializer_clauses_S::constructor_2(
+            field_ptr!(this, first),
+            LvalueRef::bind(field_ptr!(_a0, first)),
+        );
+        p4_2_elements_from_initializer_clauses_S::constructor_2(
+            field_ptr!(this, second),
+            LvalueRef::bind(field_ptr!(_a0, second)),
+        );
+    }
+    pub fn constructor_3(
+        this: Ptr<Self>,
+        _a0: RvalueRef<p4_2_elements_from_initializer_clauses_Pair>,
+    ) {
+        let _a0 = _a0.as_pointer();
+        p4_2_elements_from_initializer_clauses_S::constructor_2(
+            field_ptr!(this, first),
+            LvalueRef::bind(field_ptr!(_a0, first)),
+        );
+        p4_2_elements_from_initializer_clauses_S::constructor_2(
+            field_ptr!(this, second),
+            LvalueRef::bind(field_ptr!(_a0, second)),
+        );
+    }
     pub fn constructor_1(this: Ptr<Self>) {
         p4_2_elements_from_initializer_clauses_S::constructor_1(field_ptr!(this, first), 0);
         p4_2_elements_from_initializer_clauses_S::constructor_1(field_ptr!(this, second), 0);
     }
 }
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Memberwise, Swappable)]
-#[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
+#[memberwise(move_assign, copy_assign)]
 #[byte_size(8)]
 pub struct p4_2_elements_from_initializer_clauses_Mixed {
     #[offset(0)]
@@ -78,15 +91,37 @@ pub struct p4_2_elements_from_initializer_clauses_Mixed {
     pub object: p4_2_elements_from_initializer_clauses_S,
 }
 impl p4_2_elements_from_initializer_clauses_Mixed {
+    pub fn constructor_2(
+        this: Ptr<Self>,
+        _a0: LvalueRef<Const<p4_2_elements_from_initializer_clauses_Mixed>>,
+    ) {
+        let _a0 = _a0.as_pointer();
+        field!(this, number).write(_a0.with(|__s| __s.number));
+        p4_2_elements_from_initializer_clauses_S::constructor_2(
+            field_ptr!(this, object),
+            LvalueRef::bind(field_ptr!(_a0, object)),
+        );
+    }
+    pub fn constructor_3(
+        this: Ptr<Self>,
+        _a0: RvalueRef<p4_2_elements_from_initializer_clauses_Mixed>,
+    ) {
+        let _a0 = _a0.as_pointer();
+        field!(this, number).write({ (*_a0.upgrade().deref()).number });
+        p4_2_elements_from_initializer_clauses_S::constructor_2(
+            field_ptr!(this, object),
+            LvalueRef::bind(field_ptr!(_a0, object)),
+        );
+    }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, number).write(0_i32);
         p4_2_elements_from_initializer_clauses_S::constructor_1(field_ptr!(this, object), 0);
     }
 }
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Memberwise, Swappable)]
-#[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
+#[memberwise(move_assign, copy_assign)]
 #[byte_size(12)]
 pub struct p4_2_elements_from_initializer_clauses_Outer {
     #[offset(0)]
@@ -97,17 +132,43 @@ pub struct p4_2_elements_from_initializer_clauses_Outer {
     pub last: p4_2_elements_from_initializer_clauses_S,
 }
 impl p4_2_elements_from_initializer_clauses_Outer {
+    pub fn constructor_2(
+        this: Ptr<Self>,
+        _a0: LvalueRef<Const<p4_2_elements_from_initializer_clauses_Outer>>,
+    ) {
+        let _a0 = _a0.as_pointer();
+        p4_2_elements_from_initializer_clauses_Pair::constructor_2(
+            field_ptr!(this, pair),
+            LvalueRef::bind(field_ptr!(_a0, pair)),
+        );
+        p4_2_elements_from_initializer_clauses_S::constructor_2(
+            field_ptr!(this, last),
+            LvalueRef::bind(field_ptr!(_a0, last)),
+        );
+    }
+    pub fn constructor_3(
+        this: Ptr<Self>,
+        _a0: RvalueRef<p4_2_elements_from_initializer_clauses_Outer>,
+    ) {
+        let _a0 = _a0.as_pointer();
+        p4_2_elements_from_initializer_clauses_Pair::constructor_3(
+            field_ptr!(this, pair),
+            RvalueRef::bind(field_ptr!(_a0, pair)),
+        );
+        p4_2_elements_from_initializer_clauses_S::constructor_2(
+            field_ptr!(this, last),
+            LvalueRef::bind(field_ptr!(_a0, last)),
+        );
+    }
     pub fn constructor_1(this: Ptr<Self>) {
         p4_2_elements_from_initializer_clauses_Pair::constructor_1(field_ptr!(this, pair));
         p4_2_elements_from_initializer_clauses_S::constructor_1(field_ptr!(this, last), 0);
     }
 }
-#[derive(
-    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable,
-)]
-#[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 #[byte_size(8)]
 pub struct p4_2_elements_from_initializer_clauses_Holder {
     #[offset(0)]
@@ -126,6 +187,26 @@ impl p4_2_elements_from_initializer_clauses_Holder {
                 (v + 1),
             );
         };
+    }
+    pub fn constructor_3(
+        this: Ptr<Self>,
+        _a0: LvalueRef<Const<p4_2_elements_from_initializer_clauses_Holder>>,
+    ) {
+        let _a0 = _a0.as_pointer();
+        p4_2_elements_from_initializer_clauses_Pair::constructor_2(
+            field_ptr!(this, pair),
+            LvalueRef::bind(field_ptr!(_a0, pair)),
+        );
+    }
+    pub fn constructor_4(
+        this: Ptr<Self>,
+        _a0: RvalueRef<p4_2_elements_from_initializer_clauses_Holder>,
+    ) {
+        let _a0 = _a0.as_pointer();
+        p4_2_elements_from_initializer_clauses_Pair::constructor_3(
+            field_ptr!(this, pair),
+            RvalueRef::bind(field_ptr!(_a0, pair)),
+        );
     }
 }
 pub fn make_explicit_1(__return: Ptr<p4_2_elements_from_initializer_clauses_Pair>, mut v: i32) {
@@ -354,20 +435,10 @@ pub fn test_4() {
 thread_local!(
     pub static copies_5: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    TypeTraits,
-    CppRecord,
-    Destructible,
-    TriviallyDestructible,
-    Memberwise,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<p4_2_array_elements_from_initializer_clauses_S >>)]
 #[byte_size(4)]
 pub struct p4_2_array_elements_from_initializer_clauses_S {
     #[offset(0)]
@@ -386,15 +457,10 @@ impl p4_2_array_elements_from_initializer_clauses_S {
         (*copies_5.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl Constructor<()> for p4_2_array_elements_from_initializer_clauses_S {
-    fn constructor(this: Ptr<Self>, _: ()) {
-        p4_2_array_elements_from_initializer_clauses_S::constructor_1(this.clone(), 0);
-    }
-}
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Memberwise, Swappable)]
-#[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
+#[memberwise(move_assign, copy_assign)]
 #[byte_size(8)]
 pub struct p4_2_array_elements_from_initializer_clauses_Pair {
     #[offset(0)]
@@ -405,15 +471,43 @@ pub struct p4_2_array_elements_from_initializer_clauses_Pair {
     pub second: p4_2_array_elements_from_initializer_clauses_S,
 }
 impl p4_2_array_elements_from_initializer_clauses_Pair {
+    pub fn constructor_2(
+        this: Ptr<Self>,
+        _a0: LvalueRef<Const<p4_2_array_elements_from_initializer_clauses_Pair>>,
+    ) {
+        let _a0 = _a0.as_pointer();
+        p4_2_array_elements_from_initializer_clauses_S::constructor_2(
+            field_ptr!(this, first),
+            LvalueRef::bind(field_ptr!(_a0, first)),
+        );
+        p4_2_array_elements_from_initializer_clauses_S::constructor_2(
+            field_ptr!(this, second),
+            LvalueRef::bind(field_ptr!(_a0, second)),
+        );
+    }
+    pub fn constructor_3(
+        this: Ptr<Self>,
+        _a0: RvalueRef<p4_2_array_elements_from_initializer_clauses_Pair>,
+    ) {
+        let _a0 = _a0.as_pointer();
+        p4_2_array_elements_from_initializer_clauses_S::constructor_2(
+            field_ptr!(this, first),
+            LvalueRef::bind(field_ptr!(_a0, first)),
+        );
+        p4_2_array_elements_from_initializer_clauses_S::constructor_2(
+            field_ptr!(this, second),
+            LvalueRef::bind(field_ptr!(_a0, second)),
+        );
+    }
     pub fn constructor_1(this: Ptr<Self>) {
         p4_2_array_elements_from_initializer_clauses_S::constructor_1(field_ptr!(this, first), 0);
         p4_2_array_elements_from_initializer_clauses_S::constructor_1(field_ptr!(this, second), 0);
     }
 }
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Memberwise, Swappable)]
-#[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
+#[memberwise(move_assign, copy_assign)]
 #[byte_size(8)]
 pub struct p4_2_array_elements_from_initializer_clauses_WithArray {
     #[offset(0)]
@@ -422,10 +516,34 @@ pub struct p4_2_array_elements_from_initializer_clauses_WithArray {
     pub items: Box<[p4_2_array_elements_from_initializer_clauses_S]>,
 }
 impl p4_2_array_elements_from_initializer_clauses_WithArray {
-    pub fn constructor_1(this: Ptr<Self>) {
+    pub fn constructor_2(
+        this: Ptr<Self>,
+        _a0: LvalueRef<Const<p4_2_array_elements_from_initializer_clauses_WithArray>>,
+    ) {
+        let _a0 = _a0.as_pointer();
         for __tmp_2 in 0..2 {
-            p4_2_array_elements_from_initializer_clauses_S::constructor_1(
+            p4_2_array_elements_from_initializer_clauses_S::constructor_2(
                 field_ptr!(this, items).decay().offset(__tmp_2),
+                LvalueRef::bind(array_field_ptr!(_a0, items).offset(__tmp_2)),
+            );
+        }
+    }
+    pub fn constructor_3(
+        this: Ptr<Self>,
+        _a0: RvalueRef<p4_2_array_elements_from_initializer_clauses_WithArray>,
+    ) {
+        let _a0 = _a0.as_pointer();
+        for __tmp_3 in 0..2 {
+            p4_2_array_elements_from_initializer_clauses_S::constructor_2(
+                field_ptr!(this, items).decay().offset(__tmp_3),
+                LvalueRef::bind(array_field_ptr!(_a0, items).offset(__tmp_3)),
+            );
+        }
+    }
+    pub fn constructor_1(this: Ptr<Self>) {
+        for __tmp_4 in 0..2 {
+            p4_2_array_elements_from_initializer_clauses_S::constructor_1(
+                field_ptr!(this, items).decay().offset(__tmp_4),
                 0,
             );
         }
@@ -541,20 +659,20 @@ pub fn test_7() {
     assert!((array_elem!(holder.as_pointer(), items, 0).with(|__s| __s.value) == 13));
     assert!((array_elem!(holder.as_pointer(), items, 1).with(|__s| __s.value) == 14));
     {
-        temporary!(__tmp_3: Value<Box<[ p4_2_array_elements_from_initializer_clauses_S ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        temporary!(__tmp_5: Value<Box<[ p4_2_array_elements_from_initializer_clauses_S ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
         assert!(
             (({
-                temporary!(__tmp_3, {
+                temporary!(__tmp_5, {
                     p4_2_array_elements_from_initializer_clauses_S::constructor_1(
-                        __tmp_3.as_pointer().decay().offset(0),
+                        __tmp_5.as_pointer().decay().offset(0),
                         15,
                     );
                     p4_2_array_elements_from_initializer_clauses_S::constructor_1(
-                        __tmp_3.as_pointer().decay().offset(1),
+                        __tmp_5.as_pointer().decay().offset(1),
                         16,
                     );
                 });
-                second_of_6(__tmp_3.decay())
+                second_of_6(__tmp_5.decay())
             }) == 16)
         )
     };
@@ -563,20 +681,10 @@ pub fn test_7() {
 thread_local!(
     pub static copies_8: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    TypeTraits,
-    CppRecord,
-    Destructible,
-    TriviallyDestructible,
-    Memberwise,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<p5_2_remaining_elements_from_empty_list_S >>)]
 #[byte_size(4)]
 pub struct p5_2_remaining_elements_from_empty_list_S {
     #[offset(0)]
@@ -595,15 +703,10 @@ impl p5_2_remaining_elements_from_empty_list_S {
         (*copies_8.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-impl Constructor<()> for p5_2_remaining_elements_from_empty_list_S {
-    fn constructor(this: Ptr<Self>, _: ()) {
-        p5_2_remaining_elements_from_empty_list_S::constructor_1(this.clone(), 7);
-    }
-}
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Memberwise, Swappable)]
-#[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
+#[memberwise(move_assign, copy_assign)]
 #[byte_size(8)]
 pub struct p5_2_remaining_elements_from_empty_list_Pair {
     #[offset(0)]
@@ -614,6 +717,34 @@ pub struct p5_2_remaining_elements_from_empty_list_Pair {
     pub second: p5_2_remaining_elements_from_empty_list_S,
 }
 impl p5_2_remaining_elements_from_empty_list_Pair {
+    pub fn constructor_2(
+        this: Ptr<Self>,
+        _a0: LvalueRef<Const<p5_2_remaining_elements_from_empty_list_Pair>>,
+    ) {
+        let _a0 = _a0.as_pointer();
+        p5_2_remaining_elements_from_empty_list_S::constructor_2(
+            field_ptr!(this, first),
+            LvalueRef::bind(field_ptr!(_a0, first)),
+        );
+        p5_2_remaining_elements_from_empty_list_S::constructor_2(
+            field_ptr!(this, second),
+            LvalueRef::bind(field_ptr!(_a0, second)),
+        );
+    }
+    pub fn constructor_3(
+        this: Ptr<Self>,
+        _a0: RvalueRef<p5_2_remaining_elements_from_empty_list_Pair>,
+    ) {
+        let _a0 = _a0.as_pointer();
+        p5_2_remaining_elements_from_empty_list_S::constructor_2(
+            field_ptr!(this, first),
+            LvalueRef::bind(field_ptr!(_a0, first)),
+        );
+        p5_2_remaining_elements_from_empty_list_S::constructor_2(
+            field_ptr!(this, second),
+            LvalueRef::bind(field_ptr!(_a0, second)),
+        );
+    }
     pub fn constructor_1(this: Ptr<Self>) {
         p5_2_remaining_elements_from_empty_list_S::constructor_1(field_ptr!(this, first), 7);
         p5_2_remaining_elements_from_empty_list_S::constructor_1(field_ptr!(this, second), 7);
@@ -628,9 +759,9 @@ pub fn test_9() {
             filled.as_pointer().decay().offset(0),
             1,
         );
-        for __tmp_4 in 1..4 {
+        for __tmp_6 in 1..4 {
             p5_2_remaining_elements_from_empty_list_S::constructor_1(
-                filled.as_pointer().decay().offset(__tmp_4),
+                filled.as_pointer().decay().offset(__tmp_6),
                 7,
             );
         }
@@ -642,9 +773,9 @@ pub fn test_9() {
         (0..3).map(|_| ZeroInitialization::zero_init()).collect(),
     ));
     {
-        for __tmp_5 in 0..3 {
+        for __tmp_7 in 0..3 {
             p5_2_remaining_elements_from_empty_list_S::constructor_1(
-                empty.as_pointer().decay().offset(__tmp_5),
+                empty.as_pointer().decay().offset(__tmp_7),
                 7,
             );
         }
@@ -681,14 +812,14 @@ pub fn test_9() {
                 4,
             );
         };
-        for __tmp_6 in 1..3 {
+        for __tmp_8 in 1..3 {
             {
                 p5_2_remaining_elements_from_empty_list_S::constructor_1(
-                    field_ptr!(pairs.as_pointer().decay().offset(__tmp_6), first),
+                    field_ptr!(pairs.as_pointer().decay().offset(__tmp_8), first),
                     7,
                 );
                 p5_2_remaining_elements_from_empty_list_S::constructor_1(
-                    field_ptr!(pairs.as_pointer().decay().offset(__tmp_6), second),
+                    field_ptr!(pairs.as_pointer().decay().offset(__tmp_8), second),
                     7,
                 );
             };

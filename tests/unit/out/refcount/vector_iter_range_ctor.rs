@@ -8,8 +8,8 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, i32)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct Degrees {
     #[offset(0)]
@@ -22,6 +22,7 @@ impl Degrees {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Reading {
@@ -36,6 +37,7 @@ impl Reading {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Counter {
@@ -44,9 +46,8 @@ pub struct Counter {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, LvalueRef<Counter >)]
-#[constructor(constructor_2, LvalueRef<Const<Counter >>)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct Observer {
     #[offset(0)]
@@ -68,7 +69,8 @@ impl Observer {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct Entry {
     #[offset(0)]
@@ -99,7 +101,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<Ptr< u32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_1: Value<Ptr< u32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            DefaultConstructible::default_constructor((v1.clone()));
+            Constructor::construct((v1.clone()), ());
             let __pos: Value<RandomAccessIterator<u32>> =
                 Rc::new(RefCell::new(CxxVector::end((v1.clone()).bind_lvalue())));
             CxxVector::insert_iterators(
@@ -121,7 +123,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_2: Value<Ptr< u32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_3: Value<Ptr< u32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            DefaultConstructible::default_constructor((v2.clone()));
+            Constructor::construct((v2.clone()), ());
             let __pos: Value<RandomAccessIterator<u64>> =
                 Rc::new(RefCell::new(CxxVector::end((v2.clone()).bind_lvalue())));
             CxxVector::insert_iterators(
@@ -143,7 +145,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_4: Value<Ptr< u32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_5: Value<Ptr< u32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            DefaultConstructible::default_constructor((v3.clone()));
+            Constructor::construct((v3.clone()), ());
             let __pos: Value<RandomAccessIterator<i32>> =
                 Rc::new(RefCell::new(CxxVector::end((v3.clone()).bind_lvalue())));
             CxxVector::insert_iterators(
@@ -166,7 +168,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_6: Value<Ptr< u32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_7: Value<Ptr< u32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            DefaultConstructible::default_constructor((v4.clone()));
+            Constructor::construct((v4.clone()), ());
             let __pos: Value<RandomAccessIterator<u32>> =
                 Rc::new(RefCell::new(CxxVector::end((v4.clone()).bind_lvalue())));
             CxxVector::insert_iterators(
@@ -196,7 +198,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_8: Value<Ptr< u8 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_9: Value<Ptr< u8 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            DefaultConstructible::default_constructor((v5.clone()));
+            Constructor::construct((v5.clone()), ());
             let __pos: Value<RandomAccessIterator<u8>> =
                 Rc::new(RefCell::new(CxxVector::end((v5.clone()).bind_lvalue())));
             CxxVector::insert_iterators(
@@ -244,7 +246,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_16: Value<BidirectionalIterator<(Value<i32>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_17: Value<BidirectionalIterator<(Value<i32>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            DefaultConstructible::default_constructor((v6.clone()));
+            Constructor::construct((v6.clone()), ());
             let __pos: Value<RandomAccessIterator<(Value<i32>, Value<i32>)>> =
                 Rc::new(RefCell::new(CxxVector::end((v6.clone()).bind_lvalue())));
             CxxVector::insert_iterators(
@@ -314,9 +316,9 @@ fn main_0() -> i32 {
                 (v6.as_pointer()).bind_lvalue(),
                 (temporary!(
                     __tmp_18,
-                    CopyConstructible::copy_constructor(
+                    Constructor::construct(
                         (__tmp_18.as_pointer()),
-                        (temporary!(__tmp_19, {
+                        ((temporary!(__tmp_19, {
                             let __n: Value<isize> = Rc::new(RefCell::new((1_isize)));
                             Addition::addition(
                                 (__tmp_19.as_pointer()),
@@ -329,7 +331,7 @@ fn main_0() -> i32 {
                                 __n.as_pointer().bind_lvalue_const(),
                             )
                         }))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -379,7 +381,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_23: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_24: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            DefaultConstructible::default_constructor((v7.clone()));
+            Constructor::construct((v7.clone()), ());
             let __pos: Value<RandomAccessIterator<Degrees>> =
                 Rc::new(RefCell::new(CxxVector::end((v7.clone()).bind_lvalue())));
             CxxVector::insert_iterators(
@@ -403,7 +405,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_25: Value<Ptr< Reading > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_26: Value<Ptr< Reading > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            DefaultConstructible::default_constructor((v8.clone()));
+            Constructor::construct((v8.clone()), ());
             let __pos: Value<RandomAccessIterator<i64>> =
                 Rc::new(RefCell::new(CxxVector::end((v8.clone()).bind_lvalue())));
             CxxVector::insert_iterators(
@@ -430,7 +432,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_27: Value<Ptr< Counter > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_28: Value<Ptr< Counter > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            DefaultConstructible::default_constructor((v9.clone()));
+            Constructor::construct((v9.clone()), ());
             let __pos: Value<RandomAccessIterator<Observer>> =
                 Rc::new(RefCell::new(CxxVector::end((v9.clone()).bind_lvalue())));
             CxxVector::insert_iterators(
@@ -458,7 +460,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_29: Value<Ptr< Counter > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_30: Value<Ptr< Counter > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            DefaultConstructible::default_constructor((v10.clone()));
+            Constructor::construct((v10.clone()), ());
             let __pos: Value<RandomAccessIterator<Observer>> =
                 Rc::new(RefCell::new(CxxVector::end((v10.clone()).bind_lvalue())));
             CxxVector::insert_iterators(
@@ -489,14 +491,14 @@ fn main_0() -> i32 {
                 (v10.as_pointer()).bind_lvalue(),
                 (temporary!(
                     __tmp_31,
-                    CopyConstructible::copy_constructor(
+                    Constructor::construct(
                         (__tmp_31.as_pointer()),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_32,
                             (__tmp_32.as_pointer())
                                 .write(CxxVector::begin((v10.as_pointer()).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -514,7 +516,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_33: Value<BidirectionalIterator<(Value<i32>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_34: Value<BidirectionalIterator<(Value<i32>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            DefaultConstructible::default_constructor((v11.clone()));
+            Constructor::construct((v11.clone()), ());
             let __pos: Value<RandomAccessIterator<Entry>> =
                 Rc::new(RefCell::new(CxxVector::end((v11.clone()).bind_lvalue())));
             CxxVector::insert_iterators(
@@ -557,7 +559,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_36: Value<BidirectionalIterator<(Value<i32>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_37: Value<BidirectionalIterator<(Value<i32>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            DefaultConstructible::default_constructor((v12.clone()));
+            Constructor::construct((v12.clone()), ());
             let __pos: Value<RandomAccessIterator<Entry>> =
                 Rc::new(RefCell::new(CxxVector::end((v12.clone()).bind_lvalue())));
             CxxVector::insert_iterators(
@@ -592,30 +594,65 @@ fn main_0() -> i32 {
     return 0;
 }
 impl Constructor<(LvalueRef<i32>,)> for Degrees {
-    fn constructor(__return: Ptr<Self>, __args: (LvalueRef<i32>,)) {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<i32>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         Degrees::constructor_1(__return.clone(), (args.read()));
     }
 }
+impl Constructor<(LvalueRef<Counter>,)> for Observer {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Counter>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Observer::constructor_1(__return.clone(), LvalueRef::bind((args).clone()));
+    }
+}
+impl Constructor<(LvalueRef<Const<Counter>>,)> for Observer {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Counter>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Observer::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
+    }
+}
 impl Constructor<(LvalueRef<(Value<i32>, Value<i32>)>,)> for Entry {
-    fn constructor(__return: Ptr<Self>, __args: (LvalueRef<(Value<i32>, Value<i32>)>,)) {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<(Value<i32>, Value<i32>)>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         Entry::constructor_1(__return.clone(), LvalueRef::bind((args).clone()));
     }
 }
 impl Constructor<(LvalueRef<Const<(Value<i32>, Value<i32>)>>,)> for Entry {
-    fn constructor(__return: Ptr<Self>, __args: (LvalueRef<Const<(Value<i32>, Value<i32>)>>,)) {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<(Value<i32>, Value<i32>)>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         Entry::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Degrees {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
     }
 }
 impl ConversionFunction<i64> for Reading {
     fn convert(__return: Ptr<i64>, from: RvalueRef<Self>) {
         let from = from.as_pointer();
         __return.write(({ Self::to_i64(LvalueRef::bind((from).clone())) }));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Observer {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Entry {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
     }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -10,8 +10,8 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
     pub items: [i32; 4],
     pub size: i32,
@@ -48,8 +48,8 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
     pub items: [i32; 4],
     pub size: i32,

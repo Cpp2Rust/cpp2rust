@@ -81,19 +81,19 @@ fn main_0() -> i32 {
                 ) {
                     (__tmp_0,) => {
                         {
-                            CopyConstructible::copy_constructor(
+                            Constructor::construct(
                                 (i.clone()).with(|__p| __p.0.as_pointer()),
-                                (*__tmp_0.upgrade().deref())
+                                ((*__tmp_0.upgrade().deref())
                                     .0
                                     .as_pointer()
-                                    .bind_lvalue_const(),
+                                    .bind_lvalue_const(),),
                             );
-                            CopyConstructible::copy_constructor(
+                            Constructor::construct(
                                 (i.clone()).with(|__p| __p.1.as_pointer()),
-                                (*__tmp_0.upgrade().deref())
+                                ((*__tmp_0.upgrade().deref())
                                     .1
                                     .as_pointer()
-                                    .bind_lvalue_const(),
+                                    .bind_lvalue_const(),),
                             );
                         }
                     }
@@ -130,19 +130,19 @@ fn main_0() -> i32 {
                 ) {
                     (__tmp_1,) => {
                         {
-                            CopyConstructible::copy_constructor(
+                            Constructor::construct(
                                 (i.clone()).with(|__p| __p.0.as_pointer()),
-                                (*__tmp_1.upgrade().deref())
+                                ((*__tmp_1.upgrade().deref())
                                     .0
                                     .as_pointer()
-                                    .bind_lvalue_const(),
+                                    .bind_lvalue_const(),),
                             );
-                            CopyConstructible::copy_constructor(
+                            Constructor::construct(
                                 (i.clone()).with(|__p| __p.1.as_pointer()),
-                                (*__tmp_1.upgrade().deref())
+                                ((*__tmp_1.upgrade().deref())
                                     .1
                                     .as_pointer()
-                                    .bind_lvalue_const(),
+                                    .bind_lvalue_const(),),
                             );
                         }
                     }

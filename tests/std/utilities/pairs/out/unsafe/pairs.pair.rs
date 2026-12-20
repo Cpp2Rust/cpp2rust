@@ -16,13 +16,13 @@ pub unsafe fn test_0() {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     object!(target, ((Option<Box<i32>>, i32)), |target| {
-        MoveConstructible::move_constructor(
+        Constructor::construct(
             &raw mut (*(target)).0,
-            (&raw mut (source).0).bind_rvalue(),
+            ((&raw mut (source).0).bind_rvalue(),),
         );
-        MoveConstructible::move_constructor(
+        Constructor::construct(
             &raw mut (*(target)).1,
-            (&raw mut (source).1).bind_rvalue(),
+            ((&raw mut (source).1).bind_rvalue(),),
         );
     });
     assert!(
@@ -85,7 +85,7 @@ pub unsafe fn test_1() {
             .to_vec()
         })
     );
-    object!(values, (CxxVector<i32>), |values| Constructor::constructor(
+    object!(values, (CxxVector<i32>), |values| Constructor::construct(
         (values),
         ((2_usize), (&mut (7)).bind_lvalue_const())
     ));
@@ -118,11 +118,11 @@ pub unsafe fn test_2() {
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
     object!(converted, ((i64, Option<Box<i32>>)), |converted| {
-        <i64 as Constructor<_>>::constructor(
+        <i64 as Constructor<_>>::construct(
             &raw mut (*(converted)).0,
             ((&raw mut (source).0).bind_rvalue(),),
         );
-        <Option<Box<i32>> as Constructor<_>>::constructor(
+        <Option<Box<i32>> as Constructor<_>>::construct(
             &raw mut (*(converted)).1,
             ((&raw mut (source).1).bind_rvalue(),),
         );

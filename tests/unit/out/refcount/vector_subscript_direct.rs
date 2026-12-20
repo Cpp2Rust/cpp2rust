@@ -8,6 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Point {
@@ -24,10 +25,9 @@ impl Point {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 #[byte_size(48)]
 pub struct Holder {
     #[offset(0)]
@@ -38,9 +38,20 @@ pub struct Holder {
     pub points: CxxVector<Point>,
 }
 impl Holder {
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Holder>) {
+        let _a0 = _a0.as_pointer();
+        Constructor::construct(
+            (field_ptr!(this, values)),
+            ((field_ptr!(_a0, values)).bind_rvalue(),),
+        );
+        Constructor::construct(
+            (field_ptr!(this, points)),
+            ((field_ptr!(_a0, points)).bind_rvalue(),),
+        );
+    }
     pub fn constructor_1(this: Ptr<Self>) {
-        DefaultConstructible::default_constructor((field_ptr!(this, values)));
-        DefaultConstructible::default_constructor((field_ptr!(this, points)));
+        Constructor::construct((field_ptr!(this, values)), ());
+        Constructor::construct((field_ptr!(this, points)), ());
     }
 }
 pub fn push_and_index_0(v: LvalueRef<CxxVector<i32>>) -> i32 {
@@ -70,7 +81,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay()),
@@ -206,7 +217,7 @@ fn main_0() -> i32 {
             == 7)
     );
     object!(grid, (CxxVector<CxxVector<i32>>), |grid| {
-        DefaultConstructible::default_constructor((grid.clone()))
+        Constructor::construct((grid.clone()), ())
     });
     {
         temporary!(__tmp_0: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -214,7 +225,7 @@ fn main_0() -> i32 {
             (grid.as_pointer()).bind_lvalue(),
             (temporary!(
                 __tmp_0,
-                Constructor::constructor(
+                Constructor::construct(
                     (__tmp_0.as_pointer()),
                     (
                         (3_usize),
@@ -231,7 +242,7 @@ fn main_0() -> i32 {
             (grid.as_pointer()).bind_lvalue(),
             (temporary!(
                 __tmp_1,
-                Constructor::constructor(
+                Constructor::construct(
                     (__tmp_1.as_pointer()),
                     (
                         (3_usize),
@@ -301,5 +312,19 @@ fn main_0() -> i32 {
     (*a.borrow_mut())[1_usize] = ({ (*a.borrow())[0_usize] } + { (*a.borrow())[2_usize] });
     assert!(({ (*a.borrow())[1_usize] } == 10));
     return 0;
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for Point {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Point {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
 }
 pub fn __cpp2rust_init_globals() {}

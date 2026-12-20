@@ -18,7 +18,7 @@ template <class Self, class To> void convert(Self &&from) {
 
 // [meta.unary.prop]/9
 namespace Constructor {
-template <class Self, class... Args> void constructor(Args &&...args) {
+template <class Self, class... Args> void construct(Args &&...args) {
   Self t(static_cast<Args &&>(args)...);
 }
 
@@ -38,12 +38,18 @@ auto from_class(Arg &&arg) -> typename std::enable_if<
 
 namespace cpp2rust_concepts {
 
-// [concept.constructible]
-namespace ConstructibleFrom {
-template <class Self, class... Args> void check(Args &&...args) {
-  return cpp2rust_requirements::Constructor::constructor<Self, Args...>(
-      static_cast<Args &&>(args)...);
+// [meta.unary.prop]: is_default_constructible
+namespace DefaultConstructible {
+template <class Self> void check() {
+  return cpp2rust_requirements::Constructor::construct<Self>();
 }
-} // namespace ConstructibleFrom
+} // namespace DefaultConstructible
+
+// [dcl.init.general]/9
+namespace ValueInitialization {
+template <class Self> void check() {
+  return DefaultConstructible::check<Self>();
+}
+} // namespace ValueInitialization
 
 } // namespace cpp2rust_concepts

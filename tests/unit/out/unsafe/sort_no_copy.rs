@@ -11,11 +11,8 @@ pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, TriviallyDestructible, Swappable, Constructors)]
-#[constructor(constructor_1)]
-#[constructor(constructor_2, i32)]
-#[constructor(constructor_3, LvalueRef<Const<Tracked >>)]
-#[constructor(constructor_4, RvalueRef<Tracked >)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct Tracked {
     pub v: i32,
 }
@@ -74,16 +71,18 @@ pub unsafe fn greater_2(a: LvalueRef<Const<Tracked>>, b: LvalueRef<Const<Tracked
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable)]
-#[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
+#[memberwise(move_assign)]
 pub struct MoveOnly {
     pub v: i32,
 }
 impl MoveOnly {
     pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
         (&raw mut (*this).v).write(v);
+    }
+    pub unsafe fn constructor_2(this: *mut Self, _a0: RvalueRef<MoveOnly>) {
+        let _a0 = (_a0.as_ptr() as *mut MoveOnly);
+        (&raw mut (*this).v).write((*_a0).v);
     }
 }
 pub unsafe fn operator_lt_3(a: LvalueRef<Const<MoveOnly>>, b: LvalueRef<Const<MoveOnly>>) -> bool {
@@ -94,16 +93,29 @@ pub unsafe fn operator_lt_3(a: LvalueRef<Const<MoveOnly>>, b: LvalueRef<Const<Mo
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
-#[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct Bag {
     pub items: CxxVector<Tracked>,
 }
 impl Bag {
+    pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<Bag>>) {
+        let _a0 = (_a0.as_ptr() as *const Bag);
+        Constructor::construct(
+            (&raw mut (*this).items),
+            ((&(*_a0).items).bind_lvalue_const(),),
+        );
+    }
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Bag>) {
+        let _a0 = (_a0.as_ptr() as *mut Bag);
+        Constructor::construct(
+            (&raw mut (*this).items),
+            ((&mut (*_a0).items).bind_rvalue(),),
+        );
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor((&raw mut (*this).items));
+        Constructor::construct((&raw mut (*this).items), ());
     }
 }
 pub unsafe fn operator_lt_4(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
@@ -184,9 +196,10 @@ unsafe fn main_0() -> i32 {
             && ((arr[(4) as usize].v) == (5)))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    object!(vec_, (CxxVector<Tracked>), |vec_| {
-        DefaultConstructible::default_constructor((vec_))
-    });
+    object!(vec_, (CxxVector<Tracked>), |vec_| Constructor::construct(
+        (vec_),
+        ()
+    ));
     CxxVector::reserve((&mut vec_).bind_lvalue(), (4_usize));
     {
         let mut __init: Tracked = {
@@ -565,9 +578,10 @@ unsafe fn main_0() -> i32 {
                 == (2_usize)))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    object!(bag_vec, (CxxVector<Bag>), |bag_vec| {
-        Constructor::constructor((bag_vec), ((3_usize),))
-    });
+    object!(bag_vec, (CxxVector<Bag>), |bag_vec| Constructor::construct(
+        (bag_vec),
+        ((3_usize),)
+    ));
     {
         let mut __init: Tracked = {
             let mut __v: Tracked = ZeroInitialization::zero_init();
@@ -706,7 +720,7 @@ unsafe fn main_0() -> i32 {
                     ) {
                         PrefixIncrement::prefix_increment(__it.bind_lvalue());
                     }
-                    MoveConstructible::move_constructor((&raw mut __tmp_16), __it.bind_rvalue());
+                    Constructor::construct((&raw mut __tmp_16), (__it.bind_rvalue(),));
                 }))
                 .bind_lvalue_const(),
                 (temporary!(
@@ -747,10 +761,7 @@ unsafe fn main_0() -> i32 {
                     ))
                     .bind_parameter_object()
                     .as_ptr();
-                    CopyConstructible::copy_constructor(
-                        (&raw mut __tmp_21),
-                        __it.bind_lvalue_const(),
-                    );
+                    Constructor::construct((&raw mut __tmp_21), (__it.bind_lvalue_const(),));
                     if NotEqualComparable::is_not_equal(
                         __it.bind_lvalue_const(),
                         __last.bind_lvalue_const(),
@@ -856,9 +867,11 @@ unsafe fn main_0() -> i32 {
         )
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    object!(moves, (CxxVector<MoveOnly>), |moves| {
-        DefaultConstructible::default_constructor((moves))
-    });
+    object!(
+        moves,
+        (CxxVector<MoveOnly>),
+        |moves| Constructor::construct((moves), ())
+    );
     {
         let mut __init: MoveOnly = {
             let mut __v: MoveOnly = ZeroInitialization::zero_init();
@@ -1062,6 +1075,40 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
                 operator_lt_3(LvalueRef::bind(_a), LvalueRef::bind(b))
             }),
         );
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Bag {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        Bag::constructor_3(__return, RvalueRef::bind(args));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for Tracked {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        Tracked::constructor_3(__return, LvalueRef::bind(args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Tracked {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        Tracked::constructor_4(__return, RvalueRef::bind(args));
+    }
+}
+impl Constructor<()> for Bag {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        Bag::constructor_1(__return);
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for MoveOnly {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        MoveOnly::constructor_2(__return, RvalueRef::bind(args));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {

@@ -118,8 +118,6 @@ public:
 
   std::string GetParameterObjectType(clang::QualType type);
 
-  void EmitConstructorAttrs(const clang::CXXRecordDecl *decl);
-
   std::string GetConstructorArgType(const clang::ParmVarDecl *param);
 
   virtual std::string GetParamTypeAsString(const clang::ParmVarDecl *param);
@@ -431,8 +429,6 @@ public:
                       const clang::Expr *expr);
 
   void EmitRequirementImpls();
-
-  bool IsImplementedByClass(const RuleRegistry::RequirementImpl &impl);
 
   std::string GetRequirementArgAsString(clang::QualType type);
 
@@ -1038,9 +1034,6 @@ protected:
   std::string GetCopyOrMoveSourceType(const RecordTrait &trait,
                                       std::string_view self = "Self") const;
 
-  void AddDefaultConstructibleTrait(const clang::CXXRecordDecl *decl,
-                                    clang::CXXConstructorDecl *ctor);
-
   virtual void EmitByteSizeAttr(const clang::RecordDecl *decl);
 
   virtual void
@@ -1098,6 +1091,8 @@ protected:
 
   // A copy of the object that ptr points to, by its copy constructor.
   virtual std::string ConvertCopyThroughPointer(const std::string &ptr);
+
+  virtual std::string ConvertCloneThroughPointer(const std::string &ptr);
 
   // The place of `arg`, which is borrowed mutably by a rule.
   virtual std::string ConvertBorrowMut(clang::Expr *arg);
@@ -1545,7 +1540,6 @@ private:
                                 const clang::QualType *type = nullptr);
   const char *keyword_unsafe_;
   const std::vector<RuleRegistry::RequirementImpl> *requirements_ = nullptr;
-  std::vector<const clang::CXXConstructorDecl *> implemented_constructors_;
   const char *keyword_mut_;
   std::vector<ExprKind> curr_expr_kind_;
   static std::unordered_map<std::string, std::string> inner_structs_;

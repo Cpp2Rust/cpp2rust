@@ -6,16 +6,16 @@ use crate::rc::Ptr;
 use crate::reference::{Cv, CvUnsafe, LvalueRef, LvalueRefUnsafe, RvalueRef, RvalueRefUnsafe};
 use crate::reinterpret::ByteRepr;
 
-// [meta.unary.prop]/9: `T::constructor(this, (args,...))` direct-initializes
+// [meta.unary.prop]/9: `T::construct(this, (args,...))` direct-initializes
 // the object that `this` points to from `args`.
 pub trait Constructor<Args>: ByteRepr + Sized {
-    fn constructor(this: Ptr<Self>, args: Args);
+    fn construct(this: Ptr<Self>, args: Args);
 }
 
 pub trait ConstructorUnsafe<Args>: Sized {
     /// # Safety
     /// `this` is storage for an object, and `args` refer to live objects.
-    unsafe fn constructor(this: *mut Self, args: Args);
+    unsafe fn construct(this: *mut Self, args: Args);
 }
 
 // [concept.constructible]: destructible<T> && is_constructible_v<T, Args...>.
@@ -265,7 +265,7 @@ macro_rules! scalar_requirements {
             M::Object: ConversionFunction<$ty>,
         {
             #[inline]
-            fn constructor(this: Ptr<Self>, (from,): ($reference<M>,)) {
+            fn construct(this: Ptr<Self>, (from,): ($reference<M>,)) {
                 <M::Object as ConversionFunction<$ty>>::convert(this, RvalueRef::bind(from.as_pointer()));
             }
         }
@@ -291,7 +291,7 @@ macro_rules! scalar_requirements {
             M::Object: ConversionFunctionUnsafe<$ty>,
         {
             #[inline]
-            unsafe fn constructor(this: *mut Self, (from,): ($reference<M>,)) {
+            unsafe fn construct(this: *mut Self, (from,): ($reference<M>,)) {
                 unsafe {
                     <M::Object as ConversionFunctionUnsafe<$ty>>::convert(
                         this,

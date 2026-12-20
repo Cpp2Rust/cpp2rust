@@ -27,8 +27,8 @@ pub const Scoped_POS: Scoped = 2;
 pub type Empty = bool;
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(1)]
 pub struct HoldsEmpty {
     #[offset(0)]

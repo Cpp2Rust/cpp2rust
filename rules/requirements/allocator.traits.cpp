@@ -6,6 +6,7 @@
 #include <memory>
 #include <utility>
 
+#include "concepts.cpp"
 #include "utility.requirements.cpp"
 
 namespace cpp2rust_concepts {
@@ -31,7 +32,8 @@ namespace AllocatorTraits {
 template <class Self>
 void check(Self &a,
            typename cpp2rust_requirements::Cpp17Allocator::SizeType<Self> n) {
-  return (void)cpp2rust_requirements::Cpp17Allocator::DifferenceType<Self>(),
+  return CopyConstructible::check<Self>(a),
+         (void)cpp2rust_requirements::Cpp17Allocator::DifferenceType<Self>(),
          (void)cpp2rust_requirements::Cpp17Allocator::IsAlwaysEqual<Self>(),
          cpp2rust_requirements::Cpp17Allocator::deallocate<Self>(
              a, cpp2rust_requirements::Cpp17Allocator::allocate<Self>(a, n), n);

@@ -10,10 +10,9 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct MyContainer_int_ {
     vec_: CxxVector<i32>,
 }
@@ -43,17 +42,20 @@ impl MyContainer_int_ {
             (item).bind_lvalue_const(),
         );
     }
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<MyContainer_int_>) {
+        let _a0 = (_a0.as_ptr() as *mut MyContainer_int_);
+        Constructor::construct((&raw mut (*this).vec_), ((&mut (*_a0).vec_).bind_rvalue(),));
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor((&raw mut (*this).vec_));
+        Constructor::construct((&raw mut (*this).vec_), ());
     }
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct MyContainer_char_ {
     vec_: CxxVector<libc::c_char>,
 }
@@ -83,17 +85,20 @@ impl MyContainer_char_ {
             (item).bind_lvalue_const(),
         );
     }
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<MyContainer_char_>) {
+        let _a0 = (_a0.as_ptr() as *mut MyContainer_char_);
+        Constructor::construct((&raw mut (*this).vec_), ((&mut (*_a0).vec_).bind_rvalue(),));
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor((&raw mut (*this).vec_));
+        Constructor::construct((&raw mut (*this).vec_), ());
     }
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct MyContainer_float_ {
     vec_: CxxVector<f32>,
 }
@@ -123,13 +128,18 @@ impl MyContainer_float_ {
             (item).bind_lvalue_const(),
         );
     }
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<MyContainer_float_>) {
+        let _a0 = (_a0.as_ptr() as *mut MyContainer_float_);
+        Constructor::construct((&raw mut (*this).vec_), ((&mut (*_a0).vec_).bind_rvalue(),));
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor((&raw mut (*this).vec_));
+        Constructor::construct((&raw mut (*this).vec_), ());
     }
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Boxed_short_ {
     pub value: i16,
@@ -146,6 +156,7 @@ impl Boxed_short_ {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Boxed_int_ {
     pub value: i32,
@@ -162,6 +173,7 @@ impl Boxed_int_ {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Boxed_long_ {
     pub value: i64,
@@ -178,6 +190,7 @@ impl Boxed_long_ {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Outer_int__Inner_int_ {
     pub t: i32,
@@ -192,6 +205,7 @@ impl Outer_int__Inner_int_ {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Outer_int_ {
     pub v: i32,
@@ -205,6 +219,7 @@ impl Outer_int_ {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Outer_long__Inner_int_ {
     pub t: i64,
@@ -219,6 +234,7 @@ impl Outer_long__Inner_int_ {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Outer_long__Inner_char_ {
     pub t: i64,
@@ -233,6 +249,7 @@ impl Outer_long__Inner_char_ {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Outer_long_ {
     pub v: i64,
@@ -246,6 +263,7 @@ impl Outer_long_ {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Elem {
     pub i: i32,
@@ -257,9 +275,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(ev, (CxxVector<Elem>), |ev| {
-        DefaultConstructible::default_constructor((ev))
-    });
+    object!(ev, (CxxVector<Elem>), |ev| Constructor::construct((ev), ()));
     CxxVector::push_back_rvalue(
         (&mut ev).bind_lvalue(),
         (&mut (Elem { i: 2 })).bind_rvalue(),
@@ -359,5 +375,12 @@ unsafe fn main_0() -> i32 {
     MyContainer_float_::pop_back(LvalueRef::bind(&raw mut fmc));
     assert!((MyContainer_float_::empty(LvalueRef::bind(&raw const fmc),)));
     return 0;
+}
+impl Constructor<(RvalueRef<Self>,)> for Elem {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

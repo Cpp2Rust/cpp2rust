@@ -19,13 +19,13 @@ fn f2<T1: CopyConstructible, T2: CopyConstructible>(
     ret: Ptr<(Value<T1>, Value<T2>)>,
     a0: (Value<T1>, Value<T2>),
 ) {
-    CopyConstructible::copy_constructor(
+    Constructor::construct(
         ret.with(|__p| __p.0.as_pointer()),
-        a0.0.as_pointer().bind_lvalue_const(),
+        (a0.0.as_pointer().bind_lvalue_const(),),
     );
-    CopyConstructible::copy_constructor(
+    Constructor::construct(
         ret.with(|__p| __p.1.as_pointer()),
-        a0.1.as_pointer().bind_lvalue_const(),
+        (a0.1.as_pointer().bind_lvalue_const(),),
     );
 }
 
@@ -45,13 +45,13 @@ fn f12<T1: MoveConstructible, T2: MoveConstructible>(
     ret: Ptr<(Value<T1>, Value<T2>)>,
     a0: &mut (Value<T1>, Value<T2>),
 ) {
-    MoveConstructible::move_constructor(
+    Constructor::construct(
         ret.with(|__p| __p.0.as_pointer()),
-        a0.0.as_pointer().bind_rvalue(),
+        (a0.0.as_pointer().bind_rvalue(),),
     );
-    MoveConstructible::move_constructor(
+    Constructor::construct(
         ret.with(|__p| __p.1.as_pointer()),
-        a0.1.as_pointer().bind_rvalue(),
+        (a0.1.as_pointer().bind_rvalue(),),
     );
 }
 
@@ -120,11 +120,11 @@ fn f23<
     ret: Ptr<(Value<T1>, Value<T2>)>,
     a0: &mut (Value<T3>, Value<T4>),
 ) {
-    T1::constructor(
+    T1::construct(
         ret.with(|__p| __p.0.as_pointer()),
         (a0.0.as_pointer().bind_rvalue(),),
     );
-    T2::constructor(
+    T2::construct(
         ret.with(|__p| __p.1.as_pointer()),
         (a0.1.as_pointer().bind_rvalue(),),
     );
@@ -139,11 +139,11 @@ fn f24<
     ret: Ptr<(Value<T1>, Value<T2>)>,
     a0: (Value<T3>, Value<T4>),
 ) {
-    T1::constructor(
+    T1::construct(
         ret.with(|__p| __p.0.as_pointer()),
         (a0.0.as_pointer().bind_lvalue_const(),),
     );
-    T2::constructor(
+    T2::construct(
         ret.with(|__p| __p.1.as_pointer()),
         (a0.1.as_pointer().bind_lvalue_const(),),
     );
@@ -222,11 +222,11 @@ fn f34<
     ret: Ptr<(Value<T1>, Value<T2>)>,
     a0: &mut (Value<T3>, Value<T4>),
 ) {
-    T1::constructor(
+    T1::construct(
         ret.with(|__p| __p.0.as_pointer()),
         (a0.0.as_pointer().bind_lvalue(),),
     );
-    T2::constructor(
+    T2::construct(
         ret.with(|__p| __p.1.as_pointer()),
         (a0.1.as_pointer().bind_lvalue(),),
     );

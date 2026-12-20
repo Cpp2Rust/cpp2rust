@@ -488,8 +488,8 @@ std::string ConverterRefCount::ConvertFreshRValue(
     clang::Expr *expr, std::optional<clang::QualType> implicit_convert_to) {
   std::string str;
   {
-    ScopedValue<const clang::Expr *> copied(copied_expr_,
-                                            expr->IgnoreParenImpCasts());
+    ScopedValue<const clang::Expr *> copied(
+        copied_expr_, expr->IgnoreParenImpCasts()->IgnoreParenNoopCasts(ctx_));
     PushExprKind push(*this, ExprKind::FreshRValue);
     str = ToString(expr, implicit_convert_to);
   }
@@ -1055,6 +1055,12 @@ void ConverterRefCount::ConvertDeclRefValue(clang::Expr *expr,
     } else {
       if (str == "self") {
         StrCat(str);
+      } else if (auto *record = ref->getPointeeType()->getAsRecordDecl();
+                 record && isRValue() && !record_ptr_ && expr == copied_expr_ &&
+                 IsUserDefinedDecl(record) && !record->isLambda() &&
+                 RecordDerivesTriviallyCopyable(record)) {
+        EmitFresh(std::format("{}.read()", str));
+        return;
       } else {
         EmitPointee(str, ref->getPointeeType(), /*fresh=*/false);
         return;
@@ -3116,6 +3122,11 @@ ConverterRefCount::ConvertMoveThroughPointer(clang::QualType type,
 std::string
 ConverterRefCount::ConvertCopyThroughPointer(const std::string &ptr) {
   return std::format("copy_constructed({})", ptr);
+}
+
+std::string
+ConverterRefCount::ConvertCloneThroughPointer(const std::string &ptr) {
+  return std::format("{}.with(Clone::clone)", ptr);
 }
 
 std::string ConverterRefCount::ConvertTake(clang::Expr *arg) {

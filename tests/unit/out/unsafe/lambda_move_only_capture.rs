@@ -8,9 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultConstructible, Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_3, RvalueRef<Owner >)]
+#[derive(TypeTraits, CppRecord)]
 pub struct Owner {
     pub p: *mut i32,
 }
@@ -27,6 +25,7 @@ impl Owner {
         let this = (this.as_ptr() as *mut Owner);
         return lambda!(
             {
+                #[move_constructor(Owner::constructor_3)]
                 let self_: Owner = {
                     let mut __v: Owner = ZeroInitialization::zero_init();
                     Owner::constructor_3(&raw mut __v, RvalueRef::bind(&mut (*this)));
@@ -60,6 +59,7 @@ unsafe fn main_0() -> i32 {
     object!(o, Owner::constructor_1(5));
     let mut f: FnPtr<fn() -> i32> = lambda!(
         {
+            #[move_constructor(Owner::constructor_3)]
             let h: Owner = {
                 let mut __v: Owner = ZeroInitialization::zero_init();
                 Owner::constructor_3(&raw mut __v, RvalueRef::bind(&mut o));
@@ -83,6 +83,7 @@ unsafe fn main_0() -> i32 {
     let mut total: i32 = 0;
     let mut consume: FnPtr<fn()> = lambda!(
         {
+            #[move_constructor(Owner::constructor_3)]
             let h: Owner = {
                 let mut __v: Owner = ZeroInitialization::zero_init();
                 Owner::constructor_1(&raw mut __v, 7);
