@@ -283,7 +283,9 @@ impl<T: Cv + 'static> ConvertibleTo<LvalueRef<T>> for LvalueRef<T> {
 impl<T: Cv + 'static> ConvertibleTo<LvalueRef<Const<T>>> for LvalueRef<T> {
     #[inline]
     fn convert(to: Ptr<LvalueRef<Const<T>>>, from: RvalueRef<Self>) {
-        to.write(LvalueRef::bind(from.as_pointer().with(LvalueRef::as_pointer)));
+        to.write(LvalueRef::bind(
+            from.as_pointer().with(LvalueRef::as_pointer),
+        ));
     }
 }
 

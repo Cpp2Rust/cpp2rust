@@ -13,8 +13,8 @@ namespace Predicate {
 template <class Self, class A> void check(Self &f, A &&a) {
   return BooleanTestable::check<
       cpp2rust_requirements::Invocable::InvocableResult<Self, A>>(
-      cpp2rust_requirements::Invocable::invoke<Self, A>(
-          f, static_cast<A &&>(a)));
+      cpp2rust_requirements::Invocable::invoke<Self, A>(f,
+                                                        static_cast<A &&>(a)));
 }
 } // namespace Predicate
 

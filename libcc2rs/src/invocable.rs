@@ -34,12 +34,12 @@ impl<F: Invocable<(A1, A2), InvocableResult: BooleanTestable>, A1, A2> BinaryPre
 {
 }
 
-pub trait PredicateUnsafe<A>: InvocableUnsafe<(A,), InvocableResult: BooleanTestableUnsafe> {}
-
-impl<F: InvocableUnsafe<(A,), InvocableResult: BooleanTestableUnsafe>, A> PredicateUnsafe<A>
-    for F
+pub trait PredicateUnsafe<A>:
+    InvocableUnsafe<(A,), InvocableResult: BooleanTestableUnsafe>
 {
 }
+
+impl<F: InvocableUnsafe<(A,), InvocableResult: BooleanTestableUnsafe>, A> PredicateUnsafe<A> for F {}
 
 pub trait BinaryPredicateUnsafe<A1, A2>:
     InvocableUnsafe<(A1, A2), InvocableResult: BooleanTestableUnsafe>

@@ -46,7 +46,13 @@ fn f9(a0: Ptr<i8>, a1: Ptr<i8>) -> Ptr<i8> {
     }
 }
 
-fn f7(a0: AnyPtr, a1: AnyPtr, a2: usize, a3: usize, a4: FnPtr<fn(AnyPtr, AnyPtr) -> i32>) -> AnyPtr {
+fn f7(
+    a0: AnyPtr,
+    a1: AnyPtr,
+    a2: usize,
+    a3: usize,
+    a4: FnPtr<fn(AnyPtr, AnyPtr) -> i32>,
+) -> AnyPtr {
     let __base = a1.reinterpret_cast::<u8>();
     let mut __lo: isize = 0;
     let mut __hi: isize = a2 as isize - 1;
