@@ -1,17 +1,8 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use std::cell::RefCell;
-use std::mem::MaybeUninit;
-use std::rc::Rc;
-
-use crate::conversion::{
-    BooleanTestable, BooleanTestableUnsafe, ConvertibleTo, ConvertibleToUnsafe,
-};
-use crate::initialization::ZeroInitialization;
-use crate::object::storage;
-use crate::rc::{AsPointer, Value};
-use crate::reference::{LvalueRef, LvalueRefUnsafe, RvalueRef, RvalueRefUnsafe};
+use crate::conversion::{BooleanTestable, BooleanTestableUnsafe};
+use crate::reference::{LvalueRef, LvalueRefUnsafe};
 use crate::reinterpret::ByteRepr;
 
 // [func.require]: `F::invoke(f, (args,...))` is INVOKE(f, args...).
@@ -58,20 +49,4 @@ pub trait BinaryPredicateUnsafe<A1, A2>:
 impl<F: InvocableUnsafe<(A1, A2), InvocableResult: BooleanTestableUnsafe>, A1, A2>
     BinaryPredicateUnsafe<A1, A2> for F
 {
-}
-
-// [expr.call]/7: a parameter is copy-initialized from its argument.
-pub(crate) fn copy_initialize<A: ConvertibleTo<P>, P: ByteRepr + ZeroInitialization>(arg: A) -> P {
-    let object: Value<P> = storage::<P>();
-    let arg: Value<A> = Rc::new(RefCell::new(arg));
-    A::convert(object.as_pointer(), RvalueRef::bind(arg.as_pointer()));
-    object.replace(P::zero_init())
-}
-
-pub(crate) unsafe fn copy_initialize_unsafe<A: ConvertibleToUnsafe<P>, P>(mut arg: A) -> P {
-    let mut object = MaybeUninit::<P>::uninit();
-    unsafe {
-        A::convert(object.as_mut_ptr(), RvalueRefUnsafe::bind(&raw mut arg));
-        object.assume_init()
-    }
 }
