@@ -31,17 +31,6 @@ pub struct V {
     #[offset(0)]
     pub x: i32,
 }
-operators!(
-    V,
-    is_equal = |__lhs, __rhs| {
-        ({
-            operator_eq_1(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
 pub fn get_4(w: LvalueRef<Const<W_int_>>) -> i32 {
     let w = w.as_pointer();
     return w.with(|__s| __s.x);

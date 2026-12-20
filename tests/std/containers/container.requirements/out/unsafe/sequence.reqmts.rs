@@ -20,51 +20,6 @@ impl p38_insert_range_by_conversion_function_Ratio {
         return (*this).num;
     }
 }
-operators!(
-    p38_insert_range_by_conversion_function_Ratio,
-    is_equal = |__lhs, __rhs| {
-        ((p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-            &raw const (*__lhs),
-        ))) == (p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-            &raw const (*__rhs),
-        ))))
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ((p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-            &raw const (*__lhs),
-        ))) != (p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-            &raw const (*__rhs),
-        ))))
-    },
-    is_less = |__lhs, __rhs| {
-        ((p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-            &raw const (*__lhs),
-        ))) < (p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-            &raw const (*__rhs),
-        ))))
-    },
-    is_greater = |__lhs, __rhs| {
-        ((p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-            &raw const (*__lhs),
-        ))) > (p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-            &raw const (*__rhs),
-        ))))
-    },
-    is_less_equal = |__lhs, __rhs| {
-        ((p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-            &raw const (*__lhs),
-        ))) <= (p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-            &raw const (*__rhs),
-        ))))
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        ((p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-            &raw const (*__lhs),
-        ))) >= (p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-            &raw const (*__rhs),
-        ))))
-    },
-);
 pub unsafe fn test_0() {
     let mut ratios: [p38_insert_range_by_conversion_function_Ratio; 2] = [
         p38_insert_range_by_conversion_function_Ratio { num: 1 },
@@ -94,16 +49,6 @@ pub unsafe fn test_0() {
                 .bind_parameter_object(),
                 (&mut (ratios.as_mut_ptr())).bind_parameter_object(),
                 (&mut (ratios.as_mut_ptr().offset((2) as isize))).bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 =
-                        (__arg0.as_ptr() as *mut p38_insert_range_by_conversion_function_Ratio);
-                    __return.write(
-                        (p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                            &raw const (*__arg0),
-                        )) as i64),
-                    );
-                },
             ));
         }
     };
@@ -158,16 +103,6 @@ pub unsafe fn test_1() {
                 .bind_parameter_object(),
                 (&mut (levels.as_mut_ptr())).bind_parameter_object(),
                 (&mut (levels.as_mut_ptr().offset((2) as isize))).bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 =
-                        (__arg0.as_ptr() as *mut p38_insert_range_best_conversion_function_Level);
-                    __return.write(
-                        (p38_insert_range_best_conversion_function_Level::to_i16(LvalueRef::bind(
-                            &raw const (*__arg0),
-                        )) as i32),
-                    );
-                },
             ));
         }
     };
@@ -313,7 +248,9 @@ pub unsafe fn test_3() {
                     )
                 ))
                 .bind_lvalue_const()
-            )) && ((*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()) == (4)))
+            )) && ((*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr()
+                as *mut i32))
+                == (4)))
         )
     };
     assert!(
@@ -603,5 +540,17 @@ unsafe fn main_0() -> i32 {
     test_5();
     test_6();
     return 0;
+}
+impl ConversionFunction<i64> for p38_insert_range_by_conversion_function_Ratio {
+    unsafe fn convert(__return: *mut i64, from: RvalueRef<Self>) {
+        let from = (from.as_ptr() as *mut Self);
+        __return.write((Self::to_i32(LvalueRef::bind(&(*from))) as i64));
+    }
+}
+impl ConversionFunction<i32> for p38_insert_range_best_conversion_function_Level {
+    unsafe fn convert(__return: *mut i32, from: RvalueRef<Self>) {
+        let from = (from.as_ptr() as *mut Self);
+        __return.write((Self::to_i16(LvalueRef::bind(&(*from))) as i32));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

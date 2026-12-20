@@ -28,14 +28,14 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             foo_0(LvalueRef::bind(
-                Indirection::indirection(
+                (Indirection::indirection(
                     (temporary!(
                         __tmp_0,
                         (__tmp_0.as_pointer())
                             .write(CxxVector::begin((v.as_pointer()).bind_lvalue()))
                     ))
                     .bind_lvalue_const(),
-                )
+                ))
                 .as_pointer(),
             ))
         })

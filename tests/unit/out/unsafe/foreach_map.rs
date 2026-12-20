@@ -44,7 +44,8 @@ unsafe fn main_0() -> i32 {
             (&mut __end1).bind_lvalue_const(),
         ) {
             let i: *const (i32, f64) =
-                &(*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+                &(*((Indirection::indirection((&mut __begin1).bind_lvalue_const())).as_ptr()
+                    as *mut (i32, f64)));
             sum += (*i).1;
         }
     }
@@ -59,10 +60,11 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            object!(i, ((i32, f64)), |i| match ((Indirection::indirection(
+            object!(i, ((i32, f64)), |i| match ((((Indirection::indirection(
                 (&mut __begin1).bind_lvalue_const()
-            )
-            .as_ptr() as *const (i32, f64)),)
+            ))
+            .as_ptr() as *mut (i32, f64))
+                as *const (i32, f64)),)
             {
                 (__tmp_0,) => {
                     {
@@ -94,10 +96,11 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            object!(i, ((i32, f64)), |i| match ((Indirection::indirection(
+            object!(i, ((i32, f64)), |i| match ((((Indirection::indirection(
                 (&mut __begin1).bind_lvalue_const()
-            )
-            .as_ptr() as *const (i32, f64)),)
+            ))
+            .as_ptr() as *mut (i32, f64))
+                as *const (i32, f64)),)
             {
                 (__tmp_1,) => {
                     {
@@ -130,7 +133,8 @@ unsafe fn main_0() -> i32 {
             (&mut __end1).bind_lvalue_const(),
         ) {
             let i: *const (i32, f64) =
-                &(*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+                &(*((Indirection::indirection((&mut __begin1).bind_lvalue_const())).as_ptr()
+                    as *mut (i32, f64)));
             assert!((((*i).1) != (-1_i32 as f64)));
         }
     }

@@ -68,57 +68,6 @@ impl p1_each_relation_is_an_operator_Score {
         return ({ this.with(|__s| __s.points) } >= { other.with(|__s| __s.points) });
     }
 }
-operators!(
-    p1_each_relation_is_an_operator_Score,
-    is_equal = |__lhs, __rhs| {
-        ({
-            p1_each_relation_is_an_operator_Score::operator_eq(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            p1_each_relation_is_an_operator_Score::operator_eq(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({
-            p1_each_relation_is_an_operator_Score::operator_lt(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    is_greater = |__lhs, __rhs| {
-        ({
-            p1_each_relation_is_an_operator_Score::operator_gt(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    is_less_equal = |__lhs, __rhs| {
-        ({
-            p1_each_relation_is_an_operator_Score::operator_le(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        ({
-            p1_each_relation_is_an_operator_Score::operator_ge(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
 pub fn test_3() {
     let low: Value<p1_each_relation_is_an_operator_Score> =
         Rc::new(RefCell::new(p1_each_relation_is_an_operator_Score {
@@ -210,73 +159,6 @@ impl p1_relations_from_three_way_Level {
         ));
     }
 }
-operators!(
-    p1_relations_from_three_way_Level,
-    is_equal = |__lhs, __rhs| {
-        ({
-            p1_relations_from_three_way_Level::operator_eq(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            p1_relations_from_three_way_Level::operator_eq(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        libcc2rs::is_lt(
-            ({
-                p1_relations_from_three_way_Level::operator_cmp(
-                    LvalueRef::bind((__lhs).clone()),
-                    LvalueRef::bind((__rhs).clone()),
-                )
-            }),
-        )
-    },
-    is_greater = |__lhs, __rhs| {
-        libcc2rs::is_gt(
-            ({
-                p1_relations_from_three_way_Level::operator_cmp(
-                    LvalueRef::bind((__lhs).clone()),
-                    LvalueRef::bind((__rhs).clone()),
-                )
-            }),
-        )
-    },
-    is_less_equal = |__lhs, __rhs| {
-        libcc2rs::is_lteq(
-            ({
-                p1_relations_from_three_way_Level::operator_cmp(
-                    LvalueRef::bind((__lhs).clone()),
-                    LvalueRef::bind((__rhs).clone()),
-                )
-            }),
-        )
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        libcc2rs::is_gteq(
-            ({
-                p1_relations_from_three_way_Level::operator_cmp(
-                    LvalueRef::bind((__lhs).clone()),
-                    LvalueRef::bind((__rhs).clone()),
-                )
-            }),
-        )
-    },
-    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        ({
-            p1_relations_from_three_way_Level::operator_cmp(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
 pub fn test_4() {
     let shallow: Value<p1_relations_from_three_way_Level> =
         Rc::new(RefCell::new(p1_relations_from_three_way_Level { depth: 1 }));
@@ -376,47 +258,6 @@ impl p1_operator_preferred_over_three_way_Level {
         return ({ this.with(|__s| __s.depth) } > { other.with(|__s| __s.depth) });
     }
 }
-operators!(
-    p1_operator_preferred_over_three_way_Level,
-    is_less = |__lhs, __rhs| {
-        libcc2rs::is_lt(
-            ({
-                p1_operator_preferred_over_three_way_Level::operator_cmp(
-                    LvalueRef::bind((__lhs).clone()),
-                    LvalueRef::bind((__rhs).clone()),
-                )
-            }),
-        )
-    },
-    is_greater = |__lhs, __rhs| {
-        ({
-            p1_operator_preferred_over_three_way_Level::operator_gt(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    is_less_equal = |__lhs, __rhs| {
-        libcc2rs::is_lteq(
-            ({
-                p1_operator_preferred_over_three_way_Level::operator_cmp(
-                    LvalueRef::bind((__lhs).clone()),
-                    LvalueRef::bind((__rhs).clone()),
-                )
-            }),
-        )
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        libcc2rs::is_gteq(
-            ({
-                p1_operator_preferred_over_three_way_Level::operator_cmp(
-                    LvalueRef::bind((__lhs).clone()),
-                    LvalueRef::bind((__rhs).clone()),
-                )
-            }),
-        )
-    },
-);
 pub fn test_6() {
     let shallow: Value<p1_operator_preferred_over_three_way_Level> =
         Rc::new(RefCell::new(p1_operator_preferred_over_three_way_Level {
@@ -483,25 +324,6 @@ impl p1_some_relations_Deadline {
         return ({ this.with(|__s| __s.day) } <= { other.with(|__s| __s.day) });
     }
 }
-operators!(
-    p1_some_relations_Deadline,
-    is_greater = |__lhs, __rhs| {
-        ({
-            p1_some_relations_Deadline::operator_gt(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    is_less_equal = |__lhs, __rhs| {
-        ({
-            p1_some_relations_Deadline::operator_le(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
 const _: () = assert!(!(false), "!std::totally_ordered<Deadline>");
 pub fn test_7() {
     let early: Value<p1_some_relations_Deadline> =
@@ -561,26 +383,6 @@ impl p1_one_direction_with_other_type_Temperature {
         return ({ this.with(|__s| __s.degrees) } >= { (other.read()) });
     }
 }
-operators!(
-    p1_one_direction_with_other_type_Temperature,
-    i32,
-    is_less = |__lhs, __rhs| {
-        ({
-            p1_one_direction_with_other_type_Temperature::operator_lt(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        ({
-            p1_one_direction_with_other_type_Temperature::operator_ge(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
 const _: () = assert!(!(false), "!std::totally_ordered_with<Temperature, int>");
 pub fn test_8() {
     let cold: Value<p1_one_direction_with_other_type_Temperature> =

@@ -14,15 +14,6 @@ use std::rc::Rc;
 pub struct S {
     pub v: i32,
 }
-operators!(
-    S,
-    comma = |__lhs, __rhs| -> S {
-        ({
-            let _a: *const S = __lhs;
-            operator_comma_0(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
-        })
-    },
-);
 pub unsafe fn operator_comma_0(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> S {
     let a = (a.as_ptr() as *const S);
     let b = (b.as_ptr() as *const S);

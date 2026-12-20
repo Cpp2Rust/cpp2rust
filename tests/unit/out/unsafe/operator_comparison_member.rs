@@ -50,32 +50,6 @@ impl S {
         return (((*this).v) < (o));
     }
 }
-operators!(
-    S,
-    is_equal = |__lhs, __rhs| {
-        S::operator_eq(LvalueRef::bind(&raw const (*__lhs)), LvalueRef::bind(__rhs))
-    },
-    is_not_equal = |__lhs, __rhs| {
-        S::operator_ne(LvalueRef::bind(&raw const (*__lhs)), LvalueRef::bind(__rhs))
-    },
-    is_less = |__lhs, __rhs| {
-        S::operator_lt_3(LvalueRef::bind(&raw const (*__lhs)), LvalueRef::bind(__rhs))
-    },
-    is_greater = |__lhs, __rhs| {
-        S::operator_gt(LvalueRef::bind(&raw const (*__lhs)), LvalueRef::bind(__rhs))
-    },
-    is_less_equal = |__lhs, __rhs| {
-        S::operator_le(LvalueRef::bind(&raw const (*__lhs)), LvalueRef::bind(__rhs))
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        S::operator_ge(LvalueRef::bind(&raw const (*__lhs)), LvalueRef::bind(__rhs))
-    },
-);
-operators!(
-    S,
-    i32,
-    is_less = |__lhs, __rhs| { S::operator_lt_7(LvalueRef::bind(&raw const (*__lhs)), (*__rhs),) },
-);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

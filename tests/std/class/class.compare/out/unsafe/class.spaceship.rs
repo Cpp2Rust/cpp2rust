@@ -58,59 +58,6 @@ impl p1_memberwise_in_declaration_order_Date {
             && ((((*this).month) == ((*_a0).month)) && (((*this).day) == ((*_a0).day)));
     }
 }
-operators!(
-    p1_memberwise_in_declaration_order_Date,
-    is_equal = |__lhs, __rhs| {
-        p1_memberwise_in_declaration_order_Date::operator_eq(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        )
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !(p1_memberwise_in_declaration_order_Date::operator_eq(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        ))
-    },
-    is_less = |__lhs, __rhs| {
-        libcc2rs::is_lt(
-            (p1_memberwise_in_declaration_order_Date::operator_cmp(
-                LvalueRef::bind(&raw const (*__lhs)),
-                LvalueRef::bind(__rhs),
-            )),
-        )
-    },
-    is_greater = |__lhs, __rhs| {
-        libcc2rs::is_gt(
-            (p1_memberwise_in_declaration_order_Date::operator_cmp(
-                LvalueRef::bind(&raw const (*__lhs)),
-                LvalueRef::bind(__rhs),
-            )),
-        )
-    },
-    is_less_equal = |__lhs, __rhs| {
-        libcc2rs::is_lteq(
-            (p1_memberwise_in_declaration_order_Date::operator_cmp(
-                LvalueRef::bind(&raw const (*__lhs)),
-                LvalueRef::bind(__rhs),
-            )),
-        )
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        libcc2rs::is_gteq(
-            (p1_memberwise_in_declaration_order_Date::operator_cmp(
-                LvalueRef::bind(&raw const (*__lhs)),
-                LvalueRef::bind(__rhs),
-            )),
-        )
-    },
-    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        p1_memberwise_in_declaration_order_Date::operator_cmp(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        )
-    },
-);
 pub unsafe fn test_0() {
     let mut earlier: p1_memberwise_in_declaration_order_Date =
         p1_memberwise_in_declaration_order_Date {
@@ -254,59 +201,6 @@ impl p2_common_comparison_category_Reading {
         return (((*this).sensor) == ((*_a0).sensor)) && (((*this).value) == ((*_a0).value));
     }
 }
-operators!(
-    p2_common_comparison_category_Reading,
-    is_equal = |__lhs, __rhs| {
-        p2_common_comparison_category_Reading::operator_eq(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        )
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !(p2_common_comparison_category_Reading::operator_eq(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        ))
-    },
-    is_less = |__lhs, __rhs| {
-        libcc2rs::is_lt(
-            (p2_common_comparison_category_Reading::operator_cmp(
-                LvalueRef::bind(&raw const (*__lhs)),
-                LvalueRef::bind(__rhs),
-            )),
-        )
-    },
-    is_greater = |__lhs, __rhs| {
-        libcc2rs::is_gt(
-            (p2_common_comparison_category_Reading::operator_cmp(
-                LvalueRef::bind(&raw const (*__lhs)),
-                LvalueRef::bind(__rhs),
-            )),
-        )
-    },
-    is_less_equal = |__lhs, __rhs| {
-        libcc2rs::is_lteq(
-            (p2_common_comparison_category_Reading::operator_cmp(
-                LvalueRef::bind(&raw const (*__lhs)),
-                LvalueRef::bind(__rhs),
-            )),
-        )
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        libcc2rs::is_gteq(
-            (p2_common_comparison_category_Reading::operator_cmp(
-                LvalueRef::bind(&raw const (*__lhs)),
-                LvalueRef::bind(__rhs),
-            )),
-        )
-    },
-    three_way = |__lhs, __rhs| -> libcc2rs::PartialOrdering {
-        p2_common_comparison_category_Reading::operator_cmp(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        )
-    },
-);
 pub unsafe fn test_1() {
     let mut low: p2_common_comparison_category_Reading = p2_common_comparison_category_Reading {
         sensor: 1,
@@ -380,41 +274,6 @@ impl weak_ordering_from_user_operator_Fraction {
         );
     }
 }
-operators!(
-    weak_ordering_from_user_operator_Fraction,
-    is_less = |__lhs, __rhs| {
-        libcc2rs::is_lt(
-            (weak_ordering_from_user_operator_Fraction::operator_cmp(
-                LvalueRef::bind(&raw const (*__lhs)),
-                LvalueRef::bind(__rhs),
-            )),
-        )
-    },
-    is_greater = |__lhs, __rhs| {
-        libcc2rs::is_gt(
-            (weak_ordering_from_user_operator_Fraction::operator_cmp(
-                LvalueRef::bind(&raw const (*__lhs)),
-                LvalueRef::bind(__rhs),
-            )),
-        )
-    },
-    is_less_equal = |__lhs, __rhs| {
-        libcc2rs::is_lteq(
-            (weak_ordering_from_user_operator_Fraction::operator_cmp(
-                LvalueRef::bind(&raw const (*__lhs)),
-                LvalueRef::bind(__rhs),
-            )),
-        )
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        libcc2rs::is_gteq(
-            (weak_ordering_from_user_operator_Fraction::operator_cmp(
-                LvalueRef::bind(&raw const (*__lhs)),
-                LvalueRef::bind(__rhs),
-            )),
-        )
-    },
-);
 pub unsafe fn test_2() {
     let mut half: weak_ordering_from_user_operator_Fraction =
         weak_ordering_from_user_operator_Fraction {
@@ -533,41 +392,6 @@ impl partial_ordering_from_user_operator_Interval {
         return (libcc2rs::PARTIAL_ORDERING_UNORDERED);
     }
 }
-operators!(
-    partial_ordering_from_user_operator_Interval,
-    is_less = |__lhs, __rhs| {
-        libcc2rs::is_lt(
-            (partial_ordering_from_user_operator_Interval::operator_cmp(
-                LvalueRef::bind(&raw const (*__lhs)),
-                LvalueRef::bind(__rhs),
-            )),
-        )
-    },
-    is_greater = |__lhs, __rhs| {
-        libcc2rs::is_gt(
-            (partial_ordering_from_user_operator_Interval::operator_cmp(
-                LvalueRef::bind(&raw const (*__lhs)),
-                LvalueRef::bind(__rhs),
-            )),
-        )
-    },
-    is_less_equal = |__lhs, __rhs| {
-        libcc2rs::is_lteq(
-            (partial_ordering_from_user_operator_Interval::operator_cmp(
-                LvalueRef::bind(&raw const (*__lhs)),
-                LvalueRef::bind(__rhs),
-            )),
-        )
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        libcc2rs::is_gteq(
-            (partial_ordering_from_user_operator_Interval::operator_cmp(
-                LvalueRef::bind(&raw const (*__lhs)),
-                LvalueRef::bind(__rhs),
-            )),
-        )
-    },
-);
 pub unsafe fn test_3() {
     let mut early: partial_ordering_from_user_operator_Interval =
         partial_ordering_from_user_operator_Interval { low: 1, high: 3 };
@@ -661,5 +485,17 @@ unsafe fn main_0() -> i32 {
     test_2();
     test_3();
     return 0;
+}
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for weak_ordering_from_user_operator_Fraction
+{
+    type Result = bool;
+    unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(libcc2rs::is_lt(
+            (Self::operator_cmp(LvalueRef::bind(&raw const (*a)), LvalueRef::bind(b))),
+        ));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

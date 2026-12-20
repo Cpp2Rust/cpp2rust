@@ -17,6 +17,7 @@
 
 #include <algorithm>
 #include <format>
+#include <map>
 #include <ranges>
 #include <utility>
 
@@ -248,12 +249,12 @@ bool Converter::VisitRecordType(clang::RecordType *type) {
     return false;
   }
 
-  StrCat(GetRecordName(decl));
+  StrCat(GetRecordSpelling(decl));
   return false;
 }
 
 bool Converter::VisitEnumType(clang::EnumType *type) {
-  StrCat(GetRecordName(type->getDecl()));
+  StrCat(GetRecordSpelling(type->getDecl()));
   return false;
 }
 
@@ -541,7 +542,203 @@ bool Converter::VisitTranslationUnitDecl(clang::TranslationUnitDecl *decl) {
       }
     }
   }
+  EmitRequirementImpls();
   return false;
+}
+
+void Converter::EmitRequirementImpls() {
+  if (!requirements_) {
+    return;
+  }
+  for (const auto *method : *requirements_) {
+    if (!RuleRegistry::GetEnclosingRequirement(method) ||
+        RuleRegistry::IsOptionalClause(method)) {
+      continue;
+    }
+    auto *self =
+        RuleRegistry::GetRequirementTypes(method).front()->getAsTagDecl();
+    if (!self || !IsUserDefinedDecl(self)) {
+      continue;
+    }
+    StrCat(GetRequirementImplHeader(method));
+    ScopedValue push_fn(curr_function_,
+                        const_cast<clang::FunctionDecl *>(method));
+    PushBrace impl_brace(*this);
+    EmitRequirementAliases(method);
+    EmitRequirementMethod(method);
+  }
+}
+
+std::string Converter::GetStoragePointerAsString(std::string object) {
+  return std::format("*mut {}", object);
+}
+
+std::string Converter::GetRequirementArgAsString(clang::QualType type) {
+  return IsReferenceToObject(type) ? GetReferenceMarkerAsString(type)
+                                   : GetUnboxedTypeAsString(type);
+}
+
+std::vector<std::string>
+Converter::GetRequirementTraitArgs(const clang::FunctionDecl *method) {
+  auto types = RuleRegistry::GetRequirementTypes(method);
+  auto *params = method->getPrimaryTemplate()->getTemplateParameters();
+  size_t pack = types.size();
+  for (unsigned i = 0; i < params->size(); ++i) {
+    if (params->getParam(i)->isParameterPack()) {
+      pack = i;
+    }
+  }
+  std::vector<std::string> args;
+  for (size_t i = 1; i < pack; ++i) {
+    args.push_back(GetRequirementArgAsString(types[i]));
+  }
+  if (pack < types.size() || pack < params->size()) {
+    std::string tuple = "(";
+    for (size_t i = pack; i < types.size(); ++i) {
+      tuple += GetRequirementArgAsString(types[i]) + ",";
+    }
+    args.push_back(tuple + ")");
+  }
+  return args;
+}
+
+std::string
+Converter::GetRequirementTraitPath(const clang::FunctionDecl *method,
+                                   std::vector<std::string> args) {
+  auto trait = RuleRegistry::GetEnclosingRequirement(method)->getName().str();
+  if (!args.empty()) {
+    trait += "<" + llvm::join(args, ", ") + ">";
+  }
+  return trait;
+}
+
+std::string
+Converter::GetRequirementImplHeader(const clang::FunctionDecl *method) {
+  auto self =
+      GetUnboxedTypeAsString(RuleRegistry::GetRequirementTypes(method).front());
+  ScopedValue push_fn(curr_function_,
+                      const_cast<clang::FunctionDecl *>(method));
+  return std::format(
+      "impl {} for {}",
+      GetRequirementTraitPath(method, GetRequirementTraitArgs(method)), self);
+}
+
+void Converter::EmitRequirementAliases(const clang::FunctionDecl *method) {
+  auto types = RuleRegistry::GetRequirementTypes(method);
+  for (auto *decl : RuleRegistry::GetEnclosingRequirement(method)->decls()) {
+    auto *alias = llvm::dyn_cast<clang::TypeAliasTemplateDecl>(decl);
+    if (!alias) {
+      continue;
+    }
+    auto loc = alias->getLocation();
+    clang::TemplateArgumentListInfo args(loc, loc);
+    auto count =
+        std::min<size_t>(alias->getTemplateParameters()->size(), types.size());
+    for (auto type : llvm::ArrayRef(types).take_front(count)) {
+      args.addArgument(
+          clang::TemplateArgumentLoc(clang::TemplateArgument(type),
+                                     ctx_.getTrivialTypeSourceInfo(type, loc)));
+    }
+    auto type = GetSema().CheckTemplateIdType(
+        clang::ElaboratedTypeKeyword::None, clang::TemplateName(alias), loc,
+        args, /*Scope=*/nullptr, /*ForNestedNameSpecifier=*/false);
+    if (type.isNull()) {
+      llvm::report_fatal_error(llvm::Twine("the requirement alias ") +
+                               alias->getName() + " is not met");
+    }
+    StrCat(std::format("type {} = {};", alias->getName().str(),
+                       GetRequirementArgAsString(type.getCanonicalType())));
+  }
+}
+
+void Converter::EmitRequirementMethod(const clang::FunctionDecl *method) {
+  auto *body = clang::cast<clang::CompoundStmt>(method->getBody());
+  assert(body->size() == 1 && "a requirement is one statement");
+  auto *stmt = body->body_front();
+  clang::VarDecl *object = nullptr;
+  if (auto *decl = clang::dyn_cast<clang::DeclStmt>(stmt)) {
+    assert(decl->isSingleDecl() && "a requirement declares one object");
+    object = clang::cast<clang::VarDecl>(decl->getSingleDecl());
+  }
+  auto *expr = object ? object->getInit()
+               : llvm::isa<clang::ReturnStmt>(stmt)
+                   ? clang::cast<clang::ReturnStmt>(stmt)->getRetValue()
+                   : clang::cast<clang::Expr>(stmt);
+  auto *pattern = method->getTemplateInstantiationPattern();
+  auto result = object ? object->getType() : method->getReturnType();
+  bool storage = RequirementBuildsInStorage(method);
+  bool has_pack =
+      pattern->getNumParams() > 0 &&
+      pattern->getParamDecl(pattern->getNumParams() - 1)->isParameterPack();
+  unsigned fixed =
+      has_pack ? pattern->getNumParams() - 1 : method->getNumParams();
+  auto params = method->parameters();
+  auto spell_param = [&](const clang::ParmVarDecl *param) {
+    auto type = param->getType();
+    return IsReferenceToObject(type) ? GetReferenceMarkerAsString(type)
+                                     : ToString(type);
+  };
+  StrCat(keyword_unsafe_, keyword::kFn, method->getName().str());
+  {
+    PushParen paren(*this);
+    if (storage && result->isReferenceType()) {
+      StrCat(std::format(
+          "__return: {},",
+          GetStoragePointerAsString(GetRequirementArgAsString(result))));
+    } else if (storage) {
+      StrCat(GetReturnSlotParam(result));
+    }
+    for (auto *param : params.take_front(fixed)) {
+      StrCat(std::format("{}: {},", GetNamedDeclAsString(param),
+                         spell_param(param)));
+    }
+    if (has_pack) {
+      std::string tuple = "__args: (";
+      for (auto *param : params.drop_front(fixed)) {
+        tuple += spell_param(param) + ",";
+      }
+      StrCat(tuple + ")");
+    }
+  }
+  if (!storage && !result->isVoidType()) {
+    StrCat(token::kArrow, GetRequirementArgAsString(result));
+  }
+  PushBrace brace(*this);
+  if (has_pack) {
+    std::string names;
+    for (auto *param : params.drop_front(fixed)) {
+      names += GetNamedDeclAsString(param) + ",";
+    }
+    StrCat(std::format("let ({}) = __args;", names));
+  }
+  for (auto *param : params) {
+    if (IsReferenceToObject(param->getType())) {
+      auto name = GetNamedDeclAsString(param);
+      StrCat(std::format("let {} = {};", name,
+                         GetReferredObjectPointer(name, param->getType())));
+    }
+  }
+  ScopedValue push_fn(curr_function_,
+                      const_cast<clang::FunctionDecl *>(method));
+  PushExprKind push(*this, ExprKind::Void);
+  ConvertFullExpression([&] {
+    if (storage) {
+      InitializeReturnSlot(result, expr);
+      return;
+    }
+    HoistMaterializedTempBindings hoist_temps(*this);
+    if (result->isVoidType()) {
+      Convert(expr);
+      return;
+    }
+    if (result->isReferenceType()) {
+      StrCat(GetReferenceMarker(result->isRValueReferenceType()), "::bind");
+      PushParen bind(*this);
+      ConvertVarInit(result, expr);
+      return;
+    }
+    ConvertVarInit(result, expr);
+  });
 }
 
 static void DumpVerbose(const clang::Decl *decl) {
@@ -1095,7 +1292,6 @@ void Converter::EmitRustStructOrUnion(clang::RecordDecl *decl) {
   if (auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl)) {
     ConvertCXXRecordMethods(cxx);
     ConvertVirtualMethods(cxx);
-    EmitOperatorTraits(cxx);
     DeclareRecordTraits(cxx);
     AddAssignmentTraits(cxx);
     EmitIteratorTraits(cxx);
@@ -2627,10 +2823,6 @@ void Converter::EmitHoistedArgs(CallInfo &info) {
       StrCat(";");
       break;
     case Kind::Materialized: {
-      if (auto *operand = GetOperatorParameterObject(ca.expr)) {
-        ca.ref_temp_name = GetNamedDeclAsString(operand);
-        break;
-      }
       auto temporary = CreateTemporary(ca.expr, ca.param_type);
       StrCat(temporary.binding);
       ca.param_name = std::move(temporary.name);
@@ -2780,7 +2972,7 @@ std::string Converter::GetUFCSName(const clang::CXXMethodDecl *method) const {
     return std::format("<{} as {}>", GetRecordName(method->getParent()),
                        trait->name);
   }
-  return GetRecordName(method->getParent());
+  return GetRecordSpelling(method->getParent());
 }
 
 const RecordTraitSpelling &
@@ -5826,6 +6018,18 @@ std::string Converter::GetRecordName(const clang::NamedDecl *decl) const {
       Printer::ToString(ctx_, GetTypeForDecl(ctx_, decl)));
 }
 
+std::string Converter::GetRecordSpelling(const clang::NamedDecl *decl) const {
+  if (curr_function_ && RuleRegistry::GetEnclosingRequirement(curr_function_)) {
+    auto *self = RuleRegistry::GetRequirementTypes(curr_function_)
+                     .front()
+                     ->getAsTagDecl();
+    if (self && self->getCanonicalDecl() == decl->getCanonicalDecl()) {
+      return "Self";
+    }
+  }
+  return GetRecordName(decl);
+}
+
 std::vector<const char *>
 Converter::GetStructAttributes(const clang::RecordDecl *decl) {
   if (decl->isUnion()) {
@@ -5893,8 +6097,12 @@ void Converter::ConvertVarInit(clang::QualType qual_type, clang::Expr *expr) {
     }
     auto *inner = expr->IgnoreParenImpCasts();
     auto *assign = clang::dyn_cast<clang::BinaryOperator>(inner);
-    if (inner->isLValue() && (clang::isa<clang::ConditionalOperator>(inner) ||
-                              (assign && assign->isAssignmentOp()))) {
+    auto *opcall = clang::dyn_cast<clang::CXXOperatorCallExpr>(inner);
+    if (inner->isLValue() &&
+        (clang::isa<clang::ConditionalOperator>(inner) ||
+         (assign && assign->isAssignmentOp()) ||
+         (opcall && opcall->getOperator() == clang::OO_Equal &&
+          !IsUserOperatorCall(opcall)))) {
       PushExprKind push(*this, ExprKind::AddrOf);
       Convert(inner);
       return;
@@ -6030,7 +6238,7 @@ void Converter::ConvertAssignment(clang::Expr *lhs, clang::Expr *rhs,
   StrCat(lhs_as_string, assign_operator, rhs_as_string);
   if (!isVoid()) {
     StrCat(token::kSemiColon,
-           isAddrOf() ? ConvertRValue(lhs) : ConvertFreshRValue(lhs));
+           isAddrOf() ? ToString(lhs) : ConvertFreshRValue(lhs));
   }
 }
 
@@ -6207,218 +6415,6 @@ bool Converter::ConvertOutOfLineVirtualMethod(clang::CXXMethodDecl *decl) {
   return emitted;
 }
 
-void Converter::EmitOperatorTraits(const clang::CXXRecordDecl *decl) {
-  ScopedValue no_function(curr_function_, nullptr);
-  const auto &operators = GetRecordOperators(GetSema(), decl);
-  std::vector<const OperatorTrait *> traits;
-  for (const auto *trait : kRelationalComparisonTraits) {
-    if (operators.self.Has(*trait)) {
-      traits.push_back(trait);
-    }
-  }
-  if (ModelsThreeWayComparable(ctx_, operators.self)) {
-    traits.push_back(&kThreeWayComparable);
-  }
-  for (std::span<const OperatorTrait> trait_list :
-       {std::span<const OperatorTrait>(kUnaryOperatorTraits),
-        std::span<const OperatorTrait>(kBinaryOperatorTraits)}) {
-    for (const auto &trait : trait_list) {
-      if (operators.self.Has(trait)) {
-        traits.push_back(&trait);
-      }
-    }
-  }
-  EmitOperators(traits, operators.self);
-  EmitDeclaredOperators(operators.self);
-  clang::QualType self = ctx_.getCanonicalTagType(decl);
-  for (const auto &[other, forward, reverse] : operators.others) {
-    auto *other_record = other->getAsCXXRecordDecl();
-    bool other_emits_reverse =
-        other_record && IsUserDefinedDecl(other_record) &&
-        llvm::is_contained(GetOperatorOperandTypes(other_record), self);
-    std::vector<const OperatorTrait *> forward_traits;
-    std::vector<const OperatorTrait *> reverse_traits;
-    auto add = [&](const OperatorTrait *trait) {
-      if (forward.Has(*trait)) {
-        forward_traits.push_back(trait);
-      }
-      if (!other_emits_reverse && reverse.Has(*trait)) {
-        reverse_traits.push_back(trait);
-      }
-    };
-    for (const auto *trait : kRelationalComparisonTraits) {
-      add(trait);
-    }
-    for (const auto &trait : kBinaryOperatorTraits) {
-      add(&trait);
-    }
-    EmitOperators(forward_traits, forward);
-    EmitOperators(reverse_traits, reverse);
-    EmitDeclaredOperators(forward);
-    if (!other_emits_reverse) {
-      EmitDeclaredOperators(reverse);
-    }
-  }
-}
-
-void Converter::EmitOperatorsHead(const Operators &operators) {
-  StrCat("operators!(", GetUnboxedTypeAsString(operators.lhs_type),
-         token::kComma);
-  if (operators.rhs_type != operators.lhs_type) {
-    StrCat(GetUnboxedTypeAsString(operators.rhs_type), token::kComma);
-  }
-}
-
-void Converter::EmitOperators(std::span<const OperatorTrait *const> traits,
-                              const Operators &operators) {
-  if (traits.empty()) {
-    return;
-  }
-  EmitOperatorsHead(operators);
-  for (const auto *trait : traits) {
-    auto test = operators.tests.find(trait);
-    DeclaredOperator op{
-        trait, trait->is_mutable ? operators.mutable_lhs : operators.lhs,
-        operators.rhs, operators.exprs.at(trait),
-        test == operators.tests.end() ? nullptr : test->second};
-    if (trait->is_comparison) {
-      EmitComparison(op, false);
-    } else {
-      EmitOperator(op, false);
-    }
-  }
-  StrCat(token::kCloseParen, token::kSemiColon);
-}
-
-void Converter::EmitDeclaredOperators(const Operators &operators) {
-  for (const auto &op : operators.declared) {
-    ScopedValue parameter_objects(operator_parameter_objects_, {});
-    if (op.lhs_parameter_object) {
-      operator_parameter_objects_.insert(op.lhs);
-    }
-    if (op.rhs_parameter_object) {
-      operator_parameter_objects_.insert(op.rhs);
-    }
-    EmitOperatorsHead(operators);
-    if (op.trait->is_comparison) {
-      EmitComparison(op, true);
-    } else {
-      EmitOperator(op, true);
-    }
-    StrCat(token::kCloseParen, token::kSemiColon);
-  }
-}
-
-const clang::VarDecl *
-Converter::GetOperatorParameterObject(const clang::Expr *arg) const {
-  auto *construct =
-      clang::dyn_cast<clang::CXXConstructExpr>(arg->IgnoreImplicit());
-  if (!construct || !construct->getConstructor()->isCopyOrMoveConstructor()) {
-    return nullptr;
-  }
-  auto *ref = clang::dyn_cast<clang::DeclRefExpr>(
-      construct->getArg(0)->IgnoreImplicit());
-  auto *var = ref ? clang::dyn_cast<clang::VarDecl>(ref->getDecl()) : nullptr;
-  return var && operator_parameter_objects_.contains(var) ? var : nullptr;
-}
-
-std::string Converter::GetOperandAsString(const clang::VarDecl *operand,
-                                          bool typed, bool parameter_object) {
-  auto name = GetNamedDeclAsString(operand);
-  if (!typed) {
-    return name;
-  }
-  return std::format(
-      "{}: {}", name,
-      parameter_object
-          ? GetParameterObjectType(operand->getType().getNonReferenceType())
-          : GetReferenceMarkerAsString(operand->getType()));
-}
-
-void Converter::EmitComparison(const DeclaredOperator &op, bool typed) {
-  const auto &trait = *op.trait;
-  auto *expr = op.expr;
-  auto type = ctx_.getReferenceQualifiedType(expr);
-  auto lhs = GetOperandAsString(op.lhs, typed, op.lhs_parameter_object);
-  auto rhs = GetOperandAsString(op.rhs, typed, op.rhs_parameter_object);
-  if (!trait.has_test) {
-    assert(!type->isReferenceType() && !UsesReturnSlot(type));
-    StrCat(trait.name, "=", std::format("|{}, {}|", lhs, rhs), token::kArrow,
-           GetUnboxedTypeAsString(type.getUnqualifiedType()));
-    EmitOperatorBody([&] {
-      HoistMaterializedTempBindings hoist_temps(*this);
-      ConvertVarInit(type, expr);
-    });
-    StrCat(token::kComma);
-    return;
-  }
-  if (!type->isBooleanType()) {
-    StrCat(trait.name, "=", std::format("|__return, {}, {}|", lhs, rhs),
-           token::kArrow, GetOperatorResultAsString(type));
-    EmitOperatorBody([&] { InitializeReturnSlot(type, expr); });
-    StrCat(token::kComma);
-  }
-  StrCat(std::format("is_{}", trait.name), "=",
-         std::format("|{}, {}|", lhs, rhs));
-  EmitOperatorBody([&] {
-    HoistMaterializedTempBindings hoist_temps(*this);
-    ConvertVarInit(ctx_.BoolTy, op.test);
-  });
-  StrCat(token::kComma);
-}
-
-void Converter::EmitOperator(const DeclaredOperator &op, bool typed) {
-  const auto &trait = *op.trait;
-  auto *expr = op.expr;
-  auto type = ctx_.getReferenceQualifiedType(expr);
-  std::string params =
-      GetOperandAsString(op.lhs, typed, op.lhs_parameter_object);
-  if (trait.form == OperatorForm::kBinary ||
-      trait.form == OperatorForm::kSubscript) {
-    params += std::format(
-        ", {}", GetOperandAsString(op.rhs, typed, op.rhs_parameter_object));
-  }
-  if (trait.is_slot) {
-    params = std::format("__return, {}", params);
-  }
-  StrCat(trait.name, "=", std::format("|{}|", params), token::kArrow,
-         GetOperatorResultAsString(type));
-  EmitOperatorBody([&] {
-    if (trait.is_slot) {
-      InitializeReturnSlot(type, expr);
-      return;
-    }
-    HoistMaterializedTempBindings hoist_temps(*this);
-    if (type->isVoidType()) {
-      Convert(expr);
-      return;
-    }
-    PushParen paren(*this, type->isReferenceType());
-    if (type->isReferenceType()) {
-      StrCat(GetReferenceMarker(type->isRValueReferenceType()), "::bind");
-    }
-    PushParen bind(*this, type->isReferenceType());
-    ConvertVarInit(type, expr);
-  });
-  StrCat(token::kComma);
-}
-
-std::string Converter::GetOperatorResultAsString(clang::QualType type) {
-  if (type->isReferenceType()) {
-    return GetReferenceMarkerAsString(type);
-  }
-  if (type->isVoidType()) {
-    return "()";
-  }
-  return GetUnboxedTypeAsString(type.getUnqualifiedType());
-}
-
-void Converter::EmitOperatorBody(llvm::function_ref<void()> body) {
-  PushBrace brace(*this);
-  PushExprKind push(*this, ExprKind::Void);
-  ConvertFullExpression(body);
-}
-
 void Converter::AddSpecialMemberDerives(const clang::RecordDecl *decl,
                                         std::vector<const char *> &attrs) {
   auto implements = [&](const RecordTrait *trait) {
@@ -6551,9 +6547,7 @@ Converter::GetTrueTypeTraits(const clang::RecordDecl *decl) {
                         {type, ctx_.getRValueReferenceType(type)})) {
     attributes.push_back("is_nothrow_move_constructible");
   }
-  if (auto *record = clang::dyn_cast<clang::CXXRecordDecl>(decl);
-      record && ModelsThreeWayComparable(
-                    ctx_, GetRecordOperators(GetSema(), record).self)) {
+  if (SatisfiesStdConcept(GetSema(), "three_way_comparable", {type})) {
     attributes.push_back("is_three_way_comparable");
   }
   return attributes;
@@ -7327,8 +7321,14 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
                                    ? *operand
                                    : tgt_ir->body,
                                bindings, expr, all_args, ctx);
-    if (tgt_ir->multi_statement && (!let_block || place)) {
+    if (tgt_ir->multi_statement &&
+        (!let_block || place || tgt_ir->returnsMarker(expr))) {
       result = '{' + result + '}';
+    }
+    if (tgt_ir->returnsMarker(expr)) {
+      result = GetReferredObjectPointer(
+          std::format("({})", result),
+          ctx_.getLValueReferenceType(expr->getType()));
     }
   }
 
@@ -7347,7 +7347,7 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
   // A pointer that the rule returns doesn't need the borrows of its arguments,
   // e.g., of the map that std::map::operator[] inserts into, which end with
   // the block, unless it may point to a temporary, which would end too.
-  if (borrows_ && tgt_ir->return_type.is_pointer() &&
+  if (borrows_ && tgt_ir->returnsPointer(expr) &&
       llvm::none_of(all_args,
                     [&](clang::Expr *arg) { return CreatesTemporary(arg); })) {
     result = std::format("({{ {} }})", result);
@@ -7389,7 +7389,7 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
   }
   if (auto referred = RuleRegistry::GetReferenceReturnedByReference(expr);
       !referred.isNull() && IsReferenceToObject(referred) &&
-      tgt_ir->return_type.is_pointer()) {
+      tgt_ir->returnsPointer(expr)) {
     result = CollapseReference(result, referred, place);
   }
   return result;
@@ -7670,163 +7670,14 @@ std::string Converter::ConvertGenericCall(
   for (const auto &arg : call.args) {
     call_args.push_back(ConvertIRFragment(arg, bindings, expr, args, ctx));
   }
-  auto generic_type = [&](unsigned n) {
-    if (n <= bindings.size() &&
-        bindings[n - 1].getKind() == clang::TemplateArgument::Type) {
-      return bindings[n - 1].getAsType();
-    }
+  clang::QualType type;
+  if (call.generic <= bindings.size() &&
+      bindings[call.generic - 1].getKind() == clang::TemplateArgument::Type) {
+    type = bindings[call.generic - 1].getAsType();
+  } else {
     assert(expr && "unbound generic outside an expression rule");
-    return RuleRegistry::GetGenericType(ctx_, expr, n);
-  };
-  auto type = generic_type(call.generic);
-
-  // T::construct(this, (args,...)) and T::assign_from(this, rhs) do the
-  // initialization and the assignment that C++ does for the arguments that
-  // the ConstructibleFrom<(args,...)> or AssignableFrom<rhs> bound of T
-  // says, an lvalue or an xvalue of a generic each, as Sema resolves them.
-  // The arguments are references, which the code refers to through pointers.
-  bool is_construct = call.method == "construct";
-  if (is_construct || call.method == "assign_from") {
-    llvm::StringRef trait =
-        is_construct ? "ConstructibleFrom" : "AssignableFrom";
-    const TranslationRule::Bound *bound = nullptr;
-    assert(expr && "construct and assign_from outside an expression rule");
-    for (const auto &candidate :
-         RuleRegistry::GetExprRule(ctx_, expr)->generics[call.generic - 1]) {
-      if (candidate.trait_name == trait) {
-        bound = &candidate;
-      }
-    }
-    if (!bound || bound->types.size() != 1 || call_args.size() != 2) {
-      llvm::report_fatal_error(llvm::Twine("T::") + call.method + " needs a " +
-                               trait + " bound on T");
-    }
-    std::string spec = bound->types[0];
-    std::erase_if(spec, llvm::isSpace);
-    llvm::StringRef list = spec;
-    if (is_construct && (!list.consume_front("(") || !list.consume_back(")"))) {
-      llvm::report_fatal_error(
-          llvm::Twine("ConstructibleFrom takes a tuple: ") + bound->types[0]);
-    }
-    llvm::SmallVector<llvm::StringRef> items;
-    list.split(items, ',', /*MaxSplit=*/-1, /*KeepEmpty=*/false);
-
-    auto &sema = GetSema();
-    auto loc = expr->getExprLoc();
-    auto *context =
-        clang::BlockDecl::Create(ctx_, ctx_.getTranslationUnitDecl(), loc);
-    auto variable = [&](llvm::StringRef name, clang::QualType reference) {
-      return clang::VarDecl::Create(
-          ctx_, context, loc, loc, &ctx_.Idents.get(name), reference,
-          ctx_.getTrivialTypeSourceInfo(reference, loc), clang::SC_None);
-    };
-    auto refer = [&](clang::VarDecl *var) -> clang::Expr * {
-      return clang::DeclRefExpr::Create(ctx_, {}, {}, var, false, loc,
-                                        var->getType().getNonReferenceType(),
-                                        clang::VK_LValue);
-    };
-    std::vector<clang::VarDecl *> vars;
-    std::vector<clang::Expr *> operands;
-    for (auto item : items) {
-      // IndirectionResult<Tn> is the type of *it for an lvalue it of type Tn.
-      bool is_indirection = item.consume_front("IndirectionResult<");
-      bool is_lvalue = is_indirection || item.consume_front("LvalueRef<");
-      if (!is_lvalue && !item.consume_front("RvalueRef<")) {
-        llvm::report_fatal_error(llvm::Twine("not a reference marker: ") +
-                                 item);
-      }
-      bool is_const = !is_indirection && item.consume_front("Const<");
-      unsigned n = 0;
-      if (!item.consume_front("T") || item.consumeInteger(10, n) ||
-          item != (is_const ? ">>" : ">")) {
-        llvm::report_fatal_error(llvm::Twine("not a reference to a generic: ") +
-                                 item);
-      }
-      auto object = generic_type(n);
-      if (is_const) {
-        object.addConst();
-      }
-      if (is_indirection) {
-        auto *it = variable("__it", ctx_.getLValueReferenceType(object));
-        auto *deref = BuildInTranslationUnit(sema, [&](clang::Scope *scope) {
-          return sema.BuildUnaryOp(scope, loc, clang::UO_Deref, refer(it));
-        });
-        if (!deref || deref->isPRValue()) {
-          llvm::report_fatal_error(llvm::Twine("*it is not a reference for ") +
-                                   object.getAsString());
-        }
-        is_lvalue = deref->isLValue();
-        object = deref->getType();
-      }
-      auto reference = sema.BuildReferenceType(object, is_lvalue, loc, {});
-      auto *var = variable(std::format("__arg{}", vars.size()), reference);
-      vars.push_back(var);
-      operands.push_back(refer(var));
-      // As std::declval<T &&>(), an xvalue.
-      if (reference->isRValueReferenceType()) {
-        operands.back() = sema.BuildCXXNamedCast(
-                                  loc, clang::tok::kw_static_cast,
-                                  ctx_.getTrivialTypeSourceInfo(reference, loc),
-                                  operands.back(), loc, loc)
-                              .get();
-      }
-    }
-
-    clang::VarDecl *lhs = nullptr;
-    clang::Expr *resolved = nullptr;
-    if (is_construct) {
-      resolved = BuildInTranslationUnit(sema, [&](clang::Scope *) {
-        auto *init = BuildInitExpr(sema, type, operands, loc);
-        return init ? clang::ExprResult(init) : clang::ExprError();
-      });
-    } else if (operands.size() == 1) {
-      lhs = variable("__lhs", sema.BuildReferenceType(type, true, loc, {}));
-      resolved = BuildInTranslationUnit(sema, [&](clang::Scope *scope) {
-        auto assign = sema.BuildBinOp(scope, loc, clang::BO_Assign, refer(lhs),
-                                      operands[0]);
-        if (assign.isUsable()) {
-          assign = sema.ActOnFinishFullExpr(assign.get(),
-                                            /*DiscardedValue=*/true);
-        }
-        return assign;
-      });
-    }
-    if (!resolved) {
-      llvm::report_fatal_error(llvm::Twine(type.getAsString()) + " is not " +
-                               trait + "<" + bound->types[0] + ">");
-    }
-
-    std::vector<std::string> names;
-    for (auto *var : vars) {
-      names.push_back(GetNamedDeclAsString(var));
-    }
-    Buffer buf(*this);
-    {
-      PushBrace brace(*this);
-      if (is_construct) {
-        StrCat(std::format(
-            "let (__return, ({}{})) = ({}, {});", llvm::join(names, ", "),
-            names.size() == 1 ? "," : "", call_args[0], call_args[1]));
-      } else {
-        StrCat(std::format("let ({}, {}) = ({}, {});",
-                           GetNamedDeclAsString(lhs), names[0], call_args[0],
-                           call_args[1]));
-      }
-      for (auto *var : vars) {
-        auto name = GetNamedDeclAsString(var);
-        StrCat(std::format("let {} = {};", name,
-                           GetReferredObjectPointer(name, var->getType())));
-      }
-      if (is_construct) {
-        PushExprKind push(*this, ExprKind::Void);
-        ConvertFullExpression([&] { InitializeReturnSlot(type, resolved); });
-      } else {
-        Convert(static_cast<clang::Stmt *>(resolved));
-      }
-    }
-    return std::move(buf).str();
+    type = RuleRegistry::GetGenericType(ctx_, expr, call.generic);
   }
-
   if (call.method == "default_constructed") {
     assert(call_args.empty() && "default_constructed takes no arguments");
     auto *cxx = type->getAsCXXRecordDecl();
@@ -7836,8 +7687,32 @@ std::string Converter::ConvertGenericCall(
     }
   }
 
-  return std::format("<{}>::{}({})", GetUnboxedTypeAsString(type), call.method,
+  return std::format("<{}{}>::{}({})", GetUnboxedTypeAsString(type),
+                     GetRequirementTrait(call, expr), call.method,
                      llvm::join(call_args, ", "));
+}
+
+std::string
+Converter::GetRequirementTrait(const TranslationRule::GenericCallFragment &call,
+                               const clang::Expr *expr) {
+  const auto *rule = expr ? RuleRegistry::GetExprRule(ctx_, expr) : nullptr;
+  if (!rule || call.generic > rule->generics.size()) {
+    return {};
+  }
+  for (const auto &bound : rule->generics[call.generic - 1]) {
+    auto *requirement = RuleRegistry::GetRequirement(ctx_, bound.trait_name);
+    if (!requirement ||
+        requirement->lookup(&ctx_.Idents.get(call.method)).empty()) {
+      continue;
+    }
+    if (bound.types.empty()) {
+      return " as " + bound.trait_name;
+    }
+    std::vector<std::string> inferred(bound.types.size(), "_");
+    return std::format(" as {}<{}>", bound.trait_name,
+                       llvm::join(inferred, ", "));
+  }
+  return {};
 }
 
 std::string Converter::DerefPtrExpr(std::string_view ptr_expr,

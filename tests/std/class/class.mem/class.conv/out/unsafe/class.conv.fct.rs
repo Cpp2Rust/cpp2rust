@@ -42,41 +42,6 @@ impl p2_implicit_conversion_function_Ratio {
         return (((*this).numerator) / ((*this).denominator));
     }
 }
-operators!(
-    p2_implicit_conversion_function_Ratio,
-    is_equal = |__lhs, __rhs| {
-        ((p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind(&raw const (*__lhs))))
-            == (p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                &raw const (*__rhs),
-            ))))
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ((p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind(&raw const (*__lhs))))
-            != (p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                &raw const (*__rhs),
-            ))))
-    },
-    is_less = |__lhs, __rhs| {
-        ((p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind(&raw const (*__lhs))))
-            < (p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind(&raw const (*__rhs)))))
-    },
-    is_greater = |__lhs, __rhs| {
-        ((p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind(&raw const (*__lhs))))
-            > (p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind(&raw const (*__rhs)))))
-    },
-    is_less_equal = |__lhs, __rhs| {
-        ((p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind(&raw const (*__lhs))))
-            <= (p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                &raw const (*__rhs),
-            ))))
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        ((p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind(&raw const (*__lhs))))
-            >= (p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                &raw const (*__rhs),
-            ))))
-    },
-);
 pub unsafe fn test_1() {
     let mut ratio: p2_implicit_conversion_function_Ratio = p2_implicit_conversion_function_Ratio {
         numerator: 9,
@@ -99,28 +64,14 @@ pub unsafe fn test_1() {
         }),
     );
     object!(converted, ((i32, i64)), |converted| {
-        {
-            let (__return, (__arg0,)) = (
-                &raw mut (*(converted)).0,
-                ((&(source).0).bind_lvalue_const(),),
-            );
-            let __arg0 = (__arg0.as_ptr() as *const p2_implicit_conversion_function_Ratio);
-            __return.write(p2_implicit_conversion_function_Ratio::to_i32(
-                LvalueRef::bind(&raw const (*__arg0)),
-            ));
-        };
-        {
-            let (__return, (__arg0,)) = (
-                &raw mut (*(converted)).1,
-                ((&(source).1).bind_lvalue_const(),),
-            );
-            let __arg0 = (__arg0.as_ptr() as *const p2_implicit_conversion_function_Ratio);
-            __return.write(
-                (p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                    &raw const (*__arg0),
-                )) as i64),
-            );
-        };
+        <i32 as ConstructibleFrom<_>>::construct(
+            &raw mut (*(converted)).0,
+            ((&raw const (source).0).bind_lvalue_const(),),
+        );
+        <i64 as ConstructibleFrom<_>>::construct(
+            &raw mut (*(converted)).1,
+            ((&raw const (source).1).bind_lvalue_const(),),
+        );
     });
     assert!(((((converted).0) == (4)) && (((converted).1) == (2_i64))));
 }
@@ -248,5 +199,17 @@ unsafe fn main_0() -> i32 {
     test_3();
     test_4();
     return 0;
+}
+impl ConversionFunction<i32> for p2_implicit_conversion_function_Ratio {
+    unsafe fn convert(__return: *mut i32, from: RvalueRef<Self>) {
+        let from = (from.as_ptr() as *mut Self);
+        __return.write(Self::to_i32(LvalueRef::bind(&(*from))));
+    }
+}
+impl ConversionFunction<i64> for p2_implicit_conversion_function_Ratio {
+    unsafe fn convert(__return: *mut i64, from: RvalueRef<Self>) {
+        let from = (from.as_ptr() as *mut Self);
+        __return.write((Self::to_i32(LvalueRef::bind(&(*from))) as i64));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

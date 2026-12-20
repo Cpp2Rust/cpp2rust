@@ -32,7 +32,6 @@ if !__p.is_null() { ::std::mem::drop(Box::from_raw(
             libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void) /
             ::std::mem::size_of::<i32 >()))) } } ;
 } }
-operators!( Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ , is_equal = |__lhs, __rhs| { ( { let _a: *const Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__  = __lhs ; operator_eq_3 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( __rhs ) , ) } ) } , is_not_equal = |__lhs, __rhs| { ! ( ( { let _a: *const Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__  = __lhs ; operator_eq_3 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( __rhs ) , ) } ) ) } , ) ;
 impl Default for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ { fn default() -> Self { unsafe { Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ { id : (*std::cell::LazyCell::force_mut(&mut *&raw mut next_id_2)) , } } } }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -55,7 +54,6 @@ if !__p.is_null() { ::std::mem::drop(Box::from_raw(
             libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void) /
             ::std::mem::size_of::<i32 >()))) } } ;
 } }
-operators!( Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ , is_equal = |__lhs, __rhs| { ( { let _a: *const Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__  = __lhs ; operator_eq_4 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( __rhs ) , ) } ) } , is_not_equal = |__lhs, __rhs| { ! ( ( { let _a: *const Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__  = __lhs ; operator_eq_4 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( __rhs ) , ) } ) ) } , ) ;
 impl Default for Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ { fn default() -> Self { unsafe { Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ { id : (*std::cell::LazyCell::force_mut(&mut *&raw mut next_id_2)) , } } } }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -78,9 +76,8 @@ if !__p.is_null() { ::std::mem::drop(Box::from_raw(
             libcc2rs::malloc_usable_size(__p as *mut ::libc::c_void) /
             ::std::mem::size_of::<i32 >()))) } } ;
 } }
-operators!( Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ , is_equal = |__lhs, __rhs| { ( { let _a: *const Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__  = __lhs ; operator_eq_5 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( __rhs ) , ) } ) } , is_not_equal = |__lhs, __rhs| { ! ( ( { let _a: *const Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__  = __lhs ; operator_eq_5 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( __rhs ) , ) } ) ) } , ) ;
 impl Default for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ { fn default() -> Self { unsafe { Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ { id : (*std::cell::LazyCell::force_mut(&mut *&raw mut next_id_2)) , } } } }
-pub unsafe fn operator_eq_4(
+pub unsafe fn operator_eq_3(
     a: LvalueRef<Const<Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>,
     b: LvalueRef<Const<Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>,
 ) -> bool {
@@ -88,7 +85,7 @@ pub unsafe fn operator_eq_4(
     let b = (b.as_ptr() as *const Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ );
     return (((*a).id) == ((*b).id));
 }
-pub unsafe fn operator_eq_3(
+pub unsafe fn operator_eq_4(
     a: LvalueRef<Const<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>,
     b: LvalueRef<Const<Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ >>,
 ) -> bool {
@@ -245,14 +242,14 @@ pub unsafe fn test_12() {
     {
         temporary!(__tmp_0: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         assert!(
-            ((*Indirection::indirection(
+            ((*((Indirection::indirection(
                 (temporary!(
                     __tmp_0,
                     (&raw mut __tmp_0).write(CxxVector::begin_const((&mut v).bind_lvalue_const()))
                 ))
                 .bind_lvalue_const()
-            )
-            .as_ptr())
+            ))
+            .as_ptr() as *const i32))
                 == (1))
         )
     };
@@ -351,6 +348,12 @@ unsafe fn main_0() -> i32 {
     test_13();
     return 0;
 }
+impl Cpp17EqualityComparable<Self , LvalueRef<Const<Self >>, LvalueRef<Const<Self >>> for Alloc_int__std_integral_constant_bool__true___std_integral_constant_bool__false___std_integral_constant_bool__false__ { type EqualResult = bool ; unsafe fn equal ( __return: *mut bool , a: LvalueRef<Const<Self >>, b: LvalueRef<Const<Self >>, ) { let a = (a.as_ptr() as *const Self ); let b = (b.as_ptr() as *const Self ); __return .write ( ( { let _a: *const Self  = a ; operator_eq_3 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( b ) , ) } ) ) ;
+} }
+impl Cpp17EqualityComparable<Self , LvalueRef<Const<Self >>, LvalueRef<Const<Self >>> for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__false___std_integral_constant_bool__false__ { type EqualResult = bool ; unsafe fn equal ( __return: *mut bool , a: LvalueRef<Const<Self >>, b: LvalueRef<Const<Self >>, ) { let a = (a.as_ptr() as *const Self ); let b = (b.as_ptr() as *const Self ); __return .write ( ( { let _a: *const Self  = a ; operator_eq_4 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( b ) , ) } ) ) ;
+} }
+impl Cpp17EqualityComparable<Self , LvalueRef<Const<Self >>, LvalueRef<Const<Self >>> for Alloc_int__std_integral_constant_bool__false___std_integral_constant_bool__true___std_integral_constant_bool__false__ { type EqualResult = bool ; unsafe fn equal ( __return: *mut bool , a: LvalueRef<Const<Self >>, b: LvalueRef<Const<Self >>, ) { let a = (a.as_ptr() as *const Self ); let b = (b.as_ptr() as *const Self ); __return .write ( ( { let _a: *const Self  = a ; operator_eq_5 ( LvalueRef ::bind ( _a ) , LvalueRef ::bind ( b ) , ) } ) ) ;
+} }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const allocations_0);
     std::cell::LazyCell::force(&*&raw const deallocations_1);

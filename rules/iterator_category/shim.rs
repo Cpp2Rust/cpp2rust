@@ -10,8 +10,8 @@ use crate::{
     EqualityComparable, EqualityComparableUnsafe, Indirection, IndirectionUnsafe, LvalueRef,
     LvalueRefUnsafe, MapNode, MapNodeUnsafe, PostfixDecrement, PostfixDecrementUnsafe,
     PostfixIncrement, PostfixIncrementUnsafe, PrefixDecrement, PrefixDecrementUnsafe,
-    PrefixIncrement, PrefixIncrementUnsafe, Ptr, Subscripting, SubscriptingUnsafe, Subtraction,
-    SubtractionAssignment, SubtractionAssignmentUnsafe, SubtractionUnsafe, Swappable,
+    PrefixIncrement, PrefixIncrementUnsafe, Ptr, RemoveCvref, Subscripting, SubscriptingUnsafe,
+    Subtraction, SubtractionAssignment, SubtractionAssignmentUnsafe, SubtractionUnsafe, Swappable,
     SwappableUnsafe, TotallyOrdered, TotallyOrderedUnsafe, Value, ZeroInitializationUnsafe,
 };
 
@@ -21,7 +21,7 @@ pub trait CppIterator<T: ByteRepr>:
     + Destructible
     + Swappable
     + ByteRepr
-    + Indirection<IndirectionResult = LvalueRef<T>>
+    + Indirection<IndirectionResult: RemoveCvref<Type = T>>
     + PrefixIncrement<PrefixIncrementResult = LvalueRef<Self>>
     + PostfixIncrement<PostfixIncrementResult = Self>
 {
@@ -33,7 +33,7 @@ impl<I, T: ByteRepr> CppIterator<T> for I where
         + Destructible
         + Swappable
         + ByteRepr
-        + Indirection<IndirectionResult = LvalueRef<T>>
+        + Indirection<IndirectionResult: RemoveCvref<Type = T>>
         + PrefixIncrement<PrefixIncrementResult = LvalueRef<Self>>
         + PostfixIncrement<PostfixIncrementResult = Self>
 {
@@ -181,7 +181,7 @@ pub trait CppIteratorUnsafe<T>:
     + CopyAssignableUnsafe
     + DestructibleUnsafe
     + SwappableUnsafe
-    + IndirectionUnsafe<IndirectionResult = LvalueRefUnsafe<T>>
+    + IndirectionUnsafe<IndirectionResult: RemoveCvref<Type = T>>
     + PrefixIncrementUnsafe<PrefixIncrementResult = LvalueRefUnsafe<Self>>
     + PostfixIncrementUnsafe<PostfixIncrementResult = Self>
 {
@@ -193,7 +193,7 @@ impl<I, T> CppIteratorUnsafe<T> for I where
         + CopyAssignableUnsafe
         + DestructibleUnsafe
         + SwappableUnsafe
-        + IndirectionUnsafe<IndirectionResult = LvalueRefUnsafe<T>>
+        + IndirectionUnsafe<IndirectionResult: RemoveCvref<Type = T>>
         + PrefixIncrementUnsafe<PrefixIncrementResult = LvalueRefUnsafe<Self>>
         + PostfixIncrementUnsafe<PostfixIncrementResult = Self>
 {

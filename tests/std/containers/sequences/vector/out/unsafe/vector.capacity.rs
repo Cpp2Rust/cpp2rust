@@ -85,7 +85,8 @@ pub unsafe fn test_1() {
             (&mut __end1).bind_lvalue_const(),
         ) {
             let f: *const p18_copy_insertable_only_Fixed =
-                &(*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+                &(*((Indirection::indirection((&mut __begin1).bind_lvalue_const())).as_ptr()
+                    as *mut p18_copy_insertable_only_Fixed));
             assert!((((*f).v) == (1)));
         }
     }

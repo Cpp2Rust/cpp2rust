@@ -46,57 +46,6 @@ impl p2_implicit_conversion_function_Ratio {
         return (this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator));
     }
 }
-operators!(
-    p2_implicit_conversion_function_Ratio,
-    is_equal = |__lhs, __rhs| {
-        ({ ({ p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind((__lhs).clone())) }) }
-            == {
-                ({
-                    p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind((__rhs).clone()))
-                })
-            })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ({ ({ p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind((__lhs).clone())) }) }
-            != {
-                ({
-                    p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind((__rhs).clone()))
-                })
-            })
-    },
-    is_less = |__lhs, __rhs| {
-        ({ ({ p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind((__lhs).clone())) }) }
-            < {
-                ({
-                    p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind((__rhs).clone()))
-                })
-            })
-    },
-    is_greater = |__lhs, __rhs| {
-        ({ ({ p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind((__lhs).clone())) }) }
-            > {
-                ({
-                    p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind((__rhs).clone()))
-                })
-            })
-    },
-    is_less_equal = |__lhs, __rhs| {
-        ({ ({ p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind((__lhs).clone())) }) }
-            <= {
-                ({
-                    p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind((__rhs).clone()))
-                })
-            })
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        ({ ({ p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind((__lhs).clone())) }) }
-            >= {
-                ({
-                    p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind((__rhs).clone()))
-                })
-            })
-    },
-);
 pub fn test_1() {
     let ratio: Value<p2_implicit_conversion_function_Ratio> =
         Rc::new(RefCell::new(p2_implicit_conversion_function_Ratio {
@@ -124,30 +73,14 @@ pub fn test_1() {
         )),
     )));
     object!(converted, ((Value<i32>, Value<i64>)), |converted| {
-        {
-            let (__return, (__arg0,)) = (
-                (converted.clone()).with(|__p| __p.0.as_pointer()),
-                ((*source.borrow()).0.as_pointer().bind_lvalue_const(),),
-            );
-            let __arg0 = __arg0.as_pointer();
-            __return.write(
-                ({
-                    p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind((__arg0).clone()))
-                }),
-            );
-        };
-        {
-            let (__return, (__arg0,)) = (
-                (converted.clone()).with(|__p| __p.1.as_pointer()),
-                ((*source.borrow()).1.as_pointer().bind_lvalue_const(),),
-            );
-            let __arg0 = __arg0.as_pointer();
-            __return.write(
-                (({
-                    p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind((__arg0).clone()))
-                }) as i64),
-            );
-        };
+        <i32 as ConstructibleFrom<_>>::construct(
+            (converted.clone()).with(|__p| __p.0.as_pointer()),
+            ((*source.borrow()).0.as_pointer().bind_lvalue_const(),),
+        );
+        <i64 as ConstructibleFrom<_>>::construct(
+            (converted.clone()).with(|__p| __p.1.as_pointer()),
+            ((*source.borrow()).1.as_pointer().bind_lvalue_const(),),
+        );
     });
     assert!(
         ({
@@ -293,5 +226,17 @@ fn main_0() -> i32 {
     ({ test_3() });
     ({ test_4() });
     return 0;
+}
+impl ConversionFunction<i32> for p2_implicit_conversion_function_Ratio {
+    fn convert(__return: Ptr<i32>, from: RvalueRef<Self>) {
+        let from = from.as_pointer();
+        __return.write(({ Self::to_i32(LvalueRef::bind((from).clone())) }));
+    }
+}
+impl ConversionFunction<i64> for p2_implicit_conversion_function_Ratio {
+    fn convert(__return: Ptr<i64>, from: RvalueRef<Self>) {
+        let from = from.as_pointer();
+        __return.write((({ Self::to_i32(LvalueRef::bind((from).clone())) }) as i64));
+    }
 }
 pub fn __cpp2rust_init_globals() {}

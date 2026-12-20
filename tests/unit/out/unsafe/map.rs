@@ -176,7 +176,10 @@ unsafe fn main_0() -> i32 {
         }
     );
     assert!(
-        (((*Indirection::indirection((&mut const_it4).bind_lvalue_const()).as_ptr()).1) == (6_u32))
+        (((*((Indirection::indirection((&mut const_it4).bind_lvalue_const())).as_ptr()
+            as *const (i16, u32)))
+            .1)
+            == (6_u32))
     );
     let r: *mut Map<i16, (i16, u32)> = &mut m;
     assert!((((*r).len()) == (4_usize)));
@@ -398,7 +401,8 @@ unsafe fn main_0() -> i32 {
             (&mut __end1).bind_lvalue_const(),
         ) {
             let pair: *mut (i32, bool) =
-                &mut (*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+                &mut (*((Indirection::indirection((&mut __begin1).bind_lvalue_const())).as_ptr()
+                    as *mut (i32, bool)));
             assert!((((*pair).0) > (last)));
             assert!(((((*pair).1) as i32) == (((*pair).0) % (2))));
             last = (*pair).0;
@@ -425,22 +429,14 @@ unsafe fn main_0() -> i32 {
             let mut __v: (i32, i32) = ZeroInitialization::zero_init();
             match ((temporary!(__tmp_20 = ((4), (5))) as *mut (i32, i32)),) {
                 (__tmp_19,) => {
-                    {
-                        let (__return, (__arg0,)) = (
-                            &raw mut (*(&raw mut __v)).0,
-                            ((&mut (*__tmp_19).0).bind_rvalue(),),
-                        );
-                        let __arg0 = (__arg0.as_ptr() as *mut i32);
-                        __return.write((*__arg0));
-                    };
-                    {
-                        let (__return, (__arg0,)) = (
-                            &raw mut (*(&raw mut __v)).1,
-                            ((&mut (*__tmp_19).1).bind_rvalue(),),
-                        );
-                        let __arg0 = (__arg0.as_ptr() as *mut i32);
-                        __return.write((*__arg0));
-                    };
+                    <i32 as ConstructibleFrom<_>>::construct(
+                        &raw mut (*(&raw mut __v)).0,
+                        ((&raw mut (*__tmp_19).0).bind_rvalue(),),
+                    );
+                    <i32 as ConstructibleFrom<_>>::construct(
+                        &raw mut (*(&raw mut __v)).1,
+                        ((&raw mut (*__tmp_19).1).bind_rvalue(),),
+                    );
                 }
             };
             __v

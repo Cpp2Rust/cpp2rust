@@ -34,8 +34,8 @@ pub unsafe fn total_2(v: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut x: i32 =
-                (*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+            let mut x: i32 = (*((Indirection::indirection((&mut __begin1).bind_lvalue_const()))
+                .as_ptr() as *const i32));
             s += x;
         }
     }

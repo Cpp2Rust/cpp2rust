@@ -55,17 +55,6 @@ impl MoveAssignable for Tracked {
         return LvalueRef::bind((this).clone());
     }
 }
-operators!(
-    Tracked,
-    is_less = |__lhs, __rhs| {
-        ({
-            operator_lt_1(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
 impl Default for Tracked {
     fn default() -> Self {
         { Tracked { v: 0 } }
@@ -97,17 +86,6 @@ impl MoveOnly {
         field!(this, v).write(v);
     }
 }
-operators!(
-    MoveOnly,
-    is_less = |__lhs, __rhs| {
-        ({
-            operator_lt_3(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
 pub fn operator_lt_3(a: LvalueRef<Const<MoveOnly>>, b: LvalueRef<Const<MoveOnly>>) -> bool {
     let a = a.as_pointer();
     let b = b.as_pointer();
@@ -130,33 +108,14 @@ impl Bag {
         DefaultConstructible::default_constructor((field_ptr!(this, items)));
     }
 }
-operators!(
-    Bag,
-    is_equal = |__lhs, __rhs| {
-        ({
-            operator_eq_4(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({
-            operator_lt_5(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
-pub fn operator_lt_5(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
+pub fn operator_lt_4(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
     let a = a.as_pointer();
     let b = b.as_pointer();
     return ({ CxxVector::size((field_ptr!(a, items)).bind_lvalue_const()) } < {
         CxxVector::size((field_ptr!(b, items)).bind_lvalue_const())
     });
 }
-pub fn operator_eq_4(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
+pub fn operator_eq_5(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
     let a = a.as_pointer();
     let b = b.as_pointer();
     return ({ CxxVector::size((field_ptr!(a, items)).bind_lvalue_const()) } == {
@@ -699,9 +658,7 @@ fn main_0() -> i32 {
                         __it.as_pointer().bind_lvalue_const(),
                         __last.as_pointer().bind_lvalue_const(),
                     ) && !Cpp17EqualityComparable::is_equal(
-                        Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                            .as_pointer()
-                            .bind_lvalue_const(),
+                        Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                         (bags.decay().offset(1)).clone().bind_lvalue_const(),
                     ) {
                         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
@@ -766,12 +723,8 @@ fn main_0() -> i32 {
                             __last.as_pointer().bind_lvalue_const(),
                         ) {
                             if LessThanComparable::is_less(
-                                Indirection::indirection(__best.as_pointer().bind_lvalue_const())
-                                    .as_pointer()
-                                    .bind_lvalue_const(),
-                                Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                                    .as_pointer()
-                                    .bind_lvalue_const(),
+                                Indirection::indirection(__best.as_pointer().bind_lvalue_const()),
+                                Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                             ) {
                                 CopyAssignable::copy_assign(
                                     __best.as_pointer().bind_lvalue(),
@@ -1023,6 +976,51 @@ fn main_0() -> i32 {
                 == 1))
     );
     return copies_0.with(|rc| *rc.borrow());
+}
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Tracked {
+    type Result = bool;
+    fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return
+            .write(({ operator_lt_1(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }));
+    }
+}
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Bag {
+    type Result = bool;
+    fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return
+            .write(({ operator_lt_4(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }));
+    }
+}
+impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for Bag {
+    type EqualResult = bool;
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Self>, b: LvalueRef<Const<Self>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return
+            .write(({ operator_eq_5(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }));
+    }
+}
+impl LessThanComparable<Self, LvalueRef<Self>, LvalueRef<Self>> for Bag {
+    type Result = bool;
+    fn less(__return: Ptr<bool>, a: LvalueRef<Self>, b: LvalueRef<Self>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return
+            .write(({ operator_lt_4(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }));
+    }
+}
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for MoveOnly {
+    type Result = bool;
+    fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return
+            .write(({ operator_lt_3(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }));
+    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = copies_0.with(|_| ());

@@ -4,15 +4,22 @@
 // The comparisons that the C++ standard library does with operator< and
 // operator==.
 
+use std::cell::RefCell;
 use std::cmp::Ordering;
+use std::rc::Rc;
 
+use crate::conversion::{
+    BooleanTestable, BooleanTestableUnsafe, ConvertibleTo, ConvertibleToUnsafe,
+};
 use crate::rc::{AsPointer, Ptr, Value};
-use crate::reference::{Const, LvalueRef, LvalueRefUnsafe, RemoveCvref};
+use crate::reference::{
+    Const, LvalueRef, LvalueRefUnsafe, RemoveCvref, RvalueRef, RvalueRefUnsafe,
+};
 use crate::reinterpret::ByteRepr;
 use crate::type_traits::{FalseType, IsThreeWayComparable, TrueType};
 use crate::{
     PartialOrdering, StrongOrdering, WEAK_ORDERING_EQUIVALENT, WEAK_ORDERING_GREATER,
-    WEAK_ORDERING_LESS, WeakOrdering,
+    WEAK_ORDERING_LESS, WeakOrdering, ZeroInitialization, ZeroInitializationUnsafe,
 };
 
 pub trait LessThanComparable<
@@ -21,10 +28,20 @@ pub trait LessThanComparable<
     R: RemoveCvref<Type = U> = LvalueRef<Const<U>>,
 >: ByteRepr + Sized
 {
-    type Result: ByteRepr;
+    type Result: BooleanTestable + ZeroInitialization;
 
     fn less(__return: Ptr<Self::Result>, a: L, b: R);
-    fn is_less(a: L, b: R) -> bool;
+
+    fn is_less(a: L, b: R) -> bool {
+        let __r: Value<Self::Result> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        Self::less(__r.as_pointer(), a, b);
+        let __v: Value<bool> = Rc::new(RefCell::new(false));
+        <Self::Result as ConvertibleTo<bool>>::convert(
+            __v.as_pointer(),
+            RvalueRef::bind(__r.as_pointer()),
+        );
+        __v.as_pointer().read()
+    }
 }
 
 pub trait LessThanComparableUnsafe<
@@ -33,7 +50,7 @@ pub trait LessThanComparableUnsafe<
     R: RemoveCvref<Type = U> = LvalueRefUnsafe<Const<U>>,
 >: ByteRepr + Sized
 {
-    type Result;
+    type Result: BooleanTestableUnsafe + ZeroInitializationUnsafe;
 
     /// # Safety
     /// `__return` must point to writable storage for the result, and `a` and `b` must refer to
@@ -41,7 +58,18 @@ pub trait LessThanComparableUnsafe<
     unsafe fn less(__return: *mut Self::Result, a: L, b: R);
     /// # Safety
     /// `a` and `b` must refer to live values.
-    unsafe fn is_less(a: L, b: R) -> bool;
+    unsafe fn is_less(a: L, b: R) -> bool {
+        unsafe {
+            let mut __r: Self::Result = ZeroInitializationUnsafe::zero_init();
+            Self::less(&raw mut __r, a, b);
+            let mut __v = false;
+            <Self::Result as ConvertibleToUnsafe<bool>>::convert(
+                &raw mut __v,
+                RvalueRefUnsafe::bind(&raw const __r),
+            );
+            __v
+        }
+    }
 }
 
 pub trait Cpp17EqualityComparable<
@@ -50,10 +78,20 @@ pub trait Cpp17EqualityComparable<
     R: RemoveCvref<Type = U> = LvalueRef<Const<U>>,
 >: ByteRepr + Sized
 {
-    type EqualResult: ByteRepr;
+    type EqualResult: BooleanTestable + ZeroInitialization;
 
     fn equal(__return: Ptr<Self::EqualResult>, a: L, b: R);
-    fn is_equal(a: L, b: R) -> bool;
+
+    fn is_equal(a: L, b: R) -> bool {
+        let __r: Value<Self::EqualResult> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        Self::equal(__r.as_pointer(), a, b);
+        let __v: Value<bool> = Rc::new(RefCell::new(false));
+        <Self::EqualResult as ConvertibleTo<bool>>::convert(
+            __v.as_pointer(),
+            RvalueRef::bind(__r.as_pointer()),
+        );
+        __v.as_pointer().read()
+    }
 }
 
 pub trait Cpp17EqualityComparableUnsafe<
@@ -62,7 +100,7 @@ pub trait Cpp17EqualityComparableUnsafe<
     R: RemoveCvref<Type = U> = LvalueRefUnsafe<Const<U>>,
 >: ByteRepr + Sized
 {
-    type EqualResult;
+    type EqualResult: BooleanTestableUnsafe + ZeroInitializationUnsafe;
 
     /// # Safety
     /// `__return` must point to writable storage for the result, and `a` and `b` must refer to
@@ -70,7 +108,18 @@ pub trait Cpp17EqualityComparableUnsafe<
     unsafe fn equal(__return: *mut Self::EqualResult, a: L, b: R);
     /// # Safety
     /// `a` and `b` must refer to live values.
-    unsafe fn is_equal(a: L, b: R) -> bool;
+    unsafe fn is_equal(a: L, b: R) -> bool {
+        unsafe {
+            let mut __r: Self::EqualResult = ZeroInitializationUnsafe::zero_init();
+            Self::equal(&raw mut __r, a, b);
+            let mut __v = false;
+            <Self::EqualResult as ConvertibleToUnsafe<bool>>::convert(
+                &raw mut __v,
+                RvalueRefUnsafe::bind(&raw const __r),
+            );
+            __v
+        }
+    }
 }
 
 pub trait NotEqualComparable<
@@ -79,10 +128,21 @@ pub trait NotEqualComparable<
     R: RemoveCvref<Type = U> = LvalueRef<Const<U>>,
 >: ByteRepr + Sized
 {
-    type NotEqualResult: ByteRepr;
+    type NotEqualResult: BooleanTestable + ZeroInitialization;
 
     fn not_equal(__return: Ptr<Self::NotEqualResult>, a: L, b: R);
-    fn is_not_equal(a: L, b: R) -> bool;
+
+    fn is_not_equal(a: L, b: R) -> bool {
+        let __r: Value<Self::NotEqualResult> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        Self::not_equal(__r.as_pointer(), a, b);
+        let __v: Value<bool> = Rc::new(RefCell::new(false));
+        <Self::NotEqualResult as ConvertibleTo<bool>>::convert(
+            __v.as_pointer(),
+            RvalueRef::bind(__r.as_pointer()),
+        );
+        __v.as_pointer().read()
+    }
 }
 
 pub trait NotEqualComparableUnsafe<
@@ -91,7 +151,7 @@ pub trait NotEqualComparableUnsafe<
     R: RemoveCvref<Type = U> = LvalueRefUnsafe<Const<U>>,
 >: ByteRepr + Sized
 {
-    type NotEqualResult;
+    type NotEqualResult: BooleanTestableUnsafe + ZeroInitializationUnsafe;
 
     /// # Safety
     /// `__return` must point to writable storage for the result, and `a` and `b` must refer to
@@ -99,7 +159,18 @@ pub trait NotEqualComparableUnsafe<
     unsafe fn not_equal(__return: *mut Self::NotEqualResult, a: L, b: R);
     /// # Safety
     /// `a` and `b` must refer to live values.
-    unsafe fn is_not_equal(a: L, b: R) -> bool;
+    unsafe fn is_not_equal(a: L, b: R) -> bool {
+        unsafe {
+            let mut __r: Self::NotEqualResult = ZeroInitializationUnsafe::zero_init();
+            Self::not_equal(&raw mut __r, a, b);
+            let mut __v = false;
+            <Self::NotEqualResult as ConvertibleToUnsafe<bool>>::convert(
+                &raw mut __v,
+                RvalueRefUnsafe::bind(&raw const __r),
+            );
+            __v
+        }
+    }
 }
 
 pub trait WeaklyEqualityComparableWith<U: ByteRepr = Self>:
@@ -160,56 +231,62 @@ where
 }
 
 macro_rules! impl_less_than_comparable {
-    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
-        impl<$($param $(: $bound)?),*> $crate::LessThanComparable for $ty
+    (@refs [$($gen:tt)*] $ty:ty;) => {};
+    (@refs [$($gen:tt)*] $ty:ty; $l:ty, $r:ty; $($rest:tt)*) => {
+        impl<$($gen)*> $crate::LessThanComparable<$ty, $l, $r> for $ty
         where
             $ty: PartialOrd + $crate::ByteRepr,
         {
             type Result = bool;
 
-            fn less(
-                __return: $crate::Ptr<bool>,
-                a: $crate::LvalueRef<$crate::Const<Self>>,
-                b: $crate::LvalueRef<$crate::Const<Self>>,
-            ) {
-                __return.write(<Self as $crate::LessThanComparable>::is_less(a, b));
+            fn less(__return: $crate::Ptr<bool>, a: $l, b: $r) {
+                __return.write(<Self as $crate::LessThanComparable<$ty, $l, $r>>::is_less(a, b));
             }
 
-            fn is_less(
-                a: $crate::LvalueRef<$crate::Const<Self>>,
-                b: $crate::LvalueRef<$crate::Const<Self>>,
-            ) -> bool {
+            fn is_less(a: $l, b: $r) -> bool {
                 a.as_pointer().with(|a| b.as_pointer().with(|b| a < b))
             }
         }
+        impl_less_than_comparable!(@refs [$($gen)*] $ty; $($rest)*);
+    };
+    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
+        impl_less_than_comparable!(@refs [$($param $(: $bound)?),*] $ty;
+            $crate::LvalueRef<$ty>, $crate::LvalueRef<$ty>;
+            $crate::LvalueRef<$ty>, $crate::LvalueRef<$crate::Const<$ty>>;
+            $crate::LvalueRef<$crate::Const<$ty>>, $crate::LvalueRef<$ty>;
+            $crate::LvalueRef<$crate::Const<$ty>>, $crate::LvalueRef<$crate::Const<$ty>>;);
     )*};
 }
 
 macro_rules! impl_less_than_comparable_unsafe {
-    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
-        impl<$($param $(: $bound)?),*> $crate::LessThanComparableUnsafe for $ty
+    (@refs [$($gen:tt)*] $ty:ty;) => {};
+    (@refs [$($gen:tt)*] $ty:ty; $l:ty, $r:ty; $($rest:tt)*) => {
+        impl<$($gen)*> $crate::LessThanComparableUnsafe<$ty, $l, $r> for $ty
         where
             $ty: PartialOrd + $crate::ByteRepr,
         {
             type Result = bool;
 
-            unsafe fn less(
-                __return: *mut bool,
-                a: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
-                b: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
-            ) {
+            unsafe fn less(__return: *mut bool, a: $l, b: $r) {
                 unsafe {
-                    __return.write(<Self as $crate::LessThanComparableUnsafe>::is_less(a, b));
+                    __return.write(
+                        <Self as $crate::LessThanComparableUnsafe<$ty, $l, $r>>::is_less(a, b),
+                    );
                 }
             }
 
-            unsafe fn is_less(
-                a: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
-                b: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
-            ) -> bool {
-                unsafe { *a.as_const_ptr() < *b.as_const_ptr() }
+            unsafe fn is_less(a: $l, b: $r) -> bool {
+                unsafe { *(a.as_ptr() as *const $ty) < *(b.as_ptr() as *const $ty) }
             }
         }
+        impl_less_than_comparable_unsafe!(@refs [$($gen)*] $ty; $($rest)*);
+    };
+    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
+        impl_less_than_comparable_unsafe!(@refs [$($param $(: $bound)?),*] $ty;
+            $crate::LvalueRefUnsafe<$ty>, $crate::LvalueRefUnsafe<$ty>;
+            $crate::LvalueRefUnsafe<$ty>, $crate::LvalueRefUnsafe<$crate::Const<$ty>>;
+            $crate::LvalueRefUnsafe<$crate::Const<$ty>>, $crate::LvalueRefUnsafe<$ty>;
+            $crate::LvalueRefUnsafe<$crate::Const<$ty>>, $crate::LvalueRefUnsafe<$crate::Const<$ty>>;);
     )*};
 }
 
@@ -411,28 +488,32 @@ impl<A: LessThanComparableUnsafe, B: LessThanComparableUnsafe> LessThanComparabl
 }
 
 macro_rules! impl_cpp17_equality_comparable {
-    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
-        impl<$($param $(: $bound)?),*> $crate::Cpp17EqualityComparable for $ty
+    (@refs [$($gen:tt)*] $ty:ty;) => {};
+    (@refs [$($gen:tt)*] $ty:ty; $l:ty, $r:ty; $($rest:tt)*) => {
+        impl<$($gen)*> $crate::Cpp17EqualityComparable<$ty, $l, $r> for $ty
         where
             $ty: PartialEq + $crate::ByteRepr,
         {
             type EqualResult = bool;
 
-            fn equal(
-                __return: $crate::Ptr<bool>,
-                a: $crate::LvalueRef<$crate::Const<Self>>,
-                b: $crate::LvalueRef<$crate::Const<Self>>,
-            ) {
-                __return.write(<Self as $crate::Cpp17EqualityComparable>::is_equal(a, b));
+            fn equal(__return: $crate::Ptr<bool>, a: $l, b: $r) {
+                __return.write(
+                    <Self as $crate::Cpp17EqualityComparable<$ty, $l, $r>>::is_equal(a, b),
+                );
             }
 
-            fn is_equal(
-                a: $crate::LvalueRef<$crate::Const<Self>>,
-                b: $crate::LvalueRef<$crate::Const<Self>>,
-            ) -> bool {
+            fn is_equal(a: $l, b: $r) -> bool {
                 a.as_pointer().with(|a| b.as_pointer().with(|b| a == b))
             }
         }
+        impl_cpp17_equality_comparable!(@refs [$($gen)*] $ty; $($rest)*);
+    };
+    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
+        impl_cpp17_equality_comparable!(@refs [$($param $(: $bound)?),*] $ty;
+            $crate::LvalueRef<$ty>, $crate::LvalueRef<$ty>;
+            $crate::LvalueRef<$ty>, $crate::LvalueRef<$crate::Const<$ty>>;
+            $crate::LvalueRef<$crate::Const<$ty>>, $crate::LvalueRef<$ty>;
+            $crate::LvalueRef<$crate::Const<$ty>>, $crate::LvalueRef<$crate::Const<$ty>>;);
     )*};
 }
 
@@ -463,30 +544,34 @@ macro_rules! impl_not_equal_comparable {
 }
 
 macro_rules! impl_cpp17_equality_comparable_unsafe {
-    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
-        impl<$($param $(: $bound)?),*> $crate::Cpp17EqualityComparableUnsafe for $ty
+    (@refs [$($gen:tt)*] $ty:ty;) => {};
+    (@refs [$($gen:tt)*] $ty:ty; $l:ty, $r:ty; $($rest:tt)*) => {
+        impl<$($gen)*> $crate::Cpp17EqualityComparableUnsafe<$ty, $l, $r> for $ty
         where
             $ty: PartialEq + $crate::ByteRepr,
         {
             type EqualResult = bool;
 
-            unsafe fn equal(
-                __return: *mut bool,
-                a: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
-                b: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
-            ) {
+            unsafe fn equal(__return: *mut bool, a: $l, b: $r) {
                 unsafe {
-                    __return.write(<Self as $crate::Cpp17EqualityComparableUnsafe>::is_equal(a, b));
+                    __return.write(
+                        <Self as $crate::Cpp17EqualityComparableUnsafe<$ty, $l, $r>>::is_equal(a, b),
+                    );
                 }
             }
 
-            unsafe fn is_equal(
-                a: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
-                b: $crate::LvalueRefUnsafe<$crate::Const<Self>>,
-            ) -> bool {
-                unsafe { *a.as_const_ptr() == *b.as_const_ptr() }
+            unsafe fn is_equal(a: $l, b: $r) -> bool {
+                unsafe { *(a.as_ptr() as *const $ty) == *(b.as_ptr() as *const $ty) }
             }
         }
+        impl_cpp17_equality_comparable_unsafe!(@refs [$($gen)*] $ty; $($rest)*);
+    };
+    ($(<$($param:ident $(: $bound:path)?),*> $ty:ty),* $(,)?) => {$(
+        impl_cpp17_equality_comparable_unsafe!(@refs [$($param $(: $bound)?),*] $ty;
+            $crate::LvalueRefUnsafe<$ty>, $crate::LvalueRefUnsafe<$ty>;
+            $crate::LvalueRefUnsafe<$ty>, $crate::LvalueRefUnsafe<$crate::Const<$ty>>;
+            $crate::LvalueRefUnsafe<$crate::Const<$ty>>, $crate::LvalueRefUnsafe<$ty>;
+            $crate::LvalueRefUnsafe<$crate::Const<$ty>>, $crate::LvalueRefUnsafe<$crate::Const<$ty>>;);
     )*};
 }
 
@@ -808,10 +893,21 @@ pub trait GreaterThanComparable<
     R: RemoveCvref<Type = U> = LvalueRef<Const<U>>,
 >: ByteRepr + Sized
 {
-    type GreaterResult: ByteRepr;
+    type GreaterResult: BooleanTestable + ZeroInitialization;
 
     fn greater(__return: Ptr<Self::GreaterResult>, a: L, b: R);
-    fn is_greater(a: L, b: R) -> bool;
+
+    fn is_greater(a: L, b: R) -> bool {
+        let __r: Value<Self::GreaterResult> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        Self::greater(__r.as_pointer(), a, b);
+        let __v: Value<bool> = Rc::new(RefCell::new(false));
+        <Self::GreaterResult as ConvertibleTo<bool>>::convert(
+            __v.as_pointer(),
+            RvalueRef::bind(__r.as_pointer()),
+        );
+        __v.as_pointer().read()
+    }
 }
 
 pub trait GreaterThanComparableUnsafe<
@@ -820,7 +916,7 @@ pub trait GreaterThanComparableUnsafe<
     R: RemoveCvref<Type = U> = LvalueRefUnsafe<Const<U>>,
 >: ByteRepr + Sized
 {
-    type GreaterResult;
+    type GreaterResult: BooleanTestableUnsafe + ZeroInitializationUnsafe;
 
     /// # Safety
     /// `__return` must point to writable storage for the result, and `a` and `b` must refer to
@@ -828,7 +924,18 @@ pub trait GreaterThanComparableUnsafe<
     unsafe fn greater(__return: *mut Self::GreaterResult, a: L, b: R);
     /// # Safety
     /// `a` and `b` must refer to live values.
-    unsafe fn is_greater(a: L, b: R) -> bool;
+    unsafe fn is_greater(a: L, b: R) -> bool {
+        unsafe {
+            let mut __r: Self::GreaterResult = ZeroInitializationUnsafe::zero_init();
+            Self::greater(&raw mut __r, a, b);
+            let mut __v = false;
+            <Self::GreaterResult as ConvertibleToUnsafe<bool>>::convert(
+                &raw mut __v,
+                RvalueRefUnsafe::bind(&raw const __r),
+            );
+            __v
+        }
+    }
 }
 
 pub trait LessEqualComparable<
@@ -837,10 +944,21 @@ pub trait LessEqualComparable<
     R: RemoveCvref<Type = U> = LvalueRef<Const<U>>,
 >: ByteRepr + Sized
 {
-    type LessEqualResult: ByteRepr;
+    type LessEqualResult: BooleanTestable + ZeroInitialization;
 
     fn less_equal(__return: Ptr<Self::LessEqualResult>, a: L, b: R);
-    fn is_less_equal(a: L, b: R) -> bool;
+
+    fn is_less_equal(a: L, b: R) -> bool {
+        let __r: Value<Self::LessEqualResult> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        Self::less_equal(__r.as_pointer(), a, b);
+        let __v: Value<bool> = Rc::new(RefCell::new(false));
+        <Self::LessEqualResult as ConvertibleTo<bool>>::convert(
+            __v.as_pointer(),
+            RvalueRef::bind(__r.as_pointer()),
+        );
+        __v.as_pointer().read()
+    }
 }
 
 pub trait LessEqualComparableUnsafe<
@@ -849,7 +967,7 @@ pub trait LessEqualComparableUnsafe<
     R: RemoveCvref<Type = U> = LvalueRefUnsafe<Const<U>>,
 >: ByteRepr + Sized
 {
-    type LessEqualResult;
+    type LessEqualResult: BooleanTestableUnsafe + ZeroInitializationUnsafe;
 
     /// # Safety
     /// `__return` must point to writable storage for the result, and `a` and `b` must refer to
@@ -857,7 +975,18 @@ pub trait LessEqualComparableUnsafe<
     unsafe fn less_equal(__return: *mut Self::LessEqualResult, a: L, b: R);
     /// # Safety
     /// `a` and `b` must refer to live values.
-    unsafe fn is_less_equal(a: L, b: R) -> bool;
+    unsafe fn is_less_equal(a: L, b: R) -> bool {
+        unsafe {
+            let mut __r: Self::LessEqualResult = ZeroInitializationUnsafe::zero_init();
+            Self::less_equal(&raw mut __r, a, b);
+            let mut __v = false;
+            <Self::LessEqualResult as ConvertibleToUnsafe<bool>>::convert(
+                &raw mut __v,
+                RvalueRefUnsafe::bind(&raw const __r),
+            );
+            __v
+        }
+    }
 }
 
 pub trait GreaterEqualComparable<
@@ -866,10 +995,21 @@ pub trait GreaterEqualComparable<
     R: RemoveCvref<Type = U> = LvalueRef<Const<U>>,
 >: ByteRepr + Sized
 {
-    type GreaterEqualResult: ByteRepr;
+    type GreaterEqualResult: BooleanTestable + ZeroInitialization;
 
     fn greater_equal(__return: Ptr<Self::GreaterEqualResult>, a: L, b: R);
-    fn is_greater_equal(a: L, b: R) -> bool;
+
+    fn is_greater_equal(a: L, b: R) -> bool {
+        let __r: Value<Self::GreaterEqualResult> =
+            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        Self::greater_equal(__r.as_pointer(), a, b);
+        let __v: Value<bool> = Rc::new(RefCell::new(false));
+        <Self::GreaterEqualResult as ConvertibleTo<bool>>::convert(
+            __v.as_pointer(),
+            RvalueRef::bind(__r.as_pointer()),
+        );
+        __v.as_pointer().read()
+    }
 }
 
 pub trait GreaterEqualComparableUnsafe<
@@ -878,7 +1018,7 @@ pub trait GreaterEqualComparableUnsafe<
     R: RemoveCvref<Type = U> = LvalueRefUnsafe<Const<U>>,
 >: ByteRepr + Sized
 {
-    type GreaterEqualResult;
+    type GreaterEqualResult: BooleanTestableUnsafe + ZeroInitializationUnsafe;
 
     /// # Safety
     /// `__return` must point to writable storage for the result, and `a` and `b` must refer to
@@ -886,7 +1026,18 @@ pub trait GreaterEqualComparableUnsafe<
     unsafe fn greater_equal(__return: *mut Self::GreaterEqualResult, a: L, b: R);
     /// # Safety
     /// `a` and `b` must refer to live values.
-    unsafe fn is_greater_equal(a: L, b: R) -> bool;
+    unsafe fn is_greater_equal(a: L, b: R) -> bool {
+        unsafe {
+            let mut __r: Self::GreaterEqualResult = ZeroInitializationUnsafe::zero_init();
+            Self::greater_equal(&raw mut __r, a, b);
+            let mut __v = false;
+            <Self::GreaterEqualResult as ConvertibleToUnsafe<bool>>::convert(
+                &raw mut __v,
+                RvalueRefUnsafe::bind(&raw const __r),
+            );
+            __v
+        }
+    }
 }
 
 pub trait PartiallyOrderedWith<U: ByteRepr = Self>:

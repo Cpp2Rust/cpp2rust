@@ -62,9 +62,10 @@ unsafe fn main_0() -> i32 {
                         __it.bind_lvalue_const(),
                         __last.bind_lvalue_const(),
                     ) {
-                        __bytes.push(
-                            *Indirection::indirection(__it.bind_lvalue_const()).as_ptr() as u8
-                        );
+                        let mut __c: libc::c_char = 0;
+                        let mut __r = Indirection::indirection(__it.bind_lvalue_const());
+                        ConvertibleTo::convert(&raw mut __c, (&raw mut __r).bind_rvalue());
+                        __bytes.push(__c as u8);
                         PrefixIncrement::prefix_increment(__it.bind_lvalue());
                     }
                     __out.write_all(&__bytes);

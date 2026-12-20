@@ -380,11 +380,6 @@ fn main_0() -> i32 {
                 (temporary!(__tmp_6 = Rc::new(RefCell::new(src.decay())))).bind_parameter_object(),
                 (temporary!(__tmp_7 = Rc::new(RefCell::new(src.decay().offset((3) as isize)))))
                     .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = __arg0.as_pointer();
-                    __return.write((__arg0.read()));
-                },
             );
         }
     });
@@ -407,11 +402,6 @@ fn main_0() -> i32 {
                 (temporary!(__tmp_8 = Rc::new(RefCell::new(src.decay())))).bind_parameter_object(),
                 (temporary!(__tmp_9 = Rc::new(RefCell::new(src.decay().offset((3) as isize)))))
                     .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = __arg0.as_pointer();
-                    __return.write(((__arg0.read()) as u64));
-                },
             );
         }
     });
@@ -435,11 +425,6 @@ fn main_0() -> i32 {
                 (temporary!(__tmp_10 = Rc::new(RefCell::new(src.decay())))).bind_parameter_object(),
                 (temporary!(__tmp_11 = Rc::new(RefCell::new(src.decay().offset((3) as isize)))))
                     .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = __arg0.as_pointer();
-                    __return.write(((__arg0.read()) as i32));
-                },
             );
         }
     });
@@ -464,11 +449,6 @@ fn main_0() -> i32 {
                     .bind_parameter_object(),
                 (temporary!(__tmp_13 = Rc::new(RefCell::new((src1.decay()).to_end()))))
                     .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = __arg0.as_pointer();
-                    __return.write((__arg0.read()));
-                },
             );
         }
     });
@@ -498,11 +478,6 @@ fn main_0() -> i32 {
                     .bind_parameter_object(),
                 (temporary!(__tmp_15 = Rc::new(RefCell::new(start.offset((len) as isize)))))
                     .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = __arg0.as_pointer();
-                    __return.write((__arg0.read()));
-                },
             );
         }
     });

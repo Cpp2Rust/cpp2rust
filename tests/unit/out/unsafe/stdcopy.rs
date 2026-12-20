@@ -100,14 +100,10 @@ unsafe fn main_0() -> i32 {
                     __first.bind_lvalue_const(),
                     __last.bind_lvalue_const(),
                 ) {
-                    {
-                        let (__lhs, __arg0) = (
-                            Indirection::indirection(__out.bind_lvalue_const()).as_ptr(),
-                            Indirection::indirection(__first.bind_lvalue_const()),
-                        );
-                        let __arg0 = (__arg0.as_ptr() as *mut i32);
-                        (*__lhs) = (*__arg0);
-                    };
+                    <i32 as AssignableFrom<_>>::assign_from(
+                        Indirection::indirection(__out.bind_lvalue_const()),
+                        Indirection::indirection(__first.bind_lvalue_const()),
+                    );
                     PrefixIncrement::prefix_increment(__first.bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.bind_lvalue());
                 }
@@ -141,14 +137,10 @@ unsafe fn main_0() -> i32 {
                     __first.bind_lvalue_const(),
                     __last.bind_lvalue_const(),
                 ) {
-                    {
-                        let (__lhs, __arg0) = (
-                            Indirection::indirection(__out.bind_lvalue_const()).as_ptr(),
-                            Indirection::indirection(__first.bind_lvalue_const()),
-                        );
-                        let __arg0 = (__arg0.as_ptr() as *mut i32);
-                        (*__lhs) = ((*__arg0) as i64);
-                    };
+                    <i64 as AssignableFrom<_>>::assign_from(
+                        Indirection::indirection(__out.bind_lvalue_const()),
+                        Indirection::indirection(__first.bind_lvalue_const()),
+                    );
                     PrefixIncrement::prefix_increment(__first.bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.bind_lvalue());
                 }
@@ -194,18 +186,10 @@ unsafe fn main_0() -> i32 {
                     __first.bind_lvalue_const(),
                     __last.bind_lvalue_const(),
                 ) {
-                    {
-                        let (__lhs, __arg0) = (
-                            Indirection::indirection(__out.bind_lvalue_const()).as_ptr(),
-                            Indirection::indirection(__first.bind_lvalue_const()),
-                        );
-                        let __arg0 = (__arg0.as_ptr() as *mut i32);
-                        (*__lhs) = {
-                            let mut __v: Degrees = ZeroInitialization::zero_init();
-                            Degrees::constructor_1(&raw mut __v, (*__arg0));
-                            __v
-                        };
-                    };
+                    <Degrees as AssignableFrom<_>>::assign_from(
+                        Indirection::indirection(__out.bind_lvalue_const()),
+                        Indirection::indirection(__first.bind_lvalue_const()),
+                    );
                     PrefixIncrement::prefix_increment(__first.bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.bind_lvalue());
                 }
@@ -244,14 +228,10 @@ unsafe fn main_0() -> i32 {
                     __first.bind_lvalue_const(),
                     __last.bind_lvalue_const(),
                 ) {
-                    {
-                        let (__lhs, __arg0) = (
-                            Indirection::indirection(__out.bind_lvalue_const()).as_ptr(),
-                            Indirection::indirection(__first.bind_lvalue_const()),
-                        );
-                        let __arg0 = (__arg0.as_ptr() as *mut i64);
-                        (*__lhs) = ((*__arg0) as f64);
-                    };
+                    <f64 as AssignableFrom<_>>::assign_from(
+                        Indirection::indirection(__out.bind_lvalue_const()),
+                        Indirection::indirection(__first.bind_lvalue_const()),
+                    );
                     PrefixIncrement::prefix_increment(__first.bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.bind_lvalue());
                 }
@@ -287,17 +267,10 @@ unsafe fn main_0() -> i32 {
                     __first.bind_lvalue_const(),
                     __last.bind_lvalue_const(),
                 ) {
-                    {
-                        let (__lhs, __arg0) = (
-                            Indirection::indirection(__out.bind_lvalue_const()).as_ptr(),
-                            Indirection::indirection(__first.bind_lvalue_const()),
-                        );
-                        let __arg0 = (__arg0.as_ptr() as *mut Counter);
-                        Tally::operator_assign_1(
-                            LvalueRef::bind(&raw mut (*__lhs)),
-                            LvalueRef::bind(__arg0),
-                        );
-                    };
+                    <Tally as AssignableFrom<_>>::assign_from(
+                        Indirection::indirection(__out.bind_lvalue_const()),
+                        Indirection::indirection(__first.bind_lvalue_const()),
+                    );
                     PrefixIncrement::prefix_increment(__first.bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.bind_lvalue());
                 }
@@ -334,17 +307,10 @@ unsafe fn main_0() -> i32 {
                     __first.bind_lvalue_const(),
                     __last.bind_lvalue_const(),
                 ) {
-                    {
-                        let (__lhs, __arg0) = (
-                            Indirection::indirection(__out.bind_lvalue_const()).as_ptr(),
-                            Indirection::indirection(__first.bind_lvalue_const()),
-                        );
-                        let __arg0 = (__arg0.as_ptr() as *const Counter);
-                        Tally::operator_assign_2(
-                            LvalueRef::bind(&raw mut (*__lhs)),
-                            LvalueRef::bind(__arg0),
-                        );
-                    };
+                    <Tally as AssignableFrom<_>>::assign_from(
+                        Indirection::indirection(__out.bind_lvalue_const()),
+                        Indirection::indirection(__first.bind_lvalue_const()),
+                    );
                     PrefixIncrement::prefix_increment(__first.bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.bind_lvalue());
                 }
@@ -358,5 +324,45 @@ unsafe fn main_0() -> i32 {
             && ((counters[(1) as usize].hits) == (3)))
     );
     return 0;
+}
+impl AssignableFrom<LvalueRef<i32>> for Degrees {
+    unsafe fn assign_from(lhs: LvalueRef<Self>, rhs: LvalueRef<i32>) -> LvalueRef<Self> {
+        let lhs = (lhs.as_ptr() as *mut Self);
+        let rhs = (rhs.as_ptr() as *mut i32);
+        LvalueRef::bind({
+            (*lhs) = {
+                let mut __v: Self = ZeroInitialization::zero_init();
+                Degrees::constructor_1(&raw mut __v, (*rhs));
+                __v
+            };
+            lhs
+        })
+    }
+}
+impl AssignableFrom<LvalueRef<Counter>> for Tally {
+    unsafe fn assign_from(lhs: LvalueRef<Self>, rhs: LvalueRef<Counter>) -> LvalueRef<Self> {
+        let lhs = (lhs.as_ptr() as *mut Self);
+        let rhs = (rhs.as_ptr() as *mut Counter);
+        LvalueRef::bind(
+            &mut (*((Self::operator_assign_1(
+                LvalueRef::bind(&raw mut (*lhs)),
+                LvalueRef::bind(rhs),
+            ))
+            .as_ptr() as *mut Self)),
+        )
+    }
+}
+impl AssignableFrom<LvalueRef<Const<Counter>>> for Tally {
+    unsafe fn assign_from(lhs: LvalueRef<Self>, rhs: LvalueRef<Const<Counter>>) -> LvalueRef<Self> {
+        let lhs = (lhs.as_ptr() as *mut Self);
+        let rhs = (rhs.as_ptr() as *const Counter);
+        LvalueRef::bind(
+            &mut (*((Self::operator_assign_2(
+                LvalueRef::bind(&raw mut (*lhs)),
+                LvalueRef::bind(rhs),
+            ))
+            .as_ptr() as *mut Self)),
+        )
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

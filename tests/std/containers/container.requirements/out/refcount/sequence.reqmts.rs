@@ -20,99 +20,6 @@ impl p38_insert_range_by_conversion_function_Ratio {
         return this.with(|__s| __s.num);
     }
 }
-operators!(
-    p38_insert_range_by_conversion_function_Ratio,
-    is_equal = |__lhs, __rhs| {
-        ({
-            ({
-                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                    (__lhs).clone(),
-                ))
-            })
-        } == {
-            ({
-                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                    (__rhs).clone(),
-                ))
-            })
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ({
-            ({
-                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                    (__lhs).clone(),
-                ))
-            })
-        } != {
-            ({
-                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                    (__rhs).clone(),
-                ))
-            })
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({
-            ({
-                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                    (__lhs).clone(),
-                ))
-            })
-        } < {
-            ({
-                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                    (__rhs).clone(),
-                ))
-            })
-        })
-    },
-    is_greater = |__lhs, __rhs| {
-        ({
-            ({
-                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                    (__lhs).clone(),
-                ))
-            })
-        } > {
-            ({
-                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                    (__rhs).clone(),
-                ))
-            })
-        })
-    },
-    is_less_equal = |__lhs, __rhs| {
-        ({
-            ({
-                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                    (__lhs).clone(),
-                ))
-            })
-        } <= {
-            ({
-                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                    (__rhs).clone(),
-                ))
-            })
-        })
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        ({
-            ({
-                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                    (__lhs).clone(),
-                ))
-            })
-        } >= {
-            ({
-                p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                    (__rhs).clone(),
-                ))
-            })
-        })
-    },
-);
 pub fn test_0() {
     let ratios: Value<Box<[p38_insert_range_by_conversion_function_Ratio]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([
@@ -146,17 +53,6 @@ pub fn test_0() {
                 ((Rc::new(RefCell::new(ratios.decay()))).as_pointer()).bind_parameter_object(),
                 ((Rc::new(RefCell::new(ratios.decay().offset((2) as isize)))).as_pointer())
                     .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = __arg0.as_pointer();
-                    __return.write(
-                        (({
-                            p38_insert_range_by_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                                (__arg0).clone(),
-                            ))
-                        }) as i64),
-                    );
-                },
             ));
         }
     };
@@ -217,17 +113,6 @@ pub fn test_1() {
                 ((Rc::new(RefCell::new(levels.decay()))).as_pointer()).bind_parameter_object(),
                 ((Rc::new(RefCell::new(levels.decay().offset((2) as isize)))).as_pointer())
                     .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = __arg0.as_pointer();
-                    __return.write(
-                        (({
-                            p38_insert_range_best_conversion_function_Level::to_i16(
-                                LvalueRef::bind((__arg0).clone()),
-                            )
-                        }) as i32),
-                    );
-                },
             ));
         }
     };
@@ -386,7 +271,7 @@ pub fn test_3() {
                     )
                 }))
                 .bind_lvalue_const()
-            )) && ((Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+            )) && (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
                 .as_pointer()
                 .read())
                 == 4))
@@ -703,5 +588,17 @@ fn main_0() -> i32 {
     ({ test_5() });
     ({ test_6() });
     return 0;
+}
+impl ConversionFunction<i64> for p38_insert_range_by_conversion_function_Ratio {
+    fn convert(__return: Ptr<i64>, from: RvalueRef<Self>) {
+        let from = from.as_pointer();
+        __return.write((({ Self::to_i32(LvalueRef::bind((from).clone())) }) as i64));
+    }
+}
+impl ConversionFunction<i32> for p38_insert_range_best_conversion_function_Level {
+    fn convert(__return: Ptr<i32>, from: RvalueRef<Self>) {
+        let from = from.as_pointer();
+        __return.write((({ Self::to_i16(LvalueRef::bind((from).clone())) }) as i32));
+    }
 }
 pub fn __cpp2rust_init_globals() {}

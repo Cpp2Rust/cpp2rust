@@ -31,15 +31,6 @@ pub unsafe fn scaled_3(v: LvalueRef<Const<V>>, mut k: f64) -> f64 {
 pub struct V {
     pub x: i32,
 }
-operators!(
-    V,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _a: *const V = __lhs;
-            operator_eq_1(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
-        })
-    },
-);
 pub unsafe fn get_4(w: LvalueRef<Const<W_int_>>) -> i32 {
     let w = (w.as_ptr() as *const W_int_);
     return (*w).x;

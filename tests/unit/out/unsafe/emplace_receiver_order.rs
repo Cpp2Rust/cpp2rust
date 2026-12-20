@@ -91,11 +91,6 @@ unsafe fn main_0() -> i32 {
                                             .offset((3) as isize)
                                         ))
                                         .bind_parameter_object(),
-                                        |__dst, __src| {
-                                            let (__return, (__arg0,)) = (__dst, (__src,));
-                                            let __arg0 = (__arg0.as_ptr() as *mut i32);
-                                            __return.write((*__arg0));
-                                        },
                                     );
                                 };
                                 __v
@@ -149,11 +144,6 @@ unsafe fn main_0() -> i32 {
                                             .offset((3) as isize)
                                         ))
                                         .bind_parameter_object(),
-                                        |__dst, __src| {
-                                            let (__return, (__arg0,)) = (__dst, (__src,));
-                                            let __arg0 = (__arg0.as_ptr() as *mut i32);
-                                            __return.write((*__arg0));
-                                        },
                                     );
                                 };
                                 __v

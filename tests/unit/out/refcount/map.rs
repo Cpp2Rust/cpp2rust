@@ -436,7 +436,7 @@ fn main_0() -> i32 {
     );
     assert!(
         ({
-            ((*(*Indirection::indirection((const_it4.as_pointer()).bind_lvalue_const())
+            ((*(*(Indirection::indirection((const_it4.as_pointer()).bind_lvalue_const()))
                 .as_pointer()
                 .upgrade()
                 .deref())
@@ -838,7 +838,8 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let pair: Ptr<(Value<i32>, Value<bool>)> =
-                Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).as_pointer();
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer();
             assert!(({ ({ (*(*pair.upgrade().deref()).0.borrow()) } > { last }) }));
             assert!(
                 ({
@@ -927,22 +928,14 @@ fn main_0() -> i32 {
                     ),)
                     {
                         (__tmp_73,) => {
-                            {
-                                let (__return, (__arg0,)) = (
-                                    (__v.as_pointer()).with(|__p| __p.0.as_pointer()),
-                                    ((*__tmp_73.upgrade().deref()).0.as_pointer().bind_rvalue(),),
-                                );
-                                let __arg0 = __arg0.as_pointer();
-                                __return.write((__arg0.read()));
-                            };
-                            {
-                                let (__return, (__arg0,)) = (
-                                    (__v.as_pointer()).with(|__p| __p.1.as_pointer()),
-                                    ((*__tmp_73.upgrade().deref()).1.as_pointer().bind_rvalue(),),
-                                );
-                                let __arg0 = __arg0.as_pointer();
-                                __return.write((__arg0.read()));
-                            };
+                            <i32 as ConstructibleFrom<_>>::construct(
+                                (__v.as_pointer()).with(|__p| __p.0.as_pointer()),
+                                ((*__tmp_73.upgrade().deref()).0.as_pointer().bind_rvalue(),),
+                            );
+                            <i32 as ConstructibleFrom<_>>::construct(
+                                (__v.as_pointer()).with(|__p| __p.1.as_pointer()),
+                                ((*__tmp_73.upgrade().deref()).1.as_pointer().bind_rvalue(),),
+                            );
                         }
                     };
                     Rc::try_unwrap(__v).ok().unwrap().into_inner()

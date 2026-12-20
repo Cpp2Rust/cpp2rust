@@ -58,7 +58,7 @@ pub fn sum_1(v: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
             )
         } {
             'for_body: {
-                total += (Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+                total += ((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
                     .as_pointer()
                     .read());
             }
@@ -136,7 +136,7 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_2: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            ((Indirection::indirection(
+            (((Indirection::indirection(
                 (temporary!(
                     __tmp_2,
                     (__tmp_2.as_pointer()).write(CxxVector::begin(
@@ -152,7 +152,7 @@ fn main_0() -> i32 {
                     ))
                 ))
                 .bind_lvalue_const()
-            )
+            ))
             .as_pointer()
             .read())
                 == 8)

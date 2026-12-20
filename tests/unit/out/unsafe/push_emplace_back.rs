@@ -76,11 +76,6 @@ pub unsafe fn push_local_from_field_1(mut jpg: *mut JPEGData, mut cond: bool) {
                     (temporary!(__tmp_2 = head.as_mut_ptr())).bind_parameter_object(),
                     (temporary!(__tmp_3 = head.as_mut_ptr().offset((3) as isize)))
                         .bind_parameter_object(),
-                    |__dst, __src| {
-                        let (__return, (__arg0,)) = (__dst, (__src,));
-                        let __arg0 = (__arg0.as_ptr() as *mut u8);
-                        __return.write((*__arg0));
-                    },
                 );
             }))
             .bind_rvalue(),
@@ -120,11 +115,6 @@ pub unsafe fn emplace_local_from_field_4(mut jpg: *mut JPEGData, mut cond: bool)
                         (temporary!(__tmp_4 = head.as_mut_ptr())).bind_parameter_object(),
                         (temporary!(__tmp_5 = head.as_mut_ptr().offset((3) as isize)))
                             .bind_parameter_object(),
-                        |__dst, __src| {
-                            let (__return, (__arg0,)) = (__dst, (__src,));
-                            let __arg0 = (__arg0.as_ptr() as *mut u8);
-                            __return.write((*__arg0));
-                        },
                     );
                 };
                 __v
@@ -384,11 +374,6 @@ pub unsafe fn emplace_from_element_14(mut v: *mut CxxVector<CxxVector<u8>>) {
                         ParameterObject::bind(&raw mut __pos),
                         (temporary!(__tmp_6 = p)).bind_parameter_object(),
                         (temporary!(__tmp_7 = p.offset((3) as isize))).bind_parameter_object(),
-                        |__dst, __src| {
-                            let (__return, (__arg0,)) = (__dst, (__src,));
-                            let __arg0 = (__arg0.as_ptr() as *mut u8);
-                            __return.write((*__arg0));
-                        },
                     );
                 };
                 __v
@@ -477,11 +462,6 @@ pub unsafe fn emplace_from_sibling_18(mut s: *mut Bytes) {
                         ParameterObject::bind(&raw mut __pos),
                         (temporary!(__tmp_8 = p)).bind_parameter_object(),
                         (temporary!(__tmp_9 = p.offset((3) as isize))).bind_parameter_object(),
-                        |__dst, __src| {
-                            let (__return, (__arg0,)) = (__dst, (__src,));
-                            let __arg0 = (__arg0.as_ptr() as *mut u8);
-                            __return.write((*__arg0));
-                        },
                     );
                 };
                 __v
@@ -511,7 +491,8 @@ pub unsafe fn push_addresses_19(
             (&mut __end1).bind_lvalue_const(),
         ) {
             let chunk: *mut Chunk =
-                &mut (*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+                &mut (*((Indirection::indirection((&mut __begin1).bind_lvalue_const())).as_ptr()
+                    as *mut Chunk));
             {
                 temporary!(__tmp_10: *mut Chunk = ZeroInitialization::zero_init());
                 CxxVector::push_back_rvalue(
