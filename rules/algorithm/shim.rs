@@ -50,7 +50,6 @@ pub fn stable_sort<I, T, C>(
         *value.borrow()
     };
     let mut order: Vec<isize> = (0..n).collect();
-    // TODO: C++ calls less only once per comparison; this calls it twice.
     order.sort_by(|&x, &y| {
         if less(at(x), at(y)) {
             std::cmp::Ordering::Less
@@ -99,7 +98,6 @@ pub unsafe fn stable_sort_unsafe<I, T, C>(
             value
         };
         let mut order: Vec<isize> = (0..n).collect();
-        // TODO: C++ calls less only once per comparison; this calls it twice.
         order.sort_by(|&x, &y| {
             if less(at(x), at(y)) {
                 std::cmp::Ordering::Less
