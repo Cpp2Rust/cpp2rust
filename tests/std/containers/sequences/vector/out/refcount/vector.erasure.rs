@@ -127,7 +127,11 @@ pub fn test_4() {
     assert!(
         (CxxVector::erase_if(
             (v.as_pointer()).bind_lvalue(),
-            (is_odd_2).bind_parameter_object()
+            ((Rc::new(RefCell::new(
+                FnPtr::<fn(LvalueRef<Const<i32>>) -> bool>::new(is_odd_2)
+            )))
+            .as_pointer())
+            .bind_parameter_object()
         ) == 3_usize)
     );
     assert!(
@@ -138,7 +142,8 @@ pub fn test_4() {
     assert!(
         (CxxVector::erase_if(
             (v.as_pointer()).bind_lvalue(),
-            (is_negative_3).bind_parameter_object()
+            ((Rc::new(RefCell::new(FnPtr::<fn(i32) -> bool>::new(is_negative_3)))).as_pointer())
+                .bind_parameter_object()
         ) == 0_usize)
     );
     assert!((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 2_usize));

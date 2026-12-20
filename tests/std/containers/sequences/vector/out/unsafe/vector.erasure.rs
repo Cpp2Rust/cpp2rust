@@ -111,7 +111,8 @@ pub unsafe fn test_4() {
     assert!(
         ((CxxVector::erase_if(
             (&mut v).bind_lvalue(),
-            (is_odd_2 as unsafe fn(LvalueRef<Const<i32>>) -> bool).bind_parameter_object()
+            (&mut (Some(is_odd_2 as unsafe fn(LvalueRef<Const<i32>>) -> bool)))
+                .bind_parameter_object()
         )) == (3_usize))
     );
     assert!(
@@ -122,7 +123,7 @@ pub unsafe fn test_4() {
     assert!(
         ((CxxVector::erase_if(
             (&mut v).bind_lvalue(),
-            (is_negative_3 as unsafe fn(i32) -> bool).bind_parameter_object()
+            (&mut (Some(is_negative_3 as unsafe fn(i32) -> bool))).bind_parameter_object()
         )) == (0_usize))
     );
     assert!(((CxxVector::size((&mut v).bind_lvalue_const())) == (2_usize)));

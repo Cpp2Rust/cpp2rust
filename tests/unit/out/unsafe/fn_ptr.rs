@@ -79,23 +79,24 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut fn_: Option<unsafe fn(*mut ::libc::c_void) -> i32> = None;
     assert!(((fn_).is_none()));
-    assert!(((fn_) != (Some(my_foo_0))));
-    fn_ = Some(my_foo_0);
+    assert!(((fn_) != (Some(my_foo_0 as unsafe fn(*mut ::libc::c_void) -> i32))));
+    fn_ = Some(my_foo_0 as unsafe fn(*mut ::libc::c_void) -> i32);
     assert!((!((fn_).is_none())));
-    assert!(((fn_) == (Some(my_foo_0))));
+    assert!(((fn_) == (Some(my_foo_0 as unsafe fn(*mut ::libc::c_void) -> i32))));
     let mut a: i32 = 10;
     assert!(((foo_1(fn_, (&mut a as *mut i32),)) == (a)));
-    let mut ul_fn: Option<unsafe fn(u64) -> u64> = (Some(twice_2));
+    let mut ul_fn: Option<unsafe fn(u64) -> u64> = (Some(twice_2 as unsafe fn(u64) -> u64));
     let mut n: usize = 21_usize;
     let mut r: usize = ((ul_fn).unwrap()((n as u64)) as usize);
     assert!(((r) == (42_usize)));
-    let mut ul_ref_fn: Option<unsafe fn(LvalueRef<u64>) -> u64> = (Some(twice_in_place_3));
+    let mut ul_ref_fn: Option<unsafe fn(LvalueRef<u64>) -> u64> =
+        (Some(twice_in_place_3 as unsafe fn(LvalueRef<u64>) -> u64));
     let mut m: usize = 21_usize;
     let mut q: usize =
         ((ul_ref_fn).unwrap()(LvalueRef::bind(&mut *(&raw mut m).cast::<u64>())) as usize);
     assert!(((q) == (42_usize)));
     assert!(((m) == (42_usize)));
-    assert!(((call_fn_5(Some(ret_size_4), 3,)) == (8_usize)));
+    assert!(((call_fn_5(Some(ret_size_4 as unsafe fn(i32) -> usize), 3,)) == (8_usize)));
     object!(hh, (HashHolder_unsigned_long__ptr__bool__), |hh| {
         temporary!(__tmp_0: Option<unsafe fn(bool ,) -> u64 > = ZeroInitialization::zero_init());
         HashHolder_unsigned_long__ptr__bool__::constructor_1(
@@ -104,16 +105,17 @@ unsafe fn main_0() -> i32 {
                 __tmp_0 = std::mem::transmute::<
                     Option<unsafe fn(bool) -> usize>,
                     Option<unsafe fn(bool) -> u64>,
-                >(Some(identity_hash_6))
+                >(Some(identity_hash_6 as unsafe fn(bool) -> usize))
             )),
         )
     });
     assert!((((hh.h).unwrap()(true,)) == (1_u64)));
-    let mut handler: Option<unsafe fn(i32)> = Some(add_to_total_8);
+    let mut handler: Option<unsafe fn(i32)> = Some(add_to_total_8 as unsafe fn(i32));
     (handler).unwrap()(2);
     (handler).unwrap()(3);
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut total_7)) == (5)));
-    let mut pf: Option<unsafe fn(ParameterObject<(i32, i32)>) -> i32> = Some(pair_sum_9);
+    let mut pf: Option<unsafe fn(ParameterObject<(i32, i32)>) -> i32> =
+        Some(pair_sum_9 as unsafe fn(ParameterObject<(i32, i32)>) -> i32);
     {
         temporary!(__tmp_1: (i32, i32) = ZeroInitialization::zero_init());
         assert!(
@@ -124,7 +126,7 @@ unsafe fn main_0() -> i32 {
         )
     };
     let mut sf: Option<unsafe fn(ParameterObject<Vec<libc::c_char>>) -> usize> =
-        Some(string_size_10);
+        Some(string_size_10 as unsafe fn(ParameterObject<Vec<libc::c_char>>) -> usize);
     {
         temporary!(__tmp_2: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!(
@@ -143,7 +145,8 @@ unsafe fn main_0() -> i32 {
             }) == (3_usize))
         )
     };
-    let mut vf: Option<unsafe fn(ParameterObject<CxxVector<i32>>) -> i32> = Some(vector_sum_11);
+    let mut vf: Option<unsafe fn(ParameterObject<CxxVector<i32>>) -> i32> =
+        Some(vector_sum_11 as unsafe fn(ParameterObject<CxxVector<i32>>) -> i32);
     {
         temporary!(__tmp_3: CxxVector<i32> = ZeroInitialization::zero_init());
         assert!(
@@ -162,7 +165,8 @@ unsafe fn main_0() -> i32 {
             }) == (3))
         )
     };
-    let mut of: Option<unsafe fn(libcc2rs::StrongOrdering) -> bool> = Some(is_less_12);
+    let mut of: Option<unsafe fn(libcc2rs::StrongOrdering) -> bool> =
+        Some(is_less_12 as unsafe fn(libcc2rs::StrongOrdering) -> bool);
     assert!(
         ((of).unwrap()(libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
             &(1),

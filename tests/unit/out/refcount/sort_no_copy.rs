@@ -301,7 +301,11 @@ fn main_0() -> i32 {
                 (__tmp_5.as_pointer()).write(CxxVector::end((vec_.as_pointer()).bind_lvalue()))
             ))
             .bind_parameter_object(),
-            (greater_2).bind_parameter_object(),
+            ((Rc::new(RefCell::new(FnPtr::<
+                fn(LvalueRef<Const<Tracked>>, LvalueRef<Const<Tracked>>) -> bool,
+            >::new(greater_2))))
+            .as_pointer())
+            .bind_parameter_object(),
         )
     };
     assert!(
@@ -371,7 +375,11 @@ fn main_0() -> i32 {
                 (__tmp_10.as_pointer()).write(CxxVector::end((vec_.as_pointer()).bind_lvalue()))
             ))
             .bind_parameter_object(),
-            (greater_2).bind_parameter_object(),
+            ((Rc::new(RefCell::new(FnPtr::<
+                fn(LvalueRef<Const<Tracked>>, LvalueRef<Const<Tracked>>) -> bool,
+            >::new(greater_2))))
+            .as_pointer())
+            .bind_parameter_object(),
         )
     };
     assert!(

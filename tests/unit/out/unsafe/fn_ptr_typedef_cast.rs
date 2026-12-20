@@ -42,22 +42,27 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((call_with_ulong_0(Some(same_type_1),)) == (4_u64)));
+    assert!(((call_with_ulong_0(Some(same_type_1 as unsafe fn(u64) -> u64),)) == (4_u64)));
     assert!(
         ((call_with_ulong_0(std::mem::transmute::<
             Option<unsafe fn(usize) -> u64>,
             Option<unsafe fn(u64) -> u64>,
-        >(Some(via_size_t_param_2)),))
+        >(Some(
+            via_size_t_param_2 as unsafe fn(usize) -> u64
+        )),))
             == (4_u64))
     );
     assert!(
         ((call_with_ulong_0(std::mem::transmute::<
             Option<unsafe fn(u64) -> usize>,
             Option<unsafe fn(u64) -> u64>,
-        >(Some(via_size_t_return_3)),))
+        >(Some(
+            via_size_t_return_3 as unsafe fn(u64) -> usize
+        )),))
             == (4_u64))
     );
-    let mut original: Option<unsafe fn(usize) -> u64> = Some(via_size_t_param_2);
+    let mut original: Option<unsafe fn(usize) -> u64> =
+        Some(via_size_t_param_2 as unsafe fn(usize) -> u64);
     let mut adapted: Option<unsafe fn(u64) -> u64> = std::mem::transmute::<
         Option<unsafe fn(usize) -> u64>,
         Option<unsafe fn(u64) -> u64>,
@@ -68,16 +73,17 @@ unsafe fn main_0() -> i32 {
     >(adapted);
     assert!(((back) == (original)));
     assert!((((back).unwrap()(5_usize,)) == (5_u64)));
-    let mut scaled: Option<unsafe fn(pair, u64) -> u64> = std::mem::transmute::<
-        Option<unsafe fn(pair, usize) -> u64>,
-        Option<unsafe fn(pair, u64) -> u64>,
-    >(Some(pair_scaled_4));
+    let mut scaled: Option<unsafe fn(pair, u64) -> u64> =
+        std::mem::transmute::<
+            Option<unsafe fn(pair, usize) -> u64>,
+            Option<unsafe fn(pair, u64) -> u64>,
+        >(Some(pair_scaled_4 as unsafe fn(pair, usize) -> u64));
     let mut p: pair = pair { a: 3, b: 4 };
     assert!((((scaled).unwrap()(p, 10_u64,)) == (34_u64)));
-    let mut make: Option<unsafe fn(u64) -> pair> = std::mem::transmute::<
-        Option<unsafe fn(usize) -> pair>,
-        Option<unsafe fn(u64) -> pair>,
-    >(Some(make_pair_5));
+    let mut make: Option<unsafe fn(u64) -> pair> =
+        std::mem::transmute::<Option<unsafe fn(usize) -> pair>, Option<unsafe fn(u64) -> pair>>(
+            Some(make_pair_5 as unsafe fn(usize) -> pair),
+        );
     let mut q: pair = (make).unwrap()(5_u64);
     assert!(((q.a) == (5)));
     assert!(((q.b) == (10)));

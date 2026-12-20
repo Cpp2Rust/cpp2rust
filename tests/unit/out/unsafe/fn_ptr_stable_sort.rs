@@ -60,7 +60,9 @@ unsafe fn main_0() -> i32 {
                 (&raw mut __tmp_1).write(CxxVector::end((&mut v).bind_lvalue()))
             ))
             .bind_parameter_object(),
-            (Compare_0 as unsafe fn(LvalueRef<Const<Item>>, LvalueRef<Const<Item>>) -> bool)
+            (&mut (Some(
+                Compare_0 as unsafe fn(LvalueRef<Const<Item>>, LvalueRef<Const<Item>>) -> bool,
+            )))
                 .bind_parameter_object(),
         )
     };
@@ -81,7 +83,9 @@ unsafe fn main_0() -> i32 {
                 (&raw mut __tmp_3).write(CxxVector::end((&mut v).bind_lvalue()))
             ))
             .bind_parameter_object(),
-            (CompareDesc_1 as unsafe fn(LvalueRef<Const<Item>>, LvalueRef<Const<Item>>) -> bool)
+            (&mut (Some(
+                CompareDesc_1 as unsafe fn(LvalueRef<Const<Item>>, LvalueRef<Const<Item>>) -> bool,
+            )))
                 .bind_parameter_object(),
         )
     };

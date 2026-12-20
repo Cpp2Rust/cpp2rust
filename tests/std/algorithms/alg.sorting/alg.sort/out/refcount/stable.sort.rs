@@ -58,7 +58,14 @@ pub fn test_1() {
                 (__tmp_1.as_pointer()).write(CxxVector::end((v.as_pointer()).bind_lvalue()))
             ))
             .bind_parameter_object(),
-            (by_key_0).bind_parameter_object(),
+            ((Rc::new(RefCell::new(FnPtr::<
+                fn(
+                    LvalueRef<Const<p4_function_pointer_Item>>,
+                    LvalueRef<Const<p4_function_pointer_Item>>,
+                ) -> bool,
+            >::new(by_key_0))))
+            .as_pointer())
+            .bind_parameter_object(),
         )
     };
     assert!(

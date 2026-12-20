@@ -324,7 +324,10 @@ unsafe fn main_0() -> i32 {
                 (&raw mut __tmp_5).write(CxxVector::end((&mut vec_).bind_lvalue()))
             ))
             .bind_parameter_object(),
-            (greater_2 as unsafe fn(LvalueRef<Const<Tracked>>, LvalueRef<Const<Tracked>>) -> bool)
+            (&mut (Some(
+                greater_2
+                    as unsafe fn(LvalueRef<Const<Tracked>>, LvalueRef<Const<Tracked>>) -> bool,
+            )))
                 .bind_parameter_object(),
         )
     };
@@ -387,7 +390,10 @@ unsafe fn main_0() -> i32 {
                 (&raw mut __tmp_10).write(CxxVector::end((&mut vec_).bind_lvalue()))
             ))
             .bind_parameter_object(),
-            (greater_2 as unsafe fn(LvalueRef<Const<Tracked>>, LvalueRef<Const<Tracked>>) -> bool)
+            (&mut (Some(
+                greater_2
+                    as unsafe fn(LvalueRef<Const<Tracked>>, LvalueRef<Const<Tracked>>) -> bool,
+            )))
                 .bind_parameter_object(),
         )
     };

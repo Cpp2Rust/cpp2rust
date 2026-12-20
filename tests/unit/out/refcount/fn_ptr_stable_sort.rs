@@ -62,7 +62,11 @@ fn main_0() -> i32 {
                 (__tmp_1.as_pointer()).write(CxxVector::end((v.as_pointer()).bind_lvalue()))
             ))
             .bind_parameter_object(),
-            (Compare_0).bind_parameter_object(),
+            ((Rc::new(RefCell::new(FnPtr::<
+                fn(LvalueRef<Const<Item>>, LvalueRef<Const<Item>>) -> bool,
+            >::new(Compare_0))))
+            .as_pointer())
+            .bind_parameter_object(),
         )
     };
     assert!(
@@ -88,7 +92,13 @@ fn main_0() -> i32 {
                 (__tmp_3.as_pointer()).write(CxxVector::end((v.as_pointer()).bind_lvalue()))
             ))
             .bind_parameter_object(),
-            (CompareDesc_1).bind_parameter_object(),
+            ((Rc::new(RefCell::new(
+                (FnPtr::<fn(LvalueRef<Const<Item>>, LvalueRef<Const<Item>>) -> bool>::new(
+                    CompareDesc_1,
+                )),
+            )))
+            .as_pointer())
+            .bind_parameter_object(),
         )
     };
     assert!(

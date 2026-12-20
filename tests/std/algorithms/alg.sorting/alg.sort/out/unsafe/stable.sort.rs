@@ -55,11 +55,13 @@ pub unsafe fn test_1() {
                 (&raw mut __tmp_1).write(CxxVector::end((&mut v).bind_lvalue()))
             ))
             .bind_parameter_object(),
-            (by_key_0
-                as unsafe fn(
-                    LvalueRef<Const<p4_function_pointer_Item>>,
-                    LvalueRef<Const<p4_function_pointer_Item>>,
-                ) -> bool)
+            (&mut (Some(
+                by_key_0
+                    as unsafe fn(
+                        LvalueRef<Const<p4_function_pointer_Item>>,
+                        LvalueRef<Const<p4_function_pointer_Item>>,
+                    ) -> bool,
+            )))
                 .bind_parameter_object(),
         )
     };

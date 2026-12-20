@@ -277,7 +277,11 @@ pub fn test_20() {
                 (__tmp_1.as_pointer()).write(CxxVector::end((values.as_pointer()).bind_lvalue()))
             ))
             .bind_parameter_object(),
-            (descending_19).bind_parameter_object(),
+            ((Rc::new(RefCell::new(FnPtr::<
+                fn(LvalueRef<Const<i32>>, LvalueRef<Const<i32>>) -> bool,
+            >::new(descending_19))))
+            .as_pointer())
+            .bind_parameter_object(),
         )
     };
     assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), (0_usize)).read()) == 5));

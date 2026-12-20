@@ -23,7 +23,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((test_1(Some(test1_0),)) == (1)));
+    assert!(((test_1(Some(test1_0 as unsafe fn() -> bool),)) == (1)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}
