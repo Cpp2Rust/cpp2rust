@@ -266,8 +266,12 @@ public:
   void EmitDeallocation(clang::CXXDeleteExpr *expr,
                         const std::string &argument_as_string);
 
-  virtual void SetUFCSReceiver(clang::Expr *base, bool is_arrow,
-                               const clang::CXXMethodDecl *method);
+  std::string ConvertReceiver(clang::Expr *base, bool is_arrow,
+                              const clang::CXXMethodDecl *method);
+
+  virtual std::string
+  ConvertReceiverPointer(clang::Expr *base, bool is_arrow,
+                         const clang::CXXMethodDecl *method);
 
   void ConvertUserOperatorCall(clang::CXXOperatorCallExpr *expr);
 
@@ -278,6 +282,8 @@ public:
   virtual std::string GetUFCSName(const clang::CXXMethodDecl *method) const;
 
   virtual bool ThisIsRustPtr() const;
+
+  const char *ThisName() const;
 
   void ConvertCXXConstructorBody(clang::CXXConstructorDecl *decl);
   // The object that decl constructs, before its body runs.
@@ -324,9 +330,11 @@ public:
 
   virtual std::string GetReturnSlotArg(std::string_view receiver) const;
 
-  void InitializeReturnSlot(clang::QualType type, clang::Expr *value);
+  void InitializeReturnSlot(clang::QualType type, clang::Expr *value,
+                            std::string_view slot = "__return");
 
-  std::string GetReturnSlotParam(clang::QualType type);
+  std::string GetReturnSlotParam(clang::QualType type,
+                                 std::string_view name = "__return");
 
   virtual bool VisitCXXConstructorDecl(clang::CXXConstructorDecl *decl);
 
@@ -1226,8 +1234,6 @@ protected:
   clang::FunctionDecl *curr_function_ = nullptr;
   clang::Expr *return_value_ = nullptr;
   bool in_function_formals_ = false;
-
-  std::string ufcs_receiver_;
 
   bool in_const_initializer_ = false;
   bool constant_evaluated_ = false;

@@ -33,7 +33,7 @@ ConverterRefCount::ConverterRefCount(
 }
 
 void ConverterRefCount::EmitFilePreamble() {
-  StrCat(R"(
+  StrCat(R"(#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -750,11 +750,8 @@ ConverterRefCount::GetSelfMaybeWithMut(const clang::CXXMethodDecl *decl) {
   if (TakesReferenceReceiver(decl)) {
     return Converter::GetSelfMaybeWithMut(decl);
   }
-  if (GetRecordTrait(decl)) {
-    return "this: Ptr<Self>";
-  }
-  if (IsMethodOnPtr(decl)) {
-    return "this: Ptr<Self>";
+  if (GetRecordTrait(decl) || IsMethodOnPtr(decl)) {
+    return "self: Ptr<Self>";
   }
   return NeedsMutAccess(decl, decl->getThisType()->getPointeeType())
              ? "&mut self"
@@ -1734,8 +1731,8 @@ bool ConverterRefCount::VisitMemberExpr(clang::MemberExpr *expr) {
   if (auto *method = clang::dyn_cast<clang::CXXMethodDecl>(member);
       method && !known) {
     if (IsMethodOnPtr(method)) {
-      SetUFCSReceiver(expr->getBase(), expr->isArrow(), method);
-      StrCat(GetUFCSName(method), token::kDoubleColon, GetMethodName(method));
+      StrCat(ConvertReceiver(expr->getBase(), expr->isArrow(), method),
+             token::kDot, GetMethodName(method));
       MarkFresh();
       return false;
     }
@@ -3550,57 +3547,44 @@ bool ConverterRefCount::ShouldConvertMethod(const clang::CXXMethodDecl *decl) {
   return Converter::ShouldConvertMethod(decl);
 }
 
-bool ConverterRefCount::ReceivesThis() const {
-  auto *method = clang::dyn_cast_or_null<clang::CXXMethodDecl>(curr_function_);
-  return method && (GetMethodTrait(method) || GetInitMethod(method));
-}
-
-const char *ConverterRefCount::SelfName() const {
-  return ReceivesThis() || ThisIsRustPtr() ? "this" : keyword::kSelfValue;
-}
-
 bool ConverterRefCount::ThisIsRustPtr() const {
   auto *method = clang::dyn_cast_or_null<clang::CXXMethodDecl>(curr_function_);
   return method && (IsMethodOnPtr(method) ||
                     clang::isa<clang::CXXConstructorDecl>(method));
 }
 
-void ConverterRefCount::SetUFCSReceiver(clang::Expr *base, bool is_arrow,
-                                        const clang::CXXMethodDecl *method) {
+std::string
+ConverterRefCount::ConvertReceiverPointer(clang::Expr *base, bool is_arrow,
+                                          const clang::CXXMethodDecl *method) {
   if (!TakesReferenceReceiver(method)) {
-    Converter::SetUFCSReceiver(base, is_arrow, method);
-    return;
+    return Converter::ConvertReceiverPointer(base, is_arrow, method);
   }
   bool base_is_pointer = is_arrow && !clang::isa<clang::CXXOperatorCallExpr>(
                                          base->IgnoreParenImpCasts());
   if (clang::isa<clang::CXXThisExpr>(base->IgnoreParenImpCasts()) &&
       !AsLambdaOperatorCall(curr_function_)) {
-    if (ThisIsRustPtr()) {
-      ufcs_receiver_ = std::format("{}.clone()", SelfName());
-    } else {
-      ufcs_receiver_ = ConvertFreshPointer(base);
-    }
-    return;
+    return ThisIsRustPtr() ? std::format("{}.clone()", ThisName())
+                           : ConvertFreshPointer(base);
   }
   if (IsTemporaryObject(ctx_, base) && base->getType()->isRecordType() &&
       !IsReferenceType(base->IgnoreImplicit())) {
     if (full_expression_temporaries_) {
-      ufcs_receiver_ =
+      return std::format(
+          "({})",
           CreateTemporary(base, ctx_.getLValueReferenceType(base->getType()))
-              .Expression();
-      return;
+              .Expression());
     }
     PushConversionKind push(*this, ConversionKind::FullRefCount);
-    ufcs_receiver_ = BoxValue(ConvertRValue(base)) + ".as_pointer()";
-    return;
+    return BoxValue(ConvertRValue(base)) + ".as_pointer()";
   }
   bool outer_borrows = std::exchange(borrows_, false);
-  ufcs_receiver_ =
+  auto receiver =
       base_is_pointer ? ConvertFreshRValue(base) : ConvertFreshPointer(base);
   if (borrows_) {
-    ufcs_receiver_ = std::format("{{ {} }}", ufcs_receiver_);
+    receiver = std::format("({{ {} }})", receiver);
   }
   borrows_ = outer_borrows;
+  return receiver;
 }
 
 std::string
@@ -3631,18 +3615,18 @@ std::string ConverterRefCount::ConvertObjectOperand(clang::Expr *expr,
 
 std::string
 ConverterRefCount::GetAssignmentTraitSignature(const RecordTrait &trait) const {
-  return std::format("fn {}(this: LvalueRef<Self>, src: {}) -> LvalueRef<Self>",
+  return std::format("fn {}(self: LvalueRef<Self>, src: {}) -> LvalueRef<Self>",
                      trait.method, GetCopyOrMoveSourceType(trait));
 }
 
 const char *ConverterRefCount::GetConstructorSelf() const {
-  return "this: Ptr<Self>";
+  return "self: Ptr<Self>";
 }
 
 std::string
 ConverterRefCount::ConvertConstructorFieldWrite(const std::string &field_name,
                                                 const std::string &value) {
-  return std::format("field!({}, {}).write({});", SelfName(), field_name,
+  return std::format("field!({}, {}).write({});", ThisName(), field_name,
                      value);
 }
 
@@ -3677,7 +3661,7 @@ ConverterRefCount::GetPlacementReceiver(std::string_view name) const {
 
 std::string
 ConverterRefCount::GetFieldPlacementReceiver(std::string_view field) const {
-  return GetFieldReceiver(SelfName(), field);
+  return GetFieldReceiver(ThisName(), field);
 }
 
 std::string ConverterRefCount::GetFieldReceiver(std::string_view receiver,
@@ -3698,7 +3682,7 @@ void ConverterRefCount::ConvertStoredValue(clang::QualType type,
 }
 
 const char *ConverterRefCount::GetDelegatingReceiver() const {
-  return "this.clone()";
+  return "self.clone()";
 }
 
 // An unboxed variable has no storage to construct in.
@@ -3746,10 +3730,10 @@ bool ConverterRefCount::VisitCXXThisExpr(
     }
     return false;
   }
-  if (ReceivesThis() || ThisIsRustPtr()) {
-    StrCat(SelfName());
+  if (Converter::ThisIsRustPtr()) {
+    StrCat(ThisName());
   } else {
-    StrCat("(*", SelfName(), ')');
+    StrCat("(*", ThisName(), ')');
   }
   MarkNotFresh();
   return false;

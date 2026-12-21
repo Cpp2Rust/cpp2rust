@@ -44,7 +44,8 @@ std::set<std::pair<std::string, std::string>>
 
 void Converter::EmitFilePreamble() {
   // The body of an unsafe fn is an unsafe context, as in Rust 2021.
-  StrCat(R"(#![allow(unsafe_op_in_unsafe_fn)]
+  StrCat(R"(#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
+#![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
 extern crate libcc2rs;
@@ -672,6 +673,16 @@ void Converter::EmitRequirementMethod(const clang::FunctionDecl *method) {
   unsigned fixed =
       has_pack ? pattern->getNumParams() - 1 : method->getNumParams();
   auto params = method->parameters();
+  static constexpr llvm::StringRef kReceiverMethods[] = {"construct",
+                                                         "assign_from", "swap"};
+  bool has_receiver = llvm::is_contained(kReceiverMethods, method->getName());
+  std::string_view slot =
+      has_receiver ? keyword::kSelfValue : std::string_view("__return");
+  auto param_name = [&](const clang::ParmVarDecl *param) {
+    return has_receiver && !storage && param == params.front()
+               ? std::string(keyword::kSelfValue)
+               : GetNamedDeclAsString(param);
+  };
   auto spell_param = [&](const clang::ParmVarDecl *param) {
     auto type = param->getType();
     return IsReferenceToObject(type) ? GetReferenceMarkerAsString(type)
@@ -682,14 +693,13 @@ void Converter::EmitRequirementMethod(const clang::FunctionDecl *method) {
     PushParen paren(*this);
     if (storage && result->isReferenceType()) {
       StrCat(std::format(
-          "__return: {},",
+          "{}: {},", slot,
           GetStoragePointerAsString(GetRequirementArgAsString(result))));
     } else if (storage) {
-      StrCat(GetReturnSlotParam(result));
+      StrCat(GetReturnSlotParam(result, slot));
     }
     for (auto *param : params.take_front(fixed)) {
-      StrCat(std::format("{}: {},", GetNamedDeclAsString(param),
-                         spell_param(param)));
+      StrCat(std::format("{}: {},", param_name(param), spell_param(param)));
     }
     if (has_pack) {
       std::string tuple = "__args: (";
@@ -712,9 +722,9 @@ void Converter::EmitRequirementMethod(const clang::FunctionDecl *method) {
   }
   for (auto *param : params) {
     if (IsReferenceToObject(param->getType())) {
-      auto name = GetNamedDeclAsString(param);
-      StrCat(std::format("let {} = {};", name,
-                         GetReferredObjectPointer(name, param->getType())));
+      StrCat(std::format(
+          "let {} = {};", GetNamedDeclAsString(param),
+          GetReferredObjectPointer(param_name(param), param->getType())));
     }
   }
   ScopedValue push_fn(curr_function_,
@@ -722,7 +732,7 @@ void Converter::EmitRequirementMethod(const clang::FunctionDecl *method) {
   PushExprKind push(*this, ExprKind::Void);
   ConvertFullExpression([&] {
     if (storage) {
-      InitializeReturnSlot(result, expr);
+      InitializeReturnSlot(result, expr, slot);
       return;
     }
     HoistMaterializedTempBindings hoist_temps(*this);
@@ -1360,21 +1370,20 @@ void Converter::AddAssignmentTraits(const clang::CXXRecordDecl *decl) {
     }
     std::string receiver = spelling.receiver;
     if (method->getRefQualifier() == clang::RQ_RValue) {
-      receiver = std::format("{}::bind({})", GetReferenceMarker(true),
+      receiver = std::format("{}.bind_rvalue()",
                              GetReferredObjectPointer(
-                                 "this", ctx_.getLValueReferenceType(
+                                 "self", ctx_.getLValueReferenceType(
                                              ctx_.getCanonicalTagType(decl))));
     }
-    StrCat(std::format("{}::{}({}, {});", GetUFCSName(method),
-                       GetMethodName(method), receiver, arg),
-           "this");
+    StrCat(std::format("{}.{}({});", receiver, GetMethodName(method), arg),
+           keyword::kSelfValue);
   }
 }
 
 std::string
 Converter::GetAssignmentTraitSignature(const RecordTrait &trait) const {
   return std::format(
-      "unsafe fn {}(this: LvalueRef<Self>, src: {}) -> LvalueRef<Self>",
+      "unsafe fn {}(self: LvalueRef<Self>, src: {}) -> LvalueRef<Self>",
       trait.method, GetCopyOrMoveSourceType(trait));
 }
 
@@ -1620,7 +1629,13 @@ std::string Converter::GetMethodName(const clang::CXXMethodDecl *decl) {
     return shared ? name + std::format("_{}", GetMethodIndex(conversion))
                   : name;
   }
-  return GetNamedDeclAsString(decl);
+  auto name = GetNamedDeclAsString(decl);
+  static constexpr std::string_view kReservedNames[] = {
+      "as_ptr", "as_const_ptr", "as_pointer", "clone", "destroy"};
+  if (IsMethodOnPtr(decl) && llvm::is_contained(kReservedNames, name)) {
+    name += '_';
+  }
+  return name;
 }
 
 std::string
@@ -1665,12 +1680,12 @@ std::string Converter::GetSelfMaybeWithMut(const clang::CXXMethodDecl *decl) {
   if (TakesReferenceReceiver(decl)) {
     auto type = decl->getFunctionObjectParameterReferenceType();
     return std::format(
-        "this: {}<{}>", GetReferenceMarker(type->isRValueReferenceType()),
+        "self: {}<{}>", GetReferenceMarker(type->isRValueReferenceType()),
         type.getNonReferenceType().isConstQualified() ? "Const<Self>" : "Self");
   }
   bool is_mut = MethodNeedsMutableReceiver(decl);
   if (GetRecordTrait(decl) || IsMethodOnPtr(decl)) {
-    return is_mut ? "this: *mut Self" : "this: *const Self";
+    return is_mut ? "self: *mut Self" : "self: *const Self";
   }
   return is_mut ? "&mut self" : "&self";
 }
@@ -1715,7 +1730,7 @@ bool Converter::VisitCXXConstructorDecl(clang::CXXConstructorDecl *decl) {
 void Converter::ConvertCXXConstructorBody(clang::CXXConstructorDecl *decl) {
   EmitFunctionPreamble(decl);
   if (ConstructsDefaultValue(decl)) {
-    StrCat("this.write(<Self as Default>::default());");
+    StrCat("self.write(<Self as Default>::default());");
     return;
   }
   EmitConstructorInit(decl);
@@ -1729,7 +1744,7 @@ void Converter::EmitConstructorInit(clang::CXXConstructorDecl *decl) {
       ConstructInPlace(init, GetDelegatingReceiver());
       return;
     }
-    StrCat("this.write");
+    StrCat("self.write");
     {
       PushParen paren(*this);
       Convert((*decl->init_begin())->getInit());
@@ -1766,7 +1781,7 @@ void Converter::EmitConstructorFieldInits(clang::CXXConstructorDecl *decl) {
 std::string
 Converter::ConvertConstructorFieldWrite(const std::string &field_name,
                                         const std::string &value) {
-  return std::format("(&raw mut (*this).{}).write({});", field_name, value);
+  return std::format("(&raw mut (*self).{}).write({});", field_name, value);
 }
 
 bool Converter::VisitFieldDecl(clang::FieldDecl *decl) {
@@ -1943,8 +1958,8 @@ bool Converter::VisitReturnStmt(clang::ReturnStmt *stmt) {
   return false;
 }
 
-void Converter::InitializeReturnSlot(clang::QualType type, clang::Expr *value) {
-  std::string_view slot = "__return";
+void Converter::InitializeReturnSlot(clang::QualType type, clang::Expr *value,
+                                     std::string_view slot) {
   if (BuildsInStorage(value)) {
     ConstructInPlace(value, GetReturnSlotReceiver(slot));
     return;
@@ -2860,19 +2875,6 @@ void Converter::EmitArgList(const CallInfo &info) {
   using Kind = CallArg::Kind;
   PushParen call_args(*this);
 
-  auto *method = clang::dyn_cast_or_null<clang::CXXMethodDecl>(
-      info.expr->getDirectCallee());
-  if (!ufcs_receiver_.empty()) {
-    auto receiver = std::exchange(ufcs_receiver_, std::string());
-    if (method && TakesReferenceReceiver(method)) {
-      receiver = std::format(
-          "{}::bind({})",
-          GetReferenceMarker(method->getRefQualifier() == clang::RQ_RValue),
-          receiver);
-    }
-    StrCat(receiver, token::kComma);
-  }
-
   if (IsReturnSlotCall(info.expr)) {
     assert(in_place_.expr == info.expr);
     StrCat(in_place_.receiver, token::kComma);
@@ -2994,10 +2996,12 @@ void Converter::ConvertUserOperatorCall(clang::CXXOperatorCallExpr *expr) {
   PushBrace brace(*this, block);
   EmitHoistedArgs(info);
   if (auto *method = clang::dyn_cast<clang::CXXMethodDecl>(callee)) {
-    if (method->isInstance()) {
-      SetUFCSReceiver(expr->getArg(0), false, method);
+    if (method->isImplicitObjectMemberFunction()) {
+      StrCat(ConvertReceiver(expr->getArg(0), false, method), token::kDot);
+    } else {
+      StrCat(GetUFCSName(method), token::kDoubleColon);
     }
-    StrCat(GetUFCSName(method), token::kDoubleColon, GetMethodName(method));
+    StrCat(GetMethodName(method));
   } else {
     StrCat(GetNamedDeclAsString(callee->getCanonicalDecl()));
   }
@@ -4525,8 +4529,8 @@ bool Converter::VisitMemberExpr(clang::MemberExpr *expr) {
 
   if (auto *method = clang::dyn_cast<clang::CXXMethodDecl>(member);
       method && IsMethodOnPtr(method) && !Mapper::Contains(ctx_, expr)) {
-    SetUFCSReceiver(expr->getBase(), expr->isArrow(), method);
-    StrCat(GetUFCSName(method), token::kDoubleColon, GetMethodName(method));
+    StrCat(ConvertReceiver(expr->getBase(), expr->isArrow(), method),
+           token::kDot, GetMethodName(method));
     MarkFresh();
     return false;
   }
@@ -4590,34 +4594,52 @@ bool Converter::VisitMemberExpr(clang::MemberExpr *expr) {
   return false;
 }
 
-void Converter::SetUFCSReceiver(clang::Expr *base, bool is_arrow,
-                                const clang::CXXMethodDecl *method) {
+std::string Converter::ConvertReceiver(clang::Expr *base, bool is_arrow,
+                                       const clang::CXXMethodDecl *method) {
+  auto receiver = ConvertReceiverPointer(base, is_arrow, method);
+  if (!TakesReferenceReceiver(method)) {
+    return receiver;
+  }
+  using Marker = TranslationRule::ReferenceMarker;
+  auto type = method->getFunctionObjectParameterReferenceType();
+  bool is_const = type.getNonReferenceType().isConstQualified();
+  auto marker = type->isRValueReferenceType()
+                    ? (is_const ? Marker::kRvalueConst : Marker::kRvalue)
+                    : (is_const ? Marker::kLvalueConst : Marker::kLvalue);
+  return std::format("{}.{}()", receiver,
+                     TranslationRule::GetBindMethod(marker));
+}
+
+std::string
+Converter::ConvertReceiverPointer(clang::Expr *base, bool is_arrow,
+                                  const clang::CXXMethodDecl *method) {
   bool is_mut = MethodNeedsMutableReceiver(method);
   bool takes_pointer = TakesReferenceReceiver(method);
   if (clang::isa<clang::CXXThisExpr>(base->IgnoreParenImpCasts()) &&
       !AsLambdaOperatorCall(curr_function_)) {
     if (takes_pointer) {
-      ufcs_receiver_ = ConvertFreshRValue(base);
-      return;
+      return ConvertFreshRValue(base);
     }
     if (!ThisIsRustPtr()) {
-      ufcs_receiver_ = keyword::kSelfValue;
-      return;
+      return keyword::kSelfValue;
     }
   }
   Buffer buf(*this);
   PushExprKind push(*this, ExprKind::LValue);
-  if (takes_pointer && (is_arrow || !IsTemporaryObject(ctx_, base))) {
-    StrCat(is_mut ? "&raw mut" : "&raw const");
-  } else {
-    StrCat(is_mut ? "&mut" : "&");
+  {
+    PushParen paren(*this);
+    if (takes_pointer && (is_arrow || !IsTemporaryObject(ctx_, base))) {
+      StrCat(is_mut ? "&raw mut" : "&raw const");
+    } else {
+      StrCat(is_mut ? "&mut" : "&");
+    }
+    if (is_arrow) {
+      ConvertArrow(base);
+    } else {
+      Convert(base);
+    }
   }
-  if (is_arrow) {
-    ConvertArrow(base);
-  } else {
-    Convert(base);
-  }
-  ufcs_receiver_ = std::move(buf).str();
+  return std::move(buf).str();
 }
 
 void Converter::ConvertMemberExpr(clang::MemberExpr *expr) {
@@ -4712,6 +4734,12 @@ bool Converter::ThisIsRustPtr() const {
                     clang::isa<clang::CXXConstructorDecl>(method));
 }
 
+const char *Converter::ThisName() const {
+  auto *method = clang::dyn_cast_or_null<clang::CXXMethodDecl>(curr_function_);
+  return method && TakesReferenceReceiver(method) ? "this"
+                                                  : keyword::kSelfValue;
+}
+
 bool Converter::VisitCXXThisExpr(clang::CXXThisExpr *expr) {
   if (auto field = AsLambdaCaptureThis(curr_function_)) {
     auto name = GetNamedDeclAsString(field);
@@ -4721,7 +4749,7 @@ bool Converter::VisitCXXThisExpr(clang::CXXThisExpr *expr) {
     return false;
   }
   if (ThisIsRustPtr()) {
-    StrCat("this");
+    StrCat(ThisName());
   } else {
     PushParen paren(*this);
     StrCat(keyword::kSelfValue, keyword::kAs, ToString(expr->getType()));
@@ -5409,7 +5437,7 @@ std::string Converter::ConvertObjectOperand(clang::Expr *expr, bool is_arrow) {
   return std::move(buf).str();
 }
 
-const char *Converter::GetConstructorSelf() const { return "this: *mut Self"; }
+const char *Converter::GetConstructorSelf() const { return "self: *mut Self"; }
 
 std::string Converter::CreatePlacementStorage(clang::QualType type,
                                               std::string_view name) {
@@ -5430,7 +5458,7 @@ std::string Converter::GetPlacementReceiver(std::string_view name) const {
 }
 
 std::string Converter::GetFieldPlacementReceiver(std::string_view field) const {
-  return GetFieldReceiver("this", field);
+  return GetFieldReceiver(ThisName(), field);
 }
 
 std::string Converter::GetFieldReceiver(std::string_view receiver,
@@ -5443,7 +5471,9 @@ std::string Converter::GetElementReceiver(std::string_view receiver,
   return std::format("&raw mut (*{})[{}]", receiver, index);
 }
 
-const char *Converter::GetDelegatingReceiver() const { return "this"; }
+const char *Converter::GetDelegatingReceiver() const {
+  return keyword::kSelfValue;
+}
 
 bool Converter::CanConstructVarInPlace(const clang::VarDecl *decl) const {
   return true;
@@ -5459,8 +5489,9 @@ std::string Converter::GetReturnSlotArg(std::string_view receiver) const {
   return std::string(receiver);
 }
 
-std::string Converter::GetReturnSlotParam(clang::QualType type) {
-  return std::format("__return: {},",
+std::string Converter::GetReturnSlotParam(clang::QualType type,
+                                          std::string_view name) {
+  return std::format("{}: {},", name,
                      ToString(ctx_.getPointerType(type.getUnqualifiedType())));
 }
 
@@ -6291,7 +6322,7 @@ void Converter::EmitFunctionPreamble(clang::FunctionDecl *decl) {
     }
     StrCat(std::format(
         "let this = {};",
-        GetReferredObjectPointer("this", ctx_.getLValueReferenceType(object))));
+        GetReferredObjectPointer("self", ctx_.getLValueReferenceType(object))));
   }
   for (auto *param : DefinitionParameters(decl)) {
     auto type = param->getType();

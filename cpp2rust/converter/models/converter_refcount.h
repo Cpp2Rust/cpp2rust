@@ -426,12 +426,9 @@ public:
                                   std::string_view index) override;
 
 private:
-  void SetUFCSReceiver(clang::Expr *base, bool is_arrow,
-                       const clang::CXXMethodDecl *method) override;
-
-  bool ReceivesThis() const;
-
-  const char *SelfName() const;
+  std::string
+  ConvertReceiverPointer(clang::Expr *base, bool is_arrow,
+                         const clang::CXXMethodDecl *method) override;
 
   std::string DestroyMembers(const clang::CXXRecordDecl *decl) override;
 

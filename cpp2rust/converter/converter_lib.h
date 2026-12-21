@@ -134,26 +134,26 @@ struct RecordTrait {
 inline constexpr RecordTrait kCopyAssignable{
     "copy_assign",
     "CopyAssignable",
-    {"fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> "
+    {"fn copy_assign(self: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> "
      "LvalueRef<Self>",
-     "this.clone()"},
-    {"unsafe fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) "
+     "self.clone()"},
+    {"unsafe fn copy_assign(self: LvalueRef<Self>, _: LvalueRef<Const<Self>>) "
      "-> LvalueRef<Self>",
-     "this"}};
+     "self"}};
 inline constexpr RecordTrait kMoveAssignable{
     "move_assign",
     "MoveAssignable",
-    {"fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> "
+    {"fn move_assign(self: LvalueRef<Self>, _: RvalueRef<Self>) -> "
      "LvalueRef<Self>",
-     "this.clone()"},
-    {"unsafe fn move_assign(this: LvalueRef<Self>, _: RvalueRef<Self>) -> "
+     "self.clone()"},
+    {"unsafe fn move_assign(self: LvalueRef<Self>, _: RvalueRef<Self>) -> "
      "LvalueRef<Self>",
-     "this"}};
+     "self"}};
 inline constexpr RecordTrait kDestructible{
     "destroy",
     "Destructible",
-    {"fn destroy(this: LvalueRef<Self>)", "this.clone()"},
-    {"unsafe fn destroy(this: LvalueRef<Self>)", "this"}};
+    {"fn destroy(self: LvalueRef<Self>)", "self.clone()"},
+    {"unsafe fn destroy(self: LvalueRef<Self>)", "self"}};
 inline constexpr RecordTrait kTriviallyDefaultConstructible{
     nullptr, "TriviallyDefaultConstructible"};
 inline constexpr RecordTrait kTriviallyDestructible{nullptr,
