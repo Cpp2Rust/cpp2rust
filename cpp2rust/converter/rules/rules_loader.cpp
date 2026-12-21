@@ -690,7 +690,11 @@ private:
     }
     if (IsPack(arg, bindings)) {
       for (const auto &elem : bindings[arg.generic - 1].pack_elements()) {
-        types.push_back(ctx_.getRValueReferenceType(elem.getAsType()));
+        auto type = elem.getAsType();
+        if (!type->isLValueReferenceType()) {
+          type = ctx_.getRValueReferenceType(type);
+        }
+        types.push_back(type);
       }
       return;
     }
