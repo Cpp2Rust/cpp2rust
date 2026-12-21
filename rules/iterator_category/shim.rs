@@ -10,8 +10,8 @@ use crate::{
     EqualityComparable, EqualityComparableUnsafe, Indirection, IndirectionUnsafe, LvalueRef,
     LvalueRefUnsafe, MapNode, MapNodeUnsafe, PostfixDecrement, PostfixDecrementUnsafe,
     PostfixIncrement, PostfixIncrementUnsafe, PrefixDecrement, PrefixDecrementUnsafe,
-    PrefixIncrement, PrefixIncrementUnsafe, Ptr, Subscripting, SubscriptingUnsafe,
-    Subtraction, SubtractionAssignment, SubtractionAssignmentUnsafe, SubtractionUnsafe, Swappable,
+    PrefixIncrement, PrefixIncrementUnsafe, Ptr, Subscripting, SubscriptingUnsafe, Subtraction,
+    SubtractionAssignment, SubtractionAssignmentUnsafe, SubtractionUnsafe, Swappable,
     SwappableUnsafe, TotallyOrdered, TotallyOrderedUnsafe, Value,
 };
 

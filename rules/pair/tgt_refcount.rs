@@ -162,7 +162,10 @@ fn f25<
 ) -> LvalueRef<(Value<T1>, Value<T2>)> {
     let (__first, __second) = a0.with(|__p| (__p.0.as_pointer(), __p.1.as_pointer()));
     T1::assign_from(__first.bind_lvalue(), a1.0.as_pointer().bind_lvalue_const());
-    T2::assign_from(__second.bind_lvalue(), a1.1.as_pointer().bind_lvalue_const());
+    T2::assign_from(
+        __second.bind_lvalue(),
+        a1.1.as_pointer().bind_lvalue_const(),
+    );
     a0.bind_lvalue()
 }
 
