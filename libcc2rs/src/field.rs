@@ -445,6 +445,10 @@ where
         self.address
     }
 
+    fn buffer_depth(&self) -> u32 {
+        u32::from(!C::INLINE)
+    }
+
     fn struct_root(&self) -> Option<usize> {
         C::INLINE.then_some(self.root.as_ptr() as *const () as usize)
     }
@@ -698,6 +702,10 @@ where
 
     fn address(&self) -> usize {
         self.base.address().wrapping_add(self.offset)
+    }
+
+    fn buffer_depth(&self) -> u32 {
+        self.base.kind.buffer_depth() + u32::from(!C::INLINE)
     }
 }
 
@@ -1698,6 +1706,204 @@ mod tests {
         let other: Value<Adjacent> = Rc::new(RefCell::new(adjacent()));
         let a: Ptr<i32> = array_field_ptr!(s, a);
         assert_ne!(a.offset(2), array_field_ptr!(other, b));
+    }
+
+    #[derive(Record, ByteRepr)]
+    #[byte_size(12)]
+    struct LeadingArray {
+        #[offset(0)]
+        a: Box<[i32]>,
+        #[offset(8)]
+        b: i32,
+    }
+
+    #[derive(Record, ByteRepr)]
+    #[byte_size(12)]
+    struct HoldsArray {
+        #[offset(0)]
+        inner: LeadingArray,
+    }
+
+    #[test]
+    fn leading_array_field() {
+        let make = || {
+            Rc::new(RefCell::new(HoldsArray {
+                inner: LeadingArray {
+                    a: Box::new([1, 2]),
+                    b: 3,
+                },
+            }))
+        };
+        let s = make();
+        let other = make();
+        let inner = field_ptr!(s, inner);
+        let a = array_field_ptr!(inner, a);
+        let b = field_ptr!(inner, b);
+        assert_eq!(
+            a.offset(2).reinterpret_cast::<u8>(),
+            b.reinterpret_cast::<u8>()
+        );
+        let _borrow = s.borrow_mut();
+        assert_eq!(a.offset(2), b);
+        assert!(a.offset(1) < b && b < a.offset(3));
+        assert_ne!(a.offset(8), b);
+        assert_ne!(a.offset(2), field_ptr!(field_ptr!(other, inner), b));
+        assert_eq!(a.offset(2) - b, 0);
+    }
+
+    #[derive(Clone, crate::CppRecord)]
+    #[byte_size(1)]
+    struct Empty {}
+
+    #[derive(crate::CppRecord)]
+    #[byte_size(3)]
+    struct Empties {
+        #[offset(0)]
+        #[byte_size(2)]
+        #[array_len(2)]
+        a: Box<[Empty]>,
+        #[offset(2)]
+        b: Empty,
+    }
+
+    #[test]
+    fn leading_array_of_empty_records() {
+        let s = Rc::new(RefCell::new(Empties::zero_init()));
+        let a = field_ptr!(s, a).decay();
+        let b = field_ptr!(s, b);
+        let end = a.offset(2);
+        assert!(a < end);
+        assert_eq!(end, b);
+        assert_eq!(end.cmp(&b), std::cmp::Ordering::Equal);
+        assert!(a < b);
+        assert_eq!(end - b, 0);
+    }
+
+    #[derive(Record, ByteRepr)]
+    #[byte_size(32)]
+    struct LeadingVector {
+        #[offset(0)]
+        #[byte_size(24)]
+        v: Vec<i32>,
+        #[offset(24)]
+        n: i32,
+    }
+
+    #[test]
+    fn leading_vector_field() {
+        let s: Value<LeadingVector> = Rc::new(RefCell::new(LeadingVector {
+            v: vec![1; 25],
+            n: 2,
+        }));
+        let v = field_ptr!(s, v).decay();
+        let n = field_ptr!(s, n);
+        v.offset(24).swap_with(&n, |p| p.read());
+        assert_eq!(s.borrow().n, 1);
+        assert_eq!(s.borrow().v[24], 2);
+        assert_ne!(v.offset(6).cmp(&n), std::cmp::Ordering::Equal);
+        let other = field_ref!(s, v).decay().offset(6);
+        assert_eq!(v.offset(6), other);
+        assert_ne!(other, n);
+        let vu8 = v.offset(6).reinterpret_cast::<u8>();
+        let record = s.as_pointer().reinterpret_cast::<u8>().offset(24);
+        let nu8 = n.reinterpret_cast::<u8>();
+        assert_eq!(record, nu8);
+        assert_ne!(vu8, record);
+        assert_ne!(vu8, nu8);
+        assert_eq!(vu8, other.reinterpret_cast::<u8>());
+    }
+
+    #[test]
+    #[should_panic(expected = "ub: invalid subtraction")]
+    fn subtract_vector_element_and_field() {
+        let s: Value<LeadingVector> = Rc::new(RefCell::new(LeadingVector {
+            v: vec![1; 7],
+            n: 2,
+        }));
+        let _ = field_ptr!(s, v).decay().offset(6) - field_ptr!(s, n);
+    }
+
+    #[derive(Clone, Record)]
+    struct Item {
+        #[offset(0)]
+        data: Box<[i32]>,
+    }
+
+    impl ByteRepr for Item {
+        fn byte_size() -> usize {
+            4
+        }
+    }
+
+    #[derive(Record, ByteRepr)]
+    #[byte_size(20)]
+    struct Items {
+        #[offset(0)]
+        #[byte_size(16)]
+        a: Box<[Item]>,
+        #[offset(16)]
+        b: Item,
+    }
+
+    #[test]
+    fn leading_array_of_records() {
+        let item = |n| Item {
+            data: Box::new([n]),
+        };
+        let s = Rc::new(RefCell::new(Items {
+            a: vec![item(1); 4].into(),
+            b: item(99),
+        }));
+        let a = field_ptr!(s, a).decay();
+        let b = field_ptr!(s, b);
+        a.offset(1).swap_with(&b, |p| p.with(Clone::clone));
+        assert_eq!(s.borrow().a[1].data[0], 99);
+        assert_eq!(s.borrow().b.data[0], 1);
+        let _borrow = s.borrow_mut();
+        assert_eq!(a.offset(4), b);
+        assert_eq!(a.offset(4), array_field_ptr!(s, a).offset(4));
+    }
+
+    #[derive(Record, ByteRepr)]
+    #[byte_size(32)]
+    struct Points {
+        #[offset(0)]
+        #[byte_size(24)]
+        v: Vec<Inner>,
+        #[offset(24)]
+        n: i32,
+    }
+
+    #[derive(Record, ByteRepr)]
+    #[byte_size(24)]
+    struct Vectors {
+        #[offset(0)]
+        #[byte_size(24)]
+        items: Vec<Points>,
+    }
+
+    #[test]
+    fn vector_in_vector_field() {
+        let s = Rc::new(RefCell::new(Vectors {
+            items: vec![Points {
+                v: vec![inner(1); 4],
+                n: 2,
+            }],
+        }));
+        let item = field_ptr!(s, items).decay();
+        let v = field_ref!(item, v).decay().offset(3);
+        assert_eq!(v, field_ptr!(item, v).decay().offset(3));
+        // Both fields are at byte 24, but in different vector buffers.
+        let a = field_ptr!(v, a);
+        let n = field_ptr!(item, n);
+        assert_ne!(a, n);
+        assert_ne!(
+            v.reinterpret_cast::<u8>(),
+            item.reinterpret_cast::<u8>().offset(24)
+        );
+        a.swap_with(&n, |p| p.read());
+        assert_eq!(s.borrow().items[0].n, 1);
+        assert_eq!(s.borrow().items[0].v[3].a, 2);
     }
 
     // A struct with enough fields for Record::locate to search them in

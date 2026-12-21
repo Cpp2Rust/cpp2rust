@@ -255,7 +255,7 @@ pub struct OriginalAlloc {
 enum Storage {
     Alloc(Weak<dyn Any>),
     Field(Weak<dyn Root>, usize),
-    Nested(Rc<dyn Any>, usize),
+    Nested(Rc<dyn Any>, usize, u32),
 }
 
 // The storage passed to the AllocOps of a field.
@@ -305,7 +305,7 @@ impl OriginalAlloc {
     // elements.
     pub(crate) fn nested_parent<T: 'static>(&self) -> Option<Rc<dyn SliceParent<T>>> {
         match &self.storage {
-            Storage::Nested(parent, _) => parent.downcast_ref::<Rc<dyn SliceParent<T>>>().cloned(),
+            Storage::Nested(parent, ..) => parent.downcast_ref::<Rc<dyn SliceParent<T>>>().cloned(),
             _ => None,
         }
     }
@@ -328,7 +328,7 @@ impl OriginalAlloc {
     // in one of their own, and its byte capacity.
     pub(crate) fn own_buffer(&self) -> Option<(usize, usize)> {
         match &self.storage {
-            Storage::Nested(parent, _) => self.ops.own_buffer(&**parent),
+            Storage::Nested(parent, ..) => self.ops.own_buffer(&**parent),
             _ => None,
         }
     }
@@ -336,7 +336,7 @@ impl OriginalAlloc {
     // The Value that holds nested storage.
     pub(crate) fn root(&self) -> Option<Weak<dyn Any>> {
         match &self.storage {
-            Storage::Nested(parent, _) => self.ops.root(&**parent),
+            Storage::Nested(parent, ..) => self.ops.root(&**parent),
             _ => None,
         }
     }
@@ -359,7 +359,11 @@ impl OriginalAlloc {
 
     pub(crate) fn nested<T: ByteRepr>(parent: &Rc<dyn SliceParent<T>>) -> Self {
         Self {
-            storage: Storage::Nested(Rc::new(Rc::clone(parent)), parent.address()),
+            storage: Storage::Nested(
+                Rc::new(Rc::clone(parent)),
+                parent.address(),
+                parent.buffer_depth(),
+            ),
             ops: &NestedOps::<T>(PhantomData),
         }
     }
@@ -372,7 +376,7 @@ impl OriginalAlloc {
                 root: upgrade(root),
                 field: *field,
             }),
-            Storage::Nested(parent, _) => f(&**parent),
+            Storage::Nested(parent, ..) => f(&**parent),
         }
     }
 
@@ -390,6 +394,13 @@ impl OriginalAlloc {
         self.with_storage(|storage| self.ops.total_byte_len(storage))
     }
 
+    pub(crate) fn buffer_depth(&self) -> u32 {
+        match self.storage {
+            Storage::Nested(_, _, depth) => depth,
+            _ => 0,
+        }
+    }
+
     // Stable address used for pointer equality across PtrKind variants.
     pub(crate) fn address(&self) -> usize {
         match &self.storage {
@@ -397,7 +408,7 @@ impl OriginalAlloc {
             Storage::Field(root, field) => {
                 (root.as_ptr() as *const () as usize).wrapping_add(*field)
             }
-            Storage::Nested(_, address) => *address,
+            Storage::Nested(_, address, _) => *address,
         }
     }
 
@@ -411,7 +422,7 @@ impl OriginalAlloc {
                 field.wrapping_add(offset),
             ),
             // The elements of a vector are in an allocation of their own.
-            Storage::Nested(parent, _) => match self.ops.elem_storage(&**parent) {
+            Storage::Nested(parent, ..) => match self.ops.elem_storage(&**parent) {
                 Some(ElemStorage::In(alloc, start)) => alloc.in_value(start.wrapping_add(offset)),
                 _ => (self, offset),
             },
@@ -425,7 +436,7 @@ impl OriginalAlloc {
         match &self.storage {
             Storage::Alloc(_) => (self.value_address(), offset),
             Storage::Field(_, field) => (self.value_address(), field.wrapping_add(offset)),
-            Storage::Nested(parent, address) => match self.ops.elem_storage(&**parent) {
+            Storage::Nested(parent, address, _) => match self.ops.elem_storage(&**parent) {
                 Some(ElemStorage::In(alloc, start)) => {
                     alloc.value_place(start.wrapping_add(offset))
                 }
@@ -440,7 +451,7 @@ impl OriginalAlloc {
         match &self.storage {
             Storage::Alloc(weak) => weak.as_ptr() as *const () as usize,
             Storage::Field(root, _) => root.as_ptr() as *const () as usize,
-            Storage::Nested(_, address) => *address,
+            Storage::Nested(_, address, _) => *address,
         }
     }
 

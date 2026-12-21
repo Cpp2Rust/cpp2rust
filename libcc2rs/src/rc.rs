@@ -124,6 +124,13 @@ pub trait SliceParent<T> {
     fn borrow_slice_mut<'a>(&self, root: &'a SliceRoot) -> RefMut<'a, [T]>;
     fn address(&self) -> usize;
 
+    // How many vector buffers separate the elements from the root.
+    // Each can share the address of the object containing the vector.
+    #[doc(hidden)]
+    fn buffer_depth(&self) -> u32 {
+        0
+    }
+
     // The address of the allocation of the struct that the elements are in,
     // if they are in its memory, as the elements of an array field are.
     fn struct_root(&self) -> Option<usize> {
@@ -168,6 +175,10 @@ where
 
     fn address(&self) -> usize {
         Ptr::address(self)
+    }
+
+    fn buffer_depth(&self) -> u32 {
+        self.kind.buffer_depth() + u32::from(!C::INLINE)
     }
 }
 
@@ -437,6 +448,15 @@ impl<T> Clone for PtrKind<T> {
 }
 
 impl<T> PtrKind<T> {
+    pub(crate) fn buffer_depth(&self) -> u32 {
+        match self {
+            PtrKind::Field(_, _, FieldShape::Vec) => 1,
+            PtrKind::Nested(parent) => parent.buffer_depth(),
+            PtrKind::Reinterpreted(view) => view.alloc.buffer_depth(),
+            _ => 0,
+        }
+    }
+
     fn address(&self) -> usize {
         match self {
             // The address of an Address pointer is its offset.
@@ -516,7 +536,7 @@ impl<T: ByteRepr> Eq for Ptr<T> {}
 impl<T: ByteRepr> Ord for Ptr<T> {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         if self.same_form(other) {
-            return self.byte_offset().cmp(&other.byte_offset());
+            return self.offset.cmp(&other.offset);
         }
         self.cmp_forms(other)
     }
@@ -620,7 +640,7 @@ impl<T> Ptr<T> {
         }
     }
 
-    // For Reinterpreted, Field and Address, Ptr::offset is in bytes. For all other
+    // For Reinterpreted, single fields and Address, the offset is in bytes. For other
     // variants, Ptr::offset is in elements (step = 1). This helper converts
     // between user-facing element counts and the internal offset units.
     #[inline]
@@ -735,8 +755,27 @@ impl<T> Ptr<T> {
     // a view of its bytes.
     #[inline(always)]
     fn same_form(&self, other: &Self) -> bool {
-        std::mem::discriminant(&self.kind) == std::mem::discriminant(&other.kind)
-            && self.kind.address() == other.kind.address()
+        match (&self.kind, &other.kind) {
+            (PtrKind::Field(a, x, s), PtrKind::Field(b, y, t)) => {
+                s == t && x == y && Weak::ptr_eq(a, b)
+            }
+            (PtrKind::Nested(a), PtrKind::Nested(b)) => {
+                Rc::ptr_eq(a, b)
+                    || (a.address() == b.address() && a.buffer_depth() == b.buffer_depth())
+            }
+            (PtrKind::Reinterpreted(a), PtrKind::Reinterpreted(b)) => {
+                a.alloc.address() == b.alloc.address()
+                    && a.alloc.buffer_depth() == b.alloc.buffer_depth()
+            }
+            (PtrKind::StackSingle(a), PtrKind::StackSingle(b))
+            | (PtrKind::HeapSingle(a), PtrKind::HeapSingle(b)) => Weak::ptr_eq(a, b),
+            (PtrKind::StackArray(a), PtrKind::StackArray(b))
+            | (PtrKind::HeapArray(a), PtrKind::HeapArray(b)) => Weak::ptr_eq(a, b),
+            (PtrKind::StackVec(a), PtrKind::StackVec(b))
+            | (PtrKind::HeapVec(a), PtrKind::HeapVec(b)) => Weak::ptr_eq(a, b),
+            (PtrKind::Null, PtrKind::Null) | (PtrKind::Address(_), PtrKind::Address(_)) => true,
+            _ => false,
+        }
     }
 
     // The order of pointers of different forms.
@@ -747,6 +786,12 @@ impl<T> Ptr<T> {
     {
         if self.rank() != 2 || other.rank() != 2 {
             return self.rank().cmp(&other.rank());
+        }
+        // The address of a vector field also identifies its buffer.
+        // Order such buffers separately from inline storage.
+        let buffers = self.kind.buffer_depth().cmp(&other.kind.buffer_depth());
+        if !buffers.is_eq() {
+            return buffers;
         }
         if let (Some(a), Some(b)) = (self.kind.value_address(), other.kind.value_address())
             && a != b
@@ -1308,7 +1353,9 @@ impl<T: ByteRepr> Ptr<T> {
                 rc.borrow_mut().swap(self.offset, other.offset);
             }
             _ => match (self.elem_parent(), other.elem_parent()) {
-                (Some(a), Some(b)) if a.address() == b.address() => {
+                (Some(a), Some(b))
+                    if a.address() == b.address() && a.buffer_depth() == b.buffer_depth() =>
+                {
                     let root = a.root();
                     a.borrow_slice_mut(&root).swap(self.offset, other.offset);
                 }
@@ -1382,6 +1429,7 @@ impl<T: ByteRepr> Sub for Ptr<T> {
         assert!(
             self.rank() == 2
                 && other.rank() == 2
+                && self.kind.buffer_depth() == other.kind.buffer_depth()
                 && (view(&self) || view(&other) || self.kind.address() == other.kind.address()),
             "ub: invalid subtraction"
         );
