@@ -28,8 +28,8 @@ unsafe fn main_0() -> i32 {
             *const (),
             unsafe extern "C" fn(*const ::libc::c_void, *const ::libc::c_void) -> i32,
         >(
-            (cmp_int_0 as unsafe fn(*const ::libc::c_void, *const ::libc::c_void) -> i32)
-                as *const (),
+            (Some(cmp_int_0 as unsafe fn(*const ::libc::c_void, *const ::libc::c_void) -> i32))
+                .expect("ub: null fn pointer call") as *const (),
         )),
     );
     {
@@ -51,8 +51,8 @@ unsafe fn main_0() -> i32 {
             *const (),
             unsafe extern "C" fn(*const ::libc::c_void, *const ::libc::c_void) -> i32,
         >(
-            (cmp_int_0 as unsafe fn(*const ::libc::c_void, *const ::libc::c_void) -> i32)
-                as *const (),
+            (Some(cmp_int_0 as unsafe fn(*const ::libc::c_void, *const ::libc::c_void) -> i32))
+                .expect("ub: null fn pointer call") as *const (),
         )),
     )) as *mut i32);
     assert!((!((hit).is_null())));
@@ -67,8 +67,8 @@ unsafe fn main_0() -> i32 {
             *const (),
             unsafe extern "C" fn(*const ::libc::c_void, *const ::libc::c_void) -> i32,
         >(
-            (cmp_int_0 as unsafe fn(*const ::libc::c_void, *const ::libc::c_void) -> i32)
-                as *const (),
+            (Some(cmp_int_0 as unsafe fn(*const ::libc::c_void, *const ::libc::c_void) -> i32))
+                .expect("ub: null fn pointer call") as *const (),
         )),
     )) as *mut i32);
     assert!(((miss).is_null()));

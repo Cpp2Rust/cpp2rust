@@ -1371,10 +1371,6 @@ void ConverterRefCount::ConvertFunctionToFunctionPointer(
                   GetFunctionRefName(fn_decl)));
 }
 
-std::string ConverterRefCount::ConvertFnPtrPlaceholder(clang::Expr *arg) {
-  return ConvertFnPtrCallee(arg);
-}
-
 void ConverterRefCount::ConvertEqualsNullPtr(clang::Expr *expr) {
   if (expr->getType()->isMemberPointerType()) {
     Converter::ConvertEqualsNullPtr(expr);

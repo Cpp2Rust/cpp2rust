@@ -661,6 +661,26 @@ impl<T: ByteRepr> ParameterObject<T> {
     }
 }
 
+impl<T: ByteRepr> crate::ZeroInitialization for ParameterObject<T> {
+    #[inline]
+    fn zero_init() -> Self {
+        Self(Ptr::null())
+    }
+}
+
+impl<T: ByteRepr + 'static> ByteRepr for ParameterObject<T> {
+    #[inline]
+    fn byte_size() -> usize {
+        std::mem::size_of::<usize>()
+    }
+    fn to_bytes(&self, buf: &mut [u8]) {
+        self.0.to_bytes(buf)
+    }
+    fn from_bytes(buf: &[u8]) -> Self {
+        Self(Ptr::from_bytes(buf))
+    }
+}
+
 pub trait ParameterObjectBinding: Sized {
     type ParameterObject;
 

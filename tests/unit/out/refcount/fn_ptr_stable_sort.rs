@@ -51,49 +51,23 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_0: Value<RandomAccessIterator<Item> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_1: Value<RandomAccessIterator<Item> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            let __first = (temporary!(
+        stable_sort(
+            (temporary!(
                 __tmp_0,
                 (__tmp_0.as_pointer()).write(CxxVector::begin((v.as_pointer()).bind_lvalue()))
             ))
-            .bind_parameter_object();
-            let __last = (temporary!(
+            .bind_parameter_object(),
+            (temporary!(
                 __tmp_1,
                 (__tmp_1.as_pointer()).write(CxxVector::end((v.as_pointer()).bind_lvalue()))
             ))
-            .bind_parameter_object();
-            let __distance: Value<isize> = Rc::new(RefCell::new(0));
-            Subtraction::subtraction(
-                __distance.as_pointer(),
-                __last.as_pointer().bind_lvalue_const(),
-                __first.as_pointer().bind_lvalue_const(),
-            );
-            let __n: isize = __distance.as_pointer().read();
-            let __at = |__i: isize| -> Ptr<Item> {
-                let __index: Value<isize> = Rc::new(RefCell::new(__i));
-                Subscripting::subscripting(
-                    __first.as_pointer().bind_lvalue_const(),
-                    __index.as_pointer().bind_lvalue_const(),
-                )
-                .as_pointer()
-            };
-            let mut __order: Vec<isize> = (0..__n).collect();
-            __order.sort_by(|&__x, &__y| {
-                let __a = __at(__x);
-                let __b = __at(__y);
-                if (Compare_0).call(
-                    __a.clone().bind_lvalue_const(),
-                    __b.clone().bind_lvalue_const(),
-                ) {
-                    std::cmp::Ordering::Less
-                } else if (Compare_0).call(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
-                    std::cmp::Ordering::Greater
-                } else {
-                    std::cmp::Ordering::Equal
-                }
-            });
-            reorder(__order, __at);
-        }
+            .bind_parameter_object(),
+            ((Rc::new(RefCell::new(FnPtr::<
+                fn(LvalueRef<Const<Item>>, LvalueRef<Const<Item>>) -> bool,
+            >::new(Compare_0))))
+            .as_pointer())
+            .bind_parameter_object(),
+        )
     };
     assert!(
         (CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.key) == 1)
@@ -107,49 +81,25 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_2: Value<RandomAccessIterator<Item> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_3: Value<RandomAccessIterator<Item> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            let __first = (temporary!(
+        stable_sort(
+            (temporary!(
                 __tmp_2,
                 (__tmp_2.as_pointer()).write(CxxVector::begin((v.as_pointer()).bind_lvalue()))
             ))
-            .bind_parameter_object();
-            let __last = (temporary!(
+            .bind_parameter_object(),
+            (temporary!(
                 __tmp_3,
                 (__tmp_3.as_pointer()).write(CxxVector::end((v.as_pointer()).bind_lvalue()))
             ))
-            .bind_parameter_object();
-            let __distance: Value<isize> = Rc::new(RefCell::new(0));
-            Subtraction::subtraction(
-                __distance.as_pointer(),
-                __last.as_pointer().bind_lvalue_const(),
-                __first.as_pointer().bind_lvalue_const(),
-            );
-            let __n: isize = __distance.as_pointer().read();
-            let __at = |__i: isize| -> Ptr<Item> {
-                let __index: Value<isize> = Rc::new(RefCell::new(__i));
-                Subscripting::subscripting(
-                    __first.as_pointer().bind_lvalue_const(),
-                    __index.as_pointer().bind_lvalue_const(),
-                )
-                .as_pointer()
-            };
-            let mut __order: Vec<isize> = (0..__n).collect();
-            __order.sort_by(|&__x, &__y| {
-                let __a = __at(__x);
-                let __b = __at(__y);
-                if (CompareDesc_1).call(
-                    __a.clone().bind_lvalue_const(),
-                    __b.clone().bind_lvalue_const(),
-                ) {
-                    std::cmp::Ordering::Less
-                } else if (CompareDesc_1).call(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
-                    std::cmp::Ordering::Greater
-                } else {
-                    std::cmp::Ordering::Equal
-                }
-            });
-            reorder(__order, __at);
-        }
+            .bind_parameter_object(),
+            ((Rc::new(RefCell::new(
+                (FnPtr::<fn(LvalueRef<Const<Item>>, LvalueRef<Const<Item>>) -> bool>::new(
+                    CompareDesc_1,
+                )),
+            )))
+            .as_pointer())
+            .bind_parameter_object(),
+        )
     };
     assert!(
         (CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.key) == 3)

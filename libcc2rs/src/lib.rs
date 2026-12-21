@@ -113,8 +113,10 @@ pub mod __object {
     pub use crate::object::*;
 }
 
-mod callable;
-pub use callable::*;
+mod invocable;
+pub use invocable::{
+    BinaryPredicate, BinaryPredicateUnsafe, Invocable, InvocableUnsafe, Predicate, PredicateUnsafe,
+};
 
 mod inc_dec;
 pub use inc_dec::*;
@@ -175,6 +177,7 @@ pub mod unsafe_model {
     pub use crate::AllocatorsEqualUnsafe as AllocatorsEqual;
     pub use crate::AssignableFromUnsafe as AssignableFrom;
     pub use crate::BidirectionalIteratorUnsafe as BidirectionalIterator;
+    pub use crate::BinaryPredicateUnsafe as BinaryPredicate;
     pub use crate::BitwiseAndAssignmentUnsafe as BitwiseAndAssignment;
     pub use crate::BitwiseAndUnsafe as BitwiseAnd;
     pub use crate::BitwiseNotUnsafe as BitwiseNot;
@@ -229,6 +232,7 @@ pub mod unsafe_model {
     pub use crate::GreaterEqualComparableUnsafe as GreaterEqualComparable;
     pub use crate::GreaterThanComparableUnsafe as GreaterThanComparable;
     pub use crate::IndirectionUnsafe as Indirection;
+    pub use crate::InvocableUnsafe as Invocable;
     pub use crate::IteratorUnsafe as Iterator;
     pub use crate::LeftShiftAssignmentUnsafe as LeftShiftAssignment;
     pub use crate::LeftShiftUnsafe as LeftShift;
@@ -255,6 +259,7 @@ pub mod unsafe_model {
     pub use crate::PointerToMemberUnsafe as PointerToMember;
     pub use crate::PostfixDecrementUnsafe as PostfixDecrement;
     pub use crate::PostfixIncrementUnsafe as PostfixIncrement;
+    pub use crate::PredicateUnsafe as Predicate;
     pub use crate::PrefixDecrementUnsafe as PrefixDecrement;
     pub use crate::PrefixIncrementUnsafe as PrefixIncrement;
     pub use crate::PropagateCopyAssignmentUnsafe as PropagateCopyAssignment;
@@ -313,6 +318,7 @@ pub mod unsafe_model {
     pub use crate::move_if_noexcept_unsafe as move_if_noexcept;
     pub use crate::object_unsafe as object;
     pub use crate::operators_unsafe as operators;
+    pub use crate::stable_sort_unsafe as stable_sort;
     pub use crate::swap_unsafe as swap;
     pub use crate::temporary_unsafe as temporary;
     pub use crate::*;

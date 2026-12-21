@@ -85,46 +85,14 @@ fn f3<
     Constructor::construct(ret, (__it.as_pointer().bind_rvalue(),));
 }
 
-fn f6<T1: CppRandomAccessIterator<T3>, T2, T3: Clone + ByteRepr>(
+fn f6<T1: CppRandomAccessIterator<T3>, T2, T3: ByteRepr>(
     a0: ParameterObject<T1>,
     a1: ParameterObject<T1>,
-    a2: T2,
+    a2: ParameterObject<T2>,
 ) where
-    T2: Callable2<LvalueRef<Const<T3>>, LvalueRef<Const<T3>>, bool>,
+    T2: BinaryPredicate<LvalueRef<T3>, LvalueRef<T3>>,
 {
-    let __first = a0;
-    let __last = a1;
-    let __distance: Value<isize> = Rc::new(RefCell::new(0));
-    Subtraction::subtraction(
-        __distance.as_pointer(),
-        __last.as_pointer().bind_lvalue_const(),
-        __first.as_pointer().bind_lvalue_const(),
-    );
-    let __n: isize = __distance.as_pointer().read();
-    let __at = |__i: isize| -> Ptr<T3> {
-        let __index: Value<isize> = Rc::new(RefCell::new(__i));
-        Subscripting::subscripting(
-            __first.as_pointer().bind_lvalue_const(),
-            __index.as_pointer().bind_lvalue_const(),
-        )
-        .as_pointer()
-    };
-    let mut __order: Vec<isize> = (0..__n).collect();
-    __order.sort_by(|&__x, &__y| {
-        let __a = __at(__x);
-        let __b = __at(__y);
-        if a2.call(
-            __a.clone().bind_lvalue_const(),
-            __b.clone().bind_lvalue_const(),
-        ) {
-            std::cmp::Ordering::Less
-        } else if a2.call(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
-            std::cmp::Ordering::Greater
-        } else {
-            std::cmp::Ordering::Equal
-        }
-    });
-    reorder(__order, __at);
+    stable_sort(a0, a1, a2)
 }
 
 fn f8<
@@ -271,42 +239,6 @@ fn f13<T1: CppInputIterator<T2>, T2: ByteRepr>(
         __out.write_all(&__bytes)
     });
     ret.write(a2)
-}
-
-fn f14<T1: TriviallyCopyable + ByteRepr, T2>(a0: Ptr<T1>, a1: Ptr<T1>, a2: T2)
-where
-    T2: Callable2<T1, T1, bool>,
-{
-    let __first: Value<Ptr<T1>> = Rc::new(RefCell::new(a0));
-    let __last: Value<Ptr<T1>> = Rc::new(RefCell::new(a1));
-    let __distance: Value<isize> = Rc::new(RefCell::new(0));
-    Subtraction::subtraction(
-        __distance.as_pointer(),
-        __last.as_pointer().bind_lvalue_const(),
-        __first.as_pointer().bind_lvalue_const(),
-    );
-    let __n: isize = __distance.as_pointer().read();
-    let __at = |__i: isize| -> Ptr<T1> {
-        let __index: Value<isize> = Rc::new(RefCell::new(__i));
-        Subscripting::subscripting(
-            __first.as_pointer().bind_lvalue_const(),
-            __index.as_pointer().bind_lvalue_const(),
-        )
-        .as_pointer()
-    };
-    let mut __order: Vec<isize> = (0..__n).collect();
-    __order.sort_by(|&__x, &__y| {
-        let __a = __at(__x);
-        let __b = __at(__y);
-        if a2.call(__a.read(), __b.read()) {
-            std::cmp::Ordering::Less
-        } else if a2.call(__b.read(), __a.read()) {
-            std::cmp::Ordering::Greater
-        } else {
-            std::cmp::Ordering::Equal
-        }
-    });
-    reorder(__order, __at);
 }
 
 fn f16<T1: LessThanComparable>(a0: Ptr<T1>, a1: Ptr<T1>) -> Ptr<T1> {
