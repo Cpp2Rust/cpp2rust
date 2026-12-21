@@ -26,6 +26,9 @@ void test() {
 namespace p18_copy_insertable_only {
 struct Fixed {
   const int v;
+  // Not Cpp17CopyAssignable, as it returns void. It is declared because older
+  // versions of libstdc++ instantiate the assignment, but never execute it.
+  void operator=(const Fixed &) { assert(false); }
 };
 
 void test() {
