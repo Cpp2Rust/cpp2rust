@@ -12,11 +12,9 @@ pub static mut destroyed_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Memberwise, CopyConstructible, Movable)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
-#[constructor(constructor_2, i32)]
 pub struct Counted {
     pub v: i32,
     pub w: i32,
@@ -42,6 +40,7 @@ impl Destructible for Counted {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Pod {
     pub a: i32,
