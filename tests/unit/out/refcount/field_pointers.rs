@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -58,41 +59,41 @@ pub struct Outer {
     pub buf: Box<[i32]>,
 }
 impl Outer {
-    pub fn next(this: LvalueRef<Self>) -> i32 {
-        let this = this.as_pointer();
+    pub fn next(self: LvalueRef<Self>) -> i32 {
+        let this = self.as_pointer();
         return (array_elem!(this, buf, field!(this, x).with_mut(|__v| __v.postfix_inc())).read());
     }
-    pub fn sum(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+    pub fn sum(self: LvalueRef<Const<Self>>) -> i32 {
+        let this = self.as_pointer();
         return (this.with(|__s| __s.x) + this.with(|__s| __s.inner.a));
     }
-    pub fn push(this: LvalueRef<Self>, mut k: i32) {
-        let this = this.as_pointer();
+    pub fn push(self: LvalueRef<Self>, mut k: i32) {
+        let this = self.as_pointer();
         CxxVector::push_back_rvalue(
             (field_ptr!(this, v)).bind_lvalue(),
             ((Rc::new(RefCell::new((k + this.with(|__s| __s.x))))).as_pointer()).bind_rvalue(),
         );
     }
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Outer>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<Outer>) {
         let _a0 = _a0.as_pointer();
-        field!(this, x).write({ (*_a0.upgrade().deref()).x });
-        field!(this, inner).write({ (*_a0.upgrade().deref()).inner.clone() });
-        field!(this, items).write(Box::<[_]>::from(std::array::from_fn::<_, 3, _>(
+        field!(self, x).write({ (*_a0.upgrade().deref()).x });
+        field!(self, inner).write({ (*_a0.upgrade().deref()).inner.clone() });
+        field!(self, items).write(Box::<[_]>::from(std::array::from_fn::<_, 3, _>(
             |__i: usize| ((*_a0.upgrade().deref()).items[(__i) as usize]).clone(),
         )));
-        Constructor::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
-        field!(this, cursor).write({ (*_a0.upgrade().deref()).cursor.clone() });
-        field!(this, buf).write(Box::<[_]>::from(std::array::from_fn::<_, 4, _>(
+        Constructor::construct((field_ptr!(self, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
+        field!(self, cursor).write({ (*_a0.upgrade().deref()).cursor.clone() });
+        field!(self, buf).write(Box::<[_]>::from(std::array::from_fn::<_, 4, _>(
             |__i: usize| (*_a0.upgrade().deref()).buf[(__i) as usize],
         )));
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, x).write(0_i32);
-        field!(this, inner).write(<Inner>::default());
-        field!(this, items).write((0..3).map(|_| <Inner>::default()).collect::<Box<[Inner]>>());
-        Constructor::construct((field_ptr!(this, v)), ());
-        field!(this, cursor).write(Ptr::<i32>::null());
-        field!(this, buf).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
+    pub fn constructor_1(self: Ptr<Self>) {
+        field!(self, x).write(0_i32);
+        field!(self, inner).write(<Inner>::default());
+        field!(self, items).write((0..3).map(|_| <Inner>::default()).collect::<Box<[Inner]>>());
+        Constructor::construct((field_ptr!(self, v)), ());
+        field!(self, cursor).write(Ptr::<i32>::null());
+        field!(self, buf).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
     }
 }
 pub fn set_0(mut p: Ptr<i32>, mut value: i32) {
@@ -173,19 +174,19 @@ fn main_0() -> i32 {
             }))
     );
     (*o.borrow_mut()).x = 0;
-    let mut first: i32 = ({ Outer::next(LvalueRef::bind(o.as_pointer())) });
+    let mut first: i32 = ({ o.as_pointer().bind_lvalue().next() });
     assert!(((first == 0) && ({ (*o.borrow()).x } == 1)));
     let __rhs = ({ (*o.borrow()).inner.a } + ({ bump_1((o.as_pointer())) }));
     (*o.borrow_mut()).x = __rhs;
     assert!(({ (*o.borrow()).x } == 4));
-    ({ Outer::push(LvalueRef::bind(o.as_pointer()), { (*o.borrow()).inner.a }) });
+    ({ o.as_pointer().bind_lvalue().push({ (*o.borrow()).inner.a }) });
     assert!(
         ((CxxVector::size((field_ptr!(o.as_pointer(), v)).bind_lvalue_const()) == 1_usize)
             && ((CxxVector::element((field_ptr!(o.as_pointer(), v)).bind_lvalue(), (0_usize))
                 .read())
                 == 7))
     );
-    assert!((({ Outer::sum(LvalueRef::bind(o.as_pointer()),) }) == 7));
+    assert!((({ o.as_pointer().bind_lvalue_const().sum() }) == 7));
     let y: Value<i32> = Rc::new(RefCell::new(0));
     {
         let mut __tmp_0 = {

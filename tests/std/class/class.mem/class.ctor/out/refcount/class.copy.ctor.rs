@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -15,15 +16,15 @@ pub struct p11_defaulted_move_constructor_is_trivial_MoveOnly {
     pub value: i32,
 }
 impl p11_defaulted_move_constructor_is_trivial_MoveOnly {
-    pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
-        field!(this, value).write(value);
+    pub fn constructor_1(self: Ptr<Self>, mut value: i32) {
+        field!(self, value).write(value);
     }
     pub fn constructor_3(
-        this: Ptr<Self>,
+        self: Ptr<Self>,
         _a0: RvalueRef<p11_defaulted_move_constructor_is_trivial_MoveOnly>,
     ) {
         let _a0 = _a0.as_pointer();
-        field!(this, value).write({ (*_a0.upgrade().deref()).value });
+        field!(self, value).write({ (*_a0.upgrade().deref()).value });
     }
 }
 pub fn pass_0(
@@ -129,15 +130,15 @@ pub struct p14_array_member_copied_elementwise_S {
     pub value: i32,
 }
 impl p14_array_member_copied_elementwise_S {
-    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, value).write(v);
+    pub fn constructor_1(self: Ptr<Self>, mut v: i32) {
+        field!(self, value).write(v);
     }
     pub fn constructor_2(
-        this: Ptr<Self>,
+        self: Ptr<Self>,
         other: LvalueRef<Const<p14_array_member_copied_elementwise_S>>,
     ) {
         let other = other.as_pointer();
-        field!(this, value).write((other.with(|__s| __s.value) + 100));
+        field!(self, value).write((other.with(|__s| __s.value) + 100));
         (*copies_4.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -154,25 +155,25 @@ pub struct p14_array_member_copied_elementwise_WithArray {
 }
 impl p14_array_member_copied_elementwise_WithArray {
     pub fn constructor_2(
-        this: Ptr<Self>,
+        self: Ptr<Self>,
         _a0: LvalueRef<Const<p14_array_member_copied_elementwise_WithArray>>,
     ) {
         let _a0 = _a0.as_pointer();
         for __tmp_2 in 0..2 {
             p14_array_member_copied_elementwise_S::constructor_2(
-                field_ptr!(this, items).decay().offset(__tmp_2),
+                field_ptr!(self, items).decay().offset(__tmp_2),
                 LvalueRef::bind(array_field_ptr!(_a0, items).offset(__tmp_2)),
             );
         }
     }
     pub fn constructor_3(
-        this: Ptr<Self>,
+        self: Ptr<Self>,
         _a0: RvalueRef<p14_array_member_copied_elementwise_WithArray>,
     ) {
         let _a0 = _a0.as_pointer();
         for __tmp_3 in 0..2 {
             p14_array_member_copied_elementwise_S::constructor_2(
-                field_ptr!(this, items).decay().offset(__tmp_3),
+                field_ptr!(self, items).decay().offset(__tmp_3),
                 LvalueRef::bind(array_field_ptr!(_a0, items).offset(__tmp_3)),
             );
         }
@@ -191,14 +192,14 @@ pub struct p14_array_member_copied_elementwise_WithGrid {
 }
 impl p14_array_member_copied_elementwise_WithGrid {
     pub fn constructor_2(
-        this: Ptr<Self>,
+        self: Ptr<Self>,
         _a0: LvalueRef<Const<p14_array_member_copied_elementwise_WithGrid>>,
     ) {
         let _a0 = _a0.as_pointer();
         for __tmp_4 in 0..2 {
             for __tmp_5 in 0..2 {
                 p14_array_member_copied_elementwise_S::constructor_2(
-                    field_ptr!(this, grid)
+                    field_ptr!(self, grid)
                         .decay()
                         .offset(__tmp_4)
                         .decay()
@@ -214,14 +215,14 @@ impl p14_array_member_copied_elementwise_WithGrid {
         }
     }
     pub fn constructor_3(
-        this: Ptr<Self>,
+        self: Ptr<Self>,
         _a0: RvalueRef<p14_array_member_copied_elementwise_WithGrid>,
     ) {
         let _a0 = _a0.as_pointer();
         for __tmp_6 in 0..2 {
             for __tmp_7 in 0..2 {
                 p14_array_member_copied_elementwise_S::constructor_2(
-                    field_ptr!(this, grid)
+                    field_ptr!(self, grid)
                         .decay()
                         .offset(__tmp_6)
                         .decay()

@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -17,8 +18,8 @@ pub struct Point {
     pub y: i32,
 }
 impl Point {
-    pub unsafe fn sum(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const Point);
+    pub unsafe fn sum(self: LvalueRef<Const<Self>>) -> i32 {
+        let this = (self.as_ptr() as *const Point);
         return (((*this).x) + ((*this).y));
     }
 }
@@ -33,20 +34,20 @@ pub struct Holder {
     pub points: CxxVector<Point>,
 }
 impl Holder {
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Holder>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<Holder>) {
         let _a0 = (_a0.as_ptr() as *mut Holder);
         Constructor::construct(
-            (&raw mut (*this).values),
+            (&raw mut (*self).values),
             ((&mut (*_a0).values).bind_rvalue(),),
         );
         Constructor::construct(
-            (&raw mut (*this).points),
+            (&raw mut (*self).points),
             ((&mut (*_a0).points).bind_rvalue(),),
         );
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        Constructor::construct((&raw mut (*this).values), ());
-        Constructor::construct((&raw mut (*this).points), ());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        Constructor::construct((&raw mut (*self).values), ());
+        Constructor::construct((&raw mut (*self).points), ());
     }
 }
 pub unsafe fn push_and_index_0(v: LvalueRef<CxxVector<i32>>) -> i32 {
@@ -132,9 +133,10 @@ unsafe fn main_0() -> i32 {
     (*CxxVector::element((&mut h.points).bind_lvalue(), (0_usize))).y = 5;
     assert!(((*CxxVector::element((&mut h.values).bind_lvalue(), (1_usize))) == (6)));
     assert!(
-        ((Point::sum(LvalueRef::bind(
-            &raw const (*CxxVector::element((&mut h.points).bind_lvalue(), (0_usize)))
-        ),)) == (6))
+        (((&raw const (*CxxVector::element((&mut h.points).bind_lvalue(), (0_usize))))
+            .bind_lvalue_const()
+            .sum())
+            == (6))
     );
     let mut hp: *mut Holder = (&mut h as *mut Holder);
     (*CxxVector::element((&mut (*hp).values).bind_lvalue(), (0_usize))) =
@@ -223,17 +225,17 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl Constructor<(RvalueRef<Self>,)> for Point {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+    unsafe fn construct(self: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        self.write((*args));
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Point {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+    unsafe fn construct(self: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *const Self);
-        __return.write((*args));
+        self.write((*args));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

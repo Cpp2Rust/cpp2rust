@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -16,14 +17,14 @@ pub struct p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParamete
     pub amount: i32,
 }
 impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
-    pub unsafe fn constructor_1(this: *mut Self, mut amount: i32) {
-        (&raw mut (*this).amount).write(((amount) + (1)));
+    pub unsafe fn constructor_1(self: *mut Self, mut amount: i32) {
+        (&raw mut (*self).amount).write(((amount) + (1)));
         amount += 10;
         assert!(((amount) == (14)));
-        assert!((((*this).amount) == (5)));
+        assert!((((*self).amount) == (5)));
     }
-    pub unsafe fn add(this: LvalueRef<Const<Self>>, mut amount: i32) -> i32 {
-        let this = (this.as_ptr()
+    pub unsafe fn add(self: LvalueRef<Const<Self>>, mut amount: i32) -> i32 {
+        let this = (self.as_ptr()
             as *const p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter);
         return (((*this).amount) + (amount));
     }
@@ -34,12 +35,7 @@ pub unsafe fn test_0() {
         p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::constructor_1(4)
     );
     assert!(((object.amount) == (5)));
-    assert!(
-        ((p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::add(
-            LvalueRef::bind(&raw const object),
-            20,
-        )) == (25))
-    );
+    assert!((((&raw const object).bind_lvalue_const().add(20,)) == (25)));
     assert!(((object.amount) == (5)));
 }
 pub static mut rate_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 3 });

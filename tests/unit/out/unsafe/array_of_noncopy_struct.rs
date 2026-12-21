@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -18,14 +19,14 @@ pub struct NonCopy {
     pub tag: i32,
 }
 impl NonCopy {
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<NonCopy>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<NonCopy>) {
         let _a0 = (_a0.as_ptr() as *mut NonCopy);
-        Constructor::construct((&raw mut (*this).data), ((&mut (*_a0).data).bind_rvalue(),));
-        (&raw mut (*this).tag).write((*_a0).tag);
+        Constructor::construct((&raw mut (*self).data), ((&mut (*_a0).data).bind_rvalue(),));
+        (&raw mut (*self).tag).write((*_a0).tag);
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        Constructor::construct((&raw mut (*this).data), ());
-        (&raw mut (*this).tag).write(0);
+    pub unsafe fn constructor_1(self: *mut Self) {
+        Constructor::construct((&raw mut (*self).data), ());
+        (&raw mut (*self).tag).write(0);
     }
 }
 pub fn main() {

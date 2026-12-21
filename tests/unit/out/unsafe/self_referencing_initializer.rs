@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -34,8 +35,8 @@ pub struct node_with_defaults {
     pub value: i32,
 }
 impl node_with_defaults {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        self.write(<Self as Default>::default());
     }
 }
 impl Default for node_with_defaults {

@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -58,10 +59,10 @@ pub struct ordering_Key {
 }
 impl ordering_Key {
     pub unsafe fn operator_lt(
-        this: LvalueRef<Const<Self>>,
+        self: LvalueRef<Const<Self>>,
         o: LvalueRef<Const<ordering_Key>>,
     ) -> bool {
-        let this = (this.as_ptr() as *const ordering_Key);
+        let this = (self.as_ptr() as *const ordering_Key);
         let o = (o.as_ptr() as *const ordering_Key);
         return (((*this).v) < ((*o).v));
     }
@@ -195,24 +196,25 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
     unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = (a.as_ptr() as *const Self);
         let b = (b.as_ptr() as *const Self);
-        __return.write(Self::operator_lt(
-            LvalueRef::bind(&raw const (*a)),
-            LvalueRef::bind(b),
-        ));
+        __return.write(
+            (&raw const (*a))
+                .bind_lvalue_const()
+                .operator_lt(LvalueRef::bind(b)),
+        );
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for ordering_Key {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+    unsafe fn construct(self: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *const Self);
-        __return.write((*args));
+        self.write((*args));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for ordering_Key {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+    unsafe fn construct(self: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        self.write((*args));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

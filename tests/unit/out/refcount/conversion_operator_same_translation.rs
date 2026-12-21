@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -16,12 +17,12 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub fn to_i8(this: LvalueRef<Const<Self>>) -> i8 {
-        let this = this.as_pointer();
+    pub fn to_i8(self: LvalueRef<Const<Self>>) -> i8 {
+        let this = self.as_pointer();
         return (this.with(|__s| __s.v) as i8);
     }
-    pub fn to_u8(this: LvalueRef<Const<Self>>) -> u8 {
-        let this = this.as_pointer();
+    pub fn to_u8(self: LvalueRef<Const<Self>>) -> u8 {
+        let this = self.as_pointer();
         return ((this.with(|__s| __s.v) + 1) as u8);
     }
 }
@@ -35,12 +36,12 @@ pub struct T {
     pub v: i32,
 }
 impl T {
-    pub fn to_i64_1(this: LvalueRef<Const<Self>>) -> i64 {
-        let this = this.as_pointer();
+    pub fn to_i64_1(self: LvalueRef<Const<Self>>) -> i64 {
+        let this = self.as_pointer();
         return (this.with(|__s| __s.v) as i64);
     }
-    pub fn to_i64_2(this: LvalueRef<Const<Self>>) -> i64 {
-        let this = this.as_pointer();
+    pub fn to_i64_2(self: LvalueRef<Const<Self>>) -> i64 {
+        let this = self.as_pointer();
         return ((this.with(|__s| __s.v) + 1) as i64);
     }
 }
@@ -50,18 +51,18 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(S { v: 65 }));
-    let mut a: i8 = ({ S::to_i8(LvalueRef::bind(s.as_pointer())) });
-    let mut b: u8 = ({ S::to_u8(LvalueRef::bind(s.as_pointer())) });
+    let mut a: i8 = ({ s.as_pointer().bind_lvalue_const().to_i8() });
+    let mut b: u8 = ({ s.as_pointer().bind_lvalue_const().to_u8() });
     assert!(((a as i32) == (('A' as i8) as i32)));
     assert!(((b as i32) == ((66 as u8) as i32)));
     assert!(
-        (((({ S::to_i8(LvalueRef::bind(s.as_pointer()),) }) as i32)
-            + (({ S::to_u8(LvalueRef::bind(s.as_pointer()),) }) as i32))
+        (((({ s.as_pointer().bind_lvalue_const().to_i8() }) as i32)
+            + (({ s.as_pointer().bind_lvalue_const().to_u8() }) as i32))
             == 131)
     );
     let t: Value<T> = Rc::new(RefCell::new(T { v: 3 }));
-    let mut c: i64 = ({ T::to_i64_1(LvalueRef::bind(t.as_pointer())) });
-    let mut d: i64 = ({ T::to_i64_2(LvalueRef::bind(t.as_pointer())) });
+    let mut c: i64 = ({ t.as_pointer().bind_lvalue_const().to_i64_1() });
+    let mut d: i64 = ({ t.as_pointer().bind_lvalue_const().to_i64_2() });
     assert!((c == 3_i64));
     assert!((d == 4_i64));
     return 0;

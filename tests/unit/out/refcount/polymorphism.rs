@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -25,7 +26,7 @@ pub trait Animal {
 #[byte_size(8)]
 pub struct Dog {}
 impl Dog {
-    pub fn constructor_1(this: Ptr<Self>) {}
+    pub fn constructor_1(self: Ptr<Self>) {}
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -43,11 +44,11 @@ impl Dog {
 #[byte_size(8)]
 pub struct Cat {}
 impl Cat {
-    fn meow(this: LvalueRef<Const<Self>>) -> bool {
-        let this = this.as_pointer();
+    fn meow(self: LvalueRef<Const<Self>>) -> bool {
+        let this = self.as_pointer();
         return true;
     }
-    pub fn constructor_1(this: Ptr<Self>) {}
+    pub fn constructor_1(self: Ptr<Self>) {}
 }
 pub fn main() {
     __cpp2rust_init_globals();

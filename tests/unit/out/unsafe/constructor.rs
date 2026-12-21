@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -18,27 +19,27 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn const_method(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const S);
+    pub unsafe fn const_method(self: LvalueRef<Const<Self>>) -> i32 {
+        let this = (self.as_ptr() as *const S);
         return (((*this).v) * (2));
     }
-    pub unsafe fn mut_method(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut S);
+    pub unsafe fn mut_method(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut S);
         (*this).v += 1;
     }
-    pub unsafe fn constructor_1(this: *mut Self, mut init: i32) {
-        (&raw mut (*this).v).write(init);
-        S::mut_method(LvalueRef::bind(this));
+    pub unsafe fn constructor_1(self: *mut Self, mut init: i32) {
+        (&raw mut (*self).v).write(init);
+        self.bind_lvalue().mut_method();
         (*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) +=
-            S::const_method(LvalueRef::bind((this).cast_const()));
+            (self).cast_const().bind_lvalue_const().const_method();
     }
 }
 impl Destructible for S {
-    unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut S);
-        S::mut_method(LvalueRef::bind(this));
+    unsafe fn destroy(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut S);
+        this.bind_lvalue().mut_method();
         (*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) +=
-            S::const_method(LvalueRef::bind((this).cast_const()));
+            (this).cast_const().bind_lvalue_const().const_method();
     }
 }
 #[repr(C)]
@@ -51,17 +52,17 @@ pub struct Point {
     pub y: i32,
 }
 impl Point {
-    pub unsafe fn constructor_1(this: *mut Self, mut x: i32, mut y: i32) {
-        (&raw mut (*this).x).write(x);
-        (&raw mut (*this).y).write(y);
+    pub unsafe fn constructor_1(self: *mut Self, mut x: i32, mut y: i32) {
+        (&raw mut (*self).x).write(x);
+        (&raw mut (*self).y).write(y);
     }
-    pub unsafe fn constructor_2(this: *mut Self, mut v: i32) {
-        Point::constructor_1(this, v, ((v) + (1)));
-        (*this).y *= 10;
+    pub unsafe fn constructor_2(self: *mut Self, mut v: i32) {
+        Point::constructor_1(self, v, ((v) + (1)));
+        (*self).y *= 10;
     }
-    pub unsafe fn constructor_3(this: *mut Self) {
-        Point::constructor_2(this, 4);
-        (*this).x += 100;
+    pub unsafe fn constructor_3(self: *mut Self) {
+        Point::constructor_2(self, 4);
+        (*self).x += 100;
     }
 }
 pub fn main() {

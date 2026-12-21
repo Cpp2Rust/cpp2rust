@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -17,9 +18,9 @@ pub struct Point {
     pub y: i32,
 }
 impl Point {
-    pub unsafe fn constructor_1(this: *mut Self, mut x: i32, mut y: i32) {
-        (&raw mut (*this).x).write(x);
-        (&raw mut (*this).y).write(y);
+    pub unsafe fn constructor_1(self: *mut Self, mut x: i32, mut y: i32) {
+        (&raw mut (*self).x).write(x);
+        (&raw mut (*self).y).write(y);
     }
 }
 pub fn main() {

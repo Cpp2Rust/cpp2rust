@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -25,12 +26,12 @@ pub struct Counted {
     pub value: i32,
 }
 impl Counted {
-    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).value).write(v);
+    pub unsafe fn constructor_1(self: *mut Self, mut v: i32) {
+        (&raw mut (*self).value).write(v);
     }
-    pub unsafe fn constructor_2(this: *mut Self, other: LvalueRef<Const<Counted>>) {
+    pub unsafe fn constructor_2(self: *mut Self, other: LvalueRef<Const<Counted>>) {
         let other = (other.as_ptr() as *const Counted);
-        (&raw mut (*this).value).write((((*other).value) + (100)));
+        (&raw mut (*self).value).write((((*other).value) + (100)));
     }
 }
 pub unsafe fn twice_0(v: LvalueRef<Const<i64>>) -> i64 {

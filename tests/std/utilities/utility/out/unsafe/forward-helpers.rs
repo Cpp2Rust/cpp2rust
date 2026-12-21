@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -23,16 +24,16 @@ pub struct p6_forward_like_Movable {
     pub value: i32,
 }
 impl p6_forward_like_Movable {
-    pub unsafe fn constructor_1(this: *mut Self, mut value: i32) {
-        (&raw mut (*this).value).write(value);
+    pub unsafe fn constructor_1(self: *mut Self, mut value: i32) {
+        (&raw mut (*self).value).write(value);
     }
-    pub unsafe fn constructor_2(this: *mut Self, other: LvalueRef<Const<p6_forward_like_Movable>>) {
+    pub unsafe fn constructor_2(self: *mut Self, other: LvalueRef<Const<p6_forward_like_Movable>>) {
         let other = (other.as_ptr() as *const p6_forward_like_Movable);
-        (&raw mut (*this).value).write((*other).value);
+        (&raw mut (*self).value).write((*other).value);
     }
-    pub unsafe fn constructor_3(this: *mut Self, other: RvalueRef<p6_forward_like_Movable>) {
+    pub unsafe fn constructor_3(self: *mut Self, other: RvalueRef<p6_forward_like_Movable>) {
         let other = (other.as_ptr() as *mut p6_forward_like_Movable);
-        (&raw mut (*this).value).write((*other).value);
+        (&raw mut (*self).value).write((*other).value);
         (*other).value = 0;
     }
 }
@@ -44,22 +45,22 @@ pub struct p6_forward_like_Holder {
     pub member: p6_forward_like_Movable,
 }
 impl p6_forward_like_Holder {
-    pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<p6_forward_like_Holder>>) {
+    pub unsafe fn constructor_2(self: *mut Self, _a0: LvalueRef<Const<p6_forward_like_Holder>>) {
         let _a0 = (_a0.as_ptr() as *const p6_forward_like_Holder);
         p6_forward_like_Movable::constructor_2(
-            &raw mut (*this).member,
+            &raw mut (*self).member,
             LvalueRef::bind(&(*_a0).member),
         );
     }
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<p6_forward_like_Holder>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<p6_forward_like_Holder>) {
         let _a0 = (_a0.as_ptr() as *mut p6_forward_like_Holder);
         p6_forward_like_Movable::constructor_3(
-            &raw mut (*this).member,
+            &raw mut (*self).member,
             RvalueRef::bind(&mut (*_a0).member),
         );
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        p6_forward_like_Movable::constructor_1(&raw mut (*this).member, 1);
+    pub unsafe fn constructor_1(self: *mut Self) {
+        p6_forward_like_Movable::constructor_1(&raw mut (*self).member, 1);
     }
 }
 pub unsafe fn take_1(
@@ -97,12 +98,12 @@ pub struct p9_move_Movable {
     pub value: i32,
 }
 impl p9_move_Movable {
-    pub unsafe fn constructor_1(this: *mut Self, mut value: i32) {
-        (&raw mut (*this).value).write(value);
+    pub unsafe fn constructor_1(self: *mut Self, mut value: i32) {
+        (&raw mut (*self).value).write(value);
     }
-    pub unsafe fn constructor_2(this: *mut Self, other: RvalueRef<p9_move_Movable>) {
+    pub unsafe fn constructor_2(self: *mut Self, other: RvalueRef<p9_move_Movable>) {
         let other = (other.as_ptr() as *mut p9_move_Movable);
-        (&raw mut (*this).value).write((*other).value);
+        (&raw mut (*self).value).write((*other).value);
         (*other).value = 0;
     }
 }
@@ -161,25 +162,25 @@ pub struct p10_forward_in_template_A {
     pub moves: i32,
 }
 impl p10_forward_in_template_A {
-    pub unsafe fn constructor_1(this: *mut Self, mut value: i32) {
-        (&raw mut (*this).value).write(value);
-        (&raw mut (*this).copies).write(0);
-        (&raw mut (*this).moves).write(0);
+    pub unsafe fn constructor_1(self: *mut Self, mut value: i32) {
+        (&raw mut (*self).value).write(value);
+        (&raw mut (*self).copies).write(0);
+        (&raw mut (*self).moves).write(0);
     }
     pub unsafe fn constructor_2(
-        this: *mut Self,
+        self: *mut Self,
         other: LvalueRef<Const<p10_forward_in_template_A>>,
     ) {
         let other = (other.as_ptr() as *const p10_forward_in_template_A);
-        (&raw mut (*this).value).write((*other).value);
-        (&raw mut (*this).copies).write((((*other).copies) + (1)));
-        (&raw mut (*this).moves).write(0);
+        (&raw mut (*self).value).write((*other).value);
+        (&raw mut (*self).copies).write((((*other).copies) + (1)));
+        (&raw mut (*self).moves).write(0);
     }
-    pub unsafe fn constructor_3(this: *mut Self, other: RvalueRef<p10_forward_in_template_A>) {
+    pub unsafe fn constructor_3(self: *mut Self, other: RvalueRef<p10_forward_in_template_A>) {
         let other = (other.as_ptr() as *mut p10_forward_in_template_A);
-        (&raw mut (*this).value).write((*other).value);
-        (&raw mut (*this).copies).write(0);
-        (&raw mut (*this).moves).write((((*other).moves) + (1)));
+        (&raw mut (*self).value).write((*other).value);
+        (&raw mut (*self).copies).write(0);
+        (&raw mut (*self).moves).write((((*other).moves) + (1)));
         (*other).value = 0;
     }
 }
@@ -223,22 +224,22 @@ pub struct p11_move_if_noexcept_NoexceptMove {
     pub value: i32,
 }
 impl p11_move_if_noexcept_NoexceptMove {
-    pub unsafe fn constructor_1(this: *mut Self, mut value: i32) {
-        (&raw mut (*this).value).write(value);
+    pub unsafe fn constructor_1(self: *mut Self, mut value: i32) {
+        (&raw mut (*self).value).write(value);
     }
     pub unsafe fn constructor_2(
-        this: *mut Self,
+        self: *mut Self,
         other: LvalueRef<Const<p11_move_if_noexcept_NoexceptMove>>,
     ) {
         let other = (other.as_ptr() as *const p11_move_if_noexcept_NoexceptMove);
-        (&raw mut (*this).value).write((*other).value);
+        (&raw mut (*self).value).write((*other).value);
     }
     pub unsafe fn constructor_3(
-        this: *mut Self,
+        self: *mut Self,
         other: RvalueRef<p11_move_if_noexcept_NoexceptMove>,
     ) {
         let other = (other.as_ptr() as *mut p11_move_if_noexcept_NoexceptMove);
-        (&raw mut (*this).value).write((*other).value);
+        (&raw mut (*self).value).write((*other).value);
         (*other).value = 0;
     }
 }
@@ -250,22 +251,22 @@ pub struct p11_move_if_noexcept_ThrowingMove {
     pub value: i32,
 }
 impl p11_move_if_noexcept_ThrowingMove {
-    pub unsafe fn constructor_1(this: *mut Self, mut value: i32) {
-        (&raw mut (*this).value).write(value);
+    pub unsafe fn constructor_1(self: *mut Self, mut value: i32) {
+        (&raw mut (*self).value).write(value);
     }
     pub unsafe fn constructor_2(
-        this: *mut Self,
+        self: *mut Self,
         other: LvalueRef<Const<p11_move_if_noexcept_ThrowingMove>>,
     ) {
         let other = (other.as_ptr() as *const p11_move_if_noexcept_ThrowingMove);
-        (&raw mut (*this).value).write((*other).value);
+        (&raw mut (*self).value).write((*other).value);
     }
     pub unsafe fn constructor_3(
-        this: *mut Self,
+        self: *mut Self,
         other: RvalueRef<p11_move_if_noexcept_ThrowingMove>,
     ) {
         let other = (other.as_ptr() as *mut p11_move_if_noexcept_ThrowingMove);
-        (&raw mut (*this).value).write((*other).value);
+        (&raw mut (*self).value).write((*other).value);
         (*other).value = 0;
     }
 }

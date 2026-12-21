@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -15,15 +16,15 @@ pub struct p11_defaulted_move_constructor_is_trivial_MoveOnly {
     pub value: i32,
 }
 impl p11_defaulted_move_constructor_is_trivial_MoveOnly {
-    pub unsafe fn constructor_1(this: *mut Self, mut value: i32) {
-        (&raw mut (*this).value).write(value);
+    pub unsafe fn constructor_1(self: *mut Self, mut value: i32) {
+        (&raw mut (*self).value).write(value);
     }
     pub unsafe fn constructor_3(
-        this: *mut Self,
+        self: *mut Self,
         _a0: RvalueRef<p11_defaulted_move_constructor_is_trivial_MoveOnly>,
     ) {
         let _a0 = (_a0.as_ptr() as *mut p11_defaulted_move_constructor_is_trivial_MoveOnly);
-        (&raw mut (*this).value).write((*_a0).value);
+        (&raw mut (*self).value).write((*_a0).value);
     }
 }
 pub unsafe fn pass_0(
@@ -106,15 +107,15 @@ pub struct p14_array_member_copied_elementwise_S {
     pub value: i32,
 }
 impl p14_array_member_copied_elementwise_S {
-    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).value).write(v);
+    pub unsafe fn constructor_1(self: *mut Self, mut v: i32) {
+        (&raw mut (*self).value).write(v);
     }
     pub unsafe fn constructor_2(
-        this: *mut Self,
+        self: *mut Self,
         other: LvalueRef<Const<p14_array_member_copied_elementwise_S>>,
     ) {
         let other = (other.as_ptr() as *const p14_array_member_copied_elementwise_S);
-        (&raw mut (*this).value).write((((*other).value) + (100)));
+        (&raw mut (*self).value).write((((*other).value) + (100)));
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_4)).prefix_inc();
     }
 }
@@ -128,25 +129,25 @@ pub struct p14_array_member_copied_elementwise_WithArray {
 }
 impl p14_array_member_copied_elementwise_WithArray {
     pub unsafe fn constructor_2(
-        this: *mut Self,
+        self: *mut Self,
         _a0: LvalueRef<Const<p14_array_member_copied_elementwise_WithArray>>,
     ) {
         let _a0 = (_a0.as_ptr() as *const p14_array_member_copied_elementwise_WithArray);
         for __tmp_2 in 0..2 {
             p14_array_member_copied_elementwise_S::constructor_2(
-                &raw mut (*&raw mut (*this).items)[__tmp_2],
+                &raw mut (*&raw mut (*self).items)[__tmp_2],
                 LvalueRef::bind(&(*_a0).items[(__tmp_2)]),
             );
         }
     }
     pub unsafe fn constructor_3(
-        this: *mut Self,
+        self: *mut Self,
         _a0: RvalueRef<p14_array_member_copied_elementwise_WithArray>,
     ) {
         let _a0 = (_a0.as_ptr() as *mut p14_array_member_copied_elementwise_WithArray);
         for __tmp_3 in 0..2 {
             p14_array_member_copied_elementwise_S::constructor_2(
-                &raw mut (*&raw mut (*this).items)[__tmp_3],
+                &raw mut (*&raw mut (*self).items)[__tmp_3],
                 LvalueRef::bind(&(*_a0).items[(__tmp_3)]),
             );
         }
@@ -162,28 +163,28 @@ pub struct p14_array_member_copied_elementwise_WithGrid {
 }
 impl p14_array_member_copied_elementwise_WithGrid {
     pub unsafe fn constructor_2(
-        this: *mut Self,
+        self: *mut Self,
         _a0: LvalueRef<Const<p14_array_member_copied_elementwise_WithGrid>>,
     ) {
         let _a0 = (_a0.as_ptr() as *const p14_array_member_copied_elementwise_WithGrid);
         for __tmp_4 in 0..2 {
             for __tmp_5 in 0..2 {
                 p14_array_member_copied_elementwise_S::constructor_2(
-                    &raw mut (*&raw mut (*&raw mut (*this).grid)[__tmp_4])[__tmp_5],
+                    &raw mut (*&raw mut (*&raw mut (*self).grid)[__tmp_4])[__tmp_5],
                     LvalueRef::bind(&(*_a0).grid[(__tmp_4)][(__tmp_5)]),
                 );
             }
         }
     }
     pub unsafe fn constructor_3(
-        this: *mut Self,
+        self: *mut Self,
         _a0: RvalueRef<p14_array_member_copied_elementwise_WithGrid>,
     ) {
         let _a0 = (_a0.as_ptr() as *mut p14_array_member_copied_elementwise_WithGrid);
         for __tmp_6 in 0..2 {
             for __tmp_7 in 0..2 {
                 p14_array_member_copied_elementwise_S::constructor_2(
-                    &raw mut (*&raw mut (*&raw mut (*this).grid)[__tmp_6])[__tmp_7],
+                    &raw mut (*&raw mut (*&raw mut (*self).grid)[__tmp_6])[__tmp_7],
                     LvalueRef::bind(&(*_a0).grid[(__tmp_6)][(__tmp_7)]),
                 );
             }

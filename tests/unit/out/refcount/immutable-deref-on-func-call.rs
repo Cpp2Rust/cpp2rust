@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -16,8 +17,8 @@ pub struct Item {
     pub value: i32,
 }
 impl Item {
-    pub fn foo(this: LvalueRef<Self>, mut other: Ptr<Item>) {
-        let this = this.as_pointer();
+    pub fn foo(self: LvalueRef<Self>, mut other: Ptr<Item>) {
+        let this = self.as_pointer();
         field!(other, value).write(10);
     }
 }
@@ -34,10 +35,9 @@ fn main_0() -> i32 {
     field!(elem!(arr, 0), value).write(1);
     field!(elem!(arr, 1), value).write(2);
     ({
-        Item::foo(
-            LvalueRef::bind(arr.offset((0) as isize)),
-            (arr.offset((1) as isize)),
-        )
+        arr.offset((0) as isize)
+            .bind_lvalue()
+            .foo((arr.offset((1) as isize)))
     });
     let mut result: i32 =
         (elem!(arr, 0).with(|__s| __s.value) + elem!(arr, 1).with(|__s| __s.value));

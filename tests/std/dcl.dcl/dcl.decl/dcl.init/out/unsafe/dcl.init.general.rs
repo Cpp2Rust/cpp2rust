@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -304,16 +305,16 @@ pub struct p7_2_default_initialized_array_S {
     pub value: i32,
 }
 impl p7_2_default_initialized_array_S {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).value).write(7);
+    pub unsafe fn constructor_1(self: *mut Self) {
+        (&raw mut (*self).value).write(7);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut constructed_22)).prefix_inc();
     }
     pub unsafe fn constructor_2(
-        this: *mut Self,
+        self: *mut Self,
         other: LvalueRef<Const<p7_2_default_initialized_array_S>>,
     ) {
         let other = (other.as_ptr() as *const p7_2_default_initialized_array_S);
-        (&raw mut (*this).value).write((((*other).value) + (100)));
+        (&raw mut (*self).value).write((((*other).value) + (100)));
         (*std::cell::LazyCell::force_mut(&mut *&raw mut constructed_22)).prefix_inc();
     }
 }
@@ -327,33 +328,33 @@ pub struct p7_2_default_initialized_array_WithArray {
 }
 impl p7_2_default_initialized_array_WithArray {
     pub unsafe fn constructor_2(
-        this: *mut Self,
+        self: *mut Self,
         _a0: LvalueRef<Const<p7_2_default_initialized_array_WithArray>>,
     ) {
         let _a0 = (_a0.as_ptr() as *const p7_2_default_initialized_array_WithArray);
         for __tmp_0 in 0..2 {
             p7_2_default_initialized_array_S::constructor_2(
-                &raw mut (*&raw mut (*this).items)[__tmp_0],
+                &raw mut (*&raw mut (*self).items)[__tmp_0],
                 LvalueRef::bind(&(*_a0).items[(__tmp_0)]),
             );
         }
     }
     pub unsafe fn constructor_3(
-        this: *mut Self,
+        self: *mut Self,
         _a0: RvalueRef<p7_2_default_initialized_array_WithArray>,
     ) {
         let _a0 = (_a0.as_ptr() as *mut p7_2_default_initialized_array_WithArray);
         for __tmp_1 in 0..2 {
             p7_2_default_initialized_array_S::constructor_2(
-                &raw mut (*&raw mut (*this).items)[__tmp_1],
+                &raw mut (*&raw mut (*self).items)[__tmp_1],
                 LvalueRef::bind(&(*_a0).items[(__tmp_1)]),
             );
         }
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
+    pub unsafe fn constructor_1(self: *mut Self) {
         for __tmp_2 in 0..2 {
             p7_2_default_initialized_array_S::constructor_1(
-                &raw mut (*&raw mut (*this).items)[__tmp_2],
+                &raw mut (*&raw mut (*self).items)[__tmp_2],
             );
         }
     }
@@ -416,8 +417,8 @@ pub struct p9_1_2_zero_then_default_initialized_WithDefaultMember {
     pub five: i32,
 }
 impl p9_1_2_zero_then_default_initialized_WithDefaultMember {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        self.write(<Self as Default>::default());
     }
 }
 impl Default for p9_1_2_zero_then_default_initialized_WithDefaultMember {
@@ -439,8 +440,8 @@ pub struct p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
     pub untouched: i32,
 }
 impl p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        self.write(<Self as Default>::default());
     }
 }
 impl Default for p9_1_2_zero_then_default_initialized_LeavesMemberAlone {
@@ -458,8 +459,8 @@ pub struct p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
     pub member: p9_1_2_zero_then_default_initialized_LeavesMemberAlone,
 }
 impl p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        self.write(<Self as Default>::default());
     }
 }
 impl Default for p9_1_2_zero_then_default_initialized_HoldsLeavesMemberAlone {

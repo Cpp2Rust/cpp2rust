@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -25,22 +26,22 @@ pub struct Holder {
     pub n: i32,
 }
 impl Holder {
-    pub unsafe fn set(this: LvalueRef<Self>, mut p: *mut Data) {
-        let this = (this.as_ptr() as *mut Holder);
+    pub unsafe fn set(self: LvalueRef<Self>, mut p: *mut Data) {
+        let this = (self.as_ptr() as *mut Holder);
         ((*this).data) = if (p).is_null() {
             None
         } else {
             Some(Box::from_raw((p)))
         };
     }
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Holder>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<Holder>) {
         let _a0 = (_a0.as_ptr() as *mut Holder);
-        (&raw mut (*this).data).write(((*_a0).data).take());
-        (&raw mut (*this).n).write((*_a0).n);
+        (&raw mut (*self).data).write(((*_a0).data).take());
+        (&raw mut (*self).n).write((*_a0).n);
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).data).write(None);
-        (&raw mut (*this).n).write(0_i32);
+    pub unsafe fn constructor_1(self: *mut Self) {
+        (&raw mut (*self).data).write(None);
+        (&raw mut (*self).n).write(0_i32);
     }
 }
 pub static mut trace_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
@@ -78,10 +79,9 @@ unsafe fn main_0() -> i32 {
             .map_or(::std::ptr::null_mut(), |v| v as *const Data as *mut Data))
         .v) == (3))
     );
-    Holder::set(
-        LvalueRef::bind(&raw mut h),
-        (Box::leak(Box::new(Data { v: 4 })) as *mut Data),
-    );
+    (&raw mut h)
+        .bind_lvalue()
+        .set((Box::leak(Box::new(Data { v: 4 })) as *mut Data));
     assert!(
         (((*((*hp).data)
             .as_deref()

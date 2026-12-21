@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -87,12 +88,12 @@ pub struct p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMemb
     pub value: i32,
 }
 impl p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember {
-    pub fn parenthesized(this: LvalueRef<Self>) -> Ptr<i32> {
-        let this = this.as_pointer();
+    pub fn parenthesized(self: LvalueRef<Self>) -> Ptr<i32> {
+        let this = self.as_pointer();
         return (field_ptr!(this, value));
     }
-    pub fn unqualified(this: LvalueRef<Self>) -> Ptr<i32> {
-        let this = this.as_pointer();
+    pub fn unqualified(self: LvalueRef<Self>) -> Ptr<i32> {
+        let this = self.as_pointer();
         return (field_ptr!(this, value));
     }
 }
@@ -105,20 +106,12 @@ pub fn test_4() {
         Rc::new(RefCell::new(
             p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember { value: 4 },
         ));
-    let mut p: Ptr<i32> = ({
-        p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember::parenthesized(
-            LvalueRef::bind(first.as_pointer()),
-        )
-    });
+    let mut p: Ptr<i32> = ({ first.as_pointer().bind_lvalue().parenthesized() });
     assert!(({ (p).clone() } == { (field_ptr!(first.as_pointer(), value)) }));
     p.write(5);
     assert!(({ (*first.borrow()).value } == 5));
     assert!(({ (*second.borrow()).value } == 4));
-    let mut q: Ptr<i32> = ({
-        p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember::unqualified(
-            LvalueRef::bind(second.as_pointer()),
-        )
-    });
+    let mut q: Ptr<i32> = ({ second.as_pointer().bind_lvalue().unqualified() });
     assert!(({ (q).clone() } == { (field_ptr!(second.as_pointer(), value)) }));
     q.write(6);
     assert!(({ (*first.borrow()).value } == 5));

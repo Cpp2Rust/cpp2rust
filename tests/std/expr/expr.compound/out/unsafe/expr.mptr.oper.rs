@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -118,14 +119,14 @@ pub static mut moveCount_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new
 pub struct p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {}
 impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
     pub unsafe fn constructor_2(
-        this: *mut Self,
+        self: *mut Self,
         _a0: LvalueRef<Const<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>>,
     ) {
         let _a0 = (_a0.as_ptr() as *const p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_9)).prefix_inc();
     }
     pub unsafe fn constructor_3(
-        this: *mut Self,
+        self: *mut Self,
         _a0: RvalueRef<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>,
     ) {
         let _a0 = (_a0.as_ptr() as *mut p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves);
@@ -141,22 +142,22 @@ pub struct p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
 }
 impl p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
     pub unsafe fn constructor_2(
-        this: *mut Self,
+        self: *mut Self,
         _a0: LvalueRef<Const<p6_data_member_of_rvalue_is_xvalue_HoldsCounted>>,
     ) {
         let _a0 = (_a0.as_ptr() as *const p6_data_member_of_rvalue_is_xvalue_HoldsCounted);
         p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::constructor_2(
-            &raw mut (*this).member,
+            &raw mut (*self).member,
             LvalueRef::bind(&(*_a0).member),
         );
     }
     pub unsafe fn constructor_3(
-        this: *mut Self,
+        self: *mut Self,
         _a0: RvalueRef<p6_data_member_of_rvalue_is_xvalue_HoldsCounted>,
     ) {
         let _a0 = (_a0.as_ptr() as *mut p6_data_member_of_rvalue_is_xvalue_HoldsCounted);
         p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::constructor_3(
-            &raw mut (*this).member,
+            &raw mut (*self).member,
             RvalueRef::bind(&mut (*_a0).member),
         );
     }

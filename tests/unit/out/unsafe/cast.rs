@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -49,17 +50,17 @@ pub struct Bag {
     pub items: CxxVector<i32>,
 }
 impl Bag {
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Bag>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<Bag>) {
         let _a0 = (_a0.as_ptr() as *mut Bag);
-        (&raw mut (*this).n).write((*_a0).n);
+        (&raw mut (*self).n).write((*_a0).n);
         Constructor::construct(
-            (&raw mut (*this).items),
+            (&raw mut (*self).items),
             ((&mut (*_a0).items).bind_rvalue(),),
         );
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).n).write(0_i32);
-        Constructor::construct((&raw mut (*this).items), ());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        (&raw mut (*self).n).write(0_i32);
+        Constructor::construct((&raw mut (*self).items), ());
     }
 }
 pub unsafe fn adjacent_arrays_0() {

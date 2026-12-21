@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -22,8 +23,8 @@ pub struct Bar {
     pub v: i32,
 }
 impl Bar {
-    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, v).write(v);
+    pub fn constructor_1(self: Ptr<Self>, mut v: i32) {
+        field!(self, v).write(v);
     }
 }
 thread_local!(
@@ -66,8 +67,8 @@ pub struct Holder_int_ {
     pub v: i32,
 }
 impl Holder_int_ {
-    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, v).write(v);
+    pub fn constructor_1(self: Ptr<Self>, mut v: i32) {
+        field!(self, v).write(v);
     }
 }
 pub fn main() {

@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -22,12 +23,12 @@ impl HasConstexprCtor {
     pub fn reset() {
         copyCount_0.with(|rc| *rc.borrow_mut() = 0);
     }
-    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, m).write(v);
+    pub fn constructor_1(self: Ptr<Self>, mut v: i32) {
+        field!(self, m).write(v);
     }
-    pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<HasConstexprCtor>>) {
+    pub fn constructor_2(self: Ptr<Self>, o: LvalueRef<Const<HasConstexprCtor>>) {
         let o = o.as_pointer();
-        field!(this, m).write(o.with(|__s| __s.m));
+        field!(self, m).write(o.with(|__s| __s.m));
         (*copyCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -71,17 +72,17 @@ impl LifetimeTracked {
             }
         });
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, uses).write(0);
+    pub fn constructor_1(self: Ptr<Self>) {
+        field!(self, uses).write(0);
         (*ctorCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<LifetimeTracked>>) {
+    pub fn constructor_2(self: Ptr<Self>, _a0: LvalueRef<Const<LifetimeTracked>>) {
         let _a0 = _a0.as_pointer();
-        field!(this, uses).write(0);
+        field!(self, uses).write(0);
         (*copyCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn use_(this: LvalueRef<Const<Self>>) {
-        let this = this.as_pointer();
+    pub fn use_(self: LvalueRef<Const<Self>>) {
+        let this = self.as_pointer();
         field!(this, uses).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -89,8 +90,8 @@ impl LifetimeTracked {
     }
 }
 impl Destructible for LifetimeTracked {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    fn destroy(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
         (*dtorCount_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -232,7 +233,7 @@ pub trait p4_1_pure_virtual_without_definition_HasPureVirtual {
 #[byte_size(8)]
 pub struct p4_1_pure_virtual_without_definition_OverridesPureVirtual {}
 impl p4_1_pure_virtual_without_definition_OverridesPureVirtual {
-    pub fn constructor_1(this: Ptr<Self>) {}
+    pub fn constructor_1(self: Ptr<Self>) {}
 }
 pub fn test_11() {
     object!(
@@ -264,7 +265,11 @@ pub fn test_13() {
     ({ LifetimeTracked::reset() });
     let r: Ptr<LifetimeTracked> = global_12.with(|v| v.as_pointer());
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(FnPtr::<fn()>::new(|| {
-        ({ LifetimeTracked::use_(LvalueRef::bind((global_12.with(|v| v.as_pointer())))) });
+        ({
+            (global_12.with(|v| v.as_pointer()))
+                .bind_lvalue_const()
+                .use_()
+        });
     })));
     assert!((copyCount_2.with(|rc| *rc.borrow()) == 0));
     ({ (*f.borrow()).call() });
@@ -287,7 +292,7 @@ pub fn test_14() {
             }));
         },
         || {
-            ({ LifetimeTracked::use_(LvalueRef::bind(r.as_pointer())) });
+            ({ r.as_pointer().bind_lvalue_const().use_() });
         }
     )));
     let _dtor_f = std::mem::DropGuard::new(f.clone(), |__p| {
@@ -362,17 +367,17 @@ pub struct p5_2_mutable_subobject_is_odr_used_HasMutableMember {
     pub scratch: i32,
 }
 impl p5_2_mutable_subobject_is_odr_used_HasMutableMember {
-    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, value).write(v);
-        field!(this, scratch).write(0);
+    pub fn constructor_1(self: Ptr<Self>, mut v: i32) {
+        field!(self, value).write(v);
+        field!(self, scratch).write(0);
     }
     pub fn constructor_2(
-        this: Ptr<Self>,
+        self: Ptr<Self>,
         o: LvalueRef<Const<p5_2_mutable_subobject_is_odr_used_HasMutableMember>>,
     ) {
         let o = o.as_pointer();
-        field!(this, value).write(o.with(|__s| __s.value));
-        field!(this, scratch).write(o.with(|__s| __s.scratch));
+        field!(self, value).write(o.with(|__s| __s.value));
+        field!(self, scratch).write(o.with(|__s| __s.scratch));
         (*copies_18.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -418,24 +423,24 @@ pub struct p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
 }
 impl p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
     pub fn constructor_2(
-        this: Ptr<Self>,
+        self: Ptr<Self>,
         _a0: LvalueRef<Const<p6_unevaluated_binding_needs_no_capture_HasTwoMembers>>,
     ) {
         let _a0 = _a0.as_pointer();
-        LifetimeTracked::constructor_2(field_ptr!(this, a), LvalueRef::bind(field_ptr!(_a0, a)));
-        LifetimeTracked::constructor_2(field_ptr!(this, b), LvalueRef::bind(field_ptr!(_a0, b)));
+        LifetimeTracked::constructor_2(field_ptr!(self, a), LvalueRef::bind(field_ptr!(_a0, a)));
+        LifetimeTracked::constructor_2(field_ptr!(self, b), LvalueRef::bind(field_ptr!(_a0, b)));
     }
     pub fn constructor_3(
-        this: Ptr<Self>,
+        self: Ptr<Self>,
         _a0: RvalueRef<p6_unevaluated_binding_needs_no_capture_HasTwoMembers>,
     ) {
         let _a0 = _a0.as_pointer();
-        LifetimeTracked::constructor_2(field_ptr!(this, a), LvalueRef::bind(field_ptr!(_a0, a)));
-        LifetimeTracked::constructor_2(field_ptr!(this, b), LvalueRef::bind(field_ptr!(_a0, b)));
+        LifetimeTracked::constructor_2(field_ptr!(self, a), LvalueRef::bind(field_ptr!(_a0, a)));
+        LifetimeTracked::constructor_2(field_ptr!(self, b), LvalueRef::bind(field_ptr!(_a0, b)));
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        LifetimeTracked::constructor_1(field_ptr!(this, a));
-        LifetimeTracked::constructor_1(field_ptr!(this, b));
+    pub fn constructor_1(self: Ptr<Self>) {
+        LifetimeTracked::constructor_1(field_ptr!(self, a));
+        LifetimeTracked::constructor_1(field_ptr!(self, b));
     }
 }
 pub fn test_20() {
@@ -473,38 +478,42 @@ pub struct p7_member_access_captures_this_HasMemberUsedInLambda {
     pub n: i32,
 }
 impl p7_member_access_captures_this_HasMemberUsedInLambda {
-    pub fn makeLambda(this: LvalueRef<Self>) -> FnPtr<fn() -> i32> {
-        let this = this.as_pointer();
+    pub fn makeLambda(self: LvalueRef<Self>) -> FnPtr<fn() -> i32> {
+        let this = self.as_pointer();
         return lambda!(
             {
                 let this_: Value<Ptr<p7_member_access_captures_this_HasMemberUsedInLambda>> =
                     Rc::new(RefCell::new((this).clone()));
             },
             || -> i32 {
-                ({ LifetimeTracked::use_(LvalueRef::bind({ field_ptr!((*this_.borrow()), x) })) });
+                ({
+                    ({ field_ptr!((*this_.borrow()), x) })
+                        .bind_lvalue_const()
+                        .use_()
+                });
                 return (*this_.borrow()).with(|__s| __s.n);
             }
         );
     }
     pub fn constructor_2(
-        this: Ptr<Self>,
+        self: Ptr<Self>,
         _a0: LvalueRef<Const<p7_member_access_captures_this_HasMemberUsedInLambda>>,
     ) {
         let _a0 = _a0.as_pointer();
-        LifetimeTracked::constructor_2(field_ptr!(this, x), LvalueRef::bind(field_ptr!(_a0, x)));
-        field!(this, n).write(_a0.with(|__s| __s.n));
+        LifetimeTracked::constructor_2(field_ptr!(self, x), LvalueRef::bind(field_ptr!(_a0, x)));
+        field!(self, n).write(_a0.with(|__s| __s.n));
     }
     pub fn constructor_3(
-        this: Ptr<Self>,
+        self: Ptr<Self>,
         _a0: RvalueRef<p7_member_access_captures_this_HasMemberUsedInLambda>,
     ) {
         let _a0 = _a0.as_pointer();
-        LifetimeTracked::constructor_2(field_ptr!(this, x), LvalueRef::bind(field_ptr!(_a0, x)));
-        field!(this, n).write({ (*_a0.upgrade().deref()).n });
+        LifetimeTracked::constructor_2(field_ptr!(self, x), LvalueRef::bind(field_ptr!(_a0, x)));
+        field!(self, n).write({ (*_a0.upgrade().deref()).n });
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        LifetimeTracked::constructor_1(field_ptr!(this, x));
-        field!(this, n).write(1);
+    pub fn constructor_1(self: Ptr<Self>) {
+        LifetimeTracked::constructor_1(field_ptr!(self, x));
+        field!(self, n).write(1);
     }
 }
 pub fn test_22() {
@@ -514,11 +523,7 @@ pub fn test_22() {
         p7_member_access_captures_this_HasMemberUsedInLambda::constructor_1()
     );
     let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(
-        ({
-            p7_member_access_captures_this_HasMemberUsedInLambda::makeLambda(LvalueRef::bind(
-                c.as_pointer(),
-            ))
-        }),
+        ({ c.as_pointer().bind_lvalue().makeLambda() }),
     ));
     assert!((copyCount_2.with(|rc| *rc.borrow()) == 0));
     assert!(({ (({ (*f.borrow()).call() }) == 1) }));
@@ -539,8 +544,8 @@ pub struct p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
     pub x: LifetimeTracked,
 }
 impl p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
-    pub fn sizer(this: LvalueRef<Self>) -> FnPtr<fn() -> usize> {
-        let this = this.as_pointer();
+    pub fn sizer(self: LvalueRef<Self>) -> FnPtr<fn() -> usize> {
+        let this = self.as_pointer();
         return FnPtr::<fn() -> usize>::new(|| -> usize {
             {
                 return 4usize;
@@ -548,21 +553,21 @@ impl p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
         });
     }
     pub fn constructor_2(
-        this: Ptr<Self>,
+        self: Ptr<Self>,
         _a0: LvalueRef<Const<p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda>>,
     ) {
         let _a0 = _a0.as_pointer();
-        LifetimeTracked::constructor_2(field_ptr!(this, x), LvalueRef::bind(field_ptr!(_a0, x)));
+        LifetimeTracked::constructor_2(field_ptr!(self, x), LvalueRef::bind(field_ptr!(_a0, x)));
     }
     pub fn constructor_3(
-        this: Ptr<Self>,
+        self: Ptr<Self>,
         _a0: RvalueRef<p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda>,
     ) {
         let _a0 = _a0.as_pointer();
-        LifetimeTracked::constructor_2(field_ptr!(this, x), LvalueRef::bind(field_ptr!(_a0, x)));
+        LifetimeTracked::constructor_2(field_ptr!(self, x), LvalueRef::bind(field_ptr!(_a0, x)));
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        LifetimeTracked::constructor_1(field_ptr!(this, x));
+    pub fn constructor_1(self: Ptr<Self>) {
+        LifetimeTracked::constructor_1(field_ptr!(self, x));
     }
 }
 pub fn test_23() {
@@ -571,13 +576,8 @@ pub fn test_23() {
         c,
         p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda::constructor_1()
     );
-    let f: Value<FnPtr<fn() -> usize>> = Rc::new(RefCell::new(
-        ({
-            p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda::sizer(LvalueRef::bind(
-                c.as_pointer(),
-            ))
-        }),
-    ));
+    let f: Value<FnPtr<fn() -> usize>> =
+        Rc::new(RefCell::new(({ c.as_pointer().bind_lvalue().sizer() })));
     assert!(({ (({ (*f.borrow()).call() }) == 4usize) }));
     assert!((copyCount_2.with(|rc| *rc.borrow()) == 0));
     assert!((useCount_4.with(|rc| *rc.borrow()) == 0));
@@ -613,7 +613,7 @@ thread_local!(
 #[byte_size(1)]
 pub struct p9_destructor_not_potentially_invoked_HasUndefinedDestructor {}
 impl p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
-    pub fn constructor_1(this: Ptr<Self>) {
+    pub fn constructor_1(self: Ptr<Self>) {
         (*t_ctors_27.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -640,8 +640,8 @@ pub struct p9_unused_copy_constructor_HasUndefinedCopyCtor {
     pub value: i32,
 }
 impl p9_unused_copy_constructor_HasUndefinedCopyCtor {
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, value).write(3);
+    pub fn constructor_1(self: Ptr<Self>) {
+        field!(self, value).write(3);
         (*ctor_calls_29.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -667,7 +667,7 @@ thread_local!(
 #[byte_size(1)]
 pub struct p9_unused_implicit_assignment_HasUndefinedCopyAssignment {}
 impl p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
-    pub fn constructor_1(this: Ptr<Self>) {
+    pub fn constructor_1(self: Ptr<Self>) {
         (*m_ctors_32.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -691,9 +691,9 @@ pub struct p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment {
     pub m: p9_unused_implicit_assignment_HasUndefinedCopyAssignment,
 }
 impl p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment {
-    pub fn constructor_1(this: Ptr<Self>) {
+    pub fn constructor_1(self: Ptr<Self>) {
         p9_unused_implicit_assignment_HasUndefinedCopyAssignment::constructor_1(field_ptr!(
-            this, m
+            self, m
         ));
     }
 }
@@ -843,14 +843,14 @@ fn main_0() -> i32 {
 #[byte_size(1)]
 pub struct p13_pointer_to_incomplete_class_X;
 impl Destructible for p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
-    fn destroy(this: LvalueRef<Self>) {
+    fn destroy(self: LvalueRef<Self>) {
         unreachable!(
             "p9_destructor_not_potentially_invoked_HasUndefinedDestructor::destroy is never defined"
         )
     }
 }
 impl CopyAssignable for p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
-    fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
+    fn copy_assign(self: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!(
             "p9_unused_implicit_assignment_HasUndefinedCopyAssignment::copy_assign is never defined"
         )

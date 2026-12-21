@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -87,10 +88,10 @@ pub struct p9_func_declared_before_function_body_RecordsConstructorName {
     pub name: Ptr<i8>,
 }
 impl p9_func_declared_before_function_body_RecordsConstructorName {
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, name).write(Ptr::<i8>::from_string_literal(b"RecordsConstructorName"));
+    pub fn constructor_1(self: Ptr<Self>) {
+        field!(self, name).write(Ptr::<i8>::from_string_literal(b"RecordsConstructorName"));
         assert!(
-            (this.with(|__s| __s.name.clone())
+            (self.with(|__s| __s.name.clone())
                 == Ptr::<i8>::from_string_literal(b"RecordsConstructorName"))
         );
     }

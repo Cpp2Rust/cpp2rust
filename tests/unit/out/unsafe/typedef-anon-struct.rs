@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -26,12 +27,12 @@ pub struct Outer {
     pub runs: CxxVector<Outer_RunInfo>,
 }
 impl Outer {
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Outer>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<Outer>) {
         let _a0 = (_a0.as_ptr() as *mut Outer);
-        Constructor::construct((&raw mut (*this).runs), ((&mut (*_a0).runs).bind_rvalue(),));
+        Constructor::construct((&raw mut (*self).runs), ((&mut (*_a0).runs).bind_rvalue(),));
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        Constructor::construct((&raw mut (*this).runs), ());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        Constructor::construct((&raw mut (*self).runs), ());
     }
 }
 pub fn main() {
@@ -55,17 +56,17 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Outer_RunInfo {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+    unsafe fn construct(self: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *const Self);
-        __return.write((*args));
+        self.write((*args));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Outer_RunInfo {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+    unsafe fn construct(self: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        self.write((*args));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -41,8 +42,8 @@ pub struct node_with_defaults {
     pub value: i32,
 }
 impl node_with_defaults {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_1(self: Ptr<Self>) {
+        self.write(<Self as Default>::default());
     }
 }
 impl Default for node_with_defaults {

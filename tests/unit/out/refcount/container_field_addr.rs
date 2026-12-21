@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -20,14 +21,14 @@ pub struct S {
     pub v: CxxVector<i32>,
 }
 impl S {
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<S>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<S>) {
         let _a0 = _a0.as_pointer();
-        field!(this, tag).write({ (*_a0.upgrade().deref()).tag });
-        Constructor::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
+        field!(self, tag).write({ (*_a0.upgrade().deref()).tag });
+        Constructor::construct((field_ptr!(self, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, tag).write(0_i32);
-        Constructor::construct((field_ptr!(this, v)), ());
+    pub fn constructor_1(self: Ptr<Self>) {
+        field!(self, tag).write(0_i32);
+        Constructor::construct((field_ptr!(self, v)), ());
     }
 }
 pub fn add_0(mut v: Ptr<CxxVector<i32>>, k: i32) {

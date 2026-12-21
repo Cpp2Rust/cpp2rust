@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -17,14 +18,14 @@ pub struct Guard {
     pub digit: i32,
 }
 impl Guard {
-    pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const Guard);
+    pub unsafe fn to_bool(self: LvalueRef<Const<Self>>) -> bool {
+        let this = (self.as_ptr() as *const Guard);
         return (((*this).digit) != (0));
     }
 }
 impl Destructible for Guard {
-    unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Guard);
+    unsafe fn destroy(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut Guard);
         libc::printf(c"%d ".as_ptr() as *const libc::c_char, ((*this).digit));
     }
 }
@@ -166,7 +167,7 @@ unsafe fn main_0() -> i32 {
             let _dtor_condition = std::mem::DropGuard::new(&raw mut condition, |__p| unsafe {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
             });
-            if !(Guard::to_bool(LvalueRef::bind(&raw const condition))) {
+            if !((&raw const condition).bind_lvalue_const().to_bool()) {
                 break;
             }
             'for_body: {

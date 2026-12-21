@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -18,20 +19,20 @@ pub struct Movable {
     pub y: i32,
 }
 impl Movable {
-    pub unsafe fn constructor_1(this: *mut Self, mut x: i32, mut y: i32) {
-        (&raw mut (*this).x).write(x);
-        (&raw mut (*this).y).write(y);
+    pub unsafe fn constructor_1(self: *mut Self, mut x: i32, mut y: i32) {
+        (&raw mut (*self).x).write(x);
+        (&raw mut (*self).y).write(y);
     }
-    pub unsafe fn constructor_2(this: *mut Self, other: LvalueRef<Const<Movable>>) {
+    pub unsafe fn constructor_2(self: *mut Self, other: LvalueRef<Const<Movable>>) {
         let other = (other.as_ptr() as *const Movable);
-        (&raw mut (*this).x).write((*other).x);
-        (&raw mut (*this).y).write((*other).y);
+        (&raw mut (*self).x).write((*other).x);
+        (&raw mut (*self).y).write((*other).y);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
-    pub unsafe fn constructor_3(this: *mut Self, other: RvalueRef<Movable>) {
+    pub unsafe fn constructor_3(self: *mut Self, other: RvalueRef<Movable>) {
         let other = (other.as_ptr() as *mut Movable);
-        (&raw mut (*this).x).write((*other).x);
-        (&raw mut (*this).y).write((*other).y);
+        (&raw mut (*self).x).write((*other).x);
+        (&raw mut (*self).y).write((*other).y);
         (*other).x = 0;
         (*other).y = 0;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
@@ -48,8 +49,8 @@ pub struct Holder {
     pub ys: CxxVector<i32>,
 }
 impl Holder {
-    pub unsafe fn extract(this: RvalueRef<Self>, __return: *mut Holder) {
-        let this = (this.as_ptr() as *mut Holder);
+    pub unsafe fn extract(self: RvalueRef<Self>, __return: *mut Holder) {
+        let this = (self.as_ptr() as *mut Holder);
         {
             Constructor::construct(
                 (&raw mut (*__return).xs),
@@ -62,14 +63,14 @@ impl Holder {
         };
         return;
     }
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Holder>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<Holder>) {
         let _a0 = (_a0.as_ptr() as *mut Holder);
-        Constructor::construct((&raw mut (*this).xs), ((&mut (*_a0).xs).bind_rvalue(),));
-        Constructor::construct((&raw mut (*this).ys), ((&mut (*_a0).ys).bind_rvalue(),));
+        Constructor::construct((&raw mut (*self).xs), ((&mut (*_a0).xs).bind_rvalue(),));
+        Constructor::construct((&raw mut (*self).ys), ((&mut (*_a0).ys).bind_rvalue(),));
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        Constructor::construct((&raw mut (*this).xs), ());
-        Constructor::construct((&raw mut (*this).ys), ());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        Constructor::construct((&raw mut (*self).xs), ());
+        Constructor::construct((&raw mut (*self).ys), ());
     }
 }
 pub fn main() {
@@ -103,10 +104,9 @@ unsafe fn main_0() -> i32 {
             ),
         );
     });
-    object!(__decomp_3, (Holder), |__decomp_3| Holder::extract(
-        RvalueRef::bind(&raw mut h),
-        __decomp_3,
-    ));
+    object!(__decomp_3, (Holder), |__decomp_3| (&raw mut h)
+        .bind_rvalue()
+        .extract(__decomp_3,));
     assert!(((CxxVector::size((&mut __decomp_3.xs).bind_lvalue_const())) == (3_usize)));
     assert!(((CxxVector::size((&mut __decomp_3.ys).bind_lvalue_const())) == (2_usize)));
     assert!(((*CxxVector::element((&mut __decomp_3.xs).bind_lvalue(), (2_usize))) == (3)));

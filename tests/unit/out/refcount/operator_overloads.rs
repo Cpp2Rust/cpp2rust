@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -16,42 +17,42 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub fn operator_eq_1(this: LvalueRef<Const<Self>>, mut o: i32) -> i32 {
-        let this = this.as_pointer();
+    pub fn operator_eq_1(self: LvalueRef<Const<Self>>, mut o: i32) -> i32 {
+        let this = self.as_pointer();
         return if (this.with(|__s| __s.v) == o) { 1 } else { 0 };
     }
-    pub fn operator_eq_2(this: LvalueRef<Const<Self>>, mut o: i64) -> i32 {
-        let this = this.as_pointer();
+    pub fn operator_eq_2(self: LvalueRef<Const<Self>>, mut o: i64) -> i32 {
+        let this = self.as_pointer();
         return if ((this.with(|__s| __s.v) as i64) == o) {
             2
         } else {
             0
         };
     }
-    pub fn operator_eq_3(this: LvalueRef<Const<Self>>, mut o: f64) -> i32 {
-        let this = this.as_pointer();
+    pub fn operator_eq_3(self: LvalueRef<Const<Self>>, mut o: f64) -> i32 {
+        let this = self.as_pointer();
         return if ((this.with(|__s| __s.v) as f64) == o) {
             3
         } else {
             0
         };
     }
-    pub fn operator_add(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> i32 {
-        let this = this.as_pointer();
+    pub fn operator_add(self: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> i32 {
+        let this = self.as_pointer();
         let o = o.as_pointer();
         return ({ this.with(|__s| __s.v) } + { o.with(|__s| __s.v) });
     }
-    pub fn operator_sub(this: LvalueRef<Const<Self>>, mut o: S) -> i32 {
-        let this = this.as_pointer();
+    pub fn operator_sub(self: LvalueRef<Const<Self>>, mut o: S) -> i32 {
+        let this = self.as_pointer();
         return (this.with(|__s| __s.v) - o.v);
     }
-    pub fn operator_mul_6(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> i32 {
-        let this = this.as_pointer();
+    pub fn operator_mul_6(self: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> i32 {
+        let this = self.as_pointer();
         let o = o.as_pointer();
         return ({ this.with(|__s| __s.v) } * { o.with(|__s| __s.v) });
     }
-    pub fn operator_mul_7(this: LvalueRef<Const<Self>>, mut o: i32) -> i32 {
-        let this = this.as_pointer();
+    pub fn operator_mul_7(self: LvalueRef<Const<Self>>, mut o: i32) -> i32 {
+        let this = self.as_pointer();
         return ((this.with(|__s| __s.v) * o) + 1);
     }
 }
@@ -88,28 +89,32 @@ pub fn main() {
 fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(S { v: 6 }));
     let t: Value<S> = Rc::new(RefCell::new(S { v: 4 }));
-    assert!((({ S::operator_eq_1(LvalueRef::bind(s.as_pointer()), 6,) }) == 1));
-    assert!((({ S::operator_eq_2(LvalueRef::bind(s.as_pointer()), 6_i64,) }) == 2));
-    assert!((({ S::operator_eq_3(LvalueRef::bind(s.as_pointer()), 6_f64,) }) == 3));
-    assert!((({ S::operator_eq_1(LvalueRef::bind(s.as_pointer()), 7,) }) == 0));
+    assert!((({ s.as_pointer().bind_lvalue_const().operator_eq_1(6,) }) == 1));
+    assert!((({ s.as_pointer().bind_lvalue_const().operator_eq_2(6_i64,) }) == 2));
+    assert!((({ s.as_pointer().bind_lvalue_const().operator_eq_3(6_f64,) }) == 3));
+    assert!((({ s.as_pointer().bind_lvalue_const().operator_eq_1(7,) }) == 0));
     assert!(
         (({
-            S::operator_add(
-                LvalueRef::bind(s.as_pointer()),
-                LvalueRef::bind(t.as_pointer()),
-            )
+            s.as_pointer()
+                .bind_lvalue_const()
+                .operator_add(LvalueRef::bind(t.as_pointer()))
         }) == 10)
     );
-    assert!((({ S::operator_sub(LvalueRef::bind(s.as_pointer()), { (*t.borrow()) },) }) == 2));
     assert!(
         (({
-            S::operator_mul_6(
-                LvalueRef::bind(s.as_pointer()),
-                LvalueRef::bind(t.as_pointer()),
-            )
+            s.as_pointer()
+                .bind_lvalue_const()
+                .operator_sub({ (*t.borrow()) })
+        }) == 2)
+    );
+    assert!(
+        (({
+            s.as_pointer()
+                .bind_lvalue_const()
+                .operator_mul_6(LvalueRef::bind(t.as_pointer()))
         }) == 24)
     );
-    assert!((({ S::operator_mul_7(LvalueRef::bind(s.as_pointer()), 2,) }) == 13));
+    assert!((({ s.as_pointer().bind_lvalue_const().operator_mul_7(2,) }) == 13));
     assert!(
         (({
             operator_div_0(

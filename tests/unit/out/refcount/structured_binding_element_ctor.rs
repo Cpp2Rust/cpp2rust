@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -21,17 +22,17 @@ pub struct Elem {
     pub v: i32,
 }
 impl Elem {
-    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, v).write(v);
+    pub fn constructor_1(self: Ptr<Self>, mut v: i32) {
+        field!(self, v).write(v);
     }
-    pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<Elem>>) {
+    pub fn constructor_2(self: Ptr<Self>, other: LvalueRef<Const<Elem>>) {
         let other = other.as_pointer();
-        field!(this, v).write((other.with(|__s| __s.v) + 100));
+        field!(self, v).write((other.with(|__s| __s.v) + 100));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn constructor_3(this: Ptr<Self>, other: RvalueRef<Elem>) {
+    pub fn constructor_3(self: Ptr<Self>, other: RvalueRef<Elem>) {
         let other = other.as_pointer();
-        field!(this, v).write((other.with(|__s| __s.v) + 1000));
+        field!(self, v).write((other.with(|__s| __s.v) + 1000));
         field!(other, v).write(-1_i32);
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -49,15 +50,15 @@ pub struct Two {
     pub b: Elem,
 }
 impl Two {
-    pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<Two>>) {
+    pub fn constructor_2(self: Ptr<Self>, _a0: LvalueRef<Const<Two>>) {
         let _a0 = _a0.as_pointer();
-        Elem::constructor_2(field_ptr!(this, a), LvalueRef::bind(field_ptr!(_a0, a)));
-        Elem::constructor_2(field_ptr!(this, b), LvalueRef::bind(field_ptr!(_a0, b)));
+        Elem::constructor_2(field_ptr!(self, a), LvalueRef::bind(field_ptr!(_a0, a)));
+        Elem::constructor_2(field_ptr!(self, b), LvalueRef::bind(field_ptr!(_a0, b)));
     }
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Two>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<Two>) {
         let _a0 = _a0.as_pointer();
-        Elem::constructor_3(field_ptr!(this, a), RvalueRef::bind(field_ptr!(_a0, a)));
-        Elem::constructor_3(field_ptr!(this, b), RvalueRef::bind(field_ptr!(_a0, b)));
+        Elem::constructor_3(field_ptr!(self, a), RvalueRef::bind(field_ptr!(_a0, a)));
+        Elem::constructor_3(field_ptr!(self, b), RvalueRef::bind(field_ptr!(_a0, b)));
     }
 }
 pub fn make_two_2(__return: Ptr<Two>) {
@@ -158,17 +159,17 @@ fn main_0() -> i32 {
     return 0;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Elem {
-    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+    fn construct(self: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        Elem::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
+        Elem::constructor_2(self.clone(), LvalueRef::bind((args).clone()));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Elem {
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+    fn construct(self: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        Elem::constructor_3(__return.clone(), RvalueRef::bind((args).clone()));
+        Elem::constructor_3(self.clone(), RvalueRef::bind((args).clone()));
     }
 }
 pub fn __cpp2rust_init_globals() {

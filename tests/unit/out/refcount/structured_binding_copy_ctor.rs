@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -21,14 +22,14 @@ pub struct Counted {
     pub y: i32,
 }
 impl Counted {
-    pub fn constructor_1(this: Ptr<Self>, mut x: i32, mut y: i32) {
-        field!(this, x).write(x);
-        field!(this, y).write(y);
+    pub fn constructor_1(self: Ptr<Self>, mut x: i32, mut y: i32) {
+        field!(self, x).write(x);
+        field!(self, y).write(y);
     }
-    pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<Counted>>) {
+    pub fn constructor_2(self: Ptr<Self>, other: LvalueRef<Const<Counted>>) {
         let other = other.as_pointer();
-        field!(this, x).write((other.with(|__s| __s.x) * 2));
-        field!(this, y).write((other.with(|__s| __s.y) * 2));
+        field!(self, x).write((other.with(|__s| __s.x) * 2));
+        field!(self, y).write((other.with(|__s| __s.y) * 2));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }

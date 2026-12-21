@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -33,14 +34,14 @@ pub struct Guard_1 {
     pub active: bool,
 }
 impl Guard_1 {
-    pub unsafe fn constructor_1(this: *mut Self, val: *mut *const VaArg) {
-        (&raw mut (*this).ap).write(val);
-        (&raw mut (*this).active).write(true);
+    pub unsafe fn constructor_1(self: *mut Self, val: *mut *const VaArg) {
+        (&raw mut (*self).ap).write(val);
+        (&raw mut (*self).active).write(true);
     }
 }
 impl Destructible for Guard_1 {
-    unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Guard_1);
+    unsafe fn destroy(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut Guard_1);
         if (*this).active {}
     }
 }

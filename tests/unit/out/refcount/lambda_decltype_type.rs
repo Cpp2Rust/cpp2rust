@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -23,8 +24,8 @@ pub struct Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
     pub cmp: FnPtr<fn(i32, i32) -> bool>,
 }
 impl Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
-    pub fn insert(this: LvalueRef<Self>, mut v: i32) {
-        let this = this.as_pointer();
+    pub fn insert(self: LvalueRef<Self>, mut v: i32) {
+        let this = self.as_pointer();
         let mut i: i32 = this.with(|__s| __s.size);
         'loop_: while (i > 0)
             && ({
@@ -39,10 +40,10 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
         array_elem!(this, items, i).write(v);
         field!(this, size).with_mut(|__v| __v.postfix_inc());
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, items).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
-        field!(this, size).write(0);
-        field!(this, cmp).write(FnPtr::<fn(i32, i32) -> bool>::new(
+    pub fn constructor_1(self: Ptr<Self>) {
+        field!(self, items).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
+        field!(self, size).write(0);
+        field!(self, cmp).write(FnPtr::<fn(i32, i32) -> bool>::new(
             |mut a: i32, mut b: i32| -> bool {
                 {
                     return (a > b);
@@ -68,8 +69,8 @@ pub struct Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
     pub cmp: FnPtr<fn(i32, i32) -> bool>,
 }
 impl Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
-    pub fn insert(this: LvalueRef<Self>, mut v: i32) {
-        let this = this.as_pointer();
+    pub fn insert(self: LvalueRef<Self>, mut v: i32) {
+        let this = self.as_pointer();
         let mut i: i32 = this.with(|__s| __s.size);
         'loop_: while (i > 0)
             && ({
@@ -84,10 +85,10 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
         array_elem!(this, items, i).write(v);
         field!(this, size).with_mut(|__v| __v.postfix_inc());
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, items).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
-        field!(this, size).write(0);
-        field!(this, cmp).write(FnPtr::<fn(i32, i32) -> bool>::new(
+    pub fn constructor_1(self: Ptr<Self>) {
+        field!(self, items).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
+        field!(self, size).write(0);
+        field!(self, cmp).write(FnPtr::<fn(i32, i32) -> bool>::new(
             |mut a: i32, mut b: i32| -> bool {
                 {
                     return (a < b);
@@ -113,24 +114,9 @@ fn main_0() -> i32 {
         desc,
         Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::constructor_1()
     );
-    ({
-        Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(
-            LvalueRef::bind(desc.as_pointer()),
-            2,
-        )
-    });
-    ({
-        Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(
-            LvalueRef::bind(desc.as_pointer()),
-            7,
-        )
-    });
-    ({
-        Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(
-            LvalueRef::bind(desc.as_pointer()),
-            4,
-        )
-    });
+    ({ desc.as_pointer().bind_lvalue().insert(2) });
+    ({ desc.as_pointer().bind_lvalue().insert(7) });
+    ({ desc.as_pointer().bind_lvalue().insert(4) });
     assert!(((array_elem!(desc.as_pointer(), items, 0).read()) == 7));
     assert!(((array_elem!(desc.as_pointer(), items, 1).read()) == 4));
     assert!(((array_elem!(desc.as_pointer(), items, 2).read()) == 2));
@@ -138,24 +124,9 @@ fn main_0() -> i32 {
         asc,
         Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::constructor_1()
     );
-    ({
-        Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(
-            LvalueRef::bind(asc.as_pointer()),
-            2,
-        )
-    });
-    ({
-        Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(
-            LvalueRef::bind(asc.as_pointer()),
-            7,
-        )
-    });
-    ({
-        Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(
-            LvalueRef::bind(asc.as_pointer()),
-            4,
-        )
-    });
+    ({ asc.as_pointer().bind_lvalue().insert(2) });
+    ({ asc.as_pointer().bind_lvalue().insert(7) });
+    ({ asc.as_pointer().bind_lvalue().insert(4) });
     assert!(((array_elem!(asc.as_pointer(), items, 0).read()) == 2));
     assert!(((array_elem!(asc.as_pointer(), items, 1).read()) == 4));
     assert!(((array_elem!(asc.as_pointer(), items, 2).read()) == 7));

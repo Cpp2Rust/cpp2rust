@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -1231,8 +1232,8 @@ pub static mut selected_values_34: std::cell::LazyCell<[u32; 3]> =
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct IndexedBinding {}
 impl IndexedBinding {
-    pub unsafe fn get_1_0(this: LvalueRef<Self>) -> LvalueRef<u32> {
-        let this = (this.as_ptr() as *mut IndexedBinding);
+    pub unsafe fn get_1_0(self: LvalueRef<Self>) -> LvalueRef<u32> {
+        let this = (self.as_ptr() as *mut IndexedBinding);
         return LvalueRef::bind(
             &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut selected_values_34))
                 [((*std::cell::LazyCell::force_mut(&mut *&raw mut selected_values_34))
@@ -1244,11 +1245,10 @@ pub unsafe fn test_binding_35() {
     let mut owner: IndexedBinding = <IndexedBinding>::default();
     let __decomp_36: *mut IndexedBinding = &mut owner;
     let value: *mut u32 =
-        ((IndexedBinding::get_1_0(LvalueRef::bind(&raw mut (*__decomp_36)))).as_ptr() as *mut u32);
+        (((&raw mut (*__decomp_36)).bind_lvalue().get_1_0()).as_ptr() as *mut u32);
     let mut result: u32 = (match (
         { 1_u32 },
-        &mut (*((IndexedBinding::get_1_0(LvalueRef::bind(&raw mut (*__decomp_36)))).as_ptr()
-            as *mut u32)),
+        &mut (*(((&raw mut (*__decomp_36)).bind_lvalue().get_1_0()).as_ptr() as *mut u32)),
     ) {
         (__tmp_101, __tmp_102) => {
             (*__tmp_102) = (*__tmp_102).wrapping_add(__tmp_101);
@@ -1926,15 +1926,15 @@ pub struct Counts_59 {
     pub counts: CxxVector<u32>,
 }
 impl Counts_59 {
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Counts_59>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<Counts_59>) {
         let _a0 = (_a0.as_ptr() as *mut Counts_59);
         Constructor::construct(
-            (&raw mut (*this).counts),
+            (&raw mut (*self).counts),
             ((&mut (*_a0).counts).bind_rvalue(),),
         );
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        Constructor::construct((&raw mut (*this).counts), ());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        Constructor::construct((&raw mut (*self).counts), ());
     }
 }
 #[repr(C)]
@@ -2234,17 +2234,17 @@ pub struct Owner_63 {
     pub index: i32,
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Pair_60 {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+    unsafe fn construct(self: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *const Self);
-        __return.write((*args));
+        self.write((*args));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Pair_60 {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+    unsafe fn construct(self: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        self.write((*args));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {

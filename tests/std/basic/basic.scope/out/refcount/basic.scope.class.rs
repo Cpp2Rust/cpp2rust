@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -19,20 +20,20 @@ pub struct p1_member_hides_namespace_variable_HasBalance {
     pub balance: i32,
 }
 impl p1_member_hides_namespace_variable_HasBalance {
-    pub fn deposit(this: LvalueRef<Self>, mut amount: i32) -> i32 {
-        let this = this.as_pointer();
+    pub fn deposit(self: LvalueRef<Self>, mut amount: i32) -> i32 {
+        let this = self.as_pointer();
         {
             field!(this, balance).with_mut(|__v| *__v = *__v + amount)
         };
         return this.with(|__s| __s.balance);
     }
-    pub fn deposit_globally(this: LvalueRef<Self>, mut amount: i32) -> i32 {
-        let this = this.as_pointer();
+    pub fn deposit_globally(self: LvalueRef<Self>, mut amount: i32) -> i32 {
+        let this = self.as_pointer();
         balance_0.with(|rc| *rc.borrow_mut() += amount);
         return balance_0.with(|rc| *rc.borrow());
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_1(self: Ptr<Self>) {
+        self.write(<Self as Default>::default());
     }
 }
 impl Default for p1_member_hides_namespace_variable_HasBalance {
@@ -44,24 +45,10 @@ pub fn test_1() {
     let object: Value<p1_member_hides_namespace_variable_HasBalance> = Rc::new(RefCell::new(
         <p1_member_hides_namespace_variable_HasBalance>::default(),
     ));
-    assert!(
-        (({
-            p1_member_hides_namespace_variable_HasBalance::deposit(
-                LvalueRef::bind(object.as_pointer()),
-                3,
-            )
-        }) == 10)
-    );
+    assert!((({ object.as_pointer().bind_lvalue().deposit(3,) }) == 10));
     assert!(({ (*object.borrow()).balance } == 10));
     assert!((balance_0.with(|rc| *rc.borrow()) == 50));
-    assert!(
-        (({
-            p1_member_hides_namespace_variable_HasBalance::deposit_globally(
-                LvalueRef::bind(object.as_pointer()),
-                4,
-            )
-        }) == 54)
-    );
+    assert!((({ object.as_pointer().bind_lvalue().deposit_globally(4,) }) == 54));
     assert!(({ (*object.borrow()).balance } == 10));
     assert!((balance_0.with(|rc| *rc.borrow()) == 54));
 }
@@ -78,8 +65,8 @@ pub struct p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
     pub held: i32,
 }
 impl p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_1(self: Ptr<Self>) {
+        self.write(<Self as Default>::default());
     }
 }
 impl Default for p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
@@ -94,8 +81,8 @@ thread_local!(
     pub static total_4: Value<i32> = Rc::new(RefCell::new((initial_3.with(|rc| *rc.borrow()) + 1)));
 );
 impl p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
-    pub fn add(this: LvalueRef<Self>, mut amount: i32) -> i32 {
-        let this = this.as_pointer();
+    pub fn add(self: LvalueRef<Self>, mut amount: i32) -> i32 {
+        let this = self.as_pointer();
         {
             field!(this, held).with_mut(|__v| *__v = *__v + amount)
         };
@@ -108,14 +95,7 @@ pub fn test_5() {
     let object: Value<p1_out_of_class_definition_is_in_class_scope_HasStaticTotal> = Rc::new(
         RefCell::new(<p1_out_of_class_definition_is_in_class_scope_HasStaticTotal>::default()),
     );
-    assert!(
-        (({
-            p1_out_of_class_definition_is_in_class_scope_HasStaticTotal::add(
-                LvalueRef::bind(object.as_pointer()),
-                4,
-            )
-        }) == 5)
-    );
+    assert!((({ object.as_pointer().bind_lvalue().add(4,) }) == 5));
     assert!((total_4.with(|rc| *rc.borrow()) == 13));
     assert!((initial_3.with(|rc| *rc.borrow()) == 6));
     assert!((initial_2.with(|rc| *rc.borrow()) == 100));

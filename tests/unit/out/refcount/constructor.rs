@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -20,28 +21,28 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub fn const_method(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+    pub fn const_method(self: LvalueRef<Const<Self>>) -> i32 {
+        let this = self.as_pointer();
         return (this.with(|__s| __s.v) * 2);
     }
-    pub fn mut_method(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    pub fn mut_method(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
         {
             field!(this, v).with_mut(|__v| *__v = *__v + 1)
         };
     }
-    pub fn constructor_1(this: Ptr<Self>, mut init: i32) {
-        field!(this, v).write(init);
-        ({ S::mut_method(LvalueRef::bind(this.clone())) });
-        let __rhs = ({ S::const_method(LvalueRef::bind(this.clone())) });
+    pub fn constructor_1(self: Ptr<Self>, mut init: i32) {
+        field!(self, v).write(init);
+        ({ self.clone().bind_lvalue().mut_method() });
+        let __rhs = ({ self.clone().bind_lvalue_const().const_method() });
         total_0.with(|rc| *rc.borrow_mut() += __rhs);
     }
 }
 impl Destructible for S {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
-        ({ S::mut_method(LvalueRef::bind(this.clone())) });
-        let __rhs = ({ S::const_method(LvalueRef::bind(this.clone())) });
+    fn destroy(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
+        ({ this.clone().bind_lvalue().mut_method() });
+        let __rhs = ({ this.clone().bind_lvalue_const().const_method() });
         total_0.with(|rc| *rc.borrow_mut() += __rhs);
     }
 }
@@ -57,20 +58,20 @@ pub struct Point {
     pub y: i32,
 }
 impl Point {
-    pub fn constructor_1(this: Ptr<Self>, mut x: i32, mut y: i32) {
-        field!(this, x).write(x);
-        field!(this, y).write(y);
+    pub fn constructor_1(self: Ptr<Self>, mut x: i32, mut y: i32) {
+        field!(self, x).write(x);
+        field!(self, y).write(y);
     }
-    pub fn constructor_2(this: Ptr<Self>, mut v: i32) {
-        Point::constructor_1(this.clone(), v, (v + 1));
+    pub fn constructor_2(self: Ptr<Self>, mut v: i32) {
+        Point::constructor_1(self.clone(), v, (v + 1));
         {
-            field!(this, y).with_mut(|__v| *__v = *__v * 10)
+            field!(self, y).with_mut(|__v| *__v = *__v * 10)
         };
     }
-    pub fn constructor_3(this: Ptr<Self>) {
-        Point::constructor_2(this.clone(), 4);
+    pub fn constructor_3(self: Ptr<Self>) {
+        Point::constructor_2(self.clone(), 4);
         {
-            field!(this, x).with_mut(|__v| *__v = *__v + 100)
+            field!(self, x).with_mut(|__v| *__v = *__v + 100)
         };
     }
 }

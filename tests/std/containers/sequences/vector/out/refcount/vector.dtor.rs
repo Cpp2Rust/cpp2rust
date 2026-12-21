@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -20,8 +21,8 @@ pub struct Counted {
     pub v: i32,
 }
 impl Destructible for Counted {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    fn destroy(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
         (*destroyed_0.with(Value::clone).borrow_mut()).postfix_inc();
     }
 }
@@ -37,15 +38,15 @@ pub struct Holder {
     pub items: CxxVector<Counted>,
 }
 impl Holder {
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Holder>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<Holder>) {
         let _a0 = _a0.as_pointer();
         Constructor::construct(
-            (field_ptr!(this, items)),
+            (field_ptr!(self, items)),
             ((field_ptr!(_a0, items)).bind_rvalue(),),
         );
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        Constructor::construct((field_ptr!(this, items)), ());
+    pub fn constructor_1(self: Ptr<Self>) {
+        Constructor::construct((field_ptr!(self, items)), ());
     }
 }
 pub fn test_1() {
@@ -91,23 +92,23 @@ fn main_0() -> i32 {
     return 0;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Counted {
-    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+    fn construct(self: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()).clone());
+        self.write((*args.upgrade().deref()).clone());
     }
 }
 impl Constructor<()> for Counted {
-    fn construct(__return: Ptr<Self>, __args: ()) {
+    fn construct(self: Ptr<Self>, __args: ()) {
         let () = __args;
-        __return.write(<Self>::default());
+        self.write(<Self>::default());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Counted {
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+    fn construct(self: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()).clone());
+        self.write((*args.upgrade().deref()).clone());
     }
 }
 pub fn __cpp2rust_init_globals() {

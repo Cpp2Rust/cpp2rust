@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -16,8 +17,8 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub fn nested_this(this: LvalueRef<Self>) -> i32 {
-        let this = this.as_pointer();
+    pub fn nested_this(self: LvalueRef<Self>) -> i32 {
+        let this = self.as_pointer();
         let outer: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(lambda!(
             {
                 let this_: Value<Ptr<S>> = Rc::new(RefCell::new((this).clone()));
@@ -67,7 +68,7 @@ fn main_0() -> i32 {
     (*x.borrow_mut()) = 100;
     assert!(({ (({ (*outer.borrow()).call(20,) }) == 121) }));
     let s: Value<S> = Rc::new(RefCell::new(S { v: 5 }));
-    assert!((({ S::nested_this(LvalueRef::bind(s.as_pointer()),) }) == 26));
+    assert!((({ s.as_pointer().bind_lvalue().nested_this() }) == 26));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

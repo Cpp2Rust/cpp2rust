@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -24,8 +25,8 @@ pub struct MinHeapNode {
     pub right: Ptr<MinHeapNode>,
 }
 impl MinHeapNode {
-    pub fn IsLeaf(this: LvalueRef<Const<Self>>) -> bool {
-        let this = this.as_pointer();
+    pub fn IsLeaf(self: LvalueRef<Const<Self>>) -> bool {
+        let this = self.as_pointer();
         return ((this.with(|__s| __s.left.clone())).is_null())
             && ((this.with(|__s| __s.right.clone())).is_null());
     }
@@ -72,8 +73,8 @@ pub struct MinHeap {
     pub alloc: Option<Value<Box<[MinHeapNode]>>>,
 }
 impl MinHeap {
-    pub fn Alloc(this: LvalueRef<Self>, mut data: i8, mut freq: i32) -> Ptr<MinHeapNode> {
-        let this = this.as_pointer();
+    pub fn Alloc(self: LvalueRef<Self>, mut data: i8, mut freq: i32) -> Ptr<MinHeapNode> {
+        let this = self.as_pointer();
         (this.with(|__s| __s.alloc.clone()))
             .decay()
             .offset((this.with(|__s| __s.next) as usize))
@@ -87,8 +88,8 @@ impl MinHeap {
             .decay()
             .offset((field!(this, next).with_mut(|__v| __v.postfix_inc()) as usize)));
     }
-    pub fn Heapify(this: LvalueRef<Self>, mut idx: i32) {
-        let this = this.as_pointer();
+    pub fn Heapify(self: LvalueRef<Self>, mut idx: i32) {
+        let this = self.as_pointer();
         let mut smallest: i32 = idx;
         let mut left: i32 = ((2 * idx) + 1);
         let mut right: i32 = ((2 * idx) + 2);
@@ -137,11 +138,11 @@ impl MinHeap {
                     ),
                 )
             });
-            ({ MinHeap::Heapify(LvalueRef::bind(this.clone()), smallest) });
+            ({ this.clone().bind_lvalue().Heapify(smallest) });
         }
     }
-    pub fn ExtractMin(this: LvalueRef<Self>) -> Ptr<MinHeapNode> {
-        let this = this.as_pointer();
+    pub fn ExtractMin(self: LvalueRef<Self>) -> Ptr<MinHeapNode> {
+        let this = self.as_pointer();
         let mut out: Ptr<MinHeapNode> = ((this.with(|__s| __s.arr.clone()))
             .decay()
             .offset((0_usize))
@@ -158,11 +159,11 @@ impl MinHeap {
                     .offset((this.with(|__s| __s.size) as usize))
                     .read()),
             );
-        ({ MinHeap::Heapify(LvalueRef::bind(this.clone()), 0) });
+        ({ this.clone().bind_lvalue().Heapify(0) });
         return out;
     }
-    pub fn Insert(this: LvalueRef<Self>, mut node: Ptr<MinHeapNode>) {
-        let this = this.as_pointer();
+    pub fn Insert(self: LvalueRef<Self>, mut node: Ptr<MinHeapNode>) {
+        let this = self.as_pointer();
         field!(this, size).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -193,12 +194,12 @@ impl MinHeap {
             .write((node).clone());
     }
     pub fn Build(
-        this: LvalueRef<Self>,
+        self: LvalueRef<Self>,
         data: LvalueRef<Option<Value<Box<[i8]>>>>,
         freq: LvalueRef<Option<Value<Box<[i32]>>>>,
         mut n: i32,
     ) {
-        let this = this.as_pointer();
+        let this = self.as_pointer();
         let data = data.as_pointer();
         let freq = freq.as_pointer();
         {
@@ -206,8 +207,7 @@ impl MinHeap {
             'loop_: while (i < n) {
                 'for_body: {
                     let __rhs = ({
-                        MinHeap::Alloc(
-                            LvalueRef::bind(this.clone()),
+                        this.clone().bind_lvalue().Alloc(
                             (({ (*data.upgrade().deref()).decay().offset((i as usize)) }).read()),
                             (({ (*freq.upgrade().deref()).decay().offset((i as usize)) }).read()),
                         )
@@ -224,31 +224,31 @@ impl MinHeap {
             let mut i: i32 = ((this.with(|__s| __s.size) - 2) / 2);
             'loop_: while (i >= 0) {
                 'for_body: {
-                    ({ MinHeap::Heapify(LvalueRef::bind(this.clone()), i) });
+                    ({ this.clone().bind_lvalue().Heapify(i) });
                 }
                 i.prefix_dec();
             }
         }
     }
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<MinHeap>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<MinHeap>) {
         let _a0 = _a0.as_pointer();
-        field!(this, size).write({ (*_a0.upgrade().deref()).size });
-        field!(this, capacity).write({ (*_a0.upgrade().deref()).capacity });
-        field!(this, arr).write(
+        field!(self, size).write({ (*_a0.upgrade().deref()).size });
+        field!(self, capacity).write({ (*_a0.upgrade().deref()).capacity });
+        field!(self, arr).write(
             field!(_a0, arr)
                 .with_mut(|__v: &mut Option<Value<Box<[Ptr<MinHeapNode>]>>>| __v.take()),
         );
-        field!(this, next).write({ (*_a0.upgrade().deref()).next });
-        field!(this, alloc).write(
+        field!(self, next).write({ (*_a0.upgrade().deref()).next });
+        field!(self, alloc).write(
             field!(_a0, alloc).with_mut(|__v: &mut Option<Value<Box<[MinHeapNode]>>>| __v.take()),
         );
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, size).write(0_i32);
-        field!(this, capacity).write(0_i32);
-        field!(this, arr).write(None);
-        field!(this, next).write(0_i32);
-        field!(this, alloc).write(None);
+    pub fn constructor_1(self: Ptr<Self>) {
+        field!(self, size).write(0_i32);
+        field!(self, capacity).write(0_i32);
+        field!(self, arr).write(None);
+        field!(self, next).write(0_i32);
+        field!(self, alloc).write(None);
     }
 }
 pub fn AllocMinHeap_1(__return: Ptr<Option<Value<MinHeap>>>, mut capacity: i32) {
@@ -286,21 +286,25 @@ pub fn Huffman_2(
         AllocMinHeap_1(minHeap.clone(), size)
     }));
     ({
-        MinHeap::Build(
-            LvalueRef::bind(({ (*minHeap.borrow()).as_pointer() })),
+        ({ (*minHeap.borrow()).as_pointer() }).bind_lvalue().Build(
             LvalueRef::bind((data).clone()),
             LvalueRef::bind((freq).clone()),
             size,
         )
     });
     'loop_: while (({ (*minHeap.borrow()).as_pointer() }).with(|__s| (__s).size) != 1) {
-        let mut left: Ptr<MinHeapNode> =
-            ({ MinHeap::ExtractMin(LvalueRef::bind(({ (*minHeap.borrow()).as_pointer() }))) });
-        let mut right: Ptr<MinHeapNode> =
-            ({ MinHeap::ExtractMin(LvalueRef::bind(({ (*minHeap.borrow()).as_pointer() }))) });
+        let mut left: Ptr<MinHeapNode> = ({
+            ({ (*minHeap.borrow()).as_pointer() })
+                .bind_lvalue()
+                .ExtractMin()
+        });
+        let mut right: Ptr<MinHeapNode> = ({
+            ({ (*minHeap.borrow()).as_pointer() })
+                .bind_lvalue()
+                .ExtractMin()
+        });
         let mut top: Ptr<MinHeapNode> = ({
-            MinHeap::Alloc(
-                LvalueRef::bind(({ (*minHeap.borrow()).as_pointer() })),
+            ({ (*minHeap.borrow()).as_pointer() }).bind_lvalue().Alloc(
                 ('$' as i8),
                 ({ left.with(|__s| __s.freq) } + { right.with(|__s| __s.freq) }),
             )
@@ -308,10 +312,9 @@ pub fn Huffman_2(
         field!(top, left).write((left).clone());
         field!(top, right).write((right).clone());
         ({
-            MinHeap::Insert(
-                LvalueRef::bind(({ (*minHeap.borrow()).as_pointer() })),
-                (top).clone(),
-            )
+            ({ (*minHeap.borrow()).as_pointer() })
+                .bind_lvalue()
+                .Insert((top).clone())
         });
     }
     __return.write((*minHeap.borrow_mut()).take());
@@ -407,7 +410,7 @@ pub fn CollectCodes_4(
             )
         });
     }
-    if ({ MinHeapNode::IsLeaf(LvalueRef::bind((root).clone())) }) {
+    if ({ (root).clone().bind_lvalue_const().IsLeaf() }) {
         ({
             CollectCode_3(
                 LvalueRef::bind((arr).clone()),
@@ -434,8 +437,11 @@ pub fn HuffmanCodes_5(
             size,
         )
     }));
-    let mut root: Ptr<MinHeapNode> =
-        ({ MinHeap::ExtractMin(LvalueRef::bind(({ (*minHeap.borrow()).as_pointer() }))) });
+    let mut root: Ptr<MinHeapNode> = ({
+        ({ (*minHeap.borrow()).as_pointer() })
+            .bind_lvalue()
+            .ExtractMin()
+    });
     let arr: Value<Option<Value<Box<[i32]>>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
         (0..(100_usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
     )))));
@@ -518,9 +524,9 @@ fn main_0() -> i32 {
     return 0;
 }
 impl Constructor<()> for MinHeapNode {
-    fn construct(__return: Ptr<Self>, __args: ()) {
+    fn construct(self: Ptr<Self>, __args: ()) {
         let () = __args;
-        __return.write(<Self>::default());
+        self.write(<Self>::default());
     }
 }
 pub fn __cpp2rust_init_globals() {}

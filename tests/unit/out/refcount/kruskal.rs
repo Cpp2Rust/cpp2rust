@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -124,8 +125,8 @@ pub struct DisjointSet {
     pub n: i32,
 }
 impl DisjointSet {
-    pub fn makeSet(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    pub fn makeSet(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
         {
             let mut i: i32 = 0;
             'loop_: while (i < this.with(|__s| __s.n)) {
@@ -143,8 +144,8 @@ impl DisjointSet {
             }
         }
     }
-    pub fn find(this: LvalueRef<Self>, mut x: i32) -> i32 {
-        let this = this.as_pointer();
+    pub fn find(self: LvalueRef<Self>, mut x: i32) -> i32 {
+        let this = self.as_pointer();
         if (((this.with(|__s| __s.parent.clone()))
             .decay()
             .offset((x as usize))
@@ -152,8 +153,7 @@ impl DisjointSet {
             != x)
         {
             let __rhs = ({
-                DisjointSet::find(
-                    LvalueRef::bind(this.clone()),
+                this.clone().bind_lvalue().find(
                     ((this.with(|__s| __s.parent.clone()))
                         .decay()
                         .offset((x as usize))
@@ -170,10 +170,10 @@ impl DisjointSet {
             .offset((x as usize))
             .read());
     }
-    pub fn merge(this: LvalueRef<Self>, mut x: i32, mut y: i32) {
-        let this = this.as_pointer();
-        let mut xset: i32 = ({ DisjointSet::find(LvalueRef::bind(this.clone()), x) });
-        let mut yset: i32 = ({ DisjointSet::find(LvalueRef::bind(this.clone()), y) });
+    pub fn merge(self: LvalueRef<Self>, mut x: i32, mut y: i32) {
+        let this = self.as_pointer();
+        let mut xset: i32 = ({ this.clone().bind_lvalue().find(x) });
+        let mut yset: i32 = ({ this.clone().bind_lvalue().find(y) });
         if (xset == yset) {
             return;
         }
@@ -220,18 +220,18 @@ impl DisjointSet {
                 );
         }
     }
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<DisjointSet>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<DisjointSet>) {
         let _a0 = _a0.as_pointer();
-        field!(this, rank)
+        field!(self, rank)
             .write(field!(_a0, rank).with_mut(|__v: &mut Option<Value<Box<[i32]>>>| __v.take()));
-        field!(this, parent)
+        field!(self, parent)
             .write(field!(_a0, parent).with_mut(|__v: &mut Option<Value<Box<[i32]>>>| __v.take()));
-        field!(this, n).write({ (*_a0.upgrade().deref()).n });
+        field!(self, n).write({ (*_a0.upgrade().deref()).n });
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, rank).write(None);
-        field!(this, parent).write(None);
-        field!(this, n).write(0_i32);
+    pub fn constructor_1(self: Ptr<Self>) {
+        field!(self, rank).write(None);
+        field!(self, parent).write(None);
+        field!(self, n).write(0_i32);
     }
 }
 #[derive(TypeTraits)]
@@ -249,17 +249,17 @@ pub struct Graph {
     pub E: i32,
 }
 impl Graph {
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Graph>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<Graph>) {
         let _a0 = _a0.as_pointer();
-        field!(this, edges)
+        field!(self, edges)
             .write(field!(_a0, edges).with_mut(|__v: &mut Option<Value<Box<[Edge]>>>| __v.take()));
-        field!(this, V).write({ (*_a0.upgrade().deref()).V });
-        field!(this, E).write({ (*_a0.upgrade().deref()).E });
+        field!(self, V).write({ (*_a0.upgrade().deref()).V });
+        field!(self, E).write({ (*_a0.upgrade().deref()).E });
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, edges).write(None);
-        field!(this, V).write(0_i32);
-        field!(this, E).write(0_i32);
+    pub fn constructor_1(self: Ptr<Self>) {
+        field!(self, edges).write(None);
+        field!(self, V).write(0_i32);
+        field!(self, E).write(0_i32);
     }
 }
 pub fn MSTKruskal_2(graph: LvalueRef<Graph>) -> f64 {
@@ -287,7 +287,7 @@ pub fn MSTKruskal_2(graph: LvalueRef<Graph>) -> f64 {
     let _dtor_set = std::mem::DropGuard::new(set.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    ({ DisjointSet::makeSet(LvalueRef::bind(set.as_pointer())) });
+    ({ set.as_pointer().bind_lvalue().makeSet() });
     let mut total_weight: f64 = 0_f64;
     {
         let mut i: i32 = 0;
@@ -305,10 +305,10 @@ pub fn MSTKruskal_2(graph: LvalueRef<Graph>) -> f64 {
                     .decay()
                     .offset((i as usize))
                     .with(|__s| __s.weight);
-                if (({ DisjointSet::find(LvalueRef::bind(set.as_pointer()), x) })
-                    != ({ DisjointSet::find(LvalueRef::bind(set.as_pointer()), y) }))
+                if (({ set.as_pointer().bind_lvalue().find(x) })
+                    != ({ set.as_pointer().bind_lvalue().find(y) }))
                 {
-                    ({ DisjointSet::merge(LvalueRef::bind(set.as_pointer()), x, y) });
+                    ({ set.as_pointer().bind_lvalue().merge(x, y) });
                     total_weight += w;
                 }
             }
@@ -381,9 +381,9 @@ fn main_0() -> i32 {
     return 0;
 }
 impl Constructor<()> for Edge {
-    fn construct(__return: Ptr<Self>, __args: ()) {
+    fn construct(self: Ptr<Self>, __args: ()) {
         let () = __args;
-        __return.write(<Self>::default());
+        self.write(<Self>::default());
     }
 }
 pub fn __cpp2rust_init_globals() {}

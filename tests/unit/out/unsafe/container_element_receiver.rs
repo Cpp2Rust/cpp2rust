@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -17,10 +18,10 @@ pub struct Holder {
     pub vec_: CxxVector<i32>,
 }
 impl Holder {
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Holder>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<Holder>) {
         let _a0 = (_a0.as_ptr() as *mut Holder);
-        (&raw mut (*this).ref_).write((*_a0).ref_);
-        Constructor::construct((&raw mut (*this).vec_), ((&mut (*_a0).vec_).bind_rvalue(),));
+        (&raw mut (*self).ref_).write((*_a0).ref_);
+        Constructor::construct((&raw mut (*self).vec_), ((&mut (*_a0).vec_).bind_rvalue(),));
     }
 }
 pub unsafe fn pick_0(

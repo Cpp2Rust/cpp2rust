@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -20,8 +21,8 @@ pub struct PtrCtor_unsigned_long_ {
     pub v: u64,
 }
 impl PtrCtor_unsigned_long_ {
-    pub fn constructor_1(this: Ptr<Self>, mut p: Ptr<u64>) {
-        field!(this, v).write((elem!(p, 1).read()));
+    pub fn constructor_1(self: Ptr<Self>, mut p: Ptr<u64>) {
+        field!(self, v).write((elem!(p, 1).read()));
     }
 }
 #[derive(TypeTraits)]
@@ -34,9 +35,9 @@ pub struct RefCtor_unsigned_long_ {
     pub v: u64,
 }
 impl RefCtor_unsigned_long_ {
-    pub fn constructor_1(this: Ptr<Self>, x: LvalueRef<Const<u64>>) {
+    pub fn constructor_1(self: Ptr<Self>, x: LvalueRef<Const<u64>>) {
         let x = x.as_pointer();
-        field!(this, v).write((x.read()).wrapping_add(1_u64));
+        field!(self, v).write((x.read()).wrapping_add(1_u64));
     }
 }
 pub fn neg_ll_1() -> i64 {

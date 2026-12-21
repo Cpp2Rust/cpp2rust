@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -16,8 +17,8 @@ thread_local!(
 #[byte_size(1)]
 pub struct C {}
 impl C {
-    pub fn get(this: LvalueRef<Self>) -> i32 {
-        let this = this.as_pointer();
+    pub fn get(self: LvalueRef<Self>) -> i32 {
+        let this = self.as_pointer();
         return inner_const_0.with(|rc| *rc.borrow());
     }
 }
@@ -46,7 +47,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let c: Value<C> = Rc::new(RefCell::new(<C>::default()));
-    assert!((({ C::get(LvalueRef::bind(c.as_pointer()),) }) == 1));
+    assert!((({ c.as_pointer().bind_lvalue().get() }) == 1));
     assert!((inner_const_1.with(|rc| *rc.borrow()) == 2));
     let s: Value<S> = Rc::new(RefCell::new(<S>::default()));
     let mut p: Ptr<S> = (s.as_pointer());

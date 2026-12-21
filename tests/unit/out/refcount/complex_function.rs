@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -36,8 +37,8 @@ pub struct X2 {
     pub v: Ptr<X1>,
 }
 impl X2 {
-    pub fn get(this: LvalueRef<Self>) -> LvalueRef<X1> {
-        let this = this.as_pointer();
+    pub fn get(self: LvalueRef<Self>) -> LvalueRef<X1> {
+        let this = self.as_pointer();
         return LvalueRef::bind((this.with(|__s| __s.v.clone())).clone());
     }
 }
@@ -52,8 +53,8 @@ pub struct X3 {
     pub v: Ptr<X2>,
 }
 impl X3 {
-    pub fn get(this: LvalueRef<Self>) -> Ptr<X2> {
-        let this = this.as_pointer();
+    pub fn get(self: LvalueRef<Self>) -> Ptr<X2> {
+        let this = self.as_pointer();
         return this.with(|__s| __s.v.clone());
     }
 }
@@ -68,8 +69,8 @@ pub struct X4 {
     pub v: X3,
 }
 impl X4 {
-    pub fn get(this: LvalueRef<Self>) -> LvalueRef<X3> {
-        let this = this.as_pointer();
+    pub fn get(self: LvalueRef<Self>) -> LvalueRef<X3> {
+        let this = self.as_pointer();
         return LvalueRef::bind(field_ptr!(this, v));
     }
 }
@@ -116,13 +117,14 @@ fn main_0() -> i32 {
     field!({ (*d.borrow()).v.v.clone() }.with(|__s| __s.v.clone()), v).write(0);
     field!(
         ({
-            X2::get(LvalueRef::bind(
-                ({
-                    X3::get(LvalueRef::bind(
-                        ({ X4::get(LvalueRef::bind(d.as_pointer())) }).as_pointer(),
-                    ))
-                }),
-            ))
+            ({
+                ({ d.as_pointer().bind_lvalue().get() })
+                    .as_pointer()
+                    .bind_lvalue()
+                    .get()
+            })
+            .bind_lvalue()
+            .get()
         })
         .as_pointer(),
         v
@@ -131,51 +133,55 @@ fn main_0() -> i32 {
     (*d.borrow_mut()).v.v = (b.as_pointer());
     let r4: Ptr<i32> = field_ptr!(
         ({
-            X2::get(LvalueRef::bind(
-                ({
-                    X3::get(LvalueRef::bind(
-                        ({ X4::get(LvalueRef::bind(d.as_pointer())) }).as_pointer(),
-                    ))
-                }),
-            ))
+            ({
+                ({ d.as_pointer().bind_lvalue().get() })
+                    .as_pointer()
+                    .bind_lvalue()
+                    .get()
+            })
+            .bind_lvalue()
+            .get()
         })
         .as_pointer(),
         v
     );
     let r5: Ptr<X1> = ({
-        X2::get(LvalueRef::bind(
-            ({
-                X3::get(LvalueRef::bind(
-                    ({ X4::get(LvalueRef::bind(d.as_pointer())) }).as_pointer(),
-                ))
-            }),
-        ))
+        ({
+            ({ d.as_pointer().bind_lvalue().get() })
+                .as_pointer()
+                .bind_lvalue()
+                .get()
+        })
+        .bind_lvalue()
+        .get()
     })
     .as_pointer();
     let mut p: Ptr<X2> = ({
-        X3::get(LvalueRef::bind(
-            ({ X4::get(LvalueRef::bind(d.as_pointer())) }).as_pointer(),
-        ))
+        ({ d.as_pointer().bind_lvalue().get() })
+            .as_pointer()
+            .bind_lvalue()
+            .get()
     });
-    let r6: Ptr<X3> = ({ X4::get(LvalueRef::bind(d.as_pointer())) }).as_pointer();
+    let r6: Ptr<X3> = ({ d.as_pointer().bind_lvalue().get() }).as_pointer();
     let r7: Ptr<X3> = field_ptr!(d.as_pointer(), v);
     let r8: Ptr<i32> = field_ptr!(
         ({
-            X2::get(LvalueRef::bind(
-                ({ X3::get(LvalueRef::bind(field_ptr!(d.as_pointer(), v))) }),
-            ))
+            ({ field_ptr!(d.as_pointer(), v).bind_lvalue().get() })
+                .bind_lvalue()
+                .get()
         })
         .as_pointer(),
         v
     );
     let mut x5: i32 = ({
-        X2::get(LvalueRef::bind(
-            ({
-                X3::get(LvalueRef::bind(
-                    ({ X4::get(LvalueRef::bind(d.as_pointer())) }).as_pointer(),
-                ))
-            }),
-        ))
+        ({
+            ({ d.as_pointer().bind_lvalue().get() })
+                .as_pointer()
+                .bind_lvalue()
+                .get()
+        })
+        .bind_lvalue()
+        .get()
     })
     .as_pointer()
     .with(|__s| __s.v);
@@ -190,13 +196,14 @@ fn main_0() -> i32 {
     let mut bar_out: i32 = (({
         bar_2(LvalueRef::bind(field_ptr!(
             ({
-                X2::get(LvalueRef::bind(
-                    ({
-                        X3::get(LvalueRef::bind(
-                            ({ X4::get(LvalueRef::bind(d.as_pointer())) }).as_pointer(),
-                        ))
-                    }),
-                ))
+                ({
+                    ({ d.as_pointer().bind_lvalue().get() })
+                        .as_pointer()
+                        .bind_lvalue()
+                        .get()
+                })
+                .bind_lvalue()
+                .get()
             })
             .as_pointer(),
             v
@@ -219,13 +226,14 @@ fn main_0() -> i32 {
         ({
             bar_2(LvalueRef::bind(field_ptr!(
                 ({
-                    X2::get(LvalueRef::bind(
-                        ({
-                            X3::get(LvalueRef::bind(
-                                ({ X4::get(LvalueRef::bind(d.as_pointer())) }).as_pointer(),
-                            ))
-                        }),
-                    ))
+                    ({
+                        ({ d.as_pointer().bind_lvalue().get() })
+                            .as_pointer()
+                            .bind_lvalue()
+                            .get()
+                    })
+                    .bind_lvalue()
+                    .get()
                 })
                 .as_pointer(),
                 v
@@ -237,13 +245,14 @@ fn main_0() -> i32 {
     ({
         bar_2(LvalueRef::bind(field_ptr!(
             ({
-                X2::get(LvalueRef::bind(
-                    ({
-                        X3::get(LvalueRef::bind(
-                            ({ X4::get(LvalueRef::bind(d.as_pointer())) }).as_pointer(),
-                        ))
-                    }),
-                ))
+                ({
+                    ({ d.as_pointer().bind_lvalue().get() })
+                        .as_pointer()
+                        .bind_lvalue()
+                        .get()
+                })
+                .bind_lvalue()
+                .get()
             })
             .as_pointer(),
             v
@@ -254,13 +263,14 @@ fn main_0() -> i32 {
     let mut bar_inc2: i32 = ({
         bar_2(LvalueRef::bind(field_ptr!(
             ({
-                X2::get(LvalueRef::bind(
-                    ({
-                        X3::get(LvalueRef::bind(
-                            ({ X4::get(LvalueRef::bind(d.as_pointer())) }).as_pointer(),
-                        ))
-                    }),
-                ))
+                ({
+                    ({ d.as_pointer().bind_lvalue().get() })
+                        .as_pointer()
+                        .bind_lvalue()
+                        .get()
+                })
+                .bind_lvalue()
+                .get()
             })
             .as_pointer(),
             v
@@ -271,13 +281,14 @@ fn main_0() -> i32 {
     bar_inc2 = ({
         bar_2(LvalueRef::bind(field_ptr!(
             ({
-                X2::get(LvalueRef::bind(
-                    ({
-                        X3::get(LvalueRef::bind(
-                            ({ X4::get(LvalueRef::bind(d.as_pointer())) }).as_pointer(),
-                        ))
-                    }),
-                ))
+                ({
+                    ({ d.as_pointer().bind_lvalue().get() })
+                        .as_pointer()
+                        .bind_lvalue()
+                        .get()
+                })
+                .bind_lvalue()
+                .get()
             })
             .as_pointer(),
             v
@@ -295,13 +306,14 @@ fn main_0() -> i32 {
         ptr_1(
             (field_ptr!(
                 ({
-                    X2::get(LvalueRef::bind(
-                        ({
-                            X3::get(LvalueRef::bind(
-                                ({ X4::get(LvalueRef::bind(d.as_pointer())) }).as_pointer(),
-                            ))
-                        }),
-                    ))
+                    ({
+                        ({ d.as_pointer().bind_lvalue().get() })
+                            .as_pointer()
+                            .bind_lvalue()
+                            .get()
+                    })
+                    .bind_lvalue()
+                    .get()
                 })
                 .as_pointer(),
                 v
@@ -316,13 +328,14 @@ fn main_0() -> i32 {
             ptr_1(
                 (field_ptr!(
                     ({
-                        X2::get(LvalueRef::bind(
-                            ({
-                                X3::get(LvalueRef::bind(
-                                    ({ X4::get(LvalueRef::bind(d.as_pointer())) }).as_pointer(),
-                                ))
-                            }),
-                        ))
+                        ({
+                            ({ d.as_pointer().bind_lvalue().get() })
+                                .as_pointer()
+                                .bind_lvalue()
+                                .get()
+                        })
+                        .bind_lvalue()
+                        .get()
                     })
                     .as_pointer(),
                     v
@@ -336,13 +349,14 @@ fn main_0() -> i32 {
             ptr_1(
                 (field_ptr!(
                     ({
-                        X2::get(LvalueRef::bind(
-                            ({
-                                X3::get(LvalueRef::bind(
-                                    ({ X4::get(LvalueRef::bind(d.as_pointer())) }).as_pointer(),
-                                ))
-                            }),
-                        ))
+                        ({
+                            ({ d.as_pointer().bind_lvalue().get() })
+                                .as_pointer()
+                                .bind_lvalue()
+                                .get()
+                        })
+                        .bind_lvalue()
+                        .get()
                     })
                     .as_pointer(),
                     v
@@ -355,13 +369,14 @@ fn main_0() -> i32 {
         ptr_1(
             (field_ptr!(
                 ({
-                    X2::get(LvalueRef::bind(
-                        ({
-                            X3::get(LvalueRef::bind(
-                                ({ X4::get(LvalueRef::bind(d.as_pointer())) }).as_pointer(),
-                            ))
-                        }),
-                    ))
+                    ({
+                        ({ d.as_pointer().bind_lvalue().get() })
+                            .as_pointer()
+                            .bind_lvalue()
+                            .get()
+                    })
+                    .bind_lvalue()
+                    .get()
                 })
                 .as_pointer(),
                 v
@@ -373,13 +388,14 @@ fn main_0() -> i32 {
         ptr_1(
             (field_ptr!(
                 ({
-                    X2::get(LvalueRef::bind(
-                        ({
-                            X3::get(LvalueRef::bind(
-                                ({ X4::get(LvalueRef::bind(d.as_pointer())) }).as_pointer(),
-                            ))
-                        }),
-                    ))
+                    ({
+                        ({ d.as_pointer().bind_lvalue().get() })
+                            .as_pointer()
+                            .bind_lvalue()
+                            .get()
+                    })
+                    .bind_lvalue()
+                    .get()
                 })
                 .as_pointer(),
                 v
@@ -390,13 +406,14 @@ fn main_0() -> i32 {
         ptr_1(
             (field_ptr!(
                 ({
-                    X2::get(LvalueRef::bind(
-                        ({
-                            X3::get(LvalueRef::bind(
-                                ({ X4::get(LvalueRef::bind(d.as_pointer())) }).as_pointer(),
-                            ))
-                        }),
-                    ))
+                    ({
+                        ({ d.as_pointer().bind_lvalue().get() })
+                            .as_pointer()
+                            .bind_lvalue()
+                            .get()
+                    })
+                    .bind_lvalue()
+                    .get()
                 })
                 .as_pointer(),
                 v
@@ -407,13 +424,14 @@ fn main_0() -> i32 {
         ptr_1(
             (field_ptr!(
                 ({
-                    X2::get(LvalueRef::bind(
-                        ({
-                            X3::get(LvalueRef::bind(
-                                ({ X4::get(LvalueRef::bind(d.as_pointer())) }).as_pointer(),
-                            ))
-                        }),
-                    ))
+                    ({
+                        ({ d.as_pointer().bind_lvalue().get() })
+                            .as_pointer()
+                            .bind_lvalue()
+                            .get()
+                    })
+                    .bind_lvalue()
+                    .get()
                 })
                 .as_pointer(),
                 v
@@ -424,13 +442,14 @@ fn main_0() -> i32 {
     let mut pref: Ptr<i32> = (({
         bar_2(LvalueRef::bind(field_ptr!(
             ({
-                X2::get(LvalueRef::bind(
-                    ({
-                        X3::get(LvalueRef::bind(
-                            ({ X4::get(LvalueRef::bind(d.as_pointer())) }).as_pointer(),
-                        ))
-                    }),
-                ))
+                ({
+                    ({ d.as_pointer().bind_lvalue().get() })
+                        .as_pointer()
+                        .bind_lvalue()
+                        .get()
+                })
+                .bind_lvalue()
+                .get()
             })
             .as_pointer(),
             v
@@ -440,13 +459,14 @@ fn main_0() -> i32 {
     (({
         bar_2(LvalueRef::bind(field_ptr!(
             ({
-                X2::get(LvalueRef::bind(
-                    ({
-                        X3::get(LvalueRef::bind(
-                            ({ X4::get(LvalueRef::bind(d.as_pointer())) }).as_pointer(),
-                        ))
-                    }),
-                ))
+                ({
+                    ({ d.as_pointer().bind_lvalue().get() })
+                        .as_pointer()
+                        .bind_lvalue()
+                        .get()
+                })
+                .bind_lvalue()
+                .get()
             })
             .as_pointer(),
             v
@@ -459,13 +479,14 @@ fn main_0() -> i32 {
             ptr_1(
                 (field_ptr!(
                     ({
-                        X2::get(LvalueRef::bind(
-                            ({
-                                X3::get(LvalueRef::bind(
-                                    ({ X4::get(LvalueRef::bind(d.as_pointer())) }).as_pointer(),
-                                ))
-                            }),
-                        ))
+                        ({
+                            ({ d.as_pointer().bind_lvalue().get() })
+                                .as_pointer()
+                                .bind_lvalue()
+                                .get()
+                        })
+                        .bind_lvalue()
+                        .get()
                     })
                     .as_pointer(),
                     v
@@ -476,13 +497,14 @@ fn main_0() -> i32 {
             + (({
                 bar_2(LvalueRef::bind(field_ptr!(
                     ({
-                        X2::get(LvalueRef::bind(
-                            ({
-                                X3::get(LvalueRef::bind(
-                                    ({ X4::get(LvalueRef::bind(d.as_pointer())) }).as_pointer(),
-                                ))
-                            }),
-                        ))
+                        ({
+                            ({ d.as_pointer().bind_lvalue().get() })
+                                .as_pointer()
+                                .bind_lvalue()
+                                .get()
+                        })
+                        .bind_lvalue()
+                        .get()
                     })
                     .as_pointer(),
                     v
@@ -493,13 +515,14 @@ fn main_0() -> i32 {
             + ({
                 foo_0(
                     ({
-                        X2::get(LvalueRef::bind(
-                            ({
-                                X3::get(LvalueRef::bind(
-                                    ({ X4::get(LvalueRef::bind(d.as_pointer())) }).as_pointer(),
-                                ))
-                            }),
-                        ))
+                        ({
+                            ({ d.as_pointer().bind_lvalue().get() })
+                                .as_pointer()
+                                .bind_lvalue()
+                                .get()
+                        })
+                        .bind_lvalue()
+                        .get()
                     })
                     .as_pointer()
                     .with(|__s| __s.v),

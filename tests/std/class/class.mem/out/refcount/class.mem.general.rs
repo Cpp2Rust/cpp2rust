@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -24,25 +25,20 @@ pub struct p7_1_function_body_names_later_member_HasLaterMembers {
     pub stock: i32,
 }
 impl p7_1_function_body_names_later_member_HasLaterMembers {
-    pub fn take(this: LvalueRef<Self>, mut amount: i32) -> i32 {
-        let this = this.as_pointer();
+    pub fn take(self: LvalueRef<Self>, mut amount: i32) -> i32 {
+        let this = self.as_pointer();
         {
             field!(this, stock).with_mut(|__v| *__v = *__v - amount)
         };
-        return ((this.with(|__s| __s.stock)
-            + ({
-                p7_1_function_body_names_later_member_HasLaterMembers::minimum(LvalueRef::bind(
-                    this.clone(),
-                ))
-            }))
+        return ((this.with(|__s| __s.stock) + ({ this.clone().bind_lvalue_const().minimum() }))
             + (anon_2_reserve as i32));
     }
-    pub fn minimum(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+    pub fn minimum(self: LvalueRef<Const<Self>>) -> i32 {
+        let this = self.as_pointer();
         return 2;
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_1(self: Ptr<Self>) {
+        self.write(<Self as Default>::default());
     }
 }
 impl Default for p7_1_function_body_names_later_member_HasLaterMembers {
@@ -54,14 +50,7 @@ pub fn test_3() {
     let object: Value<p7_1_function_body_names_later_member_HasLaterMembers> = Rc::new(
         RefCell::new(<p7_1_function_body_names_later_member_HasLaterMembers>::default()),
     );
-    assert!(
-        (({
-            p7_1_function_body_names_later_member_HasLaterMembers::take(
-                LvalueRef::bind(object.as_pointer()),
-                3,
-            )
-        }) == 38)
-    );
+    assert!((({ object.as_pointer().bind_lvalue().take(3,) }) == 38));
     assert!(({ (*object.borrow()).stock } == 6));
     assert!((stock_0.with(|rc| *rc.borrow()) == 100));
 }
@@ -81,15 +70,15 @@ pub struct p7_2_default_argument_names_later_member_HasLaterStaticStep {
     pub total: i32,
 }
 impl p7_2_default_argument_names_later_member_HasLaterStaticStep {
-    pub fn advance(this: LvalueRef<Self>, mut amount: i32) -> i32 {
-        let this = this.as_pointer();
+    pub fn advance(self: LvalueRef<Self>, mut amount: i32) -> i32 {
+        let this = self.as_pointer();
         {
             field!(this, total).with_mut(|__v| *__v = *__v + amount)
         };
         return this.with(|__s| __s.total);
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_1(self: Ptr<Self>) {
+        self.write(<Self as Default>::default());
     }
 }
 impl Default for p7_2_default_argument_names_later_member_HasLaterStaticStep {
@@ -103,20 +92,13 @@ pub fn test_6() {
     );
     assert!(
         (({
-            p7_2_default_argument_names_later_member_HasLaterStaticStep::advance(
-                LvalueRef::bind(object.as_pointer()),
-                step_5.with(|rc| *rc.borrow()),
-            )
+            object
+                .as_pointer()
+                .bind_lvalue()
+                .advance(step_5.with(|rc| *rc.borrow()))
         }) == 5)
     );
-    assert!(
-        (({
-            p7_2_default_argument_names_later_member_HasLaterStaticStep::advance(
-                LvalueRef::bind(object.as_pointer()),
-                2,
-            )
-        }) == 7)
-    );
+    assert!((({ object.as_pointer().bind_lvalue().advance(2,) }) == 7));
     assert!((step_4.with(|rc| *rc.borrow()) == 100));
 }
 thread_local!(
@@ -143,14 +125,20 @@ pub struct p7_5_default_member_initializer_names_later_member_HasLaterInitialize
     pub second: i32,
 }
 impl p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands {
-    pub fn scaled(this: LvalueRef<Const<Self>>, mut amount: i32) -> i32 {
-        let this = this.as_pointer();
+    pub fn scaled(self: LvalueRef<Const<Self>>, mut amount: i32) -> i32 {
+        let this = self.as_pointer();
         (*member_calls_7.with(Value::clone).borrow_mut()).prefix_inc();
         return (amount * 10);
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, first).write((base_10.with(|rc| *rc.borrow()) + 1));
-        field!(this, second).write(( { p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands :: scaled ( LvalueRef::bind(this.clone()) , this .with(|__s| __s . first ) , ) } ) );
+    pub fn constructor_1(self: Ptr<Self>) {
+        field!(self, first).write((base_10.with(|rc| *rc.borrow()) + 1));
+        field!(self, second).write(
+            ({
+                self.clone()
+                    .bind_lvalue_const()
+                    .scaled(self.with(|__s| __s.first))
+            }),
+        );
     }
 }
 pub fn test_11() {

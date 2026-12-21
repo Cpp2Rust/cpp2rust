@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -18,9 +19,9 @@ pub struct p13_3_member_reads_earlier_member_Pair {
     pub second: i32,
 }
 impl p13_3_member_reads_earlier_member_Pair {
-    pub fn constructor_1(this: Ptr<Self>, mut first: i32) {
-        field!(this, first).write(first);
-        field!(this, second).write((this.with(|__s| __s.first) + 1));
+    pub fn constructor_1(self: Ptr<Self>, mut first: i32) {
+        field!(self, first).write(first);
+        field!(self, second).write((self.with(|__s| __s.first) + 1));
     }
 }
 pub fn test_0() {

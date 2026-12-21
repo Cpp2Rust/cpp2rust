@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -29,15 +30,15 @@ pub struct Outer {
     pub runs: CxxVector<Outer_RunInfo>,
 }
 impl Outer {
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Outer>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<Outer>) {
         let _a0 = _a0.as_pointer();
         Constructor::construct(
-            (field_ptr!(this, runs)),
+            (field_ptr!(self, runs)),
             ((field_ptr!(_a0, runs)).bind_rvalue(),),
         );
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        Constructor::construct((field_ptr!(this, runs)), ());
+    pub fn constructor_1(self: Ptr<Self>) {
+        Constructor::construct((field_ptr!(self, runs)), ());
     }
 }
 pub fn main() {
@@ -67,17 +68,17 @@ fn main_0() -> i32 {
     return 0;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Outer_RunInfo {
-    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+    fn construct(self: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write(args.read());
+        self.write(args.read());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Outer_RunInfo {
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+    fn construct(self: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write(args.read());
+        self.write(args.read());
     }
 }
 pub fn __cpp2rust_init_globals() {}

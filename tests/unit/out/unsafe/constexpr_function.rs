@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -31,13 +32,13 @@ pub struct Flag {
     pub v: i32,
 }
 impl Flag {
-    pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const Flag);
+    pub unsafe fn to_bool(self: LvalueRef<Const<Self>>) -> bool {
+        let this = (self.as_ptr() as *const Flag);
         return (((*this).v) != (0));
     }
 }
 pub unsafe fn use_4(mut f: Flag) -> i32 {
-    assert!((Flag::to_bool(LvalueRef::bind(&raw const f),)));
+    assert!(((&raw const f).bind_lvalue_const().to_bool()));
     return f.v;
 }
 pub unsafe fn checked_5(mut x: i32) -> i32 {
@@ -61,8 +62,8 @@ pub struct P {
     pub v: i32,
 }
 impl P {
-    pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const P);
+    pub unsafe fn get(self: LvalueRef<Const<Self>>) -> i32 {
+        let this = (self.as_ptr() as *const P);
         return (*this).v;
     }
 }
@@ -90,7 +91,7 @@ unsafe fn main_0() -> i32 {
     let mut ptr: *mut i32 = arr.as_mut_ptr();
     assert!((!(ptr).is_null()));
     let mut p: P = P { v: 9 };
-    assert!(((P::get(LvalueRef::bind(&raw const p),)) == (9)));
+    assert!((((&raw const p).bind_lvalue_const().get()) == (9)));
     let k: i32 = scaled_2(4);
     assert!(((k) == (4)));
     let ce: bool = true;

@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -16,8 +17,8 @@ pub struct Lt {
     pub v: i32,
 }
 impl Lt {
-    pub unsafe fn operator_lt(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Lt>>) -> bool {
-        let this = (this.as_ptr() as *const Lt);
+    pub unsafe fn operator_lt(self: LvalueRef<Const<Self>>, o: LvalueRef<Const<Lt>>) -> bool {
+        let this = (self.as_ptr() as *const Lt);
         let o = (o.as_ptr() as *const Lt);
         return (((*this).v) < ((*o).v));
     }
@@ -31,8 +32,8 @@ pub struct Eq {
     pub v: i32,
 }
 impl Eq {
-    pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Eq>>) -> bool {
-        let this = (this.as_ptr() as *const Eq);
+    pub unsafe fn operator_eq(self: LvalueRef<Const<Self>>, o: LvalueRef<Const<Eq>>) -> bool {
+        let this = (self.as_ptr() as *const Eq);
         let o = (o.as_ptr() as *const Eq);
         return (((*this).v) == ((*o).v));
     }
@@ -48,15 +49,15 @@ pub struct Cmp {
 }
 impl Cmp {
     pub unsafe fn operator_cmp(
-        this: LvalueRef<Const<Self>>,
+        self: LvalueRef<Const<Self>>,
         o: LvalueRef<Const<Cmp>>,
     ) -> libcc2rs::StrongOrdering {
-        let this = (this.as_ptr() as *const Cmp);
+        let this = (self.as_ptr() as *const Cmp);
         let o = (o.as_ptr() as *const Cmp);
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&((*this).v), &((*o).v)));
     }
-    pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Cmp>>) -> bool {
-        let this = (this.as_ptr() as *const Cmp);
+    pub unsafe fn operator_eq(self: LvalueRef<Const<Self>>, o: LvalueRef<Const<Cmp>>) -> bool {
+        let this = (self.as_ptr() as *const Cmp);
         let o = (o.as_ptr() as *const Cmp);
         return (((*this).v) == ((*o).v));
     }
@@ -464,10 +465,11 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
     unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
         let a = (a.as_ptr() as *const Self);
         let b = (b.as_ptr() as *const Self);
-        __return.write(Self::operator_lt(
-            LvalueRef::bind(&raw const (*a)),
-            LvalueRef::bind(b),
-        ));
+        __return.write(
+            (&raw const (*a))
+                .bind_lvalue_const()
+                .operator_lt(LvalueRef::bind(b)),
+        );
     }
 }
 impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for Eq {
@@ -475,10 +477,11 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for 
     unsafe fn equal(__return: *mut bool, a: LvalueRef<Self>, b: LvalueRef<Const<Self>>) {
         let a = (a.as_ptr() as *mut Self);
         let b = (b.as_ptr() as *const Self);
-        __return.write(Self::operator_eq(
-            LvalueRef::bind(&raw const (*a)),
-            LvalueRef::bind(b),
-        ));
+        __return.write(
+            (&raw const (*a))
+                .bind_lvalue_const()
+                .operator_eq(LvalueRef::bind(b)),
+        );
     }
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Cmp {
@@ -487,7 +490,9 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
         let a = (a.as_ptr() as *const Self);
         let b = (b.as_ptr() as *const Self);
         __return.write(libcc2rs::is_lt(
-            (Self::operator_cmp(LvalueRef::bind(&raw const (*a)), LvalueRef::bind(b))),
+            ((&raw const (*a))
+                .bind_lvalue_const()
+                .operator_cmp(LvalueRef::bind(b))),
         ));
     }
 }
@@ -496,10 +501,11 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for 
     unsafe fn equal(__return: *mut bool, a: LvalueRef<Self>, b: LvalueRef<Const<Self>>) {
         let a = (a.as_ptr() as *mut Self);
         let b = (b.as_ptr() as *const Self);
-        __return.write(Self::operator_eq(
-            LvalueRef::bind(&raw const (*a)),
-            LvalueRef::bind(b),
-        ));
+        __return.write(
+            (&raw const (*a))
+                .bind_lvalue_const()
+                .operator_eq(LvalueRef::bind(b)),
+        );
     }
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Free {
@@ -529,59 +535,59 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for 
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Lt {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+    unsafe fn construct(self: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *const Self);
-        __return.write((*args));
+        self.write((*args));
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Eq {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+    unsafe fn construct(self: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *const Self);
-        __return.write((*args));
+        self.write((*args));
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Cmp {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+    unsafe fn construct(self: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *const Self);
-        __return.write((*args));
+        self.write((*args));
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Free {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+    unsafe fn construct(self: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *const Self);
-        __return.write((*args));
+        self.write((*args));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Lt {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+    unsafe fn construct(self: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        self.write((*args));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Eq {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+    unsafe fn construct(self: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        self.write((*args));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Cmp {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+    unsafe fn construct(self: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        self.write((*args));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Free {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+    unsafe fn construct(self: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        self.write((*args));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

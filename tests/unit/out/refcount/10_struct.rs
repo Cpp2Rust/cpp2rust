@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -31,8 +32,8 @@ pub struct Graph {
     pub adj: Ptr<Ptr<GraphNode>>,
 }
 impl Graph {
-    pub fn push(this: LvalueRef<Const<Self>>, mut src: u32, mut dst: u32) {
-        let this = this.as_pointer();
+    pub fn push(self: LvalueRef<Const<Self>>, mut src: u32, mut dst: u32) {
+        let this = self.as_pointer();
         elem!(this.with(|__s| __s.adj.clone()), src).write(Ptr::alloc(GraphNode {
             dst: dst,
             next: (elem!(this.with(|__s| __s.adj.clone()), src).read()),
@@ -54,11 +55,11 @@ pub struct Partial {
     pub p: Ptr<i32>,
 }
 impl Partial {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_1(self: Ptr<Self>) {
+        self.write(<Self as Default>::default());
     }
-    pub fn constructor_2(this: Ptr<Self>, mut q: Ptr<i32>) {
-        field!(this, p).write((q).clone());
+    pub fn constructor_2(self: Ptr<Self>, mut q: Ptr<i32>) {
+        field!(self, p).write((q).clone());
     }
 }
 impl Default for Partial {

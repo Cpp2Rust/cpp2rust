@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -17,8 +18,8 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const S);
+    pub unsafe fn get(self: LvalueRef<Const<Self>>) -> i32 {
+        let this = (self.as_ptr() as *const S);
         return (*this).v;
     }
 }
@@ -73,10 +74,10 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(s, S::constructor_1(1));
-    assert!(((S::get(LvalueRef::bind(&raw const s),)) == (1)));
-    S::set(LvalueRef::bind(&raw mut s), 4);
-    assert!(((S::get(LvalueRef::bind(&raw const s),)) == (4)));
-    assert!(((S::add(LvalueRef::bind(&raw mut s), 2,)) == (6)));
+    assert!((((&raw const s).bind_lvalue_const().get()) == (1)));
+    (&raw mut s).bind_lvalue().set(4);
+    assert!((((&raw const s).bind_lvalue_const().get()) == (4)));
+    assert!((((&raw mut s).bind_lvalue().add(2,)) == (6)));
     object!(m, M::constructor_1(2));
     object!(n, M::constructor_2(RvalueRef::bind(&mut m)));
     assert!(((n.v) == (2)));
@@ -97,49 +98,49 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl S {
-    pub unsafe fn constructor_1(this: *mut Self, mut x: i32) {
-        (&raw mut (*this).v).write(x);
+    pub unsafe fn constructor_1(self: *mut Self, mut x: i32) {
+        (&raw mut (*self).v).write(x);
     }
 }
 impl M {
-    pub unsafe fn constructor_1(this: *mut Self, mut x: i32) {
-        (&raw mut (*this).v).write(x);
+    pub unsafe fn constructor_1(self: *mut Self, mut x: i32) {
+        (&raw mut (*self).v).write(x);
     }
-    pub unsafe fn constructor_2(this: *mut Self, _a0: RvalueRef<M>) {
+    pub unsafe fn constructor_2(self: *mut Self, _a0: RvalueRef<M>) {
         let _a0 = (_a0.as_ptr() as *mut M);
-        (&raw mut (*this).v).write((*_a0).v);
+        (&raw mut (*self).v).write((*_a0).v);
     }
-    pub unsafe fn constructor_3(this: *mut Self, o: LvalueRef<Const<M>>) {
+    pub unsafe fn constructor_3(self: *mut Self, o: LvalueRef<Const<M>>) {
         let o = (o.as_ptr() as *const M);
-        (&raw mut (*this).v).write((((*o).v) + (1)));
+        (&raw mut (*self).v).write((((*o).v) + (1)));
     }
 }
 impl D {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).n).write(0);
-        (&raw mut (*this).p).write(std::ptr::null_mut());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        (&raw mut (*self).n).write(0);
+        (&raw mut (*self).p).write(std::ptr::null_mut());
     }
 }
 impl Derived {
-    pub unsafe fn constructor_1(this: *mut Self, mut factor: i32) {
-        (&raw mut (*this).factor).write(factor);
+    pub unsafe fn constructor_1(self: *mut Self, mut factor: i32) {
+        (&raw mut (*self).factor).write(factor);
     }
 }
 impl S {}
 impl Destructible for S {
-    unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut S);
+    unsafe fn destroy(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut S);
     }
 }
 impl S {
-    pub unsafe fn set(this: LvalueRef<Self>, mut x: i32) {
-        let this = (this.as_ptr() as *mut S);
+    pub unsafe fn set(self: LvalueRef<Self>, mut x: i32) {
+        let this = (self.as_ptr() as *mut S);
         (*this).v = x;
     }
 }
 impl S {
-    pub unsafe fn add(this: LvalueRef<Self>, mut x: i32) -> i32 {
-        let this = (this.as_ptr() as *mut S);
+    pub unsafe fn add(self: LvalueRef<Self>, mut x: i32) -> i32 {
+        let this = (self.as_ptr() as *mut S);
         (*this).v += x;
         return (*this).v;
     }
@@ -149,8 +150,8 @@ impl M {}
 impl M {}
 impl D {}
 impl Destructible for D {
-    unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut D);
+    unsafe fn destroy(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut D);
     }
 }
 pub unsafe fn move_m_1(mut x: i32) -> i32 {

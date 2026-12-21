@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -19,21 +20,21 @@ pub struct Item {
     pub value: i32,
 }
 impl Item {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        self.write(<Self as Default>::default());
     }
-    pub unsafe fn constructor_2(this: *mut Self, mut value: i32) {
-        (&raw mut (*this).value).write(value);
+    pub unsafe fn constructor_2(self: *mut Self, mut value: i32) {
+        (&raw mut (*self).value).write(value);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)).prefix_inc();
     }
-    pub unsafe fn constructor_3(this: *mut Self, other: LvalueRef<Const<Item>>) {
+    pub unsafe fn constructor_3(self: *mut Self, other: LvalueRef<Const<Item>>) {
         let other = (other.as_ptr() as *const Item);
-        (&raw mut (*this).value).write((*other).value);
+        (&raw mut (*self).value).write((*other).value);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)).prefix_inc();
     }
-    pub unsafe fn constructor_4(this: *mut Self, other: RvalueRef<Item>) {
+    pub unsafe fn constructor_4(self: *mut Self, other: RvalueRef<Item>) {
         let other = (other.as_ptr() as *mut Item);
-        (&raw mut (*this).value).write((*other).value);
+        (&raw mut (*self).value).write((*other).value);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)).prefix_inc();
         (*other).value = -1_i32;
     }
@@ -57,12 +58,12 @@ pub struct RefItem {
     pub value: i32,
 }
 impl RefItem {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        self.write(<Self as Default>::default());
     }
-    pub unsafe fn constructor_2(this: *mut Self, counter: LvalueRef<i32>, mut amount: i32) {
+    pub unsafe fn constructor_2(self: *mut Self, counter: LvalueRef<i32>, mut amount: i32) {
         let counter = (counter.as_ptr() as *mut i32);
-        (&raw mut (*this).value).write({
+        (&raw mut (*self).value).write({
             (*counter) += amount;
             (*counter)
         });

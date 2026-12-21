@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -22,8 +23,8 @@ pub struct Pair {
     pub ap: [*mut i32; 2],
 }
 impl Pair {
-    pub unsafe fn method(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Pair);
+    pub unsafe fn method(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut Pair);
         (*this).x.postfix_inc();
         (*this).y.prefix_inc();
         (*this).a[(4) as usize] = 1;
@@ -32,16 +33,16 @@ impl Pair {
         (*this).pair = std::ptr::null_mut();
         (*this).ap[(0) as usize] = std::ptr::null_mut();
     }
-    pub unsafe fn as_val(this: LvalueRef<Self>) -> i32 {
-        let this = (this.as_ptr() as *mut Pair);
+    pub unsafe fn as_val(self: LvalueRef<Self>) -> i32 {
+        let this = (self.as_ptr() as *mut Pair);
         return (*this).x;
     }
-    pub unsafe fn as_ref(this: LvalueRef<Self>) -> LvalueRef<i32> {
-        let this = (this.as_ptr() as *mut Pair);
+    pub unsafe fn as_ref(self: LvalueRef<Self>) -> LvalueRef<i32> {
+        let this = (self.as_ptr() as *mut Pair);
         return LvalueRef::bind(&mut (*this).x);
     }
-    pub unsafe fn as_ptr(this: LvalueRef<Self>) -> *mut i32 {
-        let this = (this.as_ptr() as *mut Pair);
+    pub unsafe fn as_ptr_(self: LvalueRef<Self>) -> *mut i32 {
+        let this = (self.as_ptr() as *mut Pair);
         return (&mut (*this).x as *mut i32);
     }
 }
@@ -216,10 +217,10 @@ unsafe fn main_0() -> i32 {
     y1.x.postfix_inc();
     (*y1.pair).pair = (&mut y2 as *mut Pair);
     (*(*y1.pair).pair).x = 10;
-    Pair::method(LvalueRef::bind(&raw mut y1));
+    (&raw mut y1).bind_lvalue().method();
     y1.pair = (&mut y2 as *mut Pair);
     y2.pair = (&mut y3 as *mut Pair);
-    Pair::method(LvalueRef::bind(&raw mut (*(*y1.pair).pair)));
+    (&raw mut (*(*y1.pair).pair)).bind_lvalue().method();
     let mut x: X1 = <X1>::default();
     let mut y: X1 = <X1>::default();
     x1 = ((zero_0()) + (y1.x));

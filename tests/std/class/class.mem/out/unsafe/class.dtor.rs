@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -20,11 +21,11 @@ pub struct p5_cv_semantics_not_applied_under_destruction_Recorder {
     pub value: i32,
 }
 impl p5_cv_semantics_not_applied_under_destruction_Recorder {
-    pub unsafe fn constructor_1(this: *mut Self, mut value: i32) {
-        (&raw mut (*this).value).write(value);
+    pub unsafe fn constructor_1(self: *mut Self, mut value: i32) {
+        (&raw mut (*self).value).write(value);
     }
-    pub unsafe fn record(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut p5_cv_semantics_not_applied_under_destruction_Recorder);
+    pub unsafe fn record(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut p5_cv_semantics_not_applied_under_destruction_Recorder);
         (*this).value += 10;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut log_0))
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut next_1)).postfix_inc()) as usize] =
@@ -32,9 +33,9 @@ impl p5_cv_semantics_not_applied_under_destruction_Recorder {
     }
 }
 impl Destructible for p5_cv_semantics_not_applied_under_destruction_Recorder {
-    unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut p5_cv_semantics_not_applied_under_destruction_Recorder);
-        p5_cv_semantics_not_applied_under_destruction_Recorder::record(LvalueRef::bind(this));
+    unsafe fn destroy(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut p5_cv_semantics_not_applied_under_destruction_Recorder);
+        this.bind_lvalue().record();
     }
 }
 pub unsafe fn test_2() {
@@ -78,13 +79,13 @@ pub struct p13_array_elements_in_reverse_order_Tracked {
     pub id: i32,
 }
 impl p13_array_elements_in_reverse_order_Tracked {
-    pub unsafe fn constructor_1(this: *mut Self, mut id: i32) {
-        (&raw mut (*this).id).write(id);
+    pub unsafe fn constructor_1(self: *mut Self, mut id: i32) {
+        (&raw mut (*self).id).write(id);
     }
 }
 impl Destructible for p13_array_elements_in_reverse_order_Tracked {
-    unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut p13_array_elements_in_reverse_order_Tracked);
+    unsafe fn destroy(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut p13_array_elements_in_reverse_order_Tracked);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut order_3))
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut next_4)).postfix_inc()) as usize] =
             (*this).id;
@@ -106,14 +107,14 @@ pub struct p13_array_elements_in_reverse_order_Holder {
     pub elems: [p13_array_elements_in_reverse_order_Tracked; 2],
 }
 impl p13_array_elements_in_reverse_order_Holder {
-    pub unsafe fn constructor_1(this: *mut Self) {
+    pub unsafe fn constructor_1(self: *mut Self) {
         {
             p13_array_elements_in_reverse_order_Tracked::constructor_1(
-                &raw mut (*&raw mut (*this).elems)[0],
+                &raw mut (*&raw mut (*self).elems)[0],
                 1,
             );
             p13_array_elements_in_reverse_order_Tracked::constructor_1(
-                &raw mut (*&raw mut (*this).elems)[1],
+                &raw mut (*&raw mut (*self).elems)[1],
                 2,
             );
         };
@@ -253,8 +254,8 @@ pub static mut next_13: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 #[memberwise(copy_assign)]
 pub struct p14_1_static_array_Checker {}
 impl Destructible for p14_1_static_array_Checker {
-    unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut p14_1_static_array_Checker);
+    unsafe fn destroy(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut p14_1_static_array_Checker);
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut next_13)) == (3)));
         assert!(
             (((((*std::cell::LazyCell::force_mut(&mut *&raw mut order_12))[(0) as usize]) == (3))
@@ -275,13 +276,13 @@ pub struct p14_1_static_array_Tracked {
     pub id: i32,
 }
 impl p14_1_static_array_Tracked {
-    pub unsafe fn constructor_1(this: *mut Self, mut id: i32) {
-        (&raw mut (*this).id).write(id);
+    pub unsafe fn constructor_1(self: *mut Self, mut id: i32) {
+        (&raw mut (*self).id).write(id);
     }
 }
 impl Destructible for p14_1_static_array_Tracked {
-    unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut p14_1_static_array_Tracked);
+    unsafe fn destroy(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut p14_1_static_array_Tracked);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut order_12))
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut next_13)).postfix_inc()) as usize] =
             (*this).id;

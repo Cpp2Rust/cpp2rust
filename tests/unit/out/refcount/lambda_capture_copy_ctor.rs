@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -17,18 +18,18 @@ pub struct Counted {
     pub moves: i32,
 }
 impl Counted {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_1(self: Ptr<Self>) {
+        self.write(<Self as Default>::default());
     }
-    pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Counted>>) {
+    pub fn constructor_2(self: Ptr<Self>, o: LvalueRef<Const<Counted>>) {
         let o = o.as_pointer();
-        field!(this, copies).write((o.with(|__s| __s.copies) + 1));
-        field!(this, moves).write(o.with(|__s| __s.moves));
+        field!(self, copies).write((o.with(|__s| __s.copies) + 1));
+        field!(self, moves).write(o.with(|__s| __s.moves));
     }
-    pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Counted>) {
+    pub fn constructor_3(self: Ptr<Self>, o: RvalueRef<Counted>) {
         let o = o.as_pointer();
-        field!(this, copies).write(o.with(|__s| __s.copies));
-        field!(this, moves).write((o.with(|__s| __s.moves) + 1));
+        field!(self, copies).write(o.with(|__s| __s.copies));
+        field!(self, moves).write((o.with(|__s| __s.moves) + 1));
     }
 }
 impl Default for Counted {
@@ -50,19 +51,19 @@ thread_local!(
 #[byte_size(1)]
 pub struct Dropped {}
 impl Dropped {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_1(self: Ptr<Self>) {
+        self.write(<Self as Default>::default());
     }
-    pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<Dropped>>) {
+    pub fn constructor_2(self: Ptr<Self>, _a0: LvalueRef<Const<Dropped>>) {
         let _a0 = _a0.as_pointer();
     }
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Dropped>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<Dropped>) {
         let _a0 = _a0.as_pointer();
     }
 }
 impl Destructible for Dropped {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    fn destroy(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
         (*drops_0.with(Value::clone).borrow_mut()).postfix_inc();
     }
 }

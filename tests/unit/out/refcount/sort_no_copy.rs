@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -19,25 +20,25 @@ pub struct Tracked {
     pub v: i32,
 }
 impl Tracked {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_1(self: Ptr<Self>) {
+        self.write(<Self as Default>::default());
     }
-    pub fn constructor_2(this: Ptr<Self>, mut v: i32) {
-        field!(this, v).write(v);
+    pub fn constructor_2(self: Ptr<Self>, mut v: i32) {
+        field!(self, v).write(v);
     }
-    pub fn constructor_3(this: Ptr<Self>, o: LvalueRef<Const<Tracked>>) {
+    pub fn constructor_3(self: Ptr<Self>, o: LvalueRef<Const<Tracked>>) {
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(self, v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn constructor_4(this: Ptr<Self>, o: RvalueRef<Tracked>) {
+    pub fn constructor_4(self: Ptr<Self>, o: RvalueRef<Tracked>) {
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(self, v).write(o.with(|__s| __s.v));
     }
 }
 impl CopyAssignable for Tracked {
-    fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Tracked>>) -> LvalueRef<Tracked> {
-        let this = this.as_pointer();
+    fn copy_assign(self: LvalueRef<Self>, o: LvalueRef<Const<Tracked>>) -> LvalueRef<Tracked> {
+        let this = self.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
@@ -45,8 +46,8 @@ impl CopyAssignable for Tracked {
     }
 }
 impl MoveAssignable for Tracked {
-    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Tracked>) -> LvalueRef<Tracked> {
-        let this = this.as_pointer();
+    fn move_assign(self: LvalueRef<Self>, o: RvalueRef<Tracked>) -> LvalueRef<Tracked> {
+        let this = self.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         return LvalueRef::bind((this).clone());
@@ -77,12 +78,12 @@ pub struct MoveOnly {
     pub v: i32,
 }
 impl MoveOnly {
-    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, v).write(v);
+    pub fn constructor_1(self: Ptr<Self>, mut v: i32) {
+        field!(self, v).write(v);
     }
-    pub fn constructor_2(this: Ptr<Self>, _a0: RvalueRef<MoveOnly>) {
+    pub fn constructor_2(self: Ptr<Self>, _a0: RvalueRef<MoveOnly>) {
         let _a0 = _a0.as_pointer();
-        field!(this, v).write({ (*_a0.upgrade().deref()).v });
+        field!(self, v).write({ (*_a0.upgrade().deref()).v });
     }
 }
 pub fn operator_lt_3(a: LvalueRef<Const<MoveOnly>>, b: LvalueRef<Const<MoveOnly>>) -> bool {
@@ -102,22 +103,22 @@ pub struct Bag {
     pub items: CxxVector<Tracked>,
 }
 impl Bag {
-    pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<Bag>>) {
+    pub fn constructor_2(self: Ptr<Self>, _a0: LvalueRef<Const<Bag>>) {
         let _a0 = _a0.as_pointer();
         Constructor::construct(
-            (field_ptr!(this, items)),
+            (field_ptr!(self, items)),
             ((field_ptr!(_a0, items)).bind_lvalue_const(),),
         );
     }
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Bag>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<Bag>) {
         let _a0 = _a0.as_pointer();
         Constructor::construct(
-            (field_ptr!(this, items)),
+            (field_ptr!(self, items)),
             ((field_ptr!(_a0, items)).bind_rvalue(),),
         );
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        Constructor::construct((field_ptr!(this, items)), ());
+    pub fn constructor_1(self: Ptr<Self>) {
+        Constructor::construct((field_ptr!(self, items)), ());
     }
 }
 pub fn operator_lt_4(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
@@ -1036,37 +1037,37 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Tracked {
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+    fn construct(self: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        Tracked::constructor_4(__return.clone(), RvalueRef::bind((args).clone()));
+        Tracked::constructor_4(self.clone(), RvalueRef::bind((args).clone()));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for MoveOnly {
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+    fn construct(self: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        MoveOnly::constructor_2(__return.clone(), RvalueRef::bind((args).clone()));
+        MoveOnly::constructor_2(self.clone(), RvalueRef::bind((args).clone()));
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Tracked {
-    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+    fn construct(self: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        Tracked::constructor_3(__return.clone(), LvalueRef::bind((args).clone()));
+        Tracked::constructor_3(self.clone(), LvalueRef::bind((args).clone()));
     }
 }
 impl Constructor<()> for Bag {
-    fn construct(__return: Ptr<Self>, __args: ()) {
+    fn construct(self: Ptr<Self>, __args: ()) {
         let () = __args;
-        Bag::constructor_1(__return.clone());
+        Bag::constructor_1(self.clone());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Bag {
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+    fn construct(self: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        Bag::constructor_3(__return.clone(), RvalueRef::bind((args).clone()));
+        Bag::constructor_3(self.clone(), RvalueRef::bind((args).clone()));
     }
 }
 pub fn __cpp2rust_init_globals() {

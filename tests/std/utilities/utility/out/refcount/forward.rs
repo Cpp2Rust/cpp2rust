@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -66,12 +67,12 @@ pub struct p10_move_constructor_A {
     pub value: i32,
 }
 impl p10_move_constructor_A {
-    pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
-        field!(this, value).write(value);
+    pub fn constructor_1(self: Ptr<Self>, mut value: i32) {
+        field!(self, value).write(value);
     }
-    pub fn constructor_2(this: Ptr<Self>, other: RvalueRef<p10_move_constructor_A>) {
+    pub fn constructor_2(self: Ptr<Self>, other: RvalueRef<p10_move_constructor_A>) {
         let other = other.as_pointer();
-        field!(this, value).write(other.with(|__s| __s.value));
+        field!(self, value).write(other.with(|__s| __s.value));
         field!(other, value).write(0);
     }
 }
@@ -108,17 +109,17 @@ fn main_0() -> i32 {
     return 0;
 }
 impl Constructor<(RvalueRef<Self>,)> for p9_move_trivially_copyable_Point {
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+    fn construct(self: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write(args.read());
+        self.write(args.read());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for p10_move_constructor_A {
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+    fn construct(self: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        p10_move_constructor_A::constructor_2(__return.clone(), RvalueRef::bind((args).clone()));
+        p10_move_constructor_A::constructor_2(self.clone(), RvalueRef::bind((args).clone()));
     }
 }
 pub fn __cpp2rust_init_globals() {}

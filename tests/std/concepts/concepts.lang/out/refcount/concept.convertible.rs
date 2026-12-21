@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -16,8 +17,8 @@ pub struct p1_convertible_to_Meters {
     pub value: i32,
 }
 impl p1_convertible_to_Meters {
-    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, value).write(v);
+    pub fn constructor_1(self: Ptr<Self>, mut v: i32) {
+        field!(self, value).write(v);
     }
 }
 #[derive(TypeTraits)]
@@ -30,8 +31,8 @@ pub struct p1_convertible_to_Celsius {
     pub degrees: i32,
 }
 impl p1_convertible_to_Celsius {
-    pub fn constructor_1(this: Ptr<Self>, mut d: i32) {
-        field!(this, degrees).write(d);
+    pub fn constructor_1(self: Ptr<Self>, mut d: i32) {
+        field!(self, degrees).write(d);
     }
 }
 #[derive(TypeTraits)]
@@ -47,8 +48,8 @@ pub struct p1_convertible_to_Ratio {
     pub denominator: i32,
 }
 impl p1_convertible_to_Ratio {
-    pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+    pub fn to_i32(self: LvalueRef<Const<Self>>) -> i32 {
+        let this = self.as_pointer();
         return (this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator));
     }
 }
@@ -72,7 +73,7 @@ pub fn test_1() {
         numerator: 8,
         denominator: 4,
     }));
-    let mut value: i32 = ({ p1_convertible_to_Ratio::to_i32(LvalueRef::bind(ratio.as_pointer())) });
+    let mut value: i32 = ({ ratio.as_pointer().bind_lvalue_const().to_i32() });
     assert!((value == 2));
     object!(
         converted,
@@ -165,16 +166,16 @@ fn main_0() -> i32 {
     return 0;
 }
 impl Constructor<(RvalueRef<i32>,)> for p1_convertible_to_Meters {
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<i32>,)) {
+    fn construct(self: Ptr<Self>, __args: (RvalueRef<i32>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        p1_convertible_to_Meters::constructor_1(__return.clone(), (args.read()));
+        p1_convertible_to_Meters::constructor_1(self.clone(), (args.read()));
     }
 }
 impl ConversionFunction<i32> for p1_convertible_to_Ratio {
     fn convert(__return: Ptr<i32>, from: RvalueRef<Self>) {
         let from = from.as_pointer();
-        __return.write(({ Self::to_i32(LvalueRef::bind((from).clone())) }));
+        __return.write(({ (from).clone().bind_lvalue_const().to_i32() }));
     }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -40,9 +41,9 @@ pub struct HashHolder_unsigned_long__ptr__bool__ {
     pub h: FnPtr<fn(bool) -> u64>,
 }
 impl HashHolder_unsigned_long__ptr__bool__ {
-    pub fn constructor_1(this: Ptr<Self>, h: LvalueRef<Const<FnPtr<fn(bool) -> u64>>>) {
+    pub fn constructor_1(self: Ptr<Self>, h: LvalueRef<Const<FnPtr<fn(bool) -> u64>>>) {
         let h = h.as_pointer();
-        field!(this, h).write((h.read()));
+        field!(self, h).write((h.read()));
     }
 }
 thread_local!(

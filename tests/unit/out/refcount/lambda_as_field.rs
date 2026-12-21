@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -18,8 +19,8 @@ pub struct Guard__lambda_at_lambda_as_field_cpp_34_13__ {
     pub f: FnPtr<fn()>,
 }
 impl Destructible for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    fn destroy(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
         ({ (*this.upgrade().deref()).f.call() });
     }
 }
@@ -34,8 +35,8 @@ pub struct Guard__lambda_at_lambda_as_field_cpp_45_13__ {
     pub f: FnPtr<fn()>,
 }
 impl Destructible for Guard__lambda_at_lambda_as_field_cpp_45_13__ {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    fn destroy(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
         ({ (*this.upgrade().deref()).f.call() });
     }
 }
@@ -52,8 +53,8 @@ pub struct Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     pub calls: i32,
 }
 impl Holder__lambda_at_lambda_as_field_cpp_39_12__ {
-    pub fn call(this: LvalueRef<Self>, mut x: i32) -> i32 {
-        let this = this.as_pointer();
+    pub fn call(self: LvalueRef<Self>, mut x: i32) -> i32 {
+        let this = self.as_pointer();
         field!(this, calls).with_mut(|__v| __v.postfix_inc());
         return ({ (*this.upgrade().deref()).f.call(x) });
     }
@@ -71,8 +72,8 @@ pub struct Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     pub calls: i32,
 }
 impl Holder__lambda_at_lambda_as_field_cpp_51_12__ {
-    pub fn call(this: LvalueRef<Self>, mut x: i32) -> i32 {
-        let this = this.as_pointer();
+    pub fn call(self: LvalueRef<Self>, mut x: i32) -> i32 {
+        let this = self.as_pointer();
         field!(this, calls).with_mut(|__v| __v.postfix_inc());
         return ({ (*this.upgrade().deref()).f.call(x) });
     }
@@ -87,18 +88,18 @@ pub struct Moving__lambda_at_lambda_as_field_cpp_64_12__ {
     pub moves: i32,
 }
 impl Moving__lambda_at_lambda_as_field_cpp_64_12__ {
-    pub fn constructor_1(this: Ptr<Self>, f: FnPtr<fn(i32) -> i32>) {
+    pub fn constructor_1(self: Ptr<Self>, f: FnPtr<fn(i32) -> i32>) {
         let f: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(f));
-        field!(this, f).write((*f.borrow()).copy_from());
-        field!(this, moves).write(0);
+        field!(self, f).write((*f.borrow()).copy_from());
+        field!(self, moves).write(0);
     }
     pub fn constructor_2(
-        this: Ptr<Self>,
+        self: Ptr<Self>,
         o: RvalueRef<Moving__lambda_at_lambda_as_field_cpp_64_12__>,
     ) {
         let o = o.as_pointer();
-        field!(this, f).write((*o.upgrade().deref()).f.move_from());
-        field!(this, moves).write((o.with(|__s| __s.moves) + 1));
+        field!(self, f).write((*o.upgrade().deref()).f.move_from());
+        field!(self, moves).write((o.with(|__s| __s.moves) + 1));
     }
 }
 pub fn wrap_0(fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {
@@ -156,11 +157,7 @@ fn main_0() -> i32 {
             calls: 0,
         },
     ));
-    assert!(
-        (({
-            Holder__lambda_at_lambda_as_field_cpp_39_12__::call(LvalueRef::bind(n.as_pointer()), 2)
-        }) == 3)
-    );
+    assert!((({ n.as_pointer().bind_lvalue().call(2,) }) == 3));
     assert!(({ (*n.borrow()).calls } == 1));
     let cleaned: Value<i32> = Rc::new(RefCell::new(0));
     {
@@ -196,16 +193,8 @@ fn main_0() -> i32 {
         },
     ));
     (*factor.borrow_mut()) = 100;
-    assert!(
-        (({
-            Holder__lambda_at_lambda_as_field_cpp_51_12__::call(LvalueRef::bind(h.as_pointer()), 2)
-        }) == 6)
-    );
-    assert!(
-        (({
-            Holder__lambda_at_lambda_as_field_cpp_51_12__::call(LvalueRef::bind(h.as_pointer()), 5)
-        }) == 15)
-    );
+    assert!((({ h.as_pointer().bind_lvalue().call(2,) }) == 6));
+    assert!((({ h.as_pointer().bind_lvalue().call(5,) }) == 15));
     assert!(({ (*h.borrow()).calls } == 2));
     let w: Value<FnPtr<fn(i32) -> i32>> = Rc::new(RefCell::new(
         ({

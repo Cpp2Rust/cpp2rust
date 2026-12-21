@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -17,14 +18,14 @@ pub struct Tracker {
     pub tag: i32,
 }
 impl Tracker {
-    pub unsafe fn constructor_1(this: *mut Self, mut tag: i32) {
-        (&raw mut (*this).tag).write(tag);
+    pub unsafe fn constructor_1(self: *mut Self, mut tag: i32) {
+        (&raw mut (*self).tag).write(tag);
         libc::printf(c"construct %d\n".as_ptr() as *const libc::c_char, (tag));
     }
 }
 impl Destructible for Tracker {
-    unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Tracker);
+    unsafe fn destroy(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut Tracker);
         libc::printf(
             c"destroy %d\n".as_ptr() as *const libc::c_char,
             ((*this).tag),

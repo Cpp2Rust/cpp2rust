@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -75,13 +76,13 @@ pub struct p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMemb
     pub value: i32,
 }
 impl p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember {
-    pub unsafe fn parenthesized(this: LvalueRef<Self>) -> *mut i32 {
-        let this = (this.as_ptr()
+    pub unsafe fn parenthesized(self: LvalueRef<Self>) -> *mut i32 {
+        let this = (self.as_ptr()
             as *mut p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember);
         return (&mut ((*this).value) as *mut i32);
     }
-    pub unsafe fn unqualified(this: LvalueRef<Self>) -> *mut i32 {
-        let this = (this.as_ptr()
+    pub unsafe fn unqualified(self: LvalueRef<Self>) -> *mut i32 {
+        let this = (self.as_ptr()
             as *mut p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember);
         return (&mut (*this).value as *mut i32);
     }
@@ -91,18 +92,12 @@ pub unsafe fn test_4() {
         p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember { value: 3 };
     let mut second: p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember =
         p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember { value: 4 };
-    let mut p: *mut i32 =
-        p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember::parenthesized(
-            LvalueRef::bind(&raw mut first),
-        );
+    let mut p: *mut i32 = (&raw mut first).bind_lvalue().parenthesized();
     assert!(((p) == (&mut first.value as *mut i32)));
     (*p) = 5;
     assert!(((first.value) == (5)));
     assert!(((second.value) == (4)));
-    let mut q: *mut i32 =
-        p4_parenthesized_qualified_id_is_object_pointer_TakesAddressOfOwnMember::unqualified(
-            LvalueRef::bind(&raw mut second),
-        );
+    let mut q: *mut i32 = (&raw mut second).bind_lvalue().unqualified();
     assert!(((q) == (&mut second.value as *mut i32)));
     (*q) = 6;
     assert!(((first.value) == (5)));

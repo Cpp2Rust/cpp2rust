@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -48,16 +49,16 @@ pub struct MoveOnly {
     pub data_: i32,
 }
 impl MoveOnly {
-    pub fn constructor_1(this: Ptr<Self>, mut data: i32) {
-        field!(this, data_).write(data);
+    pub fn constructor_1(self: Ptr<Self>, mut data: i32) {
+        field!(self, data_).write(data);
     }
-    pub fn constructor_2(this: Ptr<Self>, x: RvalueRef<MoveOnly>) {
+    pub fn constructor_2(self: Ptr<Self>, x: RvalueRef<MoveOnly>) {
         let x = x.as_pointer();
-        field!(this, data_).write(x.with(|__s| __s.data_));
+        field!(self, data_).write(x.with(|__s| __s.data_));
         field!(x, data_).write(0);
     }
-    pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+    pub fn get(self: LvalueRef<Const<Self>>) -> i32 {
+        let this = self.as_pointer();
         return this.with(|__s| __s.data_);
     }
 }
@@ -69,7 +70,7 @@ pub fn scale_move_only_3(__return: Ptr<MoveOnly>, x: ParameterObject<MoveOnly>) 
     let x = x.as_pointer();
     MoveOnly::constructor_1(
         __return.clone(),
-        (({ MoveOnly::get(LvalueRef::bind((x).clone())) }) * 10),
+        (({ (x).clone().bind_lvalue_const().get() }) * 10),
     );
     return;
 }
@@ -104,7 +105,7 @@ fn main_0() -> i32 {
     assert!(({ (h1.cb).clone() } == { (h2.cb).clone() }));
     let mut mk: FnPtr<fn(Ptr<MoveOnly>)> = FnPtr::<fn(Ptr<MoveOnly>)>::new(make_move_only_2);
     object!(m, (MoveOnly), |m| ({ mk.call(m.clone(),) }));
-    assert!((({ MoveOnly::get(LvalueRef::bind(m.as_pointer()),) }) == 4));
+    assert!((({ m.as_pointer().bind_lvalue_const().get() }) == 4));
     let mut sc: FnPtr<fn(Ptr<MoveOnly>, ParameterObject<MoveOnly>)> =
         FnPtr::<fn(Ptr<MoveOnly>, ParameterObject<MoveOnly>)>::new(scale_move_only_3);
     object!(n, (MoveOnly), |n| {
@@ -117,8 +118,8 @@ fn main_0() -> i32 {
             sc.call(n.clone(), ParameterObject::bind(__tmp_0.as_pointer()))
         })
     });
-    assert!((({ MoveOnly::get(LvalueRef::bind(n.as_pointer()),) }) == 40));
-    assert!((({ MoveOnly::get(LvalueRef::bind(m.as_pointer()),) }) == 0));
+    assert!((({ n.as_pointer().bind_lvalue_const().get() }) == 40));
+    assert!((({ m.as_pointer().bind_lvalue_const().get() }) == 0));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

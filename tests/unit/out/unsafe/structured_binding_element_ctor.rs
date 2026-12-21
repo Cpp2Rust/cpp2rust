@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -17,17 +18,17 @@ pub struct Elem {
     pub v: i32,
 }
 impl Elem {
-    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).v).write(v);
+    pub unsafe fn constructor_1(self: *mut Self, mut v: i32) {
+        (&raw mut (*self).v).write(v);
     }
-    pub unsafe fn constructor_2(this: *mut Self, other: LvalueRef<Const<Elem>>) {
+    pub unsafe fn constructor_2(self: *mut Self, other: LvalueRef<Const<Elem>>) {
         let other = (other.as_ptr() as *const Elem);
-        (&raw mut (*this).v).write((((*other).v) + (100)));
+        (&raw mut (*self).v).write((((*other).v) + (100)));
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
-    pub unsafe fn constructor_3(this: *mut Self, other: RvalueRef<Elem>) {
+    pub unsafe fn constructor_3(self: *mut Self, other: RvalueRef<Elem>) {
         let other = (other.as_ptr() as *mut Elem);
-        (&raw mut (*this).v).write((((*other).v) + (1000)));
+        (&raw mut (*self).v).write((((*other).v) + (1000)));
         (*other).v = -1_i32;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)).prefix_inc();
     }
@@ -41,15 +42,15 @@ pub struct Two {
     pub b: Elem,
 }
 impl Two {
-    pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<Two>>) {
+    pub unsafe fn constructor_2(self: *mut Self, _a0: LvalueRef<Const<Two>>) {
         let _a0 = (_a0.as_ptr() as *const Two);
-        Elem::constructor_2(&raw mut (*this).a, LvalueRef::bind(&(*_a0).a));
-        Elem::constructor_2(&raw mut (*this).b, LvalueRef::bind(&(*_a0).b));
+        Elem::constructor_2(&raw mut (*self).a, LvalueRef::bind(&(*_a0).a));
+        Elem::constructor_2(&raw mut (*self).b, LvalueRef::bind(&(*_a0).b));
     }
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Two>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<Two>) {
         let _a0 = (_a0.as_ptr() as *mut Two);
-        Elem::constructor_3(&raw mut (*this).a, RvalueRef::bind(&mut (*_a0).a));
-        Elem::constructor_3(&raw mut (*this).b, RvalueRef::bind(&mut (*_a0).b));
+        Elem::constructor_3(&raw mut (*self).a, RvalueRef::bind(&mut (*_a0).a));
+        Elem::constructor_3(&raw mut (*self).b, RvalueRef::bind(&mut (*_a0).b));
     }
 }
 pub unsafe fn make_two_2(__return: *mut Two) {
@@ -142,17 +143,17 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Elem {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+    unsafe fn construct(self: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *const Self);
-        Elem::constructor_2(__return, LvalueRef::bind(args));
+        Elem::constructor_2(self, LvalueRef::bind(args));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Elem {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+    unsafe fn construct(self: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
-        Elem::constructor_3(__return, RvalueRef::bind(args));
+        Elem::constructor_3(self, RvalueRef::bind(args));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {

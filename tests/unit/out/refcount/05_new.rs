@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -19,8 +20,8 @@ pub struct A {}
 #[byte_size(1)]
 pub struct D {}
 impl D {
-    pub fn operator_call(this: LvalueRef<Const<Self>>, mut ptr: Ptr<A>) {
-        let this = this.as_pointer();
+    pub fn operator_call(self: LvalueRef<Const<Self>>, mut ptr: Ptr<A>) {
+        let this = self.as_pointer();
         ptr.delete();
     }
 }
@@ -36,10 +37,9 @@ fn main_0() -> i32 {
     c.delete();
     {
         temporary!(__tmp_0: Value<D > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        D::operator_call(
-            LvalueRef::bind(temporary!(__tmp_0 = Rc::new(RefCell::new(<D>::default())))),
-            Ptr::alloc(<A>::default()),
-        )
+        (temporary!(__tmp_0 = Rc::new(RefCell::new(<D>::default()))))
+            .bind_lvalue_const()
+            .operator_call(Ptr::alloc(<A>::default()))
     };
     return 0;
 }

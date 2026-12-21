@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -16,11 +17,11 @@ pub struct A {
     pub v: i32,
 }
 impl A {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_1(self: Ptr<Self>) {
+        self.write(<Self as Default>::default());
     }
-    pub fn constructor_2(this: Ptr<Self>, mut v: i32) {
-        field!(this, v).write(v);
+    pub fn constructor_2(self: Ptr<Self>, mut v: i32) {
+        field!(self, v).write(v);
     }
 }
 impl Default for A {
@@ -38,8 +39,8 @@ pub struct B {
     pub v: i32,
 }
 impl B {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_1(self: Ptr<Self>) {
+        self.write(<Self as Default>::default());
     }
 }
 impl Default for B {
@@ -57,8 +58,8 @@ pub struct NoDefault {
     pub v: i32,
 }
 impl NoDefault {
-    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, v).write(v);
+    pub fn constructor_1(self: Ptr<Self>, mut v: i32) {
+        field!(self, v).write(v);
     }
 }
 pub fn used_0(mut x: A) -> i32 {
@@ -83,11 +84,11 @@ pub struct S_NoDefault_ {
     pub v: i32,
 }
 impl S_NoDefault_ {
-    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, v).write(v);
+    pub fn constructor_1(self: Ptr<Self>, mut v: i32) {
+        field!(self, v).write(v);
     }
-    pub fn get(this: LvalueRef<Const<Self>>, mut t: NoDefault) -> i32 {
-        let this = this.as_pointer();
+    pub fn get(self: LvalueRef<Const<Self>>, mut t: NoDefault) -> i32 {
+        let this = self.as_pointer();
         return (this.with(|__s| __s.v) + t.v);
     }
 }
@@ -143,7 +144,7 @@ fn main_0() -> i32 {
     object!(s, S_NoDefault_::constructor_1(1));
     assert!(
         (({
-            S_NoDefault_::get(LvalueRef::bind(s.as_pointer()), {
+            s.as_pointer().bind_lvalue_const().get({
                 let __v: Value<NoDefault> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 NoDefault::constructor_1(__v.as_pointer(), 4);
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()

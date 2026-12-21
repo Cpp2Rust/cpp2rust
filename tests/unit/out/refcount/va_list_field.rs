@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -37,14 +38,14 @@ pub struct Guard_1 {
     pub active: bool,
 }
 impl Guard_1 {
-    pub fn constructor_1(this: Ptr<Self>, val: Ptr<Ptr<VaArg>>) {
-        field!(this, ap).write((val).clone());
-        field!(this, active).write(true);
+    pub fn constructor_1(self: Ptr<Self>, val: Ptr<Ptr<VaArg>>) {
+        field!(self, ap).write((val).clone());
+        field!(self, active).write(true);
     }
 }
 impl Destructible for Guard_1 {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    fn destroy(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
         if this.with(|__s| __s.active) {}
     }
 }

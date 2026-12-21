@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -25,12 +26,12 @@ pub struct Y {
     pub p: *mut X,
 }
 impl Y {
-    pub unsafe fn foo(this: LvalueRef<Self>) -> LvalueRef<X> {
-        let this = (this.as_ptr() as *mut Y);
+    pub unsafe fn foo(self: LvalueRef<Self>) -> LvalueRef<X> {
+        let this = (self.as_ptr() as *mut Y);
         return LvalueRef::bind(&mut (*this).x);
     }
-    pub unsafe fn ptr(this: LvalueRef<Self>) -> *mut X {
-        let this = (this.as_ptr() as *mut Y);
+    pub unsafe fn ptr(self: LvalueRef<Self>) -> *mut X {
+        let this = (self.as_ptr() as *mut Y);
         return (&mut (*this).x as *mut X);
     }
 }
@@ -67,12 +68,12 @@ unsafe fn main_0() -> i32 {
         p: (&mut x as *mut X),
     };
     y.x.x = 5;
-    (*((Y::foo(LvalueRef::bind(&raw mut y))).as_ptr() as *mut X)).x = 1;
+    (*(((&raw mut y).bind_lvalue().foo()).as_ptr() as *mut X)).x = 1;
     (*y.p).x = 10;
     let mut p3: *mut Y = (&mut y as *mut Y);
     (*(*p3).p).x = 100;
-    (*Y::ptr(LvalueRef::bind(&raw mut y))).x = 1;
-    (*Y::ptr(LvalueRef::bind(&raw mut y))).x = 50;
+    (*(&raw mut y).bind_lvalue().ptr()).x = 1;
+    (*(&raw mut y).bind_lvalue().ptr()).x = 50;
     assert!(((x.x) == (100)));
     return 0;
 }

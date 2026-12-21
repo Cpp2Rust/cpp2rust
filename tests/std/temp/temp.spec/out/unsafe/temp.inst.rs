@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -16,15 +17,15 @@ pub struct p2_reference_does_not_instantiate_Member {
     pub value: i32,
 }
 impl p2_reference_does_not_instantiate_Member {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        self.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_2(
-        this: *mut Self,
+        self: *mut Self,
         _a0: LvalueRef<Const<p2_reference_does_not_instantiate_Wrapper_int_>>,
     ) {
         let _a0 = (_a0.as_ptr() as *const p2_reference_does_not_instantiate_Wrapper_int_);
-        (&raw mut (*this).value).write(2);
+        (&raw mut (*self).value).write(2);
     }
 }
 impl Default for p2_reference_does_not_instantiate_Member {
@@ -40,15 +41,15 @@ pub struct p2_reference_does_not_instantiate_Holder {
     pub member: p2_reference_does_not_instantiate_Member,
 }
 impl p2_reference_does_not_instantiate_Holder {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        self.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_3(
-        this: *mut Self,
+        self: *mut Self,
         _a0: RvalueRef<p2_reference_does_not_instantiate_Holder>,
     ) {
         let _a0 = (_a0.as_ptr() as *mut p2_reference_does_not_instantiate_Holder);
-        (&raw mut (*this).member).write((*_a0).member);
+        (&raw mut (*self).member).write((*_a0).member);
     }
 }
 impl Default for p2_reference_does_not_instantiate_Holder {

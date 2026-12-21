@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -32,11 +33,11 @@ pub struct Ctor {
     pub v: i32,
 }
 impl Ctor {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        self.write(<Self as Default>::default());
     }
-    pub unsafe fn constructor_2(this: *mut Self, mut x: i32) {
-        (&raw mut (*this).v).write(x);
+    pub unsafe fn constructor_2(self: *mut Self, mut x: i32) {
+        (&raw mut (*self).v).write(x);
     }
 }
 impl Default for Ctor {
@@ -108,8 +109,8 @@ pub struct Singleton {
     pub hits: i32,
 }
 impl Singleton {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        self.write(<Self as Default>::default());
     }
     pub unsafe fn instance() -> LvalueRef<Singleton> {
         return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut s_15)));

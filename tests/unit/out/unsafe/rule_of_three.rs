@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -18,29 +19,29 @@ pub struct Buffer {
     pub size: i32,
 }
 impl Buffer {
-    pub unsafe fn constructor_1(this: *mut Self, mut size: i32) {
-        (&raw mut (*this).data).write([0_i32; 4]);
-        (&raw mut (*this).size).write(size);
+    pub unsafe fn constructor_1(self: *mut Self, mut size: i32) {
+        (&raw mut (*self).data).write([0_i32; 4]);
+        (&raw mut (*self).size).write(size);
         {
             let mut i: i32 = 0;
             'loop_: while ((i) < (4)) {
                 'for_body: {
-                    (*this).data[(i) as usize] = if ((i) < (size)) { i } else { -1_i32 };
+                    (*self).data[(i) as usize] = if ((i) < (size)) { i } else { -1_i32 };
                 }
                 i.prefix_inc();
             }
         }
         (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)).prefix_inc();
     }
-    pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Buffer>>) {
+    pub unsafe fn constructor_2(self: *mut Self, o: LvalueRef<Const<Buffer>>) {
         let o = (o.as_ptr() as *const Buffer);
-        (&raw mut (*this).data).write([0_i32; 4]);
-        (&raw mut (*this).size).write((*o).size);
+        (&raw mut (*self).data).write([0_i32; 4]);
+        (&raw mut (*self).size).write((*o).size);
         {
             let mut i: i32 = 0;
             'loop_: while ((i) < (4)) {
                 'for_body: {
-                    (*this).data[(i) as usize] = (*o).data[(i) as usize];
+                    (*self).data[(i) as usize] = (*o).data[(i) as usize];
                 }
                 i.prefix_inc();
             }
@@ -50,14 +51,14 @@ impl Buffer {
     }
 }
 impl Destructible for Buffer {
-    unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Buffer);
+    unsafe fn destroy(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut Buffer);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut alive_0)).prefix_dec();
     }
 }
 impl CopyAssignable for Buffer {
-    unsafe fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Buffer>>) -> LvalueRef<Buffer> {
-        let this = (this.as_ptr() as *mut Buffer);
+    unsafe fn copy_assign(self: LvalueRef<Self>, o: LvalueRef<Const<Buffer>>) -> LvalueRef<Buffer> {
+        let this = (self.as_ptr() as *mut Buffer);
         let o = (o.as_ptr() as *const Buffer);
         if (((this).cast_const()) == (o)) {
             return LvalueRef::bind(&mut (*this));

@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -19,11 +20,11 @@ pub struct p1_default_member_initializer_names_object_Holder {
     pub value: i32,
 }
 impl p1_default_member_initializer_names_object_Holder {
-    pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
-        field!(this, self_).write((this).clone());
-        field!(this, value).write(value);
-        assert!((this.with(|__s| __s.self_.clone()) == this));
-        assert!(({ this.with(|__s| __s.self_.clone()).with(|__s| __s.value) } == { value }));
+    pub fn constructor_1(self: Ptr<Self>, mut value: i32) {
+        field!(self, self_).write((self).clone());
+        field!(self, value).write(value);
+        assert!((self.with(|__s| __s.self_.clone()) == self));
+        assert!(({ self.with(|__s| __s.self_.clone()).with(|__s| __s.value) } == { value }));
     }
 }
 pub fn test_0() {
@@ -46,14 +47,14 @@ pub struct p1_mem_initializer_names_object_Holder {
     pub value: i32,
 }
 impl p1_mem_initializer_names_object_Holder {
-    pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
-        field!(this, self_).write((this).clone());
-        field!(this, value).write(value);
-        assert!((this.with(|__s| __s.self_.clone()) == this));
+    pub fn constructor_1(self: Ptr<Self>, mut value: i32) {
+        field!(self, self_).write((self).clone());
+        field!(self, value).write(value);
+        assert!((self.with(|__s| __s.self_.clone()) == self));
         {
-            field!(this.with(|__s| __s.self_.clone()), value).with_mut(|__v| *__v = *__v + 1)
+            field!(self.with(|__s| __s.self_.clone()), value).with_mut(|__v| *__v = *__v + 1)
         };
-        assert!((this.with(|__s| __s.value) == (value + 1)));
+        assert!((self.with(|__s| __s.value) == (value + 1)));
     }
 }
 pub fn test_1() {
@@ -77,10 +78,10 @@ pub struct p1_this_is_a_copy_of_the_pointer_Node {
 }
 impl p1_this_is_a_copy_of_the_pointer_Node {
     pub fn advance(
-        this: LvalueRef<Self>,
+        self: LvalueRef<Self>,
         cursor: LvalueRef<Ptr<p1_this_is_a_copy_of_the_pointer_Node>>,
     ) -> i32 {
-        let this = this.as_pointer();
+        let this = self.as_pointer();
         let cursor = cursor.as_pointer();
         cursor.write(this.with(|__s| __s.next.clone()));
         return this.with(|__s| __s.value);
@@ -101,10 +102,9 @@ pub fn test_2() {
         Rc::new(RefCell::new((first.as_pointer())));
     assert!(
         (({
-            p1_this_is_a_copy_of_the_pointer_Node::advance(
-                LvalueRef::bind({ (*cursor.borrow()).clone() }),
-                LvalueRef::bind(cursor.as_pointer()),
-            )
+            ({ (*cursor.borrow()).clone() })
+                .bind_lvalue()
+                .advance(LvalueRef::bind(cursor.as_pointer()))
         }) == 1)
     );
     assert!(({ ({ (*cursor.borrow()).clone() } == { (second.as_pointer()) }) }));

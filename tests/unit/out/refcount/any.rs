@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -18,9 +19,9 @@ pub struct Point {
     pub y: i32,
 }
 impl Point {
-    pub fn constructor_1(this: Ptr<Self>, mut x: i32, mut y: i32) {
-        field!(this, x).write(x);
-        field!(this, y).write(y);
+    pub fn constructor_1(self: Ptr<Self>, mut x: i32, mut y: i32) {
+        field!(self, x).write(x);
+        field!(self, y).write(y);
     }
 }
 pub fn main() {

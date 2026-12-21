@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -40,41 +41,41 @@ pub struct Outer {
     pub buf: [i32; 4],
 }
 impl Outer {
-    pub unsafe fn next(this: LvalueRef<Self>) -> i32 {
-        let this = (this.as_ptr() as *mut Outer);
+    pub unsafe fn next(self: LvalueRef<Self>) -> i32 {
+        let this = (self.as_ptr() as *mut Outer);
         return (*this).buf[((*this).x.postfix_inc()) as usize];
     }
-    pub unsafe fn sum(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const Outer);
+    pub unsafe fn sum(self: LvalueRef<Const<Self>>) -> i32 {
+        let this = (self.as_ptr() as *const Outer);
         return (((*this).x) + ((*this).inner.a));
     }
-    pub unsafe fn push(this: LvalueRef<Self>, mut k: i32) {
-        let this = (this.as_ptr() as *mut Outer);
+    pub unsafe fn push(self: LvalueRef<Self>, mut k: i32) {
+        let this = (self.as_ptr() as *mut Outer);
         CxxVector::push_back_rvalue(
             (&mut (*this).v).bind_lvalue(),
             (&mut ((k) + ((*this).x))).bind_rvalue(),
         );
     }
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Outer>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<Outer>) {
         let _a0 = (_a0.as_ptr() as *mut Outer);
-        (&raw mut (*this).x).write((*_a0).x);
-        (&raw mut (*this).inner).write((*_a0).inner);
-        (&raw mut (*this).items).write(std::array::from_fn::<_, 3, _>(|__i: usize| {
+        (&raw mut (*self).x).write((*_a0).x);
+        (&raw mut (*self).inner).write((*_a0).inner);
+        (&raw mut (*self).items).write(std::array::from_fn::<_, 3, _>(|__i: usize| {
             (*_a0).items[(__i)]
         }));
-        Constructor::construct((&raw mut (*this).v), ((&mut (*_a0).v).bind_rvalue(),));
-        (&raw mut (*this).cursor).write((*_a0).cursor);
-        (&raw mut (*this).buf).write(std::array::from_fn::<_, 4, _>(|__i: usize| {
+        Constructor::construct((&raw mut (*self).v), ((&mut (*_a0).v).bind_rvalue(),));
+        (&raw mut (*self).cursor).write((*_a0).cursor);
+        (&raw mut (*self).buf).write(std::array::from_fn::<_, 4, _>(|__i: usize| {
             (*_a0).buf[(__i)]
         }));
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).x).write(0_i32);
-        (&raw mut (*this).inner).write(<Inner>::default());
-        (&raw mut (*this).items).write([<Inner>::default(); 3]);
-        Constructor::construct((&raw mut (*this).v), ());
-        (&raw mut (*this).cursor).write(std::ptr::null_mut());
-        (&raw mut (*this).buf).write([0_i32; 4]);
+    pub unsafe fn constructor_1(self: *mut Self) {
+        (&raw mut (*self).x).write(0_i32);
+        (&raw mut (*self).inner).write(<Inner>::default());
+        (&raw mut (*self).items).write([<Inner>::default(); 3]);
+        Constructor::construct((&raw mut (*self).v), ());
+        (&raw mut (*self).cursor).write(std::ptr::null_mut());
+        (&raw mut (*self).buf).write([0_i32; 4]);
     }
 }
 pub unsafe fn set_0(mut p: *mut i32, mut value: i32) {
@@ -132,19 +133,19 @@ unsafe fn main_0() -> i32 {
         (((o.buf[(1) as usize]) == (6)) && ((o.cursor) == (&mut o.buf[(2) as usize] as *mut i32)))
     );
     o.x = 0;
-    let mut first: i32 = Outer::next(LvalueRef::bind(&raw mut o));
+    let mut first: i32 = (&raw mut o).bind_lvalue().next();
     assert!((((first) == (0)) && ((o.x) == (1))));
     o.x = ((o.inner.a) + (bump_1((&mut o as *mut Outer))));
     assert!(((o.x) == (4)));
     ({
         let _k: i32 = o.inner.a;
-        Outer::push(LvalueRef::bind(&raw mut o), _k)
+        (&raw mut o).bind_lvalue().push(_k)
     });
     assert!(
         (((CxxVector::size((&mut o.v).bind_lvalue_const())) == (1_usize))
             && ((*CxxVector::element((&mut o.v).bind_lvalue(), (0_usize))) == (7)))
     );
-    assert!(((Outer::sum(LvalueRef::bind(&raw const o),)) == (7)));
+    assert!((((&raw const o).bind_lvalue_const().sum()) == (7)));
     let mut y: i32 = 0;
     {
         let mut __tmp_0 = { ((&mut o.items[(2) as usize].a as *mut i32) as *mut ::libc::c_void) };

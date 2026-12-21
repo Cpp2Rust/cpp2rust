@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -19,8 +20,8 @@ pub struct Element {
     pub value: i64,
 }
 impl Destructible for Element {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    fn destroy(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
         printf!(
             b"%ld:%ld ",
             this.with(|__s| __s.id),

@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -17,18 +18,18 @@ pub struct StructWithCtor {
     x2_: i32,
 }
 impl StructWithCtor {
-    pub unsafe fn constructor_1(this: *mut Self, mut x1: i32, mut x2: i32) {
-        (&raw mut (*this).x1_).write(x1);
-        (&raw mut (*this).x2_).write(x2);
-        (*this).x1_.prefix_inc();
-        (*this).x2_.prefix_dec();
+    pub unsafe fn constructor_1(self: *mut Self, mut x1: i32, mut x2: i32) {
+        (&raw mut (*self).x1_).write(x1);
+        (&raw mut (*self).x2_).write(x2);
+        (*self).x1_.prefix_inc();
+        (*self).x2_.prefix_dec();
     }
-    pub unsafe fn x1(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<i32>> {
-        let this = (this.as_ptr() as *const StructWithCtor);
+    pub unsafe fn x1(self: LvalueRef<Const<Self>>) -> LvalueRef<Const<i32>> {
+        let this = (self.as_ptr() as *const StructWithCtor);
         return LvalueRef::bind(&(*this).x1_);
     }
-    pub unsafe fn x2(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<i32>> {
-        let this = (this.as_ptr() as *const StructWithCtor);
+    pub unsafe fn x2(self: LvalueRef<Const<Self>>) -> LvalueRef<Const<i32>> {
+        let this = (self.as_ptr() as *const StructWithCtor);
         return LvalueRef::bind(&(*this).x2_);
     }
 }
@@ -45,8 +46,8 @@ pub struct Value_ {
     pub v: i32,
 }
 impl Value_ {
-    pub unsafe fn constructor_1(this: *mut Self, mut u: i32) {
-        (&raw mut (*this).v).write(u);
+    pub unsafe fn constructor_1(self: *mut Self, mut u: i32) {
+        (&raw mut (*self).v).write(u);
     }
 }
 #[repr(C)]
@@ -59,9 +60,9 @@ pub struct Ptr_ {
     pub v2: Value_,
 }
 impl Ptr_ {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        Value_::constructor_1(&raw mut (*this).v1, 11);
-        Value_::constructor_1(&raw mut (*this).v2, 22);
+    pub unsafe fn constructor_1(self: *mut Self) {
+        Value_::constructor_1(&raw mut (*self).v1, 11);
+        Value_::constructor_1(&raw mut (*self).v2, 22);
     }
 }
 pub fn main() {
@@ -75,10 +76,10 @@ unsafe fn main_0() -> i32 {
     let mut x: i32 = 3;
     assert!(
         ((((*((foo_0(LvalueRef::bind(&mut x),)).as_ptr() as *mut i32)) == (3))
-            && ((*((StructWithCtor::x1(LvalueRef::bind(&raw const struct_with_ctor),)).as_ptr()
+            && ((*(((&raw const struct_with_ctor).bind_lvalue_const().x1()).as_ptr()
                 as *const i32))
                 == (2)))
-            && ((*((StructWithCtor::x2(LvalueRef::bind(&raw const struct_with_ctor),)).as_ptr()
+            && ((*(((&raw const struct_with_ctor).bind_lvalue_const().x2()).as_ptr()
                 as *const i32))
                 == (1)))
     );

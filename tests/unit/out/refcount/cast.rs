@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -62,17 +63,17 @@ pub struct Bag {
     pub items: CxxVector<i32>,
 }
 impl Bag {
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Bag>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<Bag>) {
         let _a0 = _a0.as_pointer();
-        field!(this, n).write({ (*_a0.upgrade().deref()).n });
+        field!(self, n).write({ (*_a0.upgrade().deref()).n });
         Constructor::construct(
-            (field_ptr!(this, items)),
+            (field_ptr!(self, items)),
             ((field_ptr!(_a0, items)).bind_rvalue(),),
         );
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, n).write(0_i32);
-        Constructor::construct((field_ptr!(this, items)), ());
+    pub fn constructor_1(self: Ptr<Self>) {
+        field!(self, n).write(0_i32);
+        Constructor::construct((field_ptr!(self, items)), ());
     }
 }
 pub fn adjacent_arrays_0() {

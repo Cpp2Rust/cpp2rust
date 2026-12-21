@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -16,16 +17,15 @@ pub struct p2_non_const_conversion_function_Gauge {
     pub value: i64,
 }
 impl p2_non_const_conversion_function_Gauge {
-    pub unsafe fn to_i64(this: LvalueRef<Self>) -> i64 {
-        let this = (this.as_ptr() as *mut p2_non_const_conversion_function_Gauge);
+    pub unsafe fn to_i64(self: LvalueRef<Self>) -> i64 {
+        let this = (self.as_ptr() as *mut p2_non_const_conversion_function_Gauge);
         return (*(*this).value.prefix_inc());
     }
 }
 pub unsafe fn test_0() {
     let mut gauge: p2_non_const_conversion_function_Gauge =
         p2_non_const_conversion_function_Gauge { value: 20_i64 };
-    let mut converted: i64 =
-        p2_non_const_conversion_function_Gauge::to_i64(LvalueRef::bind(&raw mut gauge));
+    let mut converted: i64 = (&raw mut gauge).bind_lvalue().to_i64();
     assert!(((converted) == (21_i64)));
     assert!(((gauge.value) == (21_i64)));
 }
@@ -39,8 +39,8 @@ pub struct p2_implicit_conversion_function_Ratio {
     pub denominator: i32,
 }
 impl p2_implicit_conversion_function_Ratio {
-    pub unsafe fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const p2_implicit_conversion_function_Ratio);
+    pub unsafe fn to_i32(self: LvalueRef<Const<Self>>) -> i32 {
+        let this = (self.as_ptr() as *const p2_implicit_conversion_function_Ratio);
         return (((*this).numerator) / ((*this).denominator));
     }
 }
@@ -49,8 +49,7 @@ pub unsafe fn test_1() {
         numerator: 9,
         denominator: 3,
     };
-    let mut value: i32 =
-        p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind(&raw const ratio));
+    let mut value: i32 = (&raw const ratio).bind_lvalue_const().to_i32();
     assert!(((value) == (3)));
     let mut source: (
         p2_implicit_conversion_function_Ratio,
@@ -86,8 +85,8 @@ pub struct p2_explicit_conversion_function_Flag {
     pub value: i32,
 }
 impl p2_explicit_conversion_function_Flag {
-    pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const p2_explicit_conversion_function_Flag);
+    pub unsafe fn to_bool(self: LvalueRef<Const<Self>>) -> bool {
+        let this = (self.as_ptr() as *const p2_explicit_conversion_function_Flag);
         return (((*this).value) != (0));
     }
 }
@@ -96,10 +95,9 @@ pub unsafe fn test_2() {
         p2_explicit_conversion_function_Flag { value: 1 };
     let mut off: p2_explicit_conversion_function_Flag =
         p2_explicit_conversion_function_Flag { value: 0 };
-    assert!((p2_explicit_conversion_function_Flag::to_bool(LvalueRef::bind(&raw const on),)));
-    assert!((!(p2_explicit_conversion_function_Flag::to_bool(LvalueRef::bind(&raw const off),))));
-    let mut cast: bool =
-        p2_explicit_conversion_function_Flag::to_bool(LvalueRef::bind(&raw const on));
+    assert!(((&raw const on).bind_lvalue_const().to_bool()));
+    assert!((!((&raw const off).bind_lvalue_const().to_bool())));
+    let mut cast: bool = (&raw const on).bind_lvalue_const().to_bool();
     assert!((cast));
 }
 #[repr(C)]
@@ -111,15 +109,15 @@ pub struct p2_conversion_function_to_class_Celsius {
     pub degrees: i32,
 }
 impl p2_conversion_function_to_class_Celsius {
-    pub unsafe fn constructor_1(this: *mut Self, mut d: i32) {
-        (&raw mut (*this).degrees).write(d);
+    pub unsafe fn constructor_1(self: *mut Self, mut d: i32) {
+        (&raw mut (*self).degrees).write(d);
     }
     pub unsafe fn constructor_2(
-        this: *mut Self,
+        self: *mut Self,
         other: LvalueRef<Const<p2_conversion_function_to_class_Celsius>>,
     ) {
         let other = (other.as_ptr() as *const p2_conversion_function_to_class_Celsius);
-        (&raw mut (*this).degrees).write((((*other).degrees) + (100)));
+        (&raw mut (*self).degrees).write((((*other).degrees) + (100)));
     }
 }
 #[repr(C)]
@@ -132,10 +130,10 @@ pub struct p2_conversion_function_to_class_Kelvin {
 }
 impl p2_conversion_function_to_class_Kelvin {
     pub unsafe fn to_p2_conversion_function_to_class_Celsius(
-        this: LvalueRef<Const<Self>>,
+        self: LvalueRef<Const<Self>>,
         __return: *mut p2_conversion_function_to_class_Celsius,
     ) {
-        let this = (this.as_ptr() as *const p2_conversion_function_to_class_Kelvin);
+        let this = (self.as_ptr() as *const p2_conversion_function_to_class_Kelvin);
         p2_conversion_function_to_class_Celsius::constructor_1(
             __return,
             (((*this).degrees) - (273)),
@@ -149,12 +147,9 @@ pub unsafe fn test_3() {
     object!(
         celsius,
         (p2_conversion_function_to_class_Celsius),
-        |celsius| {
-            p2_conversion_function_to_class_Kelvin::to_p2_conversion_function_to_class_Celsius(
-                LvalueRef::bind(&raw const kelvin),
-                celsius,
-            )
-        }
+        |celsius| (&raw const kelvin)
+            .bind_lvalue_const()
+            .to_p2_conversion_function_to_class_Celsius(celsius,)
     );
     assert!(((celsius.degrees) == (27)));
 }
@@ -167,17 +162,15 @@ pub struct p1_conversion_function_to_reference_Holder {
     pub value: i32,
 }
 impl p1_conversion_function_to_reference_Holder {
-    pub unsafe fn to_pmuti32(this: LvalueRef<Self>) -> LvalueRef<i32> {
-        let this = (this.as_ptr() as *mut p1_conversion_function_to_reference_Holder);
+    pub unsafe fn to_pmuti32(self: LvalueRef<Self>) -> LvalueRef<i32> {
+        let this = (self.as_ptr() as *mut p1_conversion_function_to_reference_Holder);
         return LvalueRef::bind(&mut (*this).value);
     }
 }
 pub unsafe fn test_4() {
     let mut holder: p1_conversion_function_to_reference_Holder =
         p1_conversion_function_to_reference_Holder { value: 1 };
-    let ref_: *mut i32 =
-        ((p1_conversion_function_to_reference_Holder::to_pmuti32(LvalueRef::bind(&raw mut holder)))
-            .as_ptr() as *mut i32);
+    let ref_: *mut i32 = (((&raw mut holder).bind_lvalue().to_pmuti32()).as_ptr() as *mut i32);
     (*ref_) = 5;
     assert!(((holder.value) == (5)));
 }
@@ -198,13 +191,13 @@ unsafe fn main_0() -> i32 {
 impl ConversionFunction<i32> for p2_implicit_conversion_function_Ratio {
     unsafe fn convert(__return: *mut i32, from: RvalueRef<Self>) {
         let from = (from.as_ptr() as *mut Self);
-        __return.write(Self::to_i32(LvalueRef::bind(&(*from))));
+        __return.write((&(*from)).bind_lvalue_const().to_i32());
     }
 }
 impl ConversionFunction<i64> for p2_implicit_conversion_function_Ratio {
     unsafe fn convert(__return: *mut i64, from: RvalueRef<Self>) {
         let from = (from.as_ptr() as *mut Self);
-        __return.write((Self::to_i32(LvalueRef::bind(&(*from))) as i64));
+        __return.write(((&(*from)).bind_lvalue_const().to_i32() as i64));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -18,14 +19,14 @@ pub struct S {
     pub v: CxxVector<i32>,
 }
 impl S {
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<S>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<S>) {
         let _a0 = (_a0.as_ptr() as *mut S);
-        (&raw mut (*this).tag).write((*_a0).tag);
-        Constructor::construct((&raw mut (*this).v), ((&mut (*_a0).v).bind_rvalue(),));
+        (&raw mut (*self).tag).write((*_a0).tag);
+        Constructor::construct((&raw mut (*self).v), ((&mut (*_a0).v).bind_rvalue(),));
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).tag).write(0_i32);
-        Constructor::construct((&raw mut (*this).v), ());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        (&raw mut (*self).tag).write(0_i32);
+        Constructor::construct((&raw mut (*self).v), ());
     }
 }
 pub unsafe fn add_0(mut v: *mut CxxVector<i32>, mut k: i32) {

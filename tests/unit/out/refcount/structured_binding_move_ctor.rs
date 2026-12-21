@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -23,20 +24,20 @@ pub struct Movable {
     pub y: i32,
 }
 impl Movable {
-    pub fn constructor_1(this: Ptr<Self>, mut x: i32, mut y: i32) {
-        field!(this, x).write(x);
-        field!(this, y).write(y);
+    pub fn constructor_1(self: Ptr<Self>, mut x: i32, mut y: i32) {
+        field!(self, x).write(x);
+        field!(self, y).write(y);
     }
-    pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<Movable>>) {
+    pub fn constructor_2(self: Ptr<Self>, other: LvalueRef<Const<Movable>>) {
         let other = other.as_pointer();
-        field!(this, x).write(other.with(|__s| __s.x));
-        field!(this, y).write(other.with(|__s| __s.y));
+        field!(self, x).write(other.with(|__s| __s.x));
+        field!(self, y).write(other.with(|__s| __s.y));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn constructor_3(this: Ptr<Self>, other: RvalueRef<Movable>) {
+    pub fn constructor_3(self: Ptr<Self>, other: RvalueRef<Movable>) {
         let other = other.as_pointer();
-        field!(this, x).write(other.with(|__s| __s.x));
-        field!(this, y).write(other.with(|__s| __s.y));
+        field!(self, x).write(other.with(|__s| __s.x));
+        field!(self, y).write(other.with(|__s| __s.y));
         field!(other, x).write(0);
         field!(other, y).write(0);
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
@@ -57,8 +58,8 @@ pub struct Holder {
     pub ys: CxxVector<i32>,
 }
 impl Holder {
-    pub fn extract(this: RvalueRef<Self>, __return: Ptr<Holder>) {
-        let this = this.as_pointer();
+    pub fn extract(self: RvalueRef<Self>, __return: Ptr<Holder>) {
+        let this = self.as_pointer();
         {
             Constructor::construct(
                 (field_ptr!(__return.clone(), xs)),
@@ -71,20 +72,20 @@ impl Holder {
         };
         return;
     }
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Holder>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<Holder>) {
         let _a0 = _a0.as_pointer();
         Constructor::construct(
-            (field_ptr!(this, xs)),
+            (field_ptr!(self, xs)),
             ((field_ptr!(_a0, xs)).bind_rvalue(),),
         );
         Constructor::construct(
-            (field_ptr!(this, ys)),
+            (field_ptr!(self, ys)),
             ((field_ptr!(_a0, ys)).bind_rvalue(),),
         );
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        Constructor::construct((field_ptr!(this, xs)), ());
-        Constructor::construct((field_ptr!(this, ys)), ());
+    pub fn constructor_1(self: Ptr<Self>) {
+        Constructor::construct((field_ptr!(self, xs)), ());
+        Constructor::construct((field_ptr!(self, ys)), ());
     }
 }
 pub fn main() {
@@ -124,7 +125,7 @@ fn main_0() -> i32 {
         );
     });
     object!(__decomp_3, (Holder), |__decomp_3| ({
-        Holder::extract(RvalueRef::bind(h.as_pointer()), __decomp_3.clone())
+        h.as_pointer().bind_rvalue().extract(__decomp_3.clone())
     }));
     assert!(
         (CxxVector::size((field_ptr!(__decomp_3.as_pointer(), xs)).bind_lvalue_const()) == 3_usize)

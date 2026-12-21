@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -17,15 +18,15 @@ pub struct Inner {
     pub values: CxxVector<i32>,
 }
 impl Inner {
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Inner>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<Inner>) {
         let _a0 = (_a0.as_ptr() as *mut Inner);
         Constructor::construct(
-            (&raw mut (*this).values),
+            (&raw mut (*self).values),
             ((&mut (*_a0).values).bind_rvalue(),),
         );
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        Constructor::construct((&raw mut (*this).values), ());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        Constructor::construct((&raw mut (*self).values), ());
     }
 }
 #[repr(C)]
@@ -40,21 +41,21 @@ pub struct Outer {
     pub name: [libc::c_char; 8],
 }
 impl Outer {
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Outer>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<Outer>) {
         let _a0 = (_a0.as_ptr() as *mut Outer);
         Constructor::construct(
-            (&raw mut (*this).values),
+            (&raw mut (*self).values),
             ((&mut (*_a0).values).bind_rvalue(),),
         );
-        Inner::constructor_3(&raw mut (*this).inner, RvalueRef::bind(&mut (*_a0).inner));
-        (&raw mut (*this).name).write(std::array::from_fn::<_, 8, _>(|__i: usize| {
+        Inner::constructor_3(&raw mut (*self).inner, RvalueRef::bind(&mut (*_a0).inner));
+        (&raw mut (*self).name).write(std::array::from_fn::<_, 8, _>(|__i: usize| {
             (*_a0).name[(__i)]
         }));
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        Constructor::construct((&raw mut (*this).values), ());
-        Inner::constructor_1(&raw mut (*this).inner);
-        (&raw mut (*this).name).write([(0 as libc::c_char); 8]);
+    pub unsafe fn constructor_1(self: *mut Self) {
+        Constructor::construct((&raw mut (*self).values), ());
+        Inner::constructor_1(&raw mut (*self).inner);
+        (&raw mut (*self).name).write([(0 as libc::c_char); 8]);
     }
 }
 pub unsafe fn make_0(__return: *mut Outer, calls: LvalueRef<i32>) {

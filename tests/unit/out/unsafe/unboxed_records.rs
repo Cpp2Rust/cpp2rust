@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -37,12 +38,12 @@ pub struct Counter {
     pub n: i32,
 }
 impl Counter {
-    pub unsafe fn inc(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Counter);
+    pub unsafe fn inc(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut Counter);
         (*this).n.prefix_inc();
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        self.write(<Self as Default>::default());
     }
 }
 impl Default for Counter {
@@ -115,7 +116,7 @@ unsafe fn main_0() -> i32 {
     set_0((&mut field_addr.b as *mut i32), 7);
     assert!(((field_addr.b) == (7)));
     let mut counter: Counter = <Counter>::default();
-    Counter::inc(LvalueRef::bind(&raw mut counter));
+    (&raw mut counter).bind_lvalue().inc();
     assert!(((counter.n) == (1)));
     return 0;
 }

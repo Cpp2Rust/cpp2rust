@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -46,17 +47,17 @@ impl LifetimeTracked {
             }
         });
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, uses).write(0);
+    pub fn constructor_1(self: Ptr<Self>) {
+        field!(self, uses).write(0);
         (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<LifetimeTracked>>) {
+    pub fn constructor_2(self: Ptr<Self>, _a0: LvalueRef<Const<LifetimeTracked>>) {
         let _a0 = _a0.as_pointer();
-        field!(this, uses).write(0);
+        field!(self, uses).write(0);
         (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn use_(this: LvalueRef<Const<Self>>) {
-        let this = this.as_pointer();
+    pub fn use_(self: LvalueRef<Const<Self>>) {
+        let this = self.as_pointer();
         field!(this, uses).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -64,8 +65,8 @@ impl LifetimeTracked {
     }
 }
 impl Destructible for LifetimeTracked {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    fn destroy(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
         (*dtorCount_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -85,7 +86,7 @@ pub fn test_6() {
             (*then_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
         } else {
             (*else_runs_5.with(Value::clone).borrow_mut()).prefix_inc();
-            ({ LifetimeTracked::use_(LvalueRef::bind(guard.as_pointer())) });
+            ({ guard.as_pointer().bind_lvalue_const().use_() });
             assert!(({ (*guard.borrow()).uses } == 1));
             assert!((choice == 0));
             assert!((dtorCount_2.with(|rc| *rc.borrow()) == 0));
@@ -99,7 +100,7 @@ pub fn test_6() {
         let mut choice: i32 = 4;
         if (choice != 0) {
             (*then_runs_4.with(Value::clone).borrow_mut()).prefix_inc();
-            ({ LifetimeTracked::use_(LvalueRef::bind(guard.as_pointer())) });
+            ({ guard.as_pointer().bind_lvalue_const().use_() });
             assert!(({ (*guard.borrow()).uses } == 1));
             assert!((choice == 4));
             assert!((dtorCount_2.with(|rc| *rc.borrow()) == 1));

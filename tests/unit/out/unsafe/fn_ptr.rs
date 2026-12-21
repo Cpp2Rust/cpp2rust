@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -43,11 +44,11 @@ pub struct HashHolder_unsigned_long__ptr__bool__ {
 }
 impl HashHolder_unsigned_long__ptr__bool__ {
     pub unsafe fn constructor_1(
-        this: *mut Self,
+        self: *mut Self,
         h: LvalueRef<Const<Option<unsafe fn(bool) -> u64>>>,
     ) {
         let h = (h.as_ptr() as *const Option<unsafe fn(bool) -> u64>);
-        (&raw mut (*this).h).write((*h));
+        (&raw mut (*self).h).write((*h));
     }
 }
 pub static mut total_7: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });

@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -17,9 +18,9 @@ pub struct p13_3_member_reads_earlier_member_Pair {
     pub second: i32,
 }
 impl p13_3_member_reads_earlier_member_Pair {
-    pub unsafe fn constructor_1(this: *mut Self, mut first: i32) {
-        (&raw mut (*this).first).write(first);
-        (&raw mut (*this).second).write((((*this).first) + (1)));
+    pub unsafe fn constructor_1(self: *mut Self, mut first: i32) {
+        (&raw mut (*self).first).write(first);
+        (&raw mut (*self).second).write((((*self).first) + (1)));
     }
 }
 pub unsafe fn test_0() {

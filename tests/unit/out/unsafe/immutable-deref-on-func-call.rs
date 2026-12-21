@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -16,8 +17,8 @@ pub struct Item {
     pub value: i32,
 }
 impl Item {
-    pub unsafe fn foo(this: LvalueRef<Self>, mut other: *mut Item) {
-        let this = (this.as_ptr() as *mut Item);
+    pub unsafe fn foo(self: LvalueRef<Self>, mut other: *mut Item) {
+        let this = (self.as_ptr() as *mut Item);
         (*other).value = 10;
     }
 }
@@ -38,10 +39,9 @@ unsafe fn main_0() -> i32 {
     (*arr.offset((1) as isize)).value = 2;
     ({
         let _other: *mut Item = (&mut (*arr.offset((1) as isize)) as *mut Item);
-        Item::foo(
-            LvalueRef::bind(&raw mut (*arr.offset((0) as isize))),
-            _other,
-        )
+        (&raw mut (*arr.offset((0) as isize)))
+            .bind_lvalue()
+            .foo(_other)
     });
     let mut result: i32 =
         (((*arr.offset((0) as isize)).value) + ((*arr.offset((1) as isize)).value));

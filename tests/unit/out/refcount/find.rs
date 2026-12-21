@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -16,8 +17,8 @@ pub struct P {
     pub x: i32,
 }
 impl P {
-    pub fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<P>>) -> bool {
-        let this = this.as_pointer();
+    pub fn operator_eq(self: LvalueRef<Const<Self>>, o: LvalueRef<Const<P>>) -> bool {
+        let this = self.as_pointer();
         let o = o.as_pointer();
         return ({ this.with(|__s| __s.x) } == { o.with(|__s| __s.x) });
     }
@@ -502,22 +503,26 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for 
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(
-            ({ Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
+            ({
+                (a).clone()
+                    .bind_lvalue_const()
+                    .operator_eq(LvalueRef::bind((b).clone()))
+            }),
         );
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for P {
-    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+    fn construct(self: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write(args.read());
+        self.write(args.read());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for P {
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+    fn construct(self: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write(args.read());
+        self.write(args.read());
     }
 }
 pub fn __cpp2rust_init_globals() {}

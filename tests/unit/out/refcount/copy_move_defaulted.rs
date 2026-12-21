@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -33,15 +34,15 @@ pub struct Explicit {
     pub arr: Box<[i32]>,
 }
 impl Explicit {
-    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, v).write(v);
-        field!(this, inner).write(Inner { x: (v * 10) });
-        field!(this, arr).write(Box::<[_]>::from([v, (v + 1)]));
+    pub fn constructor_1(self: Ptr<Self>, mut v: i32) {
+        field!(self, v).write(v);
+        field!(self, inner).write(Inner { x: (v * 10) });
+        field!(self, arr).write(Box::<[_]>::from([v, (v + 1)]));
     }
 }
 impl Destructible for Explicit {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    fn destroy(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
     }
 }
 #[derive(TypeTraits)]
@@ -70,21 +71,21 @@ pub struct DefaultCopyUserMove {
     pub v: i32,
 }
 impl DefaultCopyUserMove {
-    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, v).write(v);
+    pub fn constructor_1(self: Ptr<Self>, mut v: i32) {
+        field!(self, v).write(v);
     }
-    pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<DefaultCopyUserMove>) {
+    pub fn constructor_3(self: Ptr<Self>, o: RvalueRef<DefaultCopyUserMove>) {
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(self, v).write(o.with(|__s| __s.v));
         field!(o, v).write(0);
     }
 }
 impl MoveAssignable for DefaultCopyUserMove {
     fn move_assign(
-        this: LvalueRef<Self>,
+        self: LvalueRef<Self>,
         o: RvalueRef<DefaultCopyUserMove>,
     ) -> LvalueRef<DefaultCopyUserMove> {
-        let this = this.as_pointer();
+        let this = self.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(0);
@@ -102,24 +103,24 @@ pub struct UserCopyDefaultMove {
     pub v: i32,
 }
 impl UserCopyDefaultMove {
-    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, v).write(v);
+    pub fn constructor_1(self: Ptr<Self>, mut v: i32) {
+        field!(self, v).write(v);
     }
-    pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<UserCopyDefaultMove>>) {
+    pub fn constructor_2(self: Ptr<Self>, o: LvalueRef<Const<UserCopyDefaultMove>>) {
         let o = o.as_pointer();
-        field!(this, v).write((o.with(|__s| __s.v) + 100));
+        field!(self, v).write((o.with(|__s| __s.v) + 100));
     }
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<UserCopyDefaultMove>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<UserCopyDefaultMove>) {
         let _a0 = _a0.as_pointer();
-        field!(this, v).write({ (*_a0.upgrade().deref()).v });
+        field!(self, v).write({ (*_a0.upgrade().deref()).v });
     }
 }
 impl CopyAssignable for UserCopyDefaultMove {
     fn copy_assign(
-        this: LvalueRef<Self>,
+        self: LvalueRef<Self>,
         o: LvalueRef<Const<UserCopyDefaultMove>>,
     ) -> LvalueRef<UserCopyDefaultMove> {
-        let this = this.as_pointer();
+        let this = self.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write((o.with(|__s| __s.v) + 100));
         return LvalueRef::bind((this).clone());
@@ -145,35 +146,35 @@ pub struct Buffer {
     pub arr: Box<[i32]>,
 }
 impl Buffer {
-    pub fn constructor_1(this: Ptr<Self>, n: i32) {
+    pub fn constructor_1(self: Ptr<Self>, n: i32) {
         let n: Value<i32> = Rc::new(RefCell::new(n));
         Constructor::construct(
-            (field_ptr!(this, data)),
+            (field_ptr!(self, data)),
             (
                 ({ ((*n.borrow()) as usize) }),
                 (n.as_pointer()).bind_lvalue_const(),
             ),
         );
-        Constructor::construct((field_ptr!(this, rows)), ());
-        field!(this, n).write((*n.borrow()));
-        field!(this, arr).write(Box::<[_]>::from([(*n.borrow()), ((*n.borrow()) + 1)]));
+        Constructor::construct((field_ptr!(self, rows)), ());
+        field!(self, n).write((*n.borrow()));
+        field!(self, arr).write(Box::<[_]>::from([(*n.borrow()), ((*n.borrow()) + 1)]));
         CxxVector::push_back(
-            (field_ptr!(this, rows)).bind_lvalue(),
-            (field_ptr!(this, data)).bind_lvalue_const(),
+            (field_ptr!(self, rows)).bind_lvalue(),
+            (field_ptr!(self, data)).bind_lvalue_const(),
         );
     }
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Buffer>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<Buffer>) {
         let _a0 = _a0.as_pointer();
         Constructor::construct(
-            (field_ptr!(this, data)),
+            (field_ptr!(self, data)),
             ((field_ptr!(_a0, data)).bind_rvalue(),),
         );
         Constructor::construct(
-            (field_ptr!(this, rows)),
+            (field_ptr!(self, rows)),
             ((field_ptr!(_a0, rows)).bind_rvalue(),),
         );
-        field!(this, n).write({ (*_a0.upgrade().deref()).n });
-        field!(this, arr).write(Box::<[_]>::from(std::array::from_fn::<_, 2, _>(
+        field!(self, n).write({ (*_a0.upgrade().deref()).n });
+        field!(self, arr).write(Box::<[_]>::from(std::array::from_fn::<_, 2, _>(
             |__i: usize| (*_a0.upgrade().deref()).arr[(__i) as usize],
         )));
     }
@@ -198,23 +199,23 @@ pub struct Owner {
     pub p: Option<Value<i32>>,
 }
 impl Owner {
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Owner>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<Owner>) {
         let _a0 = _a0.as_pointer();
         Constructor::construct(
-            (field_ptr!(this, data)),
+            (field_ptr!(self, data)),
             ((field_ptr!(_a0, data)).bind_rvalue(),),
         );
-        field!(this, n).write({ (*_a0.upgrade().deref()).n });
-        field!(this, arr).write(Box::<[_]>::from(std::array::from_fn::<_, 2, _>(
+        field!(self, n).write({ (*_a0.upgrade().deref()).n });
+        field!(self, arr).write(Box::<[_]>::from(std::array::from_fn::<_, 2, _>(
             |__i: usize| (*_a0.upgrade().deref()).arr[(__i) as usize],
         )));
-        field!(this, p).write(field!(_a0, p).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
+        field!(self, p).write(field!(_a0, p).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        Constructor::construct((field_ptr!(this, data)), ());
-        field!(this, n).write(0_i32);
-        field!(this, arr).write((0..2).map(|_| 0_i32).collect::<Box<[i32]>>());
-        field!(this, p).write(None);
+    pub fn constructor_1(self: Ptr<Self>) {
+        Constructor::construct((field_ptr!(self, data)), ());
+        field!(self, n).write(0_i32);
+        field!(self, arr).write((0..2).map(|_| 0_i32).collect::<Box<[i32]>>());
+        field!(self, p).write(None);
     }
 }
 #[derive(TypeTraits)]
@@ -229,15 +230,15 @@ pub struct Copyable {
     pub data: CxxVector<i32>,
 }
 impl Copyable {
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Copyable>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<Copyable>) {
         let _a0 = _a0.as_pointer();
         Constructor::construct(
-            (field_ptr!(this, data)),
+            (field_ptr!(self, data)),
             ((field_ptr!(_a0, data)).bind_rvalue(),),
         );
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        Constructor::construct((field_ptr!(this, data)), ());
+    pub fn constructor_1(self: Ptr<Self>) {
+        Constructor::construct((field_ptr!(self, data)), ());
     }
 }
 #[derive(TypeTraits)]
@@ -257,16 +258,16 @@ pub struct Holder {
     pub p: Option<Value<i32>>,
 }
 impl Holder {
-    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, inner).write(Inner { x: v });
-        Explicit::constructor_1(field_ptr!(this, e), v);
-        field!(this, p).write(None);
+    pub fn constructor_1(self: Ptr<Self>, mut v: i32) {
+        field!(self, inner).write(Inner { x: v });
+        Explicit::constructor_1(field_ptr!(self, e), v);
+        field!(self, p).write(None);
     }
-    pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<Holder>) {
+    pub fn constructor_4(self: Ptr<Self>, _a0: RvalueRef<Holder>) {
         let _a0 = _a0.as_pointer();
-        field!(this, inner).write({ (*_a0.upgrade().deref()).inner });
-        field!(this, e).write({ (*_a0.upgrade().deref()).e.clone() });
-        field!(this, p).write(field!(_a0, p).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
+        field!(self, inner).write({ (*_a0.upgrade().deref()).inner });
+        field!(self, e).write({ (*_a0.upgrade().deref()).e.clone() });
+        field!(self, p).write(field!(_a0, p).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
     }
 }
 pub fn same_0(a: LvalueRef<Const<Explicit>>, b: LvalueRef<Const<Explicit>>) -> bool {
@@ -285,21 +286,21 @@ pub struct SeesThis {
     pub self_: Ptr<SeesThis>,
 }
 impl SeesThis {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_1(self: Ptr<Self>) {
+        self.write(<Self as Default>::default());
     }
 }
 impl CopyAssignable for SeesThis {
-    fn copy_assign(this: LvalueRef<Self>, _a0: LvalueRef<Const<SeesThis>>) -> LvalueRef<SeesThis> {
-        let this = this.as_pointer();
+    fn copy_assign(self: LvalueRef<Self>, _a0: LvalueRef<Const<SeesThis>>) -> LvalueRef<SeesThis> {
+        let this = self.as_pointer();
         let _a0 = _a0.as_pointer();
         field!(this, self_).write((this).clone());
         return LvalueRef::bind((this).clone());
     }
 }
 impl MoveAssignable for SeesThis {
-    fn move_assign(this: LvalueRef<Self>, _a0: RvalueRef<SeesThis>) -> LvalueRef<SeesThis> {
-        let this = this.as_pointer();
+    fn move_assign(self: LvalueRef<Self>, _a0: RvalueRef<SeesThis>) -> LvalueRef<SeesThis> {
+        let this = self.as_pointer();
         let _a0 = _a0.as_pointer();
         field!(this, self_).write((this).clone());
         return LvalueRef::bind((this).clone());
@@ -326,9 +327,9 @@ pub struct HasSeesThis {
     pub v: CxxVector<i32>,
 }
 impl HasSeesThis {
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, s).write(<SeesThis>::default());
-        Constructor::construct((field_ptr!(this, v)), ());
+    pub fn constructor_1(self: Ptr<Self>) {
+        field!(self, s).write(<SeesThis>::default());
+        Constructor::construct((field_ptr!(self, v)), ());
     }
 }
 #[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
@@ -340,18 +341,18 @@ pub struct Counted_int_ {
     pub moves: i32,
 }
 impl Counted_int_ {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_1(self: Ptr<Self>) {
+        self.write(<Self as Default>::default());
     }
-    pub fn constructor_2(this: Ptr<Self>, o: RvalueRef<Counted_int_>) {
+    pub fn constructor_2(self: Ptr<Self>, o: RvalueRef<Counted_int_>) {
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
-        field!(this, moves).write((o.with(|__s| __s.moves) + 1));
+        field!(self, v).write(o.with(|__s| __s.v));
+        field!(self, moves).write((o.with(|__s| __s.moves) + 1));
     }
 }
 impl MoveAssignable for Counted_int_ {
-    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Counted_int_>) -> LvalueRef<Counted_int_> {
-        let this = this.as_pointer();
+    fn move_assign(self: LvalueRef<Self>, o: RvalueRef<Counted_int_>) -> LvalueRef<Counted_int_> {
+        let this = self.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(this, moves).write((o.with(|__s| __s.moves) + 1));
@@ -375,14 +376,14 @@ pub struct HasCounted {
     pub w: CxxVector<i32>,
 }
 impl HasCounted {
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<HasCounted>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<HasCounted>) {
         let _a0 = _a0.as_pointer();
-        Counted_int_::constructor_2(field_ptr!(this, c), RvalueRef::bind(field_ptr!(_a0, c)));
-        Constructor::construct((field_ptr!(this, w)), ((field_ptr!(_a0, w)).bind_rvalue(),));
+        Counted_int_::constructor_2(field_ptr!(self, c), RvalueRef::bind(field_ptr!(_a0, c)));
+        Constructor::construct((field_ptr!(self, w)), ((field_ptr!(_a0, w)).bind_rvalue(),));
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, c).write(<Counted_int_>::default());
-        Constructor::construct((field_ptr!(this, w)), ());
+    pub fn constructor_1(self: Ptr<Self>) {
+        field!(self, c).write(<Counted_int_>::default());
+        Constructor::construct((field_ptr!(self, w)), ());
     }
 }
 #[derive(TypeTraits)]
@@ -397,38 +398,38 @@ pub struct CtorSeesThis {
     pub id: i32,
 }
 impl CtorSeesThis {
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, self_).write((this).clone());
-        field!(this, id).write(0);
+    pub fn constructor_1(self: Ptr<Self>) {
+        field!(self, self_).write((self).clone());
+        field!(self, id).write(0);
     }
-    pub fn constructor_2(this: Ptr<Self>, mut id: i32) {
-        CtorSeesThis::constructor_1(this.clone());
-        field!(this, id).write(id);
+    pub fn constructor_2(self: Ptr<Self>, mut id: i32) {
+        CtorSeesThis::constructor_1(self.clone());
+        field!(self, id).write(id);
     }
-    pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<CtorSeesThis>>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: LvalueRef<Const<CtorSeesThis>>) {
         let _a0 = _a0.as_pointer();
-        field!(this, self_).write((this).clone());
-        field!(this, id).write(0);
+        field!(self, self_).write((self).clone());
+        field!(self, id).write(0);
     }
-    pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<CtorSeesThis>) {
+    pub fn constructor_4(self: Ptr<Self>, _a0: RvalueRef<CtorSeesThis>) {
         let _a0 = _a0.as_pointer();
-        field!(this, self_).write((this).clone());
-        field!(this, id).write(0);
+        field!(self, self_).write((self).clone());
+        field!(self, id).write(0);
     }
 }
 impl CopyAssignable for CtorSeesThis {
     fn copy_assign(
-        this: LvalueRef<Self>,
+        self: LvalueRef<Self>,
         _a0: LvalueRef<Const<CtorSeesThis>>,
     ) -> LvalueRef<CtorSeesThis> {
-        let this = this.as_pointer();
+        let this = self.as_pointer();
         let _a0 = _a0.as_pointer();
         return LvalueRef::bind((this).clone());
     }
 }
 impl MoveAssignable for CtorSeesThis {
-    fn move_assign(this: LvalueRef<Self>, _a0: RvalueRef<CtorSeesThis>) -> LvalueRef<CtorSeesThis> {
-        let this = this.as_pointer();
+    fn move_assign(self: LvalueRef<Self>, _a0: RvalueRef<CtorSeesThis>) -> LvalueRef<CtorSeesThis> {
+        let this = self.as_pointer();
         let _a0 = _a0.as_pointer();
         return LvalueRef::bind((this).clone());
     }
@@ -447,22 +448,22 @@ pub struct HasCtorSeesThis {
     pub v: CxxVector<i32>,
 }
 impl HasCtorSeesThis {
-    pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<HasCtorSeesThis>>) {
+    pub fn constructor_2(self: Ptr<Self>, _a0: LvalueRef<Const<HasCtorSeesThis>>) {
         let _a0 = _a0.as_pointer();
-        CtorSeesThis::constructor_3(field_ptr!(this, x), LvalueRef::bind(field_ptr!(_a0, x)));
+        CtorSeesThis::constructor_3(field_ptr!(self, x), LvalueRef::bind(field_ptr!(_a0, x)));
         Constructor::construct(
-            (field_ptr!(this, v)),
+            (field_ptr!(self, v)),
             ((field_ptr!(_a0, v)).bind_lvalue_const(),),
         );
     }
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<HasCtorSeesThis>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<HasCtorSeesThis>) {
         let _a0 = _a0.as_pointer();
-        CtorSeesThis::constructor_4(field_ptr!(this, x), RvalueRef::bind(field_ptr!(_a0, x)));
-        Constructor::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
+        CtorSeesThis::constructor_4(field_ptr!(self, x), RvalueRef::bind(field_ptr!(_a0, x)));
+        Constructor::construct((field_ptr!(self, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        CtorSeesThis::constructor_1(field_ptr!(this, x));
-        Constructor::construct((field_ptr!(this, v)), ());
+    pub fn constructor_1(self: Ptr<Self>) {
+        CtorSeesThis::constructor_1(field_ptr!(self, x));
+        Constructor::construct((field_ptr!(self, v)), ());
     }
 }
 #[derive(TypeTraits)]
@@ -479,19 +480,19 @@ pub struct InitsCtorSeesThis {
     pub y: CtorSeesThis,
 }
 impl InitsCtorSeesThis {
-    pub fn constructor_1(this: Ptr<Self>) {
-        CtorSeesThis::constructor_2(field_ptr!(this, x), 1);
-        CtorSeesThis::constructor_2(field_ptr!(this, y), 2);
+    pub fn constructor_1(self: Ptr<Self>) {
+        CtorSeesThis::constructor_2(field_ptr!(self, x), 1);
+        CtorSeesThis::constructor_2(field_ptr!(self, y), 2);
     }
-    pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<InitsCtorSeesThis>>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: LvalueRef<Const<InitsCtorSeesThis>>) {
         let _a0 = _a0.as_pointer();
-        CtorSeesThis::constructor_3(field_ptr!(this, x), LvalueRef::bind(field_ptr!(_a0, x)));
-        CtorSeesThis::constructor_3(field_ptr!(this, y), LvalueRef::bind(field_ptr!(_a0, y)));
+        CtorSeesThis::constructor_3(field_ptr!(self, x), LvalueRef::bind(field_ptr!(_a0, x)));
+        CtorSeesThis::constructor_3(field_ptr!(self, y), LvalueRef::bind(field_ptr!(_a0, y)));
     }
-    pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<InitsCtorSeesThis>) {
+    pub fn constructor_4(self: Ptr<Self>, _a0: RvalueRef<InitsCtorSeesThis>) {
         let _a0 = _a0.as_pointer();
-        CtorSeesThis::constructor_4(field_ptr!(this, x), RvalueRef::bind(field_ptr!(_a0, x)));
-        CtorSeesThis::constructor_4(field_ptr!(this, y), RvalueRef::bind(field_ptr!(_a0, y)));
+        CtorSeesThis::constructor_4(field_ptr!(self, x), RvalueRef::bind(field_ptr!(_a0, x)));
+        CtorSeesThis::constructor_4(field_ptr!(self, y), RvalueRef::bind(field_ptr!(_a0, y)));
     }
 }
 #[derive(TypeTraits)]
@@ -507,14 +508,14 @@ pub struct OutOfLineDefaulted {
     pub v: i32,
 }
 impl OutOfLineDefaulted {
-    pub fn construct(this: Ptr<Self>) {
-        CtorSeesThis::constructor_1(field_ptr!(this, x));
-        field!(this, v).write(1);
+    pub fn construct(self: Ptr<Self>) {
+        CtorSeesThis::constructor_1(field_ptr!(self, x));
+        field!(self, v).write(1);
     }
-    pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<OutOfLineDefaulted>>) {
+    pub fn constructor_2(self: Ptr<Self>, _a0: LvalueRef<Const<OutOfLineDefaulted>>) {
         let _a0 = _a0.as_pointer();
-        CtorSeesThis::constructor_3(field_ptr!(this, x), LvalueRef::bind(field_ptr!(_a0, x)));
-        field!(this, v).write(_a0.with(|__s| __s.v));
+        CtorSeesThis::constructor_3(field_ptr!(self, x), LvalueRef::bind(field_ptr!(_a0, x)));
+        field!(self, v).write(_a0.with(|__s| __s.v));
     }
 }
 impl OutOfLineDefaulted {}
@@ -532,18 +533,18 @@ pub struct OutOfLineAssign {
     pub w: CxxVector<i32>,
 }
 impl OutOfLineAssign {
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, s).write(<SeesThis>::default());
-        field!(this, v).write(1);
-        Constructor::construct((field_ptr!(this, w)), ());
+    pub fn constructor_1(self: Ptr<Self>) {
+        field!(self, s).write(<SeesThis>::default());
+        field!(self, v).write(1);
+        Constructor::construct((field_ptr!(self, w)), ());
     }
 }
 impl CopyAssignable for OutOfLineAssign {
     fn copy_assign(
-        this: LvalueRef<Self>,
+        self: LvalueRef<Self>,
         _a0: LvalueRef<Const<OutOfLineAssign>>,
     ) -> LvalueRef<OutOfLineAssign> {
-        let this = this.as_pointer();
+        let this = self.as_pointer();
         let _a0 = _a0.as_pointer();
         assign!(*field_ptr!(this, s) = *field_ptr!(_a0, s));
         field!(this, v).write(_a0.with(|__s| __s.v));
@@ -557,10 +558,10 @@ impl CopyAssignable for OutOfLineAssign {
 }
 impl MoveAssignable for OutOfLineAssign {
     fn move_assign(
-        this: LvalueRef<Self>,
+        self: LvalueRef<Self>,
         _a0: RvalueRef<OutOfLineAssign>,
     ) -> LvalueRef<OutOfLineAssign> {
-        let this = this.as_pointer();
+        let this = self.as_pointer();
         let _a0 = _a0.as_pointer();
         assign!(*field_ptr!(this, s) = RvalueRef(*field_ptr!(_a0, s)));
         field!(this, v).write({ (*_a0.upgrade().deref()).v });
@@ -989,24 +990,24 @@ fn main_0() -> i32 {
     return 0;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Explicit {
-    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+    fn construct(self: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()).clone());
+        self.write((*args.upgrade().deref()).clone());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Explicit {
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+    fn construct(self: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()).clone());
+        self.write((*args.upgrade().deref()).clone());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Buffer {
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+    fn construct(self: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        Buffer::constructor_3(__return.clone(), RvalueRef::bind((args).clone()));
+        Buffer::constructor_3(self.clone(), RvalueRef::bind((args).clone()));
     }
 }
 pub fn __cpp2rust_init_globals() {}

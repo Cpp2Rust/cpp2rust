@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -13,18 +14,18 @@ pub struct NoCopy {
     pub v: i32,
 }
 impl NoCopy {
-    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, v).write(v);
+    pub fn constructor_1(self: Ptr<Self>, mut v: i32) {
+        field!(self, v).write(v);
     }
-    pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<NoCopy>) {
+    pub fn constructor_3(self: Ptr<Self>, o: RvalueRef<NoCopy>) {
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(self, v).write(o.with(|__s| __s.v));
         field!(o, v).write(0);
     }
 }
 impl MoveAssignable for NoCopy {
-    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<NoCopy>) -> LvalueRef<NoCopy> {
-        let this = this.as_pointer();
+    fn move_assign(self: LvalueRef<Self>, o: RvalueRef<NoCopy>) -> LvalueRef<NoCopy> {
+        let this = self.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(0);
@@ -38,18 +39,18 @@ pub struct PrivateCopy {
     pub v: i32,
 }
 impl PrivateCopy {
-    pub fn constructor_2(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_2(self: Ptr<Self>) {
+        self.write(<Self as Default>::default());
     }
-    pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<PrivateCopy>) {
+    pub fn constructor_3(self: Ptr<Self>, o: RvalueRef<PrivateCopy>) {
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
+        field!(self, v).write(o.with(|__s| __s.v));
         field!(o, v).write(0);
     }
 }
 impl MoveAssignable for PrivateCopy {
-    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<PrivateCopy>) -> LvalueRef<PrivateCopy> {
-        let this = this.as_pointer();
+    fn move_assign(self: LvalueRef<Self>, o: RvalueRef<PrivateCopy>) -> LvalueRef<PrivateCopy> {
+        let this = self.as_pointer();
         let o = o.as_pointer();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(o, v).write(0);
@@ -68,8 +69,8 @@ pub struct Immovable {
     pub v: i32,
 }
 impl Immovable {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_1(self: Ptr<Self>) {
+        self.write(<Self as Default>::default());
     }
 }
 impl Default for Immovable {
@@ -88,13 +89,13 @@ pub struct Container {
     pub tag: i32,
 }
 impl Container {
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Container>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<Container>) {
         let _a0 = _a0.as_pointer();
         NoCopy::constructor_3(
-            field_ptr!(this, inner),
+            field_ptr!(self, inner),
             RvalueRef::bind(field_ptr!(_a0, inner)),
         );
-        field!(this, tag).write({ (*_a0.upgrade().deref()).tag });
+        field!(self, tag).write({ (*_a0.upgrade().deref()).tag });
     }
 }
 #[derive(TypeTraits)]
@@ -108,15 +109,15 @@ pub struct VecHolder {
     pub items: CxxVector<NoCopy>,
 }
 impl VecHolder {
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<VecHolder>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<VecHolder>) {
         let _a0 = _a0.as_pointer();
         Constructor::construct(
-            (field_ptr!(this, items)),
+            (field_ptr!(self, items)),
             ((field_ptr!(_a0, items)).bind_rvalue(),),
         );
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        Constructor::construct((field_ptr!(this, items)), ());
+    pub fn constructor_1(self: Ptr<Self>) {
+        Constructor::construct((field_ptr!(self, items)), ());
     }
 }
 pub fn bump_0(mut p: Ptr<NoCopy>) {
@@ -170,7 +171,7 @@ fn main_0() -> i32 {
     return 0;
 }
 impl CopyAssignable for PrivateCopy {
-    fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
+    fn copy_assign(self: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("PrivateCopy::copy_assign is never defined")
     }
 }

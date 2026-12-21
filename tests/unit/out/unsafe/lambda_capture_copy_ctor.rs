@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -16,18 +17,18 @@ pub struct Counted {
     pub moves: i32,
 }
 impl Counted {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        self.write(<Self as Default>::default());
     }
-    pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Counted>>) {
+    pub unsafe fn constructor_2(self: *mut Self, o: LvalueRef<Const<Counted>>) {
         let o = (o.as_ptr() as *const Counted);
-        (&raw mut (*this).copies).write((((*o).copies) + (1)));
-        (&raw mut (*this).moves).write((*o).moves);
+        (&raw mut (*self).copies).write((((*o).copies) + (1)));
+        (&raw mut (*self).moves).write((*o).moves);
     }
-    pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Counted>) {
+    pub unsafe fn constructor_3(self: *mut Self, o: RvalueRef<Counted>) {
         let o = (o.as_ptr() as *mut Counted);
-        (&raw mut (*this).copies).write((*o).copies);
-        (&raw mut (*this).moves).write((((*o).moves) + (1)));
+        (&raw mut (*self).copies).write((*o).copies);
+        (&raw mut (*self).moves).write((((*o).moves) + (1)));
     }
 }
 impl Default for Counted {
@@ -47,19 +48,19 @@ pub static mut drops_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 #[derive(CppRecord)]
 pub struct Dropped {}
 impl Dropped {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        self.write(<Self as Default>::default());
     }
-    pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<Dropped>>) {
+    pub unsafe fn constructor_2(self: *mut Self, _a0: LvalueRef<Const<Dropped>>) {
         let _a0 = (_a0.as_ptr() as *const Dropped);
     }
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Dropped>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<Dropped>) {
         let _a0 = (_a0.as_ptr() as *mut Dropped);
     }
 }
 impl Destructible for Dropped {
-    unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Dropped);
+    unsafe fn destroy(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut Dropped);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut drops_0)).postfix_inc();
     }
 }

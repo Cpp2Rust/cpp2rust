@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -20,8 +21,8 @@ pub struct PtrCtor_unsigned_long_ {
     pub v: u64,
 }
 impl PtrCtor_unsigned_long_ {
-    pub unsafe fn constructor_1(this: *mut Self, mut p: *const u64) {
-        (&raw mut (*this).v).write((*p.offset((1) as isize)));
+    pub unsafe fn constructor_1(self: *mut Self, mut p: *const u64) {
+        (&raw mut (*self).v).write((*p.offset((1) as isize)));
     }
 }
 #[repr(C)]
@@ -33,9 +34,9 @@ pub struct RefCtor_unsigned_long_ {
     pub v: u64,
 }
 impl RefCtor_unsigned_long_ {
-    pub unsafe fn constructor_1(this: *mut Self, x: LvalueRef<Const<u64>>) {
+    pub unsafe fn constructor_1(self: *mut Self, x: LvalueRef<Const<u64>>) {
         let x = (x.as_ptr() as *const u64);
-        (&raw mut (*this).v).write((*x).wrapping_add(1_u64));
+        (&raw mut (*self).v).write((*x).wrapping_add(1_u64));
     }
 }
 pub unsafe fn neg_ll_1() -> i64 {

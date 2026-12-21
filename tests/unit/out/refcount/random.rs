@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -35,8 +36,8 @@ pub struct Pair {
     pub ap: Box<[Ptr<i32>]>,
 }
 impl Pair {
-    pub fn method(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    pub fn method(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
         field!(this, x).with_mut(|__v| __v.postfix_inc());
         field!(this, y).with_mut(|__v| {
             __v.prefix_inc();
@@ -47,16 +48,16 @@ impl Pair {
         field!(this, pair).write(Ptr::<Pair>::null());
         array_elem!(this, ap, 0).write(Ptr::<i32>::null());
     }
-    pub fn as_val(this: LvalueRef<Self>) -> i32 {
-        let this = this.as_pointer();
+    pub fn as_val(self: LvalueRef<Self>) -> i32 {
+        let this = self.as_pointer();
         return this.with(|__s| __s.x);
     }
-    pub fn as_ref(this: LvalueRef<Self>) -> LvalueRef<i32> {
-        let this = this.as_pointer();
+    pub fn as_ref(self: LvalueRef<Self>) -> LvalueRef<i32> {
+        let this = self.as_pointer();
         return LvalueRef::bind(field_ptr!(this, x));
     }
-    pub fn as_ptr(this: LvalueRef<Self>) -> Ptr<i32> {
-        let this = this.as_pointer();
+    pub fn as_ptr_(self: LvalueRef<Self>) -> Ptr<i32> {
+        let this = self.as_pointer();
         return (field_ptr!(this, x));
     }
 }
@@ -249,13 +250,14 @@ fn main_0() -> i32 {
         x
     )
     .write(10);
-    ({ Pair::method(LvalueRef::bind(y1.as_pointer())) });
+    ({ y1.as_pointer().bind_lvalue().method() });
     (*y1.borrow_mut()).pair = (y2.as_pointer());
     (*y2.borrow_mut()).pair = (y3.as_pointer());
     ({
-        Pair::method(LvalueRef::bind(
-            { (*y1.borrow()).pair.clone() }.with(|__s| __s.pair.clone()),
-        ))
+        { (*y1.borrow()).pair.clone() }
+            .with(|__s| __s.pair.clone())
+            .bind_lvalue()
+            .method()
     });
     let mut x: X1 = <X1>::default();
     let mut y: X1 = <X1>::default();

@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -16,15 +17,15 @@ pub struct p2_reference_does_not_instantiate_Member {
     pub value: i32,
 }
 impl p2_reference_does_not_instantiate_Member {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_1(self: Ptr<Self>) {
+        self.write(<Self as Default>::default());
     }
     pub fn constructor_2(
-        this: Ptr<Self>,
+        self: Ptr<Self>,
         _a0: LvalueRef<Const<p2_reference_does_not_instantiate_Wrapper_int_>>,
     ) {
         let _a0 = _a0.as_pointer();
-        field!(this, value).write(2);
+        field!(self, value).write(2);
     }
 }
 impl Default for p2_reference_does_not_instantiate_Member {
@@ -42,15 +43,15 @@ pub struct p2_reference_does_not_instantiate_Holder {
     pub member: p2_reference_does_not_instantiate_Member,
 }
 impl p2_reference_does_not_instantiate_Holder {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_1(self: Ptr<Self>) {
+        self.write(<Self as Default>::default());
     }
     pub fn constructor_3(
-        this: Ptr<Self>,
+        self: Ptr<Self>,
         _a0: RvalueRef<p2_reference_does_not_instantiate_Holder>,
     ) {
         let _a0 = _a0.as_pointer();
-        field!(this, member).write({ (*_a0.upgrade().deref()).member });
+        field!(self, member).write({ (*_a0.upgrade().deref()).member });
     }
 }
 impl Default for p2_reference_does_not_instantiate_Holder {

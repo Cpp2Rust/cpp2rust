@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -16,8 +17,8 @@ pub struct p38_insert_range_by_conversion_function_Ratio {
     pub num: i32,
 }
 impl p38_insert_range_by_conversion_function_Ratio {
-    pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+    pub fn to_i32(self: LvalueRef<Const<Self>>) -> i32 {
+        let this = self.as_pointer();
         return this.with(|__s| __s.num);
     }
 }
@@ -74,12 +75,12 @@ pub struct p38_insert_range_best_conversion_function_Level {
     pub raw_: i32,
 }
 impl p38_insert_range_best_conversion_function_Level {
-    pub fn to_i16(this: LvalueRef<Const<Self>>) -> i16 {
-        let this = this.as_pointer();
+    pub fn to_i16(self: LvalueRef<Const<Self>>) -> i16 {
+        let this = self.as_pointer();
         return (this.with(|__s| __s.raw_) as i16);
     }
-    pub fn to_i64(this: LvalueRef<Const<Self>>) -> i64 {
-        let this = this.as_pointer();
+    pub fn to_i64(self: LvalueRef<Const<Self>>) -> i64 {
+        let this = self.as_pointer();
         return ((this.with(|__s| __s.raw_) as i64) * 100_i64);
     }
 }
@@ -499,20 +500,20 @@ pub struct p67_assign_fill_Element {
     pub value: i32,
 }
 impl p67_assign_fill_Element {
-    pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
-        field!(this, value).write(value);
+    pub fn constructor_1(self: Ptr<Self>, mut value: i32) {
+        field!(self, value).write(value);
     }
-    pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<p67_assign_fill_Element>>) {
+    pub fn constructor_2(self: Ptr<Self>, other: LvalueRef<Const<p67_assign_fill_Element>>) {
         let other = other.as_pointer();
-        field!(this, value).write(other.with(|__s| __s.value));
+        field!(self, value).write(other.with(|__s| __s.value));
     }
 }
 impl CopyAssignable for p67_assign_fill_Element {
     fn copy_assign(
-        this: LvalueRef<Self>,
+        self: LvalueRef<Self>,
         other: LvalueRef<Const<p67_assign_fill_Element>>,
     ) -> LvalueRef<p67_assign_fill_Element> {
-        let this = this.as_pointer();
+        let this = self.as_pointer();
         let other = other.as_pointer();
         field!(this, value).write(other.with(|__s| __s.value));
         return LvalueRef::bind((this).clone());
@@ -674,27 +675,27 @@ fn main_0() -> i32 {
 impl ConversionFunction<i64> for p38_insert_range_by_conversion_function_Ratio {
     fn convert(__return: Ptr<i64>, from: RvalueRef<Self>) {
         let from = from.as_pointer();
-        __return.write((({ Self::to_i32(LvalueRef::bind((from).clone())) }) as i64));
+        __return.write((({ (from).clone().bind_lvalue_const().to_i32() }) as i64));
     }
 }
 impl ConversionFunction<i32> for p38_insert_range_best_conversion_function_Level {
     fn convert(__return: Ptr<i32>, from: RvalueRef<Self>) {
         let from = from.as_pointer();
-        __return.write((({ Self::to_i16(LvalueRef::bind((from).clone())) }) as i32));
+        __return.write((({ (from).clone().bind_lvalue_const().to_i16() }) as i32));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for p67_assign_fill_Element {
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+    fn construct(self: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        p67_assign_fill_Element::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
+        p67_assign_fill_Element::constructor_2(self.clone(), LvalueRef::bind((args).clone()));
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for p67_assign_fill_Element {
-    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+    fn construct(self: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        p67_assign_fill_Element::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
+        p67_assign_fill_Element::constructor_2(self.clone(), LvalueRef::bind((args).clone()));
     }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -61,13 +62,13 @@ pub struct p9_static_member_hides_namespace_variable_HasStaticStep {
     pub total: i32,
 }
 impl p9_static_member_hides_namespace_variable_HasStaticStep {
-    pub unsafe fn advance(this: LvalueRef<Self>, mut amount: i32) -> i32 {
-        let this = (this.as_ptr() as *mut p9_static_member_hides_namespace_variable_HasStaticStep);
+    pub unsafe fn advance(self: LvalueRef<Self>, mut amount: i32) -> i32 {
+        let this = (self.as_ptr() as *mut p9_static_member_hides_namespace_variable_HasStaticStep);
         (*this).total += amount;
         return (*this).total;
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        self.write(<Self as Default>::default());
     }
 }
 impl Default for p9_static_member_hides_namespace_variable_HasStaticStep {
@@ -79,24 +80,19 @@ pub unsafe fn test_11() {
     let mut object: p9_static_member_hides_namespace_variable_HasStaticStep =
         <p9_static_member_hides_namespace_variable_HasStaticStep>::default();
     assert!(
-        ((p9_static_member_hides_namespace_variable_HasStaticStep::advance(
-            LvalueRef::bind(&raw mut object),
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut step_10)),
-        )) == (5))
+        (((&raw mut object)
+            .bind_lvalue()
+            .advance((*std::cell::LazyCell::force_mut(&mut *&raw mut step_10)),))
+            == (5))
     );
     (*std::cell::LazyCell::force_mut(&mut *&raw mut step_10)) = 6;
     assert!(
-        ((p9_static_member_hides_namespace_variable_HasStaticStep::advance(
-            LvalueRef::bind(&raw mut object),
-            (*std::cell::LazyCell::force_mut(&mut *&raw mut step_10)),
-        )) == (11))
+        (((&raw mut object)
+            .bind_lvalue()
+            .advance((*std::cell::LazyCell::force_mut(&mut *&raw mut step_10)),))
+            == (11))
     );
-    assert!(
-        ((p9_static_member_hides_namespace_variable_HasStaticStep::advance(
-            LvalueRef::bind(&raw mut object),
-            2,
-        )) == (13))
-    );
+    assert!((((&raw mut object).bind_lvalue().advance(2,)) == (13)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut step_9)) == (100)));
 }
 pub static mut defaults_evaluated_12: std::cell::LazyCell<i32> =
@@ -116,8 +112,8 @@ pub struct p9_evaluated_each_time_called_Widget {
     pub id: i32,
 }
 impl p9_evaluated_each_time_called_Widget {
-    pub unsafe fn constructor_1(this: *mut Self, mut id: i32) {
-        (&raw mut (*this).id).write(id);
+    pub unsafe fn constructor_1(self: *mut Self, mut id: i32) {
+        (&raw mut (*self).id).write(id);
     }
 }
 static mut base_15: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 10 });
@@ -135,16 +131,16 @@ impl p9_evaluated_each_time_called_Account {
     unsafe fn twice(mut value: i32) -> i32 {
         return ((2) * (value));
     }
-    pub unsafe fn deposit(this: LvalueRef<Self>, mut amount: i32) -> i32 {
-        let this = (this.as_ptr() as *mut p9_evaluated_each_time_called_Account);
+    pub unsafe fn deposit(self: LvalueRef<Self>, mut amount: i32) -> i32 {
+        let this = (self.as_ptr() as *mut p9_evaluated_each_time_called_Account);
         (*this).balance += amount;
         return (*this).balance;
     }
     pub unsafe fn set_base(mut value: i32) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut base_15)) = value;
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        self.write(<Self as Default>::default());
     }
 }
 impl Default for p9_evaluated_each_time_called_Account {
@@ -178,8 +174,7 @@ pub unsafe fn test_17() {
     let mut account: p9_evaluated_each_time_called_Account =
         <p9_evaluated_each_time_called_Account>::default();
     assert!(
-        ((p9_evaluated_each_time_called_Account::deposit(
-            LvalueRef::bind(&raw mut account),
+        (((&raw mut account).bind_lvalue().deposit(
             ((p9_evaluated_each_time_called_Account::twice(
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut base_15)),
             )) + (anon_16_kBonus as i32)),
@@ -187,17 +182,13 @@ pub unsafe fn test_17() {
     );
     p9_evaluated_each_time_called_Account::set_base(1);
     assert!(
-        ((p9_evaluated_each_time_called_Account::deposit(
-            LvalueRef::bind(&raw mut account),
+        (((&raw mut account).bind_lvalue().deposit(
             ((p9_evaluated_each_time_called_Account::twice(
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut base_15)),
             )) + (anon_16_kBonus as i32)),
         )) == (32))
     );
-    assert!(
-        ((p9_evaluated_each_time_called_Account::deposit(LvalueRef::bind(&raw mut account), 3,))
-            == (35))
-    );
+    assert!((((&raw mut account).bind_lvalue().deposit(3,)) == (35)));
 }
 pub unsafe fn add_18(mut a: i32, mut b: i32) -> i32 {
     return ((a) + (b));

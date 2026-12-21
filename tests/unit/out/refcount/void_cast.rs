@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -19,15 +20,15 @@ pub struct NonTrivial {
     pub data: CxxVector<i32>,
 }
 impl NonTrivial {
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<NonTrivial>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<NonTrivial>) {
         let _a0 = _a0.as_pointer();
         Constructor::construct(
-            (field_ptr!(this, data)),
+            (field_ptr!(self, data)),
             ((field_ptr!(_a0, data)).bind_rvalue(),),
         );
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        Constructor::construct((field_ptr!(this, data)), ());
+    pub fn constructor_1(self: Ptr<Self>) {
+        Constructor::construct((field_ptr!(self, data)), ());
     }
 }
 pub fn unused_ref_param_1(x: LvalueRef<Const<NonTrivial>>) {
@@ -61,13 +62,13 @@ pub struct NonCopyable {
     pub value: Option<Value<i32>>,
 }
 impl NonCopyable {
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<NonCopyable>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<NonCopyable>) {
         let _a0 = _a0.as_pointer();
-        field!(this, value)
+        field!(self, value)
             .write(field!(_a0, value).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, value).write(None);
+    pub fn constructor_1(self: Ptr<Self>) {
+        field!(self, value).write(None);
     }
 }
 pub fn unused_noncopyable_param_5(x: LvalueRef<Const<NonCopyable>>) {

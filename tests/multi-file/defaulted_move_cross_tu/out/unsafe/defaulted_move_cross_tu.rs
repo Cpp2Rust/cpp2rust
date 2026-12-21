@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -17,17 +18,17 @@ pub struct S {
     pub n: [i32; 2],
 }
 impl S {
-    pub unsafe fn constructor_1(this: *mut Self, mut x: i32) {
+    pub unsafe fn constructor_1(self: *mut Self, mut x: i32) {
         Constructor::construct(
-            (&raw mut (*this).v),
+            (&raw mut (*self).v),
             ((x as usize), (&mut x).bind_lvalue_const()),
         );
-        (&raw mut (*this).n).write([x, ((x) + (1))]);
+        (&raw mut (*self).n).write([x, ((x) + (1))]);
     }
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<S>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<S>) {
         let _a0 = (_a0.as_ptr() as *mut S);
-        Constructor::construct((&raw mut (*this).v), ((&mut (*_a0).v).bind_rvalue(),));
-        (&raw mut (*this).n).write(std::array::from_fn::<_, 2, _>(|__i: usize| (*_a0).n[(__i)]));
+        Constructor::construct((&raw mut (*self).v), ((&mut (*_a0).v).bind_rvalue(),));
+        (&raw mut (*self).n).write(std::array::from_fn::<_, 2, _>(|__i: usize| (*_a0).n[(__i)]));
     }
 }
 #[repr(C)]
@@ -40,16 +41,16 @@ pub struct T {
     pub v: CxxVector<i32>,
 }
 impl T {
-    pub unsafe fn size(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const T);
+    pub unsafe fn size(self: LvalueRef<Const<Self>>) -> i32 {
+        let this = (self.as_ptr() as *const T);
         return ((CxxVector::size((&(*this).v).bind_lvalue_const())) as i32);
     }
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<T>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<T>) {
         let _a0 = (_a0.as_ptr() as *mut T);
-        Constructor::construct((&raw mut (*this).v), ((&mut (*_a0).v).bind_rvalue(),));
+        Constructor::construct((&raw mut (*self).v), ((&mut (*_a0).v).bind_rvalue(),));
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        Constructor::construct((&raw mut (*this).v), ());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        Constructor::construct((&raw mut (*self).v), ());
     }
 }
 pub unsafe fn sum_0(s: LvalueRef<Const<S>>) -> i32 {
@@ -76,7 +77,7 @@ unsafe fn main_0() -> i32 {
             ),
         );
     });
-    assert!(((T::size(LvalueRef::bind(&raw const t),)) == (2)));
+    assert!((((&raw const t).bind_lvalue_const().size()) == (2)));
     return 0;
 }
 pub unsafe fn shuffle_1(mut x: i32) -> i32 {
@@ -99,9 +100,9 @@ pub unsafe fn shuffle_1(mut x: i32) -> i32 {
     object!(w, T::constructor_1());
     assign!(w = RvalueRef(u));
     assert!(
-        ((((T::size(LvalueRef::bind(&raw const t),)) == (0))
-            && ((T::size(LvalueRef::bind(&raw const u),)) == (0)))
-            && ((T::size(LvalueRef::bind(&raw const w),)) == (1)))
+        (((((&raw const t).bind_lvalue_const().size()) == (0))
+            && (((&raw const u).bind_lvalue_const().size()) == (0)))
+            && (((&raw const w).bind_lvalue_const().size()) == (1)))
     );
     return sum_0(LvalueRef::bind(&c));
 }

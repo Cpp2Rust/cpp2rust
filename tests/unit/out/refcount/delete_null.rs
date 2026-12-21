@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -26,8 +27,8 @@ pub struct Counter {
     pub x: i32,
 }
 impl Destructible for Counter {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    fn destroy(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
         dtors_0.with(|rc| *rc.borrow_mut() += 1);
     }
 }
@@ -42,8 +43,8 @@ pub struct Reader {
     pub x: i32,
 }
 impl Destructible for Reader {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    fn destroy(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
         sum_1.with(|rc| *rc.borrow_mut() += this.with(|__s| __s.x));
     }
 }

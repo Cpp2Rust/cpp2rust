@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -16,8 +17,8 @@ pub struct Degrees {
     pub value: i32,
 }
 impl Degrees {
-    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, value).write(v);
+    pub fn constructor_1(self: Ptr<Self>, mut v: i32) {
+        field!(self, value).write(v);
     }
 }
 #[derive(TypeTraits)]
@@ -30,8 +31,8 @@ pub struct Reading {
     pub raw_: i32,
 }
 impl Reading {
-    pub fn to_i64(this: LvalueRef<Const<Self>>) -> i64 {
-        let this = this.as_pointer();
+    pub fn to_i64(self: LvalueRef<Const<Self>>) -> i64 {
+        let this = self.as_pointer();
         return ((this.with(|__s| __s.raw_) as i64) * 10_i64);
     }
 }
@@ -56,15 +57,15 @@ pub struct Observer {
     pub mutated: bool,
 }
 impl Observer {
-    pub fn constructor_1(this: Ptr<Self>, c: LvalueRef<Counter>) {
+    pub fn constructor_1(self: Ptr<Self>, c: LvalueRef<Counter>) {
         let c = c.as_pointer();
-        field!(this, seen).write(field!(c, hits).with_mut(|__v| __v.postfix_inc()));
-        field!(this, mutated).write(true);
+        field!(self, seen).write(field!(c, hits).with_mut(|__v| __v.postfix_inc()));
+        field!(self, mutated).write(true);
     }
-    pub fn constructor_2(this: Ptr<Self>, c: LvalueRef<Const<Counter>>) {
+    pub fn constructor_2(self: Ptr<Self>, c: LvalueRef<Const<Counter>>) {
         let c = c.as_pointer();
-        field!(this, seen).write(c.with(|__s| __s.hits));
-        field!(this, mutated).write(false);
+        field!(self, seen).write(c.with(|__s| __s.hits));
+        field!(self, mutated).write(false);
     }
 }
 #[derive(TypeTraits)]
@@ -79,16 +80,16 @@ pub struct Entry {
     pub mutated: bool,
 }
 impl Entry {
-    pub fn constructor_1(this: Ptr<Self>, e: LvalueRef<(Value<i32>, Value<i32>)>) {
+    pub fn constructor_1(self: Ptr<Self>, e: LvalueRef<(Value<i32>, Value<i32>)>) {
         let e = e.as_pointer();
-        field!(this, key).write((*(*e.upgrade().deref()).0.borrow()));
-        field!(this, mutated).write(true);
+        field!(self, key).write((*(*e.upgrade().deref()).0.borrow()));
+        field!(self, mutated).write(true);
         (*(*e.upgrade().deref()).1.borrow_mut()).postfix_inc();
     }
-    pub fn constructor_2(this: Ptr<Self>, e: LvalueRef<Const<(Value<i32>, Value<i32>)>>) {
+    pub fn constructor_2(self: Ptr<Self>, e: LvalueRef<Const<(Value<i32>, Value<i32>)>>) {
         let e = e.as_pointer();
-        field!(this, key).write((*(*e.upgrade().deref()).0.borrow()));
-        field!(this, mutated).write(false);
+        field!(self, key).write((*(*e.upgrade().deref()).0.borrow()));
+        field!(self, mutated).write(false);
     }
 }
 pub fn main() {
@@ -594,65 +595,65 @@ fn main_0() -> i32 {
     return 0;
 }
 impl Constructor<(LvalueRef<i32>,)> for Degrees {
-    fn construct(__return: Ptr<Self>, __args: (LvalueRef<i32>,)) {
+    fn construct(self: Ptr<Self>, __args: (LvalueRef<i32>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        Degrees::constructor_1(__return.clone(), (args.read()));
+        Degrees::constructor_1(self.clone(), (args.read()));
     }
 }
 impl Constructor<(LvalueRef<Counter>,)> for Observer {
-    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Counter>,)) {
+    fn construct(self: Ptr<Self>, __args: (LvalueRef<Counter>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        Observer::constructor_1(__return.clone(), LvalueRef::bind((args).clone()));
+        Observer::constructor_1(self.clone(), LvalueRef::bind((args).clone()));
     }
 }
 impl Constructor<(LvalueRef<Const<Counter>>,)> for Observer {
-    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Counter>>,)) {
+    fn construct(self: Ptr<Self>, __args: (LvalueRef<Const<Counter>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        Observer::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
+        Observer::constructor_2(self.clone(), LvalueRef::bind((args).clone()));
     }
 }
 impl Constructor<(LvalueRef<(Value<i32>, Value<i32>)>,)> for Entry {
-    fn construct(__return: Ptr<Self>, __args: (LvalueRef<(Value<i32>, Value<i32>)>,)) {
+    fn construct(self: Ptr<Self>, __args: (LvalueRef<(Value<i32>, Value<i32>)>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        Entry::constructor_1(__return.clone(), LvalueRef::bind((args).clone()));
+        Entry::constructor_1(self.clone(), LvalueRef::bind((args).clone()));
     }
 }
 impl Constructor<(LvalueRef<Const<(Value<i32>, Value<i32>)>>,)> for Entry {
-    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<(Value<i32>, Value<i32>)>>,)) {
+    fn construct(self: Ptr<Self>, __args: (LvalueRef<Const<(Value<i32>, Value<i32>)>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        Entry::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
+        Entry::constructor_2(self.clone(), LvalueRef::bind((args).clone()));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Degrees {
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+    fn construct(self: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write(args.read());
+        self.write(args.read());
     }
 }
 impl ConversionFunction<i64> for Reading {
     fn convert(__return: Ptr<i64>, from: RvalueRef<Self>) {
         let from = from.as_pointer();
-        __return.write(({ Self::to_i64(LvalueRef::bind((from).clone())) }));
+        __return.write(({ (from).clone().bind_lvalue_const().to_i64() }));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Observer {
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+    fn construct(self: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write(args.read());
+        self.write(args.read());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Entry {
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+    fn construct(self: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write(args.read());
+        self.write(args.read());
     }
 }
 pub fn __cpp2rust_init_globals() {}

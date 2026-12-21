@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -18,8 +19,8 @@ pub struct Element {
     pub value: i64,
 }
 impl Destructible for Element {
-    unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Element);
+    unsafe fn destroy(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut Element);
         libc::printf(
             c"%ld:%ld ".as_ptr() as *const libc::c_char,
             ((*this).id),

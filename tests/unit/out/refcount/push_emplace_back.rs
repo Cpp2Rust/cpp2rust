@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -43,20 +44,20 @@ pub struct JPEGData {
     pub app_data: CxxVector<CxxVector<u8>>,
 }
 impl JPEGData {
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<JPEGData>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<JPEGData>) {
         let _a0 = _a0.as_pointer();
         Constructor::construct(
-            (field_ptr!(this, com_data)),
+            (field_ptr!(self, com_data)),
             ((field_ptr!(_a0, com_data)).bind_rvalue(),),
         );
         Constructor::construct(
-            (field_ptr!(this, app_data)),
+            (field_ptr!(self, app_data)),
             ((field_ptr!(_a0, app_data)).bind_rvalue(),),
         );
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        Constructor::construct((field_ptr!(this, com_data)), ());
-        Constructor::construct((field_ptr!(this, app_data)), ());
+    pub fn constructor_1(self: Ptr<Self>) {
+        Constructor::construct((field_ptr!(self, com_data)), ());
+        Constructor::construct((field_ptr!(self, app_data)), ());
     }
 }
 pub fn push_param_0(mut dest: Ptr<CxxVector<CxxVector<u8>>>) {
@@ -180,16 +181,16 @@ pub struct Pair {
     pub second: i32,
 }
 impl Pair {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_1(self: Ptr<Self>) {
+        self.write(<Self as Default>::default());
     }
-    pub fn constructor_2(this: Ptr<Self>, mut a: i32) {
-        field!(this, first).write(a);
-        field!(this, second).write(0);
+    pub fn constructor_2(self: Ptr<Self>, mut a: i32) {
+        field!(self, first).write(a);
+        field!(self, second).write(0);
     }
-    pub fn constructor_3(this: Ptr<Self>, mut a: i32, mut b: i32) {
-        field!(this, first).write(a);
-        field!(this, second).write((b * 2));
+    pub fn constructor_3(self: Ptr<Self>, mut a: i32, mut b: i32) {
+        field!(self, first).write(a);
+        field!(self, second).write((b * 2));
     }
 }
 impl Default for Pair {
@@ -387,16 +388,16 @@ pub struct Bytes {
     pub b: Box<[u8]>,
 }
 impl Bytes {
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Bytes>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<Bytes>) {
         let _a0 = _a0.as_pointer();
-        Constructor::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
-        field!(this, b).write(Box::<[_]>::from(std::array::from_fn::<_, 3, _>(
+        Constructor::construct((field_ptr!(self, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
+        field!(self, b).write(Box::<[_]>::from(std::array::from_fn::<_, 3, _>(
             |__i: usize| (*_a0.upgrade().deref()).b[(__i) as usize],
         )));
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        Constructor::construct((field_ptr!(this, v)), ());
-        field!(this, b).write((0..3).map(|_| 0_u8).collect::<Box<[u8]>>());
+    pub fn constructor_1(self: Ptr<Self>) {
+        Constructor::construct((field_ptr!(self, v)), ());
+        field!(self, b).write((0..3).map(|_| 0_u8).collect::<Box<[u8]>>());
     }
 }
 pub fn emplace_from_element_14(mut v: Ptr<CxxVector<CxxVector<u8>>>) {
@@ -479,8 +480,8 @@ pub struct Counted {
     pub seen: usize,
 }
 impl Counted {
-    pub fn constructor_1(this: Ptr<Self>, mut _a0: i32) {
-        field!(this, seen).write(CxxVector::size(
+    pub fn constructor_1(self: Ptr<Self>, mut _a0: i32) {
+        field!(self, seen).write(CxxVector::size(
             ({ (*all_counted_16.with(Value::clone).borrow()).clone() }).bind_lvalue_const(),
         ));
     }
@@ -990,38 +991,38 @@ fn main_0() -> i32 {
     return 0;
 }
 impl Constructor<(RvalueRef<Self>,)> for Chunk {
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+    fn construct(self: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write(args.read());
+        self.write(args.read());
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Chunk {
-    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+    fn construct(self: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write(args.read());
+        self.write(args.read());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Pair {
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+    fn construct(self: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write(args.read());
+        self.write(args.read());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Plain {
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+    fn construct(self: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write(args.read());
+        self.write(args.read());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Counted {
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+    fn construct(self: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write(args.read());
+        self.write(args.read());
     }
 }
 pub fn __cpp2rust_init_globals() {

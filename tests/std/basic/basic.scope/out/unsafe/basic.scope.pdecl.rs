@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -84,9 +85,9 @@ pub struct p9_func_declared_before_function_body_RecordsConstructorName {
     pub name: *const libc::c_char,
 }
 impl p9_func_declared_before_function_body_RecordsConstructorName {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).name).write(c"RecordsConstructorName".as_ptr());
-        assert!((((*this).name) == (c"RecordsConstructorName".as_ptr())));
+    pub unsafe fn constructor_1(self: *mut Self) {
+        (&raw mut (*self).name).write(c"RecordsConstructorName".as_ptr());
+        assert!((((*self).name) == (c"RecordsConstructorName".as_ptr())));
     }
 }
 pub unsafe fn plain_function_5() -> *const libc::c_char {

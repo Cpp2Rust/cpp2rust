@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -24,11 +25,11 @@ pub struct p5_cv_semantics_not_applied_under_destruction_Recorder {
     pub value: i32,
 }
 impl p5_cv_semantics_not_applied_under_destruction_Recorder {
-    pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
-        field!(this, value).write(value);
+    pub fn constructor_1(self: Ptr<Self>, mut value: i32) {
+        field!(self, value).write(value);
     }
-    pub fn record(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    pub fn record(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
         {
             field!(this, value).with_mut(|__v| *__v = *__v + 10)
         };
@@ -38,13 +39,9 @@ impl p5_cv_semantics_not_applied_under_destruction_Recorder {
     }
 }
 impl Destructible for p5_cv_semantics_not_applied_under_destruction_Recorder {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
-        ({
-            p5_cv_semantics_not_applied_under_destruction_Recorder::record(LvalueRef::bind(
-                this.clone(),
-            ))
-        });
+    fn destroy(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
+        ({ this.clone().bind_lvalue().record() });
     }
 }
 pub fn test_2() {
@@ -105,13 +102,13 @@ pub struct p13_array_elements_in_reverse_order_Tracked {
     pub id: i32,
 }
 impl p13_array_elements_in_reverse_order_Tracked {
-    pub fn constructor_1(this: Ptr<Self>, mut id: i32) {
-        field!(this, id).write(id);
+    pub fn constructor_1(self: Ptr<Self>, mut id: i32) {
+        field!(self, id).write(id);
     }
 }
 impl Destructible for p13_array_elements_in_reverse_order_Tracked {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    fn destroy(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
         (*order_3.with(Value::clone).borrow_mut())
             [((*next_4.with(Value::clone).borrow_mut()).postfix_inc()) as usize] =
             this.with(|__s| __s.id);
@@ -133,14 +130,14 @@ pub struct p13_array_elements_in_reverse_order_Holder {
     pub elems: Box<[p13_array_elements_in_reverse_order_Tracked]>,
 }
 impl p13_array_elements_in_reverse_order_Holder {
-    pub fn constructor_1(this: Ptr<Self>) {
+    pub fn constructor_1(self: Ptr<Self>) {
         {
             p13_array_elements_in_reverse_order_Tracked::constructor_1(
-                field_ptr!(this, elems).decay().offset(0),
+                field_ptr!(self, elems).decay().offset(0),
                 1,
             );
             p13_array_elements_in_reverse_order_Tracked::constructor_1(
-                field_ptr!(this, elems).decay().offset(1),
+                field_ptr!(self, elems).decay().offset(1),
                 2,
             );
         };
@@ -321,8 +318,8 @@ thread_local!(
 #[byte_size(1)]
 pub struct p14_1_static_array_Checker {}
 impl Destructible for p14_1_static_array_Checker {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    fn destroy(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
         assert!((next_13.with(|rc| *rc.borrow()) == 3));
         assert!(
             (((({
@@ -351,13 +348,13 @@ pub struct p14_1_static_array_Tracked {
     pub id: i32,
 }
 impl p14_1_static_array_Tracked {
-    pub fn constructor_1(this: Ptr<Self>, mut id: i32) {
-        field!(this, id).write(id);
+    pub fn constructor_1(self: Ptr<Self>, mut id: i32) {
+        field!(self, id).write(id);
     }
 }
 impl Destructible for p14_1_static_array_Tracked {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    fn destroy(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
         (*order_12.with(Value::clone).borrow_mut())
             [((*next_13.with(Value::clone).borrow_mut()).postfix_inc()) as usize] =
             this.with(|__s| __s.id);

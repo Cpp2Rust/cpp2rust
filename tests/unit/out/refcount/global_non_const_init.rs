@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -42,11 +43,11 @@ pub struct Ctor {
     pub v: i32,
 }
 impl Ctor {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_1(self: Ptr<Self>) {
+        self.write(<Self as Default>::default());
     }
-    pub fn constructor_2(this: Ptr<Self>, mut x: i32) {
-        field!(this, v).write(x);
+    pub fn constructor_2(self: Ptr<Self>, mut x: i32) {
+        field!(self, v).write(x);
     }
 }
 impl Default for Ctor {
@@ -118,8 +119,8 @@ pub struct Singleton {
     pub hits: i32,
 }
 impl Singleton {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_1(self: Ptr<Self>) {
+        self.write(<Self as Default>::default());
     }
     pub fn instance() -> LvalueRef<Singleton> {
         return LvalueRef::bind(s_15.with(|v| v.as_pointer()));

@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -17,8 +18,8 @@ pub struct Guard__lambda_at_lambda_as_field_cpp_34_13__ {
     pub f: FnPtr<fn()>,
 }
 impl Destructible for Guard__lambda_at_lambda_as_field_cpp_34_13__ {
-    unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Guard__lambda_at_lambda_as_field_cpp_34_13__);
+    unsafe fn destroy(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut Guard__lambda_at_lambda_as_field_cpp_34_13__);
         (*this).f.call();
     }
 }
@@ -31,8 +32,8 @@ pub struct Guard__lambda_at_lambda_as_field_cpp_45_13__ {
     pub f: FnPtr<fn()>,
 }
 impl Destructible for Guard__lambda_at_lambda_as_field_cpp_45_13__ {
-    unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Guard__lambda_at_lambda_as_field_cpp_45_13__);
+    unsafe fn destroy(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut Guard__lambda_at_lambda_as_field_cpp_45_13__);
         (*this).f.call();
     }
 }
@@ -46,8 +47,8 @@ pub struct Holder__lambda_at_lambda_as_field_cpp_39_12__ {
     pub calls: i32,
 }
 impl Holder__lambda_at_lambda_as_field_cpp_39_12__ {
-    pub unsafe fn call(this: LvalueRef<Self>, mut x: i32) -> i32 {
-        let this = (this.as_ptr() as *mut Holder__lambda_at_lambda_as_field_cpp_39_12__);
+    pub unsafe fn call(self: LvalueRef<Self>, mut x: i32) -> i32 {
+        let this = (self.as_ptr() as *mut Holder__lambda_at_lambda_as_field_cpp_39_12__);
         (*this).calls.postfix_inc();
         return (*this).f.call(x);
     }
@@ -62,8 +63,8 @@ pub struct Holder__lambda_at_lambda_as_field_cpp_51_12__ {
     pub calls: i32,
 }
 impl Holder__lambda_at_lambda_as_field_cpp_51_12__ {
-    pub unsafe fn call(this: LvalueRef<Self>, mut x: i32) -> i32 {
-        let this = (this.as_ptr() as *mut Holder__lambda_at_lambda_as_field_cpp_51_12__);
+    pub unsafe fn call(self: LvalueRef<Self>, mut x: i32) -> i32 {
+        let this = (self.as_ptr() as *mut Holder__lambda_at_lambda_as_field_cpp_51_12__);
         (*this).calls.postfix_inc();
         return (*this).f.call(x);
     }
@@ -75,17 +76,17 @@ pub struct Moving__lambda_at_lambda_as_field_cpp_64_12__ {
     pub moves: i32,
 }
 impl Moving__lambda_at_lambda_as_field_cpp_64_12__ {
-    pub unsafe fn constructor_1(this: *mut Self, mut f: FnPtr<fn(i32) -> i32>) {
-        (&raw mut (*this).f).write(f.copy_from());
-        (&raw mut (*this).moves).write(0);
+    pub unsafe fn constructor_1(self: *mut Self, mut f: FnPtr<fn(i32) -> i32>) {
+        (&raw mut (*self).f).write(f.copy_from());
+        (&raw mut (*self).moves).write(0);
     }
     pub unsafe fn constructor_2(
-        this: *mut Self,
+        self: *mut Self,
         o: RvalueRef<Moving__lambda_at_lambda_as_field_cpp_64_12__>,
     ) {
         let o = (o.as_ptr() as *mut Moving__lambda_at_lambda_as_field_cpp_64_12__);
-        (&raw mut (*this).f).write((*o).f.move_from());
-        (&raw mut (*this).moves).write((((*o).moves) + (1)));
+        (&raw mut (*self).f).write((*o).f.move_from());
+        (&raw mut (*self).moves).write((((*o).moves) + (1)));
     }
 }
 pub unsafe fn wrap_0(mut fn_: FnPtr<fn(i32) -> i32>) -> FnPtr<fn(i32) -> i32> {
@@ -138,10 +139,7 @@ unsafe fn main_0() -> i32 {
             }),
             calls: 0,
         };
-    assert!(
-        ((Holder__lambda_at_lambda_as_field_cpp_39_12__::call(LvalueRef::bind(&raw mut n), 2,))
-            == (3))
-    );
+    assert!((((&raw mut n).bind_lvalue().call(2,)) == (3)));
     assert!(((n.calls) == (1)));
     let mut cleaned: i32 = 0;
     {
@@ -176,14 +174,8 @@ unsafe fn main_0() -> i32 {
             calls: 0,
         };
     factor = 100;
-    assert!(
-        ((Holder__lambda_at_lambda_as_field_cpp_51_12__::call(LvalueRef::bind(&raw mut h), 2,))
-            == (6))
-    );
-    assert!(
-        ((Holder__lambda_at_lambda_as_field_cpp_51_12__::call(LvalueRef::bind(&raw mut h), 5,))
-            == (15))
-    );
+    assert!((((&raw mut h).bind_lvalue().call(2,)) == (6)));
+    assert!((((&raw mut h).bind_lvalue().call(5,)) == (15)));
     assert!(((h.calls) == (2)));
     let mut w: FnPtr<fn(i32) -> i32> = wrap_0(lambda!(
         {

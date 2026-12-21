@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -17,13 +18,13 @@ pub struct Holder {
     pub val: Option<Value<i32>>,
 }
 impl Holder {
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Holder>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<Holder>) {
         let _a0 = _a0.as_pointer();
-        field!(this, val)
+        field!(self, val)
             .write(field!(_a0, val).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, val).write(None);
+    pub fn constructor_1(self: Ptr<Self>) {
+        field!(self, val).write(None);
     }
 }
 pub fn read_val_0(mut h: Ptr<Holder>) -> i32 {

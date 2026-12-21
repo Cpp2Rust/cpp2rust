@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -29,14 +30,14 @@ pub struct Foo {
     pub b: CxxVector<i32>,
 }
 impl Foo {
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Foo>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<Foo>) {
         let _a0 = (_a0.as_ptr() as *mut Foo);
-        Constructor::construct((&raw mut (*this).a), ((&mut (*_a0).a).bind_rvalue(),));
-        Constructor::construct((&raw mut (*this).b), ((&mut (*_a0).b).bind_rvalue(),));
+        Constructor::construct((&raw mut (*self).a), ((&mut (*_a0).a).bind_rvalue(),));
+        Constructor::construct((&raw mut (*self).b), ((&mut (*_a0).b).bind_rvalue(),));
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        Constructor::construct((&raw mut (*this).a), ());
-        Constructor::construct((&raw mut (*this).b), ());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        Constructor::construct((&raw mut (*self).a), ());
+        Constructor::construct((&raw mut (*self).b), ());
     }
 }
 #[repr(C)]
@@ -48,8 +49,8 @@ pub struct Wrapped {
     pub v: i32,
 }
 impl Wrapped {
-    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).v).write(v);
+    pub unsafe fn constructor_1(self: *mut Self, mut v: i32) {
+        (&raw mut (*self).v).write(v);
     }
 }
 pub unsafe fn exchange_1(x: LvalueRef<CxxVector<i32>>, y: LvalueRef<CxxVector<i32>>) {
@@ -916,17 +917,17 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl Constructor<(LvalueRef<i32>,)> for Wrapped {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<i32>,)) {
+    unsafe fn construct(self: *mut Self, __args: (LvalueRef<i32>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut i32);
-        Wrapped::constructor_1(__return, (*args));
+        Wrapped::constructor_1(self, (*args));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Wrapped {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+    unsafe fn construct(self: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        self.write((*args));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -28,19 +29,19 @@ pub struct Holder {
     pub n: i32,
 }
 impl Holder {
-    pub fn set(this: LvalueRef<Self>, mut p: Ptr<Data>) {
-        let this = this.as_pointer();
+    pub fn set(self: LvalueRef<Self>, mut p: Ptr<Data>) {
+        let this = self.as_pointer();
         (field_ptr!(this, data)).write((p).to_owned_opt());
     }
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Holder>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<Holder>) {
         let _a0 = _a0.as_pointer();
-        field!(this, data)
+        field!(self, data)
             .write(field!(_a0, data).with_mut(|__v: &mut Option<Value<Data>>| __v.take()));
-        field!(this, n).write({ (*_a0.upgrade().deref()).n });
+        field!(self, n).write({ (*_a0.upgrade().deref()).n });
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, data).write(None);
-        field!(this, n).write(0_i32);
+    pub fn constructor_1(self: Ptr<Self>) {
+        field!(self, data).write(None);
+        field!(self, n).write(0_i32);
     }
 }
 thread_local!(
@@ -69,7 +70,7 @@ fn main_0() -> i32 {
             .with(|__s| __s.v)
             == 3)
     );
-    ({ Holder::set(LvalueRef::bind(h.as_pointer()), Ptr::alloc(Data { v: 4 })) });
+    ({ h.as_pointer().bind_lvalue().set(Ptr::alloc(Data { v: 4 })) });
     assert!(
         ((hp.with(|__s| __s.data.clone()))
             .as_pointer()

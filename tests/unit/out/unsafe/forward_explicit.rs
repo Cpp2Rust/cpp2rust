@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -22,22 +23,22 @@ pub struct Tracked {
     pub moves: i32,
 }
 impl Tracked {
-    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).v).write(v);
-        (&raw mut (*this).copies).write(0);
-        (&raw mut (*this).moves).write(0);
+    pub unsafe fn constructor_1(self: *mut Self, mut v: i32) {
+        (&raw mut (*self).v).write(v);
+        (&raw mut (*self).copies).write(0);
+        (&raw mut (*self).moves).write(0);
     }
-    pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Tracked>>) {
+    pub unsafe fn constructor_2(self: *mut Self, o: LvalueRef<Const<Tracked>>) {
         let o = (o.as_ptr() as *const Tracked);
-        (&raw mut (*this).v).write((*o).v);
-        (&raw mut (*this).copies).write((((*o).copies) + (1)));
-        (&raw mut (*this).moves).write((*o).moves);
+        (&raw mut (*self).v).write((*o).v);
+        (&raw mut (*self).copies).write((((*o).copies) + (1)));
+        (&raw mut (*self).moves).write((*o).moves);
     }
-    pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Tracked>) {
+    pub unsafe fn constructor_3(self: *mut Self, o: RvalueRef<Tracked>) {
         let o = (o.as_ptr() as *mut Tracked);
-        (&raw mut (*this).v).write((*o).v);
-        (&raw mut (*this).copies).write((*o).copies);
-        (&raw mut (*this).moves).write((((*o).moves) + (1)));
+        (&raw mut (*self).v).write((*o).v);
+        (&raw mut (*self).copies).write((*o).copies);
+        (&raw mut (*self).moves).write((((*o).moves) + (1)));
         (*o).v = 0;
     }
 }

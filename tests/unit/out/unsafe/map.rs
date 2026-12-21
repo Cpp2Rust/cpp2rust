@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -28,12 +29,12 @@ pub struct Point {
     pub y: i32,
 }
 impl Point {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        self.write(<Self as Default>::default());
     }
-    pub unsafe fn constructor_2(this: *mut Self, mut x: i32, mut y: i32) {
-        (&raw mut (*this).x).write(x);
-        (&raw mut (*this).y).write(y);
+    pub unsafe fn constructor_2(self: *mut Self, mut x: i32, mut y: i32) {
+        (&raw mut (*self).x).write(x);
+        (&raw mut (*self).y).write(y);
     }
 }
 impl Default for Point {
@@ -590,9 +591,9 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl Constructor<()> for Point {
-    unsafe fn construct(__return: *mut Self, __args: ()) {
+    unsafe fn construct(self: *mut Self, __args: ()) {
         let () = __args;
-        __return.write(<Self>::default());
+        self.write(<Self>::default());
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

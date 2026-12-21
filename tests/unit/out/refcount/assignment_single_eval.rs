@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -1405,8 +1406,8 @@ thread_local!(
 #[byte_size(1)]
 pub struct IndexedBinding {}
 impl IndexedBinding {
-    pub fn get_1_0(this: LvalueRef<Self>) -> LvalueRef<u32> {
-        let this = this.as_pointer();
+    pub fn get_1_0(self: LvalueRef<Self>) -> LvalueRef<u32> {
+        let this = self.as_pointer();
         return LvalueRef::bind(selected_values_34.with(|v| v.decay()).offset(
             ({
                 let __idx0 = (0) as usize;
@@ -1418,11 +1419,10 @@ impl IndexedBinding {
 pub fn test_binding_35() {
     let owner: Value<IndexedBinding> = Rc::new(RefCell::new(<IndexedBinding>::default()));
     let __decomp_36: Ptr<IndexedBinding> = owner.as_pointer();
-    let value: Ptr<u32> =
-        ({ IndexedBinding::get_1_0(LvalueRef::bind((__decomp_36).clone())) }).as_pointer();
+    let value: Ptr<u32> = ({ (__decomp_36).clone().bind_lvalue().get_1_0() }).as_pointer();
     let mut result: u32 = ({
         match ({ 1_u32 }, {
-            ({ IndexedBinding::get_1_0(LvalueRef::bind((__decomp_36).clone())) }).as_pointer()
+            ({ (__decomp_36).clone().bind_lvalue().get_1_0() }).as_pointer()
         }) {
             (__tmp_101, __tmp_102) => __tmp_102.with_mut(|__tmp_102| {
                 (*__tmp_102) = (*__tmp_102).wrapping_add(__tmp_101);
@@ -2380,15 +2380,15 @@ pub struct Counts_59 {
     pub counts: CxxVector<u32>,
 }
 impl Counts_59 {
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Counts_59>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<Counts_59>) {
         let _a0 = _a0.as_pointer();
         Constructor::construct(
-            (field_ptr!(this, counts)),
+            (field_ptr!(self, counts)),
             ((field_ptr!(_a0, counts)).bind_rvalue(),),
         );
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        Constructor::construct((field_ptr!(this, counts)), ());
+    pub fn constructor_1(self: Ptr<Self>) {
+        Constructor::construct((field_ptr!(self, counts)), ());
     }
 }
 #[derive(TypeTraits)]
@@ -2730,17 +2730,17 @@ pub struct Owner_63 {
     pub index: i32,
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Pair_60 {
-    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+    fn construct(self: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write(args.read());
+        self.write(args.read());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Pair_60 {
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+    fn construct(self: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write(args.read());
+        self.write(args.read());
     }
 }
 pub fn __cpp2rust_init_globals() {

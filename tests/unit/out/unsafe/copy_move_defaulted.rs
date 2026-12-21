@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -27,15 +28,15 @@ pub struct Explicit {
     pub arr: [i32; 2],
 }
 impl Explicit {
-    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).v).write(v);
-        (&raw mut (*this).inner).write(Inner { x: ((v) * (10)) });
-        (&raw mut (*this).arr).write([v, ((v) + (1))]);
+    pub unsafe fn constructor_1(self: *mut Self, mut v: i32) {
+        (&raw mut (*self).v).write(v);
+        (&raw mut (*self).inner).write(Inner { x: ((v) * (10)) });
+        (&raw mut (*self).arr).write([v, ((v) + (1))]);
     }
 }
 impl Destructible for Explicit {
-    unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Explicit);
+    unsafe fn destroy(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut Explicit);
     }
 }
 #[repr(C)]
@@ -57,21 +58,21 @@ pub struct DefaultCopyUserMove {
     pub v: i32,
 }
 impl DefaultCopyUserMove {
-    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).v).write(v);
+    pub unsafe fn constructor_1(self: *mut Self, mut v: i32) {
+        (&raw mut (*self).v).write(v);
     }
-    pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<DefaultCopyUserMove>) {
+    pub unsafe fn constructor_3(self: *mut Self, o: RvalueRef<DefaultCopyUserMove>) {
         let o = (o.as_ptr() as *mut DefaultCopyUserMove);
-        (&raw mut (*this).v).write((*o).v);
+        (&raw mut (*self).v).write((*o).v);
         (*o).v = 0;
     }
 }
 impl MoveAssignable for DefaultCopyUserMove {
     unsafe fn move_assign(
-        this: LvalueRef<Self>,
+        self: LvalueRef<Self>,
         o: RvalueRef<DefaultCopyUserMove>,
     ) -> LvalueRef<DefaultCopyUserMove> {
-        let this = (this.as_ptr() as *mut DefaultCopyUserMove);
+        let this = (self.as_ptr() as *mut DefaultCopyUserMove);
         let o = (o.as_ptr() as *mut DefaultCopyUserMove);
         (*this).v = (*o).v;
         (*o).v = 0;
@@ -88,24 +89,24 @@ pub struct UserCopyDefaultMove {
     pub v: i32,
 }
 impl UserCopyDefaultMove {
-    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).v).write(v);
+    pub unsafe fn constructor_1(self: *mut Self, mut v: i32) {
+        (&raw mut (*self).v).write(v);
     }
-    pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<UserCopyDefaultMove>>) {
+    pub unsafe fn constructor_2(self: *mut Self, o: LvalueRef<Const<UserCopyDefaultMove>>) {
         let o = (o.as_ptr() as *const UserCopyDefaultMove);
-        (&raw mut (*this).v).write((((*o).v) + (100)));
+        (&raw mut (*self).v).write((((*o).v) + (100)));
     }
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<UserCopyDefaultMove>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<UserCopyDefaultMove>) {
         let _a0 = (_a0.as_ptr() as *mut UserCopyDefaultMove);
-        (&raw mut (*this).v).write((*_a0).v);
+        (&raw mut (*self).v).write((*_a0).v);
     }
 }
 impl CopyAssignable for UserCopyDefaultMove {
     unsafe fn copy_assign(
-        this: LvalueRef<Self>,
+        self: LvalueRef<Self>,
         o: LvalueRef<Const<UserCopyDefaultMove>>,
     ) -> LvalueRef<UserCopyDefaultMove> {
-        let this = (this.as_ptr() as *mut UserCopyDefaultMove);
+        let this = (self.as_ptr() as *mut UserCopyDefaultMove);
         let o = (o.as_ptr() as *const UserCopyDefaultMove);
         (*this).v = (((*o).v) + (100));
         return LvalueRef::bind(&mut (*this));
@@ -123,25 +124,25 @@ pub struct Buffer {
     pub arr: [i32; 2],
 }
 impl Buffer {
-    pub unsafe fn constructor_1(this: *mut Self, mut n: i32) {
+    pub unsafe fn constructor_1(self: *mut Self, mut n: i32) {
         Constructor::construct(
-            (&raw mut (*this).data),
+            (&raw mut (*self).data),
             ((n as usize), (&mut n).bind_lvalue_const()),
         );
-        Constructor::construct((&raw mut (*this).rows), ());
-        (&raw mut (*this).n).write(n);
-        (&raw mut (*this).arr).write([n, ((n) + (1))]);
+        Constructor::construct((&raw mut (*self).rows), ());
+        (&raw mut (*self).n).write(n);
+        (&raw mut (*self).arr).write([n, ((n) + (1))]);
         CxxVector::push_back(
-            (&mut (*this).rows).bind_lvalue(),
-            (&mut (*this).data).bind_lvalue_const(),
+            (&mut (*self).rows).bind_lvalue(),
+            (&mut (*self).data).bind_lvalue_const(),
         );
     }
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Buffer>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<Buffer>) {
         let _a0 = (_a0.as_ptr() as *mut Buffer);
-        Constructor::construct((&raw mut (*this).data), ((&mut (*_a0).data).bind_rvalue(),));
-        Constructor::construct((&raw mut (*this).rows), ((&mut (*_a0).rows).bind_rvalue(),));
-        (&raw mut (*this).n).write((*_a0).n);
-        (&raw mut (*this).arr).write(std::array::from_fn::<_, 2, _>(|__i: usize| {
+        Constructor::construct((&raw mut (*self).data), ((&mut (*_a0).data).bind_rvalue(),));
+        Constructor::construct((&raw mut (*self).rows), ((&mut (*_a0).rows).bind_rvalue(),));
+        (&raw mut (*self).n).write((*_a0).n);
+        (&raw mut (*self).arr).write(std::array::from_fn::<_, 2, _>(|__i: usize| {
             (*_a0).arr[(__i)]
         }));
     }
@@ -158,20 +159,20 @@ pub struct Owner {
     pub p: Option<Box<i32>>,
 }
 impl Owner {
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Owner>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<Owner>) {
         let _a0 = (_a0.as_ptr() as *mut Owner);
-        Constructor::construct((&raw mut (*this).data), ((&mut (*_a0).data).bind_rvalue(),));
-        (&raw mut (*this).n).write((*_a0).n);
-        (&raw mut (*this).arr).write(std::array::from_fn::<_, 2, _>(|__i: usize| {
+        Constructor::construct((&raw mut (*self).data), ((&mut (*_a0).data).bind_rvalue(),));
+        (&raw mut (*self).n).write((*_a0).n);
+        (&raw mut (*self).arr).write(std::array::from_fn::<_, 2, _>(|__i: usize| {
             (*_a0).arr[(__i)]
         }));
-        (&raw mut (*this).p).write(((*_a0).p).take());
+        (&raw mut (*self).p).write(((*_a0).p).take());
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        Constructor::construct((&raw mut (*this).data), ());
-        (&raw mut (*this).n).write(0_i32);
-        (&raw mut (*this).arr).write([0_i32; 2]);
-        (&raw mut (*this).p).write(None);
+    pub unsafe fn constructor_1(self: *mut Self) {
+        Constructor::construct((&raw mut (*self).data), ());
+        (&raw mut (*self).n).write(0_i32);
+        (&raw mut (*self).arr).write([0_i32; 2]);
+        (&raw mut (*self).p).write(None);
     }
 }
 #[repr(C)]
@@ -184,12 +185,12 @@ pub struct Copyable {
     pub data: CxxVector<i32>,
 }
 impl Copyable {
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Copyable>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<Copyable>) {
         let _a0 = (_a0.as_ptr() as *mut Copyable);
-        Constructor::construct((&raw mut (*this).data), ((&mut (*_a0).data).bind_rvalue(),));
+        Constructor::construct((&raw mut (*self).data), ((&mut (*_a0).data).bind_rvalue(),));
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        Constructor::construct((&raw mut (*this).data), ());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        Constructor::construct((&raw mut (*self).data), ());
     }
 }
 #[repr(C)]
@@ -203,16 +204,16 @@ pub struct Holder {
     pub p: Option<Box<i32>>,
 }
 impl Holder {
-    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).inner).write(Inner { x: v });
-        Explicit::constructor_1(&raw mut (*this).e, v);
-        (&raw mut (*this).p).write(None);
+    pub unsafe fn constructor_1(self: *mut Self, mut v: i32) {
+        (&raw mut (*self).inner).write(Inner { x: v });
+        Explicit::constructor_1(&raw mut (*self).e, v);
+        (&raw mut (*self).p).write(None);
     }
-    pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<Holder>) {
+    pub unsafe fn constructor_4(self: *mut Self, _a0: RvalueRef<Holder>) {
         let _a0 = (_a0.as_ptr() as *mut Holder);
-        (&raw mut (*this).inner).write((*_a0).inner);
-        (&raw mut (*this).e).write((*_a0).e.clone());
-        (&raw mut (*this).p).write(((*_a0).p).take());
+        (&raw mut (*self).inner).write((*_a0).inner);
+        (&raw mut (*self).e).write((*_a0).e.clone());
+        (&raw mut (*self).p).write(((*_a0).p).take());
     }
 }
 pub unsafe fn same_0(a: LvalueRef<Const<Explicit>>, b: LvalueRef<Const<Explicit>>) -> bool {
@@ -228,24 +229,24 @@ pub struct SeesThis {
     pub self_: *mut SeesThis,
 }
 impl SeesThis {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        self.write(<Self as Default>::default());
     }
 }
 impl CopyAssignable for SeesThis {
     unsafe fn copy_assign(
-        this: LvalueRef<Self>,
+        self: LvalueRef<Self>,
         _a0: LvalueRef<Const<SeesThis>>,
     ) -> LvalueRef<SeesThis> {
-        let this = (this.as_ptr() as *mut SeesThis);
+        let this = (self.as_ptr() as *mut SeesThis);
         let _a0 = (_a0.as_ptr() as *const SeesThis);
         (*this).self_ = this;
         return LvalueRef::bind(&mut (*this));
     }
 }
 impl MoveAssignable for SeesThis {
-    unsafe fn move_assign(this: LvalueRef<Self>, _a0: RvalueRef<SeesThis>) -> LvalueRef<SeesThis> {
-        let this = (this.as_ptr() as *mut SeesThis);
+    unsafe fn move_assign(self: LvalueRef<Self>, _a0: RvalueRef<SeesThis>) -> LvalueRef<SeesThis> {
+        let this = (self.as_ptr() as *mut SeesThis);
         let _a0 = (_a0.as_ptr() as *mut SeesThis);
         (*this).self_ = this;
         return LvalueRef::bind(&mut (*this));
@@ -268,9 +269,9 @@ pub struct HasSeesThis {
     pub v: CxxVector<i32>,
 }
 impl HasSeesThis {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).s).write(<SeesThis>::default());
-        Constructor::construct((&raw mut (*this).v), ());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        (&raw mut (*self).s).write(<SeesThis>::default());
+        Constructor::construct((&raw mut (*self).v), ());
     }
 }
 #[repr(C)]
@@ -280,21 +281,21 @@ pub struct Counted_int_ {
     pub moves: i32,
 }
 impl Counted_int_ {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        self.write(<Self as Default>::default());
     }
-    pub unsafe fn constructor_2(this: *mut Self, o: RvalueRef<Counted_int_>) {
+    pub unsafe fn constructor_2(self: *mut Self, o: RvalueRef<Counted_int_>) {
         let o = (o.as_ptr() as *mut Counted_int_);
-        (&raw mut (*this).v).write((*o).v);
-        (&raw mut (*this).moves).write((((*o).moves) + (1)));
+        (&raw mut (*self).v).write((*o).v);
+        (&raw mut (*self).moves).write((((*o).moves) + (1)));
     }
 }
 impl MoveAssignable for Counted_int_ {
     unsafe fn move_assign(
-        this: LvalueRef<Self>,
+        self: LvalueRef<Self>,
         o: RvalueRef<Counted_int_>,
     ) -> LvalueRef<Counted_int_> {
-        let this = (this.as_ptr() as *mut Counted_int_);
+        let this = (self.as_ptr() as *mut Counted_int_);
         let o = (o.as_ptr() as *mut Counted_int_);
         (*this).v = (*o).v;
         (*this).moves = (((*o).moves) + (1));
@@ -314,14 +315,14 @@ pub struct HasCounted {
     pub w: CxxVector<i32>,
 }
 impl HasCounted {
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<HasCounted>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<HasCounted>) {
         let _a0 = (_a0.as_ptr() as *mut HasCounted);
-        Counted_int_::constructor_2(&raw mut (*this).c, RvalueRef::bind(&mut (*_a0).c));
-        Constructor::construct((&raw mut (*this).w), ((&mut (*_a0).w).bind_rvalue(),));
+        Counted_int_::constructor_2(&raw mut (*self).c, RvalueRef::bind(&mut (*_a0).c));
+        Constructor::construct((&raw mut (*self).w), ((&mut (*_a0).w).bind_rvalue(),));
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).c).write(<Counted_int_>::default());
-        Constructor::construct((&raw mut (*this).w), ());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        (&raw mut (*self).c).write(<Counted_int_>::default());
+        Constructor::construct((&raw mut (*self).w), ());
     }
 }
 #[repr(C)]
@@ -333,41 +334,41 @@ pub struct CtorSeesThis {
     pub id: i32,
 }
 impl CtorSeesThis {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).self_).write(this);
-        (&raw mut (*this).id).write(0);
+    pub unsafe fn constructor_1(self: *mut Self) {
+        (&raw mut (*self).self_).write(self);
+        (&raw mut (*self).id).write(0);
     }
-    pub unsafe fn constructor_2(this: *mut Self, mut id: i32) {
-        CtorSeesThis::constructor_1(this);
-        (*this).id = id;
+    pub unsafe fn constructor_2(self: *mut Self, mut id: i32) {
+        CtorSeesThis::constructor_1(self);
+        (*self).id = id;
     }
-    pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<CtorSeesThis>>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: LvalueRef<Const<CtorSeesThis>>) {
         let _a0 = (_a0.as_ptr() as *const CtorSeesThis);
-        (&raw mut (*this).self_).write(this);
-        (&raw mut (*this).id).write(0);
+        (&raw mut (*self).self_).write(self);
+        (&raw mut (*self).id).write(0);
     }
-    pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<CtorSeesThis>) {
+    pub unsafe fn constructor_4(self: *mut Self, _a0: RvalueRef<CtorSeesThis>) {
         let _a0 = (_a0.as_ptr() as *mut CtorSeesThis);
-        (&raw mut (*this).self_).write(this);
-        (&raw mut (*this).id).write(0);
+        (&raw mut (*self).self_).write(self);
+        (&raw mut (*self).id).write(0);
     }
 }
 impl CopyAssignable for CtorSeesThis {
     unsafe fn copy_assign(
-        this: LvalueRef<Self>,
+        self: LvalueRef<Self>,
         _a0: LvalueRef<Const<CtorSeesThis>>,
     ) -> LvalueRef<CtorSeesThis> {
-        let this = (this.as_ptr() as *mut CtorSeesThis);
+        let this = (self.as_ptr() as *mut CtorSeesThis);
         let _a0 = (_a0.as_ptr() as *const CtorSeesThis);
         return LvalueRef::bind(&mut (*this));
     }
 }
 impl MoveAssignable for CtorSeesThis {
     unsafe fn move_assign(
-        this: LvalueRef<Self>,
+        self: LvalueRef<Self>,
         _a0: RvalueRef<CtorSeesThis>,
     ) -> LvalueRef<CtorSeesThis> {
-        let this = (this.as_ptr() as *mut CtorSeesThis);
+        let this = (self.as_ptr() as *mut CtorSeesThis);
         let _a0 = (_a0.as_ptr() as *mut CtorSeesThis);
         return LvalueRef::bind(&mut (*this));
     }
@@ -382,19 +383,19 @@ pub struct HasCtorSeesThis {
     pub v: CxxVector<i32>,
 }
 impl HasCtorSeesThis {
-    pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<HasCtorSeesThis>>) {
+    pub unsafe fn constructor_2(self: *mut Self, _a0: LvalueRef<Const<HasCtorSeesThis>>) {
         let _a0 = (_a0.as_ptr() as *const HasCtorSeesThis);
-        CtorSeesThis::constructor_3(&raw mut (*this).x, LvalueRef::bind(&(*_a0).x));
-        Constructor::construct((&raw mut (*this).v), ((&(*_a0).v).bind_lvalue_const(),));
+        CtorSeesThis::constructor_3(&raw mut (*self).x, LvalueRef::bind(&(*_a0).x));
+        Constructor::construct((&raw mut (*self).v), ((&(*_a0).v).bind_lvalue_const(),));
     }
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<HasCtorSeesThis>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<HasCtorSeesThis>) {
         let _a0 = (_a0.as_ptr() as *mut HasCtorSeesThis);
-        CtorSeesThis::constructor_4(&raw mut (*this).x, RvalueRef::bind(&mut (*_a0).x));
-        Constructor::construct((&raw mut (*this).v), ((&mut (*_a0).v).bind_rvalue(),));
+        CtorSeesThis::constructor_4(&raw mut (*self).x, RvalueRef::bind(&mut (*_a0).x));
+        Constructor::construct((&raw mut (*self).v), ((&mut (*_a0).v).bind_rvalue(),));
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        CtorSeesThis::constructor_1(&raw mut (*this).x);
-        Constructor::construct((&raw mut (*this).v), ());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        CtorSeesThis::constructor_1(&raw mut (*self).x);
+        Constructor::construct((&raw mut (*self).v), ());
     }
 }
 #[repr(C)]
@@ -407,19 +408,19 @@ pub struct InitsCtorSeesThis {
     pub y: CtorSeesThis,
 }
 impl InitsCtorSeesThis {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        CtorSeesThis::constructor_2(&raw mut (*this).x, 1);
-        CtorSeesThis::constructor_2(&raw mut (*this).y, 2);
+    pub unsafe fn constructor_1(self: *mut Self) {
+        CtorSeesThis::constructor_2(&raw mut (*self).x, 1);
+        CtorSeesThis::constructor_2(&raw mut (*self).y, 2);
     }
-    pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<InitsCtorSeesThis>>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: LvalueRef<Const<InitsCtorSeesThis>>) {
         let _a0 = (_a0.as_ptr() as *const InitsCtorSeesThis);
-        CtorSeesThis::constructor_3(&raw mut (*this).x, LvalueRef::bind(&(*_a0).x));
-        CtorSeesThis::constructor_3(&raw mut (*this).y, LvalueRef::bind(&(*_a0).y));
+        CtorSeesThis::constructor_3(&raw mut (*self).x, LvalueRef::bind(&(*_a0).x));
+        CtorSeesThis::constructor_3(&raw mut (*self).y, LvalueRef::bind(&(*_a0).y));
     }
-    pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<InitsCtorSeesThis>) {
+    pub unsafe fn constructor_4(self: *mut Self, _a0: RvalueRef<InitsCtorSeesThis>) {
         let _a0 = (_a0.as_ptr() as *mut InitsCtorSeesThis);
-        CtorSeesThis::constructor_4(&raw mut (*this).x, RvalueRef::bind(&mut (*_a0).x));
-        CtorSeesThis::constructor_4(&raw mut (*this).y, RvalueRef::bind(&mut (*_a0).y));
+        CtorSeesThis::constructor_4(&raw mut (*self).x, RvalueRef::bind(&mut (*_a0).x));
+        CtorSeesThis::constructor_4(&raw mut (*self).y, RvalueRef::bind(&mut (*_a0).y));
     }
 }
 #[repr(C)]
@@ -432,14 +433,14 @@ pub struct OutOfLineDefaulted {
     pub v: i32,
 }
 impl OutOfLineDefaulted {
-    pub unsafe fn construct(this: *mut Self) {
-        CtorSeesThis::constructor_1(&raw mut (*this).x);
-        (&raw mut (*this).v).write(1);
+    pub unsafe fn construct(self: *mut Self) {
+        CtorSeesThis::constructor_1(&raw mut (*self).x);
+        (&raw mut (*self).v).write(1);
     }
-    pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<OutOfLineDefaulted>>) {
+    pub unsafe fn constructor_2(self: *mut Self, _a0: LvalueRef<Const<OutOfLineDefaulted>>) {
         let _a0 = (_a0.as_ptr() as *const OutOfLineDefaulted);
-        CtorSeesThis::constructor_3(&raw mut (*this).x, LvalueRef::bind(&(*_a0).x));
-        (&raw mut (*this).v).write((*_a0).v);
+        CtorSeesThis::constructor_3(&raw mut (*self).x, LvalueRef::bind(&(*_a0).x));
+        (&raw mut (*self).v).write((*_a0).v);
     }
 }
 impl OutOfLineDefaulted {}
@@ -452,18 +453,18 @@ pub struct OutOfLineAssign {
     pub w: CxxVector<i32>,
 }
 impl OutOfLineAssign {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).s).write(<SeesThis>::default());
-        (&raw mut (*this).v).write(1);
-        Constructor::construct((&raw mut (*this).w), ());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        (&raw mut (*self).s).write(<SeesThis>::default());
+        (&raw mut (*self).v).write(1);
+        Constructor::construct((&raw mut (*self).w), ());
     }
 }
 impl CopyAssignable for OutOfLineAssign {
     unsafe fn copy_assign(
-        this: LvalueRef<Self>,
+        self: LvalueRef<Self>,
         _a0: LvalueRef<Const<OutOfLineAssign>>,
     ) -> LvalueRef<OutOfLineAssign> {
-        let this = (this.as_ptr() as *mut OutOfLineAssign);
+        let this = (self.as_ptr() as *mut OutOfLineAssign);
         let _a0 = (_a0.as_ptr() as *const OutOfLineAssign);
         ({
             let _arg0: *const SeesThis = &(*_a0).s;
@@ -480,10 +481,10 @@ impl CopyAssignable for OutOfLineAssign {
 }
 impl MoveAssignable for OutOfLineAssign {
     unsafe fn move_assign(
-        this: LvalueRef<Self>,
+        self: LvalueRef<Self>,
         _a0: RvalueRef<OutOfLineAssign>,
     ) -> LvalueRef<OutOfLineAssign> {
-        let this = (this.as_ptr() as *mut OutOfLineAssign);
+        let this = (self.as_ptr() as *mut OutOfLineAssign);
         let _a0 = (_a0.as_ptr() as *mut OutOfLineAssign);
         ({
             let _arg0: *mut SeesThis = &mut (*_a0).s;
@@ -828,24 +829,24 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Explicit {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+    unsafe fn construct(self: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *const Self);
-        __return.write((*args).clone());
+        self.write((*args).clone());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Explicit {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+    unsafe fn construct(self: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
-        __return.write((*args).clone());
+        self.write((*args).clone());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Buffer {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+    unsafe fn construct(self: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
-        Buffer::constructor_3(__return, RvalueRef::bind(args));
+        Buffer::constructor_3(self, RvalueRef::bind(args));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

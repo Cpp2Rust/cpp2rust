@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -20,20 +21,20 @@ pub struct Counted {
     pub w: i32,
 }
 impl Counted {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).v).write(1);
-        (&raw mut (*this).w).write(7);
+    pub unsafe fn constructor_1(self: *mut Self) {
+        (&raw mut (*self).v).write(1);
+        (&raw mut (*self).w).write(7);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut constructed_0)).prefix_inc();
     }
-    pub unsafe fn constructor_2(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).v).write(v);
-        (&raw mut (*this).w).write(7);
+    pub unsafe fn constructor_2(self: *mut Self, mut v: i32) {
+        (&raw mut (*self).v).write(v);
+        (&raw mut (*self).w).write(7);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut constructed_0)).prefix_inc();
     }
 }
 impl Destructible for Counted {
-    unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Counted);
+    unsafe fn destroy(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut Counted);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_1)).prefix_inc();
     }
 }
@@ -65,7 +66,7 @@ pub unsafe fn test_2() {
     assert!(((((*p).v) == (5)) && (((*p).w) == (7))));
     (*p).v = 6;
     assert!((((*(storage as *mut Counted)).v) == (6)));
-    <Counted as Destructible>::destroy(LvalueRef::bind(&raw mut (*p)));
+    (&raw mut (*p)).bind_lvalue().destroy();
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_1)) == (1)));
     let mut q: *mut Counted = {
         let __p: *mut Counted = (storage).cast();
@@ -77,7 +78,7 @@ pub unsafe fn test_2() {
         ((((*q).v) == (1))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut constructed_0)) == (2)))
     );
-    <Counted as Destructible>::destroy(LvalueRef::bind(&raw mut (*q)));
+    (&raw mut (*q)).bind_lvalue().destroy();
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_1)) == (2)));
     c_free((storage));
 }
@@ -88,7 +89,7 @@ pub unsafe fn test_3() {
     };
     {
         object!(object, Counted::constructor_2(3));
-        <Counted as Destructible>::destroy(LvalueRef::bind(&raw mut object));
+        (&raw mut object).bind_lvalue().destroy();
         {
             let __p: *mut Counted = ((&mut object as *mut Counted) as *mut ::libc::c_void).cast();
             Counted::constructor_2(__p, 4);

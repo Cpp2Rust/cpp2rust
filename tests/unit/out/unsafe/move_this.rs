@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -15,40 +16,40 @@ pub struct Chain {
     pub v: i32,
 }
 impl Chain {
-    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).v).write(v);
+    pub unsafe fn constructor_1(self: *mut Self, mut v: i32) {
+        (&raw mut (*self).v).write(v);
     }
-    pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Chain>>) {
+    pub unsafe fn constructor_2(self: *mut Self, o: LvalueRef<Const<Chain>>) {
         let o = (o.as_ptr() as *const Chain);
-        (&raw mut (*this).v).write((((*o).v) + (100)));
+        (&raw mut (*self).v).write((((*o).v) + (100)));
     }
-    pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Chain>) {
+    pub unsafe fn constructor_3(self: *mut Self, o: RvalueRef<Chain>) {
         let o = (o.as_ptr() as *mut Chain);
-        (&raw mut (*this).v).write((((*o).v) + (1)));
+        (&raw mut (*self).v).write((((*o).v) + (1)));
         (*o).v = 0;
     }
-    pub unsafe fn add_4(this: LvalueRef<Self>, mut n: i32) -> LvalueRef<Chain> {
-        let this = (this.as_ptr() as *mut Chain);
+    pub unsafe fn add_4(self: LvalueRef<Self>, mut n: i32) -> LvalueRef<Chain> {
+        let this = (self.as_ptr() as *mut Chain);
         (*this).v += n;
         return LvalueRef::bind(&mut (*this));
     }
-    pub unsafe fn add_5(this: RvalueRef<Self>, mut n: i32) -> RvalueRef<Chain> {
-        let this = (this.as_ptr() as *mut Chain);
+    pub unsafe fn add_5(self: RvalueRef<Self>, mut n: i32) -> RvalueRef<Chain> {
+        let this = (self.as_ptr() as *mut Chain);
         (*this).v += n;
         return RvalueRef::bind(&mut (*this));
     }
-    pub unsafe fn take(this: RvalueRef<Self>, __return: *mut Chain) {
-        let this = (this.as_ptr() as *mut Chain);
+    pub unsafe fn take(self: RvalueRef<Self>, __return: *mut Chain) {
+        let this = (self.as_ptr() as *mut Chain);
         Chain::constructor_3(__return, RvalueRef::bind(&mut (*this)));
         return;
     }
-    pub unsafe fn copy(this: LvalueRef<Const<Self>>, __return: *mut Chain) {
-        let this = (this.as_ptr() as *const Chain);
+    pub unsafe fn copy(self: LvalueRef<Const<Self>>, __return: *mut Chain) {
+        let this = (self.as_ptr() as *const Chain);
         Chain::constructor_2(__return, LvalueRef::bind(&(*this)));
         return;
     }
-    pub unsafe fn self_(this: RvalueRef<Self>) -> RvalueRef<Chain> {
-        let this = (this.as_ptr() as *mut Chain);
+    pub unsafe fn self_(self: RvalueRef<Self>) -> RvalueRef<Chain> {
+        let this = (self.as_ptr() as *mut Chain);
         return RvalueRef::bind(&mut (*this));
     }
 }
@@ -64,42 +65,29 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(a, Chain::constructor_1(1));
-    Chain::add_4(
-        LvalueRef::bind(
-            &raw mut (*((Chain::add_4(LvalueRef::bind(&raw mut a), 1)).as_ptr() as *mut Chain)),
-        ),
-        1,
-    );
+    (&raw mut (*(((&raw mut a).bind_lvalue().add_4(1)).as_ptr() as *mut Chain)))
+        .bind_lvalue()
+        .add_4(1);
     assert!(((a.v) == (3)));
     object!(b0, Chain::constructor_1(5));
     object!(
         b,
         Chain::constructor_3(RvalueRef::bind(
-            ((Chain::add_5(
-                RvalueRef::bind(
-                    &mut (*((Chain::add_5(RvalueRef::bind(&raw mut b0), 1,)).as_ptr()
-                        as *mut Chain))
-                ),
-                1,
-            ))
+            (((&mut (*(((&raw mut b0).bind_rvalue().add_5(1,)).as_ptr() as *mut Chain)))
+                .bind_rvalue()
+                .add_5(1,))
             .as_ptr() as *mut Chain)
         ))
     );
     assert!((((b.v) == (8)) && ((b0.v) == (0))));
     object!(c, (Chain), |c| {
         temporary!(__tmp_0: Chain = ZeroInitialization::zero_init());
-        Chain::take(
-            RvalueRef::bind(
-                &mut (*(temporary!(__tmp_0, Chain::constructor_1(&raw mut __tmp_0, 10)))),
-            ),
-            c,
-        )
+        (&mut (*(temporary!(__tmp_0, Chain::constructor_1(&raw mut __tmp_0, 10)))))
+            .bind_rvalue()
+            .take(c)
     });
     assert!(((c.v) == (11)));
-    object!(d, (Chain), |d| Chain::copy(
-        LvalueRef::bind(&raw const c),
-        d,
-    ));
+    object!(d, (Chain), |d| (&raw const c).bind_lvalue_const().copy(d,));
     assert!((((d.v) == (111)) && ((c.v) == (11))));
     object!(g, Chain::constructor_1(20));
     {
@@ -111,7 +99,7 @@ unsafe fn main_0() -> i32 {
                     Chain::constructor_3(
                         &raw mut __tmp_1,
                         RvalueRef::bind(
-                            ((Chain::self_(RvalueRef::bind(&raw mut g),)).as_ptr() as *mut Chain)
+                            (((&raw mut g).bind_rvalue().self_()).as_ptr() as *mut Chain)
                         )
                     )
                 );
@@ -120,7 +108,7 @@ unsafe fn main_0() -> i32 {
         )
     };
     object!(e, Chain::constructor_1(30));
-    object!(f, (Chain), |f| Chain::take(RvalueRef::bind(&raw mut e), f,));
+    object!(f, (Chain), |f| (&raw mut e).bind_rvalue().take(f,));
     assert!((((f.v) == (31)) && ((e.v) == (0))));
     return 0;
 }

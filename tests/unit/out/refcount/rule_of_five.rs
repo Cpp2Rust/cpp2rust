@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -28,29 +29,29 @@ pub struct Buffer {
     pub size: i32,
 }
 impl Buffer {
-    pub fn constructor_1(this: Ptr<Self>, mut size: i32) {
-        field!(this, data).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
-        field!(this, size).write(size);
+    pub fn constructor_1(self: Ptr<Self>, mut size: i32) {
+        field!(self, data).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
+        field!(self, size).write(size);
         {
             let mut i: i32 = 0;
             'loop_: while (i < 4) {
                 'for_body: {
-                    array_elem!(this, data, i).write(if (i < size) { i } else { -1_i32 });
+                    array_elem!(self, data, i).write(if (i < size) { i } else { -1_i32 });
                 }
                 i.prefix_inc();
             }
         }
         (*alive_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Buffer>>) {
+    pub fn constructor_2(self: Ptr<Self>, o: LvalueRef<Const<Buffer>>) {
         let o = o.as_pointer();
-        field!(this, data).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
-        field!(this, size).write(o.with(|__s| __s.size));
+        field!(self, data).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
+        field!(self, size).write(o.with(|__s| __s.size));
         {
             let mut i: i32 = 0;
             'loop_: while (i < 4) {
                 'for_body: {
-                    array_elem!(this, data, i).write((array_elem!(o, data, i).read()));
+                    array_elem!(self, data, i).write((array_elem!(o, data, i).read()));
                 }
                 i.prefix_inc();
             }
@@ -58,15 +59,15 @@ impl Buffer {
         (*alive_0.with(Value::clone).borrow_mut()).prefix_inc();
         (*copies_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Buffer>) {
+    pub fn constructor_3(self: Ptr<Self>, o: RvalueRef<Buffer>) {
         let o = o.as_pointer();
-        field!(this, data).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
-        field!(this, size).write(o.with(|__s| __s.size));
+        field!(self, data).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
+        field!(self, size).write(o.with(|__s| __s.size));
         {
             let mut i: i32 = 0;
             'loop_: while (i < 4) {
                 'for_body: {
-                    array_elem!(this, data, i).write((array_elem!(o, data, i).read()));
+                    array_elem!(self, data, i).write((array_elem!(o, data, i).read()));
                     array_elem!(o, data, i).write(-1_i32);
                 }
                 i.prefix_inc();
@@ -78,14 +79,14 @@ impl Buffer {
     }
 }
 impl Destructible for Buffer {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    fn destroy(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
         (*alive_0.with(Value::clone).borrow_mut()).prefix_dec();
     }
 }
 impl CopyAssignable for Buffer {
-    fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Buffer>>) -> LvalueRef<Buffer> {
-        let this = this.as_pointer();
+    fn copy_assign(self: LvalueRef<Self>, o: LvalueRef<Const<Buffer>>) -> LvalueRef<Buffer> {
+        let this = self.as_pointer();
         let o = o.as_pointer();
         if (this == (o)) {
             return LvalueRef::bind((this).clone());
@@ -105,8 +106,8 @@ impl CopyAssignable for Buffer {
     }
 }
 impl MoveAssignable for Buffer {
-    fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Buffer>) -> LvalueRef<Buffer> {
-        let this = this.as_pointer();
+    fn move_assign(self: LvalueRef<Self>, o: RvalueRef<Buffer>) -> LvalueRef<Buffer> {
+        let this = self.as_pointer();
         let o = o.as_pointer();
         if (this == (o)) {
             return LvalueRef::bind((this).clone());

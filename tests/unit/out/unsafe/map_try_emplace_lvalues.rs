@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -18,12 +19,12 @@ pub struct Item {
     pub value: i32,
 }
 impl Item {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        self.write(<Self as Default>::default());
     }
-    pub unsafe fn constructor_2(this: *mut Self, counter: LvalueRef<i32>, mut amount: i32) {
+    pub unsafe fn constructor_2(self: *mut Self, counter: LvalueRef<i32>, mut amount: i32) {
         let counter = (counter.as_ptr() as *mut i32);
-        (&raw mut (*this).value).write({
+        (&raw mut (*self).value).write({
             (*counter) += amount;
             (*counter)
         });
@@ -57,9 +58,9 @@ pub struct Temporary {
     pub data: [i32; 2],
 }
 impl Temporary {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).n).write(5);
-        (&raw mut (*this).data).write([6, 7]);
+    pub unsafe fn constructor_1(self: *mut Self) {
+        (&raw mut (*self).n).write(5);
+        (&raw mut (*self).data).write([6, 7]);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut temporary_calls_4)).prefix_inc();
     }
 }
@@ -72,8 +73,8 @@ pub struct Nested {
     pub inner: Temporary,
 }
 impl Nested {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        Temporary::constructor_1(&raw mut (*this).inner);
+    pub unsafe fn constructor_1(self: *mut Self) {
+        Temporary::constructor_1(&raw mut (*self).inner);
     }
 }
 pub unsafe fn make_temporary_5() -> Temporary {
@@ -99,15 +100,15 @@ pub struct Owner {
     pub ptr: Option<Box<Temporary>>,
 }
 impl Owner {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).ptr).write(Some(Box::new({
+    pub unsafe fn constructor_1(self: *mut Self) {
+        (&raw mut (*self).ptr).write(Some(Box::new({
             let mut __v: Temporary = ZeroInitialization::zero_init();
             Temporary::constructor_1(&raw mut __v);
             __v
         })));
     }
-    pub unsafe fn value(this: LvalueRef<Self>) -> LvalueRef<Const<i32>> {
-        let this = (this.as_ptr() as *mut Owner);
+    pub unsafe fn value(self: LvalueRef<Self>) -> LvalueRef<Const<i32>> {
+        let this = (self.as_ptr() as *mut Owner);
         return LvalueRef::bind(
             &(*((*this).ptr)
                 .as_deref()
@@ -117,9 +118,9 @@ impl Owner {
             .n,
         );
     }
-    pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<Owner>) {
+    pub unsafe fn constructor_4(self: *mut Self, _a0: RvalueRef<Owner>) {
         let _a0 = (_a0.as_ptr() as *mut Owner);
-        (&raw mut (*this).ptr).write(((*_a0).ptr).take());
+        (&raw mut (*self).ptr).write(((*_a0).ptr).take());
     }
 }
 #[repr(C)]
@@ -128,8 +129,8 @@ pub struct Noncopy {
     pub n: i32,
 }
 impl Noncopy {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        self.write(<Self as Default>::default());
     }
 }
 impl Default for Noncopy {
@@ -146,15 +147,15 @@ pub struct Held {
     pub ptr: *const i32,
 }
 impl Held {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        self.write(<Self as Default>::default());
     }
-    pub unsafe fn constructor_2(this: *mut Self, n: LvalueRef<Const<i32>>) {
+    pub unsafe fn constructor_2(self: *mut Self, n: LvalueRef<Const<i32>>) {
         let n = (n.as_ptr() as *const i32);
-        (&raw mut (*this).ptr).write((n));
+        (&raw mut (*self).ptr).write((n));
     }
-    pub unsafe fn constructor_3(this: *mut Self, n: *const [i32; 2], mut _a1: i32) {
-        (&raw mut (*this).ptr).write((*n).as_ptr());
+    pub unsafe fn constructor_3(self: *mut Self, n: *const [i32; 2], mut _a1: i32) {
+        (&raw mut (*self).ptr).write((*n).as_ptr());
     }
 }
 impl Default for Held {
@@ -1415,12 +1416,12 @@ unsafe fn main_0() -> i32 {
                             {
                                 temporary!(__tmp_122: Owner = ZeroInitialization::zero_init());
                                 {
-                                    match ((((Owner::value(LvalueRef::bind(
-                                        &mut (*(temporary!(
-                                            __tmp_122,
-                                            Owner::constructor_1(&raw mut __tmp_122)
-                                        ))),
-                                    )))
+                                    match (((((&mut (*(temporary!(
+                                        __tmp_122,
+                                        Owner::constructor_1(&raw mut __tmp_122)
+                                    ))))
+                                        .bind_lvalue()
+                                        .value())
                                     .as_ptr()
                                         as *const i32)
                                         as *const i32),)
@@ -1580,15 +1581,15 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl Constructor<()> for Item {
-    unsafe fn construct(__return: *mut Self, __args: ()) {
+    unsafe fn construct(self: *mut Self, __args: ()) {
         let () = __args;
-        __return.write(<Self>::default());
+        self.write(<Self>::default());
     }
 }
 impl Constructor<()> for Held {
-    unsafe fn construct(__return: *mut Self, __args: ()) {
+    unsafe fn construct(self: *mut Self, __args: ()) {
         let () = __args;
-        __return.write(<Self>::default());
+        self.write(<Self>::default());
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {

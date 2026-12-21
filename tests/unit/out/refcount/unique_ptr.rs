@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -17,21 +18,21 @@ pub struct SafePointer {
     pub ptr: Option<Value<i32>>,
 }
 impl SafePointer {
-    pub fn inc(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    pub fn inc(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
         (this.with(|__s| __s.ptr.clone()))
             .as_pointer()
             .with_mut(|__v| {
                 __v.prefix_inc();
             });
     }
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<SafePointer>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<SafePointer>) {
         let _a0 = _a0.as_pointer();
-        field!(this, ptr)
+        field!(self, ptr)
             .write(field!(_a0, ptr).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, ptr).write(None);
+    pub fn constructor_1(self: Ptr<Self>) {
+        field!(self, ptr).write(None);
     }
 }
 #[derive(TypeTraits)]
@@ -46,8 +47,8 @@ pub struct Pair {
     pub y: i32,
 }
 impl Pair {
-    pub fn inc(this: LvalueRef<Self>, mut k: i32) {
-        let this = this.as_pointer();
+    pub fn inc(self: LvalueRef<Self>, mut k: i32) {
+        let this = self.as_pointer();
         {
             field!(this, x).with_mut(|__v| *__v = *__v + k)
         };
@@ -84,14 +85,14 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Value<SafePointer>>>)
         }),
     };
     ({
-        SafePointer::inc(LvalueRef::bind(
-            ({ (*safe_ptr.upgrade().deref()).as_pointer() }),
-        ))
+        ({ (*safe_ptr.upgrade().deref()).as_pointer() })
+            .bind_lvalue()
+            .inc()
     });
     ({
-        SafePointer::inc(LvalueRef::bind(
-            ({ (*safe_ptr.upgrade().deref()).as_pointer() }),
-        ))
+        ({ (*safe_ptr.upgrade().deref()).as_pointer() })
+            .bind_lvalue()
+            .inc()
     });
     let x3: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(10)))));
     let _dtor_x3 = std::mem::DropGuard::new(x3.clone(), |__p| {
@@ -119,7 +120,7 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Value<SafePointer>>>)
     let _dtor_pair = std::mem::DropGuard::new(pair.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    ({ Pair::inc(LvalueRef::bind(({ (*pair.borrow()).as_pointer() })), 10) });
+    ({ ({ (*pair.borrow()).as_pointer() }).bind_lvalue().inc(10) });
     (({ (*safe_ptr.upgrade().deref()).as_pointer() }).with(|__s| (__s).ptr.clone()))
         .as_pointer()
         .write(
@@ -218,10 +219,9 @@ pub fn RndStuff_2() {
                 assert!((elem!(p3_0, i).with(|__s| __s.x) == 1));
                 assert!((elem!(p3_0, i).with(|__s| __s.y) == 2));
                 ({
-                    Pair::inc(
-                        LvalueRef::bind(({ (*x3.borrow()).decay().offset((i as usize)) })),
-                        10,
-                    )
+                    ({ (*x3.borrow()).decay().offset((i as usize)) })
+                        .bind_lvalue()
+                        .inc(10)
                 });
                 assert!((elem!(p3_0, i).with(|__s| __s.x) == 11));
                 assert!((elem!(p3_0, i).with(|__s| __s.y) == 12));
@@ -258,10 +258,9 @@ pub fn RndStuff_2() {
                 assert!((elem!(p3_1, i).with(|__s| __s.x) == -1_i32));
                 assert!((elem!(p3_1, i).with(|__s| __s.y) == -2_i32));
                 ({
-                    Pair::inc(
-                        LvalueRef::bind(({ (*x3.borrow()).decay().offset((i as usize)) })),
-                        -10_i32,
-                    )
+                    ({ (*x3.borrow()).decay().offset((i as usize)) })
+                        .bind_lvalue()
+                        .inc(-10_i32)
                 });
                 assert!((elem!(p3_1, i).with(|__s| __s.x) == -11_i32));
                 assert!((elem!(p3_1, i).with(|__s| __s.y) == -12_i32));
@@ -336,9 +335,9 @@ fn main_0() -> i32 {
     return 0;
 }
 impl Constructor<()> for Pair {
-    fn construct(__return: Ptr<Self>, __args: ()) {
+    fn construct(self: Ptr<Self>, __args: ()) {
         let () = __args;
-        __return.write(<Self>::default());
+        self.write(<Self>::default());
     }
 }
 pub fn __cpp2rust_init_globals() {}

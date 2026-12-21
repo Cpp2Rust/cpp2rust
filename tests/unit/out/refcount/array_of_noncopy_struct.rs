@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -20,17 +21,17 @@ pub struct NonCopy {
     pub tag: i32,
 }
 impl NonCopy {
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<NonCopy>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<NonCopy>) {
         let _a0 = _a0.as_pointer();
         Constructor::construct(
-            (field_ptr!(this, data)),
+            (field_ptr!(self, data)),
             ((field_ptr!(_a0, data)).bind_rvalue(),),
         );
-        field!(this, tag).write({ (*_a0.upgrade().deref()).tag });
+        field!(self, tag).write({ (*_a0.upgrade().deref()).tag });
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        Constructor::construct((field_ptr!(this, data)), ());
-        field!(this, tag).write(0);
+    pub fn constructor_1(self: Ptr<Self>) {
+        Constructor::construct((field_ptr!(self, data)), ());
+        field!(self, tag).write(0);
     }
 }
 pub fn main() {

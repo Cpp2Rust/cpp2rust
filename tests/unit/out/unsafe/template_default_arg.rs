@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -16,11 +17,11 @@ pub struct A {
     pub v: i32,
 }
 impl A {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        self.write(<Self as Default>::default());
     }
-    pub unsafe fn constructor_2(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).v).write(v);
+    pub unsafe fn constructor_2(self: *mut Self, mut v: i32) {
+        (&raw mut (*self).v).write(v);
     }
 }
 impl Default for A {
@@ -37,8 +38,8 @@ pub struct B {
     pub v: i32,
 }
 impl B {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        self.write(<Self as Default>::default());
     }
 }
 impl Default for B {
@@ -55,8 +56,8 @@ pub struct NoDefault {
     pub v: i32,
 }
 impl NoDefault {
-    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).v).write(v);
+    pub unsafe fn constructor_1(self: *mut Self, mut v: i32) {
+        (&raw mut (*self).v).write(v);
     }
 }
 pub unsafe fn used_0(mut x: A) -> i32 {
@@ -80,11 +81,11 @@ pub struct S_NoDefault_ {
     pub v: i32,
 }
 impl S_NoDefault_ {
-    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).v).write(v);
+    pub unsafe fn constructor_1(self: *mut Self, mut v: i32) {
+        (&raw mut (*self).v).write(v);
     }
-    pub unsafe fn get(this: LvalueRef<Const<Self>>, mut t: NoDefault) -> i32 {
-        let this = (this.as_ptr() as *const S_NoDefault_);
+    pub unsafe fn get(self: LvalueRef<Const<Self>>, mut t: NoDefault) -> i32 {
+        let this = (self.as_ptr() as *const S_NoDefault_);
         return (((*this).v) + (t.v));
     }
 }
@@ -133,7 +134,7 @@ unsafe fn main_0() -> i32 {
     );
     object!(s, S_NoDefault_::constructor_1(1));
     assert!(
-        ((S_NoDefault_::get(LvalueRef::bind(&raw const s), {
+        (((&raw const s).bind_lvalue_const().get({
             let mut __v: NoDefault = ZeroInitialization::zero_init();
             NoDefault::constructor_1(&raw mut __v, 4);
             __v

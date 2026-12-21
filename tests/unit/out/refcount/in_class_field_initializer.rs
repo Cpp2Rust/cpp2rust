@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -18,8 +19,8 @@ pub struct Inner {
     pub y: i32,
 }
 impl Inner {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_1(self: Ptr<Self>) {
+        self.write(<Self as Default>::default());
     }
 }
 impl Default for Inner {
@@ -45,11 +46,11 @@ pub struct S {
     pub d: Inner,
 }
 impl S {
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, a).write(1);
-        field!(this, b).write(2_i8);
-        field!(this, c).write(Inner { x: 3, y: 4 });
-        field!(this, d).write(<Inner>::default());
+    pub fn constructor_1(self: Ptr<Self>) {
+        field!(self, a).write(1);
+        field!(self, b).write(2_i8);
+        field!(self, c).write(Inner { x: 3, y: 4 });
+        field!(self, d).write(<Inner>::default());
     }
 }
 #[derive(TypeTraits)]
@@ -64,9 +65,9 @@ pub struct Boxed_int_ {
     pub tag: i32,
 }
 impl Boxed_int_ {
-    pub fn constructor_1(this: Ptr<Self>, mut x: i32, mut t: i32) {
-        field!(this, v).write(x);
-        field!(this, tag).write(t);
+    pub fn constructor_1(self: Ptr<Self>, mut x: i32, mut t: i32) {
+        field!(self, v).write(x);
+        field!(self, tag).write(t);
     }
 }
 pub fn main() {

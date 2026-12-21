@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -22,11 +23,11 @@ pub struct UserDefined {
     pub v: CxxVector<i32>,
 }
 impl UserDefined {
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<UserDefined>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<UserDefined>) {
         let _a0 = _a0.as_pointer();
         {
-            (field_ptr!(this, a)).write((0..1).map(|_| ZeroInitialization::zero_init()).collect());
-            let __p: Ptr<i32> = (field_ptr!(this, a)).decay();
+            (field_ptr!(self, a)).write((0..1).map(|_| ZeroInitialization::zero_init()).collect());
+            let __p: Ptr<i32> = (field_ptr!(self, a)).decay();
             for __i in 0..1 {
                 Constructor::construct(
                     __p.offset(__i),
@@ -34,13 +35,13 @@ impl UserDefined {
                 );
             }
         };
-        Constructor::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
+        Constructor::construct((field_ptr!(self, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, a).write(Box::<[i32]>::from(std::array::from_fn::<_, 1, _>(|_| {
+    pub fn constructor_1(self: Ptr<Self>) {
+        field!(self, a).write(Box::<[i32]>::from(std::array::from_fn::<_, 1, _>(|_| {
             0_i32
         })));
-        Constructor::construct((field_ptr!(this, v)), ());
+        Constructor::construct((field_ptr!(self, v)), ());
     }
 }
 #[derive(TypeTraits)]

@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -16,14 +17,14 @@ pub struct p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParamete
     pub amount: i32,
 }
 impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
-    pub fn constructor_1(this: Ptr<Self>, mut amount: i32) {
-        field!(this, amount).write((amount + 1));
+    pub fn constructor_1(self: Ptr<Self>, mut amount: i32) {
+        field!(self, amount).write((amount + 1));
         amount += 10;
         assert!((amount == 14));
-        assert!((this.with(|__s| __s.amount) == 5));
+        assert!((self.with(|__s| __s.amount) == 5));
     }
-    pub fn add(this: LvalueRef<Const<Self>>, mut amount: i32) -> i32 {
-        let this = this.as_pointer();
+    pub fn add(self: LvalueRef<Const<Self>>, mut amount: i32) -> i32 {
+        let this = self.as_pointer();
         return (this.with(|__s| __s.amount) + amount);
     }
 }
@@ -33,14 +34,7 @@ pub fn test_0() {
         p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::constructor_1(4)
     );
     assert!(({ (*object.borrow()).amount } == 5));
-    assert!(
-        (({
-            p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter::add(
-                LvalueRef::bind(object.as_pointer()),
-                20,
-            )
-        }) == 25)
-    );
+    assert!((({ object.as_pointer().bind_lvalue_const().add(20,) }) == 25));
     assert!(({ (*object.borrow()).amount } == 5));
 }
 thread_local!(

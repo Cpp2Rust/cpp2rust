@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -31,8 +32,8 @@ pub struct Holder {
     pub f: Option<unsafe fn(i32) -> i32>,
 }
 impl Holder {
-    pub unsafe fn run(this: LvalueRef<Const<Self>>, mut x: i32) -> i32 {
-        let this = (this.as_ptr() as *const Holder);
+    pub unsafe fn run(self: LvalueRef<Const<Self>>, mut x: i32) -> i32 {
+        let this = (self.as_ptr() as *const Holder);
         return ((*this).f).unwrap()(x);
     }
 }
@@ -51,7 +52,7 @@ unsafe fn main_0() -> i32 {
     assert!(((call_deduced_3(Some(twice_1), 7,)) == (14)));
     assert!(((call_forwarded_4(Some(square_0), 6,)) == (36)));
     let mut h: Holder = Holder { f: Some(twice_1) };
-    assert!(((Holder::run(LvalueRef::bind(&raw const h), 8,)) == (16)));
+    assert!((((&raw const h).bind_lvalue_const().run(8,)) == (16)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

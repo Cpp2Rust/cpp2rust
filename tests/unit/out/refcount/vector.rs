@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -33,14 +34,14 @@ pub struct Foo {
     pub b: CxxVector<i32>,
 }
 impl Foo {
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Foo>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<Foo>) {
         let _a0 = _a0.as_pointer();
-        Constructor::construct((field_ptr!(this, a)), ((field_ptr!(_a0, a)).bind_rvalue(),));
-        Constructor::construct((field_ptr!(this, b)), ((field_ptr!(_a0, b)).bind_rvalue(),));
+        Constructor::construct((field_ptr!(self, a)), ((field_ptr!(_a0, a)).bind_rvalue(),));
+        Constructor::construct((field_ptr!(self, b)), ((field_ptr!(_a0, b)).bind_rvalue(),));
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        Constructor::construct((field_ptr!(this, a)), ());
-        Constructor::construct((field_ptr!(this, b)), ());
+    pub fn constructor_1(self: Ptr<Self>) {
+        Constructor::construct((field_ptr!(self, a)), ());
+        Constructor::construct((field_ptr!(self, b)), ());
     }
 }
 #[derive(TypeTraits)]
@@ -53,8 +54,8 @@ pub struct Wrapped {
     pub v: i32,
 }
 impl Wrapped {
-    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, v).write(v);
+    pub fn constructor_1(self: Ptr<Self>, mut v: i32) {
+        field!(self, v).write(v);
     }
 }
 pub fn exchange_1(x: LvalueRef<CxxVector<i32>>, y: LvalueRef<CxxVector<i32>>) {
@@ -1125,17 +1126,17 @@ fn main_0() -> i32 {
     return 0;
 }
 impl Constructor<(LvalueRef<i32>,)> for Wrapped {
-    fn construct(__return: Ptr<Self>, __args: (LvalueRef<i32>,)) {
+    fn construct(self: Ptr<Self>, __args: (LvalueRef<i32>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        Wrapped::constructor_1(__return.clone(), (args.read()));
+        Wrapped::constructor_1(self.clone(), (args.read()));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Wrapped {
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+    fn construct(self: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write(args.read());
+        self.write(args.read());
     }
 }
 pub fn __cpp2rust_init_globals() {}

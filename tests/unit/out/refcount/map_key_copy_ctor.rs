@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -24,21 +25,21 @@ pub struct Key {
     pub k: i32,
 }
 impl Key {
-    pub fn constructor_1(this: Ptr<Self>, mut k: i32) {
-        field!(this, k).write(k);
+    pub fn constructor_1(self: Ptr<Self>, mut k: i32) {
+        field!(self, k).write(k);
     }
-    pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Key>>) {
+    pub fn constructor_2(self: Ptr<Self>, o: LvalueRef<Const<Key>>) {
         let o = o.as_pointer();
-        field!(this, k).write(o.with(|__s| __s.k));
+        field!(self, k).write(o.with(|__s| __s.k));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Key>) {
+    pub fn constructor_3(self: Ptr<Self>, o: RvalueRef<Key>) {
         let o = o.as_pointer();
-        field!(this, k).write(o.with(|__s| __s.k));
+        field!(self, k).write(o.with(|__s| __s.k));
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn operator_lt(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Key>>) -> bool {
-        let this = this.as_pointer();
+    pub fn operator_lt(self: LvalueRef<Const<Self>>, o: LvalueRef<Const<Key>>) -> bool {
+        let this = self.as_pointer();
         let o = o.as_pointer();
         return ({ this.with(|__s| __s.k) } < { o.with(|__s| __s.k) });
     }
@@ -368,22 +369,26 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
         let a = a.as_pointer();
         let b = b.as_pointer();
         __return.write(
-            ({ Self::operator_lt(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
+            ({
+                (a).clone()
+                    .bind_lvalue_const()
+                    .operator_lt(LvalueRef::bind((b).clone()))
+            }),
         );
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Key {
-    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+    fn construct(self: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        Key::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
+        Key::constructor_2(self.clone(), LvalueRef::bind((args).clone()));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Key {
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+    fn construct(self: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        Key::constructor_3(__return.clone(), RvalueRef::bind((args).clone()));
+        Key::constructor_3(self.clone(), RvalueRef::bind((args).clone()));
     }
 }
 pub fn __cpp2rust_init_globals() {

@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -22,12 +23,12 @@ pub struct Item {
     pub value: i32,
 }
 impl Item {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_1(self: Ptr<Self>) {
+        self.write(<Self as Default>::default());
     }
-    pub fn constructor_2(this: Ptr<Self>, counter: LvalueRef<i32>, mut amount: i32) {
+    pub fn constructor_2(self: Ptr<Self>, counter: LvalueRef<i32>, mut amount: i32) {
         let counter = counter.as_pointer();
-        field!(this, value).write({
+        field!(self, value).write({
             {
                 counter.with_mut(|__v| *__v = *__v + amount)
             };
@@ -70,9 +71,9 @@ pub struct Temporary {
     pub data: Box<[i32]>,
 }
 impl Temporary {
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, n).write(5);
-        field!(this, data).write(Box::<[_]>::from([6, 7]));
+    pub fn constructor_1(self: Ptr<Self>) {
+        field!(self, n).write(5);
+        field!(self, data).write(Box::<[_]>::from([6, 7]));
         (*temporary_calls_4.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -87,8 +88,8 @@ pub struct Nested {
     pub inner: Temporary,
 }
 impl Nested {
-    pub fn constructor_1(this: Ptr<Self>) {
-        Temporary::constructor_1(field_ptr!(this, inner));
+    pub fn constructor_1(self: Ptr<Self>) {
+        Temporary::constructor_1(field_ptr!(self, inner));
     }
 }
 pub fn make_temporary_5() -> Temporary {
@@ -116,23 +117,23 @@ pub struct Owner {
     pub ptr: Option<Value<Temporary>>,
 }
 impl Owner {
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, ptr).write(Some(Rc::new(RefCell::new({
+    pub fn constructor_1(self: Ptr<Self>) {
+        field!(self, ptr).write(Some(Rc::new(RefCell::new({
             let __v: Value<Temporary> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Temporary::constructor_1(__v.as_pointer());
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }))));
     }
-    pub fn value(this: LvalueRef<Self>) -> LvalueRef<Const<i32>> {
-        let this = this.as_pointer();
+    pub fn value(self: LvalueRef<Self>) -> LvalueRef<Const<i32>> {
+        let this = self.as_pointer();
         return LvalueRef::bind(field_ptr!(
             (this.with(|__s| __s.ptr.clone())).as_pointer(),
             n
         ));
     }
-    pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<Owner>) {
+    pub fn constructor_4(self: Ptr<Self>, _a0: RvalueRef<Owner>) {
         let _a0 = _a0.as_pointer();
-        field!(this, ptr)
+        field!(self, ptr)
             .write(field!(_a0, ptr).with_mut(|__v: &mut Option<Value<Temporary>>| __v.take()));
     }
 }
@@ -143,8 +144,8 @@ pub struct Noncopy {
     pub n: i32,
 }
 impl Noncopy {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_1(self: Ptr<Self>) {
+        self.write(<Self as Default>::default());
     }
 }
 impl Default for Noncopy {
@@ -163,15 +164,15 @@ pub struct Held {
     pub ptr: Ptr<i32>,
 }
 impl Held {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_1(self: Ptr<Self>) {
+        self.write(<Self as Default>::default());
     }
-    pub fn constructor_2(this: Ptr<Self>, n: LvalueRef<Const<i32>>) {
+    pub fn constructor_2(self: Ptr<Self>, n: LvalueRef<Const<i32>>) {
         let n = n.as_pointer();
-        field!(this, ptr).write((n).clone());
+        field!(self, ptr).write((n).clone());
     }
-    pub fn constructor_3(this: Ptr<Self>, n: Ptr<i32>, mut _a1: i32) {
-        field!(this, ptr).write((n).clone());
+    pub fn constructor_3(self: Ptr<Self>, n: Ptr<i32>, mut _a1: i32) {
+        field!(self, ptr).write((n).clone());
     }
 }
 impl Default for Held {
@@ -2666,10 +2667,12 @@ fn main_0() -> i32 {
                                 temporary!(__tmp_141: Value<Owner > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                 {
                                     match (({
-                                        Owner::value(LvalueRef::bind(temporary!(
+                                        (temporary!(
                                             __tmp_141,
                                             Owner::constructor_1(__tmp_141.as_pointer())
-                                        )))
+                                        ))
+                                        .bind_lvalue()
+                                        .value()
                                     })
                                     .as_pointer(),)
                                     {
@@ -2989,15 +2992,15 @@ fn main_0() -> i32 {
     return 0;
 }
 impl Constructor<()> for Item {
-    fn construct(__return: Ptr<Self>, __args: ()) {
+    fn construct(self: Ptr<Self>, __args: ()) {
         let () = __args;
-        __return.write(<Self>::default());
+        self.write(<Self>::default());
     }
 }
 impl Constructor<()> for Held {
-    fn construct(__return: Ptr<Self>, __args: ()) {
+    fn construct(self: Ptr<Self>, __args: ()) {
         let () = __args;
-        __return.write(<Self>::default());
+        self.write(<Self>::default());
     }
 }
 pub fn __cpp2rust_init_globals() {

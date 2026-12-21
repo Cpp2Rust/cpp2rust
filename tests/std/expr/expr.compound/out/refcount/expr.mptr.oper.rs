@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -120,14 +121,14 @@ thread_local!(
 pub struct p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {}
 impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
     pub fn constructor_2(
-        this: Ptr<Self>,
+        self: Ptr<Self>,
         _a0: LvalueRef<Const<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>>,
     ) {
         let _a0 = _a0.as_pointer();
         (*copyCount_9.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn constructor_3(
-        this: Ptr<Self>,
+        self: Ptr<Self>,
         _a0: RvalueRef<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>,
     ) {
         let _a0 = _a0.as_pointer();
@@ -145,22 +146,22 @@ pub struct p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
 }
 impl p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
     pub fn constructor_2(
-        this: Ptr<Self>,
+        self: Ptr<Self>,
         _a0: LvalueRef<Const<p6_data_member_of_rvalue_is_xvalue_HoldsCounted>>,
     ) {
         let _a0 = _a0.as_pointer();
         p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::constructor_2(
-            field_ptr!(this, member),
+            field_ptr!(self, member),
             LvalueRef::bind(field_ptr!(_a0, member)),
         );
     }
     pub fn constructor_3(
-        this: Ptr<Self>,
+        self: Ptr<Self>,
         _a0: RvalueRef<p6_data_member_of_rvalue_is_xvalue_HoldsCounted>,
     ) {
         let _a0 = _a0.as_pointer();
         p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::constructor_3(
-            field_ptr!(this, member),
+            field_ptr!(self, member),
             RvalueRef::bind(field_ptr!(_a0, member)),
         );
     }

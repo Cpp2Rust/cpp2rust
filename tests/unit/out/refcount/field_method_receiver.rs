@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -16,22 +17,22 @@ pub struct Counter {
     pub n: i32,
 }
 impl Counter {
-    pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+    pub fn get(self: LvalueRef<Const<Self>>) -> i32 {
+        let this = self.as_pointer();
         return this.with(|__s| __s.n);
     }
-    pub fn add(this: LvalueRef<Self>, mut k: i32) {
-        let this = this.as_pointer();
+    pub fn add(self: LvalueRef<Self>, mut k: i32) {
+        let this = self.as_pointer();
         {
             field!(this, n).with_mut(|__v| *__v = *__v + k)
         };
     }
-    pub fn self_(this: LvalueRef<Self>) -> Ptr<Counter> {
-        let this = this.as_pointer();
+    pub fn self_(self: LvalueRef<Self>) -> Ptr<Counter> {
+        let this = self.as_pointer();
         return (this).clone();
     }
-    pub fn take(this: LvalueRef<Self>, mut other: Ptr<Counter>) {
-        let this = this.as_pointer();
+    pub fn take(self: LvalueRef<Self>, mut other: Ptr<Counter>) {
+        let this = self.as_pointer();
         {
             let __rhs = other.with(|__s| __s.n);
             field!(this, n).with_mut(|__v| *__v = *__v + __rhs)
@@ -60,87 +61,86 @@ pub struct S {
     pub v: CxxVector<i32>,
 }
 impl S {
-    pub fn bump(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    pub fn bump(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
         ({
-            Counter::add(
-                LvalueRef::bind(field_ptr!(this, c)),
-                this.with(|__s| __s.tag),
-            )
+            field_ptr!(this, c)
+                .bind_lvalue()
+                .add(this.with(|__s| __s.tag))
         });
     }
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<S>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<S>) {
         let _a0 = _a0.as_pointer();
-        field!(this, tag).write({ (*_a0.upgrade().deref()).tag });
-        field!(this, c).write({ (*_a0.upgrade().deref()).c });
-        field!(this, arr).write(Box::<[_]>::from(std::array::from_fn::<_, 2, _>(
+        field!(self, tag).write({ (*_a0.upgrade().deref()).tag });
+        field!(self, c).write({ (*_a0.upgrade().deref()).c });
+        field!(self, arr).write(Box::<[_]>::from(std::array::from_fn::<_, 2, _>(
             |__i: usize| (*_a0.upgrade().deref()).arr[(__i) as usize],
         )));
-        Constructor::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
+        Constructor::construct((field_ptr!(self, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, tag).write(0_i32);
-        field!(this, c).write(<Counter>::default());
-        field!(this, arr).write(
+    pub fn constructor_1(self: Ptr<Self>) {
+        field!(self, tag).write(0_i32);
+        field!(self, c).write(<Counter>::default());
+        field!(self, arr).write(
             (0..2)
                 .map(|_| <Counter>::default())
                 .collect::<Box<[Counter]>>(),
         );
-        Constructor::construct((field_ptr!(this, v)), ());
+        Constructor::construct((field_ptr!(self, v)), ());
     }
 }
 pub fn run_0(mut o: Ptr<S>) {
-    ({ Counter::add(LvalueRef::bind(field_ptr!(o, c)), 2) });
-    assert!((({ Counter::get(LvalueRef::bind(field_ptr!(o, c)),) }) == 2));
+    ({ field_ptr!(o, c).bind_lvalue().add(2) });
+    assert!((({ field_ptr!(o, c).bind_lvalue_const().get() }) == 2));
     ({
-        Counter::add(
-            LvalueRef::bind(array_field_ptr!(o, arr).offset((1) as isize)),
-            5,
-        )
+        array_field_ptr!(o, arr)
+            .offset((1) as isize)
+            .bind_lvalue()
+            .add(5)
     });
     assert!(
         (({
-            Counter::get(LvalueRef::bind(
-                array_field_ptr!(o, arr).offset((1) as isize),
-            ))
+            array_field_ptr!(o, arr)
+                .offset((1) as isize)
+                .bind_lvalue_const()
+                .get()
         }) == 5)
     );
     ({
-        Counter::add(
-            LvalueRef::bind(({ Counter::self_(LvalueRef::bind(field_ptr!(o, c))) })),
-            1,
-        )
+        ({ field_ptr!(o, c).bind_lvalue().self_() })
+            .bind_lvalue()
+            .add(1)
     });
-    assert!((({ Counter::get(LvalueRef::bind(field_ptr!(o, c)),) }) == 3));
-    assert!(
-        ({ ({ Counter::self_(LvalueRef::bind(field_ptr!(o, c)),) }) } == { (field_ptr!(o, c)) })
-    );
+    assert!((({ field_ptr!(o, c).bind_lvalue_const().get() }) == 3));
+    assert!(({ ({ field_ptr!(o, c).bind_lvalue().self_() }) } == { (field_ptr!(o, c)) }));
     ({
-        Counter::take(
-            LvalueRef::bind(array_field_ptr!(o, arr).offset((0) as isize)),
-            (array_field_ptr!(o, arr).offset((1) as isize)),
-        )
+        array_field_ptr!(o, arr)
+            .offset((0) as isize)
+            .bind_lvalue()
+            .take((array_field_ptr!(o, arr).offset((1) as isize)))
     });
     assert!(
         ((({
-            Counter::get(LvalueRef::bind(
-                array_field_ptr!(o, arr).offset((0) as isize),
-            ))
+            array_field_ptr!(o, arr)
+                .offset((0) as isize)
+                .bind_lvalue_const()
+                .get()
         }) == 5)
             && (({
-                Counter::get(LvalueRef::bind(
-                    array_field_ptr!(o, arr).offset((1) as isize),
-                ))
+                array_field_ptr!(o, arr)
+                    .offset((1) as isize)
+                    .bind_lvalue_const()
+                    .get()
             }) == 0))
     );
-    ({ Counter::take(LvalueRef::bind(field_ptr!(o, c)), (field_ptr!(o, c))) });
-    assert!((({ Counter::get(LvalueRef::bind(field_ptr!(o, c)),) }) == 0));
-    ({ S::bump(LvalueRef::bind((o).clone())) });
-    assert!((({ Counter::get(LvalueRef::bind(field_ptr!(o, c)),) }) == 1));
+    ({ field_ptr!(o, c).bind_lvalue().take((field_ptr!(o, c))) });
+    assert!((({ field_ptr!(o, c).bind_lvalue_const().get() }) == 0));
+    ({ (o).clone().bind_lvalue().bump() });
+    assert!((({ field_ptr!(o, c).bind_lvalue_const().get() }) == 1));
     CxxVector::push_back_rvalue(
         (field_ptr!(o, v)).bind_lvalue(),
         ((Rc::new(RefCell::new(
-            ({ Counter::get(LvalueRef::bind(field_ptr!(o, c))) }),
+            ({ field_ptr!(o, c).bind_lvalue_const().get() }),
         )))
         .as_pointer())
         .bind_rvalue(),

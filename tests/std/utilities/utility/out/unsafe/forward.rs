@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -55,12 +56,12 @@ pub struct p10_move_constructor_A {
     pub value: i32,
 }
 impl p10_move_constructor_A {
-    pub unsafe fn constructor_1(this: *mut Self, mut value: i32) {
-        (&raw mut (*this).value).write(value);
+    pub unsafe fn constructor_1(self: *mut Self, mut value: i32) {
+        (&raw mut (*self).value).write(value);
     }
-    pub unsafe fn constructor_2(this: *mut Self, other: RvalueRef<p10_move_constructor_A>) {
+    pub unsafe fn constructor_2(self: *mut Self, other: RvalueRef<p10_move_constructor_A>) {
         let other = (other.as_ptr() as *mut p10_move_constructor_A);
-        (&raw mut (*this).value).write((*other).value);
+        (&raw mut (*self).value).write((*other).value);
         (*other).value = 0;
     }
 }
@@ -93,17 +94,17 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl Constructor<(RvalueRef<Self>,)> for p9_move_trivially_copyable_Point {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+    unsafe fn construct(self: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        self.write((*args));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for p10_move_constructor_A {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+    unsafe fn construct(self: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
-        p10_move_constructor_A::constructor_2(__return, RvalueRef::bind(args));
+        p10_move_constructor_A::constructor_2(self, RvalueRef::bind(args));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

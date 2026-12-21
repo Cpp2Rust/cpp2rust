@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -16,17 +17,17 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn operator_not(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const S);
+    pub unsafe fn operator_not(self: LvalueRef<Const<Self>>) -> bool {
+        let this = (self.as_ptr() as *const S);
         return (((*this).v) == (0));
     }
-    pub unsafe fn operator_and(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
-        let this = (this.as_ptr() as *const S);
+    pub unsafe fn operator_and(self: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
+        let this = (self.as_ptr() as *const S);
         let o = (o.as_ptr() as *const S);
         return (((*this).v) != (0)) && (((*o).v) != (0));
     }
-    pub unsafe fn operator_or(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
-        let this = (this.as_ptr() as *const S);
+    pub unsafe fn operator_or(self: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
+        let this = (self.as_ptr() as *const S);
         let o = (o.as_ptr() as *const S);
         return (((*this).v) != (0)) || (((*o).v) != (0));
     }
@@ -40,20 +41,32 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut t: S = S { v: 1 };
     let mut f: S = S { v: 0 };
-    assert!((S::operator_not(LvalueRef::bind(&raw const f),)));
-    assert!((!(S::operator_not(LvalueRef::bind(&raw const t),))));
+    assert!(((&raw const f).bind_lvalue_const().operator_not()));
+    assert!((!((&raw const t).bind_lvalue_const().operator_not())));
     assert!(
         ({
             let _o: *const S = &t;
-            S::operator_and(LvalueRef::bind(&raw const t), LvalueRef::bind(_o))
+            (&raw const t)
+                .bind_lvalue_const()
+                .operator_and(LvalueRef::bind(_o))
         })
     );
-    assert!((!(S::operator_and(LvalueRef::bind(&raw const t), LvalueRef::bind(&f),))));
-    assert!((S::operator_or(LvalueRef::bind(&raw const t), LvalueRef::bind(&f),)));
+    assert!(
+        (!((&raw const t)
+            .bind_lvalue_const()
+            .operator_and(LvalueRef::bind(&f),)))
+    );
+    assert!(
+        ((&raw const t)
+            .bind_lvalue_const()
+            .operator_or(LvalueRef::bind(&f),))
+    );
     assert!(
         (!({
             let _o: *const S = &f;
-            S::operator_or(LvalueRef::bind(&raw const f), LvalueRef::bind(_o))
+            (&raw const f)
+                .bind_lvalue_const()
+                .operator_or(LvalueRef::bind(_o))
         }))
     );
     return 0;

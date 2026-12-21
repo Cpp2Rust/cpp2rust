@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -16,8 +17,8 @@ pub static mut global_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
 #[memberwise(copy_assign)]
 pub struct S {}
 impl Destructible for S {
-    unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut S);
+    unsafe fn destroy(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut S);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)).postfix_inc();
     }
 }
@@ -69,8 +70,8 @@ pub struct EmptyBody {
     pub s: S,
 }
 impl Destructible for EmptyBody {
-    unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut EmptyBody);
+    unsafe fn destroy(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut EmptyBody);
         Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut (*this).s));
     }
 }
@@ -84,8 +85,8 @@ pub struct Templated_char_ {
     pub v: libc::c_char,
 }
 impl Destructible for Templated_char_ {
-    unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Templated_char_);
+    unsafe fn destroy(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut Templated_char_);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) =
             (((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) as usize)
                 .wrapping_add((::std::mem::size_of::<libc::c_char>() as usize))) as i32;
@@ -101,8 +102,8 @@ pub struct Templated_int_ {
     pub v: i32,
 }
 impl Destructible for Templated_int_ {
-    unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Templated_int_);
+    unsafe fn destroy(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut Templated_int_);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) =
             (((*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)) as usize)
                 .wrapping_add((::std::mem::size_of::<i32>() as usize))) as i32;
@@ -118,8 +119,8 @@ pub struct Copied {
     pub v: i32,
 }
 impl Destructible for Copied {
-    unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Copied);
+    unsafe fn destroy(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut Copied);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut global_0)).postfix_inc();
     }
 }
@@ -136,8 +137,8 @@ pub struct Tagged {
     pub tag: i32,
 }
 impl Destructible for Tagged {
-    unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Tagged);
+    unsafe fn destroy(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut Tagged);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut order_1))
             [((*std::cell::LazyCell::force_mut(&mut *&raw mut order_count_2)).postfix_inc())
                 as usize] = (*this).tag;

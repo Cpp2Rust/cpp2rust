@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -16,8 +17,8 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn nested_this(this: LvalueRef<Self>) -> i32 {
-        let this = (this.as_ptr() as *mut S);
+    pub unsafe fn nested_this(self: LvalueRef<Self>) -> i32 {
+        let this = (self.as_ptr() as *mut S);
         let mut outer: FnPtr<fn(i32) -> i32> = lambda!(
             {
                 let this_: *mut S = this;
@@ -67,7 +68,7 @@ unsafe fn main_0() -> i32 {
     x = 100;
     assert!(((outer.call(20,)) == (121)));
     let mut s: S = S { v: 5 };
-    assert!(((S::nested_this(LvalueRef::bind(&raw mut s),)) == (26)));
+    assert!((((&raw mut s).bind_lvalue().nested_this()) == (26)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -26,7 +27,7 @@ pub unsafe trait Animal {
 )]
 pub struct Dog {}
 impl Dog {
-    pub unsafe fn constructor_1(this: *mut Self) {}
+    pub unsafe fn constructor_1(self: *mut Self) {}
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -44,11 +45,11 @@ impl Dog {
 )]
 pub struct Cat {}
 impl Cat {
-    unsafe fn meow(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const Cat);
+    unsafe fn meow(self: LvalueRef<Const<Self>>) -> bool {
+        let this = (self.as_ptr() as *const Cat);
         return true;
     }
-    pub unsafe fn constructor_1(this: *mut Self) {}
+    pub unsafe fn constructor_1(self: *mut Self) {}
 }
 pub fn main() {
     unsafe {

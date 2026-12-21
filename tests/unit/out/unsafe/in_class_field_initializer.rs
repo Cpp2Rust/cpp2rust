@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -17,8 +18,8 @@ pub struct Inner {
     pub y: i32,
 }
 impl Inner {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        self.write(<Self as Default>::default());
     }
 }
 impl Default for Inner {
@@ -38,11 +39,11 @@ pub struct S {
     pub d: Inner,
 }
 impl S {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).a).write(1);
-        (&raw mut (*this).b).write((2 as libc::c_char));
-        (&raw mut (*this).c).write(Inner { x: 3, y: 4 });
-        (&raw mut (*this).d).write(<Inner>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        (&raw mut (*self).a).write(1);
+        (&raw mut (*self).b).write((2 as libc::c_char));
+        (&raw mut (*self).c).write(Inner { x: 3, y: 4 });
+        (&raw mut (*self).d).write(<Inner>::default());
     }
 }
 #[repr(C)]
@@ -55,9 +56,9 @@ pub struct Boxed_int_ {
     pub tag: i32,
 }
 impl Boxed_int_ {
-    pub unsafe fn constructor_1(this: *mut Self, mut x: i32, mut t: i32) {
-        (&raw mut (*this).v).write(x);
-        (&raw mut (*this).tag).write(t);
+    pub unsafe fn constructor_1(self: *mut Self, mut x: i32, mut t: i32) {
+        (&raw mut (*self).v).write(x);
+        (&raw mut (*self).tag).write(t);
     }
 }
 pub fn main() {

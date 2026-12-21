@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -23,18 +24,18 @@ pub struct p2_condition_variable_created_each_iteration_ConvertsToBool {
     pub value: i32,
 }
 impl p2_condition_variable_created_each_iteration_ConvertsToBool {
-    pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
-        field!(this, value).write(value);
+    pub fn constructor_1(self: Ptr<Self>, mut value: i32) {
+        field!(self, value).write(value);
         (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = this.as_pointer();
+    pub fn to_bool(self: LvalueRef<Const<Self>>) -> bool {
+        let this = self.as_pointer();
         return (this.with(|__s| __s.value) != 0);
     }
 }
 impl Destructible for p2_condition_variable_created_each_iteration_ConvertsToBool {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    fn destroy(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
         (*dtorCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -46,11 +47,7 @@ pub fn test_2() {
             condition,
             p2_condition_variable_created_each_iteration_ConvertsToBool::constructor_1(remaining)
         );
-        if !({
-            p2_condition_variable_created_each_iteration_ConvertsToBool::to_bool(LvalueRef::bind(
-                condition.as_pointer(),
-            ))
-        }) {
+        if !({ condition.as_pointer().bind_lvalue_const().to_bool() }) {
             break;
         }
         iterations.prefix_inc();
@@ -80,18 +77,18 @@ pub struct p2_continue_destroys_condition_variable_ConvertsToBool {
     pub value: i32,
 }
 impl p2_continue_destroys_condition_variable_ConvertsToBool {
-    pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
-        field!(this, value).write(value);
+    pub fn constructor_1(self: Ptr<Self>, mut value: i32) {
+        field!(self, value).write(value);
         (*ctorCount_3.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = this.as_pointer();
+    pub fn to_bool(self: LvalueRef<Const<Self>>) -> bool {
+        let this = self.as_pointer();
         return (this.with(|__s| __s.value) != 0);
     }
 }
 impl Destructible for p2_continue_destroys_condition_variable_ConvertsToBool {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    fn destroy(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
         (*dtorCount_4.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -104,11 +101,7 @@ pub fn test_5() {
             condition,
             p2_continue_destroys_condition_variable_ConvertsToBool::constructor_1(remaining)
         );
-        if !({
-            p2_continue_destroys_condition_variable_ConvertsToBool::to_bool(LvalueRef::bind(
-                condition.as_pointer(),
-            ))
-        }) {
+        if !({ condition.as_pointer().bind_lvalue_const().to_bool() }) {
             break;
         }
         remaining.prefix_dec();

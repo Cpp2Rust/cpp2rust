@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -20,22 +21,22 @@ pub struct Tracked {
     pub moves: i32,
 }
 impl Tracked {
-    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).v).write(v);
-        (&raw mut (*this).copies).write(0);
-        (&raw mut (*this).moves).write(0);
+    pub unsafe fn constructor_1(self: *mut Self, mut v: i32) {
+        (&raw mut (*self).v).write(v);
+        (&raw mut (*self).copies).write(0);
+        (&raw mut (*self).moves).write(0);
     }
-    pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Tracked>>) {
+    pub unsafe fn constructor_2(self: *mut Self, o: LvalueRef<Const<Tracked>>) {
         let o = (o.as_ptr() as *const Tracked);
-        (&raw mut (*this).v).write((*o).v);
-        (&raw mut (*this).copies).write((((*o).copies) + (1)));
-        (&raw mut (*this).moves).write((*o).moves);
+        (&raw mut (*self).v).write((*o).v);
+        (&raw mut (*self).copies).write((((*o).copies) + (1)));
+        (&raw mut (*self).moves).write((*o).moves);
     }
-    pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Tracked>) {
+    pub unsafe fn constructor_3(self: *mut Self, o: RvalueRef<Tracked>) {
         let o = (o.as_ptr() as *mut Tracked);
-        (&raw mut (*this).v).write((*o).v);
-        (&raw mut (*this).copies).write((*o).copies);
-        (&raw mut (*this).moves).write((((*o).moves) + (1)));
+        (&raw mut (*self).v).write((*o).v);
+        (&raw mut (*self).copies).write((*o).copies);
+        (&raw mut (*self).moves).write((((*o).moves) + (1)));
         (*o).v = 0;
     }
 }
@@ -48,15 +49,15 @@ pub unsafe fn chosen_overload_1(_a0: RvalueRef<Tracked>) -> Overload {
     return Overload_kRvalueOverload;
 }
 impl Holder {
-    pub unsafe fn constructor_1_1(this: *mut Self, x: LvalueRef<Tracked>) {
+    pub unsafe fn constructor_1_1(self: *mut Self, x: LvalueRef<Tracked>) {
         let x = (x.as_ptr() as *mut Tracked);
-        Tracked::constructor_2(&raw mut (*this).t, LvalueRef::bind(x));
+        Tracked::constructor_2(&raw mut (*self).t, LvalueRef::bind(x));
     }
 }
 impl Holder {
-    pub unsafe fn constructor_1_2(this: *mut Self, x: RvalueRef<Tracked>) {
+    pub unsafe fn constructor_1_2(self: *mut Self, x: RvalueRef<Tracked>) {
         let x = (x.as_ptr() as *mut Tracked);
-        Tracked::constructor_3(&raw mut (*this).t, RvalueRef::bind(x));
+        Tracked::constructor_3(&raw mut (*self).t, RvalueRef::bind(x));
     }
 }
 #[repr(C)]
@@ -67,13 +68,13 @@ pub struct Holder {
     pub t: Tracked,
 }
 impl Holder {
-    pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<Holder>>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: LvalueRef<Const<Holder>>) {
         let _a0 = (_a0.as_ptr() as *const Holder);
-        Tracked::constructor_2(&raw mut (*this).t, LvalueRef::bind(&(*_a0).t));
+        Tracked::constructor_2(&raw mut (*self).t, LvalueRef::bind(&(*_a0).t));
     }
-    pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<Holder>) {
+    pub unsafe fn constructor_4(self: *mut Self, _a0: RvalueRef<Holder>) {
         let _a0 = (_a0.as_ptr() as *mut Holder);
-        Tracked::constructor_3(&raw mut (*this).t, RvalueRef::bind(&mut (*_a0).t));
+        Tracked::constructor_3(&raw mut (*self).t, RvalueRef::bind(&mut (*_a0).t));
     }
 }
 pub unsafe fn forward_once_2(x: LvalueRef<Tracked>) -> Overload {

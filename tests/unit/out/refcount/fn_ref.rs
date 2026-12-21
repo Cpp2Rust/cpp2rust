@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -32,8 +33,8 @@ pub struct Holder {
     pub f: FnPtr<fn(i32) -> i32>,
 }
 impl Holder {
-    pub fn run(this: LvalueRef<Const<Self>>, mut x: i32) -> i32 {
-        let this = this.as_pointer();
+    pub fn run(self: LvalueRef<Const<Self>>, mut x: i32) -> i32 {
+        let this = self.as_pointer();
         return ({ this.with(|__s| __s.f.clone()).call(x) });
     }
 }
@@ -52,7 +53,7 @@ fn main_0() -> i32 {
     let h: Value<Holder> = Rc::new(RefCell::new(Holder {
         f: FnPtr::<fn(i32) -> i32>::new(twice_1),
     }));
-    assert!((({ Holder::run(LvalueRef::bind(h.as_pointer()), 8,) }) == 16));
+    assert!((({ h.as_pointer().bind_lvalue_const().run(8,) }) == 16));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

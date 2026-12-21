@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -16,28 +17,28 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub fn operator_eq(this: LvalueRef<Const<Self>>, mut o: i32) -> bool {
-        let this = this.as_pointer();
+    pub fn operator_eq(self: LvalueRef<Const<Self>>, mut o: i32) -> bool {
+        let this = self.as_pointer();
         return (this.with(|__s| __s.v) == o);
     }
-    pub fn operator_ne(this: LvalueRef<Const<Self>>, mut o: i32) -> bool {
-        let this = this.as_pointer();
+    pub fn operator_ne(self: LvalueRef<Const<Self>>, mut o: i32) -> bool {
+        let this = self.as_pointer();
         return (this.with(|__s| __s.v) != o);
     }
-    pub fn operator_lt(this: LvalueRef<Const<Self>>, mut o: i32) -> bool {
-        let this = this.as_pointer();
+    pub fn operator_lt(self: LvalueRef<Const<Self>>, mut o: i32) -> bool {
+        let this = self.as_pointer();
         return (this.with(|__s| __s.v) < o);
     }
-    pub fn operator_gt(this: LvalueRef<Const<Self>>, mut o: f64) -> bool {
-        let this = this.as_pointer();
+    pub fn operator_gt(self: LvalueRef<Const<Self>>, mut o: f64) -> bool {
+        let this = self.as_pointer();
         return ((this.with(|__s| __s.v) as f64) > o);
     }
-    pub fn operator_le(this: LvalueRef<Const<Self>>, mut o: i64) -> bool {
-        let this = this.as_pointer();
+    pub fn operator_le(self: LvalueRef<Const<Self>>, mut o: i64) -> bool {
+        let this = self.as_pointer();
         return ((this.with(|__s| __s.v) as i64) <= o);
     }
-    pub fn operator_ge(this: LvalueRef<Const<Self>>, mut o: Ptr<i8>) -> bool {
-        let this = this.as_pointer();
+    pub fn operator_ge(self: LvalueRef<Const<Self>>, mut o: Ptr<i8>) -> bool {
+        let this = self.as_pointer();
         return ({ this.with(|__s| __s.v) } >= { (((o.read()) as i32) - (('0' as i8) as i32)) });
     }
 }
@@ -76,17 +77,16 @@ pub fn main() {
 fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(S { v: 5 }));
     let cs: Ptr<S> = s.as_pointer();
-    assert!(({ S::operator_eq(LvalueRef::bind((cs).clone()), 5,) }));
-    assert!(({ S::operator_ne(LvalueRef::bind((cs).clone()), 4,) }));
-    assert!(({ S::operator_lt(LvalueRef::bind((cs).clone()), 6,) }));
-    assert!(({ S::operator_gt(LvalueRef::bind((cs).clone()), 4.5_f64,) }));
-    assert!(({ S::operator_le(LvalueRef::bind((cs).clone()), 5_i64,) }));
+    assert!(({ (cs).clone().bind_lvalue_const().operator_eq(5,) }));
+    assert!(({ (cs).clone().bind_lvalue_const().operator_ne(4,) }));
+    assert!(({ (cs).clone().bind_lvalue_const().operator_lt(6,) }));
+    assert!(({ (cs).clone().bind_lvalue_const().operator_gt(4.5_f64,) }));
+    assert!(({ (cs).clone().bind_lvalue_const().operator_le(5_i64,) }));
     assert!(
         ({
-            S::operator_ge(
-                LvalueRef::bind((cs).clone()),
-                Ptr::<i8>::from_string_literal(b"3"),
-            )
+            (cs).clone()
+                .bind_lvalue_const()
+                .operator_ge(Ptr::<i8>::from_string_literal(b"3"))
         })
     );
     assert!(({ operator_eq_0(5, LvalueRef::bind(s.as_pointer()),) }));

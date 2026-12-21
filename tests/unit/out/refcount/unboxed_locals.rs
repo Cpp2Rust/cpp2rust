@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -83,8 +84,8 @@ pub struct Square {
     pub side: i32,
 }
 impl Square {
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, side).write(2);
+    pub fn constructor_1(self: Ptr<Self>) {
+        field!(self, side).write(2);
     }
 }
 pub fn main() {

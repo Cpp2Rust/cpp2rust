@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -17,14 +18,14 @@ pub struct Guard {
     pub digit: i32,
 }
 impl Guard {
-    pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = this.as_pointer();
+    pub fn to_bool(self: LvalueRef<Const<Self>>) -> bool {
+        let this = self.as_pointer();
         return (this.with(|__s| __s.digit) != 0);
     }
 }
 impl Destructible for Guard {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    fn destroy(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
         printf!(b"%d ", this.with(|__s| __s.digit));
     }
 }
@@ -168,7 +169,7 @@ fn main_0() -> i32 {
             let _dtor_condition = std::mem::DropGuard::new(condition.clone(), |__p| {
                 Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
             });
-            if !({ Guard::to_bool(LvalueRef::bind(condition.as_pointer())) }) {
+            if !({ condition.as_pointer().bind_lvalue_const().to_bool() }) {
                 break;
             }
             'for_body: {

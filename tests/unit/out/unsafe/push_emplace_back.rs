@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -35,20 +36,20 @@ pub struct JPEGData {
     pub app_data: CxxVector<CxxVector<u8>>,
 }
 impl JPEGData {
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<JPEGData>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<JPEGData>) {
         let _a0 = (_a0.as_ptr() as *mut JPEGData);
         Constructor::construct(
-            (&raw mut (*this).com_data),
+            (&raw mut (*self).com_data),
             ((&mut (*_a0).com_data).bind_rvalue(),),
         );
         Constructor::construct(
-            (&raw mut (*this).app_data),
+            (&raw mut (*self).app_data),
             ((&mut (*_a0).app_data).bind_rvalue(),),
         );
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        Constructor::construct((&raw mut (*this).com_data), ());
-        Constructor::construct((&raw mut (*this).app_data), ());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        Constructor::construct((&raw mut (*self).com_data), ());
+        Constructor::construct((&raw mut (*self).app_data), ());
     }
 }
 pub unsafe fn push_param_0(mut dest: *mut CxxVector<CxxVector<u8>>) {
@@ -163,16 +164,16 @@ pub struct Pair {
     pub second: i32,
 }
 impl Pair {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        self.write(<Self as Default>::default());
     }
-    pub unsafe fn constructor_2(this: *mut Self, mut a: i32) {
-        (&raw mut (*this).first).write(a);
-        (&raw mut (*this).second).write(0);
+    pub unsafe fn constructor_2(self: *mut Self, mut a: i32) {
+        (&raw mut (*self).first).write(a);
+        (&raw mut (*self).second).write(0);
     }
-    pub unsafe fn constructor_3(this: *mut Self, mut a: i32, mut b: i32) {
-        (&raw mut (*this).first).write(a);
-        (&raw mut (*this).second).write(((b) * (2)));
+    pub unsafe fn constructor_3(self: *mut Self, mut a: i32, mut b: i32) {
+        (&raw mut (*self).first).write(a);
+        (&raw mut (*self).second).write(((b) * (2)));
     }
 }
 impl Default for Pair {
@@ -356,14 +357,14 @@ pub struct Bytes {
     pub b: [u8; 3],
 }
 impl Bytes {
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Bytes>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<Bytes>) {
         let _a0 = (_a0.as_ptr() as *mut Bytes);
-        Constructor::construct((&raw mut (*this).v), ((&mut (*_a0).v).bind_rvalue(),));
-        (&raw mut (*this).b).write(std::array::from_fn::<_, 3, _>(|__i: usize| (*_a0).b[(__i)]));
+        Constructor::construct((&raw mut (*self).v), ((&mut (*_a0).v).bind_rvalue(),));
+        (&raw mut (*self).b).write(std::array::from_fn::<_, 3, _>(|__i: usize| (*_a0).b[(__i)]));
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        Constructor::construct((&raw mut (*this).v), ());
-        (&raw mut (*this).b).write([0_u8; 3]);
+    pub unsafe fn constructor_1(self: *mut Self) {
+        Constructor::construct((&raw mut (*self).v), ());
+        (&raw mut (*self).b).write([0_u8; 3]);
     }
 }
 pub unsafe fn emplace_from_element_14(mut v: *mut CxxVector<CxxVector<u8>>) {
@@ -432,8 +433,8 @@ pub struct Counted {
     pub seen: usize,
 }
 impl Counted {
-    pub unsafe fn constructor_1(this: *mut Self, mut _a0: i32) {
-        (&raw mut (*this).seen).write(CxxVector::size(
+    pub unsafe fn constructor_1(self: *mut Self, mut _a0: i32) {
+        (&raw mut (*self).seen).write(CxxVector::size(
             ((*std::cell::LazyCell::force_mut(&mut *&raw mut all_counted_16)).cast_const())
                 .bind_lvalue_const(),
         ));
@@ -840,38 +841,38 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl Constructor<(RvalueRef<Self>,)> for Chunk {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+    unsafe fn construct(self: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        self.write((*args));
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Chunk {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+    unsafe fn construct(self: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *const Self);
-        __return.write((*args));
+        self.write((*args));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Pair {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+    unsafe fn construct(self: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        self.write((*args));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Plain {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+    unsafe fn construct(self: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        self.write((*args));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Counted {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+    unsafe fn construct(self: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        self.write((*args));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {

@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -16,8 +17,8 @@ pub struct p1_constructible_from_Meters {
     pub value: i32,
 }
 impl p1_constructible_from_Meters {
-    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, value).write(v);
+    pub fn constructor_1(self: Ptr<Self>, mut v: i32) {
+        field!(self, value).write(v);
     }
 }
 #[derive(TypeTraits)]
@@ -32,8 +33,8 @@ pub struct p1_constructible_from_Ratio {
     pub denominator: i32,
 }
 impl p1_constructible_from_Ratio {
-    pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+    pub fn to_i32(self: LvalueRef<Const<Self>>) -> i32 {
+        let this = self.as_pointer();
         return (this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator));
     }
 }
@@ -81,12 +82,12 @@ pub struct p1_copy_constructible_NonConstCopy {
     pub value: i32,
 }
 impl p1_copy_constructible_NonConstCopy {
-    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, value).write(v);
+    pub fn constructor_1(self: Ptr<Self>, mut v: i32) {
+        field!(self, value).write(v);
     }
-    pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<p1_copy_constructible_NonConstCopy>) {
+    pub fn constructor_2(self: Ptr<Self>, other: LvalueRef<p1_copy_constructible_NonConstCopy>) {
         let other = other.as_pointer();
-        field!(this, value).write((other.with(|__s| __s.value) + 1));
+        field!(self, value).write((other.with(|__s| __s.value) + 1));
     }
 }
 const _: () = assert!(
@@ -119,16 +120,16 @@ fn main_0() -> i32 {
     return 0;
 }
 impl Constructor<(LvalueRef<i32>,)> for p1_constructible_from_Meters {
-    fn construct(__return: Ptr<Self>, __args: (LvalueRef<i32>,)) {
+    fn construct(self: Ptr<Self>, __args: (LvalueRef<i32>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        p1_constructible_from_Meters::constructor_1(__return.clone(), (args.read()));
+        p1_constructible_from_Meters::constructor_1(self.clone(), (args.read()));
     }
 }
 impl ConversionFunction<i32> for p1_constructible_from_Ratio {
     fn convert(__return: Ptr<i32>, from: RvalueRef<Self>) {
         let from = from.as_pointer();
-        __return.write(({ Self::to_i32(LvalueRef::bind((from).clone())) }));
+        __return.write(({ (from).clone().bind_lvalue_const().to_i32() }));
     }
 }
 pub fn __cpp2rust_init_globals() {}

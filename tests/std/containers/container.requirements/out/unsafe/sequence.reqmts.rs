@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -16,8 +17,8 @@ pub struct p38_insert_range_by_conversion_function_Ratio {
     pub num: i32,
 }
 impl p38_insert_range_by_conversion_function_Ratio {
-    pub unsafe fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
+    pub unsafe fn to_i32(self: LvalueRef<Const<Self>>) -> i32 {
+        let this = (self.as_ptr() as *const p38_insert_range_by_conversion_function_Ratio);
         return (*this).num;
     }
 }
@@ -68,12 +69,12 @@ pub struct p38_insert_range_best_conversion_function_Level {
     pub raw_: i32,
 }
 impl p38_insert_range_best_conversion_function_Level {
-    pub unsafe fn to_i16(this: LvalueRef<Const<Self>>) -> i16 {
-        let this = (this.as_ptr() as *const p38_insert_range_best_conversion_function_Level);
+    pub unsafe fn to_i16(self: LvalueRef<Const<Self>>) -> i16 {
+        let this = (self.as_ptr() as *const p38_insert_range_best_conversion_function_Level);
         return ((*this).raw_ as i16);
     }
-    pub unsafe fn to_i64(this: LvalueRef<Const<Self>>) -> i64 {
-        let this = (this.as_ptr() as *const p38_insert_range_best_conversion_function_Level);
+    pub unsafe fn to_i64(self: LvalueRef<Const<Self>>) -> i64 {
+        let this = (self.as_ptr() as *const p38_insert_range_best_conversion_function_Level);
         return (((*this).raw_ as i64) * (100_i64));
     }
 }
@@ -453,20 +454,20 @@ pub struct p67_assign_fill_Element {
     pub value: i32,
 }
 impl p67_assign_fill_Element {
-    pub unsafe fn constructor_1(this: *mut Self, mut value: i32) {
-        (&raw mut (*this).value).write(value);
+    pub unsafe fn constructor_1(self: *mut Self, mut value: i32) {
+        (&raw mut (*self).value).write(value);
     }
-    pub unsafe fn constructor_2(this: *mut Self, other: LvalueRef<Const<p67_assign_fill_Element>>) {
+    pub unsafe fn constructor_2(self: *mut Self, other: LvalueRef<Const<p67_assign_fill_Element>>) {
         let other = (other.as_ptr() as *const p67_assign_fill_Element);
-        (&raw mut (*this).value).write((*other).value);
+        (&raw mut (*self).value).write((*other).value);
     }
 }
 impl CopyAssignable for p67_assign_fill_Element {
     unsafe fn copy_assign(
-        this: LvalueRef<Self>,
+        self: LvalueRef<Self>,
         other: LvalueRef<Const<p67_assign_fill_Element>>,
     ) -> LvalueRef<p67_assign_fill_Element> {
-        let this = (this.as_ptr() as *mut p67_assign_fill_Element);
+        let this = (self.as_ptr() as *mut p67_assign_fill_Element);
         let other = (other.as_ptr() as *const p67_assign_fill_Element);
         (*this).value = (*other).value;
         return LvalueRef::bind(&mut (*this));
@@ -606,27 +607,27 @@ unsafe fn main_0() -> i32 {
 impl ConversionFunction<i64> for p38_insert_range_by_conversion_function_Ratio {
     unsafe fn convert(__return: *mut i64, from: RvalueRef<Self>) {
         let from = (from.as_ptr() as *mut Self);
-        __return.write((Self::to_i32(LvalueRef::bind(&(*from))) as i64));
+        __return.write(((&(*from)).bind_lvalue_const().to_i32() as i64));
     }
 }
 impl ConversionFunction<i32> for p38_insert_range_best_conversion_function_Level {
     unsafe fn convert(__return: *mut i32, from: RvalueRef<Self>) {
         let from = (from.as_ptr() as *mut Self);
-        __return.write((Self::to_i16(LvalueRef::bind(&(*from))) as i32));
+        __return.write(((&(*from)).bind_lvalue_const().to_i16() as i32));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for p67_assign_fill_Element {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+    unsafe fn construct(self: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
-        p67_assign_fill_Element::constructor_2(__return, LvalueRef::bind(args));
+        p67_assign_fill_Element::constructor_2(self, LvalueRef::bind(args));
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for p67_assign_fill_Element {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+    unsafe fn construct(self: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *const Self);
-        p67_assign_fill_Element::constructor_2(__return, LvalueRef::bind(args));
+        p67_assign_fill_Element::constructor_2(self, LvalueRef::bind(args));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -17,8 +18,8 @@ pub struct Eq {
     pub b: i32,
 }
 impl Eq {
-    pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Eq>>) -> bool {
-        let this = (this.as_ptr() as *const Eq);
+    pub unsafe fn operator_eq(self: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Eq>>) -> bool {
+        let this = (self.as_ptr() as *const Eq);
         let _a0 = (_a0.as_ptr() as *const Eq);
         return (((*this).a) == ((*_a0).a)) && (((*this).b) == ((*_a0).b));
     }
@@ -35,10 +36,10 @@ pub struct Cmp {
 }
 impl Cmp {
     pub unsafe fn operator_cmp(
-        this: LvalueRef<Const<Self>>,
+        self: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<Cmp>>,
     ) -> libcc2rs::StrongOrdering {
-        let this = (this.as_ptr() as *const Cmp);
+        let this = (self.as_ptr() as *const Cmp);
         let _a0 = (_a0.as_ptr() as *const Cmp);
         {
             let mut cmp: libcc2rs::StrongOrdering =
@@ -56,8 +57,8 @@ impl Cmp {
         }
         return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
-    pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Cmp>>) -> bool {
-        let this = (this.as_ptr() as *const Cmp);
+    pub unsafe fn operator_eq(self: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Cmp>>) -> bool {
+        let this = (self.as_ptr() as *const Cmp);
         let _a0 = (_a0.as_ptr() as *const Cmp);
         return (((*this).a) == ((*_a0).a)) && (((*this).b) == ((*_a0).b));
     }
@@ -72,16 +73,16 @@ pub struct Both {
     pub a: i32,
 }
 impl Both {
-    pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Both>>) -> bool {
-        let this = (this.as_ptr() as *const Both);
+    pub unsafe fn operator_eq(self: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Both>>) -> bool {
+        let this = (self.as_ptr() as *const Both);
         let _a0 = (_a0.as_ptr() as *const Both);
         return (((*this).a) == ((*_a0).a));
     }
     pub unsafe fn operator_cmp(
-        this: LvalueRef<Const<Self>>,
+        self: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<Both>>,
     ) -> libcc2rs::StrongOrdering {
-        let this = (this.as_ptr() as *const Both);
+        let this = (self.as_ptr() as *const Both);
         let _a0 = (_a0.as_ptr() as *const Both);
         {
             let mut cmp: libcc2rs::StrongOrdering =
@@ -103,10 +104,10 @@ pub struct OrdOnly {
 }
 impl OrdOnly {
     pub unsafe fn operator_cmp(
-        this: LvalueRef<Const<Self>>,
+        self: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<OrdOnly>>,
     ) -> libcc2rs::StrongOrdering {
-        let this = (this.as_ptr() as *const OrdOnly);
+        let this = (self.as_ptr() as *const OrdOnly);
         let _a0 = (_a0.as_ptr() as *const OrdOnly);
         {
             let mut cmp: libcc2rs::StrongOrdering =
@@ -129,10 +130,10 @@ pub struct Inner {
 }
 impl Inner {
     pub unsafe fn operator_cmp(
-        this: LvalueRef<Const<Self>>,
+        self: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<Inner>>,
     ) -> libcc2rs::StrongOrdering {
-        let this = (this.as_ptr() as *const Inner);
+        let this = (self.as_ptr() as *const Inner);
         let _a0 = (_a0.as_ptr() as *const Inner);
         {
             let mut cmp: libcc2rs::StrongOrdering =
@@ -143,8 +144,8 @@ impl Inner {
         }
         return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
-    pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Inner>>) -> bool {
-        let this = (this.as_ptr() as *const Inner);
+    pub unsafe fn operator_eq(self: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Inner>>) -> bool {
+        let this = (self.as_ptr() as *const Inner);
         let _a0 = (_a0.as_ptr() as *const Inner);
         return (((*this).x) == ((*_a0).x));
     }
@@ -161,18 +162,17 @@ pub struct Outer {
 }
 impl Outer {
     pub unsafe fn operator_cmp(
-        this: LvalueRef<Const<Self>>,
+        self: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<Outer>>,
     ) -> libcc2rs::StrongOrdering {
-        let this = (this.as_ptr() as *const Outer);
+        let this = (self.as_ptr() as *const Outer);
         let _a0 = (_a0.as_ptr() as *const Outer);
         {
             let mut cmp: libcc2rs::StrongOrdering = ({
                 let _arg0: *const Inner = &(*_a0).i;
-                Inner::operator_cmp(
-                    LvalueRef::bind(&raw const (*this).i),
-                    LvalueRef::bind(_arg0),
-                )
+                (&raw const (*this).i)
+                    .bind_lvalue_const()
+                    .operator_cmp(LvalueRef::bind(_arg0))
             });
             if !(libcc2rs::is_eq((cmp))) {
                 return cmp;
@@ -187,15 +187,14 @@ impl Outer {
         }
         return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
-    pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Outer>>) -> bool {
-        let this = (this.as_ptr() as *const Outer);
+    pub unsafe fn operator_eq(self: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Outer>>) -> bool {
+        let this = (self.as_ptr() as *const Outer);
         let _a0 = (_a0.as_ptr() as *const Outer);
         return ({
             let _arg0: *const Inner = &(*_a0).i;
-            Inner::operator_eq(
-                LvalueRef::bind(&raw const (*this).i),
-                LvalueRef::bind(_arg0),
-            )
+            (&raw const (*this).i)
+                .bind_lvalue_const()
+                .operator_eq(LvalueRef::bind(_arg0))
         }) && (((*this).y) == ((*_a0).y));
     }
 }
@@ -210,29 +209,28 @@ pub struct Secondary {
 }
 impl Secondary {
     pub unsafe fn operator_eq(
-        this: LvalueRef<Const<Self>>,
+        self: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<Secondary>>,
     ) -> bool {
-        let this = (this.as_ptr() as *const Secondary);
+        let this = (self.as_ptr() as *const Secondary);
         let _a0 = (_a0.as_ptr() as *const Secondary);
         return (((*this).a) == ((*_a0).a));
     }
     pub unsafe fn operator_ne(
-        this: LvalueRef<Const<Self>>,
+        self: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<Secondary>>,
     ) -> bool {
-        let this = (this.as_ptr() as *const Secondary);
+        let this = (self.as_ptr() as *const Secondary);
         let _a0 = (_a0.as_ptr() as *const Secondary);
-        return !(Secondary::operator_eq(
-            LvalueRef::bind(&raw const (*this)),
-            LvalueRef::bind(_a0),
-        ));
+        return !((&raw const (*this))
+            .bind_lvalue_const()
+            .operator_eq(LvalueRef::bind(_a0)));
     }
     pub unsafe fn operator_cmp(
-        this: LvalueRef<Const<Self>>,
+        self: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<Secondary>>,
     ) -> libcc2rs::StrongOrdering {
-        let this = (this.as_ptr() as *const Secondary);
+        let this = (self.as_ptr() as *const Secondary);
         let _a0 = (_a0.as_ptr() as *const Secondary);
         {
             let mut cmp: libcc2rs::StrongOrdering =
@@ -244,23 +242,27 @@ impl Secondary {
         return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
     pub unsafe fn operator_lt(
-        this: LvalueRef<Const<Self>>,
+        self: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<Secondary>>,
     ) -> bool {
-        let this = (this.as_ptr() as *const Secondary);
+        let this = (self.as_ptr() as *const Secondary);
         let _a0 = (_a0.as_ptr() as *const Secondary);
         return libcc2rs::is_lt(
-            (Secondary::operator_cmp(LvalueRef::bind(&raw const (*this)), LvalueRef::bind(_a0))),
+            ((&raw const (*this))
+                .bind_lvalue_const()
+                .operator_cmp(LvalueRef::bind(_a0))),
         );
     }
     pub unsafe fn operator_ge(
-        this: LvalueRef<Const<Self>>,
+        self: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<Secondary>>,
     ) -> bool {
-        let this = (this.as_ptr() as *const Secondary);
+        let this = (self.as_ptr() as *const Secondary);
         let _a0 = (_a0.as_ptr() as *const Secondary);
         return libcc2rs::is_gteq(
-            (Secondary::operator_cmp(LvalueRef::bind(&raw const (*this)), LvalueRef::bind(_a0))),
+            ((&raw const (*this))
+                .bind_lvalue_const()
+                .operator_cmp(LvalueRef::bind(_a0))),
         );
     }
 }
@@ -275,10 +277,10 @@ pub struct PtrMember {
 }
 impl PtrMember {
     pub unsafe fn operator_cmp(
-        this: LvalueRef<Const<Self>>,
+        self: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<PtrMember>>,
     ) -> libcc2rs::StrongOrdering {
-        let this = (this.as_ptr() as *const PtrMember);
+        let this = (self.as_ptr() as *const PtrMember);
         let _a0 = (_a0.as_ptr() as *const PtrMember);
         {
             let mut cmp: libcc2rs::StrongOrdering =
@@ -290,10 +292,10 @@ impl PtrMember {
         return (libcc2rs::STRONG_ORDERING_EQUAL);
     }
     pub unsafe fn operator_eq(
-        this: LvalueRef<Const<Self>>,
+        self: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<PtrMember>>,
     ) -> bool {
-        let this = (this.as_ptr() as *const PtrMember);
+        let this = (self.as_ptr() as *const PtrMember);
         let _a0 = (_a0.as_ptr() as *const PtrMember);
         return (((*this).p) == ((*_a0).p));
     }
@@ -308,32 +310,48 @@ unsafe fn main_0() -> i32 {
     let mut e1: Eq = Eq { a: 1, b: 2 };
     let mut e2: Eq = Eq { a: 1, b: 2 };
     let mut e3: Eq = Eq { a: 1, b: 3 };
-    assert!((Eq::operator_eq(LvalueRef::bind(&raw const e1), LvalueRef::bind(&e2),)));
-    assert!((!(Eq::operator_eq(LvalueRef::bind(&raw const e1), LvalueRef::bind(&e3),))));
+    assert!(
+        ((&raw const e1)
+            .bind_lvalue_const()
+            .operator_eq(LvalueRef::bind(&e2),))
+    );
+    assert!(
+        (!((&raw const e1)
+            .bind_lvalue_const()
+            .operator_eq(LvalueRef::bind(&e3),)))
+    );
     let mut c1: Cmp = Cmp { a: 1, b: 2 };
     let mut c2: Cmp = Cmp { a: 1, b: 3 };
     let mut c3: Cmp = Cmp { a: 2, b: 0 };
     let mut c4: Cmp = Cmp { a: 1, b: 9 };
     assert!(
         (libcc2rs::is_lt(
-            (Cmp::operator_cmp(LvalueRef::bind(&raw const c1), LvalueRef::bind(&c2),))
+            ((&raw const c1)
+                .bind_lvalue_const()
+                .operator_cmp(LvalueRef::bind(&c2),))
         ))
     );
     assert!(
         (libcc2rs::is_gt(
-            (Cmp::operator_cmp(LvalueRef::bind(&raw const c3), LvalueRef::bind(&c4),))
+            ((&raw const c3)
+                .bind_lvalue_const()
+                .operator_cmp(LvalueRef::bind(&c4),))
         ))
     );
     assert!(
         ({
             let _arg0: *const Cmp = &c1;
-            Cmp::operator_eq(LvalueRef::bind(&raw const c1), LvalueRef::bind(_arg0))
+            (&raw const c1)
+                .bind_lvalue_const()
+                .operator_eq(LvalueRef::bind(_arg0))
         })
     );
     assert!(
         ({
             let __a = libcc2rs::PartialOrdering::from(
-                (Cmp::operator_cmp(LvalueRef::bind(&raw const c1), LvalueRef::bind(&c2))),
+                ((&raw const c1)
+                    .bind_lvalue_const()
+                    .operator_cmp(LvalueRef::bind(&c2))),
             );
             let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_LESS));
             libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
@@ -345,26 +363,34 @@ unsafe fn main_0() -> i32 {
     let mut b2: Both = Both { a: 2 };
     assert!(
         (libcc2rs::is_lt(
-            (Both::operator_cmp(LvalueRef::bind(&raw const b1), LvalueRef::bind(&b2),))
+            ((&raw const b1)
+                .bind_lvalue_const()
+                .operator_cmp(LvalueRef::bind(&b2),))
         ))
     );
     assert!(
         ({
             let _arg0: *const Both = &b2;
-            Both::operator_eq(LvalueRef::bind(&raw const b2), LvalueRef::bind(_arg0))
+            (&raw const b2)
+                .bind_lvalue_const()
+                .operator_eq(LvalueRef::bind(_arg0))
         })
     );
     let mut o1: OrdOnly = OrdOnly { a: 1 };
     let mut o2: OrdOnly = OrdOnly { a: 2 };
     assert!(
         (libcc2rs::is_lt(
-            (OrdOnly::operator_cmp(LvalueRef::bind(&raw const o1), LvalueRef::bind(&o2),))
+            ((&raw const o1)
+                .bind_lvalue_const()
+                .operator_cmp(LvalueRef::bind(&o2),))
         ))
     );
     assert!(
         ({
             let __a = libcc2rs::PartialOrdering::from(
-                (OrdOnly::operator_cmp(LvalueRef::bind(&raw const o2), LvalueRef::bind(&o1))),
+                ((&raw const o2)
+                    .bind_lvalue_const()
+                    .operator_cmp(LvalueRef::bind(&o1))),
             );
             let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_GREATER));
             libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
@@ -386,14 +412,22 @@ unsafe fn main_0() -> i32 {
     };
     assert!(
         (libcc2rs::is_lt(
-            (Outer::operator_cmp(LvalueRef::bind(&raw const x1), LvalueRef::bind(&x2),))
+            ((&raw const x1)
+                .bind_lvalue_const()
+                .operator_cmp(LvalueRef::bind(&x2),))
         ))
     );
-    assert!((Outer::operator_eq(LvalueRef::bind(&raw const x1), LvalueRef::bind(&x3),)));
+    assert!(
+        ((&raw const x1)
+            .bind_lvalue_const()
+            .operator_eq(LvalueRef::bind(&x3),))
+    );
     assert!(
         ({
             let __a = libcc2rs::PartialOrdering::from(
-                (Outer::operator_cmp(LvalueRef::bind(&raw const x2), LvalueRef::bind(&x1))),
+                ((&raw const x2)
+                    .bind_lvalue_const()
+                    .operator_cmp(LvalueRef::bind(&x1))),
             );
             let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_GREATER));
             libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
@@ -403,10 +437,26 @@ unsafe fn main_0() -> i32 {
     );
     let mut s1: Secondary = Secondary { a: 1 };
     let mut s2: Secondary = Secondary { a: 2 };
-    assert!((Secondary::operator_ne(LvalueRef::bind(&raw const s1), LvalueRef::bind(&s2),)));
-    assert!((Secondary::operator_lt(LvalueRef::bind(&raw const s1), LvalueRef::bind(&s2),)));
-    assert!((Secondary::operator_ge(LvalueRef::bind(&raw const s2), LvalueRef::bind(&s1),)));
-    assert!((!(Secondary::operator_lt(LvalueRef::bind(&raw const s2), LvalueRef::bind(&s1),))));
+    assert!(
+        ((&raw const s1)
+            .bind_lvalue_const()
+            .operator_ne(LvalueRef::bind(&s2),))
+    );
+    assert!(
+        ((&raw const s1)
+            .bind_lvalue_const()
+            .operator_lt(LvalueRef::bind(&s2),))
+    );
+    assert!(
+        ((&raw const s2)
+            .bind_lvalue_const()
+            .operator_ge(LvalueRef::bind(&s1),))
+    );
+    assert!(
+        (!((&raw const s2)
+            .bind_lvalue_const()
+            .operator_lt(LvalueRef::bind(&s1),)))
+    );
     let mut arr: [i32; 2] = [0, 0];
     let mut p1: PtrMember = PtrMember {
         p: arr.as_mut_ptr(),
@@ -419,14 +469,22 @@ unsafe fn main_0() -> i32 {
     };
     assert!(
         (libcc2rs::is_lt(
-            (PtrMember::operator_cmp(LvalueRef::bind(&raw const p1), LvalueRef::bind(&p2),))
+            ((&raw const p1)
+                .bind_lvalue_const()
+                .operator_cmp(LvalueRef::bind(&p2),))
         ))
     );
-    assert!((PtrMember::operator_eq(LvalueRef::bind(&raw const p1), LvalueRef::bind(&p3),)));
+    assert!(
+        ((&raw const p1)
+            .bind_lvalue_const()
+            .operator_eq(LvalueRef::bind(&p3),))
+    );
     assert!(
         ({
             let __a = libcc2rs::PartialOrdering::from(
-                (PtrMember::operator_cmp(LvalueRef::bind(&raw const p2), LvalueRef::bind(&p1))),
+                ((&raw const p2)
+                    .bind_lvalue_const()
+                    .operator_cmp(LvalueRef::bind(&p1))),
             );
             let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_GREATER));
             libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)

@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -26,8 +27,8 @@ pub struct Graph {
     pub adj: *mut *mut GraphNode,
 }
 impl Graph {
-    pub unsafe fn push(this: LvalueRef<Const<Self>>, mut src: u32, mut dst: u32) {
-        let this = (this.as_ptr() as *const Graph);
+    pub unsafe fn push(self: LvalueRef<Const<Self>>, mut src: u32, mut dst: u32) {
+        let this = (self.as_ptr() as *const Graph);
         (*(*this).adj.offset((src) as isize)) = (Box::leak(Box::new(GraphNode {
             dst: dst,
             next: (*(*this).adj.offset((src) as isize)),
@@ -47,11 +48,11 @@ pub struct Partial {
     pub p: *mut i32,
 }
 impl Partial {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        self.write(<Self as Default>::default());
     }
-    pub unsafe fn constructor_2(this: *mut Self, mut q: *mut i32) {
-        (&raw mut (*this).p).write(q);
+    pub unsafe fn constructor_2(self: *mut Self, mut q: *mut i32) {
+        (&raw mut (*self).p).write(q);
     }
 }
 impl Default for Partial {

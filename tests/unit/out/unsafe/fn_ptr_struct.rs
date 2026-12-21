@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -45,16 +46,16 @@ pub struct MoveOnly {
     pub data_: i32,
 }
 impl MoveOnly {
-    pub unsafe fn constructor_1(this: *mut Self, mut data: i32) {
-        (&raw mut (*this).data_).write(data);
+    pub unsafe fn constructor_1(self: *mut Self, mut data: i32) {
+        (&raw mut (*self).data_).write(data);
     }
-    pub unsafe fn constructor_2(this: *mut Self, x: RvalueRef<MoveOnly>) {
+    pub unsafe fn constructor_2(self: *mut Self, x: RvalueRef<MoveOnly>) {
         let x = (x.as_ptr() as *mut MoveOnly);
-        (&raw mut (*this).data_).write((*x).data_);
+        (&raw mut (*self).data_).write((*x).data_);
         (*x).data_ = 0;
     }
-    pub unsafe fn get(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const MoveOnly);
+    pub unsafe fn get(self: LvalueRef<Const<Self>>) -> i32 {
+        let this = (self.as_ptr() as *const MoveOnly);
         return (*this).data_;
     }
 }
@@ -66,7 +67,7 @@ pub unsafe fn scale_move_only_3(__return: *mut MoveOnly, x: ParameterObject<Move
     let x = (x.as_ptr() as *mut MoveOnly);
     MoveOnly::constructor_1(
         __return,
-        ((MoveOnly::get(LvalueRef::bind(&raw const (*x)))) * (10)),
+        (((&raw const (*x)).bind_lvalue_const().get()) * (10)),
     );
     return;
 }
@@ -103,7 +104,7 @@ unsafe fn main_0() -> i32 {
     assert!(((h1.cb) == (h2.cb)));
     let mut mk: Option<unsafe fn(*mut MoveOnly)> = Some(make_move_only_2);
     object!(m, (MoveOnly), |m| (mk).unwrap()(m,));
-    assert!(((MoveOnly::get(LvalueRef::bind(&raw const m),)) == (4)));
+    assert!((((&raw const m).bind_lvalue_const().get()) == (4)));
     let mut sc: Option<unsafe fn(*mut MoveOnly, ParameterObject<MoveOnly>)> =
         Some(scale_move_only_3);
     object!(n, (MoveOnly), |n| {
@@ -116,8 +117,8 @@ unsafe fn main_0() -> i32 {
             (sc).unwrap()(n, ParameterObject::bind(&mut __tmp_0))
         })
     });
-    assert!(((MoveOnly::get(LvalueRef::bind(&raw const n),)) == (40)));
-    assert!(((MoveOnly::get(LvalueRef::bind(&raw const m),)) == (0)));
+    assert!((((&raw const n).bind_lvalue_const().get()) == (40)));
+    assert!((((&raw const m).bind_lvalue_const().get()) == (0)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

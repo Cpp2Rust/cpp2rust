@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -17,14 +18,14 @@ pub struct Tracker {
     pub tag: i32,
 }
 impl Tracker {
-    pub fn constructor_1(this: Ptr<Self>, mut tag: i32) {
-        field!(this, tag).write(tag);
+    pub fn constructor_1(self: Ptr<Self>, mut tag: i32) {
+        field!(self, tag).write(tag);
         printf!(b"construct %d\n", tag);
     }
 }
 impl Destructible for Tracker {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    fn destroy(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
         printf!(b"destroy %d\n", this.with(|__s| __s.tag));
     }
 }

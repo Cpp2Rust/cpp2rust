@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -18,8 +19,8 @@ const _: () = assert!(
 #[byte_size(1)]
 pub struct Sized {}
 impl Sized {
-    pub fn size(this: LvalueRef<Self>) -> i32 {
-        let this = this.as_pointer();
+    pub fn size(self: LvalueRef<Self>) -> i32 {
+        let this = self.as_pointer();
         return 4;
     }
 }

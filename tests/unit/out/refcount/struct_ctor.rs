@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -18,22 +19,22 @@ pub struct StructWithCtor {
     x2_: i32,
 }
 impl StructWithCtor {
-    pub fn constructor_1(this: Ptr<Self>, mut x1: i32, mut x2: i32) {
-        field!(this, x1_).write(x1);
-        field!(this, x2_).write(x2);
-        field!(this, x1_).with_mut(|__v| {
+    pub fn constructor_1(self: Ptr<Self>, mut x1: i32, mut x2: i32) {
+        field!(self, x1_).write(x1);
+        field!(self, x2_).write(x2);
+        field!(self, x1_).with_mut(|__v| {
             __v.prefix_inc();
         });
-        field!(this, x2_).with_mut(|__v| {
+        field!(self, x2_).with_mut(|__v| {
             __v.prefix_dec();
         });
     }
-    pub fn x1(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<i32>> {
-        let this = this.as_pointer();
+    pub fn x1(self: LvalueRef<Const<Self>>) -> LvalueRef<Const<i32>> {
+        let this = self.as_pointer();
         return LvalueRef::bind(field_ptr!(this, x1_));
     }
-    pub fn x2(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<i32>> {
-        let this = this.as_pointer();
+    pub fn x2(self: LvalueRef<Const<Self>>) -> LvalueRef<Const<i32>> {
+        let this = self.as_pointer();
         return LvalueRef::bind(field_ptr!(this, x2_));
     }
 }
@@ -51,8 +52,8 @@ pub struct Value_ {
     pub v: i32,
 }
 impl Value_ {
-    pub fn constructor_1(this: Ptr<Self>, mut u: i32) {
-        field!(this, v).write(u);
+    pub fn constructor_1(self: Ptr<Self>, mut u: i32) {
+        field!(self, v).write(u);
     }
 }
 #[derive(TypeTraits)]
@@ -69,9 +70,9 @@ pub struct Ptr_ {
     pub v2: Value_,
 }
 impl Ptr_ {
-    pub fn constructor_1(this: Ptr<Self>) {
-        Value_::constructor_1(field_ptr!(this, v1), 11);
-        Value_::constructor_1(field_ptr!(this, v2), 22);
+    pub fn constructor_1(self: Ptr<Self>) {
+        Value_::constructor_1(field_ptr!(self, v1), 11);
+        Value_::constructor_1(field_ptr!(self, v2), 22);
     }
 }
 pub fn main() {
@@ -86,11 +87,11 @@ fn main_0() -> i32 {
             .as_pointer()
             .read())
             == 3)
-            && ((({ StructWithCtor::x1(LvalueRef::bind(struct_with_ctor.as_pointer()),) })
+            && ((({ struct_with_ctor.as_pointer().bind_lvalue_const().x1() })
                 .as_pointer()
                 .read())
                 == 2))
-            && ((({ StructWithCtor::x2(LvalueRef::bind(struct_with_ctor.as_pointer()),) })
+            && ((({ struct_with_ctor.as_pointer().bind_lvalue_const().x2() })
                 .as_pointer()
                 .read())
                 == 1))

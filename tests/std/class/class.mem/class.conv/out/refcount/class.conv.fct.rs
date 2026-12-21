@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -16,8 +17,8 @@ pub struct p2_non_const_conversion_function_Gauge {
     pub value: i64,
 }
 impl p2_non_const_conversion_function_Gauge {
-    pub fn to_i64(this: LvalueRef<Self>) -> i64 {
-        let this = this.as_pointer();
+    pub fn to_i64(self: LvalueRef<Self>) -> i64 {
+        let this = self.as_pointer();
         return field!(this, value).with_mut(|__v| __v.prefix_inc().clone());
     }
 }
@@ -26,8 +27,7 @@ pub fn test_0() {
         Rc::new(RefCell::new(p2_non_const_conversion_function_Gauge {
             value: 20_i64,
         }));
-    let mut converted: i64 =
-        ({ p2_non_const_conversion_function_Gauge::to_i64(LvalueRef::bind(gauge.as_pointer())) });
+    let mut converted: i64 = ({ gauge.as_pointer().bind_lvalue().to_i64() });
     assert!((converted == 21_i64));
     assert!(({ (*gauge.borrow()).value } == 21_i64));
 }
@@ -43,8 +43,8 @@ pub struct p2_implicit_conversion_function_Ratio {
     pub denominator: i32,
 }
 impl p2_implicit_conversion_function_Ratio {
-    pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+    pub fn to_i32(self: LvalueRef<Const<Self>>) -> i32 {
+        let this = self.as_pointer();
         return (this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator));
     }
 }
@@ -54,8 +54,7 @@ pub fn test_1() {
             numerator: 9,
             denominator: 3,
         }));
-    let mut value: i32 =
-        ({ p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind(ratio.as_pointer())) });
+    let mut value: i32 = ({ ratio.as_pointer().bind_lvalue_const().to_i32() });
     assert!((value == 3));
     let source: Value<(
         Value<p2_implicit_conversion_function_Ratio>,
@@ -101,8 +100,8 @@ pub struct p2_explicit_conversion_function_Flag {
     pub value: i32,
 }
 impl p2_explicit_conversion_function_Flag {
-    pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = this.as_pointer();
+    pub fn to_bool(self: LvalueRef<Const<Self>>) -> bool {
+        let this = self.as_pointer();
         return (this.with(|__s| __s.value) != 0);
     }
 }
@@ -115,12 +114,9 @@ pub fn test_2() {
         Rc::new(RefCell::new(p2_explicit_conversion_function_Flag {
             value: 0,
         }));
-    assert!(({ p2_explicit_conversion_function_Flag::to_bool(LvalueRef::bind(on.as_pointer()),) }));
-    assert!(
-        (!({ p2_explicit_conversion_function_Flag::to_bool(LvalueRef::bind(off.as_pointer()),) }))
-    );
-    let mut cast: bool =
-        ({ p2_explicit_conversion_function_Flag::to_bool(LvalueRef::bind(on.as_pointer())) });
+    assert!(({ on.as_pointer().bind_lvalue_const().to_bool() }));
+    assert!((!({ off.as_pointer().bind_lvalue_const().to_bool() })));
+    let mut cast: bool = ({ on.as_pointer().bind_lvalue_const().to_bool() });
     assert!((cast));
 }
 #[derive(TypeTraits)]
@@ -133,15 +129,15 @@ pub struct p2_conversion_function_to_class_Celsius {
     pub degrees: i32,
 }
 impl p2_conversion_function_to_class_Celsius {
-    pub fn constructor_1(this: Ptr<Self>, mut d: i32) {
-        field!(this, degrees).write(d);
+    pub fn constructor_1(self: Ptr<Self>, mut d: i32) {
+        field!(self, degrees).write(d);
     }
     pub fn constructor_2(
-        this: Ptr<Self>,
+        self: Ptr<Self>,
         other: LvalueRef<Const<p2_conversion_function_to_class_Celsius>>,
     ) {
         let other = other.as_pointer();
-        field!(this, degrees).write((other.with(|__s| __s.degrees) + 100));
+        field!(self, degrees).write((other.with(|__s| __s.degrees) + 100));
     }
 }
 #[derive(TypeTraits)]
@@ -155,10 +151,10 @@ pub struct p2_conversion_function_to_class_Kelvin {
 }
 impl p2_conversion_function_to_class_Kelvin {
     pub fn to_p2_conversion_function_to_class_Celsius(
-        this: LvalueRef<Const<Self>>,
+        self: LvalueRef<Const<Self>>,
         __return: Ptr<p2_conversion_function_to_class_Celsius>,
     ) {
-        let this = this.as_pointer();
+        let this = self.as_pointer();
         p2_conversion_function_to_class_Celsius::constructor_1(
             __return.clone(),
             (this.with(|__s| __s.degrees) - 273),
@@ -175,10 +171,10 @@ pub fn test_3() {
         celsius,
         (p2_conversion_function_to_class_Celsius),
         |celsius| ({
-            p2_conversion_function_to_class_Kelvin::to_p2_conversion_function_to_class_Celsius(
-                LvalueRef::bind(kelvin.as_pointer()),
-                celsius.clone(),
-            )
+            kelvin
+                .as_pointer()
+                .bind_lvalue_const()
+                .to_p2_conversion_function_to_class_Celsius(celsius.clone())
         })
     );
     assert!(({ (*celsius.borrow()).degrees } == 27));
@@ -193,8 +189,8 @@ pub struct p1_conversion_function_to_reference_Holder {
     pub value: i32,
 }
 impl p1_conversion_function_to_reference_Holder {
-    pub fn to_pmuti32(this: LvalueRef<Self>) -> LvalueRef<i32> {
-        let this = this.as_pointer();
+    pub fn to_pmuti32(self: LvalueRef<Self>) -> LvalueRef<i32> {
+        let this = self.as_pointer();
         return LvalueRef::bind(field_ptr!(this, value));
     }
 }
@@ -203,10 +199,7 @@ pub fn test_4() {
         Rc::new(RefCell::new(p1_conversion_function_to_reference_Holder {
             value: 1,
         }));
-    let ref_: Ptr<i32> = ({
-        p1_conversion_function_to_reference_Holder::to_pmuti32(LvalueRef::bind(holder.as_pointer()))
-    })
-    .as_pointer();
+    let ref_: Ptr<i32> = ({ holder.as_pointer().bind_lvalue().to_pmuti32() }).as_pointer();
     ref_.write(5);
     assert!(({ (*holder.borrow()).value } == 5));
 }
@@ -225,13 +218,13 @@ fn main_0() -> i32 {
 impl ConversionFunction<i32> for p2_implicit_conversion_function_Ratio {
     fn convert(__return: Ptr<i32>, from: RvalueRef<Self>) {
         let from = from.as_pointer();
-        __return.write(({ Self::to_i32(LvalueRef::bind((from).clone())) }));
+        __return.write(({ (from).clone().bind_lvalue_const().to_i32() }));
     }
 }
 impl ConversionFunction<i64> for p2_implicit_conversion_function_Ratio {
     fn convert(__return: Ptr<i64>, from: RvalueRef<Self>) {
         let from = from.as_pointer();
-        __return.write((({ Self::to_i32(LvalueRef::bind((from).clone())) }) as i64));
+        __return.write((({ (from).clone().bind_lvalue_const().to_i32() }) as i64));
     }
 }
 pub fn __cpp2rust_init_globals() {}

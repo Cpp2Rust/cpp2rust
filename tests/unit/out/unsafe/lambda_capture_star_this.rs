@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -16,12 +17,12 @@ pub struct S {
     pub n: i32,
 }
 impl S {
-    pub unsafe fn twice(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const S);
+    pub unsafe fn twice(self: LvalueRef<Const<Self>>) -> i32 {
+        let this = (self.as_ptr() as *const S);
         return (((*this).n) * (2));
     }
-    pub unsafe fn modify_copy(this: LvalueRef<Self>) -> i32 {
-        let this = (this.as_ptr() as *mut S);
+    pub unsafe fn modify_copy(self: LvalueRef<Self>) -> i32 {
+        let this = (self.as_ptr() as *mut S);
         let mut f: FnPtr<fn() -> i32> = lambda!(
             {
                 let this_: S = (*this);
@@ -34,21 +35,21 @@ impl S {
         let mut r: i32 = f.call();
         return (((r) * (100)) + ((*this).n));
     }
-    pub unsafe fn snapshot(this: LvalueRef<Self>) -> i32 {
-        let this = (this.as_ptr() as *mut S);
+    pub unsafe fn snapshot(self: LvalueRef<Self>) -> i32 {
+        let this = (self.as_ptr() as *mut S);
         let mut f: FnPtr<fn() -> i32> = lambda!(
             {
                 let this_: S = (*this);
             },
             || -> i32 {
-                return S::twice(LvalueRef::bind(&raw const (*(&raw mut this_))));
+                return (&raw const (*(&raw mut this_))).bind_lvalue_const().twice();
             }
         );
         (*this).n = 99;
         return f.call();
     }
-    pub unsafe fn mixed(this: LvalueRef<Self>, mut k: i32) -> i32 {
-        let this = (this.as_ptr() as *mut S);
+    pub unsafe fn mixed(self: LvalueRef<Self>, mut k: i32) -> i32 {
+        let this = (self.as_ptr() as *mut S);
         let mut f: FnPtr<fn() -> i32> = lambda!(
             {
                 let this_: S = (*this);
@@ -70,11 +71,11 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut s: S = S { n: 1 };
-    assert!(((S::modify_copy(LvalueRef::bind(&raw mut s),)) == (1101)));
+    assert!((((&raw mut s).bind_lvalue().modify_copy()) == (1101)));
     assert!(((s.n) == (1)));
-    assert!(((S::snapshot(LvalueRef::bind(&raw mut s),)) == (2)));
+    assert!((((&raw mut s).bind_lvalue().snapshot()) == (2)));
     assert!(((s.n) == (99)));
-    assert!(((S::mixed(LvalueRef::bind(&raw mut s), 1,)) == (100)));
+    assert!((((&raw mut s).bind_lvalue().mixed(1,)) == (100)));
     assert!(((s.n) == (0)));
     return 0;
 }

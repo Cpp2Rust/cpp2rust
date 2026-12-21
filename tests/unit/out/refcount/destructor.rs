@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -17,8 +18,8 @@ thread_local!(
 #[byte_size(1)]
 pub struct S {}
 impl Destructible for S {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    fn destroy(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
         (*global_0.with(Value::clone).borrow_mut()).postfix_inc();
     }
 }
@@ -81,8 +82,8 @@ pub struct EmptyBody {
     pub s: S,
 }
 impl Destructible for EmptyBody {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    fn destroy(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
         Destructible::destroy(ReferenceBinding::bind_lvalue(field_ptr!(this, s)));
     }
 }
@@ -97,8 +98,8 @@ pub struct Templated_char_ {
     pub v: i8,
 }
 impl Destructible for Templated_char_ {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    fn destroy(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
         global_0.with(|rc| {
             *rc.borrow_mut() = {
                 ((global_0.with(|rc| *rc.borrow()) as usize)
@@ -118,8 +119,8 @@ pub struct Templated_int_ {
     pub v: i32,
 }
 impl Destructible for Templated_int_ {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    fn destroy(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
         global_0.with(|rc| {
             *rc.borrow_mut() = {
                 ((global_0.with(|rc| *rc.borrow()) as usize)
@@ -139,8 +140,8 @@ pub struct Copied {
     pub v: i32,
 }
 impl Destructible for Copied {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    fn destroy(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
         (*global_0.with(Value::clone).borrow_mut()).postfix_inc();
     }
 }
@@ -162,8 +163,8 @@ pub struct Tagged {
     pub tag: i32,
 }
 impl Destructible for Tagged {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    fn destroy(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
         (*order_1.with(Value::clone).borrow_mut())
             [((*order_count_2.with(Value::clone).borrow_mut()).postfix_inc()) as usize] =
             this.with(|__s| __s.tag);

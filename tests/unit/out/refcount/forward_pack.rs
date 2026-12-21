@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -24,22 +25,22 @@ pub struct Tracked {
     pub moves: i32,
 }
 impl Tracked {
-    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, v).write(v);
-        field!(this, copies).write(0);
-        field!(this, moves).write(0);
+    pub fn constructor_1(self: Ptr<Self>, mut v: i32) {
+        field!(self, v).write(v);
+        field!(self, copies).write(0);
+        field!(self, moves).write(0);
     }
-    pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Tracked>>) {
+    pub fn constructor_2(self: Ptr<Self>, o: LvalueRef<Const<Tracked>>) {
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
-        field!(this, copies).write((o.with(|__s| __s.copies) + 1));
-        field!(this, moves).write(o.with(|__s| __s.moves));
+        field!(self, v).write(o.with(|__s| __s.v));
+        field!(self, copies).write((o.with(|__s| __s.copies) + 1));
+        field!(self, moves).write(o.with(|__s| __s.moves));
     }
-    pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Tracked>) {
+    pub fn constructor_3(self: Ptr<Self>, o: RvalueRef<Tracked>) {
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
-        field!(this, copies).write(o.with(|__s| __s.copies));
-        field!(this, moves).write((o.with(|__s| __s.moves) + 1));
+        field!(self, v).write(o.with(|__s| __s.v));
+        field!(self, copies).write(o.with(|__s| __s.copies));
+        field!(self, moves).write((o.with(|__s| __s.moves) + 1));
         field!(o, v).write(0);
     }
 }
@@ -110,11 +111,11 @@ pub fn forward_pack_7(
     return digits;
 }
 impl Pair {
-    pub fn constructor_1_1(this: Ptr<Self>, x: LvalueRef<Tracked>, y: RvalueRef<Tracked>) {
+    pub fn constructor_1_1(self: Ptr<Self>, x: LvalueRef<Tracked>, y: RvalueRef<Tracked>) {
         let x = x.as_pointer();
         let y = y.as_pointer();
-        Tracked::constructor_2(field_ptr!(this, a), LvalueRef::bind((x).clone()));
-        Tracked::constructor_3(field_ptr!(this, b), RvalueRef::bind((y).clone()));
+        Tracked::constructor_2(field_ptr!(self, a), LvalueRef::bind((x).clone()));
+        Tracked::constructor_3(field_ptr!(self, b), RvalueRef::bind((y).clone()));
     }
 }
 #[derive(TypeTraits)]
@@ -130,15 +131,15 @@ pub struct Pair {
     pub b: Tracked,
 }
 impl Pair {
-    pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<Pair>>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: LvalueRef<Const<Pair>>) {
         let _a0 = _a0.as_pointer();
-        Tracked::constructor_2(field_ptr!(this, a), LvalueRef::bind(field_ptr!(_a0, a)));
-        Tracked::constructor_2(field_ptr!(this, b), LvalueRef::bind(field_ptr!(_a0, b)));
+        Tracked::constructor_2(field_ptr!(self, a), LvalueRef::bind(field_ptr!(_a0, a)));
+        Tracked::constructor_2(field_ptr!(self, b), LvalueRef::bind(field_ptr!(_a0, b)));
     }
-    pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<Pair>) {
+    pub fn constructor_4(self: Ptr<Self>, _a0: RvalueRef<Pair>) {
         let _a0 = _a0.as_pointer();
-        Tracked::constructor_3(field_ptr!(this, a), RvalueRef::bind(field_ptr!(_a0, a)));
-        Tracked::constructor_3(field_ptr!(this, b), RvalueRef::bind(field_ptr!(_a0, b)));
+        Tracked::constructor_3(field_ptr!(self, a), RvalueRef::bind(field_ptr!(_a0, a)));
+        Tracked::constructor_3(field_ptr!(self, b), RvalueRef::bind(field_ptr!(_a0, b)));
     }
 }
 pub fn forward_pack_into_ctor_8(

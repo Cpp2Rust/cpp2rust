@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -16,40 +17,40 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub unsafe fn operator_add_1(this: LvalueRef<Self>, mut a: i32) -> i32 {
-        let this = (this.as_ptr() as *mut S);
+    pub unsafe fn operator_add_1(self: LvalueRef<Self>, mut a: i32) -> i32 {
+        let this = (self.as_ptr() as *mut S);
         return (((*this).v) + (a));
     }
-    pub unsafe fn operator_add_2(this: LvalueRef<Const<Self>>, mut a: i32) -> i32 {
-        let this = (this.as_ptr() as *const S);
+    pub unsafe fn operator_add_2(self: LvalueRef<Const<Self>>, mut a: i32) -> i32 {
+        let this = (self.as_ptr() as *const S);
         return ((((*this).v) + (a)) + (1));
     }
-    pub unsafe fn operator_add_3(this: LvalueRef<Self>, mut a: i32) -> i32 {
-        let this = (this.as_ptr() as *mut S);
+    pub unsafe fn operator_add_3(self: LvalueRef<Self>, mut a: i32) -> i32 {
+        let this = (self.as_ptr() as *mut S);
         return ((((*this).v) + (a)) + (2));
     }
-    pub unsafe fn operator_sub_4(this: LvalueRef<Self>, mut a: i32) -> i32 {
-        let this = (this.as_ptr() as *mut S);
+    pub unsafe fn operator_sub_4(self: LvalueRef<Self>, mut a: i32) -> i32 {
+        let this = (self.as_ptr() as *mut S);
         return (((*this).v) - (a));
     }
-    pub unsafe fn operator_sub_5(this: RvalueRef<Self>, mut a: i32) -> i32 {
-        let this = (this.as_ptr() as *mut S);
+    pub unsafe fn operator_sub_5(self: RvalueRef<Self>, mut a: i32) -> i32 {
+        let this = (self.as_ptr() as *mut S);
         return ((((*this).v) - (a)) - (1));
     }
-    pub unsafe fn operator_mul_6(this: LvalueRef<Const<Self>>, mut a: i32) -> i32 {
-        let this = (this.as_ptr() as *const S);
+    pub unsafe fn operator_mul_6(self: LvalueRef<Const<Self>>, mut a: i32) -> i32 {
+        let this = (self.as_ptr() as *const S);
         return (((*this).v) * (a));
     }
-    pub unsafe fn operator_mul_7(this: RvalueRef<Const<Self>>, mut a: i32) -> i32 {
-        let this = (this.as_ptr() as *const S);
+    pub unsafe fn operator_mul_7(self: RvalueRef<Const<Self>>, mut a: i32) -> i32 {
+        let this = (self.as_ptr() as *const S);
         return ((((*this).v) * (a)) * (2));
     }
-    pub unsafe fn operator_index_8(this: LvalueRef<Self>, mut i: i32) -> i32 {
-        let this = (this.as_ptr() as *mut S);
+    pub unsafe fn operator_index_8(self: LvalueRef<Self>, mut i: i32) -> i32 {
+        let this = (self.as_ptr() as *mut S);
         return (((*this).v) + (i));
     }
-    pub unsafe fn operator_index_9(this: LvalueRef<Const<Self>>, mut i: i32) -> i32 {
-        let this = (this.as_ptr() as *const S);
+    pub unsafe fn operator_index_9(self: LvalueRef<Const<Self>>, mut i: i32) -> i32 {
+        let this = (self.as_ptr() as *const S);
         return ((((*this).v) + (i)) + (100));
     }
 }
@@ -63,30 +64,32 @@ unsafe fn main_0() -> i32 {
     let mut s: S = S { v: 10 };
     let cs: S = S { v: 10 };
     let mut vs: S = S { v: 10 };
-    assert!(((S::operator_add_1(LvalueRef::bind(&raw mut s), 1,)) == (11)));
-    assert!(((S::operator_add_2(LvalueRef::bind(&raw const cs), 1,)) == (12)));
-    assert!(((S::operator_add_3(LvalueRef::bind(&raw mut vs), 1,)) == (13)));
-    assert!(((S::operator_sub_4(LvalueRef::bind(&raw mut s), 1,)) == (9)));
+    assert!((((&raw mut s).bind_lvalue().operator_add_1(1,)) == (11)));
+    assert!((((&raw const cs).bind_lvalue_const().operator_add_2(1,)) == (12)));
+    assert!((((&raw mut vs).bind_lvalue().operator_add_3(1,)) == (13)));
+    assert!((((&raw mut s).bind_lvalue().operator_sub_4(1,)) == (9)));
     {
         temporary!(__tmp_0: S = ZeroInitialization::zero_init());
         assert!(
-            ((S::operator_sub_5(
-                RvalueRef::bind(&mut (*(temporary!(__tmp_0 = S { v: 10 })))),
-                1,
-            )) == (8))
+            (((&mut (*(temporary!(__tmp_0 = S { v: 10 }))))
+                .bind_rvalue()
+                .operator_sub_5(1,))
+                == (8))
         )
     };
-    assert!(((S::operator_mul_6(LvalueRef::bind(&raw const s), 3,)) == (30)));
-    assert!(((S::operator_mul_6(LvalueRef::bind(&raw const cs), 3,)) == (30)));
+    assert!((((&raw const s).bind_lvalue_const().operator_mul_6(3,)) == (30)));
+    assert!((((&raw const cs).bind_lvalue_const().operator_mul_6(3,)) == (30)));
     {
         temporary!(__tmp_1: S = ZeroInitialization::zero_init());
         assert!(
-            ((S::operator_mul_7(RvalueRef::bind(&(*(temporary!(__tmp_1 = S { v: 10 })))), 3,))
+            (((&(*(temporary!(__tmp_1 = S { v: 10 }))))
+                .bind_rvalue_const()
+                .operator_mul_7(3,))
                 == (60))
         )
     };
-    assert!(((S::operator_index_8(LvalueRef::bind(&raw mut s), 2,)) == (12)));
-    assert!(((S::operator_index_9(LvalueRef::bind(&raw const cs), 2,)) == (112)));
+    assert!((((&raw mut s).bind_lvalue().operator_index_8(2,)) == (12)));
+    assert!((((&raw const cs).bind_lvalue_const().operator_index_9(2,)) == (112)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

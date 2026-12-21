@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -16,8 +17,8 @@ pub struct p1_convertible_to_Meters {
     pub value: i32,
 }
 impl p1_convertible_to_Meters {
-    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).value).write(v);
+    pub unsafe fn constructor_1(self: *mut Self, mut v: i32) {
+        (&raw mut (*self).value).write(v);
     }
 }
 #[repr(C)]
@@ -29,8 +30,8 @@ pub struct p1_convertible_to_Celsius {
     pub degrees: i32,
 }
 impl p1_convertible_to_Celsius {
-    pub unsafe fn constructor_1(this: *mut Self, mut d: i32) {
-        (&raw mut (*this).degrees).write(d);
+    pub unsafe fn constructor_1(self: *mut Self, mut d: i32) {
+        (&raw mut (*self).degrees).write(d);
     }
 }
 #[repr(C)]
@@ -44,8 +45,8 @@ pub struct p1_convertible_to_Ratio {
     pub denominator: i32,
 }
 impl p1_convertible_to_Ratio {
-    pub unsafe fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const p1_convertible_to_Ratio);
+    pub unsafe fn to_i32(self: LvalueRef<Const<Self>>) -> i32 {
+        let this = (self.as_ptr() as *const p1_convertible_to_Ratio);
         return (((*this).numerator) / ((*this).denominator));
     }
 }
@@ -66,7 +67,7 @@ pub unsafe fn test_1() {
         numerator: 8,
         denominator: 4,
     };
-    let mut value: i32 = p1_convertible_to_Ratio::to_i32(LvalueRef::bind(&raw const ratio));
+    let mut value: i32 = (&raw const ratio).bind_lvalue_const().to_i32();
     assert!(((value) == (2)));
     object!(converted, ((p1_convertible_to_Meters, i32)), |converted| {
         temporary!(__tmp_1: (i32, p1_convertible_to_Ratio) = ZeroInitialization::zero_init());
@@ -136,16 +137,16 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl Constructor<(RvalueRef<i32>,)> for p1_convertible_to_Meters {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<i32>,)) {
+    unsafe fn construct(self: *mut Self, __args: (RvalueRef<i32>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut i32);
-        p1_convertible_to_Meters::constructor_1(__return, (*args));
+        p1_convertible_to_Meters::constructor_1(self, (*args));
     }
 }
 impl ConversionFunction<i32> for p1_convertible_to_Ratio {
     unsafe fn convert(__return: *mut i32, from: RvalueRef<Self>) {
         let from = (from.as_ptr() as *mut Self);
-        __return.write(Self::to_i32(LvalueRef::bind(&(*from))));
+        __return.write((&(*from)).bind_lvalue_const().to_i32());
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

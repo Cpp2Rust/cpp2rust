@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -18,8 +19,8 @@ pub struct Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
     pub cmp: FnPtr<fn(i32, i32) -> bool>,
 }
 impl Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
-    pub unsafe fn insert(this: LvalueRef<Self>, mut v: i32) {
-        let this = (this.as_ptr() as *mut Sorted__lambda_at_lambda_decltype_type_cpp_22_18__);
+    pub unsafe fn insert(self: LvalueRef<Self>, mut v: i32) {
+        let this = (self.as_ptr() as *mut Sorted__lambda_at_lambda_decltype_type_cpp_22_18__);
         let mut i: i32 = (*this).size;
         'loop_: while ((i) > (0))
             && ({
@@ -33,10 +34,10 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_22_18__ {
         (*this).items[(i) as usize] = v;
         (*this).size.postfix_inc();
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).items).write([0_i32; 4]);
-        (&raw mut (*this).size).write(0);
-        (&raw mut (*this).cmp).write(FnPtr::<fn(i32, i32) -> bool>::new(
+    pub unsafe fn constructor_1(self: *mut Self) {
+        (&raw mut (*self).items).write([0_i32; 4]);
+        (&raw mut (*self).size).write(0);
+        (&raw mut (*self).cmp).write(FnPtr::<fn(i32, i32) -> bool>::new(
             |mut a: i32, mut b: i32| -> bool {
                 unsafe {
                     return ((a) > (b));
@@ -56,8 +57,8 @@ pub struct Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
     pub cmp: FnPtr<fn(i32, i32) -> bool>,
 }
 impl Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
-    pub unsafe fn insert(this: LvalueRef<Self>, mut v: i32) {
-        let this = (this.as_ptr() as *mut Sorted__lambda_at_lambda_decltype_type_cpp_19_23__);
+    pub unsafe fn insert(self: LvalueRef<Self>, mut v: i32) {
+        let this = (self.as_ptr() as *mut Sorted__lambda_at_lambda_decltype_type_cpp_19_23__);
         let mut i: i32 = (*this).size;
         'loop_: while ((i) > (0))
             && ({
@@ -71,10 +72,10 @@ impl Sorted__lambda_at_lambda_decltype_type_cpp_19_23__ {
         (*this).items[(i) as usize] = v;
         (*this).size.postfix_inc();
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).items).write([0_i32; 4]);
-        (&raw mut (*this).size).write(0);
-        (&raw mut (*this).cmp).write(FnPtr::<fn(i32, i32) -> bool>::new(
+    pub unsafe fn constructor_1(self: *mut Self) {
+        (&raw mut (*self).items).write([0_i32; 4]);
+        (&raw mut (*self).size).write(0);
+        (&raw mut (*self).cmp).write(FnPtr::<fn(i32, i32) -> bool>::new(
             |mut a: i32, mut b: i32| -> bool {
                 unsafe {
                     return ((a) < (b));
@@ -100,9 +101,9 @@ unsafe fn main_0() -> i32 {
         desc,
         Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::constructor_1()
     );
-    Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(LvalueRef::bind(&raw mut desc), 2);
-    Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(LvalueRef::bind(&raw mut desc), 7);
-    Sorted__lambda_at_lambda_decltype_type_cpp_22_18__::insert(LvalueRef::bind(&raw mut desc), 4);
+    (&raw mut desc).bind_lvalue().insert(2);
+    (&raw mut desc).bind_lvalue().insert(7);
+    (&raw mut desc).bind_lvalue().insert(4);
     assert!(((desc.items[(0) as usize]) == (7)));
     assert!(((desc.items[(1) as usize]) == (4)));
     assert!(((desc.items[(2) as usize]) == (2)));
@@ -110,9 +111,9 @@ unsafe fn main_0() -> i32 {
         asc,
         Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::constructor_1()
     );
-    Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(LvalueRef::bind(&raw mut asc), 2);
-    Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(LvalueRef::bind(&raw mut asc), 7);
-    Sorted__lambda_at_lambda_decltype_type_cpp_19_23__::insert(LvalueRef::bind(&raw mut asc), 4);
+    (&raw mut asc).bind_lvalue().insert(2);
+    (&raw mut asc).bind_lvalue().insert(7);
+    (&raw mut asc).bind_lvalue().insert(4);
     assert!(((asc.items[(0) as usize]) == (2)));
     assert!(((asc.items[(1) as usize]) == (4)));
     assert!(((asc.items[(2) as usize]) == (7)));

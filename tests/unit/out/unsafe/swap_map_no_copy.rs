@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -17,28 +18,28 @@ pub struct Tracked {
     pub v: i32,
 }
 impl Tracked {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        self.write(<Self as Default>::default());
     }
-    pub unsafe fn constructor_2(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).v).write(v);
+    pub unsafe fn constructor_2(self: *mut Self, mut v: i32) {
+        (&raw mut (*self).v).write(v);
     }
-    pub unsafe fn constructor_3(this: *mut Self, o: LvalueRef<Const<Tracked>>) {
+    pub unsafe fn constructor_3(self: *mut Self, o: LvalueRef<Const<Tracked>>) {
         let o = (o.as_ptr() as *const Tracked);
-        (&raw mut (*this).v).write((*o).v);
+        (&raw mut (*self).v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
-    pub unsafe fn constructor_4(this: *mut Self, o: RvalueRef<Tracked>) {
+    pub unsafe fn constructor_4(self: *mut Self, o: RvalueRef<Tracked>) {
         let o = (o.as_ptr() as *mut Tracked);
-        (&raw mut (*this).v).write((*o).v);
+        (&raw mut (*self).v).write((*o).v);
     }
 }
 impl CopyAssignable for Tracked {
     unsafe fn copy_assign(
-        this: LvalueRef<Self>,
+        self: LvalueRef<Self>,
         o: LvalueRef<Const<Tracked>>,
     ) -> LvalueRef<Tracked> {
-        let this = (this.as_ptr() as *mut Tracked);
+        let this = (self.as_ptr() as *mut Tracked);
         let o = (o.as_ptr() as *const Tracked);
         (*this).v = (*o).v;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
@@ -46,8 +47,8 @@ impl CopyAssignable for Tracked {
     }
 }
 impl MoveAssignable for Tracked {
-    unsafe fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Tracked>) -> LvalueRef<Tracked> {
-        let this = (this.as_ptr() as *mut Tracked);
+    unsafe fn move_assign(self: LvalueRef<Self>, o: RvalueRef<Tracked>) -> LvalueRef<Tracked> {
+        let this = (self.as_ptr() as *mut Tracked);
         let o = (o.as_ptr() as *mut Tracked);
         (*this).v = (*o).v;
         return LvalueRef::bind(&mut (*this));
@@ -69,18 +70,18 @@ pub struct Pair {
     pub y: Tracked,
 }
 impl Pair {
-    pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<Pair>>) {
+    pub unsafe fn constructor_2(self: *mut Self, _a0: LvalueRef<Const<Pair>>) {
         let _a0 = (_a0.as_ptr() as *const Pair);
-        Tracked::constructor_3(&raw mut (*this).x, LvalueRef::bind(&(*_a0).x));
-        Tracked::constructor_3(&raw mut (*this).y, LvalueRef::bind(&(*_a0).y));
+        Tracked::constructor_3(&raw mut (*self).x, LvalueRef::bind(&(*_a0).x));
+        Tracked::constructor_3(&raw mut (*self).y, LvalueRef::bind(&(*_a0).y));
     }
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Pair>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<Pair>) {
         let _a0 = (_a0.as_ptr() as *mut Pair);
-        Tracked::constructor_4(&raw mut (*this).x, RvalueRef::bind(&mut (*_a0).x));
-        Tracked::constructor_4(&raw mut (*this).y, RvalueRef::bind(&mut (*_a0).y));
+        Tracked::constructor_4(&raw mut (*self).x, RvalueRef::bind(&mut (*_a0).x));
+        Tracked::constructor_4(&raw mut (*self).y, RvalueRef::bind(&mut (*_a0).y));
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        self.write(<Self as Default>::default());
     }
 }
 impl Default for Pair {
@@ -104,38 +105,38 @@ pub struct Arrays {
     pub b: [Tracked; 2],
 }
 impl Arrays {
-    pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<Arrays>>) {
+    pub unsafe fn constructor_2(self: *mut Self, _a0: LvalueRef<Const<Arrays>>) {
         let _a0 = (_a0.as_ptr() as *const Arrays);
         for __tmp_0 in 0..2 {
             Tracked::constructor_3(
-                &raw mut (*&raw mut (*this).a)[__tmp_0],
+                &raw mut (*&raw mut (*self).a)[__tmp_0],
                 LvalueRef::bind(&(*_a0).a[(__tmp_0)]),
             );
         }
         for __tmp_1 in 0..2 {
             Tracked::constructor_3(
-                &raw mut (*&raw mut (*this).b)[__tmp_1],
+                &raw mut (*&raw mut (*self).b)[__tmp_1],
                 LvalueRef::bind(&(*_a0).b[(__tmp_1)]),
             );
         }
     }
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Arrays>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<Arrays>) {
         let _a0 = (_a0.as_ptr() as *mut Arrays);
         for __tmp_2 in 0..2 {
             Tracked::constructor_4(
-                &raw mut (*&raw mut (*this).a)[__tmp_2],
+                &raw mut (*&raw mut (*self).a)[__tmp_2],
                 RvalueRef::bind(&mut (*_a0).a[(__tmp_2)]),
             );
         }
         for __tmp_3 in 0..2 {
             Tracked::constructor_4(
-                &raw mut (*&raw mut (*this).b)[__tmp_3],
+                &raw mut (*&raw mut (*self).b)[__tmp_3],
                 RvalueRef::bind(&mut (*_a0).b[(__tmp_3)]),
             );
         }
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        self.write(<Self as Default>::default());
     }
 }
 impl Default for Arrays {
@@ -160,27 +161,27 @@ pub struct CopyOnly {
     pub v: i32,
 }
 impl CopyOnly {
-    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).v).write(v);
+    pub unsafe fn constructor_1(self: *mut Self, mut v: i32) {
+        (&raw mut (*self).v).write(v);
     }
-    pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<CopyOnly>>) {
+    pub unsafe fn constructor_2(self: *mut Self, o: LvalueRef<Const<CopyOnly>>) {
         let o = (o.as_ptr() as *const CopyOnly);
-        (&raw mut (*this).v).write((*o).v);
+        (&raw mut (*self).v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_copies_1)).prefix_inc();
     }
 }
 impl Destructible for CopyOnly {
-    unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut CopyOnly);
+    unsafe fn destroy(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut CopyOnly);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_dtors_2)).prefix_inc();
     }
 }
 impl CopyAssignable for CopyOnly {
     unsafe fn copy_assign(
-        this: LvalueRef<Self>,
+        self: LvalueRef<Self>,
         o: LvalueRef<Const<CopyOnly>>,
     ) -> LvalueRef<CopyOnly> {
-        let this = (this.as_ptr() as *mut CopyOnly);
+        let this = (self.as_ptr() as *mut CopyOnly);
         let o = (o.as_ptr() as *const CopyOnly);
         (*this).v = (*o).v;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copy_only_copies_1)).prefix_inc();
@@ -197,15 +198,15 @@ pub struct CopyOnlyPair {
     pub y: CopyOnly,
 }
 impl CopyOnlyPair {
-    pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<CopyOnlyPair>>) {
+    pub unsafe fn constructor_2(self: *mut Self, _a0: LvalueRef<Const<CopyOnlyPair>>) {
         let _a0 = (_a0.as_ptr() as *const CopyOnlyPair);
-        CopyOnly::constructor_2(&raw mut (*this).x, LvalueRef::bind(&(*_a0).x));
-        CopyOnly::constructor_2(&raw mut (*this).y, LvalueRef::bind(&(*_a0).y));
+        CopyOnly::constructor_2(&raw mut (*self).x, LvalueRef::bind(&(*_a0).x));
+        CopyOnly::constructor_2(&raw mut (*self).y, LvalueRef::bind(&(*_a0).y));
     }
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<CopyOnlyPair>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<CopyOnlyPair>) {
         let _a0 = (_a0.as_ptr() as *mut CopyOnlyPair);
-        CopyOnly::constructor_2(&raw mut (*this).x, LvalueRef::bind(&(*_a0).x));
-        CopyOnly::constructor_2(&raw mut (*this).y, LvalueRef::bind(&(*_a0).y));
+        CopyOnly::constructor_2(&raw mut (*self).x, LvalueRef::bind(&(*_a0).x));
+        CopyOnly::constructor_2(&raw mut (*self).y, LvalueRef::bind(&(*_a0).y));
     }
 }
 pub static mut moves_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
@@ -220,24 +221,24 @@ pub struct Moved {
     pub v: i32,
 }
 impl Moved {
-    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).v).write(v);
+    pub unsafe fn constructor_1(self: *mut Self, mut v: i32) {
+        (&raw mut (*self).v).write(v);
     }
-    pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Moved>>) {
+    pub unsafe fn constructor_2(self: *mut Self, o: LvalueRef<Const<Moved>>) {
         let o = (o.as_ptr() as *const Moved);
-        (&raw mut (*this).v).write((*o).v);
+        (&raw mut (*self).v).write((*o).v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
     }
-    pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Moved>) {
+    pub unsafe fn constructor_3(self: *mut Self, o: RvalueRef<Moved>) {
         let o = (o.as_ptr() as *mut Moved);
-        (&raw mut (*this).v).write((*o).v);
+        (&raw mut (*self).v).write((*o).v);
         (*o).v = -1_i32;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)).prefix_inc();
     }
 }
 impl CopyAssignable for Moved {
-    unsafe fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Moved>>) -> LvalueRef<Moved> {
-        let this = (this.as_ptr() as *mut Moved);
+    unsafe fn copy_assign(self: LvalueRef<Self>, o: LvalueRef<Const<Moved>>) -> LvalueRef<Moved> {
+        let this = (self.as_ptr() as *mut Moved);
         let o = (o.as_ptr() as *const Moved);
         (*this).v = (*o).v;
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)).prefix_inc();
@@ -245,8 +246,8 @@ impl CopyAssignable for Moved {
     }
 }
 impl MoveAssignable for Moved {
-    unsafe fn move_assign(this: LvalueRef<Self>, o: RvalueRef<Moved>) -> LvalueRef<Moved> {
-        let this = (this.as_ptr() as *mut Moved);
+    unsafe fn move_assign(self: LvalueRef<Self>, o: RvalueRef<Moved>) -> LvalueRef<Moved> {
+        let this = (self.as_ptr() as *mut Moved);
         let o = (o.as_ptr() as *mut Moved);
         (*this).v = (*o).v;
         (*o).v = -1_i32;
@@ -255,8 +256,8 @@ impl MoveAssignable for Moved {
     }
 }
 impl Destructible for Moved {
-    unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Moved);
+    unsafe fn destroy(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut Moved);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moved_dtors_5)).prefix_inc();
     }
 }
@@ -271,15 +272,15 @@ pub struct MovedPair {
     pub y: Moved,
 }
 impl MovedPair {
-    pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<MovedPair>>) {
+    pub unsafe fn constructor_2(self: *mut Self, _a0: LvalueRef<Const<MovedPair>>) {
         let _a0 = (_a0.as_ptr() as *const MovedPair);
-        Moved::constructor_2(&raw mut (*this).x, LvalueRef::bind(&(*_a0).x));
-        Moved::constructor_2(&raw mut (*this).y, LvalueRef::bind(&(*_a0).y));
+        Moved::constructor_2(&raw mut (*self).x, LvalueRef::bind(&(*_a0).x));
+        Moved::constructor_2(&raw mut (*self).y, LvalueRef::bind(&(*_a0).y));
     }
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<MovedPair>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<MovedPair>) {
         let _a0 = (_a0.as_ptr() as *mut MovedPair);
-        Moved::constructor_3(&raw mut (*this).x, RvalueRef::bind(&mut (*_a0).x));
-        Moved::constructor_3(&raw mut (*this).y, RvalueRef::bind(&mut (*_a0).y));
+        Moved::constructor_3(&raw mut (*self).x, RvalueRef::bind(&mut (*_a0).x));
+        Moved::constructor_3(&raw mut (*self).y, RvalueRef::bind(&mut (*_a0).y));
     }
 }
 pub unsafe fn swapped_once_6() -> bool {
@@ -304,12 +305,12 @@ pub struct Owner {
     pub p: Option<Box<i32>>,
 }
 impl Owner {
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Owner>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<Owner>) {
         let _a0 = (_a0.as_ptr() as *mut Owner);
-        (&raw mut (*this).p).write(((*_a0).p).take());
+        (&raw mut (*self).p).write(((*_a0).p).take());
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).p).write(None);
+    pub unsafe fn constructor_1(self: *mut Self) {
+        (&raw mut (*self).p).write(None);
     }
 }
 pub fn main() {
@@ -708,44 +709,44 @@ unsafe fn main_0() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
 }
 impl Constructor<()> for Tracked {
-    unsafe fn construct(__return: *mut Self, __args: ()) {
+    unsafe fn construct(self: *mut Self, __args: ()) {
         let () = __args;
-        __return.write(<Self>::default());
+        self.write(<Self>::default());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Tracked {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+    unsafe fn construct(self: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
-        Tracked::constructor_4(__return, RvalueRef::bind(args));
+        Tracked::constructor_4(self, RvalueRef::bind(args));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Pair {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+    unsafe fn construct(self: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
-        Pair::constructor_3(__return, RvalueRef::bind(args));
+        Pair::constructor_3(self, RvalueRef::bind(args));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for CopyOnly {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+    unsafe fn construct(self: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
-        CopyOnly::constructor_2(__return, LvalueRef::bind(args));
+        CopyOnly::constructor_2(self, LvalueRef::bind(args));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Moved {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+    unsafe fn construct(self: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
-        Moved::constructor_3(__return, RvalueRef::bind(args));
+        Moved::constructor_3(self, RvalueRef::bind(args));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Owner {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+    unsafe fn construct(self: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
-        Owner::constructor_3(__return, RvalueRef::bind(args));
+        Owner::constructor_3(self, RvalueRef::bind(args));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {

@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -18,15 +19,15 @@ pub struct Inner {
     pub values: CxxVector<i32>,
 }
 impl Inner {
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Inner>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<Inner>) {
         let _a0 = _a0.as_pointer();
         Constructor::construct(
-            (field_ptr!(this, values)),
+            (field_ptr!(self, values)),
             ((field_ptr!(_a0, values)).bind_rvalue(),),
         );
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        Constructor::construct((field_ptr!(this, values)), ());
+    pub fn constructor_1(self: Ptr<Self>) {
+        Constructor::construct((field_ptr!(self, values)), ());
     }
 }
 #[derive(TypeTraits)]
@@ -44,20 +45,20 @@ pub struct Outer {
     pub inner: Inner,
 }
 impl Outer {
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Outer>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<Outer>) {
         let _a0 = _a0.as_pointer();
         Constructor::construct(
-            (field_ptr!(this, values)),
+            (field_ptr!(self, values)),
             ((field_ptr!(_a0, values)).bind_rvalue(),),
         );
         Inner::constructor_3(
-            field_ptr!(this, inner),
+            field_ptr!(self, inner),
             RvalueRef::bind(field_ptr!(_a0, inner)),
         );
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        Constructor::construct((field_ptr!(this, values)), ());
-        Inner::constructor_1(field_ptr!(this, inner));
+    pub fn constructor_1(self: Ptr<Self>) {
+        Constructor::construct((field_ptr!(self, values)), ());
+        Inner::constructor_1(field_ptr!(self, inner));
     }
 }
 pub fn make_0(__return: Ptr<Outer>) {

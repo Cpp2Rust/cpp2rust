@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -16,12 +17,12 @@ pub struct S {
     pub n: i32,
 }
 impl S {
-    pub fn twice(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+    pub fn twice(self: LvalueRef<Const<Self>>) -> i32 {
+        let this = self.as_pointer();
         return (this.with(|__s| __s.n) * 2);
     }
-    pub fn modify_copy(this: LvalueRef<Self>) -> i32 {
-        let this = this.as_pointer();
+    pub fn modify_copy(self: LvalueRef<Self>) -> i32 {
+        let this = self.as_pointer();
         let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
             {
                 let this_: Value<S> = Rc::new(RefCell::new((*this.upgrade().deref())));
@@ -36,21 +37,21 @@ impl S {
         let mut r: i32 = ({ (*f.borrow()).call() }).clone();
         return ((r * 100) + this.with(|__s| __s.n));
     }
-    pub fn snapshot(this: LvalueRef<Self>) -> i32 {
-        let this = this.as_pointer();
+    pub fn snapshot(self: LvalueRef<Self>) -> i32 {
+        let this = self.as_pointer();
         let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
             {
                 let this_: Value<S> = Rc::new(RefCell::new((*this.upgrade().deref())));
             },
             || -> i32 {
-                return ({ S::twice(LvalueRef::bind(this_.as_pointer())) });
+                return ({ this_.as_pointer().bind_lvalue_const().twice() });
             }
         )));
         field!(this, n).write(99);
         return ({ (*f.borrow()).call() }).clone();
     }
-    pub fn mixed(this: LvalueRef<Self>, k: i32) -> i32 {
-        let this = this.as_pointer();
+    pub fn mixed(self: LvalueRef<Self>, k: i32) -> i32 {
+        let this = self.as_pointer();
         let k: Value<i32> = Rc::new(RefCell::new(k));
         let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
             {
@@ -71,11 +72,11 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let s: Value<S> = Rc::new(RefCell::new(S { n: 1 }));
-    assert!((({ S::modify_copy(LvalueRef::bind(s.as_pointer()),) }) == 1101));
+    assert!((({ s.as_pointer().bind_lvalue().modify_copy() }) == 1101));
     assert!(({ (*s.borrow()).n } == 1));
-    assert!((({ S::snapshot(LvalueRef::bind(s.as_pointer()),) }) == 2));
+    assert!((({ s.as_pointer().bind_lvalue().snapshot() }) == 2));
     assert!(({ (*s.borrow()).n } == 99));
-    assert!((({ S::mixed(LvalueRef::bind(s.as_pointer()), 1,) }) == 100));
+    assert!((({ s.as_pointer().bind_lvalue().mixed(1,) }) == 100));
     assert!(({ (*s.borrow()).n } == 0));
     return 0;
 }

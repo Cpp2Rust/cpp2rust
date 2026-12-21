@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -27,21 +28,21 @@ pub struct Item {
     pub value: i32,
 }
 impl Item {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_1(self: Ptr<Self>) {
+        self.write(<Self as Default>::default());
     }
-    pub fn constructor_2(this: Ptr<Self>, mut value: i32) {
-        field!(this, value).write(value);
+    pub fn constructor_2(self: Ptr<Self>, mut value: i32) {
+        field!(self, value).write(value);
         (*made_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn constructor_3(this: Ptr<Self>, other: LvalueRef<Const<Item>>) {
+    pub fn constructor_3(self: Ptr<Self>, other: LvalueRef<Const<Item>>) {
         let other = other.as_pointer();
-        field!(this, value).write(other.with(|__s| __s.value));
+        field!(self, value).write(other.with(|__s| __s.value));
         (*copies_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn constructor_4(this: Ptr<Self>, other: RvalueRef<Item>) {
+    pub fn constructor_4(self: Ptr<Self>, other: RvalueRef<Item>) {
         let other = other.as_pointer();
-        field!(this, value).write(other.with(|__s| __s.value));
+        field!(self, value).write(other.with(|__s| __s.value));
         (*moves_3.with(Value::clone).borrow_mut()).prefix_inc();
         field!(other, value).write(-1_i32);
     }
@@ -66,12 +67,12 @@ pub struct RefItem {
     pub value: i32,
 }
 impl RefItem {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_1(self: Ptr<Self>) {
+        self.write(<Self as Default>::default());
     }
-    pub fn constructor_2(this: Ptr<Self>, counter: LvalueRef<i32>, mut amount: i32) {
+    pub fn constructor_2(self: Ptr<Self>, counter: LvalueRef<i32>, mut amount: i32) {
         let counter = counter.as_pointer();
-        field!(this, value).write({
+        field!(self, value).write({
             {
                 counter.with_mut(|__v| *__v = *__v + amount)
             };

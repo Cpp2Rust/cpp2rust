@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -30,12 +31,12 @@ pub struct Bag {
     pub n: i32,
 }
 impl Bag {
-    pub fn constructor_1(this: Ptr<Self>, mut n: i32) {
-        field!(this, n).write(n);
+    pub fn constructor_1(self: Ptr<Self>, mut n: i32) {
+        field!(self, n).write(n);
     }
-    pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Bag>>) {
+    pub fn constructor_2(self: Ptr<Self>, o: LvalueRef<Const<Bag>>) {
         let o = o.as_pointer();
-        field!(this, n).write(o.with(|__s| __s.n));
+        field!(self, n).write(o.with(|__s| __s.n));
         (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }

@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -20,8 +21,8 @@ pub struct Counter {
     pub x: i32,
 }
 impl Destructible for Counter {
-    unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Counter);
+    unsafe fn destroy(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut Counter);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtors_0)) += 1;
     }
 }
@@ -35,8 +36,8 @@ pub struct Reader {
     pub x: i32,
 }
 impl Destructible for Reader {
-    unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Reader);
+    unsafe fn destroy(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut Reader);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut sum_1)) += (*this).x;
     }
 }

@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -16,12 +17,12 @@ pub struct S_int_ {
     pub x: i32,
 }
 impl S_int_ {
-    pub fn set(this: LvalueRef<Self>, mut v: i32) {
-        let this = this.as_pointer();
+    pub fn set(self: LvalueRef<Self>, mut v: i32) {
+        let this = self.as_pointer();
         field!(this, x).write(v);
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_1(self: Ptr<Self>) {
+        self.write(<Self as Default>::default());
     }
 }
 impl Default for S_int_ {
@@ -35,17 +36,17 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let p: Value<S_int_> = Rc::new(RefCell::new(<S_int_>::default()));
-    ({ S_int_::set(LvalueRef::bind(p.as_pointer()), 3) });
+    ({ p.as_pointer().bind_lvalue().set(3) });
     assert!((({ f_0((p.as_pointer()),) }) == 3));
     return 0;
 }
 impl S_int_ {
-    pub fn get(this: LvalueRef<Self>) -> i32 {
-        let this = this.as_pointer();
+    pub fn get(self: LvalueRef<Self>) -> i32 {
+        let this = self.as_pointer();
         return this.with(|__s| __s.x);
     }
 }
 pub fn f_0(mut p: Ptr<S_int_>) -> i32 {
-    return ({ S_int_::get(LvalueRef::bind(p)) });
+    return ({ p.bind_lvalue().get() });
 }
 pub fn __cpp2rust_init_globals() {}

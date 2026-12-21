@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -31,14 +32,14 @@ pub struct Holder {
     pub p: Pair,
 }
 impl Holder {
-    pub fn operator_assign_1(this: LvalueRef<Self>, o: RvalueRef<Pair>) -> LvalueRef<Holder> {
-        let this = this.as_pointer();
+    pub fn operator_assign_1(self: LvalueRef<Self>, o: RvalueRef<Pair>) -> LvalueRef<Holder> {
+        let this = self.as_pointer();
         let o = o.as_pointer();
         field!(this, p).write(o.read());
         return LvalueRef::bind((this).clone());
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, p).write(Pair { a: 0, b: 0 });
+    pub fn constructor_1(self: Ptr<Self>) {
+        field!(self, p).write(Pair { a: 0, b: 0 });
     }
 }
 pub fn sum_1(p: LvalueRef<Const<Pair>>) -> i32 {
@@ -55,8 +56,8 @@ pub struct Seven {
     pub v: i32,
 }
 impl Seven {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_1(self: Ptr<Self>) {
+        self.write(<Self as Default>::default());
     }
 }
 impl Default for Seven {
@@ -99,10 +100,9 @@ fn main_0() -> i32 {
     };
     let p: Value<Pair> = Rc::new(RefCell::new(Pair { a: 1, b: 2 }));
     object!(h, Holder::constructor_1());
-    Holder::operator_assign_1(
-        LvalueRef::bind(h.as_pointer()),
-        RvalueRef::bind(p.as_pointer()),
-    );
+    h.as_pointer()
+        .bind_lvalue()
+        .operator_assign_1(RvalueRef::bind(p.as_pointer()));
     assert!((({ (*h.borrow()).p.a } == 1) && ({ (*h.borrow()).p.b } == 2)));
     assert!((({ sum_1(LvalueRef::bind(p.as_pointer()),) }) == 3));
     let mut sevens: [Seven; 4] = [Seven { v: 7 }; 4];

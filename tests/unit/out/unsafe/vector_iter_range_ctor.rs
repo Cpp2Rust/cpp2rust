@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -16,8 +17,8 @@ pub struct Degrees {
     pub value: i32,
 }
 impl Degrees {
-    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).value).write(v);
+    pub unsafe fn constructor_1(self: *mut Self, mut v: i32) {
+        (&raw mut (*self).value).write(v);
     }
 }
 #[repr(C)]
@@ -29,8 +30,8 @@ pub struct Reading {
     pub raw_: i32,
 }
 impl Reading {
-    pub unsafe fn to_i64(this: LvalueRef<Const<Self>>) -> i64 {
-        let this = (this.as_ptr() as *const Reading);
+    pub unsafe fn to_i64(self: LvalueRef<Const<Self>>) -> i64 {
+        let this = (self.as_ptr() as *const Reading);
         return (((*this).raw_ as i64) * (10_i64));
     }
 }
@@ -52,15 +53,15 @@ pub struct Observer {
     pub mutated: bool,
 }
 impl Observer {
-    pub unsafe fn constructor_1(this: *mut Self, c: LvalueRef<Counter>) {
+    pub unsafe fn constructor_1(self: *mut Self, c: LvalueRef<Counter>) {
         let c = (c.as_ptr() as *mut Counter);
-        (&raw mut (*this).seen).write((*c).hits.postfix_inc());
-        (&raw mut (*this).mutated).write(true);
+        (&raw mut (*self).seen).write((*c).hits.postfix_inc());
+        (&raw mut (*self).mutated).write(true);
     }
-    pub unsafe fn constructor_2(this: *mut Self, c: LvalueRef<Const<Counter>>) {
+    pub unsafe fn constructor_2(self: *mut Self, c: LvalueRef<Const<Counter>>) {
         let c = (c.as_ptr() as *const Counter);
-        (&raw mut (*this).seen).write((*c).hits);
-        (&raw mut (*this).mutated).write(false);
+        (&raw mut (*self).seen).write((*c).hits);
+        (&raw mut (*self).mutated).write(false);
     }
 }
 #[repr(C)]
@@ -73,16 +74,16 @@ pub struct Entry {
     pub mutated: bool,
 }
 impl Entry {
-    pub unsafe fn constructor_1(this: *mut Self, e: LvalueRef<(i32, i32)>) {
+    pub unsafe fn constructor_1(self: *mut Self, e: LvalueRef<(i32, i32)>) {
         let e = (e.as_ptr() as *mut (i32, i32));
-        (&raw mut (*this).key).write((*e).0);
-        (&raw mut (*this).mutated).write(true);
+        (&raw mut (*self).key).write((*e).0);
+        (&raw mut (*self).mutated).write(true);
         (*e).1.postfix_inc();
     }
-    pub unsafe fn constructor_2(this: *mut Self, e: LvalueRef<Const<(i32, i32)>>) {
+    pub unsafe fn constructor_2(self: *mut Self, e: LvalueRef<Const<(i32, i32)>>) {
         let e = (e.as_ptr() as *const (i32, i32));
-        (&raw mut (*this).key).write((*e).0);
-        (&raw mut (*this).mutated).write(false);
+        (&raw mut (*self).key).write((*e).0);
+        (&raw mut (*self).mutated).write(false);
     }
 }
 pub fn main() {
@@ -434,65 +435,65 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl Constructor<(LvalueRef<i32>,)> for Degrees {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<i32>,)) {
+    unsafe fn construct(self: *mut Self, __args: (LvalueRef<i32>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut i32);
-        Degrees::constructor_1(__return, (*args));
+        Degrees::constructor_1(self, (*args));
     }
 }
 impl Constructor<(LvalueRef<Counter>,)> for Observer {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Counter>,)) {
+    unsafe fn construct(self: *mut Self, __args: (LvalueRef<Counter>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Counter);
-        Observer::constructor_1(__return, LvalueRef::bind(args));
+        Observer::constructor_1(self, LvalueRef::bind(args));
     }
 }
 impl Constructor<(LvalueRef<Const<Counter>>,)> for Observer {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Counter>>,)) {
+    unsafe fn construct(self: *mut Self, __args: (LvalueRef<Const<Counter>>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *const Counter);
-        Observer::constructor_2(__return, LvalueRef::bind(args));
+        Observer::constructor_2(self, LvalueRef::bind(args));
     }
 }
 impl Constructor<(LvalueRef<(i32, i32)>,)> for Entry {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<(i32, i32)>,)) {
+    unsafe fn construct(self: *mut Self, __args: (LvalueRef<(i32, i32)>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut (i32, i32));
-        Entry::constructor_1(__return, LvalueRef::bind(args));
+        Entry::constructor_1(self, LvalueRef::bind(args));
     }
 }
 impl Constructor<(LvalueRef<Const<(i32, i32)>>,)> for Entry {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<(i32, i32)>>,)) {
+    unsafe fn construct(self: *mut Self, __args: (LvalueRef<Const<(i32, i32)>>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *const (i32, i32));
-        Entry::constructor_2(__return, LvalueRef::bind(args));
+        Entry::constructor_2(self, LvalueRef::bind(args));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Degrees {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+    unsafe fn construct(self: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        self.write((*args));
     }
 }
 impl ConversionFunction<i64> for Reading {
     unsafe fn convert(__return: *mut i64, from: RvalueRef<Self>) {
         let from = (from.as_ptr() as *mut Self);
-        __return.write(Self::to_i64(LvalueRef::bind(&(*from))));
+        __return.write((&(*from)).bind_lvalue_const().to_i64());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Observer {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+    unsafe fn construct(self: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        self.write((*args));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Entry {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+    unsafe fn construct(self: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
+        self.write((*args));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

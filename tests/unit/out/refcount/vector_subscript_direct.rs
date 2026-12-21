@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -18,8 +19,8 @@ pub struct Point {
     pub y: i32,
 }
 impl Point {
-    pub fn sum(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+    pub fn sum(self: LvalueRef<Const<Self>>) -> i32 {
+        let this = self.as_pointer();
         return (this.with(|__s| __s.x) + this.with(|__s| __s.y));
     }
 }
@@ -38,20 +39,20 @@ pub struct Holder {
     pub points: CxxVector<Point>,
 }
 impl Holder {
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Holder>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<Holder>) {
         let _a0 = _a0.as_pointer();
         Constructor::construct(
-            (field_ptr!(this, values)),
+            (field_ptr!(self, values)),
             ((field_ptr!(_a0, values)).bind_rvalue(),),
         );
         Constructor::construct(
-            (field_ptr!(this, points)),
+            (field_ptr!(self, points)),
             ((field_ptr!(_a0, points)).bind_rvalue(),),
         );
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        Constructor::construct((field_ptr!(this, values)), ());
-        Constructor::construct((field_ptr!(this, points)), ());
+    pub fn constructor_1(self: Ptr<Self>) {
+        Constructor::construct((field_ptr!(self, values)), ());
+        Constructor::construct((field_ptr!(self, points)), ());
     }
 }
 pub fn push_and_index_0(v: LvalueRef<CxxVector<i32>>) -> i32 {
@@ -171,10 +172,12 @@ fn main_0() -> i32 {
     );
     assert!(
         (({
-            Point::sum(LvalueRef::bind(CxxVector::element(
+            CxxVector::element(
                 (field_ptr!(h.as_pointer(), points)).bind_lvalue(),
                 (0_usize),
-            )))
+            )
+            .bind_lvalue_const()
+            .sum()
         }) == 6)
     );
     let mut hp: Ptr<Holder> = (h.as_pointer());
@@ -314,17 +317,17 @@ fn main_0() -> i32 {
     return 0;
 }
 impl Constructor<(RvalueRef<Self>,)> for Point {
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+    fn construct(self: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write(args.read());
+        self.write(args.read());
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Point {
-    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+    fn construct(self: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write(args.read());
+        self.write(args.read());
     }
 }
 pub fn __cpp2rust_init_globals() {}

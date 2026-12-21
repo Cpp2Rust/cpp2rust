@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -61,13 +62,13 @@ pub struct p7_1_class_prvalue_operands_S {
     pub value: i32,
 }
 impl p7_1_class_prvalue_operands_S {
-    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, value).write(v);
+    pub fn constructor_1(self: Ptr<Self>, mut v: i32) {
+        field!(self, value).write(v);
         (*constructed_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<p7_1_class_prvalue_operands_S>>) {
+    pub fn constructor_2(self: Ptr<Self>, other: LvalueRef<Const<p7_1_class_prvalue_operands_S>>) {
         let other = other.as_pointer();
-        field!(this, value).write((other.with(|__s| __s.value) + 100));
+        field!(self, value).write((other.with(|__s| __s.value) + 100));
         (*constructed_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -98,27 +99,27 @@ pub struct p7_1_class_prvalue_operands_Holder {
     pub held: p7_1_class_prvalue_operands_S,
 }
 impl p7_1_class_prvalue_operands_Holder {
-    pub fn constructor_1(this: Ptr<Self>, mut first: bool) {
+    pub fn constructor_1(self: Ptr<Self>, mut first: bool) {
         if first {
-            ({ make_3(field_ptr!(this, held), 3) });
+            ({ make_3(field_ptr!(self, held), 3) });
         } else {
-            p7_1_class_prvalue_operands_S::constructor_1(field_ptr!(this, held), 4);
+            p7_1_class_prvalue_operands_S::constructor_1(field_ptr!(self, held), 4);
         };
     }
     pub fn constructor_3(
-        this: Ptr<Self>,
+        self: Ptr<Self>,
         _a0: LvalueRef<Const<p7_1_class_prvalue_operands_Holder>>,
     ) {
         let _a0 = _a0.as_pointer();
         p7_1_class_prvalue_operands_S::constructor_2(
-            field_ptr!(this, held),
+            field_ptr!(self, held),
             LvalueRef::bind(field_ptr!(_a0, held)),
         );
     }
-    pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<p7_1_class_prvalue_operands_Holder>) {
+    pub fn constructor_4(self: Ptr<Self>, _a0: RvalueRef<p7_1_class_prvalue_operands_Holder>) {
         let _a0 = _a0.as_pointer();
         p7_1_class_prvalue_operands_S::constructor_2(
-            field_ptr!(this, held),
+            field_ptr!(self, held),
             LvalueRef::bind(field_ptr!(_a0, held)),
         );
     }

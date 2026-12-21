@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -23,16 +24,16 @@ pub struct p6_forward_like_Movable {
     pub value: i32,
 }
 impl p6_forward_like_Movable {
-    pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
-        field!(this, value).write(value);
+    pub fn constructor_1(self: Ptr<Self>, mut value: i32) {
+        field!(self, value).write(value);
     }
-    pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<p6_forward_like_Movable>>) {
+    pub fn constructor_2(self: Ptr<Self>, other: LvalueRef<Const<p6_forward_like_Movable>>) {
         let other = other.as_pointer();
-        field!(this, value).write(other.with(|__s| __s.value));
+        field!(self, value).write(other.with(|__s| __s.value));
     }
-    pub fn constructor_3(this: Ptr<Self>, other: RvalueRef<p6_forward_like_Movable>) {
+    pub fn constructor_3(self: Ptr<Self>, other: RvalueRef<p6_forward_like_Movable>) {
         let other = other.as_pointer();
-        field!(this, value).write(other.with(|__s| __s.value));
+        field!(self, value).write(other.with(|__s| __s.value));
         field!(other, value).write(0);
     }
 }
@@ -46,22 +47,22 @@ pub struct p6_forward_like_Holder {
     pub member: p6_forward_like_Movable,
 }
 impl p6_forward_like_Holder {
-    pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<p6_forward_like_Holder>>) {
+    pub fn constructor_2(self: Ptr<Self>, _a0: LvalueRef<Const<p6_forward_like_Holder>>) {
         let _a0 = _a0.as_pointer();
         p6_forward_like_Movable::constructor_2(
-            field_ptr!(this, member),
+            field_ptr!(self, member),
             LvalueRef::bind(field_ptr!(_a0, member)),
         );
     }
-    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<p6_forward_like_Holder>) {
+    pub fn constructor_3(self: Ptr<Self>, _a0: RvalueRef<p6_forward_like_Holder>) {
         let _a0 = _a0.as_pointer();
         p6_forward_like_Movable::constructor_3(
-            field_ptr!(this, member),
+            field_ptr!(self, member),
             RvalueRef::bind(field_ptr!(_a0, member)),
         );
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        p6_forward_like_Movable::constructor_1(field_ptr!(this, member), 1);
+    pub fn constructor_1(self: Ptr<Self>) {
+        p6_forward_like_Movable::constructor_1(field_ptr!(self, member), 1);
     }
 }
 pub fn take_1(__return: Ptr<p6_forward_like_Movable>, self_: LvalueRef<p6_forward_like_Holder>) {
@@ -98,12 +99,12 @@ pub struct p9_move_Movable {
     pub value: i32,
 }
 impl p9_move_Movable {
-    pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
-        field!(this, value).write(value);
+    pub fn constructor_1(self: Ptr<Self>, mut value: i32) {
+        field!(self, value).write(value);
     }
-    pub fn constructor_2(this: Ptr<Self>, other: RvalueRef<p9_move_Movable>) {
+    pub fn constructor_2(self: Ptr<Self>, other: RvalueRef<p9_move_Movable>) {
         let other = other.as_pointer();
-        field!(this, value).write(other.with(|__s| __s.value));
+        field!(self, value).write(other.with(|__s| __s.value));
         field!(other, value).write(0);
     }
 }
@@ -168,22 +169,22 @@ pub struct p10_forward_in_template_A {
     pub moves: i32,
 }
 impl p10_forward_in_template_A {
-    pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
-        field!(this, value).write(value);
-        field!(this, copies).write(0);
-        field!(this, moves).write(0);
+    pub fn constructor_1(self: Ptr<Self>, mut value: i32) {
+        field!(self, value).write(value);
+        field!(self, copies).write(0);
+        field!(self, moves).write(0);
     }
-    pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<p10_forward_in_template_A>>) {
+    pub fn constructor_2(self: Ptr<Self>, other: LvalueRef<Const<p10_forward_in_template_A>>) {
         let other = other.as_pointer();
-        field!(this, value).write(other.with(|__s| __s.value));
-        field!(this, copies).write((other.with(|__s| __s.copies) + 1));
-        field!(this, moves).write(0);
+        field!(self, value).write(other.with(|__s| __s.value));
+        field!(self, copies).write((other.with(|__s| __s.copies) + 1));
+        field!(self, moves).write(0);
     }
-    pub fn constructor_3(this: Ptr<Self>, other: RvalueRef<p10_forward_in_template_A>) {
+    pub fn constructor_3(self: Ptr<Self>, other: RvalueRef<p10_forward_in_template_A>) {
         let other = other.as_pointer();
-        field!(this, value).write(other.with(|__s| __s.value));
-        field!(this, copies).write(0);
-        field!(this, moves).write((other.with(|__s| __s.moves) + 1));
+        field!(self, value).write(other.with(|__s| __s.value));
+        field!(self, copies).write(0);
+        field!(self, moves).write((other.with(|__s| __s.moves) + 1));
         field!(other, value).write(0);
     }
 }
@@ -232,19 +233,19 @@ pub struct p11_move_if_noexcept_NoexceptMove {
     pub value: i32,
 }
 impl p11_move_if_noexcept_NoexceptMove {
-    pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
-        field!(this, value).write(value);
+    pub fn constructor_1(self: Ptr<Self>, mut value: i32) {
+        field!(self, value).write(value);
     }
     pub fn constructor_2(
-        this: Ptr<Self>,
+        self: Ptr<Self>,
         other: LvalueRef<Const<p11_move_if_noexcept_NoexceptMove>>,
     ) {
         let other = other.as_pointer();
-        field!(this, value).write(other.with(|__s| __s.value));
+        field!(self, value).write(other.with(|__s| __s.value));
     }
-    pub fn constructor_3(this: Ptr<Self>, other: RvalueRef<p11_move_if_noexcept_NoexceptMove>) {
+    pub fn constructor_3(self: Ptr<Self>, other: RvalueRef<p11_move_if_noexcept_NoexceptMove>) {
         let other = other.as_pointer();
-        field!(this, value).write(other.with(|__s| __s.value));
+        field!(self, value).write(other.with(|__s| __s.value));
         field!(other, value).write(0);
     }
 }
@@ -257,19 +258,19 @@ pub struct p11_move_if_noexcept_ThrowingMove {
     pub value: i32,
 }
 impl p11_move_if_noexcept_ThrowingMove {
-    pub fn constructor_1(this: Ptr<Self>, mut value: i32) {
-        field!(this, value).write(value);
+    pub fn constructor_1(self: Ptr<Self>, mut value: i32) {
+        field!(self, value).write(value);
     }
     pub fn constructor_2(
-        this: Ptr<Self>,
+        self: Ptr<Self>,
         other: LvalueRef<Const<p11_move_if_noexcept_ThrowingMove>>,
     ) {
         let other = other.as_pointer();
-        field!(this, value).write(other.with(|__s| __s.value));
+        field!(self, value).write(other.with(|__s| __s.value));
     }
-    pub fn constructor_3(this: Ptr<Self>, other: RvalueRef<p11_move_if_noexcept_ThrowingMove>) {
+    pub fn constructor_3(self: Ptr<Self>, other: RvalueRef<p11_move_if_noexcept_ThrowingMove>) {
         let other = other.as_pointer();
-        field!(this, value).write(other.with(|__s| __s.value));
+        field!(self, value).write(other.with(|__s| __s.value));
         field!(other, value).write(0);
     }
 }

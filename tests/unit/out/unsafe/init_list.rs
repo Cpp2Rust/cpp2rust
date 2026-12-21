@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -29,16 +30,16 @@ pub struct Holder {
 }
 impl Holder {
     pub unsafe fn operator_assign_1(
-        this: LvalueRef<Self>,
+        self: LvalueRef<Self>,
         o: RvalueRef<Pair>,
     ) -> LvalueRef<Holder> {
-        let this = (this.as_ptr() as *mut Holder);
+        let this = (self.as_ptr() as *mut Holder);
         let o = (o.as_ptr() as *mut Pair);
         (*this).p = (*o);
         return LvalueRef::bind(&mut (*this));
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).p).write(Pair { a: 0, b: 0 });
+    pub unsafe fn constructor_1(self: *mut Self) {
+        (&raw mut (*self).p).write(Pair { a: 0, b: 0 });
     }
 }
 pub unsafe fn sum_1(p: LvalueRef<Const<Pair>>) -> i32 {
@@ -54,8 +55,8 @@ pub struct Seven {
     pub v: i32,
 }
 impl Seven {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        self.write(<Self as Default>::default());
     }
 }
 impl Default for Seven {
@@ -95,7 +96,9 @@ unsafe fn main_0() -> i32 {
     };
     let mut p: Pair = Pair { a: 1, b: 2 };
     object!(h, Holder::constructor_1());
-    Holder::operator_assign_1(LvalueRef::bind(&raw mut h), RvalueRef::bind(&mut p));
+    (&raw mut h)
+        .bind_lvalue()
+        .operator_assign_1(RvalueRef::bind(&mut p));
     assert!((((h.p.a) == (1)) && ((h.p.b) == (2))));
     assert!(((sum_1(LvalueRef::bind(&p),)) == (3)));
     let mut sevens: [Seven; 4] = [Seven { v: 7 }; 4];

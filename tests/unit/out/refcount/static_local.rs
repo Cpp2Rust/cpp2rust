@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -31,13 +32,13 @@ pub fn from_local_class_6() -> i32 {
         temporary!(__tmp_0: Value<S_8 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_1: Value<S_8 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         (({
-            S_8::get(LvalueRef::bind(temporary!(
-                __tmp_0 = Rc::new(RefCell::new(<S_8>::default()))
-            )))
+            (temporary!(__tmp_0 = Rc::new(RefCell::new(<S_8>::default()))))
+                .bind_lvalue_const()
+                .get()
         }) + ({
-            S_8::get(LvalueRef::bind(temporary!(
-                __tmp_1 = Rc::new(RefCell::new(<S_8>::default()))
-            )))
+            (temporary!(__tmp_1 = Rc::new(RefCell::new(<S_8>::default()))))
+                .bind_lvalue_const()
+                .get()
         }))
     };
 }
@@ -51,8 +52,8 @@ thread_local!(
 #[byte_size(1)]
 pub struct S_8 {}
 impl S_8 {
-    pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+    pub fn get(self: LvalueRef<Const<Self>>) -> i32 {
+        let this = self.as_pointer();
         return (*(*x_7.with(Value::clone).borrow_mut()).prefix_inc());
     }
 }

@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -16,7 +17,7 @@ thread_local!(
 #[byte_size(1)]
 pub struct S {}
 impl S {
-    pub fn constructor_1(this: Ptr<Self>, mut x: i32) {
+    pub fn constructor_1(self: Ptr<Self>, mut x: i32) {
         total_0.with(|rc| *rc.borrow_mut() += x);
     }
 }

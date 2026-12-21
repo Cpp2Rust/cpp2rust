@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -19,20 +20,20 @@ pub struct p2_condition_variable_created_each_iteration_ConvertsToBool {
     pub value: i32,
 }
 impl p2_condition_variable_created_each_iteration_ConvertsToBool {
-    pub unsafe fn constructor_1(this: *mut Self, mut value: i32) {
-        (&raw mut (*this).value).write(value);
+    pub unsafe fn constructor_1(self: *mut Self, mut value: i32) {
+        (&raw mut (*self).value).write(value);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_0)).prefix_inc();
     }
-    pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
+    pub unsafe fn to_bool(self: LvalueRef<Const<Self>>) -> bool {
         let this =
-            (this.as_ptr() as *const p2_condition_variable_created_each_iteration_ConvertsToBool);
+            (self.as_ptr() as *const p2_condition_variable_created_each_iteration_ConvertsToBool);
         return (((*this).value) != (0));
     }
 }
 impl Destructible for p2_condition_variable_created_each_iteration_ConvertsToBool {
-    unsafe fn destroy(this: LvalueRef<Self>) {
+    unsafe fn destroy(self: LvalueRef<Self>) {
         let this =
-            (this.as_ptr() as *mut p2_condition_variable_created_each_iteration_ConvertsToBool);
+            (self.as_ptr() as *mut p2_condition_variable_created_each_iteration_ConvertsToBool);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_1)).prefix_inc();
     }
 }
@@ -44,9 +45,7 @@ pub unsafe fn test_2() {
             condition,
             p2_condition_variable_created_each_iteration_ConvertsToBool::constructor_1(remaining)
         );
-        if !(p2_condition_variable_created_each_iteration_ConvertsToBool::to_bool(LvalueRef::bind(
-            &raw const condition,
-        ))) {
+        if !((&raw const condition).bind_lvalue_const().to_bool()) {
             break;
         }
         iterations.prefix_inc();
@@ -73,18 +72,18 @@ pub struct p2_continue_destroys_condition_variable_ConvertsToBool {
     pub value: i32,
 }
 impl p2_continue_destroys_condition_variable_ConvertsToBool {
-    pub unsafe fn constructor_1(this: *mut Self, mut value: i32) {
-        (&raw mut (*this).value).write(value);
+    pub unsafe fn constructor_1(self: *mut Self, mut value: i32) {
+        (&raw mut (*self).value).write(value);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut ctorCount_3)).prefix_inc();
     }
-    pub unsafe fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = (this.as_ptr() as *const p2_continue_destroys_condition_variable_ConvertsToBool);
+    pub unsafe fn to_bool(self: LvalueRef<Const<Self>>) -> bool {
+        let this = (self.as_ptr() as *const p2_continue_destroys_condition_variable_ConvertsToBool);
         return (((*this).value) != (0));
     }
 }
 impl Destructible for p2_continue_destroys_condition_variable_ConvertsToBool {
-    unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut p2_continue_destroys_condition_variable_ConvertsToBool);
+    unsafe fn destroy(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut p2_continue_destroys_condition_variable_ConvertsToBool);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut dtorCount_4)).prefix_inc();
     }
 }
@@ -97,9 +96,7 @@ pub unsafe fn test_5() {
             condition,
             p2_continue_destroys_condition_variable_ConvertsToBool::constructor_1(remaining)
         );
-        if !(p2_continue_destroys_condition_variable_ConvertsToBool::to_bool(LvalueRef::bind(
-            &raw const condition,
-        ))) {
+        if !((&raw const condition).bind_lvalue_const().to_bool()) {
             break;
         }
         remaining.prefix_dec();

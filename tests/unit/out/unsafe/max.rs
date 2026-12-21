@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -28,12 +29,12 @@ pub struct Bag {
     pub n: i32,
 }
 impl Bag {
-    pub unsafe fn constructor_1(this: *mut Self, mut n: i32) {
-        (&raw mut (*this).n).write(n);
+    pub unsafe fn constructor_1(self: *mut Self, mut n: i32) {
+        (&raw mut (*self).n).write(n);
     }
-    pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Bag>>) {
+    pub unsafe fn constructor_2(self: *mut Self, o: LvalueRef<Const<Bag>>) {
         let o = (o.as_ptr() as *const Bag);
-        (&raw mut (*this).n).write((*o).n);
+        (&raw mut (*self).n).write((*o).n);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     }
 }

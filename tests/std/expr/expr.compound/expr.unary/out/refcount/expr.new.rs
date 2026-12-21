@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -25,20 +26,20 @@ pub struct Counted {
     pub w: i32,
 }
 impl Counted {
-    pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, v).write(1);
-        field!(this, w).write(7);
+    pub fn constructor_1(self: Ptr<Self>) {
+        field!(self, v).write(1);
+        field!(self, w).write(7);
         (*constructed_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
-    pub fn constructor_2(this: Ptr<Self>, mut v: i32) {
-        field!(this, v).write(v);
-        field!(this, w).write(7);
+    pub fn constructor_2(self: Ptr<Self>, mut v: i32) {
+        field!(self, v).write(v);
+        field!(self, w).write(7);
         (*constructed_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
 impl Destructible for Counted {
-    fn destroy(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    fn destroy(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
         (*destroyed_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
@@ -74,7 +75,7 @@ pub fn test_2() {
     assert!(((p.with(|__s| __s.v) == 5) && (p.with(|__s| __s.w) == 7)));
     field!(p, v).write(6);
     assert!((storage.reinterpret_cast::<Counted>().with(|__s| __s.v) == 6));
-    ({ <Counted as Destructible>::destroy(LvalueRef::bind((p).clone())) });
+    ({ (p).clone().bind_lvalue().destroy() });
     assert!((destroyed_1.with(|rc| *rc.borrow()) == 1));
     let mut q: Ptr<Counted> = {
         let __p = (storage).reinterpret_cast::<Counted>();
@@ -83,7 +84,7 @@ pub fn test_2() {
     };
     assert!(({ (q).to_any() } == { (storage).clone() }));
     assert!(((q.with(|__s| __s.v) == 1) && (constructed_0.with(|rc| *rc.borrow()) == 2)));
-    ({ <Counted as Destructible>::destroy(LvalueRef::bind((q).clone())) });
+    ({ (q).clone().bind_lvalue().destroy() });
     assert!((destroyed_1.with(|rc| *rc.borrow()) == 2));
     libcc2rs::c_free(((storage).clone()));
 }
@@ -96,7 +97,7 @@ pub fn test_3() {
     });
     {
         object!(object, Counted::constructor_2(3));
-        ({ <Counted as Destructible>::destroy(LvalueRef::bind(object.as_pointer())) });
+        ({ object.as_pointer().bind_lvalue().destroy() });
         {
             let __p = ((object.as_pointer()).to_any()).reinterpret_cast::<Counted>();
             Counted::constructor_2(__p.clone(), 4);

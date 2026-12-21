@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -16,19 +17,19 @@ pub struct SafePointer {
     pub ptr: Option<Box<i32>>,
 }
 impl SafePointer {
-    pub unsafe fn inc(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut SafePointer);
+    pub unsafe fn inc(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut SafePointer);
         (*((*this).ptr)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
         .prefix_inc();
     }
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<SafePointer>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<SafePointer>) {
         let _a0 = (_a0.as_ptr() as *mut SafePointer);
-        (&raw mut (*this).ptr).write(((*_a0).ptr).take());
+        (&raw mut (*self).ptr).write(((*_a0).ptr).take());
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).ptr).write(None);
+    pub unsafe fn constructor_1(self: *mut Self) {
+        (&raw mut (*self).ptr).write(None);
     }
 }
 #[repr(C)]
@@ -41,8 +42,8 @@ pub struct Pair {
     pub y: i32,
 }
 impl Pair {
-    pub unsafe fn inc(this: LvalueRef<Self>, mut k: i32) {
-        let this = (this.as_ptr() as *mut Pair);
+    pub unsafe fn inc(self: LvalueRef<Self>, mut k: i32) {
+        let this = (self.as_ptr() as *mut Pair);
         (*this).x += k;
         (*this).y += k;
     }
@@ -78,16 +79,16 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Box<SafePointe
             (*__tmp_0) = (x1).take();
         }
     };
-    SafePointer::inc(LvalueRef::bind(
-        &raw mut (*(*safe_ptr).as_deref().map_or(::std::ptr::null_mut(), |v| {
-            v as *const SafePointer as *mut SafePointer
-        })),
-    ));
-    SafePointer::inc(LvalueRef::bind(
-        &raw mut (*(*safe_ptr).as_deref().map_or(::std::ptr::null_mut(), |v| {
-            v as *const SafePointer as *mut SafePointer
-        })),
-    ));
+    (&raw mut (*(*safe_ptr).as_deref().map_or(::std::ptr::null_mut(), |v| {
+        v as *const SafePointer as *mut SafePointer
+    })))
+        .bind_lvalue()
+        .inc();
+    (&raw mut (*(*safe_ptr).as_deref().map_or(::std::ptr::null_mut(), |v| {
+        v as *const SafePointer as *mut SafePointer
+    })))
+        .bind_lvalue()
+        .inc();
     let mut x3: Option<Box<i32>> = Some(Box::new(10));
     let _dtor_x3 = std::mem::DropGuard::new(&raw mut x3, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
@@ -119,14 +120,11 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Box<SafePointe
     let _dtor_pair = std::mem::DropGuard::new(&raw mut pair, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    Pair::inc(
-        LvalueRef::bind(
-            &raw mut (*(pair)
-                .as_deref()
-                .map_or(::std::ptr::null_mut(), |v| v as *const Pair as *mut Pair)),
-        ),
-        10,
-    );
+    (&raw mut (*(pair)
+        .as_deref()
+        .map_or(::std::ptr::null_mut(), |v| v as *const Pair as *mut Pair)))
+        .bind_lvalue()
+        .inc(10);
     (*((*(*safe_ptr).as_deref().map_or(::std::ptr::null_mut(), |v| {
         v as *const SafePointer as *mut SafePointer
     }))
@@ -250,15 +248,12 @@ pub unsafe fn RndStuff_2() {
             'for_body: {
                 assert!((((*p3_0.offset((i) as isize)).x) == (1)));
                 assert!((((*p3_0.offset((i) as isize)).y) == (2)));
-                Pair::inc(
-                    LvalueRef::bind(
-                        &raw mut (*(x3)
-                            .as_deref()
-                            .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Pair)
-                            .add((i as usize))),
-                    ),
-                    10,
-                );
+                (&raw mut (*(x3)
+                    .as_deref()
+                    .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Pair)
+                    .add((i as usize))))
+                    .bind_lvalue()
+                    .inc(10);
                 assert!((((*p3_0.offset((i) as isize)).x) == (11)));
                 assert!((((*p3_0.offset((i) as isize)).y) == (12)));
             }
@@ -297,15 +292,12 @@ pub unsafe fn RndStuff_2() {
             'for_body: {
                 assert!((((*p3_1.offset((i) as isize)).x) == (-1_i32)));
                 assert!((((*p3_1.offset((i) as isize)).y) == (-2_i32)));
-                Pair::inc(
-                    LvalueRef::bind(
-                        &raw mut (*(x3)
-                            .as_deref()
-                            .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Pair)
-                            .add((i as usize))),
-                    ),
-                    -10_i32,
-                );
+                (&raw mut (*(x3)
+                    .as_deref()
+                    .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Pair)
+                    .add((i as usize))))
+                    .bind_lvalue()
+                    .inc(-10_i32);
                 assert!((((*p3_1.offset((i) as isize)).x) == (-11_i32)));
                 assert!((((*p3_1.offset((i) as isize)).y) == (-12_i32)));
             }
@@ -389,9 +381,9 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl Constructor<()> for Pair {
-    unsafe fn construct(__return: *mut Self, __args: ()) {
+    unsafe fn construct(self: *mut Self, __args: ()) {
         let () = __args;
-        __return.write(<Self>::default());
+        self.write(<Self>::default());
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

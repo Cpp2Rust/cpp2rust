@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -18,12 +19,12 @@ pub struct NonTrivial {
     pub data: CxxVector<i32>,
 }
 impl NonTrivial {
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<NonTrivial>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<NonTrivial>) {
         let _a0 = (_a0.as_ptr() as *mut NonTrivial);
-        Constructor::construct((&raw mut (*this).data), ((&mut (*_a0).data).bind_rvalue(),));
+        Constructor::construct((&raw mut (*self).data), ((&mut (*_a0).data).bind_rvalue(),));
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        Constructor::construct((&raw mut (*this).data), ());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        Constructor::construct((&raw mut (*self).data), ());
     }
 }
 pub unsafe fn unused_ref_param_1(x: LvalueRef<Const<NonTrivial>>) {
@@ -53,12 +54,12 @@ pub struct NonCopyable {
     pub value: Option<Box<i32>>,
 }
 impl NonCopyable {
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<NonCopyable>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<NonCopyable>) {
         let _a0 = (_a0.as_ptr() as *mut NonCopyable);
-        (&raw mut (*this).value).write(((*_a0).value).take());
+        (&raw mut (*self).value).write(((*_a0).value).take());
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).value).write(None);
+    pub unsafe fn constructor_1(self: *mut Self) {
+        (&raw mut (*self).value).write(None);
     }
 }
 pub unsafe fn unused_noncopyable_param_5(x: LvalueRef<Const<NonCopyable>>) {

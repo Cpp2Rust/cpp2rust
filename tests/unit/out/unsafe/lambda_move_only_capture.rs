@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -13,16 +14,16 @@ pub struct Owner {
     pub p: *mut i32,
 }
 impl Owner {
-    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).p).write((Box::leak(Box::new(v)) as *mut i32));
+    pub unsafe fn constructor_1(self: *mut Self, mut v: i32) {
+        (&raw mut (*self).p).write((Box::leak(Box::new(v)) as *mut i32));
     }
-    pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Owner>) {
+    pub unsafe fn constructor_3(self: *mut Self, o: RvalueRef<Owner>) {
         let o = (o.as_ptr() as *mut Owner);
-        (&raw mut (*this).p).write((*o).p);
+        (&raw mut (*self).p).write((*o).p);
         (*o).p = std::ptr::null_mut();
     }
-    pub unsafe fn take(this: LvalueRef<Self>) -> FnPtr<fn() -> i32> {
-        let this = (this.as_ptr() as *mut Owner);
+    pub unsafe fn take(self: LvalueRef<Self>) -> FnPtr<fn() -> i32> {
+        let this = (self.as_ptr() as *mut Owner);
         return lambda!(
             {
                 #[move_constructor(Owner::constructor_3)]
@@ -39,8 +40,8 @@ impl Owner {
     }
 }
 impl Destructible for Owner {
-    unsafe fn destroy(this: LvalueRef<Self>) {
-        let this = (this.as_ptr() as *mut Owner);
+    unsafe fn destroy(self: LvalueRef<Self>) {
+        let this = (self.as_ptr() as *mut Owner);
         {
             let __p = (*this).p;
             if !__p.is_null() {
@@ -103,7 +104,7 @@ unsafe fn main_0() -> i32 {
     consume.call();
     assert!(((total) == (7)));
     object!(o2, Owner::constructor_1(9));
-    let mut t: FnPtr<fn() -> i32> = Owner::take(LvalueRef::bind(&raw mut o2));
+    let mut t: FnPtr<fn() -> i32> = (&raw mut o2).bind_lvalue().take();
     let _dtor_t = std::mem::DropGuard::new(&raw mut t, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });

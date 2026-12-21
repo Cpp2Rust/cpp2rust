@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -57,16 +58,16 @@ pub struct p7_1_class_prvalue_operands_S {
     pub value: i32,
 }
 impl p7_1_class_prvalue_operands_S {
-    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).value).write(v);
+    pub unsafe fn constructor_1(self: *mut Self, mut v: i32) {
+        (&raw mut (*self).value).write(v);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut constructed_2)).prefix_inc();
     }
     pub unsafe fn constructor_2(
-        this: *mut Self,
+        self: *mut Self,
         other: LvalueRef<Const<p7_1_class_prvalue_operands_S>>,
     ) {
         let other = (other.as_ptr() as *const p7_1_class_prvalue_operands_S);
-        (&raw mut (*this).value).write((((*other).value) + (100)));
+        (&raw mut (*self).value).write((((*other).value) + (100)));
         (*std::cell::LazyCell::force_mut(&mut *&raw mut constructed_2)).prefix_inc();
     }
 }
@@ -95,30 +96,30 @@ pub struct p7_1_class_prvalue_operands_Holder {
     pub held: p7_1_class_prvalue_operands_S,
 }
 impl p7_1_class_prvalue_operands_Holder {
-    pub unsafe fn constructor_1(this: *mut Self, mut first: bool) {
+    pub unsafe fn constructor_1(self: *mut Self, mut first: bool) {
         if first {
-            make_3(&raw mut (*this).held, 3);
+            make_3(&raw mut (*self).held, 3);
         } else {
-            p7_1_class_prvalue_operands_S::constructor_1(&raw mut (*this).held, 4);
+            p7_1_class_prvalue_operands_S::constructor_1(&raw mut (*self).held, 4);
         };
     }
     pub unsafe fn constructor_3(
-        this: *mut Self,
+        self: *mut Self,
         _a0: LvalueRef<Const<p7_1_class_prvalue_operands_Holder>>,
     ) {
         let _a0 = (_a0.as_ptr() as *const p7_1_class_prvalue_operands_Holder);
         p7_1_class_prvalue_operands_S::constructor_2(
-            &raw mut (*this).held,
+            &raw mut (*self).held,
             LvalueRef::bind(&(*_a0).held),
         );
     }
     pub unsafe fn constructor_4(
-        this: *mut Self,
+        self: *mut Self,
         _a0: RvalueRef<p7_1_class_prvalue_operands_Holder>,
     ) {
         let _a0 = (_a0.as_ptr() as *mut p7_1_class_prvalue_operands_Holder);
         p7_1_class_prvalue_operands_S::constructor_2(
-            &raw mut (*this).held,
+            &raw mut (*self).held,
             LvalueRef::bind(&(*_a0).held),
         );
     }

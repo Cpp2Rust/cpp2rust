@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -13,12 +14,12 @@ pub struct MoveOnly {
     pub v: i32,
 }
 impl MoveOnly {
-    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).v).write(v);
+    pub unsafe fn constructor_1(self: *mut Self, mut v: i32) {
+        (&raw mut (*self).v).write(v);
     }
-    pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<MoveOnly>) {
+    pub unsafe fn constructor_3(self: *mut Self, o: RvalueRef<MoveOnly>) {
         let o = (o.as_ptr() as *mut MoveOnly);
-        (&raw mut (*this).v).write((*o).v);
+        (&raw mut (*self).v).write((*o).v);
         (*o).v = 0;
     }
 }
@@ -28,16 +29,16 @@ pub struct ConstMove {
     pub mark: i32,
 }
 impl ConstMove {
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        self.write(<Self as Default>::default());
     }
-    pub unsafe fn constructor_2(this: *mut Self, o: RvalueRef<ConstMove>) {
+    pub unsafe fn constructor_2(self: *mut Self, o: RvalueRef<ConstMove>) {
         let o = (o.as_ptr() as *mut ConstMove);
-        (&raw mut (*this).mark).write((((*o).mark) + (1)));
+        (&raw mut (*self).mark).write((((*o).mark) + (1)));
     }
-    pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Const<ConstMove>>) {
+    pub unsafe fn constructor_3(self: *mut Self, o: RvalueRef<Const<ConstMove>>) {
         let o = (o.as_ptr() as *const ConstMove);
-        (&raw mut (*this).mark).write((((*o).mark) + (10)));
+        (&raw mut (*self).mark).write((((*o).mark) + (10)));
     }
 }
 impl Default for ConstMove {
@@ -55,22 +56,22 @@ pub struct ThrowingMove {
     pub moves: i32,
 }
 impl ThrowingMove {
-    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).v).write(v);
-        (&raw mut (*this).copies).write(0);
-        (&raw mut (*this).moves).write(0);
+    pub unsafe fn constructor_1(self: *mut Self, mut v: i32) {
+        (&raw mut (*self).v).write(v);
+        (&raw mut (*self).copies).write(0);
+        (&raw mut (*self).moves).write(0);
     }
-    pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<ThrowingMove>>) {
+    pub unsafe fn constructor_2(self: *mut Self, o: LvalueRef<Const<ThrowingMove>>) {
         let o = (o.as_ptr() as *const ThrowingMove);
-        (&raw mut (*this).v).write((*o).v);
-        (&raw mut (*this).copies).write((((*o).copies) + (1)));
-        (&raw mut (*this).moves).write((*o).moves);
+        (&raw mut (*self).v).write((*o).v);
+        (&raw mut (*self).copies).write((((*o).copies) + (1)));
+        (&raw mut (*self).moves).write((*o).moves);
     }
-    pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<ThrowingMove>) {
+    pub unsafe fn constructor_3(self: *mut Self, o: RvalueRef<ThrowingMove>) {
         let o = (o.as_ptr() as *mut ThrowingMove);
-        (&raw mut (*this).v).write((*o).v);
-        (&raw mut (*this).copies).write((*o).copies);
-        (&raw mut (*this).moves).write((((*o).moves) + (1)));
+        (&raw mut (*self).v).write((*o).v);
+        (&raw mut (*self).copies).write((*o).copies);
+        (&raw mut (*self).moves).write((((*o).moves) + (1)));
         (*o).v = 0;
     }
 }
@@ -85,22 +86,22 @@ pub struct NoexceptMove {
     pub moves: i32,
 }
 impl NoexceptMove {
-    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).v).write(v);
-        (&raw mut (*this).copies).write(0);
-        (&raw mut (*this).moves).write(0);
+    pub unsafe fn constructor_1(self: *mut Self, mut v: i32) {
+        (&raw mut (*self).v).write(v);
+        (&raw mut (*self).copies).write(0);
+        (&raw mut (*self).moves).write(0);
     }
-    pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<NoexceptMove>>) {
+    pub unsafe fn constructor_2(self: *mut Self, o: LvalueRef<Const<NoexceptMove>>) {
         let o = (o.as_ptr() as *const NoexceptMove);
-        (&raw mut (*this).v).write((*o).v);
-        (&raw mut (*this).copies).write((((*o).copies) + (1)));
-        (&raw mut (*this).moves).write((*o).moves);
+        (&raw mut (*self).v).write((*o).v);
+        (&raw mut (*self).copies).write((((*o).copies) + (1)));
+        (&raw mut (*self).moves).write((*o).moves);
     }
-    pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<NoexceptMove>) {
+    pub unsafe fn constructor_3(self: *mut Self, o: RvalueRef<NoexceptMove>) {
         let o = (o.as_ptr() as *mut NoexceptMove);
-        (&raw mut (*this).v).write((*o).v);
-        (&raw mut (*this).copies).write((*o).copies);
-        (&raw mut (*this).moves).write((((*o).moves) + (1)));
+        (&raw mut (*self).v).write((*o).v);
+        (&raw mut (*self).copies).write((*o).copies);
+        (&raw mut (*self).moves).write((((*o).moves) + (1)));
         (*o).v = 0;
     }
 }
@@ -213,17 +214,17 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl Constructor<(RvalueRef<Self>,)> for MoveOnly {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+    unsafe fn construct(self: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
-        MoveOnly::constructor_3(__return, RvalueRef::bind(args));
+        MoveOnly::constructor_3(self, RvalueRef::bind(args));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for NoexceptMove {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+    unsafe fn construct(self: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
-        NoexceptMove::constructor_3(__return, RvalueRef::bind(args));
+        NoexceptMove::constructor_3(self, RvalueRef::bind(args));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

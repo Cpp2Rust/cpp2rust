@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -25,12 +26,12 @@ pub struct Outer {
     pub inner: Option<Box<Inner>>,
 }
 impl Outer {
-    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Outer>) {
+    pub unsafe fn constructor_3(self: *mut Self, _a0: RvalueRef<Outer>) {
         let _a0 = (_a0.as_ptr() as *mut Outer);
-        (&raw mut (*this).inner).write(((*_a0).inner).take());
+        (&raw mut (*self).inner).write(((*_a0).inner).take());
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).inner).write(None);
+    pub unsafe fn constructor_1(self: *mut Self) {
+        (&raw mut (*self).inner).write(None);
     }
 }
 pub fn main() {

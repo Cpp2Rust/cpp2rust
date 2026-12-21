@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -16,8 +17,8 @@ pub struct p1_constructible_from_Meters {
     pub value: i32,
 }
 impl p1_constructible_from_Meters {
-    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).value).write(v);
+    pub unsafe fn constructor_1(self: *mut Self, mut v: i32) {
+        (&raw mut (*self).value).write(v);
     }
 }
 #[repr(C)]
@@ -30,8 +31,8 @@ pub struct p1_constructible_from_Ratio {
     pub denominator: i32,
 }
 impl p1_constructible_from_Ratio {
-    pub unsafe fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = (this.as_ptr() as *const p1_constructible_from_Ratio);
+    pub unsafe fn to_i32(self: LvalueRef<Const<Self>>) -> i32 {
+        let this = (self.as_ptr() as *const p1_constructible_from_Ratio);
         return (((*this).numerator) / ((*this).denominator));
     }
 }
@@ -71,15 +72,15 @@ pub struct p1_copy_constructible_NonConstCopy {
     pub value: i32,
 }
 impl p1_copy_constructible_NonConstCopy {
-    pub unsafe fn constructor_1(this: *mut Self, mut v: i32) {
-        (&raw mut (*this).value).write(v);
+    pub unsafe fn constructor_1(self: *mut Self, mut v: i32) {
+        (&raw mut (*self).value).write(v);
     }
     pub unsafe fn constructor_2(
-        this: *mut Self,
+        self: *mut Self,
         other: LvalueRef<p1_copy_constructible_NonConstCopy>,
     ) {
         let other = (other.as_ptr() as *mut p1_copy_constructible_NonConstCopy);
-        (&raw mut (*this).value).write((((*other).value) + (1)));
+        (&raw mut (*self).value).write((((*other).value) + (1)));
     }
 }
 const _: () = assert!(
@@ -114,16 +115,16 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 impl Constructor<(LvalueRef<i32>,)> for p1_constructible_from_Meters {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<i32>,)) {
+    unsafe fn construct(self: *mut Self, __args: (LvalueRef<i32>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut i32);
-        p1_constructible_from_Meters::constructor_1(__return, (*args));
+        p1_constructible_from_Meters::constructor_1(self, (*args));
     }
 }
 impl ConversionFunction<i32> for p1_constructible_from_Ratio {
     unsafe fn convert(__return: *mut i32, from: RvalueRef<Self>) {
         let from = (from.as_ptr() as *mut Self);
-        __return.write(Self::to_i32(LvalueRef::bind(&(*from))));
+        __return.write((&(*from)).bind_lvalue_const().to_i32());
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -16,17 +17,17 @@ pub struct S {
     pub v: i32,
 }
 impl S {
-    pub fn operator_not(this: LvalueRef<Const<Self>>) -> bool {
-        let this = this.as_pointer();
+    pub fn operator_not(self: LvalueRef<Const<Self>>) -> bool {
+        let this = self.as_pointer();
         return (this.with(|__s| __s.v) == 0);
     }
-    pub fn operator_and(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
-        let this = this.as_pointer();
+    pub fn operator_and(self: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
+        let this = self.as_pointer();
         let o = o.as_pointer();
         return (this.with(|__s| __s.v) != 0) && (o.with(|__s| __s.v) != 0);
     }
-    pub fn operator_or(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
-        let this = this.as_pointer();
+    pub fn operator_or(self: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
+        let this = self.as_pointer();
         let o = o.as_pointer();
         return (this.with(|__s| __s.v) != 0) || (o.with(|__s| __s.v) != 0);
     }
@@ -38,38 +39,34 @@ pub fn main() {
 fn main_0() -> i32 {
     let t: Value<S> = Rc::new(RefCell::new(S { v: 1 }));
     let f: Value<S> = Rc::new(RefCell::new(S { v: 0 }));
-    assert!(({ S::operator_not(LvalueRef::bind(f.as_pointer()),) }));
-    assert!((!({ S::operator_not(LvalueRef::bind(t.as_pointer()),) })));
+    assert!(({ f.as_pointer().bind_lvalue_const().operator_not() }));
+    assert!((!({ t.as_pointer().bind_lvalue_const().operator_not() })));
     assert!(
         ({
-            S::operator_and(
-                LvalueRef::bind(t.as_pointer()),
-                LvalueRef::bind(t.as_pointer()),
-            )
+            t.as_pointer()
+                .bind_lvalue_const()
+                .operator_and(LvalueRef::bind(t.as_pointer()))
         })
     );
     assert!(
         (!({
-            S::operator_and(
-                LvalueRef::bind(t.as_pointer()),
-                LvalueRef::bind(f.as_pointer()),
-            )
+            t.as_pointer()
+                .bind_lvalue_const()
+                .operator_and(LvalueRef::bind(f.as_pointer()))
         }))
     );
     assert!(
         ({
-            S::operator_or(
-                LvalueRef::bind(t.as_pointer()),
-                LvalueRef::bind(f.as_pointer()),
-            )
+            t.as_pointer()
+                .bind_lvalue_const()
+                .operator_or(LvalueRef::bind(f.as_pointer()))
         })
     );
     assert!(
         (!({
-            S::operator_or(
-                LvalueRef::bind(f.as_pointer()),
-                LvalueRef::bind(f.as_pointer()),
-            )
+            f.as_pointer()
+                .bind_lvalue_const()
+                .operator_or(LvalueRef::bind(f.as_pointer()))
         }))
     );
     return 0;

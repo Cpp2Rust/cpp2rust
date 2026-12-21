@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -49,14 +50,14 @@ pub struct Counter {
     pub n: i32,
 }
 impl Counter {
-    pub fn inc(this: LvalueRef<Self>) {
-        let this = this.as_pointer();
+    pub fn inc(self: LvalueRef<Self>) {
+        let this = self.as_pointer();
         field!(this, n).with_mut(|__v| {
             __v.prefix_inc();
         });
     }
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_1(self: Ptr<Self>) {
+        self.write(<Self as Default>::default());
     }
 }
 impl Default for Counter {
@@ -126,7 +127,7 @@ fn main_0() -> i32 {
     ({ set_0((field_ptr!(field_addr.as_pointer(), b)), 7) });
     assert!(({ (*field_addr.borrow()).b } == 7));
     let counter: Value<Counter> = Rc::new(RefCell::new(<Counter>::default()));
-    ({ Counter::inc(LvalueRef::bind(counter.as_pointer())) });
+    ({ counter.as_pointer().bind_lvalue().inc() });
     assert!(({ (*counter.borrow()).n } == 1));
     return 0;
 }

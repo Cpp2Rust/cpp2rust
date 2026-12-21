@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -24,22 +25,22 @@ pub struct Tracked {
     pub moves: i32,
 }
 impl Tracked {
-    pub fn constructor_1(this: Ptr<Self>, mut v: i32) {
-        field!(this, v).write(v);
-        field!(this, copies).write(0);
-        field!(this, moves).write(0);
+    pub fn constructor_1(self: Ptr<Self>, mut v: i32) {
+        field!(self, v).write(v);
+        field!(self, copies).write(0);
+        field!(self, moves).write(0);
     }
-    pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Tracked>>) {
+    pub fn constructor_2(self: Ptr<Self>, o: LvalueRef<Const<Tracked>>) {
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
-        field!(this, copies).write((o.with(|__s| __s.copies) + 1));
-        field!(this, moves).write(o.with(|__s| __s.moves));
+        field!(self, v).write(o.with(|__s| __s.v));
+        field!(self, copies).write((o.with(|__s| __s.copies) + 1));
+        field!(self, moves).write(o.with(|__s| __s.moves));
     }
-    pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Tracked>) {
+    pub fn constructor_3(self: Ptr<Self>, o: RvalueRef<Tracked>) {
         let o = o.as_pointer();
-        field!(this, v).write(o.with(|__s| __s.v));
-        field!(this, copies).write(o.with(|__s| __s.copies));
-        field!(this, moves).write((o.with(|__s| __s.moves) + 1));
+        field!(self, v).write(o.with(|__s| __s.v));
+        field!(self, copies).write(o.with(|__s| __s.copies));
+        field!(self, moves).write((o.with(|__s| __s.moves) + 1));
         field!(o, v).write(0);
     }
 }

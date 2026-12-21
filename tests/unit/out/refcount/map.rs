@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -29,12 +30,12 @@ pub struct Point {
     pub y: i32,
 }
 impl Point {
-    pub fn constructor_1(this: Ptr<Self>) {
-        this.write(<Self as Default>::default());
+    pub fn constructor_1(self: Ptr<Self>) {
+        self.write(<Self as Default>::default());
     }
-    pub fn constructor_2(this: Ptr<Self>, mut x: i32, mut y: i32) {
-        field!(this, x).write(x);
-        field!(this, y).write(y);
+    pub fn constructor_2(self: Ptr<Self>, mut x: i32, mut y: i32) {
+        field!(self, x).write(x);
+        field!(self, y).write(y);
     }
 }
 impl Default for Point {
@@ -1414,9 +1415,9 @@ fn main_0() -> i32 {
     return 0;
 }
 impl Constructor<()> for Point {
-    fn construct(__return: Ptr<Self>, __args: ()) {
+    fn construct(self: Ptr<Self>, __args: ()) {
         let () = __args;
-        __return.write(<Self>::default());
+        self.write(<Self>::default());
     }
 }
 pub fn __cpp2rust_init_globals() {}

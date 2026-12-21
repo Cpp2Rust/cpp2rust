@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types)]
 extern crate libcc2rs;
 use libcc2rs::*;
 use std::cell::RefCell;
@@ -25,8 +26,8 @@ pub struct Box_int_ {
     pub val: i32,
 }
 impl Box_int_ {
-    pub fn twice(this: LvalueRef<Self>) -> i32 {
-        let this = this.as_pointer();
+    pub fn twice(self: LvalueRef<Self>) -> i32 {
+        let this = self.as_pointer();
         return (this.with(|__s| __s.val) + this.with(|__s| __s.val));
     }
 }
@@ -41,8 +42,8 @@ pub struct Box_Point_ {
     pub val: Point,
 }
 impl Box_Point_ {
-    pub fn get(this: LvalueRef<Self>) -> Point {
-        let this = this.as_pointer();
+    pub fn get(self: LvalueRef<Self>) -> Point {
+        let this = self.as_pointer();
         return this.with(|__s| __s.val);
     }
 }
@@ -56,8 +57,8 @@ pub struct Deduced_int_ {
     pub val: i32,
 }
 impl Deduced_int_ {
-    pub fn twice(this: LvalueRef<Self>) -> i32 {
-        let this = this.as_pointer();
+    pub fn twice(self: LvalueRef<Self>) -> i32 {
+        let this = self.as_pointer();
         return (this.with(|__s| __s.val) + this.with(|__s| __s.val));
     }
 }
@@ -72,8 +73,8 @@ pub struct Deduced_Point_ {
     pub val: Point,
 }
 impl Deduced_Point_ {
-    pub fn get(this: LvalueRef<Self>) -> Point {
-        let this = this.as_pointer();
+    pub fn get(self: LvalueRef<Self>) -> Point {
+        let this = self.as_pointer();
         return this.with(|__s| __s.val);
     }
 }
@@ -83,17 +84,17 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let i: Value<Box_int_> = Rc::new(RefCell::new(Box_int_ { val: 3 }));
-    assert!((({ Box_int_::twice(LvalueRef::bind(i.as_pointer()),) }) == 6));
+    assert!((({ i.as_pointer().bind_lvalue().twice() }) == 6));
     let p: Value<Box_Point_> = Rc::new(RefCell::new(Box_Point_ {
         val: Point { x: 4 },
     }));
-    assert!(({ ({ Box_Point_::get(LvalueRef::bind(p.as_pointer()),) }).x } == 4));
+    assert!(({ ({ p.as_pointer().bind_lvalue().get() }).x } == 4));
     let d: Value<Deduced_int_> = Rc::new(RefCell::new(Deduced_int_ { val: 5 }));
-    assert!((({ Deduced_int_::twice(LvalueRef::bind(d.as_pointer()),) }) == 10));
+    assert!((({ d.as_pointer().bind_lvalue().twice() }) == 10));
     let dp: Value<Deduced_Point_> = Rc::new(RefCell::new(Deduced_Point_ {
         val: Point { x: 6 },
     }));
-    assert!(({ ({ Deduced_Point_::get(LvalueRef::bind(dp.as_pointer()),) }).x } == 6));
+    assert!(({ ({ dp.as_pointer().bind_lvalue().get() }).x } == 6));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

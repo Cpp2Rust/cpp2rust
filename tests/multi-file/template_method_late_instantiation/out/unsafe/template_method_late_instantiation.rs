@@ -1,3 +1,4 @@
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
 #![allow(unsafe_op_in_unsafe_fn)]
 extern crate libc;
 use libc::*;
@@ -16,12 +17,12 @@ pub struct S_int_ {
     pub x: i32,
 }
 impl S_int_ {
-    pub unsafe fn set(this: LvalueRef<Self>, mut v: i32) {
-        let this = (this.as_ptr() as *mut S_int_);
+    pub unsafe fn set(self: LvalueRef<Self>, mut v: i32) {
+        let this = (self.as_ptr() as *mut S_int_);
         (*this).x = v;
     }
-    pub unsafe fn constructor_1(this: *mut Self) {
-        this.write(<Self as Default>::default());
+    pub unsafe fn constructor_1(self: *mut Self) {
+        self.write(<Self as Default>::default());
     }
 }
 impl Default for S_int_ {
@@ -37,17 +38,17 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut p: S_int_ = <S_int_>::default();
-    S_int_::set(LvalueRef::bind(&raw mut p), 3);
+    (&raw mut p).bind_lvalue().set(3);
     assert!(((f_0((&mut p as *mut S_int_),)) == (3)));
     return 0;
 }
 impl S_int_ {
-    pub unsafe fn get(this: LvalueRef<Self>) -> i32 {
-        let this = (this.as_ptr() as *mut S_int_);
+    pub unsafe fn get(self: LvalueRef<Self>) -> i32 {
+        let this = (self.as_ptr() as *mut S_int_);
         return (*this).x;
     }
 }
 pub unsafe fn f_0(mut p: *mut S_int_) -> i32 {
-    return S_int_::get(LvalueRef::bind(&raw mut (*p)));
+    return (&raw mut (*p)).bind_lvalue().get();
 }
 pub unsafe fn __cpp2rust_init_globals() {}
