@@ -33,8 +33,6 @@ TypeInfo ParseTypeInfoJSON(const llvm::json::Object &obj) {
   TypeInfo info;
   if (auto ty = obj.getString("type"))
     info.type = ty->str();
-  if (auto cpp_type = obj.getString("cpp_type"))
-    info.cpp_type = cpp_type->str();
   if (auto v = obj.getBoolean("is_refcount_pointer"))
     info.is_refcount_pointer = *v;
   if (auto v = obj.getBoolean("is_unsafe_pointer"))
@@ -204,9 +202,6 @@ std::vector<BodyFragment> ParseBodyFragmentsJSON(const llvm::json::Array &arr) {
       result.push_back(VaArgsFragment{});
     } else if (frag_obj->get("ret")) {
       result.push_back(RetFragment{});
-    } else if (frag_obj->get("init")) {
-      result.push_back(
-          InitFragment{frag_obj->getBoolean("conditional").value_or(false)});
     }
   }
   return result;
@@ -265,8 +260,6 @@ bool AnyFragment(llvm::ArrayRef<BodyFragment> body,
 void TextFragment::dump() const { log() << "  text: \"" << text << "\"\n"; }
 
 void VaArgsFragment::dump() const { log() << "  va_args\n"; }
-
-void InitFragment::dump() const { log() << "  init\n"; }
 
 void RetFragment::dump() const { log() << "  ret\n"; }
 
@@ -335,28 +328,6 @@ void ExprRule::dump() const {
   for (const auto &frag : body) {
     BodyFragmentDump(frag);
   }
-}
-
-bool ExprRule::alwaysConstructsInit() const {
-  return AnyFragment(body, [](const BodyFragment &frag) {
-    auto *init = std::get_if<InitFragment>(&frag);
-    return init && !init->conditional;
-  });
-}
-
-unsigned ExprRule::initCopies() const {
-  unsigned copies = 0;
-  AnyFragment(body, [&](const BodyFragment &frag) {
-    copies += std::holds_alternative<InitFragment>(frag);
-    return false;
-  });
-  return copies;
-}
-
-bool ExprRule::usesInit() const {
-  return AnyFragment(body, [](const BodyFragment &frag) {
-    return std::holds_alternative<InitFragment>(frag);
-  });
 }
 
 bool ExprRule::usesRet() const {
@@ -432,18 +403,6 @@ std::vector<bool> ExprRule::argsToBind(clang::ASTContext &ctx,
         ++uses[ph->n];
       }
       ++position;
-    } else if (auto *init = std::get_if<InitFragment>(&frag)) {
-      // init constructs from the trailing arguments at this position, but
-      // their evaluation belongs to the call even when construction is skipped.
-      for (size_t i = params.size(); i < args.size(); ++i) {
-        if (uses[i]++ == 0) {
-          first[i] = position;
-        }
-        if (init->conditional) {
-          ++uses[i];
-        }
-        ++position;
-      }
     }
     return false;
   });
@@ -454,9 +413,7 @@ std::vector<bool> ExprRule::argsToBind(clang::ASTContext &ctx,
   bool bind_rest = false;
   bool bind_before_unused = false;
   unsigned next_first = position;
-  bool init_args = usesInit();
-  auto num_args =
-      init_args ? args.size() : std::min(args.size(), params.size());
+  auto num_args = std::min(args.size(), params.size());
   for (auto k = num_args; k-- > 0;) {
     auto i = right_to_left ? num_args - 1 - k : k;
     auto *arg = args[i];
@@ -487,10 +444,10 @@ std::vector<bool> ExprRule::argsToBind(clang::ASTContext &ctx,
       bind_before_unused |= uses[i] == 0;
       // A temporary that a reference parameter is bound to would be
       // materialized before the call, out of order.
-      bind_rest |= uses[i] != 1 ||
-                   (i < params.size() && !temporaries_in_place &&
-                    takesTemporaryAddress(ctx, expr, i, arg)) ||
-                   (uses[i] == 1 && first[i] > next_first);
+      bind_rest |=
+          uses[i] != 1 ||
+          (!temporaries_in_place && takesTemporaryAddress(ctx, expr, i, arg)) ||
+          (uses[i] == 1 && first[i] > next_first);
       bind[i] = bind_rest;
       if (uses[i] == 1) {
         next_first = std::min(next_first, first[i]);
@@ -525,9 +482,8 @@ bool ExprRule::isFlatExpression() const {
 
 bool ExprRule::takesAddress(clang::ASTContext &ctx, const clang::Expr *expr,
                             unsigned i, const clang::Expr *arg) const {
-  // An init pack forwards references to its arguments, not their values.
   if (i >= params.size()) {
-    return usesInit();
+    return false;
   }
   if (!RuleRegistry::ParamIsPointer(ctx, expr, i)) {
     return false;
@@ -639,10 +595,6 @@ ExprRule ParseExprRuleJSON(const llvm::json::Object &obj) {
   if (auto *params = obj.getObject("params")) {
     for (auto &[key, val] : *params) {
       if (auto *param_obj = val.getAsObject()) {
-        if (key == "init") {
-          ir.init = ParseTypeInfoJSON(*param_obj);
-          continue;
-        }
         if (key == "ret") {
           ir.ret = ParseTypeInfoJSON(*param_obj);
           continue;

@@ -331,10 +331,3 @@ arithmetic_requirements!(
 );
 scalar_requirements!(refcount: <T> Ptr<T>);
 scalar_requirements!(unsafe: <T> *mut T, <T> *const T);
-
-#[macro_export]
-macro_rules! cpp_type {
-    ($cpp:literal, $rust:ty) => {
-        $rust
-    };
-}

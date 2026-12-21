@@ -5,9 +5,8 @@ use cfg_expr::Expression;
 use cfg_expr::expr::{Predicate, TargetPredicate};
 use ra_ap_syntax::ast::{
     HasArgList, HasAttrs, HasGenericArgs, HasGenericParams, HasLoopBody, HasName, HasTypeBounds,
-    IsString,
 };
-use ra_ap_syntax::{AstNode, AstToken, SyntaxKind, ast, match_ast};
+use ra_ap_syntax::{AstNode, SyntaxKind, ast, match_ast};
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
@@ -250,30 +249,6 @@ fn elems(ty: &ast::Type) -> Option<Elems> {
     }
 }
 
-fn cpp_type_of(ty: &ast::Type) -> Option<String> {
-    let ast::Type::MacroType(macro_type) = ty else {
-        return None;
-    };
-    let call = macro_type.macro_call()?;
-    if call.path()?.segment()?.name_ref()?.text() != "cpp_type" {
-        return None;
-    }
-    let token = call
-        .token_tree()?
-        .syntax()
-        .descendants_with_tokens()
-        .filter_map(|element| element.into_token())
-        .find(|token| token.kind() == SyntaxKind::STRING)
-        .expect("cpp_type! must start with a string literal");
-    let string = ast::String::cast(token).expect("cpp_type! literal is not a string");
-    let text = string.text_without_quotes();
-    assert!(
-        !text.contains('\\'),
-        "cpp_type! literal must not contain escapes"
-    );
-    Some(text.to_string())
-}
-
 fn is_va_args_type(ty: &ast::Type) -> bool {
     if let ast::Type::PathType(boxed) = ty
         && let Some(segment) = boxed.path().and_then(|p| p.segment())
@@ -473,14 +448,6 @@ impl<'a> FragmentCtx<'a> {
                     });
                     return;
                 }
-                if param.is_init {
-                    self.flush_text();
-                    self.fragments.push(BodyFragment::Init {
-                        init: std::marker::PhantomData,
-                        conditional: Self::is_conditional(token),
-                    });
-                    return;
-                }
                 let mut access = self
                     .builder
                     .classify_access(token, param.is_refcount_pointer);
@@ -652,9 +619,7 @@ struct ParamInfo {
     reference_marker: Option<ReferenceMarker>,
     is_parameter_object: bool,
     is_va_args: bool,
-    is_init: bool,
     is_ret: bool,
-    cpp_type: Option<String>,
 }
 
 struct FnIrBuilder<'a> {
@@ -689,16 +654,10 @@ impl<'a> FnIrBuilder<'a> {
                 !is_va_args || name == "va",
                 "variadic argument parameter must be named `va`, found `{name}`"
             );
-            let is_init = name == "init";
             let is_ret = name == "ret";
             assert!(
                 !is_ret || is_refcount_pointer || is_unsafe_pointer,
                 "`ret` must be a pointer to the result"
-            );
-            let cpp_type = cpp_type_of(&ty);
-            assert!(
-                cpp_type.is_none() || is_init,
-                "cpp_type! is only allowed as the type of `init`, found on `{name}`"
             );
             params.push(ParamInfo {
                 name,
@@ -709,19 +668,9 @@ impl<'a> FnIrBuilder<'a> {
                 reference_marker: reference_marker(&ty),
                 is_parameter_object: is_parameter_object(&ty),
                 is_va_args,
-                is_init,
                 is_ret,
-                cpp_type,
             });
         }
-        assert!(
-            params.iter().rev().skip(1).all(|p| !p.is_init),
-            "`init` must be the last parameter"
-        );
-        assert!(
-            !(params.iter().any(|p| p.is_init) && params.iter().any(|p| p.is_va_args)),
-            "`init` and `va` cannot be used together"
-        );
         assert!(
             params.iter().skip(1).all(|p| !p.is_ret),
             "`ret` must be the first parameter"
@@ -742,7 +691,6 @@ impl<'a> FnIrBuilder<'a> {
                 is_unsafe_pointer,
                 is_reference: matches!(&ty, ast::Type::RefType(_)),
                 derives: Vec::new(),
-                cpp_type: None,
                 elems: None,
                 generic: None,
                 reference_marker: None,
@@ -1085,7 +1033,6 @@ impl<'a> FnIrBuilder<'a> {
                         is_unsafe_pointer: p.is_unsafe_pointer,
                         is_reference: false,
                         derives: Vec::new(),
-                        cpp_type: p.cpp_type.clone(),
                         elems: None,
                         generic: generic_names
                             .contains(&p.ty)
@@ -1203,7 +1150,6 @@ impl<'a> TypeIrBuilder<'a> {
                 is_unsafe_pointer,
                 is_reference: false,
                 derives: Vec::new(),
-                cpp_type: None,
                 elems: elems(&ty),
                 generic: None,
                 reference_marker: None,

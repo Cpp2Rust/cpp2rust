@@ -73,8 +73,6 @@ pub struct TypeInfo {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub derives: Vec<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub cpp_type: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub elems: Option<Elems>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub generic: Option<i32>,
@@ -165,7 +163,7 @@ impl FnIr {
                 .map(|p| p.keys())
                 .into_iter()
                 .flatten()
-                .filter(|key| *key != "init" && *key != "ret"),
+                .filter(|key| *key != "ret"),
             'a',
             0,
             &format!("Rule {name} params"),
@@ -235,11 +233,6 @@ pub enum BodyFragment {
     },
     Ret {
         ret: std::marker::PhantomData<()>,
-    },
-    Init {
-        init: std::marker::PhantomData<()>,
-        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-        conditional: bool,
     },
     GenericCall {
         generic_call: GenericCallInner,
