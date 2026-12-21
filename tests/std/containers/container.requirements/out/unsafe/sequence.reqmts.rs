@@ -364,50 +364,56 @@ pub unsafe fn test_4() {
         temporary!(__tmp_29: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_28: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_24: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        &mut *MoveAssignable::move_assign(
+            (&mut it).bind_lvalue(),
+            (temporary!(
+                __tmp_24,
+                (&raw mut __tmp_24).write(CxxVector::erase_range(
+                    (&mut v).bind_lvalue(),
+                    (temporary!(
+                        __tmp_25,
+                        Constructor::construct(
+                            (&raw mut __tmp_25),
+                            ((temporary!(
+                                __tmp_26,
+                                Addition::addition(
+                                    (&raw mut __tmp_26),
+                                    (temporary!(
+                                        __tmp_27,
+                                        (&raw mut __tmp_27)
+                                            .write(CxxVector::begin((&mut v).bind_lvalue()))
+                                    ))
+                                    .bind_lvalue_const(),
+                                    (&(1_isize)).bind_lvalue_const()
+                                )
+                            ))
+                            .bind_lvalue_const(),)
+                        )
+                    ))
+                    .bind_parameter_object(),
+                    (temporary!(
+                        __tmp_28,
+                        Constructor::construct(
+                            (&raw mut __tmp_28),
+                            ((temporary!(
+                                __tmp_29,
+                                (&raw mut __tmp_29).write(CxxVector::end((&mut v).bind_lvalue()))
+                            ))
+                            .bind_lvalue_const(),)
+                        )
+                    ))
+                    .bind_parameter_object()
+                ))
+            ))
+            .bind_rvalue(),
+        )
+        .as_ptr()
+    };
+    {
         temporary!(__tmp_30: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         assert!(
             ((Cpp17EqualityComparable::is_equal(
-                (temporary!(
-                    __tmp_24,
-                    (&raw mut __tmp_24).write(CxxVector::erase_range(
-                        (&mut v).bind_lvalue(),
-                        (temporary!(
-                            __tmp_25,
-                            Constructor::construct(
-                                (&raw mut __tmp_25),
-                                ((temporary!(
-                                    __tmp_26,
-                                    Addition::addition(
-                                        (&raw mut __tmp_26),
-                                        (temporary!(
-                                            __tmp_27,
-                                            (&raw mut __tmp_27)
-                                                .write(CxxVector::begin((&mut v).bind_lvalue()))
-                                        ))
-                                        .bind_lvalue_const(),
-                                        (&(1_isize)).bind_lvalue_const()
-                                    )
-                                ))
-                                .bind_lvalue_const(),)
-                            )
-                        ))
-                        .bind_parameter_object(),
-                        (temporary!(
-                            __tmp_28,
-                            Constructor::construct(
-                                (&raw mut __tmp_28),
-                                ((temporary!(
-                                    __tmp_29,
-                                    (&raw mut __tmp_29)
-                                        .write(CxxVector::end((&mut v).bind_lvalue()))
-                                ))
-                                .bind_lvalue_const(),)
-                            )
-                        ))
-                        .bind_parameter_object()
-                    ))
-                ))
-                .bind_lvalue_const(),
+                (&mut it).bind_lvalue_const(),
                 (temporary!(
                     __tmp_30,
                     (&raw mut __tmp_30).write(CxxVector::end((&mut v).bind_lvalue()))

@@ -449,30 +449,10 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
-impl Constructor<(RvalueRef<Self>,)> for Elem {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
-        let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
-        Elem::constructor_3(__return, RvalueRef::bind(args));
-    }
-}
-impl Constructor<(LvalueRef<Const<Self>>,)> for Elem {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
-        let (args,) = __args;
-        let args = (args.as_ptr() as *const Self);
-        __return.write((*args).clone());
-    }
-}
 impl Constructor<()> for Counted {
     unsafe fn construct(__return: *mut Self, __args: ()) {
         let () = __args;
         __return.write(<Self>::default());
-    }
-}
-impl Constructor<()> for Elem {
-    unsafe fn construct(__return: *mut Self, __args: ()) {
-        let () = __args;
-        Elem::constructor_1(__return);
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Counted {
@@ -487,6 +467,26 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Counted {
         let (args,) = __args;
         let args = (args.as_ptr() as *const Self);
         Counted::constructor_2(__return, LvalueRef::bind(args));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for Elem {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args).clone());
+    }
+}
+impl Constructor<()> for Elem {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        Elem::constructor_1(__return);
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Elem {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        Elem::constructor_3(__return, RvalueRef::bind(args));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {

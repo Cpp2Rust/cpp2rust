@@ -646,30 +646,10 @@ fn main_0() -> i32 {
     );
     return 0;
 }
-impl Constructor<(RvalueRef<Self>,)> for Elem {
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
-        let (args,) = __args;
-        let args = args.as_pointer();
-        Elem::constructor_3(__return.clone(), RvalueRef::bind((args).clone()));
-    }
-}
-impl Constructor<(LvalueRef<Const<Self>>,)> for Elem {
-    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
-        let (args,) = __args;
-        let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()).clone());
-    }
-}
 impl Constructor<()> for Counted {
     fn construct(__return: Ptr<Self>, __args: ()) {
         let () = __args;
         __return.write(<Self>::default());
-    }
-}
-impl Constructor<()> for Elem {
-    fn construct(__return: Ptr<Self>, __args: ()) {
-        let () = __args;
-        Elem::constructor_1(__return.clone());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Counted {
@@ -684,6 +664,26 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Counted {
         let (args,) = __args;
         let args = args.as_pointer();
         Counted::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for Elem {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write((*args.upgrade().deref()).clone());
+    }
+}
+impl Constructor<()> for Elem {
+    fn construct(__return: Ptr<Self>, __args: ()) {
+        let () = __args;
+        Elem::constructor_1(__return.clone());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Elem {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Elem::constructor_3(__return.clone(), RvalueRef::bind((args).clone()));
     }
 }
 pub fn __cpp2rust_init_globals() {

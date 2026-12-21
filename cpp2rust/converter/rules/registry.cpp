@@ -526,16 +526,6 @@ clang::NamespaceDecl *GetOptionalClauses(clang::NamespaceDecl *requirement) {
   return nullptr;
 }
 
-bool IsOptionalClause(const clang::Decl *decl) {
-  auto *requirement = GetEnclosingRequirement(decl);
-  if (!requirement) {
-    return false;
-  }
-  auto *optional = GetOptionalClauses(requirement);
-  return optional && optional->getPrimaryContext() ==
-                         decl->getDeclContext()->getPrimaryContext();
-}
-
 std::vector<clang::QualType>
 GetRequirementTypes(const clang::FunctionDecl *method) {
   std::vector<clang::QualType> types;

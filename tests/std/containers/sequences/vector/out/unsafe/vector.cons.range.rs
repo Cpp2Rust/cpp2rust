@@ -345,18 +345,11 @@ impl Constructor<(LvalueRef<(i32, i32)>,)> for Foo {
         Foo::constructor_2(__return, LvalueRef::bind(args));
     }
 }
-impl Constructor<(RvalueRef<Self>,)> for Foo {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
-        let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
-        Foo::constructor_4(__return, RvalueRef::bind(args));
-    }
-}
 impl Swappable for p10_input_iterators_Input {
     unsafe fn swap(t: LvalueRef<Self>, u: LvalueRef<Self>) {
         let t = (t.as_ptr() as *mut Self);
         let u = (u.as_ptr() as *mut Self);
-        swap((t).bind_lvalue(), (u).bind_lvalue())
+        swap((t).bind_lvalue(), (u).bind_lvalue());
     }
 }
 impl Indirection<LvalueRef<Const<Self>>> for p10_input_iterators_Input {
@@ -388,7 +381,7 @@ impl Swappable for p10_non_trivial_input_iterators_Input {
     unsafe fn swap(t: LvalueRef<Self>, u: LvalueRef<Self>) {
         let t = (t.as_ptr() as *mut Self);
         let u = (u.as_ptr() as *mut Self);
-        swap((t).bind_lvalue(), (u).bind_lvalue())
+        swap((t).bind_lvalue(), (u).bind_lvalue());
     }
 }
 impl Indirection<LvalueRef<Const<Self>>> for p10_non_trivial_input_iterators_Input {
@@ -414,6 +407,13 @@ impl PostfixIncrement<LvalueRef<Self>> for p10_non_trivial_input_iterators_Input
     unsafe fn postfix_increment(__return: *mut Self, a: LvalueRef<Self>) {
         let a = (a.as_ptr() as *mut Self);
         Self::operator_post_inc_7(LvalueRef::bind(&raw mut (*a)), __return, 0);
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Foo {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        Foo::constructor_4(__return, RvalueRef::bind(args));
     }
 }
 impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>

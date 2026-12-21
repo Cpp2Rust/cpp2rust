@@ -29,6 +29,13 @@ struct TypeRuleDecl {
   TranslationRule::TypeRule rule;
 };
 
+struct RequirementImpl {
+  clang::NamespaceDecl *trait;
+  const clang::TemplateParameterList *params;
+  std::vector<clang::QualType> types;
+  std::vector<const clang::FunctionDecl *> methods;
+};
+
 void Load(clang::Sema &sema, Model model);
 
 Matcher::Match<TranslationRule::ExprRule> Search(clang::ASTContext &ctx,
@@ -66,8 +73,6 @@ clang::NamespaceDecl *GetConcept(clang::ASTContext &ctx, llvm::StringRef trait);
 clang::NamespaceDecl *GetEnclosingConcept(const clang::Decl *decl);
 
 clang::NamespaceDecl *GetOptionalClauses(clang::NamespaceDecl *requirement);
-
-bool IsOptionalClause(const clang::Decl *decl);
 
 std::vector<clang::QualType>
 GetRequirementTypes(const clang::FunctionDecl *method);

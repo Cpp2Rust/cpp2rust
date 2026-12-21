@@ -5,9 +5,23 @@
 
 #include <type_traits>
 
-#include "type.traits.cpp"
+#include "allocator.traits.cpp"
 
 namespace cpp2rust_concepts {
+
+// [container.alloc.reqmts]/2.5
+namespace Cpp17EmplaceConstructible {
+template <class Self, class A, class... Args> void check() {
+  return Cpp17AllocatorConstruct::check<A, Self, Args...>();
+}
+} // namespace Cpp17EmplaceConstructible
+
+// [container.alloc.reqmts]/2.1
+namespace Cpp17DefaultInsertable {
+template <class Self, class A> void check() {
+  return Cpp17EmplaceConstructible::check<Self, A>();
+}
+} // namespace Cpp17DefaultInsertable
 
 // [container.alloc.reqmts]/2.3
 namespace Cpp17MoveInsertable {
@@ -18,22 +32,25 @@ using MoveIfNoexceptType = typename std::conditional<
         std::is_copy_constructible<Self>::value,
     const Self &, Self &&>::type;
 
-// TODO: construct through allocator_traits<A>::construct.
-template <class Self, class A> void check(Self &a) {
-  return cpp2rust_requirements::Constructor::construct<Self, Self &&>(
-             static_cast<Self &&>(a)),
-         cpp2rust_requirements::Constructor::construct<
-             Self, MoveIfNoexceptType<Self>>(
-             static_cast<MoveIfNoexceptType<Self>>(a));
+template <class Self, class A> void check() {
+  return Cpp17EmplaceConstructible::check<Self, A, Self &&>(),
+         Cpp17EmplaceConstructible::check<Self, A, MoveIfNoexceptType<Self>>();
 }
 } // namespace Cpp17MoveInsertable
 
 // [container.alloc.reqmts]/2.4
 namespace Cpp17CopyInsertable {
-template <class Self, class A> void check(Self &a) {
-  return Cpp17MoveInsertable::check<Self, A>(a),
-         cpp2rust_requirements::Constructor::construct<Self, const Self &>(a);
+template <class Self, class A> void check() {
+  return Cpp17MoveInsertable::check<Self, A>(),
+         Cpp17EmplaceConstructible::check<Self, A, const Self &>();
 }
 } // namespace Cpp17CopyInsertable
+
+// [container.alloc.reqmts]/2.6
+namespace Cpp17Erasable {
+template <class Self, class A> void check() {
+  return Cpp17AllocatorDestroy::check<A, Self>();
+}
+} // namespace Cpp17Erasable
 
 } // namespace cpp2rust_concepts

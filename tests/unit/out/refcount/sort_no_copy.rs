@@ -969,18 +969,11 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
             .write(({ operator_lt_3(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }));
     }
 }
-impl Constructor<(RvalueRef<Self>,)> for Tracked {
+impl Constructor<(RvalueRef<Self>,)> for Bag {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        Tracked::constructor_4(__return.clone(), RvalueRef::bind((args).clone()));
-    }
-}
-impl Constructor<(RvalueRef<Self>,)> for MoveOnly {
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
-        let (args,) = __args;
-        let args = args.as_pointer();
-        MoveOnly::constructor_2(__return.clone(), RvalueRef::bind((args).clone()));
+        Bag::constructor_3(__return.clone(), RvalueRef::bind((args).clone()));
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Tracked {
@@ -990,17 +983,24 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Tracked {
         Tracked::constructor_3(__return.clone(), LvalueRef::bind((args).clone()));
     }
 }
+impl Constructor<(RvalueRef<Self>,)> for Tracked {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Tracked::constructor_4(__return.clone(), RvalueRef::bind((args).clone()));
+    }
+}
 impl Constructor<()> for Bag {
     fn construct(__return: Ptr<Self>, __args: ()) {
         let () = __args;
         Bag::constructor_1(__return.clone());
     }
 }
-impl Constructor<(RvalueRef<Self>,)> for Bag {
+impl Constructor<(RvalueRef<Self>,)> for MoveOnly {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        Bag::constructor_3(__return.clone(), RvalueRef::bind((args).clone()));
+        MoveOnly::constructor_2(__return.clone(), RvalueRef::bind((args).clone()));
     }
 }
 pub fn __cpp2rust_init_globals() {

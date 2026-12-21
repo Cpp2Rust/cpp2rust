@@ -550,6 +550,13 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for 
             .write(({ operator_eq_1(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }));
     }
 }
+impl Constructor<(RvalueRef<Self>,)> for Lt {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
 impl Constructor<(LvalueRef<Const<Self>>,)> for Lt {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
@@ -573,13 +580,6 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Cmp {
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Free {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
-        let (args,) = __args;
-        let args = args.as_pointer();
-        __return.write(args.read());
-    }
-}
-impl Constructor<(RvalueRef<Self>,)> for Lt {
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         __return.write(args.read());

@@ -1385,6 +1385,13 @@ impl ConvertibleTo<bool> for table29_result_convertible_to_bool_Truth {
         __return.write(Self::to_bool(LvalueRef::bind(&(*from))));
     }
 }
+impl Constructor<(LvalueRef<Const<Self>>,)> for table29_member_operator_Version {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args));
+    }
+}
 impl Constructor<(LvalueRef<Const<Self>>,)> for table28_equal_operator_Ticket {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
@@ -1406,10 +1413,10 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for table28_result_convertible_to_bo
         __return.write((*args));
     }
 }
-impl Constructor<(LvalueRef<Const<Self>>,)> for table29_member_operator_Version {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+impl Constructor<(RvalueRef<Self>,)> for table29_member_operator_Version {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
-        let args = (args.as_ptr() as *const Self);
+        let args = (args.as_ptr() as *mut Self);
         __return.write((*args));
     }
 }
@@ -1435,13 +1442,6 @@ impl Constructor<(RvalueRef<Self>,)> for table28_result_convertible_to_bool_Tick
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for table28_result_convertible_to_bool_Badge {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
-        let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
-    }
-}
-impl Constructor<(RvalueRef<Self>,)> for table29_member_operator_Version {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);

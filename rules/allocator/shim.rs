@@ -29,6 +29,16 @@ impl<T> crate::IsCopyConstructible for CxxAllocator<T> {
     type Type = crate::TrueType;
 }
 
+impl<T: ByteRepr, C: Constructor<Args>, Args> crate::Cpp17AllocatorConstruct<C, Args>
+    for CxxAllocator<T>
+{
+    fn construct(_this: LvalueRef<Self>, p: Ptr<C>, args: Args) {
+        C::construct(p, args)
+    }
+}
+
+impl<T: ByteRepr, C: ByteRepr> crate::Cpp17AllocatorDestroy<C> for CxxAllocator<T> {}
+
 impl<T: ByteRepr> ByteRepr for CxxAllocator<T> {}
 
 impl<T: ByteRepr> Constructor<()> for CxxAllocator<T> {
@@ -91,9 +101,6 @@ impl<T: ZeroInitialization + ByteRepr> Cpp17Allocator for CxxAllocator<T> {
     type PropagateOnContainerMoveAssignment = crate::TrueType;
     type PropagateOnContainerSwap = crate::FalseType;
     type IsAlwaysEqual = crate::TrueType;
-    type HasAllocateHint = crate::FalseType;
-    type HasMaxSize = crate::FalseType;
-    type HasSelectOnContainerCopyConstruction = crate::FalseType;
 
     fn allocate(_: LvalueRef<Self>, n: usize) -> Ptr<T> {
         allocate(n)
@@ -122,6 +129,16 @@ impl<T> crate::IsNothrowMoveConstructible for CxxAllocatorUnsafe<T> {
 impl<T> crate::IsCopyConstructible for CxxAllocatorUnsafe<T> {
     type Type = crate::TrueType;
 }
+
+impl<T, C: ConstructorUnsafe<Args>, Args> crate::Cpp17AllocatorConstructUnsafe<C, Args>
+    for CxxAllocatorUnsafe<T>
+{
+    unsafe fn construct(_this: LvalueRefUnsafe<Self>, p: *mut C, args: Args) {
+        unsafe { C::construct(p, args) }
+    }
+}
+
+impl<T, C> crate::Cpp17AllocatorDestroyUnsafe<C> for CxxAllocatorUnsafe<T> {}
 
 impl<T> ConstructorUnsafe<()> for CxxAllocatorUnsafe<T> {
     unsafe fn construct(this: *mut Self, _: ()) {
@@ -197,9 +214,6 @@ impl<T: ZeroInitializationUnsafe> Cpp17AllocatorUnsafe for CxxAllocatorUnsafe<T>
     type PropagateOnContainerMoveAssignment = crate::TrueType;
     type PropagateOnContainerSwap = crate::FalseType;
     type IsAlwaysEqual = crate::TrueType;
-    type HasAllocateHint = crate::FalseType;
-    type HasMaxSize = crate::FalseType;
-    type HasSelectOnContainerCopyConstruction = crate::FalseType;
 
     unsafe fn allocate(_: LvalueRefUnsafe<Self>, n: usize) -> *mut T {
         allocate_unsafe(n)

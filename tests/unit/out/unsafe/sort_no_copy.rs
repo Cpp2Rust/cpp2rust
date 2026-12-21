@@ -967,18 +967,11 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
         );
     }
 }
-impl Constructor<(RvalueRef<Self>,)> for Tracked {
+impl Constructor<(RvalueRef<Self>,)> for Bag {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
-        Tracked::constructor_4(__return, RvalueRef::bind(args));
-    }
-}
-impl Constructor<(RvalueRef<Self>,)> for MoveOnly {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
-        let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
-        MoveOnly::constructor_2(__return, RvalueRef::bind(args));
+        Bag::constructor_3(__return, RvalueRef::bind(args));
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Tracked {
@@ -988,17 +981,24 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Tracked {
         Tracked::constructor_3(__return, LvalueRef::bind(args));
     }
 }
+impl Constructor<(RvalueRef<Self>,)> for Tracked {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        Tracked::constructor_4(__return, RvalueRef::bind(args));
+    }
+}
 impl Constructor<()> for Bag {
     unsafe fn construct(__return: *mut Self, __args: ()) {
         let () = __args;
         Bag::constructor_1(__return);
     }
 }
-impl Constructor<(RvalueRef<Self>,)> for Bag {
+impl Constructor<(RvalueRef<Self>,)> for MoveOnly {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
-        Bag::constructor_3(__return, RvalueRef::bind(args));
+        MoveOnly::constructor_2(__return, RvalueRef::bind(args));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {

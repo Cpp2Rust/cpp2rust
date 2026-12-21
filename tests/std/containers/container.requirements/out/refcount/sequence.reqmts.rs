@@ -397,51 +397,58 @@ pub fn test_4() {
         temporary!(__tmp_29: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_28: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_24: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        MoveAssignable::move_assign(
+            (it.as_pointer()).bind_lvalue(),
+            (temporary!(
+                __tmp_24,
+                (__tmp_24.as_pointer()).write(CxxVector::erase_range(
+                    (v.as_pointer()).bind_lvalue(),
+                    (temporary!(
+                        __tmp_25,
+                        Constructor::construct(
+                            (__tmp_25.as_pointer()),
+                            ((temporary!(__tmp_26, {
+                                let __n: Value<isize> = Rc::new(RefCell::new((1_isize)));
+                                Addition::addition(
+                                    (__tmp_26.as_pointer()),
+                                    (temporary!(
+                                        __tmp_27,
+                                        (__tmp_27.as_pointer()).write(CxxVector::begin(
+                                            (v.as_pointer()).bind_lvalue()
+                                        ))
+                                    ))
+                                    .bind_lvalue_const(),
+                                    __n.as_pointer().bind_lvalue_const(),
+                                )
+                            }))
+                            .bind_lvalue_const(),)
+                        )
+                    ))
+                    .bind_parameter_object(),
+                    (temporary!(
+                        __tmp_28,
+                        Constructor::construct(
+                            (__tmp_28.as_pointer()),
+                            ((temporary!(
+                                __tmp_29,
+                                (__tmp_29.as_pointer())
+                                    .write(CxxVector::end((v.as_pointer()).bind_lvalue()))
+                            ))
+                            .bind_lvalue_const(),)
+                        )
+                    ))
+                    .bind_parameter_object()
+                ))
+            ))
+            .bind_rvalue(),
+        )
+        .as_pointer()
+    };
+    {
         temporary!(__tmp_30: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ((Cpp17EqualityComparable::is_equal(
-                (temporary!(
-                    __tmp_24,
-                    (__tmp_24.as_pointer()).write(CxxVector::erase_range(
-                        (v.as_pointer()).bind_lvalue(),
-                        (temporary!(
-                            __tmp_25,
-                            Constructor::construct(
-                                (__tmp_25.as_pointer()),
-                                ((temporary!(__tmp_26, {
-                                    let __n: Value<isize> = Rc::new(RefCell::new((1_isize)));
-                                    Addition::addition(
-                                        (__tmp_26.as_pointer()),
-                                        (temporary!(
-                                            __tmp_27,
-                                            (__tmp_27.as_pointer()).write(CxxVector::begin(
-                                                (v.as_pointer()).bind_lvalue()
-                                            ))
-                                        ))
-                                        .bind_lvalue_const(),
-                                        __n.as_pointer().bind_lvalue_const(),
-                                    )
-                                }))
-                                .bind_lvalue_const(),)
-                            )
-                        ))
-                        .bind_parameter_object(),
-                        (temporary!(
-                            __tmp_28,
-                            Constructor::construct(
-                                (__tmp_28.as_pointer()),
-                                ((temporary!(
-                                    __tmp_29,
-                                    (__tmp_29.as_pointer())
-                                        .write(CxxVector::end((v.as_pointer()).bind_lvalue()))
-                                ))
-                                .bind_lvalue_const(),)
-                            )
-                        ))
-                        .bind_parameter_object()
-                    ))
-                ))
-                .bind_lvalue_const(),
+                (it.as_pointer()).bind_lvalue_const(),
                 (temporary!(
                     __tmp_30,
                     (__tmp_30.as_pointer()).write(CxxVector::end((v.as_pointer()).bind_lvalue()))

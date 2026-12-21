@@ -25,6 +25,7 @@
 #include "converter/converter_lib.h"
 #include "converter/factory.h"
 #include "converter/lex.h"
+#include "converter/rules/registry.h"
 #include "converter/translation_rule.h"
 #include "logging.h"
 
@@ -90,7 +91,7 @@ public:
   void SetSema(clang::Sema &sema) { sema_ = &sema; }
 
   void SetRequirements(
-      const std::vector<const clang::FunctionDecl *> &requirements) {
+      const std::vector<RuleRegistry::RequirementImpl> &requirements) {
     requirements_ = &requirements;
   }
 
@@ -434,14 +435,12 @@ public:
   virtual std::string GetStoragePointerAsString(std::string object);
 
   std::vector<std::string>
-  GetRequirementTraitArgs(const clang::FunctionDecl *method);
+  GetRequirementTraitArgs(const RuleRegistry::RequirementImpl &impl);
 
-  std::string GetRequirementTraitPath(const clang::FunctionDecl *method,
-                                      std::vector<std::string> args);
+  std::string
+  GetRequirementTraitPath(const RuleRegistry::RequirementImpl &impl);
 
-  std::string GetRequirementImplHeader(const clang::FunctionDecl *method);
-
-  void EmitRequirementAliases(const clang::FunctionDecl *method);
+  void EmitRequirementAliases(const RuleRegistry::RequirementImpl &impl);
 
   void EmitRequirementMethod(const clang::FunctionDecl *method);
 
@@ -1537,7 +1536,7 @@ private:
   std::string getIntegerLiteral(clang::IntegerLiteral *expr, bool incl_type,
                                 const clang::QualType *type = nullptr);
   const char *keyword_unsafe_;
-  const std::vector<const clang::FunctionDecl *> *requirements_ = nullptr;
+  const std::vector<RuleRegistry::RequirementImpl> *requirements_ = nullptr;
   const char *keyword_mut_;
   std::vector<ExprKind> curr_expr_kind_;
   static std::unordered_map<std::string, std::string> inner_structs_;

@@ -163,6 +163,12 @@ fn main_0() -> i32 {
     ({ test_1() });
     return 0;
 }
+impl Constructor<()> for Foo {
+    fn construct(__return: Ptr<Self>, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
+}
 impl Constructor<(RvalueRef<Self>,)> for Foo {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
@@ -175,12 +181,6 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for p18_copy_insertable_only_Fixed {
         let (args,) = __args;
         let args = args.as_pointer();
         __return.write((*args.upgrade().deref()));
-    }
-}
-impl Constructor<()> for Foo {
-    fn construct(__return: Ptr<Self>, __args: ()) {
-        let () = __args;
-        __return.write(<Self>::default());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for p18_copy_insertable_only_Fixed {
