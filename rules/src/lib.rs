@@ -3,6 +3,6 @@
 
 #![allow(warnings)]
 
-pub struct Instantiations;
+include!("instantiations.rs");
 
 include!(concat!(env!("OUT_DIR"), "/modules.rs"));
