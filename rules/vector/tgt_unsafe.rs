@@ -26,6 +26,7 @@ fn t6<T1>() -> *mut bool {
     ::std::ptr::null_mut()
 }
 
+// TODO: LvalueRef<T1>
 fn t13<T1>() -> *mut T1 {
     ::std::ptr::null_mut()
 }
@@ -38,6 +39,7 @@ fn t16<T1>() -> bool {
     false
 }
 
+// TODO: LvalueRef<Const<T1>>
 fn t14<T1>() -> *const T1 {
     ::std::ptr::null()
 }

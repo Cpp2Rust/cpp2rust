@@ -24,10 +24,12 @@ fn t15<T1>() -> Ptr<bool> {
     Ptr::null()
 }
 
+// TODO: LvalueRef<T1>
 fn t13<T1: ByteRepr>() -> Ptr<T1> {
     Ptr::null()
 }
 
+// TODO: LvalueRef<Const<T1>>
 fn t14<T1: ByteRepr>() -> Ptr<T1> {
     Ptr::null()
 }
