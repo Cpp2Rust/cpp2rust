@@ -1043,21 +1043,21 @@ fn main_0() -> i32 {
     )> = Rc::new(RefCell::new({
         temporary!(__tmp_82: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            let __value: i32 = map_emplace_constructed::<
-                i32,
-                CxxAllocator<(Value<i32>, Value<i32>)>,
-                Instantiations,
-                _,
-            >((<RvalueRef<i32>>::bind(temporary!(
+            let __args = (<RvalueRef<i32>>::bind(temporary!(
                 __tmp_82 = Rc::new(RefCell::new(9))
-            )),));
+            )),);
             let (__it, __inserted) = Map::emplace(
                 (m3.as_pointer()).bind_lvalue().as_pointer(),
                 &(key1.as_pointer()),
                 || {
                     (
                         Rc::new(RefCell::new(copy_constructed((key1.as_pointer()).clone()))),
-                        Rc::new(RefCell::new(__value)),
+                        Rc::new(RefCell::new(map_emplace_constructed::<
+                            i32,
+                            CxxAllocator<(Value<i32>, Value<i32>)>,
+                            Instantiations,
+                            _,
+                        >(__args))),
                     )
                 },
             );
@@ -1088,21 +1088,21 @@ fn main_0() -> i32 {
     )> = Rc::new(RefCell::new({
         temporary!(__tmp_83: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            let __value: i32 = map_emplace_constructed::<
-                i32,
-                CxxAllocator<(Value<i32>, Value<i32>)>,
-                Instantiations,
-                _,
-            >((<RvalueRef<i32>>::bind(temporary!(
+            let __args = (<RvalueRef<i32>>::bind(temporary!(
                 __tmp_83 = Rc::new(RefCell::new(9))
-            )),));
+            )),);
             let (__it, __inserted) = Map::emplace(
                 (m3.as_pointer()).bind_lvalue().as_pointer(),
                 &(key8.as_pointer()),
                 || {
                     (
                         Rc::new(RefCell::new(copy_constructed((key8.as_pointer()).clone()))),
-                        Rc::new(RefCell::new(__value)),
+                        Rc::new(RefCell::new(map_emplace_constructed::<
+                            i32,
+                            CxxAllocator<(Value<i32>, Value<i32>)>,
+                            Instantiations,
+                            _,
+                        >(__args))),
                     )
                 },
             );
@@ -1134,22 +1134,22 @@ fn main_0() -> i32 {
         temporary!(__tmp_85: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_86: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            let __value: Point = map_emplace_constructed::<
-                Point,
-                CxxAllocator<(Value<i32>, Value<Point>)>,
-                Instantiations,
-                _,
-            >((
+            let __args = (
                 <RvalueRef<i32>>::bind(temporary!(__tmp_85 = Rc::new(RefCell::new(3)))),
                 <RvalueRef<i32>>::bind(temporary!(__tmp_86 = Rc::new(RefCell::new(4)))),
-            ));
+            );
             let (__it, __inserted) = Map::emplace(
                 (points.as_pointer()).bind_lvalue().as_pointer(),
                 &(key1.as_pointer()),
                 || {
                     (
                         Rc::new(RefCell::new(copy_constructed((key1.as_pointer()).clone()))),
-                        Rc::new(RefCell::new(__value)),
+                        Rc::new(RefCell::new(map_emplace_constructed::<
+                            Point,
+                            CxxAllocator<(Value<i32>, Value<Point>)>,
+                            Instantiations,
+                            _,
+                        >(__args))),
                     )
                 },
             );

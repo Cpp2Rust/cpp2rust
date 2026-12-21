@@ -213,11 +213,16 @@ fn f73<
     Value<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     Value<bool>,
 ) {
-    let __value: T2 = map_emplace_constructed::<T2, T4, Instantiations, _>(a2);
+    let __args = a2;
     let (__it, __inserted) = Map::emplace(a0.as_pointer(), &a1, || {
         (
             Rc::new(RefCell::new(copy_constructed(a1.clone()))),
-            Rc::new(RefCell::new(__value)),
+            Rc::new(RefCell::new(map_emplace_constructed::<
+                T2,
+                T4,
+                Instantiations,
+                _,
+            >(__args))),
         )
     });
     (
