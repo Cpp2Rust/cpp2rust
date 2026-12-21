@@ -56,14 +56,12 @@ fn f7<T1: ByteRepr>(a0: Option<Value<Box<[T1]>>>) -> Ptr<T1> {
     a0.decay()
 }
 
-fn f8<T1: Cpp17EmplaceConstructible<CxxAllocator<T1>, T2, Instantiations> + ZeroInitialization, T2>(
+fn f8<T1: ConstructibleFrom<T2, Instantiations> + ZeroInitialization, T2>(
     a0: T2,
 ) -> Option<Value<T1>> {
-    Some(Rc::new(RefCell::new(emplace_constructed::<
-        T1,
-        Instantiations,
-        _,
-    >(a0))))
+    let __value: Value<T1> = Rc::new(RefCell::new(T1::zero_init()));
+    <T1 as ConstructibleFrom<T2, Instantiations>>::construct_from(__value.as_pointer(), a0);
+    Some(__value)
 }
 
 fn f9<T1: ByteRepr>(a0: Ptr<Option<Value<Box<[T1]>>>>) {

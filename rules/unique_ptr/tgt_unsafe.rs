@@ -52,13 +52,12 @@ fn f7<T1>(a0: &mut Option<Box<[T1]>>) -> *mut T1 {
         .map_or(::std::ptr::null_mut(), |s| s.as_mut_ptr())
 }
 
-unsafe fn f8<
-    T1: Cpp17EmplaceConstructible<CxxAllocator<T1>, T2, Instantiations> + ZeroInitialization,
-    T2,
->(
+unsafe fn f8<T1: ConstructibleFrom<T2, Instantiations> + ZeroInitialization, T2>(
     a0: T2,
 ) -> Option<Box<T1>> {
-    Some(Box::new(emplace_constructed::<T1, Instantiations, _>(a0)))
+    let mut __value = Box::new(T1::zero_init());
+    <T1 as ConstructibleFrom<T2, Instantiations>>::construct_from(&raw mut *__value, a0);
+    Some(__value)
 }
 
 fn f9<T1>(a0: &mut Option<Box<[T1]>>) {

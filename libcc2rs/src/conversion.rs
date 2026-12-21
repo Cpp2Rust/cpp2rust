@@ -19,13 +19,27 @@ pub trait ConstructorUnsafe<Args>: Sized {
 }
 
 // [concept.constructible]: destructible<T> && is_constructible_v<T, Args...>.
-pub trait ConstructibleFrom<Args>: Destructible + Constructor<Args> {}
+pub trait ConstructibleFrom<Args, I = ()>: Destructible {
+    fn construct_from(p: Ptr<Self>, args: Args);
+}
 
-impl<T: Destructible + Constructor<Args>, Args> ConstructibleFrom<Args> for T {}
+impl<T: Destructible + Constructor<Args>, Args> ConstructibleFrom<Args> for T {
+    fn construct_from(p: Ptr<T>, args: Args) {
+        <T as Constructor<Args>>::construct(p, args)
+    }
+}
 
-pub trait ConstructibleFromUnsafe<Args>: DestructibleUnsafe + ConstructorUnsafe<Args> {}
+pub trait ConstructibleFromUnsafe<Args, I = ()>: DestructibleUnsafe {
+    /// # Safety
+    /// `p` is storage for an object, and `args` refer to live objects.
+    unsafe fn construct_from(p: *mut Self, args: Args);
+}
 
-impl<T: DestructibleUnsafe + ConstructorUnsafe<Args>, Args> ConstructibleFromUnsafe<Args> for T {}
+impl<T: DestructibleUnsafe + ConstructorUnsafe<Args>, Args> ConstructibleFromUnsafe<Args> for T {
+    unsafe fn construct_from(p: *mut T, args: Args) {
+        unsafe { <T as ConstructorUnsafe<Args>>::construct(p, args) }
+    }
+}
 
 // [concept.assignable]: `{ lhs = std::forward<Rhs>(rhs) } -> same_as<T &>`.
 // `T::assign_from(this, rhs)` assigns `rhs` to the object that `this` refers

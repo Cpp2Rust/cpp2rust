@@ -20,14 +20,13 @@ fn f8(a0: Option<Box<dyn std::any::Any>>) -> bool {
     a0.is_some()
 }
 
-unsafe fn f14<
-    T1: Cpp17EmplaceConstructible<CxxAllocator<T1>, T2, Instantiations> + ZeroInitialization + 'static,
-    T2,
->(
+unsafe fn f14<T1: ConstructibleFrom<T2, Instantiations> + ZeroInitialization + 'static, T2>(
     a0: &mut Option<Box<dyn std::any::Any>>,
     a1: T2,
 ) -> &mut T1 {
-    *a0 = Some(Box::new(emplace_constructed::<T1, Instantiations, _>(a1)));
+    let mut __value = Box::new(T1::zero_init());
+    <T1 as ConstructibleFrom<T2, Instantiations>>::construct_from(&raw mut *__value, a1);
+    *a0 = Some(__value);
     a0.as_mut().unwrap().downcast_mut::<T1>().unwrap()
 }
 
@@ -42,11 +41,10 @@ unsafe fn f19<T1: 'static>(a0: *mut Option<Box<dyn std::any::Any>>) -> *mut T1 {
     }
 }
 
-unsafe fn f27<
-    T1: Cpp17EmplaceConstructible<CxxAllocator<T1>, T2, Instantiations> + ZeroInitialization + 'static,
-    T2,
->(
+unsafe fn f27<T1: ConstructibleFrom<T2, Instantiations> + ZeroInitialization + 'static, T2>(
     a0: T2,
 ) -> Option<Box<dyn std::any::Any>> {
-    Some(Box::new(emplace_constructed::<T1, Instantiations, _>(a0)))
+    let mut __value = Box::new(T1::zero_init());
+    <T1 as ConstructibleFrom<T2, Instantiations>>::construct_from(&raw mut *__value, a0);
+    Some(__value)
 }
