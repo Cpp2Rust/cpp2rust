@@ -1009,7 +1009,7 @@ impl<T: Cpp17Erasable<A> + ByteRepr, A: AllocatorTraits<ValueType = T, SizeType 
 impl<T: ByteRepr, A: AllocatorTraits<ValueType = T, SizeType = usize>> CxxVector<T, A> {
     fn construct_n<Args>(this: Ptr<Self>, n: usize, mut args: impl FnMut(usize) -> Args)
     where
-        A: Cpp17AllocatorConstruct<T, Args>,
+        T: Cpp17EmplaceConstructible<A, Args>,
     {
         let alloc = Self::allocator(LvalueRef::bind(this.clone()));
         let start = allocate_with(alloc.clone(), n);
@@ -1098,8 +1098,7 @@ impl<
         value: R,
     ) -> RandomAccessIterator<T>
     where
-        T: MoveAssignable + Cpp17MoveInsertable<A>,
-        A: Cpp17AllocatorConstruct<T, (R,)>,
+        T: MoveAssignable + Cpp17MoveInsertable<A> + Cpp17EmplaceConstructible<A, (R,)>,
     {
         let this = this.as_pointer();
         let p = pos.as_pointer().with(RandomAccessIterator::index);
@@ -2499,7 +2498,7 @@ impl<T: ZeroInitializationUnsafe, A: AllocatorTraitsUnsafe<ValueType = T, SizeTy
     /// arguments that refer to live objects.
     unsafe fn construct_n<Args>(this: *mut Self, n: usize, mut args: impl FnMut(usize) -> Args)
     where
-        A: Cpp17AllocatorConstructUnsafe<T, Args>,
+        T: Cpp17EmplaceConstructibleUnsafe<A, Args>,
     {
         unsafe {
             let alloc = &raw mut (*this).alloc;
@@ -2575,8 +2574,9 @@ impl<
         value: R,
     ) -> RandomAccessIteratorUnsafe<T>
     where
-        T: MoveAssignableUnsafe + Cpp17MoveInsertableUnsafe<A>,
-        A: Cpp17AllocatorConstructUnsafe<T, (R,)>,
+        T: MoveAssignableUnsafe
+            + Cpp17MoveInsertableUnsafe<A>
+            + Cpp17EmplaceConstructibleUnsafe<A, (R,)>,
     {
         let this = this.as_ptr();
         unsafe {
@@ -2926,12 +2926,12 @@ fn deallocate_with<A: AllocatorTraits<SizeType = usize>>(
     }
 }
 
-fn construct_at<T: ByteRepr, A: AllocatorTraits + Cpp17AllocatorConstruct<T, Args>, Args>(
+fn construct_at<T: Cpp17EmplaceConstructible<A, Args>, A: AllocatorTraits, Args>(
     alloc: Ptr<A>,
     p: Ptr<T>,
     args: Args,
 ) {
-    <A as AllocatorTraits>::construct(LvalueRef::bind(alloc), p, args)
+    <T as Cpp17EmplaceConstructible<A, Args>>::emplace_construct(LvalueRef::bind(alloc), p, args)
 }
 
 fn emplace_at<I, T: Cpp17EmplaceConstructible<A, Args, I>, A: AllocatorTraits, Args>(
@@ -3030,15 +3030,21 @@ unsafe fn prepare_unsafe<T: ZeroInitializationUnsafe>(p: *mut T) {
 /// `alloc` points to a live allocator, `p` to storage for an object, and
 /// `args` refer to live objects.
 unsafe fn construct_at_unsafe<
-    T,
-    A: AllocatorTraitsUnsafe + Cpp17AllocatorConstructUnsafe<T, Args>,
+    T: Cpp17EmplaceConstructibleUnsafe<A, Args>,
+    A: AllocatorTraitsUnsafe,
     Args,
 >(
     alloc: *mut A,
     p: *mut T,
     args: Args,
 ) {
-    unsafe { <A as AllocatorTraitsUnsafe>::construct(LvalueRefUnsafe::bind(alloc), p, args) }
+    unsafe {
+        <T as Cpp17EmplaceConstructibleUnsafe<A, Args>>::emplace_construct(
+            LvalueRefUnsafe::bind(alloc),
+            p,
+            args,
+        )
+    }
 }
 
 /// # Safety

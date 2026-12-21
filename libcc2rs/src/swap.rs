@@ -17,7 +17,7 @@ use crate::constructor::{
     CopyConstructible, CopyConstructibleUnsafe, MoveAssignable, MoveAssignableUnsafe,
     MoveConstructible, MoveConstructibleUnsafe,
 };
-use crate::initialization::{ZeroInitialization, ZeroInitializationUnsafe};
+use crate::initialization::ZeroInitialization;
 use crate::rc::{AsPointer, Ptr, Value};
 use crate::reinterpret::ByteRepr;
 
