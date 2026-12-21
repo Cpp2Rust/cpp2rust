@@ -264,6 +264,7 @@ pub mod unsafe_model {
     pub use crate::PropagateMoveAssignmentUnsafe as PropagateMoveAssignment;
     pub use crate::PropagateSwapUnsafe as PropagateSwap;
     pub use crate::RandomAccessIteratorUnsafe as RandomAccessIterator;
+    pub use crate::RangeAssignmentUnsafe as RangeAssignment;
     pub use crate::RangeInsertionUnsafe as RangeInsertion;
     pub use crate::RemainderAssignmentUnsafe as RemainderAssignment;
     pub use crate::RemainderUnsafe as Remainder;

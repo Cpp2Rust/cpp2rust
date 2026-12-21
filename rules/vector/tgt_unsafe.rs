@@ -739,3 +739,21 @@ where
 {
     CxxVector::erase_if(a0, a1)
 }
+
+unsafe fn f157<
+    T1: AssignableFrom<<T3 as Indirection>::IndirectionResult>
+        + Cpp17EmplaceConstructible<T2, (<T3 as Indirection>::IndirectionResult,)>
+        + Cpp17Erasable<T2>
+        + ZeroInitialization,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
+    T3: CppInputIterator<T4> + IteratorTraits,
+    T4: ZeroInitialization,
+>(
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: ParameterObject<T3>,
+    a2: ParameterObject<T3>,
+) where
+    T3::IteratorCategory: RangeAssignment<T1, T2, T3, T4>,
+{
+    CxxVector::assign_iterators(a0, a1, a2)
+}
