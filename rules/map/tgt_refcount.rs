@@ -172,7 +172,7 @@ fn f67<
 where
     <T4 as Cpp17Allocator>::ValueType: Cpp17EmplaceConstructible<T4, T5, OrphanRuleMarker>,
 {
-    let __entry = map_emplace_constructed::<(Value<T1>, Value<T2>), T4, OrphanRuleMarker, _>(a1);
+    let __entry = map_emplace_constructed::<(Value<T1>, Value<T2>), T4, _, _>(a1);
     let (__it, __inserted) = Map::emplace(a0.as_pointer(), &__entry.0.as_pointer(), || __entry);
     (
         Rc::new(RefCell::new(__it)),
@@ -195,7 +195,7 @@ fn f68<
     <T4 as Cpp17Allocator>::ValueType: Cpp17EmplaceConstructible<T4, T5, OrphanRuleMarker>,
 {
     let _ = a1;
-    let __entry = map_emplace_constructed::<(Value<T1>, Value<T2>), T4, OrphanRuleMarker, _>(a2);
+    let __entry = map_emplace_constructed::<(Value<T1>, Value<T2>), T4, _, _>(a2);
     ret.write(Map::emplace(a0.as_pointer(), &__entry.0.as_pointer(), || __entry).0)
 }
 
@@ -217,12 +217,9 @@ fn f73<
     let (__it, __inserted) = Map::emplace(a0.as_pointer(), &a1, || {
         (
             Rc::new(RefCell::new(copy_constructed(a1.clone()))),
-            Rc::new(RefCell::new(map_emplace_constructed::<
-                T2,
-                T4,
-                OrphanRuleMarker,
-                _,
-            >(__args))),
+            Rc::new(RefCell::new(map_emplace_constructed::<T2, T4, _, _>(
+                __args,
+            ))),
         )
     });
     (

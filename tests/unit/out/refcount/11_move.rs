@@ -12,7 +12,7 @@ pub fn change_0(n: LvalueRef<Option<Value<i32>>>) {
         temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __value: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            <i32 as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
+            <i32 as ConstructibleFrom<_, _>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<i32>>::bind(temporary!(
                     __tmp_0 = Rc::new(RefCell::new(20))
@@ -38,7 +38,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __value: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            <i32 as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
+            <i32 as ConstructibleFrom<_, _>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<i32>>::bind(temporary!(
                     __tmp_1 = Rc::new(RefCell::new(10))

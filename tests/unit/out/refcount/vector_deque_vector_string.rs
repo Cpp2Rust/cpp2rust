@@ -14,8 +14,8 @@ fn main_0() -> i32 {
     object!(v, (CxxVector<Vec<CxxVector<Vec<i8>>>>), |v| {
         Constructor::construct((v.clone()), ())
     });
-    CxxVector::emplace_back::<OrphanRuleMarker, _>((v.as_pointer()).bind_lvalue(), ());
-    CxxVector::emplace_back::<OrphanRuleMarker, _>((v.as_pointer()).bind_lvalue(), ());
+    CxxVector::emplace_back((v.as_pointer()).bind_lvalue(), ());
+    CxxVector::emplace_back((v.as_pointer()).bind_lvalue(), ());
     object!(row, (CxxVector<Vec<i8>>), |row| Constructor::construct(
         (row.clone()),
         ()
@@ -66,7 +66,7 @@ fn main_0() -> i32 {
     };
     CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize))
         .with_mut(|__v: &mut Vec<CxxVector<Vec<i8>>>| __v.push(({ (*row.borrow()).clone() })));
-    deque_emplace_back::<CxxVector<Vec<i8>>, CxxAllocator<CxxVector<Vec<i8>>>, OrphanRuleMarker, _>(
+    deque_emplace_back::<CxxVector<Vec<i8>>, CxxAllocator<CxxVector<Vec<i8>>>, _, _>(
         (CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize))).bind_lvalue(),
         (),
     );

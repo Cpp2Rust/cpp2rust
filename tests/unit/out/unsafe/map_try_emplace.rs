@@ -112,11 +112,7 @@ pub static mut global_hit_10: std::cell::LazyCell<(BidirectionalIterator<(i32, i
             ),);
             (*std::cell::LazyCell::force_mut(&mut *&raw mut global_map_6)).try_emplace(
                 (*std::cell::LazyCell::force_mut(&mut *&raw mut global_key_7)),
-                || {
-                    map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, OrphanRuleMarker, _>(
-                        __args,
-                    )
-                },
+                || map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, _, _>(__args),
             )
         }
     });
@@ -198,7 +194,7 @@ unsafe fn main_0() -> i32 {
                                                                     map_emplace_constructed::<
                                                                         i32,
                                                                         CxxAllocator<(i32, i32)>,
-                                                                        OrphanRuleMarker,
+                                                                        _,
                                                                         _,
                                                                     >(
                                                                         __args
@@ -216,7 +212,7 @@ unsafe fn main_0() -> i32 {
                                                                     map_emplace_constructed::<
                                                                         i32,
                                                                         CxxAllocator<(i32, i32)>,
-                                                                        OrphanRuleMarker,
+                                                                        _,
                                                                         _,
                                                                     >(
                                                                         __args
@@ -302,9 +298,7 @@ unsafe fn main_0() -> i32 {
         {
             let __args = (<RvalueRef<i32>>::bind(temporary!(__tmp_2 = 10)),);
             (items).try_emplace((key), || {
-                map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, OrphanRuleMarker, _>(
-                    __args,
-                )
+                map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, _, _>(__args)
             })
         }
     };
@@ -321,7 +315,7 @@ unsafe fn main_0() -> i32 {
             ((argument_4(LvalueRef::bind(&mut source))).as_ptr() as *mut Item),
         ),);
         (items).try_emplace((key), || {
-            map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, OrphanRuleMarker, _>(__args)
+            map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, _, _>(__args)
         })
     };
     ok = ((ok as i32)
@@ -343,7 +337,7 @@ unsafe fn main_0() -> i32 {
             ((argument_4(LvalueRef::bind(&mut source))).as_ptr() as *mut Item),
         ),);
         (items).try_emplace((key), || {
-            map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, OrphanRuleMarker, _>(__args)
+            map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, _, _>(__args)
         })
     };
     ok = ((ok as i32)
@@ -360,7 +354,7 @@ unsafe fn main_0() -> i32 {
             ((argument_4(LvalueRef::bind(&mut source))).as_ptr() as *mut Item),
         ),);
         (items).try_emplace((key), || {
-            map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, OrphanRuleMarker, _>(__args)
+            map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, _, _>(__args)
         })
     };
     ok = ((ok as i32)
@@ -383,7 +377,7 @@ unsafe fn main_0() -> i32 {
             ((argument_4(LvalueRef::bind(&mut source))).as_ptr() as *mut Item),
         ),);
         (items).try_emplace((key), || {
-            map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, OrphanRuleMarker, _>(__args)
+            map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, _, _>(__args)
         })
     };
     ok = ((ok as i32)
@@ -414,7 +408,9 @@ unsafe fn main_0() -> i32 {
                 <LvalueRef<i32>>::bind(&mut counter),
                 <RvalueRef<i32>>::bind(temporary!(__tmp_3 = 5)),
             );
-            (refs ).try_emplace((key ), || { map_emplace_constructed::<RefItem , CxxAllocator<(i32, RefItem)> , OrphanRuleMarker, _>(__args) })
+            (refs).try_emplace((key), || {
+                map_emplace_constructed::<RefItem, CxxAllocator<(i32, RefItem)>, _, _>(__args)
+            })
         }
     };
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_1)) = 0;
@@ -427,7 +423,9 @@ unsafe fn main_0() -> i32 {
                 ),
                 <RvalueRef<i32>>::bind(temporary!(__tmp_4 = 2)),
             );
-            (refs ).try_emplace((key ), || { map_emplace_constructed::<RefItem , CxxAllocator<(i32, RefItem)> , OrphanRuleMarker, _>(__args) })
+            (refs).try_emplace((key), || {
+                map_emplace_constructed::<RefItem, CxxAllocator<(i32, RefItem)>, _, _>(__args)
+            })
         }
     };
     ok = ((ok as i32)
@@ -446,7 +444,9 @@ unsafe fn main_0() -> i32 {
                 ),
                 <RvalueRef<i32>>::bind(temporary!(__tmp_5 = 2)),
             );
-            (refs ).try_emplace((key ), || { map_emplace_constructed::<RefItem , CxxAllocator<(i32, RefItem)> , OrphanRuleMarker, _>(__args) })
+            (refs).try_emplace((key), || {
+                map_emplace_constructed::<RefItem, CxxAllocator<(i32, RefItem)>, _, _>(__args)
+            })
         }
     };
     ok = ((ok as i32)
@@ -481,9 +481,7 @@ unsafe fn main_0() -> i32 {
                 Item::constructor_2(&raw mut __tmp_6, 30)
             )),);
             (items).try_emplace((key), || {
-                map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, OrphanRuleMarker, _>(
-                    __args,
-                )
+                map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, _, _>(__args)
             })
         }
     };
@@ -504,9 +502,7 @@ unsafe fn main_0() -> i32 {
                 Item::constructor_2(&raw mut __tmp_7, 40)
             )),);
             (items).try_emplace((key), || {
-                map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, OrphanRuleMarker, _>(
-                    __args,
-                )
+                map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, _, _>(__args)
             })
         }
     };

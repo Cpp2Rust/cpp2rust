@@ -47,14 +47,14 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __value: Value<Outer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            <Outer as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
+            <Outer as ConstructibleFrom<_, _>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<Outer>>::bind(temporary!(
                     __tmp_0 = Rc::new(RefCell::new(Outer {
                         inner: {
                             let __value: Value<Inner> =
                                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            <Inner as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
+                            <Inner as ConstructibleFrom<_, _>>::construct_from(
                                 __value.as_pointer(),
                                 (<RvalueRef<Inner>>::bind(temporary!(
                                     __tmp_1 = Rc::new(RefCell::new(Inner { x: 10, y: 20 }))
@@ -88,7 +88,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __value: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            <i32 as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
+            <i32 as ConstructibleFrom<_, _>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<i32>>::bind(temporary!(
                     __tmp_2 = Rc::new(RefCell::new(100))
@@ -104,7 +104,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __value: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            <i32 as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
+            <i32 as ConstructibleFrom<_, _>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<i32>>::bind(temporary!(
                     __tmp_3 = Rc::new(RefCell::new(0))

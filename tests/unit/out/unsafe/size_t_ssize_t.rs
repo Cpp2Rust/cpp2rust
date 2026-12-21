@@ -264,7 +264,7 @@ pub unsafe fn size_t_in_rules_3() {
         (&mut v).bind_lvalue(),
         (&mut (k as u64)).bind_lvalue_const(),
     );
-    &mut *CxxVector::emplace_back::<OrphanRuleMarker, _>(
+    &mut *CxxVector::emplace_back(
         (&mut v).bind_lvalue(),
         (<LvalueRef<u64>>::bind(&mut *(&raw mut k).cast::<u64>()),),
     );
@@ -322,7 +322,7 @@ pub unsafe fn size_t_in_rules_3() {
     (m2).emplace(map_emplace_constructed::<
         (u64, u64),
         CxxAllocator<(u64, u64)>,
-        OrphanRuleMarker,
+        _,
         _,
     >((
         <LvalueRef<u64>>::bind(&mut *(&raw mut k).cast::<u64>()),

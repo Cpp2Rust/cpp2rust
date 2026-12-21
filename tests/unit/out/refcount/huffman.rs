@@ -256,7 +256,7 @@ pub fn AllocMinHeap_1(__return: Ptr<Option<Value<MinHeap>>>, mut capacity: i32) 
         temporary!(__tmp_0: Value<MinHeap > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __value: Value<MinHeap> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            <MinHeap as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
+            <MinHeap as ConstructibleFrom<_, _>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<MinHeap>>::bind(temporary!(
                     __tmp_0 = Rc::new(RefCell::new(MinHeap {

@@ -30,7 +30,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: Point = ZeroInitialization::zero_init());
         {
             let mut __value = Box::new(<Point>::zero_init());
-            <Point as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
+            <Point as ConstructibleFrom<_, _>>::construct_from(
                 &raw mut *__value,
                 (<RvalueRef<Point>>::bind(temporary!(
                     __tmp_0 = Point { x: 3, y: 4 }

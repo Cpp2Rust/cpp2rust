@@ -317,7 +317,7 @@ pub fn size_t_in_rules_3() {
         (v.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(((*k.borrow()) as u64)))).as_pointer()).bind_lvalue_const(),
     );
-    CxxVector::emplace_back::<OrphanRuleMarker, _>(
+    CxxVector::emplace_back(
         (v.as_pointer()).bind_lvalue(),
         (<LvalueRef<u64>>::bind(
             (k.as_pointer()).reinterpret_cast::<u64>(),
@@ -389,7 +389,7 @@ pub fn size_t_in_rules_3() {
         let __entry = map_emplace_constructed::<
             (Value<u64>, Value<u64>),
             CxxAllocator<(Value<u64>, Value<u64>)>,
-            OrphanRuleMarker,
+            _,
             _,
         >((
             <LvalueRef<u64>>::bind((k.as_pointer()).reinterpret_cast::<u64>()),

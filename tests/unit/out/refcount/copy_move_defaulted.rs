@@ -752,7 +752,7 @@ fn main_0() -> i32 {
         (bufs.as_pointer()).bind_lvalue(),
         (r.as_pointer()).bind_rvalue(),
     );
-    CxxVector::emplace_back::<OrphanRuleMarker, _>(
+    CxxVector::emplace_back(
         (bufs.as_pointer()).bind_lvalue(),
         (<RvalueRef<Buffer>>::bind(CxxVector::element(
             (bufs.as_pointer()).bind_lvalue(),

@@ -61,7 +61,7 @@ fn main_0() -> i32 {
                     {
                         temporary!(__tmp_1: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                         temporary!(__tmp_2: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                        CxxVector::emplace_back::<OrphanRuleMarker, _>(
+                        CxxVector::emplace_back(
                             ((receiver).clone()).bind_lvalue(),
                             (
                                 <RvalueRef<Ptr<i32>>>::bind(temporary!(
@@ -92,7 +92,7 @@ fn main_0() -> i32 {
                     {
                         temporary!(__tmp_3: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                         temporary!(__tmp_4: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                        CxxVector::emplace_back::<OrphanRuleMarker, _>(
+                        CxxVector::emplace_back(
                             ({ select_rows_0((rows.as_pointer()), (calls.as_pointer())) })
                                 .bind_lvalue(),
                             (

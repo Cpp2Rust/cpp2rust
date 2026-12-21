@@ -53,7 +53,7 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Box<SafePointe
         temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         {
             let mut __value = Box::new(<i32>::zero_init());
-            <i32 as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
+            <i32 as ConstructibleFrom<_, _>>::construct_from(
                 &raw mut *__value,
                 (<RvalueRef<i32>>::bind(temporary!(__tmp_0 = 0)),),
             );
@@ -67,7 +67,7 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Box<SafePointe
         temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
         {
             let mut __value = Box::new(<i32>::zero_init());
-            <i32 as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
+            <i32 as ConstructibleFrom<_, _>>::construct_from(
                 &raw mut *__value,
                 (<RvalueRef<i32>>::bind(temporary!(__tmp_1 = 0)),),
             );
@@ -112,7 +112,7 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Box<SafePointe
         temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
         {
             let mut __value = Box::new(<i32>::zero_init());
-            <i32 as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
+            <i32 as ConstructibleFrom<_, _>>::construct_from(
                 &raw mut *__value,
                 (<RvalueRef<i32>>::bind(temporary!(__tmp_3 = 10)),),
             );
@@ -126,7 +126,7 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Box<SafePointe
         temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
         {
             let mut __value = Box::new(<i32>::zero_init());
-            <i32 as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
+            <i32 as ConstructibleFrom<_, _>>::construct_from(
                 &raw mut *__value,
                 (<RvalueRef<i32>>::bind(temporary!(__tmp_4 = 20)),),
             );
@@ -156,7 +156,7 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Box<SafePointe
         temporary!(__tmp_5: Pair = ZeroInitialization::zero_init());
         {
             let mut __value = Box::new(<Pair>::zero_init());
-            <Pair as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
+            <Pair as ConstructibleFrom<_, _>>::construct_from(
                 &raw mut *__value,
                 (<RvalueRef<Pair>>::bind(temporary!(
                     __tmp_5 = Pair {
@@ -403,7 +403,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_6: i32 = ZeroInitialization::zero_init());
         {
             let mut __value = Box::new(<i32>::zero_init());
-            <i32 as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
+            <i32 as ConstructibleFrom<_, _>>::construct_from(
                 &raw mut *__value,
                 (<RvalueRef<i32>>::bind(temporary!(__tmp_6 = 0)),),
             );
@@ -417,7 +417,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_7: SafePointer = ZeroInitialization::zero_init());
         {
             let mut __value = Box::new(<SafePointer>::zero_init());
-            <SafePointer as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
+            <SafePointer as ConstructibleFrom<_, _>>::construct_from(
                 &raw mut *__value,
                 (<RvalueRef<SafePointer>>::bind(temporary!(
                     __tmp_7 = SafePointer { ptr: (x).take() }

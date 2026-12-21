@@ -34,7 +34,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
         {
             let mut __value = Box::new(<Point>::zero_init());
-            <Point as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
+            <Point as ConstructibleFrom<_, _>>::construct_from(
                 &raw mut *__value,
                 (
                     <RvalueRef<i32>>::bind(temporary!(__tmp_0 = 3)),
@@ -75,7 +75,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
         {
             let mut __value = Box::new(<Point>::zero_init());
-            <Point as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
+            <Point as ConstructibleFrom<_, _>>::construct_from(
                 &raw mut *__value,
                 (
                     <RvalueRef<i32>>::bind(temporary!(__tmp_2 = 5)),
@@ -102,7 +102,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
         {
             let mut __value = Box::new(<i32>::zero_init());
-            <i32 as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
+            <i32 as ConstructibleFrom<_, _>>::construct_from(
                 &raw mut *__value,
                 (<RvalueRef<i32>>::bind(temporary!(__tmp_4 = 7)),),
             );

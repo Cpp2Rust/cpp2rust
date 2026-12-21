@@ -49,7 +49,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: node_t = ZeroInitialization::zero_init());
         {
             let mut __value = Box::new(<node_t>::zero_init());
-            <node_t as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
+            <node_t as ConstructibleFrom<_, _>>::construct_from(
                 &raw mut *__value,
                 (<RvalueRef<node_t>>::bind(temporary!(
                     __tmp_0 = node_t {
@@ -69,7 +69,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_1: node_t = ZeroInitialization::zero_init());
         {
             let mut __value = Box::new(<node_t>::zero_init());
-            <node_t as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
+            <node_t as ConstructibleFrom<_, _>>::construct_from(
                 &raw mut *__value,
                 (<RvalueRef<node_t>>::bind(temporary!(
                     __tmp_1 = node_t {
@@ -89,7 +89,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_2: node_t = ZeroInitialization::zero_init());
         {
             let mut __value = Box::new(<node_t>::zero_init());
-            <node_t as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
+            <node_t as ConstructibleFrom<_, _>>::construct_from(
                 &raw mut *__value,
                 (<RvalueRef<node_t>>::bind(temporary!(
                     __tmp_2 = node_t {
@@ -109,7 +109,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_3: node_t = ZeroInitialization::zero_init());
         {
             let mut __value = Box::new(<node_t>::zero_init());
-            <node_t as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
+            <node_t as ConstructibleFrom<_, _>>::construct_from(
                 &raw mut *__value,
                 (<RvalueRef<node_t>>::bind(temporary!(
                     __tmp_3 = node_t {
@@ -129,7 +129,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_4: node_t = ZeroInitialization::zero_init());
         {
             let mut __value = Box::new(<node_t>::zero_init());
-            <node_t as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
+            <node_t as ConstructibleFrom<_, _>>::construct_from(
                 &raw mut *__value,
                 (<RvalueRef<node_t>>::bind(temporary!(
                     __tmp_4 = node_t {

@@ -144,7 +144,7 @@ unsafe fn f67<
 where
     <T4 as Cpp17Allocator>::ValueType: Cpp17EmplaceConstructible<T4, T5, OrphanRuleMarker>,
 {
-    a0.emplace(map_emplace_constructed::<(T1, T2), T4, OrphanRuleMarker, _>(a1))
+    a0.emplace(map_emplace_constructed::<(T1, T2), T4, _, _>(a1))
 }
 
 unsafe fn f68<
@@ -163,7 +163,7 @@ unsafe fn f68<
 {
     let _ = a1;
     ret.write(
-        a0.emplace(map_emplace_constructed::<(T1, T2), T4, OrphanRuleMarker, _>(a2))
+        a0.emplace(map_emplace_constructed::<(T1, T2), T4, _, _>(a2))
             .0,
     )
 }
@@ -180,7 +180,5 @@ unsafe fn f73<
     a2: T5,
 ) -> (BidirectionalIterator<(T1, T2)>, bool) {
     let __args = a2;
-    a0.try_emplace(a1, || {
-        map_emplace_constructed::<T2, T4, OrphanRuleMarker, _>(__args)
-    })
+    a0.try_emplace(a1, || map_emplace_constructed::<T2, T4, _, _>(__args))
 }

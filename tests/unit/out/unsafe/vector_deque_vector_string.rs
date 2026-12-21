@@ -17,8 +17,8 @@ unsafe fn main_0() -> i32 {
     object!(v, (CxxVector<Vec<CxxVector<Vec<libc::c_char>>>>), |v| {
         Constructor::construct((v), ())
     });
-    &mut *CxxVector::emplace_back::<OrphanRuleMarker, _>((&mut v).bind_lvalue(), ());
-    &mut *CxxVector::emplace_back::<OrphanRuleMarker, _>((&mut v).bind_lvalue(), ());
+    &mut *CxxVector::emplace_back((&mut v).bind_lvalue(), ());
+    &mut *CxxVector::emplace_back((&mut v).bind_lvalue(), ());
     object!(row, (CxxVector<Vec<libc::c_char>>), |row| {
         Constructor::construct((row), ())
     });
@@ -72,7 +72,7 @@ unsafe fn main_0() -> i32 {
     deque_emplace_back::<
         CxxVector<Vec<libc::c_char>>,
         CxxAllocator<CxxVector<Vec<libc::c_char>>>,
-        OrphanRuleMarker,
+        _,
         _,
     >(
         (*CxxVector::element((&mut v).bind_lvalue(), (1_usize))).as_mut(),

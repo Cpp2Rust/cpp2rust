@@ -260,7 +260,7 @@ pub unsafe fn AllocMinHeap_1(__return: *mut Option<Box<MinHeap>>, mut capacity: 
         temporary!(__tmp_0: MinHeap = ZeroInitialization::zero_init());
         {
             let mut __value = Box::new(<MinHeap>::zero_init());
-            <MinHeap as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
+            <MinHeap as ConstructibleFrom<_, _>>::construct_from(
                 &raw mut *__value,
                 (<RvalueRef<MinHeap>>::bind(temporary!(
                     __tmp_0 = MinHeap {

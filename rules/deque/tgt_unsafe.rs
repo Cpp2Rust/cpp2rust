@@ -82,7 +82,7 @@ unsafe fn f12<
     a0: &mut Vec<T1>,
     a1: T3,
 ) -> &mut T1 {
-    deque_emplace_back::<T1, T2, OrphanRuleMarker, _>(a0.as_mut(), a1)
+    deque_emplace_back::<T1, T2, _, _>(a0.as_mut(), a1)
 }
 
 unsafe fn f15<
@@ -93,7 +93,7 @@ unsafe fn f15<
     a0: &mut Vec<T1>,
     a1: T3,
 ) {
-    deque_emplace_back::<T1, T2, OrphanRuleMarker, _>(a0.as_mut(), a1);
+    deque_emplace_back::<T1, T2, _, _>(a0.as_mut(), a1);
 }
 
 fn f14<T1>() -> Vec<T1> {

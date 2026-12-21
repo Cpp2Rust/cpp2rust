@@ -53,7 +53,7 @@ fn f12<
     a0: LvalueRef<Vec<T1>>,
     a1: T3,
 ) -> Ptr<T1> {
-    deque_emplace_back::<T1, T2, OrphanRuleMarker, _>(a0, a1)
+    deque_emplace_back::<T1, T2, _, _>(a0, a1)
 }
 
 fn f15<
@@ -64,7 +64,7 @@ fn f15<
     a0: LvalueRef<Vec<T1>>,
     a1: T3,
 ) {
-    deque_emplace_back::<T1, T2, OrphanRuleMarker, _>(a0, a1);
+    deque_emplace_back::<T1, T2, _, _>(a0, a1);
 }
 
 fn f4<T1: MoveConstructible + ZeroInitialization>(a0: &mut Vec<T1>, a1: Ptr<T1>) {

@@ -620,7 +620,7 @@ unsafe fn main_0() -> i32 {
         ()
     ));
     CxxVector::push_back_rvalue((&mut bufs).bind_lvalue(), (&mut r).bind_rvalue());
-    &mut *CxxVector::emplace_back::<OrphanRuleMarker, _>(
+    &mut *CxxVector::emplace_back(
         (&mut bufs).bind_lvalue(),
         (<RvalueRef<Buffer>>::bind(
             &mut (*CxxVector::element((&mut bufs).bind_lvalue(), (0_usize))),

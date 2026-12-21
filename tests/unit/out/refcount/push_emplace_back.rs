@@ -119,7 +119,7 @@ pub fn emplace_local_from_field_4(mut jpg: Ptr<JPEGData>, mut cond: bool) {
     } else {
         dest = (field_ptr!(jpg, app_data));
     }
-    CxxVector::emplace_back::<OrphanRuleMarker, _>(
+    CxxVector::emplace_back(
         ((dest).clone()).bind_lvalue(),
         (
             head.decay(),
@@ -130,7 +130,7 @@ pub fn emplace_local_from_field_4(mut jpg: Ptr<JPEGData>, mut cond: bool) {
     );
 }
 pub fn nested_emplace_move_5(mut bw: Ptr<Writer>) {
-    CxxVector::emplace_back::<OrphanRuleMarker, _>(
+    CxxVector::emplace_back(
         (bw.with(|__s| __s.output.clone())).bind_lvalue(),
         (<RvalueRef<Chunk>>::bind(field_ptr!(bw, chunk)),),
     );
@@ -176,14 +176,14 @@ impl Default for Pair {
     }
 }
 pub fn emplace_ctor_args_7(mut pairs: Ptr<CxxVector<Pair>>) {
-    CxxVector::emplace_back::<OrphanRuleMarker, _>(((pairs).clone()).bind_lvalue(), ());
-    CxxVector::emplace_back::<OrphanRuleMarker, _>(
+    CxxVector::emplace_back(((pairs).clone()).bind_lvalue(), ());
+    CxxVector::emplace_back(
         ((pairs).clone()).bind_lvalue(),
         (<RvalueRef<i32>>::bind(
             (Rc::new(RefCell::new(3))).as_pointer(),
         ),),
     );
-    CxxVector::emplace_back::<OrphanRuleMarker, _>(
+    CxxVector::emplace_back(
         ((pairs).clone()).bind_lvalue(),
         (
             <RvalueRef<i32>>::bind((Rc::new(RefCell::new(4))).as_pointer()),
@@ -192,28 +192,25 @@ pub fn emplace_ctor_args_7(mut pairs: Ptr<CxxVector<Pair>>) {
     );
 }
 pub fn emplace_deque_8(mut queue: Ptr<Vec<Pair>>) {
-    deque_emplace_back::<Pair, CxxAllocator<Pair>, OrphanRuleMarker, _>(
+    deque_emplace_back::<Pair, CxxAllocator<Pair>, _, _>(
         ((queue).clone()).bind_lvalue(),
         (
             <RvalueRef<i32>>::bind((Rc::new(RefCell::new(6))).as_pointer()),
             <RvalueRef<i32>>::bind((Rc::new(RefCell::new(7))).as_pointer()),
         ),
     );
-    deque_emplace_back::<Pair, CxxAllocator<Pair>, OrphanRuleMarker, _>(
-        ((queue).clone()).bind_lvalue(),
-        (),
-    );
+    deque_emplace_back::<Pair, CxxAllocator<Pair>, _, _>(((queue).clone()).bind_lvalue(), ());
 }
 pub fn emplace_scalar_9(mut values: Ptr<CxxVector<i64>>, x: i32) {
     let x: Value<i32> = Rc::new(RefCell::new(x));
-    CxxVector::emplace_back::<OrphanRuleMarker, _>(((values).clone()).bind_lvalue(), ());
-    CxxVector::emplace_back::<OrphanRuleMarker, _>(
+    CxxVector::emplace_back(((values).clone()).bind_lvalue(), ());
+    CxxVector::emplace_back(
         ((values).clone()).bind_lvalue(),
         (<LvalueRef<i32>>::bind(x.as_pointer()),),
     );
 }
 pub fn emplace_ref_through_ptr_10(mut pairs: Ptr<CxxVector<Pair>>) {
-    let p: Ptr<Pair> = CxxVector::emplace_back::<OrphanRuleMarker, _>(
+    let p: Ptr<Pair> = CxxVector::emplace_back(
         ((pairs).clone()).bind_lvalue(),
         (
             <RvalueRef<i32>>::bind((Rc::new(RefCell::new(1))).as_pointer()),
@@ -223,7 +220,7 @@ pub fn emplace_ref_through_ptr_10(mut pairs: Ptr<CxxVector<Pair>>) {
     field!(p, second).write(3);
     {
         field!(
-            CxxVector::emplace_back::<OrphanRuleMarker, _>(
+            CxxVector::emplace_back(
                 ((pairs).clone()).bind_lvalue(),
                 (<RvalueRef<i32>>::bind(
                     (Rc::new(RefCell::new(4))).as_pointer()
@@ -236,7 +233,7 @@ pub fn emplace_ref_through_ptr_10(mut pairs: Ptr<CxxVector<Pair>>) {
 }
 pub fn emplace_addr_11(values: LvalueRef<CxxVector<i32>>) -> Ptr<i32> {
     let values = values.as_pointer();
-    return (CxxVector::emplace_back::<OrphanRuleMarker, _>(
+    return (CxxVector::emplace_back(
         ((values).clone()).bind_lvalue(),
         (<RvalueRef<i32>>::bind(
             (Rc::new(RefCell::new(9))).as_pointer(),
@@ -244,7 +241,7 @@ pub fn emplace_addr_11(values: LvalueRef<CxxVector<i32>>) -> Ptr<i32> {
     ));
 }
 pub fn emplace_self_reads_12(mut values: Ptr<CxxVector<i64>>, mut pairs: Ptr<CxxVector<Pair>>) {
-    CxxVector::emplace_back::<OrphanRuleMarker, _>(
+    CxxVector::emplace_back(
         ((values).clone()).bind_lvalue(),
         (<RvalueRef<u64>>::bind(
             (Rc::new(RefCell::new(
@@ -253,14 +250,14 @@ pub fn emplace_self_reads_12(mut values: Ptr<CxxVector<i64>>, mut pairs: Ptr<Cxx
             .as_pointer(),
         ),),
     );
-    CxxVector::emplace_back::<OrphanRuleMarker, _>(
+    CxxVector::emplace_back(
         ((pairs).clone()).bind_lvalue(),
         (<LvalueRef<Pair>>::bind(CxxVector::element(
             ((pairs).clone()).bind_lvalue(),
             (0_usize),
         )),),
     );
-    CxxVector::emplace_back::<OrphanRuleMarker, _>(
+    CxxVector::emplace_back(
         ((pairs).clone()).bind_lvalue(),
         (
             <LvalueRef<i32>>::bind(field_ptr!(
@@ -278,7 +275,7 @@ pub fn emplace_self_reads_12(mut values: Ptr<CxxVector<i64>>, mut pairs: Ptr<Cxx
 }
 pub fn emplace_ref_self_read_13(values: LvalueRef<CxxVector<i64>>) -> LvalueRef<i64> {
     let values = values.as_pointer();
-    return LvalueRef::bind(CxxVector::emplace_back::<OrphanRuleMarker, _>(
+    return LvalueRef::bind(CxxVector::emplace_back(
         ((values).clone()).bind_lvalue(),
         (<LvalueRef<i64>>::bind(CxxVector::front(
             ((values).clone()).bind_lvalue(),
@@ -317,7 +314,7 @@ pub fn emplace_from_element_14(mut v: Ptr<CxxVector<CxxVector<u8>>>) {
     let p: Value<Ptr<u8>> = Rc::new(RefCell::new(CxxVector::data(
         (CxxVector::element(((v).clone()).bind_lvalue(), (0_usize))).bind_lvalue(),
     )));
-    CxxVector::emplace_back::<OrphanRuleMarker, _>(
+    CxxVector::emplace_back(
         ((v).clone()).bind_lvalue(),
         (
             <LvalueRef<Ptr<u8>>>::bind(p.as_pointer()),
@@ -345,7 +342,7 @@ pub fn emplace_plain_15(mut v: Ptr<CxxVector<Plain>>) {
         a: 1,
         b: Box::<[_]>::from([2_f64, 3_f64]),
     }));
-    CxxVector::emplace_back::<OrphanRuleMarker, _>(
+    CxxVector::emplace_back(
         ((v).clone()).bind_lvalue(),
         (<LvalueRef<Plain>>::bind(p.as_pointer()),),
     );
@@ -372,7 +369,7 @@ impl Counted {
 }
 impl Counted {}
 pub fn emplace_counted_17(mut v: Ptr<CxxVector<Counted>>) {
-    CxxVector::emplace_back::<OrphanRuleMarker, _>(
+    CxxVector::emplace_back(
         ((v).clone()).bind_lvalue(),
         (<RvalueRef<i32>>::bind(
             (Rc::new(RefCell::new(1))).as_pointer(),
@@ -382,7 +379,7 @@ pub fn emplace_counted_17(mut v: Ptr<CxxVector<Counted>>) {
 pub fn emplace_from_sibling_18(mut s: Ptr<Bytes>) {
     let p: Value<Ptr<u8>> = Rc::new(RefCell::new(array_field_ptr!(s, b)));
     let mut v: Ptr<CxxVector<CxxVector<u8>>> = (field_ptr!(s, v));
-    CxxVector::emplace_back::<OrphanRuleMarker, _>(
+    CxxVector::emplace_back(
         ((v).clone()).bind_lvalue(),
         (
             <LvalueRef<Ptr<u8>>>::bind(p.as_pointer()),
@@ -635,13 +632,13 @@ fn main_0() -> i32 {
         (ints.clone()),
         ()
     ));
-    CxxVector::emplace_back::<OrphanRuleMarker, _>(
+    CxxVector::emplace_back(
         (ints.as_pointer()).bind_lvalue(),
         (<RvalueRef<i32>>::bind(
             (Rc::new(RefCell::new(0))).as_pointer(),
         ),),
     );
-    let r: Ptr<i32> = CxxVector::emplace_back::<OrphanRuleMarker, _>(
+    let r: Ptr<i32> = CxxVector::emplace_back(
         (ints.as_pointer()).bind_lvalue(),
         (<RvalueRef<i32>>::bind(
             (Rc::new(RefCell::new(1))).as_pointer(),
@@ -662,7 +659,7 @@ fn main_0() -> i32 {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     {
-        deque_emplace_back::<i32, CxxAllocator<i32>, OrphanRuleMarker, _>(
+        deque_emplace_back::<i32, CxxAllocator<i32>, _, _>(
             (ints_queue.as_pointer()).bind_lvalue(),
             (<RvalueRef<i32>>::bind(
                 (Rc::new(RefCell::new(2))).as_pointer(),
@@ -705,7 +702,7 @@ fn main_0() -> i32 {
     object!(self_pairs, (CxxVector<Pair>), |self_pairs| {
         Constructor::construct((self_pairs.clone()), ())
     });
-    CxxVector::emplace_back::<OrphanRuleMarker, _>(
+    CxxVector::emplace_back(
         (self_pairs.as_pointer()).bind_lvalue(),
         (
             <RvalueRef<i32>>::bind((Rc::new(RefCell::new(1))).as_pointer()),

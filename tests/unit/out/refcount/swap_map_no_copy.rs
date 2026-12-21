@@ -528,13 +528,13 @@ fn main_0() -> i32 {
         (vec_.clone()),
         ()
     ));
-    CxxVector::emplace_back::<OrphanRuleMarker, _>(
+    CxxVector::emplace_back(
         (vec_.as_pointer()).bind_lvalue(),
         (<RvalueRef<i32>>::bind(
             (Rc::new(RefCell::new(4))).as_pointer(),
         ),),
     );
-    CxxVector::emplace_back::<OrphanRuleMarker, _>(
+    CxxVector::emplace_back(
         (vec_.as_pointer()).bind_lvalue(),
         (<RvalueRef<i32>>::bind(
             (Rc::new(RefCell::new(5))).as_pointer(),
@@ -619,19 +619,19 @@ fn main_0() -> i32 {
     object!(grid, (CxxVector<CxxVector<Tracked>>), |grid| {
         Constructor::construct((grid.clone()), ((2_usize),))
     });
-    CxxVector::emplace_back::<OrphanRuleMarker, _>(
+    CxxVector::emplace_back(
         (CxxVector::element((grid.as_pointer()).bind_lvalue(), (0_usize))).bind_lvalue(),
         (<RvalueRef<i32>>::bind(
             (Rc::new(RefCell::new(1))).as_pointer(),
         ),),
     );
-    CxxVector::emplace_back::<OrphanRuleMarker, _>(
+    CxxVector::emplace_back(
         (CxxVector::element((grid.as_pointer()).bind_lvalue(), (0_usize))).bind_lvalue(),
         (<RvalueRef<i32>>::bind(
             (Rc::new(RefCell::new(2))).as_pointer(),
         ),),
     );
-    CxxVector::emplace_back::<OrphanRuleMarker, _>(
+    CxxVector::emplace_back(
         (CxxVector::element((grid.as_pointer()).bind_lvalue(), (1_usize))).bind_lvalue(),
         (<RvalueRef<i32>>::bind(
             (Rc::new(RefCell::new(3))).as_pointer(),
@@ -847,7 +847,7 @@ fn main_0() -> i32 {
         Owner {
             p: {
                 let __value: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                <i32 as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
+                <i32 as ConstructibleFrom<_, _>>::construct_from(
                     __value.as_pointer(),
                     (<RvalueRef<i32>>::bind(temporary!(
                         __tmp_28 = Rc::new(RefCell::new(1))
@@ -865,7 +865,7 @@ fn main_0() -> i32 {
         Owner {
             p: {
                 let __value: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                <i32 as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
+                <i32 as ConstructibleFrom<_, _>>::construct_from(
                     __value.as_pointer(),
                     (<RvalueRef<i32>>::bind(temporary!(
                         __tmp_29 = Rc::new(RefCell::new(2))

@@ -46,7 +46,7 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_1: *mut i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_2: *mut i32 = ZeroInitialization::zero_init());
-        CxxVector::emplace_back::<OrphanRuleMarker, _>(
+        CxxVector::emplace_back(
             (select_rows_0(alias, (&mut calls as *mut i32))).bind_lvalue(),
             (
                 <RvalueRef<*mut i32>>::bind(temporary!(

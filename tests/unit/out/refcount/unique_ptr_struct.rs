@@ -29,7 +29,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<Point > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __value: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            <Point as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
+            <Point as ConstructibleFrom<_, _>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<Point>>::bind(temporary!(
                     __tmp_0 = Rc::new(RefCell::new(Point { x: 3, y: 4 }))

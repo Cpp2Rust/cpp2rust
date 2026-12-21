@@ -142,7 +142,7 @@ thread_local!(
                     Rc::new(RefCell::new(map_emplace_constructed::<
                         i32,
                         CxxAllocator<(Value<i32>, Value<i32>)>,
-                        OrphanRuleMarker,
+                        _,
                         _,
                     >(__args))),
                 )
@@ -258,7 +258,7 @@ fn main_0() -> i32 {
                                                                             .as_pointer(),
                                                                         &(key.as_pointer()),
                                                                         || {
-                                                                            ( Rc::new(RefCell::new(copy_constructed((key .as_pointer() ).clone()))), Rc::new(RefCell::new(map_emplace_constructed::< i32 , CxxAllocator<(Value<i32>, Value<i32>)> , OrphanRuleMarker, _, >(__args))), )
+                                                                            ( Rc::new(RefCell::new(copy_constructed((key .as_pointer() ).clone()))), Rc::new(RefCell::new(map_emplace_constructed::<i32 , CxxAllocator<(Value<i32>, Value<i32>)> , _, _>( __args, ))), )
                                                                         },
                                                                     );
                                                                 (
@@ -286,7 +286,7 @@ fn main_0() -> i32 {
                                                                             .as_pointer(),
                                                                         &(key.as_pointer()),
                                                                         || {
-                                                                            ( Rc::new(RefCell::new(copy_constructed((key .as_pointer() ).clone()))), Rc::new(RefCell::new(map_emplace_constructed::< i32 , CxxAllocator<(Value<i32>, Value<i32>)> , OrphanRuleMarker, _, >(__args))), )
+                                                                            ( Rc::new(RefCell::new(copy_constructed((key .as_pointer() ).clone()))), Rc::new(RefCell::new(map_emplace_constructed::<i32 , CxxAllocator<(Value<i32>, Value<i32>)> , _, _>( __args, ))), )
                                                                         },
                                                                     );
                                                                 (
@@ -408,7 +408,7 @@ fn main_0() -> i32 {
                         Rc::new(RefCell::new(map_emplace_constructed::<
                             Item,
                             CxxAllocator<(Value<i32>, Value<Item>)>,
-                            OrphanRuleMarker,
+                            _,
                             _,
                         >(__args))),
                     )
@@ -448,7 +448,7 @@ fn main_0() -> i32 {
                     Rc::new(RefCell::new(map_emplace_constructed::<
                         Item,
                         CxxAllocator<(Value<i32>, Value<Item>)>,
-                        OrphanRuleMarker,
+                        _,
                         _,
                     >(__args))),
                 )
@@ -493,7 +493,7 @@ fn main_0() -> i32 {
                     Rc::new(RefCell::new(map_emplace_constructed::<
                         Item,
                         CxxAllocator<(Value<i32>, Value<Item>)>,
-                        OrphanRuleMarker,
+                        _,
                         _,
                     >(__args))),
                 )
@@ -534,7 +534,7 @@ fn main_0() -> i32 {
                     Rc::new(RefCell::new(map_emplace_constructed::<
                         Item,
                         CxxAllocator<(Value<i32>, Value<Item>)>,
-                        OrphanRuleMarker,
+                        _,
                         _,
                     >(__args))),
                 )
@@ -580,7 +580,7 @@ fn main_0() -> i32 {
                     Rc::new(RefCell::new(map_emplace_constructed::<
                         Item,
                         CxxAllocator<(Value<i32>, Value<Item>)>,
-                        OrphanRuleMarker,
+                        _,
                         _,
                     >(__args))),
                 )
@@ -632,7 +632,7 @@ fn main_0() -> i32 {
                         Rc::new(RefCell::new(map_emplace_constructed::<
                             RefItem,
                             CxxAllocator<(Value<i32>, Value<RefItem>)>,
-                            OrphanRuleMarker,
+                            _,
                             _,
                         >(__args))),
                     )
@@ -666,7 +666,7 @@ fn main_0() -> i32 {
                         Rc::new(RefCell::new(map_emplace_constructed::<
                             RefItem,
                             CxxAllocator<(Value<i32>, Value<RefItem>)>,
-                            OrphanRuleMarker,
+                            _,
                             _,
                         >(__args))),
                     )
@@ -707,7 +707,7 @@ fn main_0() -> i32 {
                         Rc::new(RefCell::new(map_emplace_constructed::<
                             RefItem,
                             CxxAllocator<(Value<i32>, Value<RefItem>)>,
-                            OrphanRuleMarker,
+                            _,
                             _,
                         >(__args))),
                     )
@@ -773,7 +773,7 @@ fn main_0() -> i32 {
                         Rc::new(RefCell::new(map_emplace_constructed::<
                             Item,
                             CxxAllocator<(Value<i32>, Value<Item>)>,
-                            OrphanRuleMarker,
+                            _,
                             _,
                         >(__args))),
                     )
@@ -815,7 +815,7 @@ fn main_0() -> i32 {
                         Rc::new(RefCell::new(map_emplace_constructed::<
                             Item,
                             CxxAllocator<(Value<i32>, Value<Item>)>,
-                            OrphanRuleMarker,
+                            _,
                             _,
                         >(__args))),
                     )

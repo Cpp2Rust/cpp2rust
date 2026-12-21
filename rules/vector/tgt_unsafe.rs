@@ -376,7 +376,7 @@ unsafe fn f114<
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: T3,
 ) -> &'a mut T1 {
-    &mut *CxxVector::emplace_back::<OrphanRuleMarker, _>(a0, a1)
+    &mut *CxxVector::emplace_back(a0, a1)
 }
 
 unsafe fn f122<
@@ -390,7 +390,7 @@ unsafe fn f122<
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: T3,
 ) {
-    CxxVector::emplace_back::<OrphanRuleMarker, _>(a0, a1);
+    CxxVector::emplace_back(a0, a1);
 }
 
 unsafe fn f115<
@@ -737,7 +737,7 @@ unsafe fn f155<
     a1: ParameterObject<RandomAccessIterator<T1>>,
     a2: T3,
 ) {
-    ret.write(CxxVector::emplace::<OrphanRuleMarker, _>(a0, a1, a2))
+    ret.write(CxxVector::emplace(a0, a1, a2))
 }
 
 unsafe fn f156<
