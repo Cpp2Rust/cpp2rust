@@ -7,25 +7,26 @@ use std::rc::Rc;
 use crate::{
     AllocatorTraits, AllocatorTraitsUnsafe, ArgRepr, AsPointer, ByteRepr, Const, Constructor,
     ConstructorUnsafe, CopyAssignable, CopyAssignableUnsafe, CopyConstructible,
-    CopyConstructibleUnsafe, Cpp17CopyInsertable, Cpp17CopyInsertableUnsafe,
-    Cpp17DefaultInsertable, Cpp17DefaultInsertableUnsafe, Cpp17EmplaceConstructible,
-    Cpp17EmplaceConstructibleUnsafe, Cpp17EqualityComparable, Cpp17EqualityComparableUnsafe,
-    Cpp17Erasable, Cpp17ErasableUnsafe, Cpp17MoveInsertable, Cpp17MoveInsertableUnsafe,
-    CppInputIterator, CppInputIteratorUnsafe, CppRange, CxxAllocator, CxxAllocatorUnsafe,
-    CxxInitializerList, CxxInitializerListUnsafe, DefaultConstructible, DefaultConstructibleUnsafe,
-    Destructible, DestructibleUnsafe, Disjunction, FalseType, FnPtrArg, ForwardIteratorCategory,
-    Indirection, IndirectionUnsafe, InputIteratorTag, IsThreeWayComparable, IteratorTraits,
-    LessThanComparable, LessThanComparableUnsafe, LvalueRef, LvalueRefUnsafe, MoveAssignable,
-    MoveAssignableUnsafe, MoveConstructible, MoveConstructibleUnsafe, MoveIfNoexceptType,
-    MoveIfNoexceptTypeUnsafe, NotEqualComparable, NotEqualComparableUnsafe, ParameterObject,
-    ParameterObjectUnsafe, PrefixIncrement, PrefixIncrementUnsafe, PropagateCopyAssignment,
-    PropagateCopyAssignmentUnsafe, PropagateMoveAssignment, PropagateMoveAssignmentUnsafe,
-    PropagateSwap, PropagateSwapUnsafe, Ptr, RandomAccessIterator, RandomAccessIteratorUnsafe,
-    ReferenceBinding, RvalueRef, RvalueRefUnsafe, StrongOrdering, Swappable, SwappableUnsafe,
-    SynthThreeWay, SynthThreeWayResult, SynthThreeWayResultUnsafe, SynthThreeWayUnsafe,
-    ThreeWayComparable, ThreeWayComparableUnsafe, TrueType, Value, ZeroInitialization,
-    ZeroInitializationUnsafe, copy_constructed_unsafe, is_neq, move_if_noexcept,
-    move_if_noexcept_unsafe, record_from_repr, synth_three_way, synth_three_way_unsafe,
+    CopyConstructibleUnsafe, Cpp17AllocatorConstruct, Cpp17AllocatorConstructUnsafe,
+    Cpp17CopyInsertable, Cpp17CopyInsertableUnsafe, Cpp17DefaultInsertable,
+    Cpp17DefaultInsertableUnsafe, Cpp17EmplaceConstructible, Cpp17EmplaceConstructibleUnsafe,
+    Cpp17EqualityComparable, Cpp17EqualityComparableUnsafe, Cpp17Erasable, Cpp17ErasableUnsafe,
+    Cpp17MoveInsertable, Cpp17MoveInsertableUnsafe, CppInputIterator, CppInputIteratorUnsafe,
+    CppRange, CxxAllocator, CxxAllocatorUnsafe, CxxInitializerList, CxxInitializerListUnsafe,
+    DefaultConstructible, DefaultConstructibleUnsafe, Destructible, DestructibleUnsafe,
+    Disjunction, FalseType, FnPtrArg, ForwardIteratorCategory, Indirection, IndirectionUnsafe,
+    InputIteratorTag, IsThreeWayComparable, IteratorTraits, LessThanComparable,
+    LessThanComparableUnsafe, LvalueRef, LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe,
+    MoveConstructible, MoveConstructibleUnsafe, MoveIfNoexceptType, MoveIfNoexceptTypeUnsafe,
+    NotEqualComparable, NotEqualComparableUnsafe, ParameterObject, ParameterObjectUnsafe,
+    PrefixIncrement, PrefixIncrementUnsafe, PropagateCopyAssignment, PropagateCopyAssignmentUnsafe,
+    PropagateMoveAssignment, PropagateMoveAssignmentUnsafe, PropagateSwap, PropagateSwapUnsafe,
+    Ptr, RandomAccessIterator, RandomAccessIteratorUnsafe, ReferenceBinding, RvalueRef,
+    RvalueRefUnsafe, StrongOrdering, Swappable, SwappableUnsafe, SynthThreeWay,
+    SynthThreeWayResult, SynthThreeWayResultUnsafe, SynthThreeWayUnsafe, ThreeWayComparable,
+    ThreeWayComparableUnsafe, TrueType, Value, ZeroInitialization, ZeroInitializationUnsafe,
+    copy_constructed_unsafe, is_neq, move_if_noexcept, move_if_noexcept_unsafe, record_from_repr,
+    synth_three_way, synth_three_way_unsafe,
 };
 
 // std::vector<T, A> in the refcount model. The elements are in an array of
@@ -1008,7 +1009,7 @@ impl<T: Cpp17Erasable<A> + ByteRepr, A: AllocatorTraits<ValueType = T, SizeType 
 impl<T: ByteRepr, A: AllocatorTraits<ValueType = T, SizeType = usize>> CxxVector<T, A> {
     fn construct_n<Args>(this: Ptr<Self>, n: usize, mut args: impl FnMut(usize) -> Args)
     where
-        T: Cpp17EmplaceConstructible<A, Args>,
+        A: Cpp17AllocatorConstruct<T, Args>,
     {
         let alloc = Self::allocator(LvalueRef::bind(this.clone()));
         let start = allocate_with(alloc.clone(), n);
@@ -1097,7 +1098,8 @@ impl<
         value: R,
     ) -> RandomAccessIterator<T>
     where
-        T: Cpp17EmplaceConstructible<A, (R,)> + MoveAssignable + Cpp17MoveInsertable<A>,
+        T: MoveAssignable + Cpp17MoveInsertable<A>,
+        A: Cpp17AllocatorConstruct<T, (R,)>,
     {
         Self::emplace::<(), _>(this, pos, (value,))
     }
@@ -2490,7 +2492,7 @@ impl<T: ZeroInitializationUnsafe, A: AllocatorTraitsUnsafe<ValueType = T, SizeTy
     /// arguments that refer to live objects.
     unsafe fn construct_n<Args>(this: *mut Self, n: usize, mut args: impl FnMut(usize) -> Args)
     where
-        T: Cpp17EmplaceConstructibleUnsafe<A, Args>,
+        A: Cpp17AllocatorConstructUnsafe<T, Args>,
     {
         unsafe {
             let alloc = &raw mut (*this).alloc;
@@ -2566,9 +2568,8 @@ impl<
         value: R,
     ) -> RandomAccessIteratorUnsafe<T>
     where
-        T: Cpp17EmplaceConstructibleUnsafe<A, (R,)>
-            + MoveAssignableUnsafe
-            + Cpp17MoveInsertableUnsafe<A>,
+        T: MoveAssignableUnsafe + Cpp17MoveInsertableUnsafe<A>,
+        A: Cpp17AllocatorConstructUnsafe<T, (R,)>,
     {
         unsafe { Self::emplace::<(), _>(this, pos, (value,)) }
     }
@@ -2688,13 +2689,9 @@ pub trait RangeInsertion<T: ByteRepr, A: ByteRepr, I: Indirection + ByteRepr, U:
 }
 
 impl<
-    T: Cpp17EmplaceConstructible<A, (<I as Indirection>::IndirectionResult,)>
-        + Cpp17MoveInsertable<A>
-        + MoveAssignable
-        + Cpp17Erasable<A>
-        + ZeroInitialization
-        + ByteRepr,
-    A: AllocatorTraits<ValueType = T, SizeType = usize>,
+    T: Cpp17MoveInsertable<A> + MoveAssignable + Cpp17Erasable<A> + ZeroInitialization + ByteRepr,
+    A: AllocatorTraits<ValueType = T, SizeType = usize>
+        + Cpp17AllocatorConstruct<T, (<I as Indirection>::IndirectionResult,)>,
     I: CppInputIterator<U>,
     U: ByteRepr,
 > RangeInsertion<T, A, I, U> for InputIteratorTag
@@ -2742,13 +2739,9 @@ impl<
 
 impl<
     C: ForwardIteratorCategory,
-    T: Cpp17EmplaceConstructible<A, (<I as Indirection>::IndirectionResult,)>
-        + Cpp17MoveInsertable<A>
-        + MoveAssignable
-        + Cpp17Erasable<A>
-        + ZeroInitialization
-        + ByteRepr,
-    A: AllocatorTraits<ValueType = T, SizeType = usize>,
+    T: Cpp17MoveInsertable<A> + MoveAssignable + Cpp17Erasable<A> + ZeroInitialization + ByteRepr,
+    A: AllocatorTraits<ValueType = T, SizeType = usize>
+        + Cpp17AllocatorConstruct<T, (<I as Indirection>::IndirectionResult,)>,
     I: CppInputIterator<U>,
     U: ByteRepr,
 > RangeInsertion<T, A, I, U> for C
@@ -2793,12 +2786,12 @@ pub trait RangeInsertionUnsafe<T, A, I: IndirectionUnsafe, U> {
 }
 
 impl<
-    T: Cpp17EmplaceConstructibleUnsafe<A, (<I as IndirectionUnsafe>::IndirectionResult,)>
-        + Cpp17MoveInsertableUnsafe<A>
+    T: Cpp17MoveInsertableUnsafe<A>
         + MoveAssignableUnsafe
         + Cpp17ErasableUnsafe<A>
         + ZeroInitializationUnsafe,
-    A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize>,
+    A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize>
+        + Cpp17AllocatorConstructUnsafe<T, (<I as IndirectionUnsafe>::IndirectionResult,)>,
     I: CppInputIteratorUnsafe<U>,
     U,
 > RangeInsertionUnsafe<T, A, I, U> for InputIteratorTag
@@ -2847,12 +2840,12 @@ impl<
 
 impl<
     C: ForwardIteratorCategory,
-    T: Cpp17EmplaceConstructibleUnsafe<A, (<I as IndirectionUnsafe>::IndirectionResult,)>
-        + Cpp17MoveInsertableUnsafe<A>
+    T: Cpp17MoveInsertableUnsafe<A>
         + MoveAssignableUnsafe
         + Cpp17ErasableUnsafe<A>
         + ZeroInitializationUnsafe,
-    A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize>,
+    A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize>
+        + Cpp17AllocatorConstructUnsafe<T, (<I as IndirectionUnsafe>::IndirectionResult,)>,
     I: CppInputIteratorUnsafe<U>,
     U,
 > RangeInsertionUnsafe<T, A, I, U> for C
@@ -2917,12 +2910,12 @@ fn deallocate_with<A: AllocatorTraits<SizeType = usize>>(
     }
 }
 
-fn construct_at<T: Cpp17EmplaceConstructible<A, Args>, A: AllocatorTraits, Args>(
+fn construct_at<T: ByteRepr, A: AllocatorTraits + Cpp17AllocatorConstruct<T, Args>, Args>(
     alloc: Ptr<A>,
     p: Ptr<T>,
     args: Args,
 ) {
-    emplace_at::<(), _, _, _>(alloc, p, args)
+    <A as AllocatorTraits>::construct(LvalueRef::bind(alloc), p, args)
 }
 
 fn emplace_at<I, T: Cpp17EmplaceConstructible<A, Args, I>, A: AllocatorTraits, Args>(
@@ -3021,15 +3014,15 @@ unsafe fn prepare_unsafe<T: ZeroInitializationUnsafe>(p: *mut T) {
 /// `alloc` points to a live allocator, `p` to storage for an object, and
 /// `args` refer to live objects.
 unsafe fn construct_at_unsafe<
-    T: Cpp17EmplaceConstructibleUnsafe<A, Args>,
-    A: AllocatorTraitsUnsafe,
+    T,
+    A: AllocatorTraitsUnsafe + Cpp17AllocatorConstructUnsafe<T, Args>,
     Args,
 >(
     alloc: *mut A,
     p: *mut T,
     args: Args,
 ) {
-    unsafe { emplace_at_unsafe::<(), _, _, _>(alloc, p, args) }
+    unsafe { <A as AllocatorTraitsUnsafe>::construct(LvalueRefUnsafe::bind(alloc), p, args) }
 }
 
 /// # Safety
