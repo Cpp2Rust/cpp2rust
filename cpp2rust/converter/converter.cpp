@@ -548,7 +548,11 @@ void Converter::EmitRequirementImpls() {
   for (const auto &impl : *requirements_) {
     auto type = impl.types.front();
     auto *self = type->getAsRecordDecl();
-    if (!self || !IsUserDefinedDecl(self) || AsLambdaClass(type)) {
+    if (impl.forwards) {
+      if (decl_ids_.insert("Instantiations").second) {
+        StrCat("pub struct Instantiations;");
+      }
+    } else if (!self || !IsUserDefinedDecl(self) || AsLambdaClass(type)) {
       continue;
     }
     auto self_name = GetUnboxedTypeAsString(type);
@@ -600,6 +604,9 @@ Converter::GetRequirementTraitArgs(const RuleRegistry::RequirementImpl &impl) {
       tuple += GetRequirementArgAsString(types[i]) + ",";
     }
     args.push_back(tuple + ")");
+  }
+  if (impl.forwards) {
+    args.push_back("Instantiations");
   }
   return args;
 }

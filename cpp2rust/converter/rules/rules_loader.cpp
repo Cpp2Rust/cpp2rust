@@ -432,7 +432,8 @@ BuildRulesEpilogue(const std::unordered_set<std::string> &keys,
   std::string out;
   if (loaded_rules.insert("common").second) {
     if (is_cxx) {
-      includes += "#include <type_traits>\n#include <utility>\n";
+      includes +=
+          "#include <memory>\n#include <type_traits>\n#include <utility>\n";
       if (standard >= 20) {
         includes += "#include <compare>\n";
       }
@@ -562,17 +563,23 @@ private:
         }
         std::vector<clang::QualType> types{GenericType(i + 1)};
         for (const auto &arg : bound.types) {
-          AppendTypes(arg, types);
+          AppendTypes(arg, bindings, types);
         }
-        InstantiateTrait(bound.trait_name, types);
+        bool forwards = llvm::any_of(bound.types, [&](const auto &arg) {
+          return IsPack(arg, bindings);
+        });
+        InstantiateTrait(bound.trait_name, types, forwards);
       }
     }
   }
 
   void InstantiateTrait(llvm::StringRef trait,
-                        llvm::ArrayRef<clang::QualType> types) {
+                        llvm::ArrayRef<clang::QualType> types,
+                        bool forwards = false) {
     if (auto *requirement = RuleRegistry::GetRequirement(ctx_, trait)) {
-      AddImpl(InstantiateAll(requirement, types));
+      auto impl = InstantiateAll(requirement, types);
+      impl.forwards = forwards;
+      AddImpl(std::move(impl));
     }
     if (auto *concept_ns = RuleRegistry::GetConcept(ctx_, trait)) {
       InstantiateAll(concept_ns, types);
@@ -644,9 +651,25 @@ private:
         use_);
   }
 
+  static bool IsPack(const TranslationRule::BoundArg &arg,
+                     const Matcher::Bindings &bindings) {
+    return arg.kind == TranslationRule::BoundArg::Kind::kGeneric &&
+           arg.generic <= bindings.size() &&
+           bindings[arg.generic - 1].getKind() == clang::TemplateArgument::Pack;
+  }
+
   void AppendTypes(const TranslationRule::BoundArg &arg,
+                   const Matcher::Bindings &bindings,
                    std::vector<clang::QualType> &types) {
-    if (arg.kind == TranslationRule::BoundArg::Kind::kAssoc) {
+    if (arg.kind == TranslationRule::BoundArg::Kind::kAssoc ||
+        (arg.kind == TranslationRule::BoundArg::Kind::kPath &&
+         arg.name == "Instantiations")) {
+      return;
+    }
+    if (IsPack(arg, bindings)) {
+      for (const auto &elem : bindings[arg.generic - 1].pack_elements()) {
+        types.push_back(ctx_.getRValueReferenceType(elem.getAsType()));
+      }
       return;
     }
     if (arg.kind == TranslationRule::BoundArg::Kind::kTuple) {
