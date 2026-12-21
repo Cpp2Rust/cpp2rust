@@ -118,12 +118,12 @@ macro_rules! pair_requirements {
             U2: ByteRepr,
         {
             fn construct(
-                this: Ptr<Self>,
+                self: Ptr<Self>,
                 (from,): ($reference<pair_requirements!(@cv $cv, (Value<U1>, Value<U2>))>,),
             ) {
                 let from = from.as_pointer();
-                A::construct(this.with(|p| p.0.as_pointer()), (from.with(|p| p.0.as_pointer()).$bind(),));
-                B::construct(this.with(|p| p.1.as_pointer()), (from.with(|p| p.1.as_pointer()).$bind(),));
+                A::construct(self.with(|p| p.0.as_pointer()), (from.with(|p| p.0.as_pointer()).$bind(),));
+                B::construct(self.with(|p| p.1.as_pointer()), (from.with(|p| p.1.as_pointer()).$bind(),));
             }
         }
 
@@ -137,14 +137,14 @@ macro_rules! pair_requirements {
             (Value<A>, Value<B>): ByteRepr,
         {
             fn assign_from(
-                this: LvalueRef<Self>,
+                self: LvalueRef<Self>,
                 rhs: $reference<pair_requirements!(@cv $cv, (Value<U1>, Value<U2>))>,
             ) -> LvalueRef<Self> {
-                let lhs = this.as_pointer();
+                let lhs = self.as_pointer();
                 let rhs = rhs.as_pointer();
                 A::assign_from(lhs.with(|p| p.0.as_pointer()).bind_lvalue(), rhs.with(|p| p.0.as_pointer()).$bind());
                 B::assign_from(lhs.with(|p| p.1.as_pointer()).bind_lvalue(), rhs.with(|p| p.1.as_pointer()).$bind());
-                this
+                self
             }
         }
     )*};
@@ -168,13 +168,13 @@ macro_rules! pair_requirements_unsafe {
             B: ConstructorUnsafe<($reference<pair_requirements!(@cv $cv, U2)>,)>,
         {
             unsafe fn construct(
-                this: *mut Self,
+                self: *mut Self,
                 (from,): ($reference<pair_requirements!(@cv $cv, (U1, U2))>,),
             ) {
                 let from = from.as_ptr().cast::<(U1, U2)>();
                 unsafe {
-                    A::construct(&raw mut (*this).0, ((&raw $raw (*from).0).$bind(),));
-                    B::construct(&raw mut (*this).1, ((&raw $raw (*from).1).$bind(),));
+                    A::construct(&raw mut (*self).0, ((&raw $raw (*from).0).$bind(),));
+                    B::construct(&raw mut (*self).1, ((&raw $raw (*from).1).$bind(),));
                 }
             }
         }
@@ -186,16 +186,16 @@ macro_rules! pair_requirements_unsafe {
             B: AssignableFromUnsafe<$reference<pair_requirements!(@cv $cv, U2)>>,
         {
             unsafe fn assign_from(
-                this: LvalueRefUnsafe<Self>,
+                self: LvalueRefUnsafe<Self>,
                 rhs: $reference<pair_requirements!(@cv $cv, (U1, U2))>,
             ) -> LvalueRefUnsafe<Self> {
-                let lhs = this.as_ptr();
+                let lhs = self.as_ptr();
                 let rhs = rhs.as_ptr().cast::<(U1, U2)>();
                 unsafe {
                     A::assign_from((&raw mut (*lhs).0).bind_lvalue(), (&raw $raw (*rhs).0).$bind());
                     B::assign_from((&raw mut (*lhs).1).bind_lvalue(), (&raw $raw (*rhs).1).$bind());
                 }
-                this
+                self
             }
         }
     )*};

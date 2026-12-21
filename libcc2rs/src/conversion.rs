@@ -6,16 +6,16 @@ use crate::rc::Ptr;
 use crate::reference::{Cv, CvUnsafe, LvalueRef, LvalueRefUnsafe, RvalueRef, RvalueRefUnsafe};
 use crate::reinterpret::ByteRepr;
 
-// [meta.unary.prop]/9: `T::construct(this, (args,...))` direct-initializes
-// the object that `this` points to from `args`.
+// [meta.unary.prop]/9: `T::construct(self, (args,...))` direct-initializes
+// the object that `self` points to from `args`.
 pub trait Constructor<Args>: ByteRepr + Sized {
-    fn construct(this: Ptr<Self>, args: Args);
+    fn construct(self: Ptr<Self>, args: Args);
 }
 
 pub trait ConstructorUnsafe<Args>: Sized {
     /// # Safety
-    /// `this` is storage for an object, and `args` refer to live objects.
-    unsafe fn construct(this: *mut Self, args: Args);
+    /// `self` is storage for an object, and `args` refer to live objects.
+    unsafe fn construct(self: *mut Self, args: Args);
 }
 
 // [concept.constructible]: destructible<T> && is_constructible_v<T, Args...>.
@@ -28,16 +28,16 @@ pub trait ConstructibleFromUnsafe<Args>: DestructibleUnsafe + ConstructorUnsafe<
 impl<T: DestructibleUnsafe + ConstructorUnsafe<Args>, Args> ConstructibleFromUnsafe<Args> for T {}
 
 // [concept.assignable]: `{ lhs = std::forward<Rhs>(rhs) } -> same_as<T &>`.
-// `T::assign_from(this, rhs)` assigns `rhs` to the object that `this` refers
-// to, and returns `this`.
+// `T::assign_from(self, rhs)` assigns `rhs` to the object that `self` refers
+// to, and returns `self`.
 pub trait AssignableFrom<Rhs>: ByteRepr + Sized {
-    fn assign_from(this: LvalueRef<Self>, rhs: Rhs) -> LvalueRef<Self>;
+    fn assign_from(self: LvalueRef<Self>, rhs: Rhs) -> LvalueRef<Self>;
 }
 
 pub trait AssignableFromUnsafe<Rhs>: Sized {
     /// # Safety
-    /// `this` and `rhs` refer to live objects.
-    unsafe fn assign_from(this: LvalueRefUnsafe<Self>, rhs: Rhs) -> LvalueRefUnsafe<Self>;
+    /// `self` and `rhs` refer to live objects.
+    unsafe fn assign_from(self: LvalueRefUnsafe<Self>, rhs: Rhs) -> LvalueRefUnsafe<Self>;
 }
 
 // [concept.convertible]: `From::convert(to, from)` copy-initializes the
@@ -265,8 +265,8 @@ macro_rules! scalar_requirements {
             M::Object: ConversionFunction<$ty>,
         {
             #[inline]
-            fn construct(this: Ptr<Self>, (from,): ($reference<M>,)) {
-                <M::Object as ConversionFunction<$ty>>::convert(this, RvalueRef::bind(from.as_pointer()));
+            fn construct(self: Ptr<Self>, (from,): ($reference<M>,)) {
+                <M::Object as ConversionFunction<$ty>>::convert(self, RvalueRef::bind(from.as_pointer()));
             }
         }
 
@@ -276,12 +276,12 @@ macro_rules! scalar_requirements {
             M::Object: ConvertibleTo<$ty>,
         {
             #[inline]
-            fn assign_from(this: LvalueRef<Self>, rhs: $reference<M>) -> LvalueRef<Self> {
+            fn assign_from(self: LvalueRef<Self>, rhs: $reference<M>) -> LvalueRef<Self> {
                 <M::Object as ConvertibleTo<$ty>>::convert(
-                    this.as_pointer(),
+                    self.as_pointer(),
                     RvalueRef::bind(rhs.as_pointer()),
                 );
-                this
+                self
             }
         }
     };
@@ -291,10 +291,10 @@ macro_rules! scalar_requirements {
             M::Object: ConversionFunctionUnsafe<$ty>,
         {
             #[inline]
-            unsafe fn construct(this: *mut Self, (from,): ($reference<M>,)) {
+            unsafe fn construct(self: *mut Self, (from,): ($reference<M>,)) {
                 unsafe {
                     <M::Object as ConversionFunctionUnsafe<$ty>>::convert(
-                        this,
+                        self,
                         RvalueRefUnsafe::bind(from.as_ptr()),
                     )
                 }
@@ -306,14 +306,14 @@ macro_rules! scalar_requirements {
             M::Object: ConvertibleToUnsafe<$ty>,
         {
             #[inline]
-            unsafe fn assign_from(this: LvalueRefUnsafe<Self>, rhs: $reference<M>) -> LvalueRefUnsafe<Self> {
+            unsafe fn assign_from(self: LvalueRefUnsafe<Self>, rhs: $reference<M>) -> LvalueRefUnsafe<Self> {
                 unsafe {
                     <M::Object as ConvertibleToUnsafe<$ty>>::convert(
-                        this.as_ptr(),
+                        self.as_ptr(),
                         RvalueRefUnsafe::bind(rhs.as_ptr()),
                     )
                 };
-                this
+                self
             }
         }
     };

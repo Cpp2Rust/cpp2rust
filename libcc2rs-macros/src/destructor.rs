@@ -17,21 +17,16 @@ pub fn expand(input: TokenStream, is_unsafe: bool) -> TokenStream {
     let destroy = if is_unsafe {
         quote! {
             impl #impl_generics ::libcc2rs::DestructibleUnsafe for #name #ty_generics #where_clause {
-                unsafe fn destroy(this: ::libcc2rs::LvalueRefUnsafe<Self>) {
-                    #(unsafe { ::libcc2rs::DestructibleUnsafe::destroy(::libcc2rs::ReferenceBinding::bind_lvalue(&raw mut (*this.as_ptr()).#destroyed)) };)*
+                unsafe fn destroy(self: ::libcc2rs::LvalueRefUnsafe<Self>) {
+                    #(unsafe { ::libcc2rs::DestructibleUnsafe::destroy(::libcc2rs::ReferenceBinding::bind_lvalue(&raw mut (*self.as_ptr()).#destroyed)) };)*
                 }
             }
         }
     } else {
-        let this = if destroyed.is_empty() {
-            quote!(_)
-        } else {
-            quote!(this)
-        };
         quote! {
             impl #impl_generics ::libcc2rs::Destructible for #name #ty_generics #where_clause {
-                fn destroy(#this: ::libcc2rs::LvalueRef<Self>) {
-                    #(::libcc2rs::Destructible::destroy(::libcc2rs::ReferenceBinding::bind_lvalue(::libcc2rs::field_ptr!(this.as_pointer(), #destroyed)));)*
+                fn destroy(self: ::libcc2rs::LvalueRef<Self>) {
+                    #(::libcc2rs::Destructible::destroy(::libcc2rs::ReferenceBinding::bind_lvalue(::libcc2rs::field_ptr!(self.as_pointer(), #destroyed)));)*
                 }
             }
         }

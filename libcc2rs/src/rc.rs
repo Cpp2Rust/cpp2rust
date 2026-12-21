@@ -7,7 +7,7 @@ use std::any::{Any, TypeId};
 use std::{
     cell::{Ref, RefCell, RefMut},
     fmt,
-    ops::Sub,
+    ops::{Receiver, Sub},
     rc::{Rc, Weak},
 };
 
@@ -474,6 +474,10 @@ impl<T> PtrKind<T> {
 pub struct Ptr<T> {
     pub(crate) offset: usize,
     pub(crate) kind: PtrKind<T>,
+}
+
+impl<T> Receiver for Ptr<T> {
+    type Target = T;
 }
 
 impl<T> Default for Ptr<T> {

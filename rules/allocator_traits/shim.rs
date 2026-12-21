@@ -26,15 +26,15 @@ pub trait Cpp17Allocator: ByteRepr + Sized {
     type HasMaxSize: BoolConstant;
     type HasSelectOnContainerCopyConstruction: BoolConstant;
 
-    fn allocate(this: LvalueRef<Self>, n: Self::SizeType) -> Ptr<Self::ValueType>;
+    fn allocate(self: LvalueRef<Self>, n: Self::SizeType) -> Ptr<Self::ValueType>;
 
-    fn deallocate(this: LvalueRef<Self>, p: Ptr<Self::ValueType>, n: Self::SizeType);
+    fn deallocate(self: LvalueRef<Self>, p: Ptr<Self::ValueType>, n: Self::SizeType);
 }
 
 // a.allocate(n, y)
 pub trait Cpp17AllocatorAllocateHint: Cpp17Allocator {
     fn allocate_hint(
-        this: LvalueRef<Self>,
+        self: LvalueRef<Self>,
         n: Self::SizeType,
         hint: AnyPtr,
     ) -> Ptr<Self::ValueType>;
@@ -42,7 +42,7 @@ pub trait Cpp17AllocatorAllocateHint: Cpp17Allocator {
 
 // a.max_size()
 pub trait Cpp17AllocatorMaxSize: Cpp17Allocator {
-    fn max_size(this: LvalueRef<Const<Self>>) -> Self::SizeType;
+    fn max_size(self: LvalueRef<Const<Self>>) -> Self::SizeType;
 }
 
 // a.select_on_container_copy_construction()
@@ -63,20 +63,20 @@ pub trait Cpp17AllocatorUnsafe: Sized {
     type HasSelectOnContainerCopyConstruction: BoolConstant;
 
     /// # Safety
-    /// `this` must refer to a live allocator.
-    unsafe fn allocate(this: LvalueRefUnsafe<Self>, n: Self::SizeType) -> *mut Self::ValueType;
+    /// `self` must refer to a live allocator.
+    unsafe fn allocate(self: LvalueRefUnsafe<Self>, n: Self::SizeType) -> *mut Self::ValueType;
 
     /// # Safety
-    /// `p` must come from `allocate(n)` of an allocator equal to `this`, and its objects must
+    /// `p` must come from `allocate(n)` of an allocator equal to `self`, and its objects must
     /// be destroyed.
-    unsafe fn deallocate(this: LvalueRefUnsafe<Self>, p: *mut Self::ValueType, n: Self::SizeType);
+    unsafe fn deallocate(self: LvalueRefUnsafe<Self>, p: *mut Self::ValueType, n: Self::SizeType);
 }
 
 pub trait Cpp17AllocatorAllocateHintUnsafe: Cpp17AllocatorUnsafe {
     /// # Safety
-    /// `this` must refer to a live allocator.
+    /// `self` must refer to a live allocator.
     unsafe fn allocate_hint(
-        this: LvalueRefUnsafe<Self>,
+        self: LvalueRefUnsafe<Self>,
         n: Self::SizeType,
         hint: *const ::libc::c_void,
     ) -> *mut Self::ValueType;
@@ -84,8 +84,8 @@ pub trait Cpp17AllocatorAllocateHintUnsafe: Cpp17AllocatorUnsafe {
 
 pub trait Cpp17AllocatorMaxSizeUnsafe: Cpp17AllocatorUnsafe {
     /// # Safety
-    /// `this` must refer to a live allocator.
-    unsafe fn max_size(this: LvalueRefUnsafe<Const<Self>>) -> Self::SizeType;
+    /// `self` must refer to a live allocator.
+    unsafe fn max_size(self: LvalueRefUnsafe<Const<Self>>) -> Self::SizeType;
 }
 
 pub trait Cpp17AllocatorSelectOnContainerCopyConstructionUnsafe: Cpp17AllocatorUnsafe {

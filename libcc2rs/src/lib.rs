@@ -1,6 +1,8 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+#![feature(arbitrary_self_types, arbitrary_self_types_pointers)]
+
 extern crate self as libcc2rs;
 
 mod reinterpret;

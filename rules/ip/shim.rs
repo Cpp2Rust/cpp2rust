@@ -46,8 +46,8 @@ pub struct In6Addr {
 }
 
 impl In6Addr {
-    pub fn s6_addr(this: Ptr<Self>) -> Ptr<u8> {
-        this.reinterpret_cast()
+    pub fn s6_addr(self: Ptr<Self>) -> Ptr<u8> {
+        self.reinterpret_cast()
     }
 }
 

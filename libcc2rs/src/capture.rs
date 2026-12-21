@@ -32,14 +32,14 @@ use crate::reinterpret::ByteRepr;
 
 // The C++ destructor of a type, in the refcount model.
 pub trait Destructible: ByteRepr + Sized {
-    fn destroy(this: crate::LvalueRef<Self>);
+    fn destroy(self: crate::LvalueRef<Self>);
 }
 
 // The C++ destructor of a type, in the unsafe model.
 pub trait DestructibleUnsafe: Sized {
     /// # Safety
     /// `self` must be a live value.
-    unsafe fn destroy(this: crate::LvalueRefUnsafe<Self>);
+    unsafe fn destroy(self: crate::LvalueRefUnsafe<Self>);
 }
 
 pub trait TriviallyDestructible: Destructible {}
@@ -47,16 +47,16 @@ pub trait TriviallyDestructible: Destructible {}
 pub trait TriviallyDestructibleUnsafe: DestructibleUnsafe {}
 
 impl<T: FnSig> Destructible for FnPtr<T> {
-    fn destroy(this: crate::LvalueRef<Self>) {
-        this.as_pointer().with(|f| f.destroy())
+    fn destroy(self: crate::LvalueRef<Self>) {
+        self.as_pointer().with(|f| f.destroy())
     }
 }
 
 impl<T: FnSig> TriviallyDestructible for FnPtr<T> {}
 
 impl<T: FnSig> DestructibleUnsafe for FnPtr<T> {
-    unsafe fn destroy(this: crate::LvalueRefUnsafe<Self>) {
-        unsafe { FnPtr::destroy(&*this.as_ptr()) }
+    unsafe fn destroy(self: crate::LvalueRefUnsafe<Self>) {
+        unsafe { FnPtr::destroy(&*self.as_ptr()) }
     }
 }
 
@@ -65,7 +65,7 @@ impl<T: FnSig> TriviallyDestructibleUnsafe for FnPtr<T> {}
 macro_rules! impl_destructible_unsafe_fn {
     ($($arg:ident),*) => {
         impl<R, $($arg),*> DestructibleUnsafe for Option<unsafe fn($($arg),*) -> R> {
-            unsafe fn destroy(_this: crate::LvalueRefUnsafe<Self>) {}
+            unsafe fn destroy(self: crate::LvalueRefUnsafe<Self>) {}
         }
     };
 }
@@ -81,8 +81,8 @@ impl_destructible_unsafe_fn!(A0, A1, A2, A3, A4, A5, A6);
 impl_destructible_unsafe_fn!(A0, A1, A2, A3, A4, A5, A6, A7);
 
 impl<T: Destructible + ByteRepr> Destructible for Box<[T]> {
-    fn destroy(this: crate::LvalueRef<Self>) {
-        let elems = this.as_pointer().decay();
+    fn destroy(self: crate::LvalueRef<Self>) {
+        let elems = self.as_pointer().decay();
         for i in (0..elems.len()).rev() {
             T::destroy(crate::LvalueRef::bind(elems.offset(i)));
         }
@@ -92,8 +92,8 @@ impl<T: Destructible + ByteRepr> Destructible for Box<[T]> {
 impl<T: TriviallyDestructible + ByteRepr> TriviallyDestructible for Box<[T]> {}
 
 impl<T: DestructibleUnsafe, const N: usize> DestructibleUnsafe for [T; N] {
-    unsafe fn destroy(this: crate::LvalueRefUnsafe<Self>) {
-        let elems = this.as_ptr() as *mut T;
+    unsafe fn destroy(self: crate::LvalueRefUnsafe<Self>) {
+        let elems = self.as_ptr() as *mut T;
         for i in (0..N).rev() {
             unsafe { T::destroy(crate::LvalueRefUnsafe::bind(elems.add(i))) }
         }
