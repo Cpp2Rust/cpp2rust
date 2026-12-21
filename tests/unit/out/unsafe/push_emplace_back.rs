@@ -783,11 +783,11 @@ impl Cpp17EmplaceConstructible<CxxAllocator<i64>, (), Instantiations> for i64 {
         });
     }
 }
-impl Cpp17EmplaceConstructible<CxxAllocator<i64>, (RvalueRef<i32>,), Instantiations> for i64 {
+impl Cpp17EmplaceConstructible<CxxAllocator<i64>, (LvalueRef<i32>,), Instantiations> for i64 {
     unsafe fn emplace_construct(
         a: LvalueRef<CxxAllocator<i64>>,
         p: *mut i64,
-        __args: (RvalueRef<i32>,),
+        __args: (LvalueRef<i32>,),
     ) {
         let (args,) = __args;
         let a = (a.as_ptr() as *mut CxxAllocator<i64>);
@@ -831,11 +831,11 @@ impl Cpp17EmplaceConstructible<CxxAllocator<i64>, (RvalueRef<u64>,), Instantiati
         });
     }
 }
-impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<Self>,), Instantiations> for Pair {
+impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (LvalueRef<Self>,), Instantiations> for Pair {
     unsafe fn emplace_construct(
         a: LvalueRef<CxxAllocator<Self>>,
         p: *mut Self,
-        __args: (RvalueRef<Self>,),
+        __args: (LvalueRef<Self>,),
     ) {
         let (args,) = __args;
         let a = (a.as_ptr() as *mut CxxAllocator<Self>);
@@ -847,11 +847,30 @@ impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<Self>,), Instantia
         });
     }
 }
-impl Cpp17EmplaceConstructible<CxxAllocator<i64>, (RvalueRef<i64>,), Instantiations> for i64 {
+impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (LvalueRef<i32>, RvalueRef<i32>), Instantiations>
+    for Pair
+{
+    unsafe fn emplace_construct(
+        a: LvalueRef<CxxAllocator<Self>>,
+        p: *mut Self,
+        __args: (LvalueRef<i32>, RvalueRef<i32>),
+    ) {
+        let (args_2, args_3) = __args;
+        let a = (a.as_ptr() as *mut CxxAllocator<Self>);
+        let args_2 = (args_2.as_ptr() as *mut i32);
+        let args_3 = (args_3.as_ptr() as *mut i32);
+        &({
+            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
+            Pair::constructor_3(__p, (*args_2), (*args_3));
+            __p
+        });
+    }
+}
+impl Cpp17EmplaceConstructible<CxxAllocator<i64>, (LvalueRef<i64>,), Instantiations> for i64 {
     unsafe fn emplace_construct(
         a: LvalueRef<CxxAllocator<i64>>,
         p: *mut i64,
-        __args: (RvalueRef<i64>,),
+        __args: (LvalueRef<i64>,),
     ) {
         let (args,) = __args;
         let a = (a.as_ptr() as *mut CxxAllocator<i64>);
@@ -866,14 +885,14 @@ impl Cpp17EmplaceConstructible<CxxAllocator<i64>, (RvalueRef<i64>,), Instantiati
 impl
     Cpp17EmplaceConstructible<
         CxxAllocator<CxxVector<u8>>,
-        (RvalueRef<*mut u8>, RvalueRef<*mut u8>),
+        (LvalueRef<*mut u8>, RvalueRef<*mut u8>),
         Instantiations,
     > for CxxVector<u8>
 {
     unsafe fn emplace_construct(
         a: LvalueRef<CxxAllocator<CxxVector<u8>>>,
         p: *mut CxxVector<u8>,
-        __args: (RvalueRef<*mut u8>, RvalueRef<*mut u8>),
+        __args: (LvalueRef<*mut u8>, RvalueRef<*mut u8>),
     ) {
         let (args_2, args_3) = __args;
         let a = (a.as_ptr() as *mut CxxAllocator<CxxVector<u8>>);
@@ -899,11 +918,11 @@ impl
         });
     }
 }
-impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<Self>,), Instantiations> for Plain {
+impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (LvalueRef<Self>,), Instantiations> for Plain {
     unsafe fn emplace_construct(
         a: LvalueRef<CxxAllocator<Self>>,
         p: *mut Self,
-        __args: (RvalueRef<Self>,),
+        __args: (LvalueRef<Self>,),
     ) {
         let (args,) = __args;
         let a = (a.as_ptr() as *mut CxxAllocator<Self>);

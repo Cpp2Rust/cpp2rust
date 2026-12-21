@@ -22,7 +22,17 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut f: Option<Box<i32>> = Some(Box::new(8));
+    let mut f: Option<Box<i32>> = {
+        temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
+        {
+            let mut __value = Box::new(<i32>::zero_init());
+            <i32 as ConstructibleFrom<_, Instantiations>>::construct_from(
+                &raw mut *__value,
+                (<RvalueRef<i32>>::bind(temporary!(__tmp_0 = 8)),),
+            );
+            Some(__value)
+        }
+    };
     let _dtor_f = std::mem::DropGuard::new(&raw mut f, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
@@ -39,20 +49,31 @@ unsafe fn main_0() -> i32 {
         as *mut i32);
     (*f_ptr2) = 11;
     {
-        temporary!(__tmp_0: Option<Box<i32>> = ZeroInitialization::zero_init());
-        {
-            (f) = (*(temporary!(__tmp_0 = Some(Box::new(9))))).take();
-        }
-    };
-    {
-        temporary!(__tmp_2: Option<Box<i32>> = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_1: Option<Box<i32>> = ZeroInitialization::zero_init());
         {
             (f) = (*(temporary!(
-                __tmp_1,
+                __tmp_1 = {
+                    let mut __value = Box::new(<i32>::zero_init());
+                    <i32 as ConstructibleFrom<_, Instantiations>>::construct_from(
+                        &raw mut *__value,
+                        (<RvalueRef<i32>>::bind(temporary!(__tmp_2 = 9)),),
+                    );
+                    Some(__value)
+                }
+            )))
+            .take();
+        }
+    };
+    {
+        temporary!(__tmp_4: Option<Box<i32>> = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: Option<Box<i32>> = ZeroInitialization::zero_init());
+        {
+            (f) = (*(temporary!(
+                __tmp_3,
                 ({
-                    temporary!(__tmp_2 = (f).take());
-                    fn_0(&raw mut __tmp_1, ParameterObject::bind(&mut __tmp_2))
+                    temporary!(__tmp_4 = (f).take());
+                    fn_0(&raw mut __tmp_3, ParameterObject::bind(&mut __tmp_4))
                 })
             )))
             .take();
@@ -65,5 +86,17 @@ unsafe fn main_0() -> i32 {
             == (10))
     );
     return 0;
+}
+pub struct Instantiations;
+impl ConstructibleFrom<(RvalueRef<i32>,), Instantiations> for i32 {
+    unsafe fn construct_from(p: *mut i32, __args: (RvalueRef<i32>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut i32);
+        &({
+            let __p: *mut i32 = (p as *mut ::libc::c_void).cast();
+            (__p).write((*args));
+            __p
+        });
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

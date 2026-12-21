@@ -47,19 +47,30 @@ fn main_0() -> i32 {
     assert!(({ (({ (*g.borrow()).call() }) == 2) }));
     assert!(({ (({ (*h.borrow()).call() }) == 2) }));
     assert!(({ (({ (*f.borrow()).call() }) == 0) }));
-    let p: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
-        {
-            let u: Value<Option<Value<i32>>> =
-                Rc::new(RefCell::new(Some(Rc::new(RefCell::new(5)))));
-        },
-        || -> i32 {
-            return if !({ (*u.borrow()).as_pointer() }).is_null() {
-                (({ (*u.borrow()).as_pointer() }).read())
-            } else {
-                0
-            };
-        }
-    )));
+    let p: Value<FnPtr<fn() -> i32>> = {
+        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        Rc::new(RefCell::new(lambda!(
+            {
+                let u: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
+                    let __value: Value<i32> = Rc::new(RefCell::new(<i32>::zero_init()));
+                    <i32 as ConstructibleFrom<_, Instantiations>>::construct_from(
+                        __value.as_pointer(),
+                        (<RvalueRef<i32>>::bind(temporary!(
+                            __tmp_0 = Rc::new(RefCell::new(5))
+                        )),),
+                    );
+                    Some(__value)
+                }));
+            },
+            || -> i32 {
+                return if !({ (*u.borrow()).as_pointer() }).is_null() {
+                    (({ (*u.borrow()).as_pointer() }).read())
+                } else {
+                    0
+                };
+            }
+        )))
+    };
     let _dtor_p = std::mem::DropGuard::new(p.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
@@ -94,5 +105,17 @@ fn main_0() -> i32 {
     let outer3: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new((*outer.borrow()).move_from()));
     assert!(({ (({ (*outer3.borrow()).call() }) == 3) }));
     return 0;
+}
+pub struct Instantiations;
+impl ConstructibleFrom<(RvalueRef<i32>,), Instantiations> for i32 {
+    fn construct_from(p: Ptr<i32>, __args: (RvalueRef<i32>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<i32>();
+            (__p.clone()).write((args.read()));
+            __p
+        });
+    }
 }
 pub fn __cpp2rust_init_globals() {}

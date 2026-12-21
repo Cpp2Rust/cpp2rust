@@ -17,7 +17,19 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let f: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(8)))));
+    let f: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
+        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __value: Value<i32> = Rc::new(RefCell::new(<i32>::zero_init()));
+            <i32 as ConstructibleFrom<_, Instantiations>>::construct_from(
+                __value.as_pointer(),
+                (<RvalueRef<i32>>::bind(temporary!(
+                    __tmp_0 = Rc::new(RefCell::new(8))
+                )),),
+            );
+            Some(__value)
+        }
+    }));
     let _dtor_f = std::mem::DropGuard::new(f.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
@@ -27,24 +39,35 @@ fn main_0() -> i32 {
     let mut f_ptr2: Ptr<i32> = ({ (*f.borrow()).as_pointer() });
     f_ptr2.write(11);
     {
-        temporary!(__tmp_0: Value<Option<Value<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            (*f.borrow_mut()) =
-                (temporary!(__tmp_0 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(9)))))))
-                    .with_mut(|__v: &mut Option<Value<i32>>| __v.take());
-        }
-    };
-    {
-        temporary!(__tmp_2: Value<Option<Value<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_1: Value<Option<Value<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             (*f.borrow_mut()) = (temporary!(
-                __tmp_1,
+                __tmp_1 = Rc::new(RefCell::new({
+                    let __value: Value<i32> = Rc::new(RefCell::new(<i32>::zero_init()));
+                    <i32 as ConstructibleFrom<_, Instantiations>>::construct_from(
+                        __value.as_pointer(),
+                        (<RvalueRef<i32>>::bind(temporary!(
+                            __tmp_2 = Rc::new(RefCell::new(9))
+                        )),),
+                    );
+                    Some(__value)
+                }))
+            ))
+            .with_mut(|__v: &mut Option<Value<i32>>| __v.take());
+        }
+    };
+    {
+        temporary!(__tmp_4: Value<Option<Value<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_3: Value<Option<Value<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            (*f.borrow_mut()) = (temporary!(
+                __tmp_3,
                 ({
-                    temporary!(__tmp_2 = Rc::new(RefCell::new((*f.borrow_mut()).take())));
+                    temporary!(__tmp_4 = Rc::new(RefCell::new((*f.borrow_mut()).take())));
                     fn_0(
-                        __tmp_1.as_pointer(),
-                        ParameterObject::bind(__tmp_2.as_pointer()),
+                        __tmp_3.as_pointer(),
+                        ParameterObject::bind(__tmp_4.as_pointer()),
                     )
                 })
             ))
@@ -53,5 +76,17 @@ fn main_0() -> i32 {
     };
     assert!(((({ (*f.borrow()).as_pointer() }).read()) == 10));
     return 0;
+}
+pub struct Instantiations;
+impl ConstructibleFrom<(RvalueRef<i32>,), Instantiations> for i32 {
+    fn construct_from(p: Ptr<i32>, __args: (RvalueRef<i32>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<i32>();
+            (__p.clone()).write((args.read()));
+            __p
+        });
+    }
 }
 pub fn __cpp2rust_init_globals() {}

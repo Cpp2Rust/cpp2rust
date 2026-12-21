@@ -856,8 +856,8 @@ fn main_0() -> i32 {
     return 0;
 }
 pub struct Instantiations;
-impl Cpp17EmplaceConstructible<CxxAllocator<u64>, (RvalueRef<u64>,), Instantiations> for u64 {
-    fn emplace_construct(a: LvalueRef<CxxAllocator<u64>>, p: Ptr<u64>, __args: (RvalueRef<u64>,)) {
+impl Cpp17EmplaceConstructible<CxxAllocator<u64>, (LvalueRef<u64>,), Instantiations> for u64 {
+    fn emplace_construct(a: LvalueRef<CxxAllocator<u64>>, p: Ptr<u64>, __args: (LvalueRef<u64>,)) {
         let (args,) = __args;
         let a = a.as_pointer();
         let args = args.as_pointer();
@@ -871,14 +871,14 @@ impl Cpp17EmplaceConstructible<CxxAllocator<u64>, (RvalueRef<u64>,), Instantiati
 impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(Value<u64>, Value<u64>)>,
-        (RvalueRef<u64>, RvalueRef<u64>),
+        (LvalueRef<u64>, LvalueRef<u64>),
         Instantiations,
     > for (Value<u64>, Value<u64>)
 {
     fn emplace_construct(
         a: LvalueRef<CxxAllocator<(Value<u64>, Value<u64>)>>,
         p: Ptr<(Value<u64>, Value<u64>)>,
-        __args: (RvalueRef<u64>, RvalueRef<u64>),
+        __args: (LvalueRef<u64>, LvalueRef<u64>),
     ) {
         let (args_2, args_3) = __args;
         let a = a.as_pointer();
@@ -887,8 +887,8 @@ impl
         &({
             let __p = ((p).to_any()).reinterpret_cast::<(Value<u64>, Value<u64>)>();
             (__p.clone()).write((
-                Rc::new(RefCell::new((cpp_move!(args_2)))),
-                Rc::new(RefCell::new((cpp_move!(args_3)))),
+                Rc::new(RefCell::new((args_2.read()))),
+                Rc::new(RefCell::new((args_3.read()))),
             ));
             __p
         });

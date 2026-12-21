@@ -192,14 +192,14 @@ pub struct Instantiations;
 impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(Value<i32>, Value<CxxVector<i32>>)>,
-        (RvalueRef<i32>, RvalueRef<CxxVector<i32>>),
+        (RvalueRef<i32>, LvalueRef<CxxVector<i32>>),
         Instantiations,
     > for (Value<i32>, Value<CxxVector<i32>>)
 {
     fn emplace_construct(
         a: LvalueRef<CxxAllocator<(Value<i32>, Value<CxxVector<i32>>)>>,
         p: Ptr<(Value<i32>, Value<CxxVector<i32>>)>,
-        __args: (RvalueRef<i32>, RvalueRef<CxxVector<i32>>),
+        __args: (RvalueRef<i32>, LvalueRef<CxxVector<i32>>),
     ) {
         let (args_2, args_3) = __args;
         let a = a.as_pointer();
@@ -209,7 +209,7 @@ impl
             let __p = ((p).to_any()).reinterpret_cast::<(Value<i32>, Value<CxxVector<i32>>)>();
             (__p.clone()).write((
                 Rc::new(RefCell::new((cpp_move!(args_2)))),
-                Rc::new(RefCell::new((cpp_move!(args_3)))),
+                Rc::new(RefCell::new(({ (*args_3.upgrade().deref()).clone() }))),
             ));
             __p
         });

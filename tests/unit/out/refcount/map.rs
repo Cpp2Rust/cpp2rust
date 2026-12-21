@@ -1545,14 +1545,14 @@ impl
 impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(Value<i32>, Value<Point>)>,
-        (RvalueRef<i32>, RvalueRef<Point>),
+        (LvalueRef<i32>, RvalueRef<Point>),
         Instantiations,
     > for (Value<i32>, Value<Point>)
 {
     fn emplace_construct(
         a: LvalueRef<CxxAllocator<(Value<i32>, Value<Point>)>>,
         p: Ptr<(Value<i32>, Value<Point>)>,
-        __args: (RvalueRef<i32>, RvalueRef<Point>),
+        __args: (LvalueRef<i32>, RvalueRef<Point>),
     ) {
         let (args_2, args_3) = __args;
         let a = a.as_pointer();
@@ -1561,7 +1561,7 @@ impl
         &({
             let __p = ((p).to_any()).reinterpret_cast::<(Value<i32>, Value<Point>)>();
             (__p.clone()).write((
-                Rc::new(RefCell::new((cpp_move!(args_2)))),
+                Rc::new(RefCell::new((args_2.read()))),
                 Rc::new(RefCell::new(({ (*args_3.upgrade().deref()) }))),
             ));
             __p

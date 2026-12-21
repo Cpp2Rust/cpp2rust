@@ -161,14 +161,14 @@ pub struct Instantiations;
 impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(i32, CxxVector<i32>)>,
-        (RvalueRef<i32>, RvalueRef<CxxVector<i32>>),
+        (RvalueRef<i32>, LvalueRef<CxxVector<i32>>),
         Instantiations,
     > for (i32, CxxVector<i32>)
 {
     unsafe fn emplace_construct(
         a: LvalueRef<CxxAllocator<(i32, CxxVector<i32>)>>,
         p: *mut (i32, CxxVector<i32>),
-        __args: (RvalueRef<i32>, RvalueRef<CxxVector<i32>>),
+        __args: (RvalueRef<i32>, LvalueRef<CxxVector<i32>>),
     ) {
         let (args_2, args_3) = __args;
         let a = (a.as_ptr() as *mut CxxAllocator<(i32, CxxVector<i32>)>);
@@ -176,7 +176,7 @@ impl
         let args_3 = (args_3.as_ptr() as *mut CxxVector<i32>);
         &({
             let __p: *mut (i32, CxxVector<i32>) = (p as *mut ::libc::c_void).cast();
-            (__p).write(((cpp_move!(args_2)), (cpp_move!(args_3))));
+            (__p).write(((cpp_move!(args_2)), ((*args_3).clone())));
             __p
         });
     }

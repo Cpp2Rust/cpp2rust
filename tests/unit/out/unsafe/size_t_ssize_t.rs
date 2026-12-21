@@ -705,11 +705,11 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 pub struct Instantiations;
-impl Cpp17EmplaceConstructible<CxxAllocator<u64>, (RvalueRef<u64>,), Instantiations> for u64 {
+impl Cpp17EmplaceConstructible<CxxAllocator<u64>, (LvalueRef<u64>,), Instantiations> for u64 {
     unsafe fn emplace_construct(
         a: LvalueRef<CxxAllocator<u64>>,
         p: *mut u64,
-        __args: (RvalueRef<u64>,),
+        __args: (LvalueRef<u64>,),
     ) {
         let (args,) = __args;
         let a = (a.as_ptr() as *mut CxxAllocator<u64>);
@@ -724,14 +724,14 @@ impl Cpp17EmplaceConstructible<CxxAllocator<u64>, (RvalueRef<u64>,), Instantiati
 impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(u64, u64)>,
-        (RvalueRef<u64>, RvalueRef<u64>),
+        (LvalueRef<u64>, LvalueRef<u64>),
         Instantiations,
     > for (u64, u64)
 {
     unsafe fn emplace_construct(
         a: LvalueRef<CxxAllocator<(u64, u64)>>,
         p: *mut (u64, u64),
-        __args: (RvalueRef<u64>, RvalueRef<u64>),
+        __args: (LvalueRef<u64>, LvalueRef<u64>),
     ) {
         let (args_2, args_3) = __args;
         let a = (a.as_ptr() as *mut CxxAllocator<(u64, u64)>);
@@ -739,7 +739,7 @@ impl
         let args_3 = (args_3.as_ptr() as *mut u64);
         &({
             let __p: *mut (u64, u64) = (p as *mut ::libc::c_void).cast();
-            (__p).write(((cpp_move!(args_2)), (cpp_move!(args_3))));
+            (__p).write(((*args_2), (*args_3)));
             __p
         });
     }

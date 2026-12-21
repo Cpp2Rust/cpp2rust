@@ -53,48 +53,103 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let tree: Value<Option<Value<node_t>>> =
-        Rc::new(RefCell::new(Some(Rc::new(RefCell::new(node_t {
-            left: Ptr::<node_t>::null(),
-            right: Ptr::<node_t>::null(),
-            value: 0,
-        })))));
+    let tree: Value<Option<Value<node_t>>> = Rc::new(RefCell::new({
+        temporary!(__tmp_0: Value<node_t > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __value: Value<node_t> = Rc::new(RefCell::new(<node_t>::zero_init()));
+            <node_t as ConstructibleFrom<_, Instantiations>>::construct_from(
+                __value.as_pointer(),
+                (<RvalueRef<node_t>>::bind(temporary!(
+                    __tmp_0 = Rc::new(RefCell::new(node_t {
+                        left: Ptr::<node_t>::null(),
+                        right: Ptr::<node_t>::null(),
+                        value: 0,
+                    }))
+                )),),
+            );
+            Some(__value)
+        }
+    }));
     let _dtor_tree = std::mem::DropGuard::new(tree.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    let n1: Value<Option<Value<node_t>>> =
-        Rc::new(RefCell::new(Some(Rc::new(RefCell::new(node_t {
-            left: Ptr::<node_t>::null(),
-            right: Ptr::<node_t>::null(),
-            value: 1,
-        })))));
+    let n1: Value<Option<Value<node_t>>> = Rc::new(RefCell::new({
+        temporary!(__tmp_1: Value<node_t > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __value: Value<node_t> = Rc::new(RefCell::new(<node_t>::zero_init()));
+            <node_t as ConstructibleFrom<_, Instantiations>>::construct_from(
+                __value.as_pointer(),
+                (<RvalueRef<node_t>>::bind(temporary!(
+                    __tmp_1 = Rc::new(RefCell::new(node_t {
+                        left: Ptr::<node_t>::null(),
+                        right: Ptr::<node_t>::null(),
+                        value: 1,
+                    }))
+                )),),
+            );
+            Some(__value)
+        }
+    }));
     let _dtor_n1 = std::mem::DropGuard::new(n1.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    let n2: Value<Option<Value<node_t>>> =
-        Rc::new(RefCell::new(Some(Rc::new(RefCell::new(node_t {
-            left: Ptr::<node_t>::null(),
-            right: Ptr::<node_t>::null(),
-            value: 2,
-        })))));
+    let n2: Value<Option<Value<node_t>>> = Rc::new(RefCell::new({
+        temporary!(__tmp_2: Value<node_t > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __value: Value<node_t> = Rc::new(RefCell::new(<node_t>::zero_init()));
+            <node_t as ConstructibleFrom<_, Instantiations>>::construct_from(
+                __value.as_pointer(),
+                (<RvalueRef<node_t>>::bind(temporary!(
+                    __tmp_2 = Rc::new(RefCell::new(node_t {
+                        left: Ptr::<node_t>::null(),
+                        right: Ptr::<node_t>::null(),
+                        value: 2,
+                    }))
+                )),),
+            );
+            Some(__value)
+        }
+    }));
     let _dtor_n2 = std::mem::DropGuard::new(n2.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    let n3: Value<Option<Value<node_t>>> =
-        Rc::new(RefCell::new(Some(Rc::new(RefCell::new(node_t {
-            left: Ptr::<node_t>::null(),
-            right: Ptr::<node_t>::null(),
-            value: 3,
-        })))));
+    let n3: Value<Option<Value<node_t>>> = Rc::new(RefCell::new({
+        temporary!(__tmp_3: Value<node_t > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __value: Value<node_t> = Rc::new(RefCell::new(<node_t>::zero_init()));
+            <node_t as ConstructibleFrom<_, Instantiations>>::construct_from(
+                __value.as_pointer(),
+                (<RvalueRef<node_t>>::bind(temporary!(
+                    __tmp_3 = Rc::new(RefCell::new(node_t {
+                        left: Ptr::<node_t>::null(),
+                        right: Ptr::<node_t>::null(),
+                        value: 3,
+                    }))
+                )),),
+            );
+            Some(__value)
+        }
+    }));
     let _dtor_n3 = std::mem::DropGuard::new(n3.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    let n4: Value<Option<Value<node_t>>> =
-        Rc::new(RefCell::new(Some(Rc::new(RefCell::new(node_t {
-            left: Ptr::<node_t>::null(),
-            right: Ptr::<node_t>::null(),
-            value: 4,
-        })))));
+    let n4: Value<Option<Value<node_t>>> = Rc::new(RefCell::new({
+        temporary!(__tmp_4: Value<node_t > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __value: Value<node_t> = Rc::new(RefCell::new(<node_t>::zero_init()));
+            <node_t as ConstructibleFrom<_, Instantiations>>::construct_from(
+                __value.as_pointer(),
+                (<RvalueRef<node_t>>::bind(temporary!(
+                    __tmp_4 = Rc::new(RefCell::new(node_t {
+                        left: Ptr::<node_t>::null(),
+                        right: Ptr::<node_t>::null(),
+                        value: 4,
+                    }))
+                )),),
+            );
+            Some(__value)
+        }
+    }));
     let _dtor_n4 = std::mem::DropGuard::new(n4.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
@@ -112,5 +167,17 @@ fn main_0() -> i32 {
             && (({ find_0((ptr1).clone(), 5,) }).is_null()))
     );
     return 0;
+}
+pub struct Instantiations;
+impl ConstructibleFrom<(RvalueRef<Self>,), Instantiations> for node_t {
+    fn construct_from(p: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<Self>();
+            (__p.clone()).write(args.read());
+            __p
+        });
+    }
 }
 pub fn __cpp2rust_init_globals() {}

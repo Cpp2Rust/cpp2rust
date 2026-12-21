@@ -709,14 +709,14 @@ impl
 impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(i32, Point)>,
-        (RvalueRef<i32>, RvalueRef<Point>),
+        (LvalueRef<i32>, RvalueRef<Point>),
         Instantiations,
     > for (i32, Point)
 {
     unsafe fn emplace_construct(
         a: LvalueRef<CxxAllocator<(i32, Point)>>,
         p: *mut (i32, Point),
-        __args: (RvalueRef<i32>, RvalueRef<Point>),
+        __args: (LvalueRef<i32>, RvalueRef<Point>),
     ) {
         let (args_2, args_3) = __args;
         let a = (a.as_ptr() as *mut CxxAllocator<(i32, Point)>);
@@ -724,7 +724,7 @@ impl
         let args_3 = (args_3.as_ptr() as *mut Point);
         &({
             let __p: *mut (i32, Point) = (p as *mut ::libc::c_void).cast();
-            (__p).write(((cpp_move!(args_2)), (*args_3)));
+            (__p).write(((*args_2), (*args_3)));
             __p
         });
     }
