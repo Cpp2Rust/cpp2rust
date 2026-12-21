@@ -56,7 +56,7 @@ unsafe fn f8<T1: ConstructibleFrom<T2, Instantiations> + ZeroInitialization, T2>
     a0: T2,
 ) -> Option<Box<T1>> {
     let mut __value = Box::new(T1::zero_init());
-    <T1 as ConstructibleFrom<T2, Instantiations>>::construct_from(&raw mut *__value, a0);
+    <T1 as ConstructibleFrom<_, Instantiations>>::construct_from(&raw mut *__value, a0);
     Some(__value)
 }
 

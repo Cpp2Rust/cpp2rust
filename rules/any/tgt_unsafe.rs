@@ -25,7 +25,7 @@ unsafe fn f14<T1: ConstructibleFrom<T2, Instantiations> + ZeroInitialization + '
     a1: T2,
 ) -> &mut T1 {
     let mut __value = Box::new(T1::zero_init());
-    <T1 as ConstructibleFrom<T2, Instantiations>>::construct_from(&raw mut *__value, a1);
+    <T1 as ConstructibleFrom<_, Instantiations>>::construct_from(&raw mut *__value, a1);
     *a0 = Some(__value);
     a0.as_mut().unwrap().downcast_mut::<T1>().unwrap()
 }
@@ -45,6 +45,6 @@ unsafe fn f27<T1: ConstructibleFrom<T2, Instantiations> + ZeroInitialization + '
     a0: T2,
 ) -> Option<Box<dyn std::any::Any>> {
     let mut __value = Box::new(T1::zero_init());
-    <T1 as ConstructibleFrom<T2, Instantiations>>::construct_from(&raw mut *__value, a0);
+    <T1 as ConstructibleFrom<_, Instantiations>>::construct_from(&raw mut *__value, a0);
     Some(__value)
 }
