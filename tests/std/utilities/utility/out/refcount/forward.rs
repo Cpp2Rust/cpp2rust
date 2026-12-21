@@ -14,6 +14,7 @@ pub fn test_0() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p9_move_trivially_copyable_Point {
@@ -38,7 +39,7 @@ pub fn test_1() {
     object!(
         points,
         (CxxVector<p9_move_trivially_copyable_Point>),
-        |points| DefaultConstructible::default_constructor((points.clone()))
+        |points| Constructor::construct((points.clone()), ())
     );
     let element: Value<p9_move_trivially_copyable_Point> =
         Rc::new(RefCell::new(p9_move_trivially_copyable_Point {
@@ -61,9 +62,7 @@ pub fn test_1() {
     );
     assert!((({ (*element.borrow()).x } == 5) && ({ (*element.borrow()).y } == 6)));
 }
-#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, RvalueRef<p10_move_constructor_A >)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct p10_move_constructor_A {
     #[offset(0)]
@@ -88,7 +87,7 @@ pub fn test_2() {
     assert!(({ (*target.borrow()).value } == 1));
     assert!(({ (*source.borrow()).value } == 0));
     object!(values, (CxxVector<p10_move_constructor_A>), |values| {
-        DefaultConstructible::default_constructor((values.clone()))
+        Constructor::construct((values.clone()), ())
     });
     object!(element, p10_move_constructor_A::constructor_1(2));
     CxxVector::push_back_rvalue(
@@ -112,5 +111,19 @@ fn main_0() -> i32 {
     ({ test_1() });
     ({ test_2() });
     return 0;
+}
+impl Constructor<(RvalueRef<Self>,)> for p9_move_trivially_copyable_Point {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for p10_move_constructor_A {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        p10_move_constructor_A::constructor_2(__return.clone(), RvalueRef::bind((args).clone()));
+    }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -18,13 +18,13 @@ pub unsafe fn sub_signed_2(mut a: isize, mut b: isize) -> isize {
 }
 pub unsafe fn size_t_in_rules_3() {
     let mut s: [usize; 2] = [1_usize, 2_usize];
-    Swappable::swap(
+    swap(
         ((&mut s[(0) as usize] as *mut usize).cast::<u64>()).bind_lvalue(),
         ((&mut s[(1) as usize] as *mut usize).cast::<u64>()).bind_lvalue(),
     );
     let mut a: usize = 1_usize;
     let mut b: usize = 2_usize;
-    Swappable::swap(
+    swap(
         ((&mut a as *mut usize).cast::<u64>()).bind_lvalue(),
         ((&mut b as *mut usize).cast::<u64>()).bind_lvalue(),
     );
@@ -51,26 +51,22 @@ pub unsafe fn size_t_in_rules_3() {
                     __first.bind_lvalue_const(),
                     __last.bind_lvalue_const(),
                 ) {
-                    {
-                        let (__lhs, __arg0) = (
-                            Indirection::indirection(__out.bind_lvalue_const()).as_ptr(),
-                            Indirection::indirection(__first.bind_lvalue_const()),
-                        );
-                        let __arg0 = (__arg0.as_ptr() as *mut i32);
-                        (*__lhs) = ((*__arg0) as u64);
-                    };
+                    <u64 as AssignableFrom<_>>::assign_from(
+                        Indirection::indirection(__out.bind_lvalue_const()),
+                        Indirection::indirection(__first.bind_lvalue_const()),
+                    );
                     PrefixIncrement::prefix_increment(__first.bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.bind_lvalue());
                 }
-                MoveConstructible::move_constructor((&raw mut __v), __out.bind_rvalue());
+                Constructor::construct((&raw mut __v), (__out.bind_rvalue(),));
             };
         }
     };
     assert!(((dst[(2) as usize]) == (3_usize)));
     let mut ar: [u64; 3] = ([1_u64, 2_u64, 3_u64]);
-    object!(ar2, ([u64; 3]), |ar2| CopyConstructible::copy_constructor(
+    object!(ar2, ([u64; 3]), |ar2| Constructor::construct(
         (ar2),
-        (&raw const *(&mut ar)).bind_lvalue_const()
+        ((&raw const *(&mut ar)).bind_lvalue_const(),)
     ));
     {
         for __i in 0..3 {
@@ -79,9 +75,9 @@ pub unsafe fn size_t_in_rules_3() {
         (&raw mut (ar2)).bind_lvalue()
     };
     object!(ar3, ([u64; 3]), |ar3| for __i in 0..3 {
-        MoveConstructible::move_constructor(
+        Constructor::construct(
             &raw mut (*(ar3))[__i],
-            (&raw mut (ar2)[__i]).bind_rvalue(),
+            ((&raw mut (ar2)[__i]).bind_rvalue(),),
         );
     });
     {
@@ -126,9 +122,10 @@ pub unsafe fn size_t_in_rules_3() {
                 == (1_u64))
         )
     };
-    object!(m2, (Map<u64, (u64, u64)>), |m2| {
-        MoveConstructible::move_constructor((m2), (&raw mut (m)).bind_rvalue())
-    });
+    object!(m2, (Map<u64, (u64, u64)>), |m2| Constructor::construct(
+        (m2),
+        ((&raw mut (m)).bind_rvalue(),)
+    ));
     assert!((((m2).len()) == (2_usize)));
     let mut p: (u64, u64) = ((1 as u64), (2 as u64));
     assert!((((p).get_mut::<0>().bind_lvalue().read()) == (1_u64)));
@@ -136,61 +133,51 @@ pub unsafe fn size_t_in_rules_3() {
         temporary!(__tmp_7: (i32, i32) = ZeroInitialization::zero_init());
         match ((temporary!(__tmp_7 = ((3), (4))) as *mut (i32, i32)),) {
             (__tmp_6,) => {
-                {
-                    let (__return, (__arg0,)) =
-                        (&raw mut (*(p2)).0, ((&mut (*__tmp_6).0).bind_rvalue(),));
-                    let __arg0 = (__arg0.as_ptr() as *mut i32);
-                    __return.write(((*__arg0) as u64));
-                };
-                {
-                    let (__return, (__arg0,)) =
-                        (&raw mut (*(p2)).1, ((&mut (*__tmp_6).1).bind_rvalue(),));
-                    let __arg0 = (__arg0.as_ptr() as *mut i32);
-                    __return.write(((*__arg0) as u64));
-                };
+                <u64 as Constructor<_>>::construct(
+                    &raw mut (*(p2)).0,
+                    ((&raw mut (*__tmp_6).0).bind_rvalue(),),
+                );
+                <u64 as Constructor<_>>::construct(
+                    &raw mut (*(p2)).1,
+                    ((&raw mut (*__tmp_6).1).bind_rvalue(),),
+                );
             }
         }
     });
     let mut pi: (i32, i32) = ((5), (6));
     object!(p3, ((u64, u64)), |p3| {
-        {
-            let (__return, (__arg0,)) = (&raw mut (*(p3)).0, ((&(pi).0).bind_lvalue_const(),));
-            let __arg0 = (__arg0.as_ptr() as *const i32);
-            __return.write(((*__arg0) as u64));
-        };
-        {
-            let (__return, (__arg0,)) = (&raw mut (*(p3)).1, ((&(pi).1).bind_lvalue_const(),));
-            let __arg0 = (__arg0.as_ptr() as *const i32);
-            __return.write(((*__arg0) as u64));
-        };
+        <u64 as Constructor<_>>::construct(
+            &raw mut (*(p3)).0,
+            ((&raw const (pi).0).bind_lvalue_const(),),
+        );
+        <u64 as Constructor<_>>::construct(
+            &raw mut (*(p3)).1,
+            ((&raw const (pi).1).bind_lvalue_const(),),
+        );
     });
     {
-        {
-            let (__lhs, __arg0) = (&raw mut (p).0, (&(pi).0).bind_lvalue_const());
-            let __arg0 = (__arg0.as_ptr() as *const i32);
-            (*__lhs) = ((*__arg0) as u64);
-        };
-        {
-            let (__lhs, __arg0) = (&raw mut (p).1, (&(pi).1).bind_lvalue_const());
-            let __arg0 = (__arg0.as_ptr() as *const i32);
-            (*__lhs) = ((*__arg0) as u64);
-        };
+        <u64 as AssignableFrom<_>>::assign_from(
+            (&raw mut (p).0).bind_lvalue(),
+            (&raw const (pi).0).bind_lvalue_const(),
+        );
+        <u64 as AssignableFrom<_>>::assign_from(
+            (&raw mut (p).1).bind_lvalue(),
+            (&raw const (pi).1).bind_lvalue_const(),
+        );
         (&raw mut (p)).bind_lvalue()
     };
     {
         temporary!(__tmp_9: (i32, i32) = ZeroInitialization::zero_init());
         match ((temporary!(__tmp_9 = ((7), (8))) as *mut (i32, i32)),) {
             (__tmp_8,) => {
-                {
-                    let (__lhs, __arg0) = (&raw mut (p).0, (&mut (*__tmp_8).0).bind_rvalue());
-                    let __arg0 = (__arg0.as_ptr() as *mut i32);
-                    (*__lhs) = ((*__arg0) as u64);
-                };
-                {
-                    let (__lhs, __arg0) = (&raw mut (p).1, (&mut (*__tmp_8).1).bind_rvalue());
-                    let __arg0 = (__arg0.as_ptr() as *mut i32);
-                    (*__lhs) = ((*__arg0) as u64);
-                };
+                <u64 as AssignableFrom<_>>::assign_from(
+                    (&raw mut (p).0).bind_lvalue(),
+                    (&raw mut (*__tmp_8).0).bind_rvalue(),
+                );
+                <u64 as AssignableFrom<_>>::assign_from(
+                    (&raw mut (p).1).bind_lvalue(),
+                    (&raw mut (*__tmp_8).1).bind_rvalue(),
+                );
                 (&raw mut (p)).bind_lvalue()
             }
         }
@@ -250,7 +237,7 @@ pub unsafe fn size_t_in_rules_3() {
                 .read())
                 == (3_u64)))
     );
-    object!(v, (CxxVector<u64>), |v| Constructor::constructor(
+    object!(v, (CxxVector<u64>), |v| Constructor::construct(
         (v),
         ((3_usize),)
     ));
@@ -264,7 +251,7 @@ pub unsafe fn size_t_in_rules_3() {
                 (&mut v).bind_lvalue(),
                 (temporary!(
                     __tmp_11,
-                    Constructor::constructor(
+                    Constructor::construct(
                         (&raw mut __tmp_11),
                         ((temporary!(
                             __tmp_12,
@@ -281,7 +268,7 @@ pub unsafe fn size_t_in_rules_3() {
         temporary!(__tmp_13: *mut i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_14: *mut i32 = ZeroInitialization::zero_init());
         {
-            Constructor::constructor((v2), ());
+            Constructor::construct((v2), ());
             let mut __pos = CxxVector::<u64, CxxAllocator<u64>>::end((v2).bind_lvalue());
             CxxVector::<u64, CxxAllocator<u64>>::insert_iterators(
                 (v2).bind_lvalue(),
@@ -289,11 +276,6 @@ pub unsafe fn size_t_in_rules_3() {
                 (temporary!(__tmp_13 = src.as_mut_ptr())).bind_parameter_object(),
                 (temporary!(__tmp_14 = src.as_mut_ptr().offset((3) as isize)))
                     .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *mut i32);
-                    __return.write(((*__arg0) as u64));
-                },
             );
         }
     });
@@ -335,19 +317,15 @@ pub unsafe fn size_t_in_rules_3() {
                 __it.bind_lvalue_const(),
                 __last.bind_lvalue_const(),
             ) {
-                {
-                    let (__lhs, __arg0) = (
-                        Indirection::indirection(__it.bind_lvalue_const()).as_ptr(),
-                        (&(k as u64)).bind_lvalue_const(),
-                    );
-                    let __arg0 = (__arg0.as_ptr() as *const u64);
-                    (*__lhs) = (*__arg0);
-                };
+                <u64 as AssignableFrom<_>>::assign_from(
+                    Indirection::indirection(__it.bind_lvalue_const()),
+                    (&(k as u64)).bind_lvalue_const(),
+                );
                 PrefixIncrement::prefix_increment(__it.bind_lvalue());
             }
         }
     };
-    Swappable::swap(
+    swap(
         ((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr() as *mut u64)
             .bind_lvalue(),
         ((&mut k as *mut usize).cast::<u64>()).bind_lvalue(),
@@ -411,7 +389,7 @@ pub unsafe fn size_t_in_rules_3() {
         .add((0_usize))
         .bind_lvalue())
     .as_ptr() as *mut u64)) = (k as u64);
-    object!(v3, (CxxVector<u64>), |v3| Constructor::constructor(
+    object!(v3, (CxxVector<u64>), |v3| Constructor::construct(
         (v3),
         (
             (&mut (CxxInitializerList::new((&mut ([(k as u64), (k as u64),]) as *const u64), 2)))
@@ -427,7 +405,7 @@ pub unsafe fn size_t_in_rules_3() {
                 (&mut v3).bind_lvalue(),
                 (temporary!(
                     __tmp_19,
-                    Constructor::constructor(
+                    Constructor::construct(
                         (&raw mut __tmp_19),
                         ((temporary!(
                             __tmp_20,
@@ -470,14 +448,12 @@ pub unsafe fn size_t_in_rules_3() {
                         __it.bind_lvalue_const(),
                         __last.bind_lvalue_const(),
                     ) && !Cpp17EqualityComparable::is_equal(
-                        Indirection::indirection(__it.bind_lvalue_const())
-                            .as_ptr()
-                            .bind_lvalue_const(),
+                        Indirection::indirection(__it.bind_lvalue_const()),
                         (&(k as u64)).bind_lvalue_const(),
                     ) {
                         PrefixIncrement::prefix_increment(__it.bind_lvalue());
                     }
-                    MoveConstructible::move_constructor((&raw mut __tmp_21), __it.bind_rvalue());
+                    Constructor::construct((&raw mut __tmp_21), (__it.bind_rvalue(),));
                 }))
                 .bind_lvalue_const(),
                 (temporary!(
@@ -496,7 +472,7 @@ pub unsafe fn size_t_in_rules_3() {
     );
     object!(ci, (RandomAccessIterator<u64>), |ci| {
         temporary!(__tmp_25: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
-        Constructor::constructor(
+        Constructor::construct(
             (ci),
             ((temporary!(
                 __tmp_25,

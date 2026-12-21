@@ -12,32 +12,18 @@ pub static mut default_constructions_0: std::cell::LazyCell<i32> =
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Key {
     pub order: i32,
     pub identity: i32,
 }
-operators!(
-    Key,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _a: *const Key = __lhs;
-            operator_eq_1(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({
-            let _a: *const Key = __lhs;
-            operator_lt_2(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
-        })
-    },
-);
-pub unsafe fn operator_lt_2(a: LvalueRef<Const<Key>>, b: LvalueRef<Const<Key>>) -> bool {
+pub unsafe fn operator_lt_1(a: LvalueRef<Const<Key>>, b: LvalueRef<Const<Key>>) -> bool {
     let a = (a.as_ptr() as *const Key);
     let b = (b.as_ptr() as *const Key);
     return (((*a).order) < ((*b).order));
 }
-pub unsafe fn operator_eq_1(a: LvalueRef<Const<Key>>, b: LvalueRef<Const<Key>>) -> bool {
+pub unsafe fn operator_eq_2(a: LvalueRef<Const<Key>>, b: LvalueRef<Const<Key>>) -> bool {
     let a = (a.as_ptr() as *const Key);
     let b = (b.as_ptr() as *const Key);
     return (((*a).identity) == ((*b).identity));
@@ -45,8 +31,8 @@ pub unsafe fn operator_eq_1(a: LvalueRef<Const<Key>>, b: LvalueRef<Const<Key>>) 
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct Mapped {
     pub value: i32,
 }
@@ -75,7 +61,7 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32)
         & (({
             let _a: *const Key = &distinct_a;
-            operator_eq_1(LvalueRef::bind(_a), LvalueRef::bind(&distinct_b))
+            operator_eq_2(LvalueRef::bind(_a), LvalueRef::bind(&distinct_b))
         }) as i32))
         != 0;
     let mut distinct: Map<Key, (Key, Mapped)> = Map::new();
@@ -169,7 +155,7 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32)
         & (({
             let _a: *const Key = &distinct_a;
-            operator_eq_1(LvalueRef::bind(_a), LvalueRef::bind(&distinct_b))
+            operator_eq_2(LvalueRef::bind(_a), LvalueRef::bind(&distinct_b))
         }) as i32))
         != 0;
     let mut distinct_count: usize = 0_usize;
@@ -233,7 +219,7 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32)
         & (!({
             let _a: *const Key = &equivalent_a;
-            operator_eq_1(LvalueRef::bind(_a), LvalueRef::bind(&equivalent_b))
+            operator_eq_2(LvalueRef::bind(_a), LvalueRef::bind(&equivalent_b))
         }) as i32))
         != 0;
     let mut equivalent: Map<Key, (Key, Mapped)> = Map::new();
@@ -363,7 +349,7 @@ unsafe fn main_0() -> i32 {
     ok = ((ok as i32)
         & (!({
             let _a: *const Key = &equivalent_a;
-            operator_eq_1(LvalueRef::bind(_a), LvalueRef::bind(&equivalent_b))
+            operator_eq_2(LvalueRef::bind(_a), LvalueRef::bind(&equivalent_b))
         }) as i32))
         != 0;
     let later_key: Key = Key {
@@ -535,6 +521,39 @@ unsafe fn main_0() -> i32 {
             == (51)) as i32))
         != 0;
     return if ok { 0 } else { 1 };
+}
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Key {
+    type Result = bool;
+    unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(
+            ({
+                let _a: *const Self = a;
+                operator_lt_1(LvalueRef::bind(_a), LvalueRef::bind(b))
+            }),
+        );
+    }
+}
+impl Constructor<()> for Mapped {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        Mapped::constructor_1(__return);
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for Key {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Key {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const default_constructions_0);

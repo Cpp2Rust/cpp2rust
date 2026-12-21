@@ -20,6 +20,7 @@ pub fn test_0() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct p1_own_address_in_initializer_SelfLinked {
@@ -77,8 +78,8 @@ pub const anon_4_limit: anon_4 = 13;
 pub const anon_4_above: anon_4 = 14;
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct p9_func_declared_before_function_body_RecordsConstructorName {
     #[offset(0)]

@@ -11,7 +11,7 @@ pub static mut g_0: std::cell::LazyCell<CxxVector<u8>> = std::cell::LazyCell::ne
     {
         let __static: CxxVector<u8> = {
             let mut __v: CxxVector<u8> = ZeroInitialization::zero_init();
-            Constructor::constructor((&raw mut __v), ((3_usize),));
+            Constructor::construct((&raw mut __v), ((3_usize),));
             __v
         };
         libcc2rs::register_static_destructor(|| {
@@ -40,7 +40,7 @@ unsafe fn main_0() -> i32 {
     let mut v: Option<Box<CxxVector<u8>>> = Some(Box::from_raw(
         ({
             let __p: *mut CxxVector<u8> = Box::leak(Box::new(<CxxVector<u8>>::zero_init()));
-            Constructor::constructor((__p), ((3_usize),));
+            Constructor::construct((__p), ((3_usize),));
             __p
         }),
     ));

@@ -8,9 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_3, RvalueRef<MoveOnly >)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
 pub struct MoveOnly {
     pub v: i32,
 }
@@ -25,10 +23,7 @@ impl MoveOnly {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1)]
-#[constructor(constructor_2, RvalueRef<ConstMove >)]
-#[constructor(constructor_3, RvalueRef<Const<ConstMove >>)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
 pub struct ConstMove {
     pub mark: i32,
 }
@@ -51,10 +46,9 @@ impl Default for ConstMove {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<ThrowingMove >>)]
-#[constructor(constructor_3, RvalueRef<ThrowingMove >)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct ThrowingMove {
     pub v: i32,
     pub copies: i32,
@@ -83,10 +77,8 @@ impl ThrowingMove {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<NoexceptMove >>)]
-#[constructor(constructor_3, RvalueRef<NoexceptMove >)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct NoexceptMove {
     pub v: i32,
     pub copies: i32,
@@ -162,9 +154,10 @@ unsafe fn main_0() -> i32 {
         )
     };
     assert!(((e.v) == (0)));
-    object!(vec_, (CxxVector<MoveOnly>), |vec_| {
-        DefaultConstructible::default_constructor((vec_))
-    });
+    object!(vec_, (CxxVector<MoveOnly>), |vec_| Constructor::construct(
+        (vec_),
+        ()
+    ));
     {
         temporary!(__tmp_2: MoveOnly = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
@@ -207,9 +200,10 @@ unsafe fn main_0() -> i32 {
     object!(g1, MoveOnly::constructor_3(RvalueRef::bind(&mut g)));
     assert!(((g1.v) == (3)));
     assert!(((g.v) == (0)));
-    object!(nv, (CxxVector<NoexceptMove>), |nv| {
-        DefaultConstructible::default_constructor((nv))
-    });
+    object!(nv, (CxxVector<NoexceptMove>), |nv| Constructor::construct(
+        (nv),
+        ()
+    ));
     {
         temporary!(__tmp_3: NoexceptMove = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
@@ -232,5 +226,19 @@ unsafe fn main_0() -> i32 {
                 == (0)))
     );
     return 0;
+}
+impl Constructor<(RvalueRef<Self>,)> for MoveOnly {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        MoveOnly::constructor_3(__return, RvalueRef::bind(args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for NoexceptMove {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        NoexceptMove::constructor_3(__return, RvalueRef::bind(args));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -14,7 +14,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v),
         (
             (&mut (CxxInitializerList::new((&mut ([1, 2, 3, 4,]) as *const i32), 4)))
@@ -31,7 +31,7 @@ unsafe fn main_0() -> i32 {
             (&mut v).bind_lvalue(),
             (temporary!(
                 __tmp_0,
-                Constructor::constructor(
+                Constructor::construct(
                     (&raw mut __tmp_0),
                     ((temporary!(
                         __tmp_1,
@@ -62,7 +62,7 @@ unsafe fn main_0() -> i32 {
                     (&mut v).bind_lvalue(),
                     (temporary!(
                         __tmp_3,
-                        Constructor::constructor(
+                        Constructor::construct(
                             (&raw mut __tmp_3),
                             ((temporary!(
                                 __tmp_4,
@@ -93,7 +93,7 @@ unsafe fn main_0() -> i32 {
             == (1))
             && ((i) == (2)))
     );
-    object!(w, (CxxVector<i32>), |w| Constructor::constructor(
+    object!(w, (CxxVector<i32>), |w| Constructor::construct(
         (w),
         (
             (&mut (CxxInitializerList::new((&mut ([10, 20, 30, 40,]) as *const i32), 4)))
@@ -145,14 +145,14 @@ unsafe fn main_0() -> i32 {
     )
     .read());
     assert!(((x) == (20)));
-    object!(k, (RandomAccessIterator<i32>), |k| {
-        CopyConstructible::copy_constructor(
-            (k),
+    object!(k, (RandomAccessIterator<i32>), |k| Constructor::construct(
+        (k),
+        (
             ((PrefixIncrement::prefix_increment((&mut b).bind_lvalue())).as_ptr()
                 as *mut RandomAccessIterator<i32>)
                 .bind_lvalue_const(),
         )
-    });
+    ));
     PrefixIncrement::prefix_increment((&mut k).bind_lvalue());
     assert!(
         (((Indirection::indirection((&mut k).bind_lvalue_const()).read()) == (40))

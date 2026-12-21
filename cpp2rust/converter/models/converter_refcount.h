@@ -120,6 +120,8 @@ public:
 
   void EmitFunctionPreamble(clang::FunctionDecl *decl) override;
 
+  std::string GetStoragePointerAsString(std::string object) override;
+
   std::string GetReferredObjectPointer(std::string_view reference,
                                        clang::QualType type) override;
 
@@ -276,6 +278,8 @@ public:
 
   bool VisitCXXNewExpr(clang::CXXNewExpr *expr) override;
 
+  std::string CreateNewStorage(clang::CXXNewExpr *expr) override;
+
   bool VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) override;
 
   std::string ConvertStream(clang::Expr *expr) override;
@@ -380,6 +384,8 @@ public:
                                         const std::string &ptr) override;
 
   std::string ConvertCopyThroughPointer(const std::string &ptr) override;
+
+  std::string ConvertCloneThroughPointer(const std::string &ptr) override;
 
   std::string ConvertBorrowMut(clang::Expr *arg) override;
 

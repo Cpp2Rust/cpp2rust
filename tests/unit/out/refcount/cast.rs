@@ -12,6 +12,7 @@ pub const E_B: E = 1;
 pub const E_C: E = 2;
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Pair {
@@ -22,6 +23,7 @@ pub struct Pair {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(64)]
 #[byte_align(64)]
@@ -31,6 +33,7 @@ pub struct Wide {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(40)]
 pub struct Grid {
@@ -47,10 +50,9 @@ pub struct Grid {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 #[byte_size(32)]
 pub struct Bag {
     #[offset(0)]
@@ -60,9 +62,17 @@ pub struct Bag {
     pub items: CxxVector<i32>,
 }
 impl Bag {
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Bag>) {
+        let _a0 = _a0.as_pointer();
+        field!(this, n).write({ (*_a0.upgrade().deref()).n });
+        Constructor::construct(
+            (field_ptr!(this, items)),
+            ((field_ptr!(_a0, items)).bind_rvalue(),),
+        );
+    }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, n).write(0_i32);
-        DefaultConstructible::default_constructor((field_ptr!(this, items)));
+        Constructor::construct((field_ptr!(this, items)), ());
     }
 }
 pub fn adjacent_arrays_0() {
@@ -252,9 +262,10 @@ pub fn over_aligned_3() {
     h.delete();
 }
 pub fn vector_capacity_4() {
-    object!(v, (CxxVector<i32>), |v| {
-        DefaultConstructible::default_constructor((v.clone()))
-    });
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
+        (v.clone()),
+        ()
+    ));
     CxxVector::reserve((v.as_pointer()).bind_lvalue(), (4_usize));
     CxxVector::push_back_rvalue(
         (v.as_pointer()).bind_lvalue(),
@@ -402,13 +413,13 @@ pub fn nested_5() {
     assert!(((b.as_pointer()).to_int() != ib));
     object!(vv, (CxxVector<CxxVector<i32>>), |vv| {
         temporary!(__tmp_2: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Constructor::constructor(
+        Constructor::construct(
             (vv.clone()),
             (
                 (2_usize),
                 (temporary!(
                     __tmp_2,
-                    Constructor::constructor(
+                    Constructor::construct(
                         (__tmp_2.as_pointer()),
                         (
                             (3_usize),

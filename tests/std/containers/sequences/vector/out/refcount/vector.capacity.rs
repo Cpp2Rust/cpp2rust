@@ -8,8 +8,8 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct Foo {
     #[offset(0)]
@@ -28,7 +28,7 @@ impl Default for Foo {
     }
 }
 pub fn test_0() {
-    object!(v, (CxxVector<Foo>), |v| Constructor::constructor(
+    object!(v, (CxxVector<Foo>), |v| Constructor::construct(
         (v.clone()),
         ((1_usize),)
     ));
@@ -67,6 +67,7 @@ pub fn test_0() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p18_copy_insertable_only_Fixed {
@@ -75,7 +76,7 @@ pub struct p18_copy_insertable_only_Fixed {
 }
 pub fn test_1() {
     object!(v, (CxxVector<p18_copy_insertable_only_Fixed>), |v| {
-        Constructor::constructor(
+        Constructor::construct(
             (v.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 ((Rc::new(RefCell::new(Box::<[_]>::from([
@@ -138,5 +139,32 @@ fn main_0() -> i32 {
     ({ test_0() });
     ({ test_1() });
     return 0;
+}
+impl Constructor<(RvalueRef<Self>,)> for Foo {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for p18_copy_insertable_only_Fixed {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
+impl Constructor<()> for Foo {
+    fn construct(__return: Ptr<Self>, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for p18_copy_insertable_only_Fixed {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
 }
 pub fn __cpp2rust_init_globals() {}

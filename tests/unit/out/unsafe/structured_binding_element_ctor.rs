@@ -10,10 +10,9 @@ use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<Elem >>)]
-#[constructor(constructor_3, RvalueRef<Elem >)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct Elem {
     pub v: i32,
 }
@@ -34,13 +33,25 @@ impl Elem {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise)]
-#[memberwise(copy_constructor, move_constructor)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct Two {
     pub a: Elem,
     pub b: Elem,
 }
-impl Two {}
+impl Two {
+    pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<Two>>) {
+        let _a0 = (_a0.as_ptr() as *const Two);
+        Elem::constructor_2(&raw mut (*this).a, LvalueRef::bind(&(*_a0).a));
+        Elem::constructor_2(&raw mut (*this).b, LvalueRef::bind(&(*_a0).b));
+    }
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Two>) {
+        let _a0 = (_a0.as_ptr() as *mut Two);
+        Elem::constructor_3(&raw mut (*this).a, RvalueRef::bind(&mut (*_a0).a));
+        Elem::constructor_3(&raw mut (*this).b, RvalueRef::bind(&mut (*_a0).b));
+    }
+}
 pub unsafe fn make_two_2(__return: *mut Two) {
     {
         Elem::constructor_1(&raw mut (*__return).a, 1);
@@ -61,9 +72,7 @@ unsafe fn main_0() -> i32 {
     });
     let mut base_copies: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
     let mut base_moves: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1));
-    object!(__decomp_3, (Two), |__decomp_3| {
-        <Two as CopyConstructible>::copy_constructor(__decomp_3, LvalueRef::bind(&t))
-    });
+    object!(__decomp_3, Two::constructor_2(LvalueRef::bind(&t)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((base_copies) + (2))));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (base_moves)));
     assert!(((__decomp_3.a.v) == (101)));
@@ -73,9 +82,7 @@ unsafe fn main_0() -> i32 {
     assert!((((*__decomp_4).a.v) == (1)));
     (*__decomp_4).a.v = 50;
     assert!(((t.a.v) == (50)));
-    object!(__decomp_5, (Two), |__decomp_5| {
-        <Two as MoveConstructible>::move_constructor(__decomp_5, RvalueRef::bind(&mut t))
-    });
+    object!(__decomp_5, Two::constructor_3(RvalueRef::bind(&mut t)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == ((base_moves) + (2))));
     assert!(((__decomp_5.a.v) == (1050)));
     assert!(((__decomp_5.b.v) == (1002)));
@@ -116,13 +123,13 @@ unsafe fn main_0() -> i32 {
     };
     before_copies = (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
     object!(__decomp_7, ((Elem, Elem)), |__decomp_7| {
-        CopyConstructible::copy_constructor(
+        Constructor::construct(
             &raw mut (*(__decomp_7)).0,
-            (&raw const (*(&mut p).bind_lvalue_const().as_const_ptr()).0).bind_lvalue_const(),
+            ((&raw const (*(&mut p).bind_lvalue_const().as_const_ptr()).0).bind_lvalue_const(),),
         );
-        CopyConstructible::copy_constructor(
+        Constructor::construct(
             &raw mut (*(__decomp_7)).1,
-            (&raw const (*(&mut p).bind_lvalue_const().as_const_ptr()).1).bind_lvalue_const(),
+            ((&raw const (*(&mut p).bind_lvalue_const().as_const_ptr()).1).bind_lvalue_const(),),
         );
     });
     let x: *mut Elem = (((__decomp_7).get_mut::<0>().bind_rvalue()).as_ptr() as *mut Elem);
@@ -133,6 +140,20 @@ unsafe fn main_0() -> i32 {
     assert!((( ( ( * x ) . v ) == ( ( ( ( * (((&raw const (*((& mut p  as *const (Elem, Elem)))).0).bind_lvalue_const()).as_ptr() as *mut Elem ) ) . v ) + ( 100 ) ) ) ) ));
     assert!((( ( ( * y ) . v ) == ( ( ( ( * (((&raw const (*((& mut p  as *const (Elem, Elem)))).1).bind_lvalue_const()).as_ptr() as *mut Elem ) ) . v ) + ( 100 ) ) ) ) ));
     return 0;
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for Elem {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        Elem::constructor_2(__return, LvalueRef::bind(args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Elem {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        Elem::constructor_3(__return, RvalueRef::bind(args));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const copies_0);

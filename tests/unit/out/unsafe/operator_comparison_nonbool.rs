@@ -10,97 +10,11 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct X {
     pub v: i32,
 }
-operators!(
-    X,
-    equal = |__return, __lhs, __rhs| -> i32 {
-        __return.write(
-            ({
-                let _a: X = (*__lhs);
-                operator_eq_0(_a, (*__rhs))
-            }),
-        );
-    },
-    is_equal = |__lhs, __rhs| {
-        (({
-            let _a: X = (*__lhs);
-            operator_eq_0(_a, (*__rhs))
-        }) != 0)
-    },
-    not_equal = |__return, __lhs, __rhs| -> i32 {
-        __return.write(
-            ({
-                let _a: X = (*__lhs);
-                operator_ne_1(_a, (*__rhs))
-            }),
-        );
-    },
-    is_not_equal = |__lhs, __rhs| {
-        (({
-            let _a: X = (*__lhs);
-            operator_ne_1(_a, (*__rhs))
-        }) != 0)
-    },
-    less = |__return, __lhs, __rhs| -> i32 {
-        __return.write(
-            ({
-                let _a: X = (*__lhs);
-                operator_lt_2(_a, (*__rhs))
-            }),
-        );
-    },
-    is_less = |__lhs, __rhs| {
-        (({
-            let _a: X = (*__lhs);
-            operator_lt_2(_a, (*__rhs))
-        }) != 0)
-    },
-    greater = |__return, __lhs, __rhs| -> i32 {
-        __return.write(
-            ({
-                let _a: X = (*__lhs);
-                operator_gt_3(_a, (*__rhs))
-            }),
-        );
-    },
-    is_greater = |__lhs, __rhs| {
-        (({
-            let _a: X = (*__lhs);
-            operator_gt_3(_a, (*__rhs))
-        }) != 0)
-    },
-    less_equal = |__return, __lhs, __rhs| -> i32 {
-        __return.write(
-            ({
-                let _a: X = (*__lhs);
-                operator_le_4(_a, (*__rhs))
-            }),
-        );
-    },
-    is_less_equal = |__lhs, __rhs| {
-        (({
-            let _a: X = (*__lhs);
-            operator_le_4(_a, (*__rhs))
-        }) != 0)
-    },
-    greater_equal = |__return, __lhs, __rhs| -> i32 {
-        __return.write(
-            ({
-                let _a: X = (*__lhs);
-                operator_ge_5(_a, (*__rhs))
-            }),
-        );
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        (({
-            let _a: X = (*__lhs);
-            operator_ge_5(_a, (*__rhs))
-        }) != 0)
-    },
-);
 pub unsafe fn operator_eq_0(mut a: X, mut b: X) -> i32 {
     return if ((a.v) == (b.v)) { 2 } else { 0 };
 }
@@ -122,6 +36,7 @@ pub unsafe fn operator_ge_5(mut a: X, mut b: X) -> i32 {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Result {
     pub r: i32,
@@ -129,6 +44,7 @@ pub struct Result {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Custom {
     pub v: i32,
@@ -148,6 +64,7 @@ impl Custom {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Mixed {
     pub v: i32,
@@ -171,33 +88,12 @@ impl Mixed {
         return if (((*this).v) == ((*o).v)) { 9 } else { 0 };
     }
 }
-operators!(
-    Mixed,
-    equal = |__return, __lhs, __rhs| -> i32 {
-        __return.write(Mixed::operator_eq(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        ));
-    },
-    is_equal = |__lhs, __rhs| {
-        (Mixed::operator_eq(LvalueRef::bind(&raw const (*__lhs)), LvalueRef::bind(__rhs)) != 0)
-    },
-    less = |__return, __lhs, __rhs| -> i32 {
-        __return.write(Mixed::operator_lt(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        ));
-    },
-    is_less = |__lhs, __rhs| {
-        (Mixed::operator_lt(LvalueRef::bind(&raw const (*__lhs)), LvalueRef::bind(__rhs)) != 0)
-    },
-);
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[is_three_way_comparable]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, bool)]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct MyBool {
     pub value: bool,
 }
@@ -210,91 +106,14 @@ impl MyBool {
         return (*this).value;
     }
 }
-operators!(
-    MyBool,
-    is_equal = |__lhs, __rhs| {
-        ((MyBool::to_bool(LvalueRef::bind(&raw const (*__lhs))) as i32)
-            == (MyBool::to_bool(LvalueRef::bind(&raw const (*__rhs))) as i32))
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ((MyBool::to_bool(LvalueRef::bind(&raw const (*__lhs))) as i32)
-            != (MyBool::to_bool(LvalueRef::bind(&raw const (*__rhs))) as i32))
-    },
-    is_less = |__lhs, __rhs| {
-        ((MyBool::to_bool(LvalueRef::bind(&raw const (*__lhs))) as i32)
-            < (MyBool::to_bool(LvalueRef::bind(&raw const (*__rhs))) as i32))
-    },
-    is_greater = |__lhs, __rhs| {
-        ((MyBool::to_bool(LvalueRef::bind(&raw const (*__lhs))) as i32)
-            > (MyBool::to_bool(LvalueRef::bind(&raw const (*__rhs))) as i32))
-    },
-    is_less_equal = |__lhs, __rhs| {
-        ((MyBool::to_bool(LvalueRef::bind(&raw const (*__lhs))) as i32)
-            <= (MyBool::to_bool(LvalueRef::bind(&raw const (*__rhs))) as i32))
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        ((MyBool::to_bool(LvalueRef::bind(&raw const (*__lhs))) as i32)
-            >= (MyBool::to_bool(LvalueRef::bind(&raw const (*__rhs))) as i32))
-    },
-    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &(MyBool::to_bool(LvalueRef::bind(&raw const (*__lhs))) as i32),
-            &(MyBool::to_bool(LvalueRef::bind(&raw const (*__rhs))) as i32),
-        ))
-    },
-);
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Boolish {
     pub v: i32,
 }
-operators!(
-    Boolish,
-    equal = |__return, __lhs, __rhs| -> MyBool {
-        __return.write(
-            ({
-                let _a: Boolish = (*__lhs);
-                operator_eq_6(_a, (*__rhs))
-            }),
-        );
-    },
-    is_equal = |__lhs, __rhs| {
-        {
-            temporary!(__tmp_0: MyBool = ZeroInitialization::zero_init());
-            MyBool::to_bool(LvalueRef::bind(
-                &(*(temporary!(
-                    __tmp_0 = ({
-                        let _a: Boolish = (*__lhs);
-                        operator_eq_6(_a, (*__rhs))
-                    })
-                ))),
-            ))
-        }
-    },
-    less = |__return, __lhs, __rhs| -> MyBool {
-        __return.write(
-            ({
-                let _a: Boolish = (*__lhs);
-                operator_lt_7(_a, (*__rhs))
-            }),
-        );
-    },
-    is_less = |__lhs, __rhs| {
-        {
-            temporary!(__tmp_1: MyBool = ZeroInitialization::zero_init());
-            MyBool::to_bool(LvalueRef::bind(
-                &(*(temporary!(
-                    __tmp_1 = ({
-                        let _a: Boolish = (*__lhs);
-                        operator_lt_7(_a, (*__rhs))
-                    })
-                ))),
-            ))
-        }
-    },
-);
 pub unsafe fn operator_eq_6(mut a: Boolish, mut b: Boolish) -> MyBool {
     return {
         let mut __v: MyBool = ZeroInitialization::zero_init();
@@ -312,10 +131,8 @@ pub unsafe fn operator_lt_7(mut a: Boolish, mut b: Boolish) -> MyBool {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_three_way_comparable]
-#[derive(CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, MoveAssignable)]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, bool)]
 pub struct RefBool {
     pub value: bool,
 }
@@ -328,39 +145,6 @@ impl RefBool {
         return (*this).value;
     }
 }
-operators!(
-    RefBool,
-    is_equal = |__lhs, __rhs| {
-        ((RefBool::to_bool(LvalueRef::bind(&raw const (*__lhs))) as i32)
-            == (RefBool::to_bool(LvalueRef::bind(&raw const (*__rhs))) as i32))
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ((RefBool::to_bool(LvalueRef::bind(&raw const (*__lhs))) as i32)
-            != (RefBool::to_bool(LvalueRef::bind(&raw const (*__rhs))) as i32))
-    },
-    is_less = |__lhs, __rhs| {
-        ((RefBool::to_bool(LvalueRef::bind(&raw const (*__lhs))) as i32)
-            < (RefBool::to_bool(LvalueRef::bind(&raw const (*__rhs))) as i32))
-    },
-    is_greater = |__lhs, __rhs| {
-        ((RefBool::to_bool(LvalueRef::bind(&raw const (*__lhs))) as i32)
-            > (RefBool::to_bool(LvalueRef::bind(&raw const (*__rhs))) as i32))
-    },
-    is_less_equal = |__lhs, __rhs| {
-        ((RefBool::to_bool(LvalueRef::bind(&raw const (*__lhs))) as i32)
-            <= (RefBool::to_bool(LvalueRef::bind(&raw const (*__rhs))) as i32))
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        ((RefBool::to_bool(LvalueRef::bind(&raw const (*__lhs))) as i32)
-            >= (RefBool::to_bool(LvalueRef::bind(&raw const (*__rhs))) as i32))
-    },
-    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
-            &(RefBool::to_bool(LvalueRef::bind(&raw const (*__lhs))) as i32),
-            &(RefBool::to_bool(LvalueRef::bind(&raw const (*__rhs))) as i32),
-        ))
-    },
-);
 pub static mut ref_true_8: std::cell::LazyCell<RefBool> = std::cell::LazyCell::new(|| unsafe {
     {
         let mut __v: RefBool = ZeroInitialization::zero_init();
@@ -371,6 +155,7 @@ pub static mut ref_true_8: std::cell::LazyCell<RefBool> = std::cell::LazyCell::n
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct RefInt {
     pub v: i32,
@@ -385,27 +170,6 @@ impl RefInt {
         return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut ref_true_8)));
     }
 }
-operators!(
-    RefInt,
-    equal = |__return, __lhs, __rhs| -> LvalueRef<RefBool> {
-        __return.write(LvalueRef::bind(
-            &mut (*((RefInt::operator_eq(
-                LvalueRef::bind(&raw const (*__lhs)),
-                LvalueRef::bind(__rhs),
-            ))
-            .as_ptr() as *mut RefBool)),
-        ));
-    },
-    is_equal = |__lhs, __rhs| {
-        RefBool::to_bool(LvalueRef::bind(
-            &raw const (*((RefInt::operator_eq(
-                LvalueRef::bind(&raw const (*__lhs)),
-                LvalueRef::bind(__rhs),
-            ))
-            .as_ptr() as *mut RefBool)),
-        ))
-    },
-);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -460,13 +224,13 @@ unsafe fn main_0() -> i32 {
     );
     let mut xs: [X; 3] = [X { v: 3 }, X { v: 1 }, X { v: 2 }];
     {
-        temporary!(__tmp_2: *mut X = ZeroInitialization::zero_init());
-        temporary!(__tmp_3: *mut X = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: *mut X = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: *mut X = ZeroInitialization::zero_init());
         {
-            let __first = (temporary!(__tmp_2 = xs.as_mut_ptr()))
+            let __first = (temporary!(__tmp_0 = xs.as_mut_ptr()))
                 .bind_parameter_object()
                 .as_ptr();
-            let __last = (temporary!(__tmp_3 = xs.as_mut_ptr().offset((3) as isize)))
+            let __last = (temporary!(__tmp_1 = xs.as_mut_ptr().offset((3) as isize)))
                 .bind_parameter_object()
                 .as_ptr();
             let mut __n: isize = 0;
@@ -519,13 +283,13 @@ unsafe fn main_0() -> i32 {
     );
     let mut ms: [Mixed; 3] = [Mixed { v: 6 }, Mixed { v: 4 }, Mixed { v: 5 }];
     {
-        temporary!(__tmp_4: *mut Mixed = ZeroInitialization::zero_init());
-        temporary!(__tmp_5: *mut Mixed = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: *mut Mixed = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: *mut Mixed = ZeroInitialization::zero_init());
         {
-            let __first = (temporary!(__tmp_4 = ms.as_mut_ptr()))
+            let __first = (temporary!(__tmp_2 = ms.as_mut_ptr()))
                 .bind_parameter_object()
                 .as_ptr();
-            let __last = (temporary!(__tmp_5 = ms.as_mut_ptr().offset((3) as isize)))
+            let __last = (temporary!(__tmp_3 = ms.as_mut_ptr().offset((3) as isize)))
                 .bind_parameter_object()
                 .as_ptr();
             let mut __n: isize = 0;
@@ -578,11 +342,11 @@ unsafe fn main_0() -> i32 {
     let mut b1: Boolish = Boolish { v: 1 };
     let mut b2: Boolish = Boolish { v: 2 };
     {
-        temporary!(__tmp_6: MyBool = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: MyBool = ZeroInitialization::zero_init());
         assert!(
             (MyBool::to_bool(LvalueRef::bind(
                 &(*(temporary!(
-                    __tmp_6 = ({
+                    __tmp_4 = ({
                         let _a: Boolish = b1;
                         operator_eq_6(_a, Boolish { v: 1 })
                     })
@@ -591,11 +355,11 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_7: MyBool = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: MyBool = ZeroInitialization::zero_init());
         assert!(
             (!(MyBool::to_bool(LvalueRef::bind(
                 &(*(temporary!(
-                    __tmp_7 = ({
+                    __tmp_5 = ({
                         let _a: Boolish = b2;
                         operator_lt_7(_a, b1)
                     })
@@ -610,13 +374,13 @@ unsafe fn main_0() -> i32 {
     assert!((lt.value));
     let mut bs: [Boolish; 3] = [Boolish { v: 3 }, Boolish { v: 1 }, Boolish { v: 2 }];
     {
-        temporary!(__tmp_8: *mut Boolish = ZeroInitialization::zero_init());
-        temporary!(__tmp_9: *mut Boolish = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: *mut Boolish = ZeroInitialization::zero_init());
+        temporary!(__tmp_7: *mut Boolish = ZeroInitialization::zero_init());
         {
-            let __first = (temporary!(__tmp_8 = bs.as_mut_ptr()))
+            let __first = (temporary!(__tmp_6 = bs.as_mut_ptr()))
                 .bind_parameter_object()
                 .as_ptr();
-            let __last = (temporary!(__tmp_9 = bs.as_mut_ptr().offset((3) as isize)))
+            let __last = (temporary!(__tmp_7 = bs.as_mut_ptr().offset((3) as isize)))
                 .bind_parameter_object()
                 .as_ptr();
             let mut __n: isize = 0;
@@ -670,36 +434,98 @@ unsafe fn main_0() -> i32 {
     );
     let mut ris: [RefInt; 2] = [RefInt { v: 1 }, RefInt { v: 2 }];
     {
-        temporary!(__tmp_10: *mut RefInt = ZeroInitialization::zero_init());
-        temporary!(__tmp_11: *mut RefInt = ZeroInitialization::zero_init());
+        temporary!(__tmp_8: *mut RefInt = ZeroInitialization::zero_init());
+        temporary!(__tmp_9: *mut RefInt = ZeroInitialization::zero_init());
         assert!(
             (({
                 let mut __v: *mut RefInt = ZeroInitialization::zero_init();
                 {
-                    let __it = (temporary!(__tmp_10 = ris.as_mut_ptr()))
+                    let __it = (temporary!(__tmp_8 = ris.as_mut_ptr()))
                         .bind_parameter_object()
                         .as_ptr();
-                    let __last = (temporary!(__tmp_11 = ris.as_mut_ptr().offset((2) as isize)))
+                    let __last = (temporary!(__tmp_9 = ris.as_mut_ptr().offset((2) as isize)))
                         .bind_parameter_object()
                         .as_ptr();
                     while NotEqualComparable::is_not_equal(
                         __it.bind_lvalue_const(),
                         __last.bind_lvalue_const(),
                     ) && !Cpp17EqualityComparable::is_equal(
-                        Indirection::indirection(__it.bind_lvalue_const())
-                            .as_ptr()
-                            .bind_lvalue_const(),
+                        Indirection::indirection(__it.bind_lvalue_const()),
                         (&(ri2)).bind_lvalue_const(),
                     ) {
                         PrefixIncrement::prefix_increment(__it.bind_lvalue());
                     }
-                    MoveConstructible::move_constructor((&raw mut __v), __it.bind_rvalue());
+                    Constructor::construct((&raw mut __v), (__it.bind_rvalue(),));
                 };
                 __v
             }) == (ris.as_mut_ptr()))
         )
     };
     return 0;
+}
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for X {
+    type Result = i32;
+    unsafe fn less(__return: *mut i32, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(
+            ({
+                let _a: Self = (*a);
+                operator_lt_2(_a, (*b))
+            }),
+        );
+    }
+}
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Mixed {
+    type Result = i32;
+    unsafe fn less(__return: *mut i32, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(Self::operator_lt(
+            LvalueRef::bind(&raw const (*a)),
+            LvalueRef::bind(b),
+        ));
+    }
+}
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Boolish {
+    type Result = MyBool;
+    unsafe fn less(__return: *mut MyBool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(
+            ({
+                let _a: Self = (*a);
+                operator_lt_7(_a, (*b))
+            }),
+        );
+    }
+}
+impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for RefInt {
+    type EqualResult = LvalueRef<RefBool>;
+    unsafe fn equal(
+        __return: *mut LvalueRef<RefBool>,
+        a: LvalueRef<Self>,
+        b: LvalueRef<Const<Self>>,
+    ) {
+        let a = (a.as_ptr() as *mut Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(LvalueRef::bind(
+            &mut (*((Self::operator_eq(LvalueRef::bind(&raw const (*a)), LvalueRef::bind(b)))
+                .as_ptr() as *mut RefBool)),
+        ));
+    }
+}
+impl ConvertibleTo<bool> for MyBool {
+    unsafe fn convert(__return: *mut bool, from: RvalueRef<Self>) {
+        let from = (from.as_ptr() as *mut Self);
+        __return.write(Self::to_bool(LvalueRef::bind(&(*from))));
+    }
+}
+impl ConvertibleTo<bool> for RefBool {
+    unsafe fn convert(__return: *mut bool, from: RvalueRef<Self>) {
+        let from = (from.as_ptr() as *mut Self);
+        __return.write(Self::to_bool(LvalueRef::bind(&(*from))));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const ref_true_8);

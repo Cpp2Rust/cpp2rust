@@ -71,9 +71,10 @@ fn main_0() -> i32 {
             printf!(b"%c\n", (c as i32));
         }
     }
-    object!(v, (CxxVector<Ptr<i32>>), |v| {
-        DefaultConstructible::default_constructor((v.clone()))
-    });
+    object!(v, (CxxVector<Ptr<i32>>), |v| Constructor::construct(
+        (v.clone()),
+        ()
+    ));
     CxxVector::push_back_rvalue(
         (v.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(Ptr::alloc(2)))).as_pointer()).bind_rvalue(),

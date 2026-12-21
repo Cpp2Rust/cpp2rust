@@ -19,9 +19,8 @@ impl p1_template_constructor_from_own_type_Probe {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2_1, LvalueRef<p1_template_constructor_from_own_type_Probe >)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct p1_template_constructor_from_own_type_Probe {
     pub value: i32,
 }
@@ -44,8 +43,8 @@ pub unsafe fn test_0() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, i32)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct p1_implicit_conversion_by_constructor_Meters {
     pub value: i32,
 }
@@ -65,18 +64,14 @@ pub unsafe fn test_1() {
         copied,
         ((p1_implicit_conversion_by_constructor_Meters, i64)),
         |copied| {
-            {
-                let (__return, (__arg0,)) =
-                    (&raw mut (*(copied)).0, ((&(source).0).bind_lvalue_const(),));
-                let __arg0 = (__arg0.as_ptr() as *const i32);
-                p1_implicit_conversion_by_constructor_Meters::constructor_1(__return, (*__arg0));
-            };
-            {
-                let (__return, (__arg0,)) =
-                    (&raw mut (*(copied)).1, ((&(source).1).bind_lvalue_const(),));
-                let __arg0 = (__arg0.as_ptr() as *const i32);
-                __return.write(((*__arg0) as i64));
-            };
+            <p1_implicit_conversion_by_constructor_Meters as Constructor<_>>::construct(
+                &raw mut (*(copied)).0,
+                ((&raw const (source).0).bind_lvalue_const(),),
+            );
+            <i64 as Constructor<_>>::construct(
+                &raw mut (*(copied)).1,
+                ((&raw const (source).1).bind_lvalue_const(),),
+            );
         }
     );
     assert!(
@@ -101,21 +96,14 @@ pub unsafe fn test_1() {
             temporary!(__tmp_1: (i32, i32) = ZeroInitialization::zero_init());
             match ((temporary!(__tmp_1 = ((6), (7))) as *mut (i32, i32)),) {
                 (__tmp_0,) => {
-                    {
-                        let (__return, (__arg0,)) =
-                            (&raw mut (*(moved)).0, ((&mut (*__tmp_0).0).bind_rvalue(),));
-                        let __arg0 = (__arg0.as_ptr() as *mut i32);
-                        p1_implicit_conversion_by_constructor_Meters::constructor_1(
-                            __return,
-                            (*__arg0),
-                        );
-                    };
-                    {
-                        let (__return, (__arg0,)) =
-                            (&raw mut (*(moved)).1, ((&mut (*__tmp_0).1).bind_rvalue(),));
-                        let __arg0 = (__arg0.as_ptr() as *mut i32);
-                        __return.write(((*__arg0) as i64));
-                    };
+                    <p1_implicit_conversion_by_constructor_Meters as Constructor<_>>::construct(
+                        &raw mut (*(moved)).0,
+                        ((&raw mut (*__tmp_0).0).bind_rvalue(),),
+                    );
+                    <i64 as Constructor<_>>::construct(
+                        &raw mut (*(moved)).1,
+                        ((&raw mut (*__tmp_0).1).bind_rvalue(),),
+                    );
                 }
             }
         }
@@ -139,8 +127,8 @@ pub unsafe fn test_1() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, i32)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct p2_explicit_constructor_Celsius {
     pub degrees: i32,
 }
@@ -161,22 +149,14 @@ pub unsafe fn test_2() {
             temporary!(__tmp_3: (i32, i32) = ZeroInitialization::zero_init());
             match ((temporary!(__tmp_3 = ((5), (6))) as *mut (i32, i32)),) {
                 (__tmp_2,) => {
-                    {
-                        let (__return, (__arg0,)) = (
-                            &raw mut (*(converted)).0,
-                            ((&mut (*__tmp_2).0).bind_rvalue(),),
-                        );
-                        let __arg0 = (__arg0.as_ptr() as *mut i32);
-                        p2_explicit_constructor_Celsius::constructor_1(__return, (*__arg0));
-                    };
-                    {
-                        let (__return, (__arg0,)) = (
-                            &raw mut (*(converted)).1,
-                            ((&mut (*__tmp_2).1).bind_rvalue(),),
-                        );
-                        let __arg0 = (__arg0.as_ptr() as *mut i32);
-                        __return.write((*__arg0));
-                    };
+                    <p2_explicit_constructor_Celsius as Constructor<_>>::construct(
+                        &raw mut (*(converted)).0,
+                        ((&raw mut (*__tmp_2).0).bind_rvalue(),),
+                    );
+                    <i32 as Constructor<_>>::construct(
+                        &raw mut (*(converted)).1,
+                        ((&raw mut (*__tmp_2).1).bind_rvalue(),),
+                    );
                 }
             }
         }
@@ -197,6 +177,7 @@ pub unsafe fn test_2() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p2_explicit_constructor_and_conversion_function_Source {
     pub value: i32,
@@ -204,9 +185,8 @@ pub struct p2_explicit_constructor_and_conversion_function_Source {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, LvalueRef<Const<p2_explicit_constructor_and_conversion_function_Source >>)]
-#[constructor(constructor_2, i32)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct p2_explicit_constructor_and_conversion_function_Target {
     pub from: i32,
 }
@@ -260,5 +240,26 @@ unsafe fn main_0() -> i32 {
     test_2();
     test_3();
     return 0;
+}
+impl Constructor<(LvalueRef<Const<i32>>,)> for p1_implicit_conversion_by_constructor_Meters {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<i32>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const i32);
+        p1_implicit_conversion_by_constructor_Meters::constructor_1(__return, (*args));
+    }
+}
+impl Constructor<(RvalueRef<i32>,)> for p1_implicit_conversion_by_constructor_Meters {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<i32>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut i32);
+        p1_implicit_conversion_by_constructor_Meters::constructor_1(__return, (*args));
+    }
+}
+impl Constructor<(RvalueRef<i32>,)> for p2_explicit_constructor_Celsius {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<i32>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut i32);
+        p2_explicit_constructor_Celsius::constructor_1(__return, (*args));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

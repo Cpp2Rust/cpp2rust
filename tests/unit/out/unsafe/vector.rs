@@ -10,6 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct S {
     pub x: i32,
@@ -20,25 +21,29 @@ pub unsafe fn copy_0(copy_vector: ParameterObject<CxxVector<i32>>) {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct Foo {
     pub a: CxxVector<i32>,
     pub b: CxxVector<i32>,
 }
 impl Foo {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Foo>) {
+        let _a0 = (_a0.as_ptr() as *mut Foo);
+        Constructor::construct((&raw mut (*this).a), ((&mut (*_a0).a).bind_rvalue(),));
+        Constructor::construct((&raw mut (*this).b), ((&mut (*_a0).b).bind_rvalue(),));
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor((&raw mut (*this).a));
-        DefaultConstructible::default_constructor((&raw mut (*this).b));
+        Constructor::construct((&raw mut (*this).a), ());
+        Constructor::construct((&raw mut (*this).b), ());
     }
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, i32)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct Wrapped {
     pub v: i32,
 }
@@ -59,9 +64,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v1, (CxxVector<i32>), |v1| {
-        DefaultConstructible::default_constructor((v1))
-    });
+    object!(v1, (CxxVector<i32>), |v1| Constructor::construct((v1), ()));
     assert!(((CxxVector::size((&mut v1).bind_lvalue_const())) == (0_usize)));
     assert!((CxxVector::empty((&mut v1).bind_lvalue_const())));
     CxxVector::push_back_rvalue((&mut v1).bind_lvalue(), (&mut (1)).bind_rvalue());
@@ -76,9 +79,7 @@ unsafe fn main_0() -> i32 {
     (*((CxxVector::element((&mut v1).bind_lvalue(), (99_usize))).as_ptr() as *mut i32)) = 50;
     assert!(((CxxVector::element((&mut v1).bind_lvalue(), (0_usize)).read()) == (40)));
     assert!(((CxxVector::element((&mut v1).bind_lvalue(), (99_usize)).read()) == (50)));
-    object!(v2, (CxxVector<i32>), |v2| {
-        DefaultConstructible::default_constructor((v2))
-    });
+    object!(v2, (CxxVector<i32>), |v2| Constructor::construct((v2), ()));
     assert!(((CxxVector::size((&mut v2).bind_lvalue_const())) == (0_usize)));
     CxxVector::push_back_rvalue((&mut v2).bind_lvalue(), (&mut (1)).bind_rvalue());
     CxxVector::push_back_rvalue((&mut v2).bind_lvalue(), (&mut (2)).bind_rvalue());
@@ -93,7 +94,7 @@ unsafe fn main_0() -> i32 {
                 (&mut v2).bind_lvalue(),
                 (temporary!(
                     __tmp_0,
-                    Constructor::constructor(
+                    Constructor::construct(
                         (&raw mut __tmp_0),
                         ((temporary!(
                             __tmp_1,
@@ -118,7 +119,7 @@ unsafe fn main_0() -> i32 {
                 (&mut v2).bind_lvalue(),
                 (temporary!(
                     __tmp_2,
-                    Constructor::constructor(
+                    Constructor::construct(
                         (&raw mut __tmp_2),
                         ((temporary!(
                             __tmp_3,
@@ -137,10 +138,7 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_4,
-                CopyConstructible::copy_constructor(
-                    (&raw mut __tmp_4),
-                    (&mut v2).bind_lvalue_const()
-                )
+                Constructor::construct((&raw mut __tmp_4), ((&mut v2).bind_lvalue_const(),))
             );
             copy_0(ParameterObject::bind(&mut __tmp_4))
         })
@@ -160,7 +158,7 @@ unsafe fn main_0() -> i32 {
                 (&mut v2).bind_lvalue(),
                 (temporary!(
                     __tmp_5,
-                    Constructor::constructor(
+                    Constructor::construct(
                         (&raw mut __tmp_5),
                         ((temporary!(
                             __tmp_6,
@@ -196,7 +194,7 @@ unsafe fn main_0() -> i32 {
                 (&mut v2).bind_lvalue(),
                 (temporary!(
                     __tmp_8,
-                    Constructor::constructor(
+                    Constructor::construct(
                         (&raw mut __tmp_8),
                         ((temporary!(
                             __tmp_9,
@@ -224,7 +222,7 @@ unsafe fn main_0() -> i32 {
                 (&mut v2).bind_lvalue(),
                 (temporary!(
                     __tmp_10,
-                    Constructor::constructor(
+                    Constructor::construct(
                         (&raw mut __tmp_10),
                         ((temporary!(
                             __tmp_11,
@@ -255,7 +253,7 @@ unsafe fn main_0() -> i32 {
     assert!(((CxxVector::element((&mut v2).bind_lvalue(), (4_usize)).read()) == (13)));
     assert!(((CxxVector::element((&mut v2).bind_lvalue(), (5_usize)).read()) == (2)));
     assert!(((CxxVector::element((&mut v2).bind_lvalue(), (8_usize)).read()) == (9)));
-    object!(src, (CxxVector<i32>), |src| Constructor::constructor(
+    object!(src, (CxxVector<i32>), |src| Constructor::construct(
         (src),
         (
             (&mut (CxxInitializerList::new((&mut ([21, 22,]) as *const i32), 2)))
@@ -273,7 +271,7 @@ unsafe fn main_0() -> i32 {
                 (&mut v2).bind_lvalue(),
                 (temporary!(
                     __tmp_13,
-                    Constructor::constructor(
+                    Constructor::construct(
                         (&raw mut __tmp_13),
                         ((temporary!(
                             __tmp_14,
@@ -293,11 +291,6 @@ unsafe fn main_0() -> i32 {
                     (&raw mut __tmp_16).write(CxxVector::end((&mut src).bind_lvalue()))
                 ))
                 .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *mut i32);
-                    __return.write((*__arg0));
-                },
             ));
         }
     };
@@ -314,7 +307,7 @@ unsafe fn main_0() -> i32 {
                 (&mut v2).bind_lvalue(),
                 (temporary!(
                     __tmp_17,
-                    Constructor::constructor(
+                    Constructor::construct(
                         (&raw mut __tmp_17),
                         ((temporary!(
                             __tmp_18,
@@ -336,7 +329,7 @@ unsafe fn main_0() -> i32 {
                 (&mut v2).bind_lvalue(),
                 (temporary!(
                     __tmp_19,
-                    Constructor::constructor(
+                    Constructor::construct(
                         (&raw mut __tmp_19),
                         ((temporary!(
                             __tmp_20,
@@ -363,7 +356,7 @@ unsafe fn main_0() -> i32 {
                             (&mut v2).bind_lvalue(),
                             (temporary!(
                                 __tmp_21,
-                                Constructor::constructor(
+                                Constructor::construct(
                                     (&raw mut __tmp_21),
                                     ((temporary!(
                                         __tmp_22,
@@ -397,7 +390,7 @@ unsafe fn main_0() -> i32 {
     assert!(((CxxVector::element((&mut v2).bind_lvalue(), (1_usize)).read()) == (2)));
     assert!(((CxxVector::element((&mut v2).bind_lvalue(), (2_usize)).read()) == (3)));
     let mut s2: usize = CxxVector::size((&mut v2).bind_lvalue_const());
-    object!(v3, (CxxVector<i32>), |v3| Constructor::constructor(
+    object!(v3, (CxxVector<i32>), |v3| Constructor::construct(
         (v3),
         ((100_usize), (&mut (1)).bind_lvalue_const())
     ));
@@ -413,7 +406,7 @@ unsafe fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    object!(v4, (CxxVector<*mut i32>), |v4| Constructor::constructor(
+    object!(v4, (CxxVector<*mut i32>), |v4| Constructor::construct(
         (v4),
         ((100_usize),)
     ));
@@ -429,7 +422,7 @@ unsafe fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    object!(v5, (CxxVector<*const i32>), |v5| Constructor::constructor(
+    object!(v5, (CxxVector<*const i32>), |v5| Constructor::construct(
         (v5),
         ((100_usize),)
     ));
@@ -445,7 +438,7 @@ unsafe fn main_0() -> i32 {
             i.prefix_inc();
         }
     }
-    object!(v6, (CxxVector<f64>), |v6| Constructor::constructor(
+    object!(v6, (CxxVector<f64>), |v6| Constructor::construct(
         (v6),
         ((s2), (&mut (2_f64)).bind_lvalue_const())
     ));
@@ -462,7 +455,7 @@ unsafe fn main_0() -> i32 {
         }
     }
     object!(v7, (CxxVector<(*const i32, i32)>), |v7| {
-        Constructor::constructor((v7), ((200_usize),))
+        Constructor::construct((v7), ((200_usize),))
     });
     assert!(((CxxVector::size((&mut v7).bind_lvalue_const())) == (200_usize)));
     {
@@ -562,9 +555,10 @@ unsafe fn main_0() -> i32 {
     );
     let mut a: S = S { x: 1 };
     let mut pa: *mut S = (&mut a as *mut S);
-    object!(v8, (CxxVector<*const *mut S>), |v8| {
-        DefaultConstructible::default_constructor((v8))
-    });
+    object!(v8, (CxxVector<*const *mut S>), |v8| Constructor::construct(
+        (v8),
+        ()
+    ));
     CxxVector::push_back_rvalue(
         (&mut v8).bind_lvalue(),
         (&mut ((&mut pa as *mut *mut S).cast_const())).bind_rvalue(),
@@ -572,7 +566,7 @@ unsafe fn main_0() -> i32 {
     assert!((((*(*(CxxVector::element((&mut v8).bind_lvalue(), (0_usize)).read()))).x) == (1)));
     let mut ppa: *mut *mut S = (&mut pa as *mut *mut S);
     object!(v9, (CxxVector<*mut *mut *mut S>), |v9| {
-        DefaultConstructible::default_constructor((v9))
+        Constructor::construct((v9), ())
     });
     CxxVector::push_back_rvalue(
         (&mut v9).bind_lvalue(),
@@ -580,14 +574,14 @@ unsafe fn main_0() -> i32 {
     );
     (*(*(*(CxxVector::element((&mut v9).bind_lvalue(), (0_usize)).read())))).x = 2;
     assert!(((a.x) == (2)));
-    object!(v10, (CxxVector<i32>), |v10| Constructor::constructor(
+    object!(v10, (CxxVector<i32>), |v10| Constructor::construct(
         (v10),
         (
             (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
                 .bind_parameter_object(),
         )
     ));
-    object!(v11, (CxxVector<i32>), |v11| Constructor::constructor(
+    object!(v11, (CxxVector<i32>), |v11| Constructor::construct(
         (v11),
         (
             (&mut (CxxInitializerList::new((&mut ([4,]) as *const i32), 1)))
@@ -617,18 +611,20 @@ unsafe fn main_0() -> i32 {
             && ((CxxVector::element((&mut foo.a).bind_lvalue(), (0_usize)).read()) == (4)))
             && ((CxxVector::element((&mut v10).bind_lvalue(), (1_usize)).read()) == (7)))
     );
-    object!(v12, (CxxVector<i32>), |v12| {
-        DefaultConstructible::default_constructor((v12))
-    });
+    object!(v12, (CxxVector<i32>), |v12| Constructor::construct(
+        (v12),
+        ()
+    ));
     let mut moved: i32 = 5;
     CxxVector::push_back_rvalue((&mut v12).bind_lvalue(), (&mut moved).bind_rvalue());
     assert!(
         (((CxxVector::element((&mut v12).bind_lvalue(), (0_usize)).read()) == (5))
             && ((moved) == (5)))
     );
-    object!(v13, (CxxVector<*mut i32>), |v13| {
-        DefaultConstructible::default_constructor((v13))
-    });
+    object!(v13, (CxxVector<*mut i32>), |v13| Constructor::construct(
+        (v13),
+        ()
+    ));
     let mut moved_ptr: *mut i32 = (&mut moved as *mut i32);
     CxxVector::push_back_rvalue((&mut v13).bind_lvalue(), (&mut moved_ptr).bind_rvalue());
     assert!(
@@ -636,7 +632,7 @@ unsafe fn main_0() -> i32 {
             == (&mut moved as *mut i32))
             && ((moved_ptr) == (&mut moved as *mut i32)))
     );
-    object!(v14, (CxxVector<i32>), |v14| Constructor::constructor(
+    object!(v14, (CxxVector<i32>), |v14| Constructor::construct(
         (v14),
         (
             (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
@@ -651,7 +647,7 @@ unsafe fn main_0() -> i32 {
         (((CxxVector::element((&mut v14).bind_lvalue(), (0_usize)).read()) == (6))
             && ((CxxVector::at((&mut v14).bind_lvalue(), (2_usize)).read()) == (3)))
     );
-    object!(v15, (CxxVector<i32>), |v15| Constructor::constructor(
+    object!(v15, (CxxVector<i32>), |v15| Constructor::construct(
         (v15),
         (
             (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
@@ -669,7 +665,7 @@ unsafe fn main_0() -> i32 {
         (((CxxVector::element((&mut v15).bind_lvalue(), (0_usize)).read()) == (2))
             && ((CxxVector::element((&mut v15).bind_lvalue(), (2_usize)).read()) == (3)))
     );
-    object!(v16, (CxxVector<i32>), |v16| Constructor::constructor(
+    object!(v16, (CxxVector<i32>), |v16| Constructor::construct(
         (v16),
         (
             (&mut (CxxInitializerList::new((&mut ([1, 2, 3, 4, 5, 6, 7, 8,]) as *const i32), 8)))
@@ -677,7 +673,7 @@ unsafe fn main_0() -> i32 {
         )
     ));
     object!(after_v16, (CxxVector<i32>), |after_v16| {
-        Constructor::constructor(
+        Constructor::construct(
             (after_v16),
             (
                 (&mut (CxxInitializerList::new((&mut ([0]) as *const i32), 1)))
@@ -693,7 +689,7 @@ unsafe fn main_0() -> i32 {
             (&mut v16).bind_lvalue(),
             (temporary!(
                 __tmp_24,
-                Constructor::constructor(
+                Constructor::construct(
                     (&raw mut __tmp_24),
                     ((temporary!(
                         __tmp_25,
@@ -727,7 +723,7 @@ unsafe fn main_0() -> i32 {
                 (&mut v16).bind_lvalue(),
                 (temporary!(
                     __tmp_27,
-                    Constructor::constructor(
+                    Constructor::construct(
                         (&raw mut __tmp_27),
                         ((temporary!(
                             __tmp_28,
@@ -750,7 +746,7 @@ unsafe fn main_0() -> i32 {
     );
     {
         let mut ints: [i32; 3] = [1, 2, 3];
-        object!(longs, (CxxVector<i64>), |longs| Constructor::constructor(
+        object!(longs, (CxxVector<i64>), |longs| Constructor::construct(
             (longs),
             (
                 (&mut (CxxInitializerList::new((&mut ([10_i64, 20_i64,]) as *const i64), 2)))
@@ -765,7 +761,7 @@ unsafe fn main_0() -> i32 {
                 (&mut longs).bind_lvalue(),
                 (temporary!(
                     __tmp_29,
-                    Constructor::constructor(
+                    Constructor::construct(
                         (&raw mut __tmp_29),
                         ((temporary!(
                             __tmp_30,
@@ -786,11 +782,6 @@ unsafe fn main_0() -> i32 {
                 .bind_parameter_object(),
                 (&mut (ints.as_mut_ptr())).bind_parameter_object(),
                 (&mut (ints.as_mut_ptr().offset((3) as isize))).bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *mut i32);
-                    __return.write(((*__arg0) as i64));
-                },
             ))
         });
         assert!(
@@ -802,7 +793,7 @@ unsafe fn main_0() -> i32 {
                 && ((CxxVector::element((&mut longs).bind_lvalue(), (4_usize)).read())
                     == (20_i64)))
         );
-        object!(more, (CxxVector<i32>), |more| Constructor::constructor(
+        object!(more, (CxxVector<i32>), |more| Constructor::construct(
             (more),
             (
                 (&mut (CxxInitializerList::new((&mut ([4, 5,]) as *const i32), 2)))
@@ -820,7 +811,7 @@ unsafe fn main_0() -> i32 {
                     (&mut longs).bind_lvalue(),
                     (temporary!(
                         __tmp_32,
-                        Constructor::constructor(
+                        Constructor::construct(
                             (&raw mut __tmp_32),
                             ((temporary!(
                                 __tmp_33,
@@ -841,11 +832,6 @@ unsafe fn main_0() -> i32 {
                         (&raw mut __tmp_35).write(CxxVector::end((&mut more).bind_lvalue()))
                     ))
                     .bind_parameter_object(),
-                    |__dst, __src| {
-                        let (__return, (__arg0,)) = (__dst, (__src,));
-                        let __arg0 = (__arg0.as_ptr() as *mut i32);
-                        __return.write(((*__arg0) as i64));
-                    },
                 ));
             }
         };
@@ -853,9 +839,10 @@ unsafe fn main_0() -> i32 {
             (((CxxVector::size((&mut longs).bind_lvalue_const())) == (7_usize))
                 && ((CxxVector::element((&mut longs).bind_lvalue(), (6_usize)).read()) == (5_i64)))
         );
-        object!(doubles, (CxxVector<f64>), |doubles| {
-            DefaultConstructible::default_constructor((doubles))
-        });
+        object!(doubles, (CxxVector<f64>), |doubles| Constructor::construct(
+            (doubles),
+            ()
+        ));
         {
             temporary!(__tmp_37: RandomAccessIterator<f64> = ZeroInitialization::zero_init());
             temporary!(__tmp_36: RandomAccessIterator<f64> = ZeroInitialization::zero_init());
@@ -865,7 +852,7 @@ unsafe fn main_0() -> i32 {
                     (&mut doubles).bind_lvalue(),
                     (temporary!(
                         __tmp_36,
-                        Constructor::constructor(
+                        Constructor::construct(
                             (&raw mut __tmp_36),
                             ((temporary!(
                                 __tmp_37,
@@ -878,11 +865,6 @@ unsafe fn main_0() -> i32 {
                     .bind_parameter_object(),
                     (&mut (ints.as_mut_ptr())).bind_parameter_object(),
                     (&mut (ints.as_mut_ptr().offset((2) as isize))).bind_parameter_object(),
-                    |__dst, __src| {
-                        let (__return, (__arg0,)) = (__dst, (__src,));
-                        let __arg0 = (__arg0.as_ptr() as *mut i32);
-                        __return.write(((*__arg0) as f64));
-                    },
                 ));
             }
         };
@@ -892,7 +874,7 @@ unsafe fn main_0() -> i32 {
                     == (2_f64)))
         );
         object!(wrapped, (CxxVector<Wrapped>), |wrapped| {
-            DefaultConstructible::default_constructor((wrapped))
+            Constructor::construct((wrapped), ())
         });
         {
             temporary!(__tmp_39: RandomAccessIterator<Wrapped> = ZeroInitialization::zero_init());
@@ -903,7 +885,7 @@ unsafe fn main_0() -> i32 {
                     (&mut wrapped).bind_lvalue(),
                     (temporary!(
                         __tmp_38,
-                        Constructor::constructor(
+                        Constructor::construct(
                             (&raw mut __tmp_38),
                             ((temporary!(
                                 __tmp_39,
@@ -916,11 +898,6 @@ unsafe fn main_0() -> i32 {
                     .bind_parameter_object(),
                     (&mut (ints.as_mut_ptr())).bind_parameter_object(),
                     (&mut (ints.as_mut_ptr().offset((3) as isize))).bind_parameter_object(),
-                    |__dst, __src| {
-                        let (__return, (__arg0,)) = (__dst, (__src,));
-                        let __arg0 = (__arg0.as_ptr() as *mut i32);
-                        Wrapped::constructor_1(__return, (*__arg0));
-                    },
                 ));
             }
         };
@@ -931,7 +908,7 @@ unsafe fn main_0() -> i32 {
                     .v)
                     == (3)))
         );
-        object!(same, (CxxVector<i32>), |same| Constructor::constructor(
+        object!(same, (CxxVector<i32>), |same| Constructor::construct(
             (same),
             (
                 (&mut (CxxInitializerList::new((&mut ([7,]) as *const i32), 1)))
@@ -949,7 +926,7 @@ unsafe fn main_0() -> i32 {
                     (&mut same).bind_lvalue(),
                     (temporary!(
                         __tmp_40,
-                        Constructor::constructor(
+                        Constructor::construct(
                             (&raw mut __tmp_40),
                             ((temporary!(
                                 __tmp_41,
@@ -970,11 +947,6 @@ unsafe fn main_0() -> i32 {
                         (&raw mut __tmp_43).write(CxxVector::end((&mut more).bind_lvalue()))
                     ))
                     .bind_parameter_object(),
-                    |__dst, __src| {
-                        let (__return, (__arg0,)) = (__dst, (__src,));
-                        let __arg0 = (__arg0.as_ptr() as *mut i32);
-                        __return.write((*__arg0));
-                    },
                 ));
             }
         };
@@ -985,5 +957,19 @@ unsafe fn main_0() -> i32 {
         );
     }
     return 0;
+}
+impl Constructor<(LvalueRef<i32>,)> for Wrapped {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<i32>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut i32);
+        Wrapped::constructor_1(__return, (*args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Wrapped {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

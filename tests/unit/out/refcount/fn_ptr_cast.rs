@@ -26,6 +26,7 @@ pub fn test_double_cast_2() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Command {

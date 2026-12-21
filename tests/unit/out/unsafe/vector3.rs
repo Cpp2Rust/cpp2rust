@@ -14,9 +14,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, (CxxVector<CxxVector<i32>>), |v| {
-        DefaultConstructible::default_constructor((v))
-    });
+    object!(v, (CxxVector<CxxVector<i32>>), |v| Constructor::construct(
+        (v),
+        ()
+    ));
     CxxVector::resize((&mut v).bind_lvalue(), (2_usize));
     CxxVector::resize(
         ((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr() as *mut CxxVector<i32>)
@@ -124,14 +125,14 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            object!(v2, (CxxVector<i32>), |v2| {
-                CopyConstructible::copy_constructor(
-                    (v2),
+            object!(v2, (CxxVector<i32>), |v2| Constructor::construct(
+                (v2),
+                (
                     ((Indirection::indirection((&mut __begin1).bind_lvalue_const())).as_ptr()
                         as *mut CxxVector<i32>)
                         .bind_lvalue_const(),
                 )
-            });
+            ));
             {
                 object!(__begin2, (RandomAccessIterator<i32>), |__begin2| (__begin2)
                     .write(CxxVector::begin((&mut v2).bind_lvalue())));

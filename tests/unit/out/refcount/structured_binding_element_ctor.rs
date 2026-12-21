@@ -12,10 +12,9 @@ thread_local!(
 thread_local!(
     pub static moves_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<Elem >>)]
-#[constructor(constructor_3, RvalueRef<Elem >)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct Elem {
     #[offset(0)]
@@ -37,8 +36,9 @@ impl Elem {
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise)]
-#[memberwise(copy_constructor, move_constructor)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(8)]
 pub struct Two {
     #[offset(0)]
@@ -48,7 +48,18 @@ pub struct Two {
     #[byte_size(4)]
     pub b: Elem,
 }
-impl Two {}
+impl Two {
+    pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<Two>>) {
+        let _a0 = _a0.as_pointer();
+        Elem::constructor_2(field_ptr!(this, a), LvalueRef::bind(field_ptr!(_a0, a)));
+        Elem::constructor_2(field_ptr!(this, b), LvalueRef::bind(field_ptr!(_a0, b)));
+    }
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Two>) {
+        let _a0 = _a0.as_pointer();
+        Elem::constructor_3(field_ptr!(this, a), RvalueRef::bind(field_ptr!(_a0, a)));
+        Elem::constructor_3(field_ptr!(this, b), RvalueRef::bind(field_ptr!(_a0, b)));
+    }
+}
 pub fn make_two_2(__return: Ptr<Two>) {
     {
         Elem::constructor_1(field_ptr!(__return.clone(), a), 1);
@@ -67,12 +78,10 @@ fn main_0() -> i32 {
     });
     let mut base_copies: i32 = copies_0.with(|rc| *rc.borrow());
     let mut base_moves: i32 = moves_1.with(|rc| *rc.borrow());
-    object!(__decomp_3, (Two), |__decomp_3| {
-        <Two as CopyConstructible>::copy_constructor(
-            __decomp_3.clone(),
-            LvalueRef::bind(t.as_pointer()),
-        )
-    });
+    object!(
+        __decomp_3,
+        Two::constructor_2(LvalueRef::bind(t.as_pointer()))
+    );
     assert!((copies_0.with(|rc| *rc.borrow()) == (base_copies + 2)));
     assert!((moves_1.with(|rc| *rc.borrow()) == base_moves));
     assert!(({ (*__decomp_3.borrow()).a.v } == 101));
@@ -82,12 +91,10 @@ fn main_0() -> i32 {
     assert!(({ (*__decomp_4.upgrade().deref()).a.v } == 1));
     field!(field!(__decomp_4, a), v).write(50);
     assert!(({ (*t.borrow()).a.v } == 50));
-    object!(__decomp_5, (Two), |__decomp_5| {
-        <Two as MoveConstructible>::move_constructor(
-            __decomp_5.clone(),
-            RvalueRef::bind(t.as_pointer()),
-        )
-    });
+    object!(
+        __decomp_5,
+        Two::constructor_3(RvalueRef::bind(t.as_pointer()))
+    );
     assert!((moves_1.with(|rc| *rc.borrow()) == (base_moves + 2)));
     assert!(({ (*__decomp_5.borrow()).a.v } == 1050));
     assert!(({ (*__decomp_5.borrow()).b.v } == 1002));
@@ -134,13 +141,13 @@ fn main_0() -> i32 {
     }));
     before_copies = copies_0.with(|rc| *rc.borrow());
     object!(__decomp_7, ((Value<Elem>, Value<Elem>)), |__decomp_7| {
-        CopyConstructible::copy_constructor(
+        Constructor::construct(
             (__decomp_7.clone()).with(|__p| __p.0.as_pointer()),
-            (*p.borrow()).0.as_pointer().bind_lvalue_const(),
+            ((*p.borrow()).0.as_pointer().bind_lvalue_const(),),
         );
-        CopyConstructible::copy_constructor(
+        Constructor::construct(
             (__decomp_7.clone()).with(|__p| __p.1.as_pointer()),
-            (*p.borrow()).1.as_pointer().bind_lvalue_const(),
+            ((*p.borrow()).1.as_pointer().bind_lvalue_const(),),
         );
     });
     let x: Ptr<Elem> = ({
@@ -173,6 +180,20 @@ fn main_0() -> i32 {
                 + 100))
     );
     return 0;
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for Elem {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Elem::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Elem {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Elem::constructor_3(__return.clone(), RvalueRef::bind((args).clone()));
+    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = copies_0.with(|_| ());

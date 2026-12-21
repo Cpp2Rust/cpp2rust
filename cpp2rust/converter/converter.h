@@ -89,6 +89,11 @@ public:
 
   void SetSema(clang::Sema &sema) { sema_ = &sema; }
 
+  void SetRequirements(
+      const std::vector<const clang::FunctionDecl *> &requirements) {
+    requirements_ = &requirements;
+  }
+
   auto &GetSema() {
     assert(sema_ && "sema_ should already be set");
     return *sema_;
@@ -111,8 +116,6 @@ public:
   std::string GetCvObjectAsString(clang::QualType object);
 
   std::string GetParameterObjectType(clang::QualType type);
-
-  void EmitConstructorAttrs(const clang::CXXRecordDecl *decl);
 
   std::string GetConstructorArgType(const clang::ParmVarDecl *param);
 
@@ -416,6 +419,28 @@ public:
                      clang::Expr *expr, llvm::ArrayRef<clang::Expr *> args,
                      TempMaterializationCtx *ctx);
 
+  std::string
+  GetRequirementTrait(const TranslationRule::GenericCallFragment &call,
+                      const clang::Expr *expr);
+
+  void EmitRequirementImpls();
+
+  std::string GetRequirementArgAsString(clang::QualType type);
+
+  virtual std::string GetStoragePointerAsString(std::string object);
+
+  std::vector<std::string>
+  GetRequirementTraitArgs(const clang::FunctionDecl *method);
+
+  std::string GetRequirementTraitPath(const clang::FunctionDecl *method,
+                                      std::vector<std::string> args);
+
+  std::string GetRequirementImplHeader(const clang::FunctionDecl *method);
+
+  void EmitRequirementAliases(const clang::FunctionDecl *method);
+
+  void EmitRequirementMethod(const clang::FunctionDecl *method);
+
   virtual const RecordTraitSpelling &
   GetRecordTraitSpelling(const RecordTrait &trait) const;
 
@@ -506,31 +531,6 @@ public:
   };
 
   CallInfo CollectCallInfo(clang::CallExpr *expr);
-
-  void EmitOperatorTraits(const clang::CXXRecordDecl *decl);
-
-  void EmitOperators(std::span<const OperatorTrait *const> traits,
-                     const Operators &operators);
-
-  void EmitDeclaredOperators(const Operators &operators);
-
-  void EmitOperatorsHead(const Operators &operators);
-
-  std::string GetOperandAsString(const clang::VarDecl *operand, bool typed,
-                                 bool parameter_object);
-
-  const clang::VarDecl *
-  GetOperatorParameterObject(const clang::Expr *arg) const;
-
-  std::unordered_set<const clang::VarDecl *> operator_parameter_objects_;
-
-  void EmitComparison(const DeclaredOperator &op, bool typed);
-
-  void EmitOperator(const DeclaredOperator &op, bool typed);
-
-  std::string GetOperatorResultAsString(clang::QualType type);
-
-  void EmitOperatorBody(llvm::function_ref<void()> body);
 
   void ConvertParamTy(clang::QualType param_type, clang::Expr *expr);
 
@@ -771,6 +771,10 @@ public:
 
   virtual bool VisitCXXNewExpr(clang::CXXNewExpr *expr);
 
+  bool ConvertNewInStorage(clang::CXXNewExpr *expr);
+
+  virtual std::string CreateNewStorage(clang::CXXNewExpr *expr);
+
   virtual bool VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr);
 
   virtual bool VisitCXXConstructExpr(clang::CXXConstructExpr *expr);
@@ -941,6 +945,8 @@ protected:
 
   virtual std::string GetRecordName(const clang::NamedDecl *decl) const;
 
+  std::string GetRecordSpelling(const clang::NamedDecl *decl) const;
+
   virtual std::vector<const char *>
   GetStructAttributes(const clang::RecordDecl *decl);
 
@@ -1023,9 +1029,6 @@ protected:
   std::string GetCopyOrMoveSourceType(const RecordTrait &trait,
                                       std::string_view self = "Self") const;
 
-  void AddDefaultConstructibleTrait(const clang::CXXRecordDecl *decl,
-                                    clang::CXXConstructorDecl *ctor);
-
   virtual void EmitByteSizeAttr(const clang::RecordDecl *decl);
 
   virtual void
@@ -1083,6 +1086,8 @@ protected:
 
   // A copy of the object that ptr points to, by its copy constructor.
   virtual std::string ConvertCopyThroughPointer(const std::string &ptr);
+
+  virtual std::string ConvertCloneThroughPointer(const std::string &ptr);
 
   // The place of `arg`, which is borrowed mutably by a rule.
   virtual std::string ConvertBorrowMut(clang::Expr *arg);
@@ -1520,6 +1525,7 @@ private:
   std::string getIntegerLiteral(clang::IntegerLiteral *expr, bool incl_type,
                                 const clang::QualType *type = nullptr);
   const char *keyword_unsafe_;
+  const std::vector<const clang::FunctionDecl *> *requirements_ = nullptr;
   const char *keyword_mut_;
   std::vector<ExprKind> curr_expr_kind_;
   static std::unordered_map<std::string, std::string> inner_structs_;

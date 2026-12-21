@@ -20,20 +20,10 @@ pub unsafe fn pick_3(mut i: i32) -> LvalueRef<i32> {
     );
 }
 #[repr(C)]
-#[derive(
-    TypeTraits,
-    CppRecord,
-    DefaultInitializable,
-    TriviallyDestructible,
-    Memberwise,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<Bag >>)]
 pub struct Bag {
     pub n: i32,
 }
@@ -47,15 +37,6 @@ impl Bag {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)).prefix_inc();
     }
 }
-operators!(
-    Bag,
-    is_less = |__lhs, __rhs| {
-        ({
-            let _a: *const Bag = __lhs;
-            operator_lt_4(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
-        })
-    },
-);
 pub unsafe fn operator_lt_4(a: LvalueRef<Const<Bag>>, b: LvalueRef<Const<Bag>>) -> bool {
     let a = (a.as_ptr() as *const Bag);
     let b = (b.as_ptr() as *const Bag);
@@ -148,7 +129,7 @@ unsafe fn main_0() -> i32 {
             let __last = (temporary!(__tmp_3 = values.as_mut_ptr().offset((4) as isize)))
                 .bind_parameter_object()
                 .as_ptr();
-            CopyConstructible::copy_constructor((max), __it.bind_lvalue_const());
+            Constructor::construct((max), (__it.bind_lvalue_const(),));
             if NotEqualComparable::is_not_equal(
                 __it.bind_lvalue_const(),
                 __last.bind_lvalue_const(),
@@ -159,12 +140,8 @@ unsafe fn main_0() -> i32 {
                     __last.bind_lvalue_const(),
                 ) {
                     if LessThanComparable::is_less(
-                        Indirection::indirection((max).bind_lvalue_const())
-                            .as_ptr()
-                            .bind_lvalue_const(),
-                        Indirection::indirection(__it.bind_lvalue_const())
-                            .as_ptr()
-                            .bind_lvalue_const(),
+                        Indirection::indirection((max).bind_lvalue_const()),
+                        Indirection::indirection(__it.bind_lvalue_const()),
                     ) {
                         CopyAssignable::copy_assign((max).bind_lvalue(), __it.bind_lvalue_const());
                     }
@@ -292,6 +269,19 @@ unsafe fn main_0() -> i32 {
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_0)) == (3)))
     );
     return 0;
+}
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Bag {
+    type Result = bool;
+    unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(
+            ({
+                let _a: *const Self = a;
+                operator_lt_4(LvalueRef::bind(_a), LvalueRef::bind(b))
+            }),
+        );
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const calls_0);

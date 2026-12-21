@@ -8,10 +8,9 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 #[byte_size(24)]
 pub struct Inner {
     #[offset(0)]
@@ -19,16 +18,22 @@ pub struct Inner {
     pub values: CxxVector<i32>,
 }
 impl Inner {
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Inner>) {
+        let _a0 = _a0.as_pointer();
+        Constructor::construct(
+            (field_ptr!(this, values)),
+            ((field_ptr!(_a0, values)).bind_rvalue(),),
+        );
+    }
     pub fn constructor_1(this: Ptr<Self>) {
-        DefaultConstructible::default_constructor((field_ptr!(this, values)));
+        Constructor::construct((field_ptr!(this, values)), ());
     }
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 #[byte_size(56)]
 pub struct Outer {
     #[offset(0)]
@@ -43,8 +48,22 @@ pub struct Outer {
     pub name: Box<[i8]>,
 }
 impl Outer {
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Outer>) {
+        let _a0 = _a0.as_pointer();
+        Constructor::construct(
+            (field_ptr!(this, values)),
+            ((field_ptr!(_a0, values)).bind_rvalue(),),
+        );
+        Inner::constructor_3(
+            field_ptr!(this, inner),
+            RvalueRef::bind(field_ptr!(_a0, inner)),
+        );
+        field!(this, name).write(Box::<[_]>::from(std::array::from_fn::<_, 8, _>(
+            |__i: usize| (*_a0.upgrade().deref()).name[(__i) as usize],
+        )));
+    }
     pub fn constructor_1(this: Ptr<Self>) {
-        DefaultConstructible::default_constructor((field_ptr!(this, values)));
+        Constructor::construct((field_ptr!(this, values)), ());
         Inner::constructor_1(field_ptr!(this, inner));
         field!(this, name).write((0..8).map(|_| 0_i8).collect::<Box<[i8]>>());
     }
@@ -55,7 +74,7 @@ pub fn make_0(__return: Ptr<Outer>, calls: LvalueRef<i32>) {
         __v.prefix_inc();
     });
     {
-        Constructor::constructor(
+        Constructor::construct(
             (field_ptr!(__return.clone(), values)),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])))).decay()),
@@ -65,7 +84,7 @@ pub fn make_0(__return: Ptr<Outer>, calls: LvalueRef<i32>) {
             .bind_parameter_object(),),
         );
         {
-            Constructor::constructor(
+            Constructor::construct(
                 (field_ptr!(field_ptr!(__return.clone(), inner), values)),
                 (((Rc::new(RefCell::new(CxxInitializerList::new(
                     ((Rc::new(RefCell::new(Box::<[_]>::from([4, 5, 6])))).decay()),
@@ -164,7 +183,7 @@ fn main_0() -> i32 {
         ({
             sum_1(LvalueRef::bind(
                 (match temporary!(__tmp_9, {
-                    Constructor::constructor(
+                    Constructor::construct(
                         (field_ptr!(__tmp_9.as_pointer(), values)),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
                             ((Rc::new(RefCell::new(Box::<[_]>::from([7])))).decay()),
@@ -174,7 +193,7 @@ fn main_0() -> i32 {
                         .bind_parameter_object(),),
                     );
                     {
-                        Constructor::constructor(
+                        Constructor::construct(
                             (field_ptr!(field_ptr!(__tmp_9.as_pointer(), inner), values)),
                             (((Rc::new(RefCell::new(CxxInitializerList::new(
                                 ((Rc::new(RefCell::new(Box::<[_]>::from([8, 9])))).decay()),

@@ -18,6 +18,7 @@ pub fn test_0() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p10_null_converts_to_null_HasTwoInts {
@@ -28,6 +29,7 @@ pub struct p10_null_converts_to_null_HasTwoInts {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct p10_null_converts_to_null_HasChar {
@@ -41,6 +43,7 @@ pub fn test_1() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p10_2_data_member_round_trip_HasTwoInts {
@@ -51,6 +54,7 @@ pub struct p10_2_data_member_round_trip_HasTwoInts {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct p10_2_data_member_round_trip_HasChar {

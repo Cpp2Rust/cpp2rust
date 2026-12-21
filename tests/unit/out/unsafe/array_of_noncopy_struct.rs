@@ -10,17 +10,21 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct NonCopy {
     pub data: CxxVector<i32>,
     pub tag: i32,
 }
 impl NonCopy {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<NonCopy>) {
+        let _a0 = (_a0.as_ptr() as *mut NonCopy);
+        Constructor::construct((&raw mut (*this).data), ((&mut (*_a0).data).bind_rvalue(),));
+        (&raw mut (*this).tag).write((*_a0).tag);
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor((&raw mut (*this).data));
+        Constructor::construct((&raw mut (*this).data), ());
         (&raw mut (*this).tag).write(0);
     }
 }

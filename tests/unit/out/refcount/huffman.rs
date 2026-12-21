@@ -8,6 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(24)]
 pub struct MinHeapNode {
@@ -53,10 +54,8 @@ pub fn Swap_0(a: LvalueRef<MinHeapNode>, b: LvalueRef<MinHeapNode>) {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
-#[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[memberwise(move_assign)]
 #[byte_size(32)]
 pub struct MinHeap {
     #[offset(0)]
@@ -264,6 +263,19 @@ impl MinHeap {
                 i.prefix_dec();
             }
         }
+    }
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<MinHeap>) {
+        let _a0 = _a0.as_pointer();
+        field!(this, size).write({ (*_a0.upgrade().deref()).size });
+        field!(this, capacity).write({ (*_a0.upgrade().deref()).capacity });
+        field!(this, arr).write(
+            field!(_a0, arr)
+                .with_mut(|__v: &mut Option<Value<Box<[Ptr<MinHeapNode>]>>>| __v.take()),
+        );
+        field!(this, next).write({ (*_a0.upgrade().deref()).next });
+        field!(this, alloc).write(
+            field!(_a0, alloc).with_mut(|__v: &mut Option<Value<Box<[MinHeapNode]>>>| __v.take()),
+        );
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, size).write(0_i32);
@@ -589,5 +601,11 @@ fn main_0() -> i32 {
             && ((({ (*out.borrow()).decay().offset((5_usize)).bind_lvalue() }).read()) == 111))
     );
     return 0;
+}
+impl Constructor<()> for MinHeapNode {
+    fn construct(__return: Ptr<Self>, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
 }
 pub fn __cpp2rust_init_globals() {}

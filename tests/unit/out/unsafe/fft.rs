@@ -10,6 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Complex {
     pub re: f64,
@@ -413,5 +414,11 @@ unsafe fn main_0() -> i32 {
     assert!(((narrowed_ll) == (8)));
     assert!(((magnitude_4()) == (9_i64)));
     return 0;
+}
+impl Constructor<()> for Complex {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

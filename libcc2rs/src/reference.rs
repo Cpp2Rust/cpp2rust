@@ -100,7 +100,7 @@ macro_rules! reference {
         where
             T::Object: ByteRepr,
         {
-            fn constructor(this: Ptr<Self>, (src,): (RvalueRef<Self>,)) {
+            fn construct(this: Ptr<Self>, (src,): (RvalueRef<Self>,)) {
                 this.write(src.as_pointer().with(Self::clone));
             }
         }
@@ -109,7 +109,7 @@ macro_rules! reference {
         where
             T::Object: ByteRepr,
         {
-            fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<Self>>,)) {
+            fn construct(this: Ptr<Self>, (src,): (LvalueRef<Const<Self>>,)) {
                 this.write(src.as_pointer().with(Self::clone));
             }
         }
@@ -377,14 +377,14 @@ macro_rules! reference_unsafe {
         }
 
         impl<T> ConstructorUnsafe<(RvalueRefUnsafe<Self>,)> for $name<T> {
-            unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<Self>,)) {
+            unsafe fn construct(this: *mut Self, (src,): (RvalueRefUnsafe<Self>,)) {
                 let src = src.as_ptr();
                 unsafe { std::ptr::write(this, *src) }
             }
         }
 
         impl<T> ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for $name<T> {
-            unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<Self>>,)) {
+            unsafe fn construct(this: *mut Self, (src,): (LvalueRefUnsafe<Const<Self>>,)) {
                 let src = src.as_const_ptr();
                 unsafe { std::ptr::write(this, *src) }
             }

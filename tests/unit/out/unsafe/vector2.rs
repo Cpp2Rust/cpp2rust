@@ -12,9 +12,7 @@ pub unsafe fn fn_0(v: LvalueRef<CxxVector<i32>>, v3: ParameterObject<CxxVector<i
     let v = (v.as_ptr() as *mut CxxVector<i32>);
     CxxVector::push_back_rvalue((v).bind_lvalue(), (&mut (20)).bind_rvalue());
     let mut x: i32 = 0_i32;
-    object!(v2, (CxxVector<i32>), |v2| {
-        DefaultConstructible::default_constructor((v2))
-    });
+    object!(v2, (CxxVector<i32>), |v2| Constructor::construct((v2), ()));
     let mut v4: *mut CxxVector<i32> = (v3);
     CxxVector::push_back_rvalue((&mut v2).bind_lvalue(), (&mut (0)).bind_rvalue());
     CxxVector::push_back_rvalue((&mut v2).bind_lvalue(), (&mut (1)).bind_rvalue());
@@ -44,12 +42,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, (CxxVector<i32>), |v| {
-        DefaultConstructible::default_constructor((v))
-    });
-    object!(v2, (CxxVector<i32>), |v2| {
-        DefaultConstructible::default_constructor((v2))
-    });
+    object!(v, (CxxVector<i32>), |v| Constructor::construct((v), ()));
+    object!(v2, (CxxVector<i32>), |v2| Constructor::construct((v2), ()));
     CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (4)).bind_rvalue());
     CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (5)).bind_rvalue());
     CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (6)).bind_rvalue());
@@ -60,10 +54,7 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_0,
-                CopyConstructible::copy_constructor(
-                    (&raw mut __tmp_0),
-                    (&mut v2).bind_lvalue_const()
-                )
+                Constructor::construct((&raw mut __tmp_0), ((&mut v2).bind_lvalue_const(),))
             );
             fn_0(LvalueRef::bind(&mut v), ParameterObject::bind(&mut __tmp_0))
         })

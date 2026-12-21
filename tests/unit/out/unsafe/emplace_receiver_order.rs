@@ -33,11 +33,11 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 object!(rows, (CxxVector<CxxVector<i32>>), |rows| {
                     temporary!(__tmp_0: [ CxxVector<i32> ; 1] = ZeroInitialization::zero_init());
-                    Constructor::constructor(
+                    Constructor::construct(
                         (rows),
                         ((&mut (CxxInitializerList::new(
                             (temporary!(__tmp_0, {
-                                Constructor::constructor(
+                                Constructor::construct(
                                     (&raw mut (*&raw mut __tmp_0)[0]),
                                     ((&mut (CxxInitializerList::new(
                                         (&mut ([1, 2, 3]) as *const i32),
@@ -65,7 +65,7 @@ unsafe fn main_0() -> i32 {
                             let mut __init: CxxVector<i32> = {
                                 let mut __v: CxxVector<i32> = ZeroInitialization::zero_init();
                                 {
-                                    Constructor::constructor((&raw mut __v), ());
+                                    Constructor::construct((&raw mut __v), ());
                                     let mut __pos = CxxVector::<i32, CxxAllocator<i32>>::end(
                                         (&raw mut __v).bind_lvalue(),
                                     );
@@ -97,11 +97,6 @@ unsafe fn main_0() -> i32 {
                                             .offset((3) as isize)
                                         ))
                                         .bind_parameter_object(),
-                                        |__dst, __src| {
-                                            let (__return, (__arg0,)) = (__dst, (__src,));
-                                            let __arg0 = (__arg0.as_ptr() as *mut i32);
-                                            __return.write((*__arg0));
-                                        },
                                     );
                                 };
                                 __v
@@ -127,7 +122,7 @@ unsafe fn main_0() -> i32 {
                             let mut __init: CxxVector<i32> = {
                                 let mut __v: CxxVector<i32> = ZeroInitialization::zero_init();
                                 {
-                                    Constructor::constructor((&raw mut __v), ());
+                                    Constructor::construct((&raw mut __v), ());
                                     let mut __pos = CxxVector::<i32, CxxAllocator<i32>>::end(
                                         (&raw mut __v).bind_lvalue(),
                                     );
@@ -159,11 +154,6 @@ unsafe fn main_0() -> i32 {
                                             .offset((3) as isize)
                                         ))
                                         .bind_parameter_object(),
-                                        |__dst, __src| {
-                                            let (__return, (__arg0,)) = (__dst, (__src,));
-                                            let __arg0 = (__arg0.as_ptr() as *mut i32);
-                                            __return.write((*__arg0));
-                                        },
                                     );
                                 };
                                 __v

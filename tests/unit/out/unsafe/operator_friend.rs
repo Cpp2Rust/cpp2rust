@@ -18,26 +18,12 @@ pub unsafe fn operator_eq_0(
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Defaulted {
     pub a: i32,
     pub b: i32,
 }
-operators!(
-    Defaulted,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _arg0: *const Defaulted = __lhs;
-            operator_eq_0(LvalueRef::bind(_arg0), LvalueRef::bind(__rhs))
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            let _arg0: *const Defaulted = __lhs;
-            operator_eq_0(LvalueRef::bind(_arg0), LvalueRef::bind(__rhs))
-        })
-    },
-);
 pub unsafe fn operator_cmp_1(
     _a0: LvalueRef<Const<DefaultedOrd>>,
     _a1: LvalueRef<Const<DefaultedOrd>>,
@@ -65,64 +51,12 @@ pub unsafe fn operator_eq_2(
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct DefaultedOrd {
     pub a: i32,
 }
-operators!(
-    DefaultedOrd,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _arg0: *const DefaultedOrd = __lhs;
-            operator_eq_2(LvalueRef::bind(_arg0), LvalueRef::bind(__rhs))
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            let _arg0: *const DefaultedOrd = __lhs;
-            operator_eq_2(LvalueRef::bind(_arg0), LvalueRef::bind(__rhs))
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        libcc2rs::is_lt(
-            ({
-                let _arg0: *const DefaultedOrd = __lhs;
-                operator_cmp_1(LvalueRef::bind(_arg0), LvalueRef::bind(__rhs))
-            }),
-        )
-    },
-    is_greater = |__lhs, __rhs| {
-        libcc2rs::is_gt(
-            ({
-                let _arg0: *const DefaultedOrd = __lhs;
-                operator_cmp_1(LvalueRef::bind(_arg0), LvalueRef::bind(__rhs))
-            }),
-        )
-    },
-    is_less_equal = |__lhs, __rhs| {
-        libcc2rs::is_lteq(
-            ({
-                let _arg0: *const DefaultedOrd = __lhs;
-                operator_cmp_1(LvalueRef::bind(_arg0), LvalueRef::bind(__rhs))
-            }),
-        )
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        libcc2rs::is_gteq(
-            ({
-                let _arg0: *const DefaultedOrd = __lhs;
-                operator_cmp_1(LvalueRef::bind(_arg0), LvalueRef::bind(__rhs))
-            }),
-        )
-    },
-    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        ({
-            let _arg0: *const DefaultedOrd = __lhs;
-            operator_cmp_1(LvalueRef::bind(_arg0), LvalueRef::bind(__rhs))
-        })
-    },
-);
 pub unsafe fn operator_eq_3(x: LvalueRef<Const<Inline>>, y: LvalueRef<Const<Inline>>) -> bool {
     let x = (x.as_ptr() as *const Inline);
     let y = (y.as_ptr() as *const Inline);
@@ -143,61 +77,19 @@ pub unsafe fn operator_add_5(x: LvalueRef<Const<Inline>>, y: LvalueRef<Const<Inl
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Inline {
     pub a: i32,
 }
-operators!(
-    Inline,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _x: *const Inline = __lhs;
-            operator_eq_3(LvalueRef::bind(_x), LvalueRef::bind(__rhs))
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            let _x: *const Inline = __lhs;
-            operator_eq_3(LvalueRef::bind(_x), LvalueRef::bind(__rhs))
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({
-            let _x: *const Inline = __lhs;
-            operator_lt_4(LvalueRef::bind(_x), LvalueRef::bind(__rhs))
-        })
-    },
-    addition = |__return, __lhs, __rhs| -> Inline {
-        __return.write(
-            ({
-                let _x: *const Inline = __lhs;
-                operator_add_5(LvalueRef::bind(_x), LvalueRef::bind(__rhs))
-            }),
-        );
-    },
-);
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct OutOfLine {
     pub a: i32,
 }
-operators!(
-    OutOfLine,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _x: *const OutOfLine = __lhs;
-            operator_eq_6(LvalueRef::bind(_x), LvalueRef::bind(__rhs))
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ({
-            let _x: *const OutOfLine = __lhs;
-            operator_ne_7(LvalueRef::bind(_x), LvalueRef::bind(__rhs))
-        })
-    },
-);
 pub unsafe fn operator_eq_6(
     x: LvalueRef<Const<OutOfLine>>,
     y: LvalueRef<Const<OutOfLine>>,
@@ -244,76 +136,20 @@ pub unsafe fn operator_eq_10(
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Tmpl_int_ {
     pub v: i32,
 }
-operators!(
-    Tmpl_int_,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _x: *const Tmpl_int_ = __lhs;
-            operator_eq_8(LvalueRef::bind(_x), LvalueRef::bind(__rhs))
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            let _x: *const Tmpl_int_ = __lhs;
-            operator_eq_8(LvalueRef::bind(_x), LvalueRef::bind(__rhs))
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({
-            let _x: *const Tmpl_int_ = __lhs;
-            operator_lt_9(LvalueRef::bind(_x), LvalueRef::bind(__rhs))
-        })
-    },
-);
-pub unsafe fn operator_eq_11(
-    x: LvalueRef<Const<Tmpl_long_>>,
-    y: LvalueRef<Const<Tmpl_long_>>,
-) -> bool {
-    let x = (x.as_ptr() as *const Tmpl_long_);
-    let y = (y.as_ptr() as *const Tmpl_long_);
-    return (((*x).v) == ((*y).v));
-}
-pub unsafe fn operator_lt_12(
-    x: LvalueRef<Const<Tmpl_long_>>,
-    y: LvalueRef<Const<Tmpl_long_>>,
-) -> bool {
-    let x = (x.as_ptr() as *const Tmpl_long_);
-    let y = (y.as_ptr() as *const Tmpl_long_);
-    return (((*x).v) < ((*y).v));
-}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Tmpl_long_ {
     pub v: i64,
 }
-operators!(
-    Tmpl_long_,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _x: *const Tmpl_long_ = __lhs;
-            operator_eq_11(LvalueRef::bind(_x), LvalueRef::bind(__rhs))
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            let _x: *const Tmpl_long_ = __lhs;
-            operator_eq_11(LvalueRef::bind(_x), LvalueRef::bind(__rhs))
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({
-            let _x: *const Tmpl_long_ = __lhs;
-            operator_lt_12(LvalueRef::bind(_x), LvalueRef::bind(__rhs))
-        })
-    },
-);
-pub unsafe fn operator_eq_13(
+pub unsafe fn operator_eq_11(
     _a0: LvalueRef<Const<TmplDefaulted_int_>>,
     _a1: LvalueRef<Const<TmplDefaulted_int_>>,
 ) -> bool {
@@ -324,25 +160,11 @@ pub unsafe fn operator_eq_13(
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct TmplDefaulted_int_ {
     pub v: i32,
 }
-operators!(
-    TmplDefaulted_int_,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _arg0: *const TmplDefaulted_int_ = __lhs;
-            operator_eq_13(LvalueRef::bind(_arg0), LvalueRef::bind(__rhs))
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            let _arg0: *const TmplDefaulted_int_ = __lhs;
-            operator_eq_13(LvalueRef::bind(_arg0), LvalueRef::bind(__rhs))
-        })
-    },
-);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -518,19 +340,19 @@ unsafe fn main_0() -> i32 {
     assert!(
         ({
             let _arg0: *const TmplDefaulted_int_ = &v1;
-            operator_eq_13(LvalueRef::bind(_arg0), LvalueRef::bind(&v2))
+            operator_eq_11(LvalueRef::bind(_arg0), LvalueRef::bind(&v2))
         })
     );
     assert!(
         (!({
             let _arg0: *const TmplDefaulted_int_ = &v1;
-            operator_eq_13(LvalueRef::bind(_arg0), LvalueRef::bind(&v3))
+            operator_eq_11(LvalueRef::bind(_arg0), LvalueRef::bind(&v3))
         }))
     );
     assert!(
         (!({
             let _arg0: *const TmplDefaulted_int_ = &v1;
-            operator_eq_13(LvalueRef::bind(_arg0), LvalueRef::bind(&v3))
+            operator_eq_11(LvalueRef::bind(_arg0), LvalueRef::bind(&v3))
         }))
     );
     return 0;

@@ -16,6 +16,7 @@
 #include <cstdlib>
 #include <filesystem>
 #include <format>
+#include <functional>
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
@@ -430,6 +431,100 @@ clang::QualType GetGenericType(clang::ASTContext &ctx, const clang::Expr *expr,
   return iteratorElementType(ctx, GetGenericType(ctx, expr, iterator));
 }
 
+clang::QualType GetGenericType(clang::ASTContext &ctx, clang::QualType type,
+                               unsigned n) {
+  return Search(ctx, type).second.at(n - 1).getAsType();
+}
+
+static clang::NamespaceDecl *GetNamespaceIn(clang::ASTContext &ctx,
+                                            llvm::StringRef outer,
+                                            llvm::StringRef trait) {
+  for (auto *requirements :
+       ctx.getTranslationUnitDecl()->lookup(&ctx.Idents.get(outer))) {
+    auto *ns = llvm::dyn_cast<clang::NamespaceDecl>(requirements);
+    if (!ns) {
+      continue;
+    }
+    for (auto *found : ns->lookup(&ctx.Idents.get(trait))) {
+      if (auto *requirement = llvm::dyn_cast<clang::NamespaceDecl>(found)) {
+        return requirement;
+      }
+    }
+  }
+  return nullptr;
+}
+
+clang::NamespaceDecl *GetRequirement(clang::ASTContext &ctx,
+                                     llvm::StringRef trait) {
+  return GetNamespaceIn(ctx, "cpp2rust_requirements", trait);
+}
+
+clang::NamespaceDecl *GetConcept(clang::ASTContext &ctx,
+                                 llvm::StringRef trait) {
+  return GetNamespaceIn(ctx, "cpp2rust_concepts", trait);
+}
+
+static clang::NamespaceDecl *GetEnclosingIn(const clang::Decl *decl,
+                                            llvm::StringRef outer) {
+  for (auto *context = decl->getDeclContext(); context;
+       context = context->getParent()) {
+    auto *ns = llvm::dyn_cast<clang::NamespaceDecl>(
+        const_cast<clang::DeclContext *>(context));
+    if (!ns) {
+      continue;
+    }
+    auto *parent = llvm::dyn_cast<clang::NamespaceDecl>(ns->getParent());
+    if (parent && parent->getName() == outer &&
+        parent->getParent()->isTranslationUnit()) {
+      return ns;
+    }
+  }
+  return nullptr;
+}
+
+clang::NamespaceDecl *GetEnclosingRequirement(const clang::Decl *decl) {
+  return GetEnclosingIn(decl, "cpp2rust_requirements");
+}
+
+clang::NamespaceDecl *GetEnclosingConcept(const clang::Decl *decl) {
+  return GetEnclosingIn(decl, "cpp2rust_concepts");
+}
+
+clang::NamespaceDecl *GetOptionalClauses(clang::NamespaceDecl *requirement) {
+  for (auto *found : requirement->lookup(
+           &requirement->getASTContext().Idents.get("optional_clauses"))) {
+    if (auto *ns = llvm::dyn_cast<clang::NamespaceDecl>(found)) {
+      return ns;
+    }
+  }
+  return nullptr;
+}
+
+bool IsOptionalClause(const clang::Decl *decl) {
+  auto *requirement = GetEnclosingRequirement(decl);
+  if (!requirement) {
+    return false;
+  }
+  auto *optional = GetOptionalClauses(requirement);
+  return optional && optional->getPrimaryContext() ==
+                         decl->getDeclContext()->getPrimaryContext();
+}
+
+std::vector<clang::QualType>
+GetRequirementTypes(const clang::FunctionDecl *method) {
+  std::vector<clang::QualType> types;
+  for (const auto &arg : method->getTemplateSpecializationArgs()->asArray()) {
+    if (arg.getKind() == clang::TemplateArgument::Pack) {
+      for (const auto &element : arg.pack_elements()) {
+        types.push_back(element.getAsType());
+      }
+    } else {
+      types.push_back(arg.getAsType());
+    }
+  }
+  return types;
+}
+
 clang::QualType GetInitType(clang::ASTContext &ctx, const clang::Expr *expr) {
   auto match = findExpr(expr);
   assert(match.rule_decl && "expression must have a translation rule");
@@ -462,6 +557,39 @@ clang::QualType GetInitType(clang::ASTContext &ctx, const clang::Expr *expr) {
                        expr->getBeginLoc(), clang::DeclarationName());
   assert(!type.isNull() && "cpp_type! init does not substitute");
   return type;
+}
+
+std::unordered_set<std::string>
+GetBoundTraits(Model model, const std::string &dir, const std::string &name) {
+  std::unordered_set<std::string> traits;
+  auto rule = findRule(model, dir, name);
+  if (!rule) {
+    rule = findRule(Model::kUnsafe, dir, name);
+  }
+  auto generics = rule ? rule->getObject("generics") : nullptr;
+  if (!generics) {
+    return traits;
+  }
+  std::function<void(const llvm::json::Value &)> add_projections =
+      [&](const llvm::json::Value &value) {
+        if (auto *arr = value.getAsArray()) {
+          llvm::for_each(*arr, add_projections);
+        } else if (auto *obj = value.getAsObject()) {
+          if (auto *projection = obj->getObject("projection")) {
+            traits.insert(projection->getString("trait")->str());
+          }
+          for (const auto &[key, elem] : *obj) {
+            add_projections(elem);
+          }
+        }
+      };
+  for (const auto &[generic, bounds] : *generics) {
+    for (const auto &bound : *bounds.getAsArray()) {
+      traits.insert(bound.getAsObject()->getString("trait")->str());
+      add_projections(*bound.getAsObject()->get("args"));
+    }
+  }
+  return traits;
 }
 
 std::string InitCppType(Model model, const std::string &dir,

@@ -8,6 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p7_4_pointer_to_member_and_null_HasTwoInts {
@@ -50,20 +51,10 @@ pub fn test_1() {
 thread_local!(
     pub static constructed_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    TypeTraits,
-    CppRecord,
-    DefaultInitializable,
-    TriviallyDestructible,
-    Memberwise,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<p7_1_class_prvalue_operands_S >>)]
 #[byte_size(4)]
 pub struct p7_1_class_prvalue_operands_S {
     #[offset(0)]
@@ -96,12 +87,10 @@ pub fn read_5(s: LvalueRef<Const<p7_1_class_prvalue_operands_S>>) -> i32 {
     let s = s.as_pointer();
     return s.with(|__s| __s.value);
 }
-#[derive(
-    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable,
-)]
-#[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, bool)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
+#[memberwise(move_assign, copy_assign)]
 #[byte_size(4)]
 pub struct p7_1_class_prvalue_operands_Holder {
     #[offset(0)]
@@ -115,6 +104,23 @@ impl p7_1_class_prvalue_operands_Holder {
         } else {
             p7_1_class_prvalue_operands_S::constructor_1(field_ptr!(this, held), 4);
         };
+    }
+    pub fn constructor_3(
+        this: Ptr<Self>,
+        _a0: LvalueRef<Const<p7_1_class_prvalue_operands_Holder>>,
+    ) {
+        let _a0 = _a0.as_pointer();
+        p7_1_class_prvalue_operands_S::constructor_2(
+            field_ptr!(this, held),
+            LvalueRef::bind(field_ptr!(_a0, held)),
+        );
+    }
+    pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<p7_1_class_prvalue_operands_Holder>) {
+        let _a0 = _a0.as_pointer();
+        p7_1_class_prvalue_operands_S::constructor_2(
+            field_ptr!(this, held),
+            LvalueRef::bind(field_ptr!(_a0, held)),
+        );
     }
 }
 pub fn test_6() {

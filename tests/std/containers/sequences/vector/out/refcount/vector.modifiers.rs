@@ -8,10 +8,8 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<p2_push_back_nothrow_move_Element >>)]
-#[constructor(constructor_3, RvalueRef<p2_push_back_nothrow_move_Element >)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(12)]
 pub struct p2_push_back_nothrow_move_Element {
     #[offset(0)]
@@ -45,7 +43,7 @@ impl p2_push_back_nothrow_move_Element {
 }
 pub fn test_0() {
     object!(v, (CxxVector<p2_push_back_nothrow_move_Element>), |v| {
-        DefaultConstructible::default_constructor((v.clone()))
+        Constructor::construct((v.clone()), ())
     });
     {
         temporary!(__tmp_0: Value<p2_push_back_nothrow_move_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -98,10 +96,9 @@ pub fn test_0() {
                 == 0))
     );
 }
-#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<p2_push_back_throwing_move_copyable_Element >>)]
-#[constructor(constructor_3, RvalueRef<p2_push_back_throwing_move_copyable_Element >)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(12)]
 pub struct p2_push_back_throwing_move_copyable_Element {
     #[offset(0)]
@@ -140,7 +137,7 @@ pub fn test_1() {
     object!(
         v,
         (CxxVector<p2_push_back_throwing_move_copyable_Element>),
-        |v| DefaultConstructible::default_constructor((v.clone()))
+        |v| Constructor::construct((v.clone()), ())
     );
     {
         temporary!(__tmp_2: Value<p2_push_back_throwing_move_copyable_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -193,9 +190,7 @@ pub fn test_1() {
                 == 0))
     );
 }
-#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_3, RvalueRef<p2_push_back_throwing_move_not_copyable_Element >)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(8)]
 pub struct p2_push_back_throwing_move_not_copyable_Element {
     #[offset(0)]
@@ -221,7 +216,7 @@ pub fn test_2() {
     object!(
         v,
         (CxxVector<p2_push_back_throwing_move_not_copyable_Element>),
-        |v| DefaultConstructible::default_constructor((v.clone()))
+        |v| Constructor::construct((v.clone()), ())
     );
     {
         temporary!(__tmp_4: Value<p2_push_back_throwing_move_not_copyable_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -272,10 +267,9 @@ pub fn test_2() {
                 == 1))
     );
 }
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1)]
-#[constructor(constructor_2, LvalueRef<Const<p2_push_back_vector_of_vectors_Element >>)]
-#[constructor(constructor_3, RvalueRef<p2_push_back_vector_of_vectors_Element >)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct p2_push_back_vector_of_vectors_Element {
     #[offset(0)]
@@ -309,12 +303,12 @@ pub fn test_3() {
     object!(
         inner,
         (CxxVector<p2_push_back_vector_of_vectors_Element>),
-        |inner| Constructor::constructor((inner.clone()), ((1_usize),))
+        |inner| Constructor::construct((inner.clone()), ((1_usize),))
     );
     object!(
         v,
         (CxxVector<CxxVector<p2_push_back_vector_of_vectors_Element>>),
-        |v| DefaultConstructible::default_constructor((v.clone()))
+        |v| Constructor::construct((v.clone()), ())
     );
     CxxVector::push_back(
         (v.as_pointer()).bind_lvalue(),
@@ -351,17 +345,9 @@ thread_local!(
 thread_local!(
     pub static assignments_5: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    TypeTraits,
-    CppRecord,
-    DefaultConstructible,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-    Constructors,
-)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<p5_erase_range_counts_Element >>)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, MoveAssignable)]
 #[byte_size(4)]
 pub struct p5_erase_range_counts_Element {
     #[offset(0)]
@@ -396,7 +382,7 @@ impl Destructible for p5_erase_range_counts_Element {
 }
 pub fn test_6() {
     object!(v, (CxxVector<p5_erase_range_counts_Element>), |v| {
-        DefaultConstructible::default_constructor((v.clone()))
+        Constructor::construct((v.clone()), ())
     });
     CxxVector::reserve((v.as_pointer()).bind_lvalue(), (5_usize));
     {
@@ -434,7 +420,7 @@ pub fn test_6() {
                 (v.as_pointer()).bind_lvalue(),
                 (temporary!(
                     __tmp_7,
-                    Constructor::constructor(
+                    Constructor::construct(
                         (__tmp_7.as_pointer()),
                         ((temporary!(__tmp_8, {
                             let __n: Value<isize> = Rc::new(RefCell::new((1_isize)));
@@ -455,7 +441,7 @@ pub fn test_6() {
                 .bind_parameter_object(),
                 (temporary!(
                     __tmp_10,
-                    Constructor::constructor(
+                    Constructor::construct(
                         (__tmp_10.as_pointer()),
                         ((temporary!(__tmp_11, {
                             let __n: Value<isize> = Rc::new(RefCell::new((3_isize)));
@@ -506,6 +492,92 @@ fn main_0() -> i32 {
     ({ test_3() });
     ({ test_6() });
     return 0;
+}
+impl Constructor<(RvalueRef<Self>,)> for p2_push_back_nothrow_move_Element {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        p2_push_back_nothrow_move_Element::constructor_3(
+            __return.clone(),
+            RvalueRef::bind((args).clone()),
+        );
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for p2_push_back_throwing_move_copyable_Element {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        p2_push_back_throwing_move_copyable_Element::constructor_3(
+            __return.clone(),
+            RvalueRef::bind((args).clone()),
+        );
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for p2_push_back_throwing_move_copyable_Element {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        p2_push_back_throwing_move_copyable_Element::constructor_2(
+            __return.clone(),
+            LvalueRef::bind((args).clone()),
+        );
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for p2_push_back_throwing_move_not_copyable_Element {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        p2_push_back_throwing_move_not_copyable_Element::constructor_3(
+            __return.clone(),
+            RvalueRef::bind((args).clone()),
+        );
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for p5_erase_range_counts_Element {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        p5_erase_range_counts_Element::constructor_2(
+            __return.clone(),
+            LvalueRef::bind((args).clone()),
+        );
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for p5_erase_range_counts_Element {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        p5_erase_range_counts_Element::constructor_2(
+            __return.clone(),
+            LvalueRef::bind((args).clone()),
+        );
+    }
+}
+impl Constructor<()> for p2_push_back_vector_of_vectors_Element {
+    fn construct(__return: Ptr<Self>, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for p2_push_back_vector_of_vectors_Element {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        p2_push_back_vector_of_vectors_Element::constructor_2(
+            __return.clone(),
+            LvalueRef::bind((args).clone()),
+        );
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for p2_push_back_vector_of_vectors_Element {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        p2_push_back_vector_of_vectors_Element::constructor_3(
+            __return.clone(),
+            RvalueRef::bind((args).clone()),
+        );
+    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = destructions_4.with(|_| ());

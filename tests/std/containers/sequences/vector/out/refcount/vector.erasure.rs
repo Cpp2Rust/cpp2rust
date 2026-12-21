@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_0() {
-    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 1, 3, 1,])))).decay()),
@@ -37,6 +37,7 @@ pub fn test_0() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p1_erase_records_Item {
@@ -55,28 +56,9 @@ impl p1_erase_records_Item {
         return ({ this.with(|__s| __s.key) } == { other.with(|__s| __s.key) });
     }
 }
-operators!(
-    p1_erase_records_Item,
-    is_equal = |__lhs, __rhs| {
-        ({
-            p1_erase_records_Item::operator_eq(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            p1_erase_records_Item::operator_eq(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
 pub fn test_1() {
     object!(v, (CxxVector<p1_erase_records_Item>), |v| {
-        Constructor::constructor(
+        Constructor::construct(
             (v.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 ((Rc::new(RefCell::new(Box::<[_]>::from([
@@ -141,5 +123,31 @@ fn main_0() -> i32 {
     ({ test_0() });
     ({ test_1() });
     return 0;
+}
+impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p1_erase_records_Item
+{
+    type EqualResult = bool;
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(
+            ({ Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
+        );
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for p1_erase_records_Item {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for p1_erase_records_Item {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
 }
 pub fn __cpp2rust_init_globals() {}

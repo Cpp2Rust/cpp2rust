@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_0() {
-    object!(a, (CxxVector<i32>), |a| Constructor::constructor(
+    object!(a, (CxxVector<i32>), |a| Constructor::construct(
         (a.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay()),
@@ -16,7 +16,7 @@ pub fn test_0() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(b, (CxxVector<i32>), |b| Constructor::constructor(
+    object!(b, (CxxVector<i32>), |b| Constructor::construct(
         (b.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 3,])))).decay()),
@@ -25,7 +25,7 @@ pub fn test_0() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(c, (CxxVector<i32>), |c| Constructor::constructor(
+    object!(c, (CxxVector<i32>), |c| Constructor::construct(
         (c.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 0,])))).decay()),
@@ -121,6 +121,7 @@ pub fn test_0() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p4_less_than_comparable_elements_Key {
@@ -137,20 +138,9 @@ impl p4_less_than_comparable_elements_Key {
         return ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) });
     }
 }
-operators!(
-    p4_less_than_comparable_elements_Key,
-    is_less = |__lhs, __rhs| {
-        ({
-            p4_less_than_comparable_elements_Key::operator_lt(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
 pub fn test_1() {
     object!(a, (CxxVector<p4_less_than_comparable_elements_Key>), |a| {
-        Constructor::constructor(
+        Constructor::construct(
             (a.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 ((Rc::new(RefCell::new(Box::<[_]>::from([
@@ -165,7 +155,7 @@ pub fn test_1() {
         )
     });
     object!(b, (CxxVector<p4_less_than_comparable_elements_Key>), |b| {
-        Constructor::constructor(
+        Constructor::construct(
             (b.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 ((Rc::new(RefCell::new(Box::<[_]>::from([
@@ -260,6 +250,7 @@ pub fn test_1() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[is_three_way_comparable]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
@@ -300,76 +291,9 @@ impl p4_user_three_way_elements_Version {
         return ({ this.with(|__s| __s.major) } == { o.with(|__s| __s.major) });
     }
 }
-operators!(
-    p4_user_three_way_elements_Version,
-    is_equal = |__lhs, __rhs| {
-        ({
-            p4_user_three_way_elements_Version::operator_eq(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            p4_user_three_way_elements_Version::operator_eq(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        libcc2rs::is_lt(
-            ({
-                p4_user_three_way_elements_Version::operator_cmp(
-                    LvalueRef::bind((__lhs).clone()),
-                    LvalueRef::bind((__rhs).clone()),
-                )
-            }),
-        )
-    },
-    is_greater = |__lhs, __rhs| {
-        libcc2rs::is_gt(
-            ({
-                p4_user_three_way_elements_Version::operator_cmp(
-                    LvalueRef::bind((__lhs).clone()),
-                    LvalueRef::bind((__rhs).clone()),
-                )
-            }),
-        )
-    },
-    is_less_equal = |__lhs, __rhs| {
-        libcc2rs::is_lteq(
-            ({
-                p4_user_three_way_elements_Version::operator_cmp(
-                    LvalueRef::bind((__lhs).clone()),
-                    LvalueRef::bind((__rhs).clone()),
-                )
-            }),
-        )
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        libcc2rs::is_gteq(
-            ({
-                p4_user_three_way_elements_Version::operator_cmp(
-                    LvalueRef::bind((__lhs).clone()),
-                    LvalueRef::bind((__rhs).clone()),
-                )
-            }),
-        )
-    },
-    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        ({
-            p4_user_three_way_elements_Version::operator_cmp(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
 pub fn test_2() {
     object!(a, (CxxVector<p4_user_three_way_elements_Version>), |a| {
-        Constructor::constructor(
+        Constructor::construct(
             (a.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 ((Rc::new(RefCell::new(Box::<[_]>::from([
@@ -384,7 +308,7 @@ pub fn test_2() {
         )
     });
     object!(b, (CxxVector<p4_user_three_way_elements_Version>), |b| {
-        Constructor::constructor(
+        Constructor::construct(
             (b.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 ((Rc::new(RefCell::new(Box::<[_]>::from([
@@ -433,7 +357,7 @@ pub fn test_2() {
     );
 }
 pub fn test_3() {
-    object!(a, (CxxVector<f64>), |a| Constructor::constructor(
+    object!(a, (CxxVector<f64>), |a| Constructor::construct(
         (a.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from(
@@ -445,7 +369,7 @@ pub fn test_3() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(b, (CxxVector<f64>), |b| Constructor::constructor(
+    object!(b, (CxxVector<f64>), |b| Constructor::construct(
         (b.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from(
@@ -499,11 +423,11 @@ pub fn test_3() {
 pub fn test_4() {
     object!(a, (CxxVector<CxxVector<i32>>), |a| {
         temporary!(__tmp_0: Value<Box<[ CxxVector<i32> ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-        Constructor::constructor(
+        Constructor::construct(
             (a.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 (temporary!(__tmp_0, {
-                    Constructor::constructor(
+                    Constructor::construct(
                         (__tmp_0.as_pointer().decay().offset(0)),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
                             ((Rc::new(RefCell::new(Box::<[_]>::from([1])))).decay()),
@@ -512,7 +436,7 @@ pub fn test_4() {
                         .as_pointer())
                         .bind_parameter_object(),),
                     );
-                    Constructor::constructor(
+                    Constructor::construct(
                         (__tmp_0.as_pointer().decay().offset(1)),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
                             ((Rc::new(RefCell::new(Box::<[_]>::from([2])))).decay()),
@@ -531,11 +455,11 @@ pub fn test_4() {
     });
     object!(b, (CxxVector<CxxVector<i32>>), |b| {
         temporary!(__tmp_1: Value<Box<[ CxxVector<i32> ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-        Constructor::constructor(
+        Constructor::construct(
             (b.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 (temporary!(__tmp_1, {
-                    Constructor::constructor(
+                    Constructor::construct(
                         (__tmp_1.as_pointer().decay().offset(0)),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
                             ((Rc::new(RefCell::new(Box::<[_]>::from([1])))).decay()),
@@ -544,7 +468,7 @@ pub fn test_4() {
                         .as_pointer())
                         .bind_parameter_object(),),
                     );
-                    Constructor::constructor(
+                    Constructor::construct(
                         (__tmp_1.as_pointer().decay().offset(1)),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
                             ((Rc::new(RefCell::new(Box::<[_]>::from([2, 0])))).decay()),
@@ -603,5 +527,125 @@ fn main_0() -> i32 {
     ({ test_3() });
     ({ test_4() });
     return 0;
+}
+impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p4_user_three_way_elements_Version
+{
+    type EqualResult = bool;
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(
+            ({ Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
+        );
+    }
+}
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p4_less_than_comparable_elements_Key
+{
+    type Result = bool;
+    fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(
+            ({ Self::operator_lt(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
+        );
+    }
+}
+impl ThreeWayComparable for p4_user_three_way_elements_Version {
+    type Category = libcc2rs::StrongOrdering;
+    fn three_way(a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) -> libcc2rs::StrongOrdering {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        ({ Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) })
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for p4_less_than_comparable_elements_Key {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for p4_user_three_way_elements_Version {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for p4_less_than_comparable_elements_Key {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for p4_user_three_way_elements_Version {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
+impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p4_user_three_way_elements_Version
+{
+    type Result = bool;
+    fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(libcc2rs::is_lt(
+            ({ Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
+        ));
+    }
+}
+impl GreaterThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p4_user_three_way_elements_Version
+{
+    type GreaterResult = bool;
+    fn greater(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(libcc2rs::is_gt(
+            ({ Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
+        ));
+    }
+}
+impl LessEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p4_user_three_way_elements_Version
+{
+    type LessEqualResult = bool;
+    fn less_equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(libcc2rs::is_lteq(
+            ({ Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
+        ));
+    }
+}
+impl GreaterEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p4_user_three_way_elements_Version
+{
+    type GreaterEqualResult = bool;
+    fn greater_equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(libcc2rs::is_gteq(
+            ({ Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
+        ));
+    }
+}
+impl NotEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p4_user_three_way_elements_Version
+{
+    type NotEqualResult = bool;
+    fn not_equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(
+            !({ Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
+        );
+    }
 }
 pub fn __cpp2rust_init_globals() {}

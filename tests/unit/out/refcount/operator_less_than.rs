@@ -8,6 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Pair {
@@ -25,17 +26,6 @@ impl Pair {
                 && ({ this.with(|__s| __s.y) } < { other.with(|__s| __s.y) }));
     }
 }
-operators!(
-    Pair,
-    is_less = |__lhs: LvalueRef<Pair>, __rhs: LvalueRef<Const<Pair>>| {
-        ({
-            Pair::operator_lt(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

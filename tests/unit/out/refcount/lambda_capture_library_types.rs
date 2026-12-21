@@ -11,7 +11,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay()),
@@ -25,10 +25,7 @@ fn main_0() -> i32 {
             let v: Value<CxxVector<i32>> = Rc::new(RefCell::new({
                 let __v: Value<CxxVector<i32>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                CopyConstructible::copy_constructor(
-                    (__v.as_pointer()),
-                    (v.as_pointer()).bind_lvalue_const(),
-                );
+                Constructor::construct((__v.as_pointer()), ((v.as_pointer()).bind_lvalue_const(),));
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             }));
         },

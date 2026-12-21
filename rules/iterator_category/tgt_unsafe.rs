@@ -44,11 +44,11 @@ fn t10() -> RandomAccessIteratorTag {
 }
 
 unsafe fn f1<T1: CppIterator<T2>, T2>(ret: *mut T1, a0: LvalueRef<Const<T1>>) {
-    CopyConstructible::copy_constructor(ret, a0)
+    Constructor::construct(ret, (a0,))
 }
 
 unsafe fn f2<T1: CppIterator<T2>, T2>(ret: *mut T1, a0: RvalueRef<T1>) {
-    MoveConstructible::move_constructor(ret, a0)
+    Constructor::construct(ret, (a0,))
 }
 
 unsafe fn f3<T1: CppIterator<T2>, T2>(
@@ -181,7 +181,7 @@ unsafe fn f24<T1: Constructor<(LvalueRef<Const<T2>>,)>, T2>(
     ret: *mut T1,
     a0: LvalueRef<Const<T2>>,
 ) {
-    Constructor::constructor(ret, (a0,))
+    Constructor::construct(ret, (a0,))
 }
 
 unsafe fn f25<T1: CppIterator<T2>, T2>(a0: RvalueRef<T1>) -> LvalueRef<T1> {
@@ -203,6 +203,9 @@ unsafe fn f27<
     Cpp17EqualityComparable::is_equal(a0, a1)
 }
 
-unsafe fn f28<T1: CppIterator<T2>, T2>(ret: *mut IndirectionResult<T1>, a0: LvalueRef<Const<T1>>) {
+unsafe fn f28<T1: CppIterator<T2>, T2>(
+    ret: *mut <T1 as Indirection>::IndirectionResult,
+    a0: LvalueRef<Const<T1>>,
+) {
     ret.write(Indirection::indirection(a0))
 }

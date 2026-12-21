@@ -8,6 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct S {
@@ -50,64 +51,6 @@ impl S {
         return (this.with(|__s| __s.v) < o);
     }
 }
-operators!(
-    S,
-    is_equal = |__lhs, __rhs| {
-        ({
-            S::operator_eq(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ({
-            S::operator_ne(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({
-            S::operator_lt_3(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    is_greater = |__lhs, __rhs| {
-        ({
-            S::operator_gt(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    is_less_equal = |__lhs, __rhs| {
-        ({
-            S::operator_le(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        ({
-            S::operator_ge(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
-operators!(
-    S,
-    i32,
-    is_less = |__lhs, __rhs| {
-        ({ S::operator_lt_7(LvalueRef::bind((__lhs).clone()), (__rhs.read())) })
-    },
-);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

@@ -13,7 +13,12 @@
 #include <llvm/Support/JSON.h>
 
 #include <filesystem>
+#include <set>
 #include <string>
+#include <unordered_set>
+#include <vector>
+
+#include "converter/factory.h"
 
 namespace cpp2rust::RulesLoader {
 
@@ -43,14 +48,22 @@ llvm::json::Object ReadIndex(const std::filesystem::path &path);
 
 class PragmaHandler : public clang::PragmaHandler {
 public:
-  explicit PragmaHandler(clang::CompilerInstance &CI)
-      : clang::PragmaHandler(kPragmaName), CI_(CI) {}
+  PragmaHandler(clang::CompilerInstance &CI, Model model,
+                std::vector<const clang::FunctionDecl *> &instantiations)
+      : clang::PragmaHandler(kPragmaName), CI_(CI), model_(model),
+        instantiations_(instantiations) {}
 
   void HandlePragma(clang::Preprocessor &PP, clang::PragmaIntroducer introducer,
                     clang::Token &tok) override;
 
 private:
   clang::CompilerInstance &CI_;
+  Model model_;
+  std::unordered_set<std::string> keys_;
+  std::unordered_set<std::string> loaded_rules_;
+  std::unordered_set<std::string> loaded_requirements_;
+  std::set<std::vector<const void *>> instantiated_;
+  std::vector<const clang::FunctionDecl *> &instantiations_;
 };
 
 } // namespace cpp2rust::RulesLoader

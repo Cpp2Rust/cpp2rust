@@ -10,18 +10,22 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct S {
     pub tag: i32,
     pub v: CxxVector<i32>,
 }
 impl S {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<S>) {
+        let _a0 = (_a0.as_ptr() as *mut S);
+        (&raw mut (*this).tag).write((*_a0).tag);
+        Constructor::construct((&raw mut (*this).v), ((&mut (*_a0).v).bind_rvalue(),));
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).tag).write(0_i32);
-        DefaultConstructible::default_constructor((&raw mut (*this).v));
+        Constructor::construct((&raw mut (*this).v), ());
     }
 }
 pub unsafe fn add_0(mut v: *mut CxxVector<i32>, mut k: i32) {

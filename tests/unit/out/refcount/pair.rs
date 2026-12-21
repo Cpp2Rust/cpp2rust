@@ -53,22 +53,14 @@ fn main_0() -> i32 {
         ),)
         {
             (__tmp_0,) => {
-                {
-                    let (__return, (__arg0,)) = (
-                        (p3.clone()).with(|__p| __p.0.as_pointer()),
-                        ((*__tmp_0.upgrade().deref()).0.as_pointer().bind_rvalue(),),
-                    );
-                    let __arg0 = __arg0.as_pointer();
-                    __return.write(((__arg0.read()) as f64));
-                };
-                {
-                    let (__return, (__arg0,)) = (
-                        (p3.clone()).with(|__p| __p.1.as_pointer()),
-                        ((*__tmp_0.upgrade().deref()).1.as_pointer().bind_rvalue(),),
-                    );
-                    let __arg0 = __arg0.as_pointer();
-                    __return.write((__arg0.read()));
-                };
+                <f64 as Constructor<_>>::construct(
+                    (p3.clone()).with(|__p| __p.0.as_pointer()),
+                    ((*__tmp_0.upgrade().deref()).0.as_pointer().bind_rvalue(),),
+                );
+                <i32 as Constructor<_>>::construct(
+                    (p3.clone()).with(|__p| __p.1.as_pointer()),
+                    ((*__tmp_0.upgrade().deref()).1.as_pointer().bind_rvalue(),),
+                );
             }
         }
     });
@@ -89,7 +81,7 @@ fn main_0() -> i32 {
     object!(
         const_ptr_pairs,
         (CxxVector<(Value<Ptr<i32>>, Value<u64>)>),
-        |const_ptr_pairs| Constructor::constructor((const_ptr_pairs.clone()), ((1_usize),))
+        |const_ptr_pairs| Constructor::construct((const_ptr_pairs.clone()), ((1_usize),))
     );
     {
         temporary!(__tmp_4: Value<(Value<Ptr< i32 >>, Value<u32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -108,22 +100,14 @@ fn main_0() -> i32 {
                     {
                         let (__first, __second) =
                             (__tmp_2).with(|__p| (__p.0.as_pointer(), __p.1.as_pointer()));
-                        {
-                            let (__lhs, __arg0) = (
-                                __first,
-                                (*__tmp_3.upgrade().deref()).0.as_pointer().bind_rvalue(),
-                            );
-                            let __arg0 = __arg0.as_pointer();
-                            __lhs.write((__arg0.read()));
-                        };
-                        {
-                            let (__lhs, __arg0) = (
-                                __second,
-                                (*__tmp_3.upgrade().deref()).1.as_pointer().bind_rvalue(),
-                            );
-                            let __arg0 = __arg0.as_pointer();
-                            __lhs.write(((__arg0.read()) as u64));
-                        };
+                        <Ptr<i32> as AssignableFrom<_>>::assign_from(
+                            __first.bind_lvalue(),
+                            (*__tmp_3.upgrade().deref()).0.as_pointer().bind_rvalue(),
+                        );
+                        <u64 as AssignableFrom<_>>::assign_from(
+                            __second.bind_lvalue(),
+                            (*__tmp_3.upgrade().deref()).1.as_pointer().bind_rvalue(),
+                        );
                         ((__tmp_2).clone()).bind_lvalue()
                     }
                 })
@@ -193,13 +177,13 @@ fn main_0() -> i32 {
     )));
     let mut pa: Ptr<i32> = (({ (*a.borrow()).0.as_pointer().bind_lvalue_const() }).as_pointer());
     object!(b, ((Value<i32>, Value<i32>)), |b| {
-        MoveConstructible::move_constructor(
+        Constructor::construct(
             (b.clone()).with(|__p| __p.0.as_pointer()),
-            (*a.borrow()).0.as_pointer().bind_rvalue(),
+            ((*a.borrow()).0.as_pointer().bind_rvalue(),),
         );
-        MoveConstructible::move_constructor(
+        Constructor::construct(
             (b.clone()).with(|__p| __p.1.as_pointer()),
-            (*a.borrow()).1.as_pointer().bind_rvalue(),
+            ((*a.borrow()).1.as_pointer().bind_rvalue(),),
         );
     });
     pa.write(9);
@@ -261,22 +245,14 @@ fn main_0() -> i32 {
         {
             let (__first, __second) =
                 (w.as_pointer()).with(|__p| (__p.0.as_pointer(), __p.1.as_pointer()));
-            {
-                let (__lhs, __arg0) = (
-                    __first,
-                    (*narrow.borrow()).0.as_pointer().bind_lvalue_const(),
-                );
-                let __arg0 = __arg0.as_pointer();
-                __lhs.write(((__arg0.read()) as i64));
-            };
-            {
-                let (__lhs, __arg0) = (
-                    __second,
-                    (*narrow.borrow()).1.as_pointer().bind_lvalue_const(),
-                );
-                let __arg0 = __arg0.as_pointer();
-                __lhs.write(((__arg0.read()) as i64));
-            };
+            <i64 as AssignableFrom<_>>::assign_from(
+                __first.bind_lvalue(),
+                (*narrow.borrow()).0.as_pointer().bind_lvalue_const(),
+            );
+            <i64 as AssignableFrom<_>>::assign_from(
+                __second.bind_lvalue(),
+                (*narrow.borrow()).1.as_pointer().bind_lvalue_const(),
+            );
             (w.as_pointer()).bind_lvalue()
         }
     });
@@ -289,16 +265,14 @@ fn main_0() -> i32 {
         {
             let (__first, __second) =
                 (w.as_pointer()).with(|__p| (__p.0.as_pointer(), __p.1.as_pointer()));
-            {
-                let (__lhs, __arg0) = (__first, (*m.borrow()).0.as_pointer().bind_rvalue());
-                let __arg0 = __arg0.as_pointer();
-                __lhs.write(((__arg0.read()) as i64));
-            };
-            {
-                let (__lhs, __arg0) = (__second, (*m.borrow()).1.as_pointer().bind_rvalue());
-                let __arg0 = __arg0.as_pointer();
-                __lhs.write(((__arg0.read()) as i64));
-            };
+            <i64 as AssignableFrom<_>>::assign_from(
+                __first.bind_lvalue(),
+                (*m.borrow()).0.as_pointer().bind_rvalue(),
+            );
+            <i64 as AssignableFrom<_>>::assign_from(
+                __second.bind_lvalue(),
+                (*m.borrow()).1.as_pointer().bind_rvalue(),
+            );
             (w.as_pointer()).bind_lvalue()
         }
     });
@@ -366,22 +340,14 @@ fn main_0() -> i32 {
             {
                 let (__first, __second) =
                     (w.as_pointer()).with(|__p| (__p.0.as_pointer(), __p.1.as_pointer()));
-                {
-                    let (__lhs, __arg0) = (
-                        __first,
-                        (*narrow.borrow()).0.as_pointer().bind_lvalue_const(),
-                    );
-                    let __arg0 = __arg0.as_pointer();
-                    __lhs.write(((__arg0.read()) as i64));
-                };
-                {
-                    let (__lhs, __arg0) = (
-                        __second,
-                        (*narrow.borrow()).1.as_pointer().bind_lvalue_const(),
-                    );
-                    let __arg0 = __arg0.as_pointer();
-                    __lhs.write(((__arg0.read()) as i64));
-                };
+                <i64 as AssignableFrom<_>>::assign_from(
+                    __first.bind_lvalue(),
+                    (*narrow.borrow()).0.as_pointer().bind_lvalue_const(),
+                );
+                <i64 as AssignableFrom<_>>::assign_from(
+                    __second.bind_lvalue(),
+                    (*narrow.borrow()).1.as_pointer().bind_lvalue_const(),
+                );
                 (w.as_pointer()).bind_lvalue()
             }
         })
@@ -409,18 +375,14 @@ fn main_0() -> i32 {
             {
                 let (__first, __second) =
                     (w.as_pointer()).with(|__p| (__p.0.as_pointer(), __p.1.as_pointer()));
-                {
-                    let (__lhs, __arg0) =
-                        (__first, (*narrow.borrow()).0.as_pointer().bind_rvalue());
-                    let __arg0 = __arg0.as_pointer();
-                    __lhs.write(((__arg0.read()) as i64));
-                };
-                {
-                    let (__lhs, __arg0) =
-                        (__second, (*narrow.borrow()).1.as_pointer().bind_rvalue());
-                    let __arg0 = __arg0.as_pointer();
-                    __lhs.write(((__arg0.read()) as i64));
-                };
+                <i64 as AssignableFrom<_>>::assign_from(
+                    __first.bind_lvalue(),
+                    (*narrow.borrow()).0.as_pointer().bind_rvalue(),
+                );
+                <i64 as AssignableFrom<_>>::assign_from(
+                    __second.bind_lvalue(),
+                    (*narrow.borrow()).1.as_pointer().bind_rvalue(),
+                );
                 (w.as_pointer()).bind_lvalue()
             }
         })

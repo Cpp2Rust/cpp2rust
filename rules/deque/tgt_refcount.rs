@@ -26,7 +26,7 @@ fn f8<T1: ByteRepr>(ret: Ptr<Vec<T1>>, a0: Ptr<Vec<T1>>)
 where
     Vec<T1>: CopyConstructible,
 {
-    CopyConstructible::copy_constructor(ret, a0.bind_lvalue_const())
+    Constructor::construct(ret, (a0.bind_lvalue_const(),))
 }
 
 fn f10<T1: ByteRepr>(a0: Ptr<Vec<T1>>, a1: Ptr<Vec<T1>>) -> LvalueRef<Vec<T1>>
@@ -59,5 +59,5 @@ fn f9<T1: ByteRepr>(ret: Ptr<Vec<T1>>, a0: Ptr<Vec<T1>>)
 where
     Vec<T1>: MoveConstructible,
 {
-    MoveConstructible::move_constructor(ret, a0.bind_rvalue())
+    Constructor::construct(ret, (a0.bind_rvalue(),))
 }

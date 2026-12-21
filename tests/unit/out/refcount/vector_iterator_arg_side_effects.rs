@@ -11,7 +11,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4,])))).decay()),
@@ -30,7 +30,7 @@ fn main_0() -> i32 {
             (v.as_pointer()).bind_lvalue(),
             (temporary!(
                 __tmp_0,
-                Constructor::constructor(
+                Constructor::construct(
                     (__tmp_0.as_pointer()),
                     ((temporary!(
                         __tmp_1,
@@ -61,7 +61,7 @@ fn main_0() -> i32 {
                     (v.as_pointer()).bind_lvalue(),
                     (temporary!(
                         __tmp_3,
-                        Constructor::constructor(
+                        Constructor::construct(
                             (__tmp_3.as_pointer()),
                             ((temporary!(
                                 __tmp_4,
@@ -96,7 +96,7 @@ fn main_0() -> i32 {
             == 1)
             && (i == 2))
     );
-    object!(w, (CxxVector<i32>), |w| Constructor::constructor(
+    object!(w, (CxxVector<i32>), |w| Constructor::construct(
         (w.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([10, 20, 30, 40,])))).decay()),
@@ -151,13 +151,13 @@ fn main_0() -> i32 {
     )
     .read());
     assert!((x == 20));
-    object!(k, (RandomAccessIterator<i32>), |k| {
-        CopyConstructible::copy_constructor(
-            (k.clone()),
+    object!(k, (RandomAccessIterator<i32>), |k| Constructor::construct(
+        (k.clone()),
+        (
             ((PrefixIncrement::prefix_increment((b.as_pointer()).bind_lvalue())).as_pointer())
                 .bind_lvalue_const(),
         )
-    });
+    ));
     PrefixIncrement::prefix_increment((k.as_pointer()).bind_lvalue());
     assert!(
         (((Indirection::indirection((k.as_pointer()).bind_lvalue_const()).read()) == 40)

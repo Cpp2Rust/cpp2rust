@@ -14,10 +14,12 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v1, (CxxVector<CxxVector<i32>>), |v1| {
-        DefaultConstructible::default_constructor((v1))
-    });
-    object!(v2, (CxxVector<i32>), |v2| Constructor::constructor(
+    object!(
+        v1,
+        (CxxVector<CxxVector<i32>>),
+        |v1| Constructor::construct((v1), ())
+    );
+    object!(v2, (CxxVector<i32>), |v2| Constructor::construct(
         (v2),
         (
             (&mut (CxxInitializerList::new((&mut ([1,]) as *const i32), 1)))

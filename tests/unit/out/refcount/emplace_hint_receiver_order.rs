@@ -49,7 +49,7 @@ fn main_0() -> i32 {
                 let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
                     Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
                 });
-                object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+                object!(v, (CxxVector<i32>), |v| Constructor::construct(
                     (v.clone()),
                     (((Rc::new(RefCell::new(CxxInitializerList::new(
                         ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay()),
@@ -80,7 +80,7 @@ fn main_0() -> i32 {
                                 },
                                 temporary!(
                                     __tmp_2,
-                                    Constructor::constructor(
+                                    Constructor::construct(
                                         (__tmp_2.as_pointer()),
                                         ((temporary!(
                                             __tmp_3,
@@ -128,7 +128,7 @@ fn main_0() -> i32 {
                             match (
                                 temporary!(
                                     __tmp_6,
-                                    Constructor::constructor(
+                                    Constructor::construct(
                                         (__tmp_6.as_pointer()),
                                         ((temporary!(
                                             __tmp_7,

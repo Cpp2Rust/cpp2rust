@@ -8,18 +8,8 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(
-    Clone,
-    CppRecord,
-    VaArg,
-    DefaultInitializable,
-    Memberwise,
-    CopyConstructible,
-    CopyAssignable,
-    MoveAssignable,
-    Swappable,
-)]
-#[memberwise(move_constructor)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, CopyAssignable, MoveAssignable)]
 #[byte_size(32)]
 pub struct Holder {
     #[offset(0)]
@@ -28,6 +18,16 @@ pub struct Holder {
     #[offset(8)]
     #[byte_size(24)]
     pub vec_: CxxVector<i32>,
+}
+impl Holder {
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Holder>) {
+        let _a0 = _a0.as_pointer();
+        field!(this, ref_).write(({ (*_a0.upgrade().deref()).ref_.clone() }).clone());
+        Constructor::construct(
+            (field_ptr!(this, vec_)),
+            ((field_ptr!(_a0, vec_)).bind_rvalue(),),
+        );
+    }
 }
 pub fn pick_0(
     a: LvalueRef<CxxVector<i32>>,
@@ -72,7 +72,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay()),
@@ -83,7 +83,7 @@ fn main_0() -> i32 {
     ));
     object!(h, (Holder), |h| {
         (field_ptr!(h.clone(), ref_)).write(v.as_pointer());
-        Constructor::constructor(
+        Constructor::construct(
             (field_ptr!(h.clone(), vec_)),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 ((Rc::new(RefCell::new(Box::<[_]>::from([4, 5])))).decay()),

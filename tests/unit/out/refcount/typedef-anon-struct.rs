@@ -8,6 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Outer_RunInfo {
@@ -18,10 +19,9 @@ pub struct Outer_RunInfo {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 #[byte_size(24)]
 pub struct Outer {
     #[offset(0)]
@@ -29,8 +29,15 @@ pub struct Outer {
     pub runs: CxxVector<Outer_RunInfo>,
 }
 impl Outer {
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Outer>) {
+        let _a0 = _a0.as_pointer();
+        Constructor::construct(
+            (field_ptr!(this, runs)),
+            ((field_ptr!(_a0, runs)).bind_rvalue(),),
+        );
+    }
     pub fn constructor_1(this: Ptr<Self>) {
-        DefaultConstructible::default_constructor((field_ptr!(this, runs)));
+        Constructor::construct((field_ptr!(this, runs)), ());
     }
 }
 pub fn main() {
@@ -60,5 +67,19 @@ fn main_0() -> i32 {
             == 2)
     );
     return 0;
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for Outer_RunInfo {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Outer_RunInfo {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
 }
 pub fn __cpp2rust_init_globals() {}

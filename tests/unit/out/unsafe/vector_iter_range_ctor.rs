@@ -10,8 +10,8 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, i32)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct Degrees {
     pub value: i32,
 }
@@ -23,6 +23,7 @@ impl Degrees {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Reading {
     pub raw_: i32,
@@ -33,36 +34,10 @@ impl Reading {
         return (((*this).raw_ as i64) * (10_i64));
     }
 }
-operators!(
-    Reading,
-    is_equal = |__lhs, __rhs| {
-        ((Reading::to_i64(LvalueRef::bind(&raw const (*__lhs))))
-            == (Reading::to_i64(LvalueRef::bind(&raw const (*__rhs)))))
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ((Reading::to_i64(LvalueRef::bind(&raw const (*__lhs))))
-            != (Reading::to_i64(LvalueRef::bind(&raw const (*__rhs)))))
-    },
-    is_less = |__lhs, __rhs| {
-        ((Reading::to_i64(LvalueRef::bind(&raw const (*__lhs))))
-            < (Reading::to_i64(LvalueRef::bind(&raw const (*__rhs)))))
-    },
-    is_greater = |__lhs, __rhs| {
-        ((Reading::to_i64(LvalueRef::bind(&raw const (*__lhs))))
-            > (Reading::to_i64(LvalueRef::bind(&raw const (*__rhs)))))
-    },
-    is_less_equal = |__lhs, __rhs| {
-        ((Reading::to_i64(LvalueRef::bind(&raw const (*__lhs))))
-            <= (Reading::to_i64(LvalueRef::bind(&raw const (*__rhs)))))
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        ((Reading::to_i64(LvalueRef::bind(&raw const (*__lhs))))
-            >= (Reading::to_i64(LvalueRef::bind(&raw const (*__rhs)))))
-    },
-);
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Counter {
     pub hits: i32,
@@ -70,9 +45,8 @@ pub struct Counter {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, LvalueRef<Counter >)]
-#[constructor(constructor_2, LvalueRef<Const<Counter >>)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct Observer {
     pub seen: i32,
     pub mutated: bool,
@@ -92,7 +66,8 @@ impl Observer {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct Entry {
     pub key: i32,
     pub mutated: bool,
@@ -129,7 +104,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: *mut u32 = ZeroInitialization::zero_init());
         temporary!(__tmp_1: *mut u32 = ZeroInitialization::zero_init());
         {
-            Constructor::constructor((v1), ());
+            Constructor::construct((v1), ());
             let mut __pos = CxxVector::<u32, CxxAllocator<u32>>::end((v1).bind_lvalue());
             CxxVector::<u32, CxxAllocator<u32>>::insert_iterators(
                 (v1).bind_lvalue(),
@@ -137,11 +112,6 @@ unsafe fn main_0() -> i32 {
                 (temporary!(__tmp_0 = src.as_mut_ptr())).bind_parameter_object(),
                 (temporary!(__tmp_1 = src.as_mut_ptr().offset((3) as isize)))
                     .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *mut u32);
-                    __return.write((*__arg0));
-                },
             );
         }
     });
@@ -155,7 +125,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_2: *mut u32 = ZeroInitialization::zero_init());
         temporary!(__tmp_3: *mut u32 = ZeroInitialization::zero_init());
         {
-            Constructor::constructor((v2), ());
+            Constructor::construct((v2), ());
             let mut __pos = CxxVector::<u64, CxxAllocator<u64>>::end((v2).bind_lvalue());
             CxxVector::<u64, CxxAllocator<u64>>::insert_iterators(
                 (v2).bind_lvalue(),
@@ -163,11 +133,6 @@ unsafe fn main_0() -> i32 {
                 (temporary!(__tmp_2 = src.as_mut_ptr())).bind_parameter_object(),
                 (temporary!(__tmp_3 = src.as_mut_ptr().offset((3) as isize)))
                     .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *mut u32);
-                    __return.write(((*__arg0) as u64));
-                },
             );
         }
     });
@@ -181,7 +146,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_4: *mut u32 = ZeroInitialization::zero_init());
         temporary!(__tmp_5: *mut u32 = ZeroInitialization::zero_init());
         {
-            Constructor::constructor((v3), ());
+            Constructor::construct((v3), ());
             let mut __pos = CxxVector::<i32, CxxAllocator<i32>>::end((v3).bind_lvalue());
             CxxVector::<i32, CxxAllocator<i32>>::insert_iterators(
                 (v3).bind_lvalue(),
@@ -189,11 +154,6 @@ unsafe fn main_0() -> i32 {
                 (temporary!(__tmp_4 = src.as_mut_ptr())).bind_parameter_object(),
                 (temporary!(__tmp_5 = src.as_mut_ptr().offset((3) as isize)))
                     .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *mut u32);
-                    __return.write(((*__arg0) as i32));
-                },
             );
         }
     });
@@ -208,18 +168,13 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_6: *const u32 = ZeroInitialization::zero_init());
         temporary!(__tmp_7: *const u32 = ZeroInitialization::zero_init());
         {
-            Constructor::constructor((v4), ());
+            Constructor::construct((v4), ());
             let mut __pos = CxxVector::<u32, CxxAllocator<u32>>::end((v4).bind_lvalue());
             CxxVector::<u32, CxxAllocator<u32>>::insert_iterators(
                 (v4).bind_lvalue(),
                 ParameterObject::bind(&raw mut __pos),
                 (temporary!(__tmp_6 = src1.as_ptr())).bind_parameter_object(),
                 (temporary!(__tmp_7 = (src1).as_ptr().add((src1).len()))).bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *const u32);
-                    __return.write((*__arg0));
-                },
             );
         }
     });
@@ -242,18 +197,13 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_9: *const u8 = ZeroInitialization::zero_init());
         temporary!(__tmp_10: *const u8 = ZeroInitialization::zero_init());
         {
-            Constructor::constructor((v5), ());
+            Constructor::construct((v5), ());
             let mut __pos = CxxVector::<u8, CxxAllocator<u8>>::end((v5).bind_lvalue());
             CxxVector::<u8, CxxAllocator<u8>>::insert_iterators(
                 (v5).bind_lvalue(),
                 ParameterObject::bind(&raw mut __pos),
                 (temporary!(__tmp_9 = start)).bind_parameter_object(),
                 (temporary!(__tmp_10 = start.offset((len) as isize))).bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *const u8);
-                    __return.write((*__arg0));
-                },
             );
         }
     });
@@ -273,7 +223,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_11: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
         temporary!(__tmp_12: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
         {
-            Constructor::constructor((v6), ());
+            Constructor::construct((v6), ());
             let mut __pos =
                 CxxVector::<(i32, i32), CxxAllocator<(i32, i32)>>::end((v6).bind_lvalue());
             CxxVector::<(i32, i32), CxxAllocator<(i32, i32)>>::insert_iterators(
@@ -283,28 +233,6 @@ unsafe fn main_0() -> i32 {
                     .bind_parameter_object(),
                 (temporary!(__tmp_12, (&raw mut __tmp_12).write((m).end())))
                     .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *mut (i32, i32));
-                    {
-                        {
-                            let (__return, (__arg0,)) = (
-                                &raw mut (*(__return)).0,
-                                ((&(*__arg0).0).bind_lvalue_const(),),
-                            );
-                            let __arg0 = (__arg0.as_ptr() as *const i32);
-                            __return.write((*__arg0));
-                        };
-                        {
-                            let (__return, (__arg0,)) = (
-                                &raw mut (*(__return)).1,
-                                ((&(*__arg0).1).bind_lvalue_const(),),
-                            );
-                            let __arg0 = (__arg0.as_ptr() as *const i32);
-                            __return.write((*__arg0));
-                        };
-                    };
-                },
             );
         }
     });
@@ -351,7 +279,7 @@ unsafe fn main_0() -> i32 {
                 (&mut v6).bind_lvalue(),
                 (temporary!(
                     __tmp_13,
-                    Constructor::constructor(
+                    Constructor::construct(
                         (&raw mut __tmp_13),
                         ((temporary!(
                             __tmp_14,
@@ -374,28 +302,6 @@ unsafe fn main_0() -> i32 {
                     .bind_parameter_object(),
                 (temporary!(__tmp_17, (&raw mut __tmp_17).write((m).end())))
                     .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *mut (i32, i32));
-                    {
-                        {
-                            let (__return, (__arg0,)) = (
-                                &raw mut (*(__return)).0,
-                                ((&(*__arg0).0).bind_lvalue_const(),),
-                            );
-                            let __arg0 = (__arg0.as_ptr() as *const i32);
-                            __return.write((*__arg0));
-                        };
-                        {
-                            let (__return, (__arg0,)) = (
-                                &raw mut (*(__return)).1,
-                                ((&(*__arg0).1).bind_lvalue_const(),),
-                            );
-                            let __arg0 = (__arg0.as_ptr() as *const i32);
-                            __return.write((*__arg0));
-                        };
-                    };
-                },
             ));
         }
     };
@@ -427,7 +333,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_18: *mut i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_19: *mut i32 = ZeroInitialization::zero_init());
         {
-            Constructor::constructor((v7), ());
+            Constructor::construct((v7), ());
             let mut __pos = CxxVector::<Degrees, CxxAllocator<Degrees>>::end((v7).bind_lvalue());
             CxxVector::<Degrees, CxxAllocator<Degrees>>::insert_iterators(
                 (v7).bind_lvalue(),
@@ -435,11 +341,6 @@ unsafe fn main_0() -> i32 {
                 (temporary!(__tmp_18 = ints.as_mut_ptr())).bind_parameter_object(),
                 (temporary!(__tmp_19 = ints.as_mut_ptr().offset((3) as isize)))
                     .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *mut i32);
-                    Degrees::constructor_1(__return, (*__arg0));
-                },
             );
         }
     });
@@ -453,7 +354,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_20: *mut Reading = ZeroInitialization::zero_init());
         temporary!(__tmp_21: *mut Reading = ZeroInitialization::zero_init());
         {
-            Constructor::constructor((v8), ());
+            Constructor::construct((v8), ());
             let mut __pos = CxxVector::<i64, CxxAllocator<i64>>::end((v8).bind_lvalue());
             CxxVector::<i64, CxxAllocator<i64>>::insert_iterators(
                 (v8).bind_lvalue(),
@@ -461,11 +362,6 @@ unsafe fn main_0() -> i32 {
                 (temporary!(__tmp_20 = readings.as_mut_ptr())).bind_parameter_object(),
                 (temporary!(__tmp_21 = readings.as_mut_ptr().offset((2) as isize)))
                     .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *mut Reading);
-                    __return.write(Reading::to_i64(LvalueRef::bind(&raw const (*__arg0))));
-                },
             );
         }
     });
@@ -478,7 +374,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_22: *mut Counter = ZeroInitialization::zero_init());
         temporary!(__tmp_23: *mut Counter = ZeroInitialization::zero_init());
         {
-            Constructor::constructor((v9), ());
+            Constructor::construct((v9), ());
             let mut __pos = CxxVector::<Observer, CxxAllocator<Observer>>::end((v9).bind_lvalue());
             CxxVector::<Observer, CxxAllocator<Observer>>::insert_iterators(
                 (v9).bind_lvalue(),
@@ -486,11 +382,6 @@ unsafe fn main_0() -> i32 {
                 (temporary!(__tmp_22 = counters.as_mut_ptr())).bind_parameter_object(),
                 (temporary!(__tmp_23 = counters.as_mut_ptr().offset((2) as isize)))
                     .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *mut Counter);
-                    Observer::constructor_1(__return, LvalueRef::bind(__arg0));
-                },
             );
         }
     });
@@ -509,7 +400,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_24: *const Counter = ZeroInitialization::zero_init());
         temporary!(__tmp_25: *const Counter = ZeroInitialization::zero_init());
         {
-            Constructor::constructor((v10), ());
+            Constructor::construct((v10), ());
             let mut __pos = CxxVector::<Observer, CxxAllocator<Observer>>::end((v10).bind_lvalue());
             CxxVector::<Observer, CxxAllocator<Observer>>::insert_iterators(
                 (v10).bind_lvalue(),
@@ -517,11 +408,6 @@ unsafe fn main_0() -> i32 {
                 (temporary!(__tmp_24 = const_counters)).bind_parameter_object(),
                 (temporary!(__tmp_25 = const_counters.offset((2) as isize)))
                     .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *const Counter);
-                    Observer::constructor_2(__return, LvalueRef::bind(__arg0));
-                },
             );
         }
     });
@@ -544,7 +430,7 @@ unsafe fn main_0() -> i32 {
                 (&mut v10).bind_lvalue(),
                 (temporary!(
                     __tmp_26,
-                    Constructor::constructor(
+                    Constructor::construct(
                         (&raw mut __tmp_26),
                         ((temporary!(
                             __tmp_27,
@@ -556,11 +442,6 @@ unsafe fn main_0() -> i32 {
                 .bind_parameter_object(),
                 (&mut (counters.as_mut_ptr())).bind_parameter_object(),
                 (&mut (counters.as_mut_ptr().offset((1) as isize))).bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *mut Counter);
-                    Observer::constructor_1(__return, LvalueRef::bind(__arg0));
-                },
             ));
         }
     };
@@ -574,7 +455,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_28: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
         temporary!(__tmp_29: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
         {
-            Constructor::constructor((v11), ());
+            Constructor::construct((v11), ());
             let mut __pos = CxxVector::<Entry, CxxAllocator<Entry>>::end((v11).bind_lvalue());
             CxxVector::<Entry, CxxAllocator<Entry>>::insert_iterators(
                 (v11).bind_lvalue(),
@@ -583,11 +464,6 @@ unsafe fn main_0() -> i32 {
                     .bind_parameter_object(),
                 (temporary!(__tmp_29, (&raw mut __tmp_29).write((m).end())))
                     .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *mut (i32, i32));
-                    Entry::constructor_1(__return, LvalueRef::bind(__arg0));
-                },
             );
         }
     });
@@ -605,7 +481,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_30: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
         temporary!(__tmp_31: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
         {
-            Constructor::constructor((v12), ());
+            Constructor::construct((v12), ());
             let mut __pos = CxxVector::<Entry, CxxAllocator<Entry>>::end((v12).bind_lvalue());
             CxxVector::<Entry, CxxAllocator<Entry>>::insert_iterators(
                 (v12).bind_lvalue(),
@@ -614,11 +490,6 @@ unsafe fn main_0() -> i32 {
                     .bind_parameter_object(),
                 (temporary!(__tmp_31, (&raw mut __tmp_31).write((*cm).end())))
                     .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *const (i32, i32));
-                    Entry::constructor_2(__return, LvalueRef::bind(__arg0));
-                },
             );
         }
     });
@@ -629,5 +500,67 @@ unsafe fn main_0() -> i32 {
             && (((m).subscript_move((&mut (3)), || 0_i32).read()) == (31)))
     );
     return 0;
+}
+impl Constructor<(LvalueRef<i32>,)> for Degrees {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<i32>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut i32);
+        Degrees::constructor_1(__return, (*args));
+    }
+}
+impl Constructor<(LvalueRef<Counter>,)> for Observer {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Counter>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Counter);
+        Observer::constructor_1(__return, LvalueRef::bind(args));
+    }
+}
+impl Constructor<(LvalueRef<Const<Counter>>,)> for Observer {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Counter>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Counter);
+        Observer::constructor_2(__return, LvalueRef::bind(args));
+    }
+}
+impl Constructor<(LvalueRef<(i32, i32)>,)> for Entry {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<(i32, i32)>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut (i32, i32));
+        Entry::constructor_1(__return, LvalueRef::bind(args));
+    }
+}
+impl Constructor<(LvalueRef<Const<(i32, i32)>>,)> for Entry {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<(i32, i32)>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const (i32, i32));
+        Entry::constructor_2(__return, LvalueRef::bind(args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Degrees {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
+}
+impl ConversionFunction<i64> for Reading {
+    unsafe fn convert(__return: *mut i64, from: RvalueRef<Self>) {
+        let from = (from.as_ptr() as *mut Self);
+        __return.write(Self::to_i64(LvalueRef::bind(&(*from))));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Observer {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Entry {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

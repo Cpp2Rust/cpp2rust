@@ -8,7 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn test_0() {
-    object!(src, (CxxVector<i32>), |src| Constructor::constructor(
+    object!(src, (CxxVector<i32>), |src| Constructor::construct(
         (src),
         (
             (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
@@ -17,9 +17,10 @@ pub unsafe fn test_0() {
     ));
     object!(it, (RandomAccessIterator<i32>), |it| (it)
         .write(CxxVector::begin((&mut src).bind_lvalue())));
-    object!(dst, (CxxVector<i32>), |dst| {
-        MoveConstructible::move_constructor((dst), (&mut src).bind_rvalue())
-    });
+    object!(dst, (CxxVector<i32>), |dst| Constructor::construct(
+        (dst),
+        ((&mut src).bind_rvalue(),)
+    ));
     assert!(
         ((&mut (*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32))
             as *mut i32)
@@ -29,16 +30,17 @@ pub unsafe fn test_0() {
     assert!(((Indirection::indirection((&mut it).bind_lvalue_const()).read()) == (1)));
 }
 pub unsafe fn test_1() {
-    object!(src, (CxxVector<i32>), |src| Constructor::constructor(
+    object!(src, (CxxVector<i32>), |src| Constructor::construct(
         (src),
         (
             (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
                 .bind_parameter_object(),
         )
     ));
-    object!(dst, (CxxVector<i32>), |dst| {
-        DefaultConstructible::default_constructor((dst))
-    });
+    object!(dst, (CxxVector<i32>), |dst| Constructor::construct(
+        (dst),
+        ()
+    ));
     object!(it, (RandomAccessIterator<i32>), |it| (it)
         .write(CxxVector::begin((&mut src).bind_lvalue())));
     MoveAssignable::move_assign((&mut dst).bind_lvalue(), (&mut src).bind_rvalue());
@@ -52,14 +54,14 @@ pub unsafe fn test_1() {
     assert!(((Indirection::indirection((&mut it).bind_lvalue_const()).read()) == (2)));
 }
 pub unsafe fn test_2() {
-    object!(a, (CxxVector<i32>), |a| Constructor::constructor(
+    object!(a, (CxxVector<i32>), |a| Constructor::construct(
         (a),
         (
             (&mut (CxxInitializerList::new((&mut ([1, 2,]) as *const i32), 2)))
                 .bind_parameter_object(),
         )
     ));
-    object!(b, (CxxVector<i32>), |b| Constructor::constructor(
+    object!(b, (CxxVector<i32>), |b| Constructor::construct(
         (b),
         (
             (&mut (CxxInitializerList::new((&mut ([3,]) as *const i32), 1)))

@@ -10,6 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p2_non_const_conversion_function_Gauge {
     pub value: i64,
@@ -31,6 +32,7 @@ pub unsafe fn test_0() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p2_implicit_conversion_function_Ratio {
     pub numerator: i32,
@@ -42,41 +44,6 @@ impl p2_implicit_conversion_function_Ratio {
         return (((*this).numerator) / ((*this).denominator));
     }
 }
-operators!(
-    p2_implicit_conversion_function_Ratio,
-    is_equal = |__lhs, __rhs| {
-        ((p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind(&raw const (*__lhs))))
-            == (p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                &raw const (*__rhs),
-            ))))
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ((p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind(&raw const (*__lhs))))
-            != (p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                &raw const (*__rhs),
-            ))))
-    },
-    is_less = |__lhs, __rhs| {
-        ((p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind(&raw const (*__lhs))))
-            < (p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind(&raw const (*__rhs)))))
-    },
-    is_greater = |__lhs, __rhs| {
-        ((p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind(&raw const (*__lhs))))
-            > (p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind(&raw const (*__rhs)))))
-    },
-    is_less_equal = |__lhs, __rhs| {
-        ((p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind(&raw const (*__lhs))))
-            <= (p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                &raw const (*__rhs),
-            ))))
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        ((p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind(&raw const (*__lhs))))
-            >= (p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                &raw const (*__rhs),
-            ))))
-    },
-);
 pub unsafe fn test_1() {
     let mut ratio: p2_implicit_conversion_function_Ratio = p2_implicit_conversion_function_Ratio {
         numerator: 9,
@@ -99,28 +66,14 @@ pub unsafe fn test_1() {
         }),
     );
     object!(converted, ((i32, i64)), |converted| {
-        {
-            let (__return, (__arg0,)) = (
-                &raw mut (*(converted)).0,
-                ((&(source).0).bind_lvalue_const(),),
-            );
-            let __arg0 = (__arg0.as_ptr() as *const p2_implicit_conversion_function_Ratio);
-            __return.write(p2_implicit_conversion_function_Ratio::to_i32(
-                LvalueRef::bind(&raw const (*__arg0)),
-            ));
-        };
-        {
-            let (__return, (__arg0,)) = (
-                &raw mut (*(converted)).1,
-                ((&(source).1).bind_lvalue_const(),),
-            );
-            let __arg0 = (__arg0.as_ptr() as *const p2_implicit_conversion_function_Ratio);
-            __return.write(
-                (p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind(
-                    &raw const (*__arg0),
-                )) as i64),
-            );
-        };
+        <i32 as Constructor<_>>::construct(
+            &raw mut (*(converted)).0,
+            ((&raw const (source).0).bind_lvalue_const(),),
+        );
+        <i64 as Constructor<_>>::construct(
+            &raw mut (*(converted)).1,
+            ((&raw const (source).1).bind_lvalue_const(),),
+        );
     });
     assert!(
         (((*(((&raw const (*(&mut converted as *const (i32, i64))).0).bind_lvalue_const()).as_ptr()
@@ -134,6 +87,7 @@ pub unsafe fn test_1() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p2_explicit_conversion_function_Flag {
     pub value: i32,
@@ -156,20 +110,10 @@ pub unsafe fn test_2() {
     assert!((cast));
 }
 #[repr(C)]
-#[derive(
-    TypeTraits,
-    CppRecord,
-    DefaultInitializable,
-    TriviallyDestructible,
-    Memberwise,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<p2_conversion_function_to_class_Celsius >>)]
 pub struct p2_conversion_function_to_class_Celsius {
     pub degrees: i32,
 }
@@ -188,6 +132,7 @@ impl p2_conversion_function_to_class_Celsius {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p2_conversion_function_to_class_Kelvin {
     pub degrees: i32,
@@ -223,6 +168,7 @@ pub unsafe fn test_3() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_conversion_function_to_reference_Holder {
     pub value: i32,
@@ -255,5 +201,17 @@ unsafe fn main_0() -> i32 {
     test_3();
     test_4();
     return 0;
+}
+impl ConversionFunction<i32> for p2_implicit_conversion_function_Ratio {
+    unsafe fn convert(__return: *mut i32, from: RvalueRef<Self>) {
+        let from = (from.as_ptr() as *mut Self);
+        __return.write(Self::to_i32(LvalueRef::bind(&(*from))));
+    }
+}
+impl ConversionFunction<i64> for p2_implicit_conversion_function_Ratio {
+    unsafe fn convert(__return: *mut i64, from: RvalueRef<Self>) {
+        let from = (from.as_ptr() as *mut Self);
+        __return.write((Self::to_i32(LvalueRef::bind(&(*from))) as i64));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

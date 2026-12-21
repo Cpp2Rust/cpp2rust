@@ -10,16 +10,19 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct Holder {
     pub v: CxxVector<i32>,
 }
 impl Holder {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Holder>) {
+        let _a0 = (_a0.as_ptr() as *mut Holder);
+        Constructor::construct((&raw mut (*this).v), ((&mut (*_a0).v).bind_rvalue(),));
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor((&raw mut (*this).v));
+        Constructor::construct((&raw mut (*this).v), ());
     }
 }
 pub unsafe fn write_through_0(mut p: *mut i32) {
@@ -32,9 +35,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, (CxxVector<i32>), |v| {
-        DefaultConstructible::default_constructor((v))
-    });
+    object!(v, (CxxVector<i32>), |v| Constructor::construct((v), ()));
     CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (10)).bind_rvalue());
     CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (20)).bind_rvalue());
     let mut p: *mut CxxVector<i32> = (&mut v as *mut CxxVector<i32>);

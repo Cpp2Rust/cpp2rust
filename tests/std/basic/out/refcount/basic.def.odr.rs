@@ -9,20 +9,10 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static copyCount_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    TypeTraits,
-    CppRecord,
-    DefaultInitializable,
-    TriviallyDestructible,
-    Memberwise,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<HasConstexprCtor >>)]
 #[byte_size(4)]
 pub struct HasConstexprCtor {
     #[offset(0)]
@@ -53,11 +43,10 @@ thread_local!(
 thread_local!(
     pub static useCount_4: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits, CppRecord, Memberwise, MoveConstructible, MoveAssignable, Swappable)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
-#[constructor(constructor_2, LvalueRef<Const<LifetimeTracked >>)]
 #[byte_size(4)]
 pub struct LifetimeTracked {
     #[offset(0)]
@@ -229,10 +218,17 @@ pub trait p4_1_pure_virtual_without_definition_HasPureVirtual {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(
-    Copy, Clone, CppRecord, VaArg, Destructible, TriviallyDestructible, Copyable, Constructors,
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    Destructible,
+    TriviallyDestructible,
+    CopyAssignable,
+    MoveAssignable,
 )]
-#[constructor(constructor_1)]
 #[byte_size(8)]
 pub struct p4_1_pure_virtual_without_definition_OverridesPureVirtual {}
 impl p4_1_pure_virtual_without_definition_OverridesPureVirtual {
@@ -282,6 +278,7 @@ pub fn test_14() {
     let r: Ptr<LifetimeTracked> = t.as_pointer();
     let f: Value<FnPtr<fn()>> = Rc::new(RefCell::new(lambda!(
         {
+            #[copy_constructor(LifetimeTracked::constructor_2)]
             let r: Value<LifetimeTracked> = Rc::new(RefCell::new({
                 let __v: Value<LifetimeTracked> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -320,6 +317,7 @@ pub fn test_16() {
     object!(k, HasConstexprCtor::constructor_1(5));
     let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
         {
+            #[copy_constructor(HasConstexprCtor::constructor_2)]
             let k: Value<HasConstexprCtor> = Rc::new(RefCell::new({
                 let __v: Value<HasConstexprCtor> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
@@ -352,20 +350,10 @@ pub fn test_17() {
 thread_local!(
     pub static copies_18: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-#[derive(
-    TypeTraits,
-    CppRecord,
-    DefaultInitializable,
-    TriviallyDestructible,
-    Memberwise,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<p5_2_mutable_subobject_is_odr_used_HasMutableMember >>)]
 #[byte_size(8)]
 pub struct p5_2_mutable_subobject_is_odr_used_HasMutableMember {
     #[offset(0)]
@@ -395,6 +383,7 @@ pub fn test_19() {
     );
     let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
         {
+            #[copy_constructor(p5_2_mutable_subobject_is_odr_used_HasMutableMember::constructor_2)]
             let k: Value<p5_2_mutable_subobject_is_odr_used_HasMutableMember> =
                 Rc::new(RefCell::new({
                     let __v: Value<p5_2_mutable_subobject_is_odr_used_HasMutableMember> =
@@ -414,10 +403,10 @@ pub fn test_19() {
     assert!(({ (({ (*f.borrow()).call() }) == 5) }));
     assert!((copies_18.with(|rc| *rc.borrow()) == 1));
 }
-#[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
-#[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[memberwise(move_assign, copy_assign)]
 #[byte_size(8)]
 pub struct p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
     #[offset(0)]
@@ -428,6 +417,22 @@ pub struct p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
     pub b: LifetimeTracked,
 }
 impl p6_unevaluated_binding_needs_no_capture_HasTwoMembers {
+    pub fn constructor_2(
+        this: Ptr<Self>,
+        _a0: LvalueRef<Const<p6_unevaluated_binding_needs_no_capture_HasTwoMembers>>,
+    ) {
+        let _a0 = _a0.as_pointer();
+        LifetimeTracked::constructor_2(field_ptr!(this, a), LvalueRef::bind(field_ptr!(_a0, a)));
+        LifetimeTracked::constructor_2(field_ptr!(this, b), LvalueRef::bind(field_ptr!(_a0, b)));
+    }
+    pub fn constructor_3(
+        this: Ptr<Self>,
+        _a0: RvalueRef<p6_unevaluated_binding_needs_no_capture_HasTwoMembers>,
+    ) {
+        let _a0 = _a0.as_pointer();
+        LifetimeTracked::constructor_2(field_ptr!(this, a), LvalueRef::bind(field_ptr!(_a0, a)));
+        LifetimeTracked::constructor_2(field_ptr!(this, b), LvalueRef::bind(field_ptr!(_a0, b)));
+    }
     pub fn constructor_1(this: Ptr<Self>) {
         LifetimeTracked::constructor_1(field_ptr!(this, a));
         LifetimeTracked::constructor_1(field_ptr!(this, b));
@@ -455,10 +460,10 @@ pub fn test_20() {
     assert!((copyCount_2.with(|rc| *rc.borrow()) == 0));
     assert!((useCount_4.with(|rc| *rc.borrow()) == 0));
 }
-#[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
-#[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[memberwise(move_assign, copy_assign)]
 #[byte_size(8)]
 pub struct p7_member_access_captures_this_HasMemberUsedInLambda {
     #[offset(0)]
@@ -480,6 +485,22 @@ impl p7_member_access_captures_this_HasMemberUsedInLambda {
                 return (*this_.borrow()).with(|__s| __s.n);
             }
         );
+    }
+    pub fn constructor_2(
+        this: Ptr<Self>,
+        _a0: LvalueRef<Const<p7_member_access_captures_this_HasMemberUsedInLambda>>,
+    ) {
+        let _a0 = _a0.as_pointer();
+        LifetimeTracked::constructor_2(field_ptr!(this, x), LvalueRef::bind(field_ptr!(_a0, x)));
+        field!(this, n).write(_a0.with(|__s| __s.n));
+    }
+    pub fn constructor_3(
+        this: Ptr<Self>,
+        _a0: RvalueRef<p7_member_access_captures_this_HasMemberUsedInLambda>,
+    ) {
+        let _a0 = _a0.as_pointer();
+        LifetimeTracked::constructor_2(field_ptr!(this, x), LvalueRef::bind(field_ptr!(_a0, x)));
+        field!(this, n).write({ (*_a0.upgrade().deref()).n });
     }
     pub fn constructor_1(this: Ptr<Self>) {
         LifetimeTracked::constructor_1(field_ptr!(this, x));
@@ -507,10 +528,10 @@ pub fn test_22() {
     assert!(({ (*c.borrow()).x.uses } == 2));
     assert!((copyCount_2.with(|rc| *rc.borrow()) == 0));
 }
-#[derive(TypeTraits, CppRecord, Destructible, Memberwise, Swappable)]
-#[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[memberwise(move_assign, copy_assign)]
 #[byte_size(4)]
 pub struct p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
     #[offset(0)]
@@ -525,6 +546,20 @@ impl p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda {
                 return 4usize;
             }
         });
+    }
+    pub fn constructor_2(
+        this: Ptr<Self>,
+        _a0: LvalueRef<Const<p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda>>,
+    ) {
+        let _a0 = _a0.as_pointer();
+        LifetimeTracked::constructor_2(field_ptr!(this, x), LvalueRef::bind(field_ptr!(_a0, x)));
+    }
+    pub fn constructor_3(
+        this: Ptr<Self>,
+        _a0: RvalueRef<p7_unevaluated_this_needs_no_capture_HasMemberUsedInLambda>,
+    ) {
+        let _a0 = _a0.as_pointer();
+        LifetimeTracked::constructor_2(field_ptr!(this, x), LvalueRef::bind(field_ptr!(_a0, x)));
     }
     pub fn constructor_1(this: Ptr<Self>) {
         LifetimeTracked::constructor_1(field_ptr!(this, x));
@@ -572,10 +607,9 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, Memberwise, CopyConstructible, Movable)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
 #[byte_size(1)]
 pub struct p9_destructor_not_potentially_invoked_HasUndefinedDestructor {}
 impl p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
@@ -596,19 +630,10 @@ pub fn test_28() {
 thread_local!(
     pub static ctor_calls_29: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-#[derive(
-    TypeTraits,
-    CppRecord,
-    Destructible,
-    TriviallyDestructible,
-    Memberwise,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
 #[byte_size(4)]
 pub struct p9_unused_copy_constructor_HasUndefinedCopyCtor {
     #[offset(0)]
@@ -637,18 +662,8 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(
-    Copy,
-    Clone,
-    CppRecord,
-    VaArg,
-    Destructible,
-    TriviallyDestructible,
-    CopyConstructible,
-    Movable,
-    Constructors,
-)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Destructible, TriviallyDestructible, MoveAssignable)]
 #[byte_size(1)]
 pub struct p9_unused_implicit_assignment_HasUndefinedCopyAssignment {}
 impl p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
@@ -658,10 +673,17 @@ impl p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(
-    Copy, Clone, CppRecord, VaArg, Destructible, TriviallyDestructible, Copyable, Constructors,
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    Destructible,
+    TriviallyDestructible,
+    CopyAssignable,
+    MoveAssignable,
 )]
-#[constructor(constructor_1)]
 #[byte_size(1)]
 pub struct p9_unused_implicit_assignment_HasMemberWithUndefinedCopyAssignment {
     #[offset(0)]
@@ -824,13 +846,6 @@ impl Destructible for p9_destructor_not_potentially_invoked_HasUndefinedDestruct
     fn destroy(this: LvalueRef<Self>) {
         unreachable!(
             "p9_destructor_not_potentially_invoked_HasUndefinedDestructor::destroy is never defined"
-        )
-    }
-}
-impl Constructor<(LvalueRef<Const<Self>>,)> for p9_unused_copy_constructor_HasUndefinedCopyCtor {
-    fn constructor(this: Ptr<Self>, _: (LvalueRef<Const<Self>>,)) {
-        unreachable!(
-            "p9_unused_copy_constructor_HasUndefinedCopyCtor::copy_constructor is never defined"
         )
     }
 }

@@ -19,9 +19,10 @@ unsafe fn main_0() -> i32 {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     (*(((a).subscript_move((&mut (1)), || 0_i32)).as_ptr() as *mut i32)) = 10;
-    object!(b, (Map<i32, (i32, i32)>), |b| {
-        CopyConstructible::copy_constructor((b), (&raw const *(&mut a)).bind_lvalue_const())
-    });
+    object!(b, (Map<i32, (i32, i32)>), |b| Constructor::construct(
+        (b),
+        ((&raw const *(&mut a)).bind_lvalue_const(),)
+    ));
     (*(((b).subscript_move((&mut (1)), || 0_i32)).as_ptr() as *mut i32)) = 20;
     assert!((((a).subscript_move((&mut (1)), || 0_i32).read()) == (10)));
     let mut x: Map<i32, (i32, i32)> = Map::new();
@@ -29,9 +30,10 @@ unsafe fn main_0() -> i32 {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     (*(((x).subscript_move((&mut (2)), || 0_i32)).as_ptr() as *mut i32)) = 3;
-    object!(y, (Map<i32, (i32, i32)>), |y| {
-        CopyConstructible::copy_constructor((y), (&raw const *(&mut x)).bind_lvalue_const())
-    });
+    object!(y, (Map<i32, (i32, i32)>), |y| Constructor::construct(
+        (y),
+        ((&raw const *(&mut x)).bind_lvalue_const(),)
+    ));
     (*(((y).subscript_move((&mut (2)), || 0_i32)).as_ptr() as *mut i32)) = 4;
     assert!((((x).subscript_move((&mut (2)), || 0_i32).read()) == (3)));
     return 0;

@@ -10,6 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Item {
     pub key: i32,
@@ -32,9 +33,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, (CxxVector<Item>), |v| {
-        DefaultConstructible::default_constructor((v))
-    });
+    object!(v, (CxxVector<Item>), |v| Constructor::construct((v), ()));
     CxxVector::push_back_rvalue(
         (&mut v).bind_lvalue(),
         (&mut (Item { key: 3, value: 30 })).bind_rvalue(),
@@ -186,5 +185,12 @@ unsafe fn main_0() -> i32 {
         })
     );
     return 0;
+}
+impl Constructor<(RvalueRef<Self>,)> for Item {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

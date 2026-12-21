@@ -36,7 +36,7 @@ fn f4<T1: ZeroInitialization + MoveConstructible + ByteRepr, const T2: usize>(
     ret.write((0..T2).map(|_| ZeroInitialization::zero_init()).collect());
     let __p: Ptr<T1> = ret.decay();
     for __i in 0..T2 {
-        Constructor::constructor(__p.offset(__i), (a0.offset(__i).bind_rvalue(),));
+        Constructor::construct(__p.offset(__i), (a0.offset(__i).bind_rvalue(),));
     }
 }
 
@@ -57,7 +57,7 @@ fn f6<T1: ZeroInitialization + CopyConstructible + ByteRepr, const T2: usize>(
     ret.write((0..T2).map(|_| ZeroInitialization::zero_init()).collect());
     let __p: Ptr<T1> = ret.decay();
     for __i in 0..T2 {
-        CopyConstructible::copy_constructor(__p.offset(__i), a0.offset(__i).bind_lvalue_const());
+        Constructor::construct(__p.offset(__i), (a0.offset(__i).bind_lvalue_const(),));
     }
 }
 

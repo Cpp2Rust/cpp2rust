@@ -2,8 +2,9 @@
 // Distributed under the MIT license that can be found in the LICENSE file.
 
 use crate::{
-    ByteRepr, Constructor, ConstructorUnsafe, LvalueRef, LvalueRefUnsafe, MoveAssignable,
-    MoveAssignableUnsafe, Ptr, RvalueRef, RvalueRefUnsafe, Swappable, SwappableUnsafe, Value,
+    AssignableFrom, AssignableFromUnsafe, ByteRepr, Constructor, ConstructorUnsafe, LvalueRef,
+    LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe, Ptr, RvalueRef, RvalueRefUnsafe,
+    Swappable, SwappableUnsafe, Value,
 };
 
 pub trait CppArray<T> {}
@@ -58,7 +59,7 @@ impl<T> Constructor<(RvalueRef<Self>,)> for Option<Value<T>>
 where
     Self: ByteRepr,
 {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<Self>,)) {
+    fn construct(this: Ptr<Self>, (src,): (RvalueRef<Self>,)) {
         let value = src.as_pointer().with_mut(Option::take);
         this.with_mut(|dst| *dst = value);
     }
@@ -76,7 +77,7 @@ where
 }
 
 impl<T: ?Sized> ConstructorUnsafe<(RvalueRefUnsafe<Self>,)> for Option<Box<T>> {
-    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<Self>,)) {
+    unsafe fn construct(this: *mut Self, (src,): (RvalueRefUnsafe<Self>,)) {
         let src = src.as_ptr();
         unsafe { std::ptr::write(this, (*src).take()) }
     }
@@ -89,6 +90,28 @@ impl<T: ?Sized> MoveAssignableUnsafe for Option<Box<T>> {
     ) -> LvalueRefUnsafe<Self> {
         let src = src.as_ptr();
         unsafe { *this.as_ptr() = (*src).take() };
+        this
+    }
+}
+
+impl<T: ByteRepr> AssignableFrom<RvalueRef<Self>> for Option<Value<T>>
+where
+    Self: ByteRepr,
+{
+    fn assign_from(this: LvalueRef<Self>, rhs: RvalueRef<Self>) -> LvalueRef<Self> {
+        <Self as MoveAssignable>::move_assign(LvalueRef::bind(this.as_pointer()), rhs);
+        this
+    }
+}
+
+impl<T: ?Sized> AssignableFromUnsafe<RvalueRefUnsafe<Self>> for Option<Box<T>> {
+    unsafe fn assign_from(
+        this: LvalueRefUnsafe<Self>,
+        rhs: RvalueRefUnsafe<Self>,
+    ) -> LvalueRefUnsafe<Self> {
+        unsafe {
+            <Self as MoveAssignableUnsafe>::move_assign(LvalueRefUnsafe::bind(this.as_ptr()), rhs)
+        };
         this
     }
 }

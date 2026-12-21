@@ -10,6 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Outer_RunInfo {
     pub block_idx: i32,
@@ -18,16 +19,19 @@ pub struct Outer_RunInfo {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct Outer {
     pub runs: CxxVector<Outer_RunInfo>,
 }
 impl Outer {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Outer>) {
+        let _a0 = (_a0.as_ptr() as *mut Outer);
+        Constructor::construct((&raw mut (*this).runs), ((&mut (*_a0).runs).bind_rvalue(),));
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor((&raw mut (*this).runs));
+        Constructor::construct((&raw mut (*this).runs), ());
     }
 }
 pub fn main() {
@@ -56,5 +60,19 @@ unsafe fn main_0() -> i32 {
             == (2))
     );
     return 0;
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for Outer_RunInfo {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Outer_RunInfo {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

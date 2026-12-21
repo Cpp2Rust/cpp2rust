@@ -8,8 +8,8 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct S {
     #[offset(0)]
@@ -29,6 +29,7 @@ impl Default for S {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct Declared {
@@ -38,8 +39,8 @@ pub struct Declared {
 impl Declared {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
 pub struct Holder {
     #[offset(0)]
@@ -66,8 +67,8 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct FromStatic {
     #[offset(0)]
@@ -112,11 +113,6 @@ fn main_0() -> i32 {
     assert!((elem!(fs, 1).with(|__s| __s.v) == 3));
     fs.delete();
     return 0;
-}
-impl Constructor<()> for Declared {
-    fn constructor(this: Ptr<Self>, _: ()) {
-        unreachable!("Declared::default_constructor is never defined")
-    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = kInit_0.with(|_| ());

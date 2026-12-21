@@ -8,10 +8,8 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
-#[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[memberwise(move_assign)]
 #[byte_size(8)]
 pub struct Holder {
     #[offset(0)]
@@ -19,6 +17,11 @@ pub struct Holder {
     pub val: Option<Value<i32>>,
 }
 impl Holder {
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Holder>) {
+        let _a0 = _a0.as_pointer();
+        field!(this, val)
+            .write(field!(_a0, val).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
+    }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, val).write(None);
     }

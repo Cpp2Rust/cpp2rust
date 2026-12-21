@@ -39,13 +39,13 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new((2))),
     )));
     object!(__decomp_2, ((Value<i32>, Value<i32>)), |__decomp_2| {
-        CopyConstructible::copy_constructor(
+        Constructor::construct(
             (__decomp_2.clone()).with(|__p| __p.0.as_pointer()),
-            (*p.borrow()).0.as_pointer().bind_lvalue_const(),
+            ((*p.borrow()).0.as_pointer().bind_lvalue_const(),),
         );
-        CopyConstructible::copy_constructor(
+        Constructor::construct(
             (__decomp_2.clone()).with(|__p| __p.1.as_pointer()),
-            (*p.borrow()).1.as_pointer().bind_lvalue_const(),
+            ((*p.borrow()).1.as_pointer().bind_lvalue_const(),),
         );
     });
     let a: Ptr<i32> = ({

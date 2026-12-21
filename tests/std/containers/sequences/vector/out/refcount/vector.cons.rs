@@ -8,8 +8,8 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct Foo {
     #[offset(0)]
@@ -28,7 +28,7 @@ impl Default for Foo {
     }
 }
 pub fn test_0() {
-    object!(v, (CxxVector<Foo>), |v| Constructor::constructor(
+    object!(v, (CxxVector<Foo>), |v| Constructor::construct(
         (v.clone()),
         ((2_usize),)
     ));
@@ -60,5 +60,11 @@ pub fn main() {
 fn main_0() -> i32 {
     ({ test_0() });
     return 0;
+}
+impl Constructor<()> for Foo {
+    fn construct(__return: Ptr<Self>, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
 }
 pub fn __cpp2rust_init_globals() {}

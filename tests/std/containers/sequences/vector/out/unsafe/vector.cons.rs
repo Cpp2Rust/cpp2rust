@@ -10,8 +10,8 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct Foo {
     pub v: i32,
     pub w: i32,
@@ -27,7 +27,7 @@ impl Default for Foo {
     }
 }
 pub unsafe fn test_0() {
-    object!(v, (CxxVector<Foo>), |v| Constructor::constructor(
+    object!(v, (CxxVector<Foo>), |v| Constructor::construct(
         (v),
         ((2_usize),)
     ));
@@ -57,5 +57,11 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     test_0();
     return 0;
+}
+impl Constructor<()> for Foo {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

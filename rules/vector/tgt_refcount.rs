@@ -30,7 +30,7 @@ fn t14<T1: ByteRepr>() -> Ptr<T1> {
 }
 
 fn f38(ret: Ptr<CxxVector<bool, CxxAllocator<bool>>>, a0: usize, a1: LvalueRef<Const<bool>>) {
-    Constructor::constructor(ret, (a0, a1))
+    Constructor::construct(ret, (a0, a1))
 }
 
 fn f40<T1: ByteRepr>(a0: Ptr<T1>) -> Ptr<T1> {
@@ -61,7 +61,7 @@ fn f62<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> b
 }
 
 fn f63<T1: ByteRepr, T2: DefaultConstructible + ByteRepr>(ret: Ptr<CxxVector<T1, T2>>) {
-    DefaultConstructible::default_constructor(ret)
+    Constructor::construct(ret, ())
 }
 
 fn f64<
@@ -88,7 +88,7 @@ fn f67<
     ret: Ptr<CxxVector<T1, T2>>,
     a0: usize,
 ) {
-    Constructor::constructor(ret, (a0,))
+    Constructor::construct(ret, (a0,))
 }
 
 fn f68<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<CxxVector<T1, T2>>) -> LvalueRef<T1> {
@@ -176,7 +176,7 @@ fn f78<
     a0: usize,
     a1: LvalueRef<Const<T1>>,
 ) {
-    Constructor::constructor(ret, (a0, a1))
+    Constructor::construct(ret, (a0, a1))
 }
 
 fn f79<
@@ -208,11 +208,11 @@ fn f91<
     ret: Ptr<CxxVector<T1, T2>>,
     a0: ParameterObject<CxxInitializerList<T1>>,
 ) {
-    Constructor::constructor(ret, (a0,))
+    Constructor::construct(ret, (a0,))
 }
 
 fn f92<
-    T1: ConstructibleFrom<(IndirectionResult<T3>,)>
+    T1: Constructor<(<T3 as Indirection>::IndirectionResult,)>
         + Cpp17MoveInsertable<T2>
         + MoveAssignable
         + Cpp17Erasable<T2>
@@ -228,7 +228,7 @@ fn f92<
 ) where
     T3::IteratorCategory: RangeInsertion<T1, T2, T3, T4>,
 {
-    DefaultConstructible::default_constructor(ret.clone());
+    Constructor::construct(ret.clone(), ());
     let __pos: Value<RandomAccessIterator<T1>> =
         Rc::new(RefCell::new(CxxVector::end(ret.clone().bind_lvalue())));
     CxxVector::insert_iterators(
@@ -236,7 +236,6 @@ fn f92<
         ParameterObject::bind(__pos.as_pointer()),
         a0,
         a1,
-        |__dst, __src| T1::construct(__dst, (__src,)),
     );
 }
 
@@ -281,7 +280,7 @@ fn f99<T1: ByteRepr, T2: ByteRepr>(
 }
 
 fn f101<
-    T1: ConstructibleFrom<(IndirectionResult<T3>,)>
+    T1: Constructor<(<T3 as Indirection>::IndirectionResult,)>
         + Cpp17MoveInsertable<T2>
         + MoveAssignable
         + Cpp17Erasable<T2>
@@ -299,13 +298,7 @@ fn f101<
 ) where
     T3::IteratorCategory: RangeInsertion<T1, T2, T3, T4>,
 {
-    ret.write(CxxVector::insert_iterators(
-        a0,
-        a1,
-        a2,
-        a3,
-        |__dst, __src| T1::construct(__dst, (__src,)),
-    ))
+    ret.write(CxxVector::insert_iterators(a0, a1, a2, a3))
 }
 
 fn f102<
@@ -319,7 +312,10 @@ fn f102<
     CxxVector::resize_value(a0, a1, a2)
 }
 
-fn f103<T1: Cpp17Erasable<T2> + ByteRepr, T2: AllocatorTraits<ValueType = T1, SizeType = usize>>(
+fn f103<
+    T1: Cpp17Erasable<T2> + ByteRepr,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize> + Cpp17EqualityComparable,
+>(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: RvalueRef<CxxVector<T1, T2>>,
 ) -> LvalueRef<CxxVector<T1, T2>>
@@ -338,7 +334,7 @@ fn f104<T1: ByteRepr, T2: ByteRepr>(
 
 fn f105<
     T1: Cpp17Erasable<T2> + CopyConstructible + ZeroInitialization,
-    T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize> + Cpp17EqualityComparable,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: LvalueRef<Const<CxxVector<T1, T2>>>,
@@ -362,7 +358,7 @@ fn f108<T1: ByteRepr, T2: MoveConstructible>(
     ret: Ptr<CxxVector<T1, T2>>,
     a0: RvalueRef<CxxVector<T1, T2>>,
 ) {
-    MoveConstructible::move_constructor(ret, a0)
+    Constructor::construct(ret, (a0,))
 }
 
 fn f110<
@@ -372,7 +368,7 @@ fn f110<
     ret: Ptr<CxxVector<T1, T2>>,
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
 ) {
-    CopyConstructible::copy_constructor(ret, a0)
+    Constructor::construct(ret, (a0,))
 }
 
 fn f114<
@@ -425,7 +421,7 @@ fn f116<
 }
 
 fn f117(ret: Ptr<VectorBoolReference>, a0: LvalueRef<Const<VectorBoolReference>>) {
-    CopyConstructible::copy_constructor(ret, a0)
+    Constructor::construct(ret, (a0,))
 }
 
 fn f118<T1: ByteRepr>(
@@ -574,7 +570,7 @@ fn f138<T1: ByteRepr, T2: CopyConstructible>(
     ret: Ptr<CxxVector<T1, T2>>,
     a0: LvalueRef<Const<T2>>,
 ) {
-    Constructor::constructor(ret, (a0,))
+    Constructor::construct(ret, (a0,))
 }
 
 fn f139<
@@ -597,7 +593,7 @@ fn f140<
     a1: LvalueRef<Const<T1>>,
     a2: LvalueRef<Const<T2>>,
 ) {
-    Constructor::constructor(ret, (a0, a1, a2))
+    Constructor::construct(ret, (a0, a1, a2))
 }
 
 fn f141<
@@ -608,17 +604,17 @@ fn f141<
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
     a1: LvalueRef<Const<T2>>,
 ) {
-    Constructor::constructor(ret, (a0, a1))
+    Constructor::construct(ret, (a0, a1))
 }
 
-fn f142<T1: ByteRepr, T2: ByteRepr>(
+fn f142<T1: ByteRepr, T2: ByteRepr + Cpp17EqualityComparable>(
     ret: Ptr<CxxVector<T1, T2>>,
     a0: RvalueRef<CxxVector<T1, T2>>,
     a1: LvalueRef<Const<T2>>,
 ) where
     CxxVector<T1, T2>: Constructor<(RvalueRef<CxxVector<T1, T2>>, LvalueRef<Const<T2>>)>,
 {
-    Constructor::constructor(ret, (a0, a1))
+    Constructor::construct(ret, (a0, a1))
 }
 
 fn f143<
@@ -629,11 +625,11 @@ fn f143<
     a0: ParameterObject<CxxInitializerList<T1>>,
     a1: LvalueRef<Const<T2>>,
 ) {
-    Constructor::constructor(ret, (a0, a1))
+    Constructor::construct(ret, (a0, a1))
 }
 
 fn f144<
-    T1: ConstructibleFrom<(IndirectionResult<T3>,)>
+    T1: Constructor<(<T3 as Indirection>::IndirectionResult,)>
         + Cpp17MoveInsertable<T2>
         + MoveAssignable
         + Destructible
@@ -650,7 +646,7 @@ fn f144<
 ) where
     T3::IteratorCategory: RangeInsertion<T1, T2, T3, T4>,
 {
-    Constructor::constructor(ret.clone(), (a2,));
+    Constructor::construct(ret.clone(), (a2,));
     let __pos: Value<RandomAccessIterator<T1>> =
         Rc::new(RefCell::new(CxxVector::end(ret.clone().bind_lvalue())));
     CxxVector::insert_iterators(
@@ -658,7 +654,6 @@ fn f144<
         ParameterObject::bind(__pos.as_pointer()),
         a0,
         a1,
-        |__dst, __src| T1::construct(__dst, (__src,)),
     );
 }
 
@@ -685,7 +680,7 @@ fn f148<T1: ByteRepr, T2: CopyConstructible + ByteRepr>(
     ret: Ptr<T2>,
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
 ) {
-    CopyConstructible::copy_constructor(ret, CxxVector::get_allocator(a0))
+    Constructor::construct(ret, (CxxVector::get_allocator(a0),))
 }
 
 fn f149<

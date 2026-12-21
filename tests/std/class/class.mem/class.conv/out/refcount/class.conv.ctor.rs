@@ -17,9 +17,8 @@ impl p1_template_constructor_from_own_type_Probe {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2_1, LvalueRef<p1_template_constructor_from_own_type_Probe >)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct p1_template_constructor_from_own_type_Probe {
     #[offset(0)]
@@ -45,8 +44,8 @@ pub fn test_0() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, i32)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct p1_implicit_conversion_by_constructor_Meters {
     #[offset(0)]
@@ -76,25 +75,14 @@ pub fn test_1() {
             )
         ),
         |copied| {
-            {
-                let (__return, (__arg0,)) = (
-                    (copied.clone()).with(|__p| __p.0.as_pointer()),
-                    ((*source.borrow()).0.as_pointer().bind_lvalue_const(),),
-                );
-                let __arg0 = __arg0.as_pointer();
-                p1_implicit_conversion_by_constructor_Meters::constructor_1(
-                    __return.clone(),
-                    (__arg0.read()),
-                );
-            };
-            {
-                let (__return, (__arg0,)) = (
-                    (copied.clone()).with(|__p| __p.1.as_pointer()),
-                    ((*source.borrow()).1.as_pointer().bind_lvalue_const(),),
-                );
-                let __arg0 = __arg0.as_pointer();
-                __return.write(((__arg0.read()) as i64));
-            };
+            <p1_implicit_conversion_by_constructor_Meters as Constructor<_>>::construct(
+                (copied.clone()).with(|__p| __p.0.as_pointer()),
+                ((*source.borrow()).0.as_pointer().bind_lvalue_const(),),
+            );
+            <i64 as Constructor<_>>::construct(
+                (copied.clone()).with(|__p| __p.1.as_pointer()),
+                ((*source.borrow()).1.as_pointer().bind_lvalue_const(),),
+            );
         }
     );
     assert!(
@@ -125,25 +113,14 @@ pub fn test_1() {
             ),)
             {
                 (__tmp_0,) => {
-                    {
-                        let (__return, (__arg0,)) = (
-                            (moved.clone()).with(|__p| __p.0.as_pointer()),
-                            ((*__tmp_0.upgrade().deref()).0.as_pointer().bind_rvalue(),),
-                        );
-                        let __arg0 = __arg0.as_pointer();
-                        p1_implicit_conversion_by_constructor_Meters::constructor_1(
-                            __return.clone(),
-                            (__arg0.read()),
-                        );
-                    };
-                    {
-                        let (__return, (__arg0,)) = (
-                            (moved.clone()).with(|__p| __p.1.as_pointer()),
-                            ((*__tmp_0.upgrade().deref()).1.as_pointer().bind_rvalue(),),
-                        );
-                        let __arg0 = __arg0.as_pointer();
-                        __return.write(((__arg0.read()) as i64));
-                    };
+                    <p1_implicit_conversion_by_constructor_Meters as Constructor<_>>::construct(
+                        (moved.clone()).with(|__p| __p.0.as_pointer()),
+                        ((*__tmp_0.upgrade().deref()).0.as_pointer().bind_rvalue(),),
+                    );
+                    <i64 as Constructor<_>>::construct(
+                        (moved.clone()).with(|__p| __p.1.as_pointer()),
+                        ((*__tmp_0.upgrade().deref()).1.as_pointer().bind_rvalue(),),
+                    );
                 }
             }
         }
@@ -161,8 +138,8 @@ pub fn test_1() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, i32)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct p2_explicit_constructor_Celsius {
     #[offset(0)]
@@ -191,25 +168,14 @@ pub fn test_2() {
             ),)
             {
                 (__tmp_2,) => {
-                    {
-                        let (__return, (__arg0,)) = (
-                            (converted.clone()).with(|__p| __p.0.as_pointer()),
-                            ((*__tmp_2.upgrade().deref()).0.as_pointer().bind_rvalue(),),
-                        );
-                        let __arg0 = __arg0.as_pointer();
-                        p2_explicit_constructor_Celsius::constructor_1(
-                            __return.clone(),
-                            (__arg0.read()),
-                        );
-                    };
-                    {
-                        let (__return, (__arg0,)) = (
-                            (converted.clone()).with(|__p| __p.1.as_pointer()),
-                            ((*__tmp_2.upgrade().deref()).1.as_pointer().bind_rvalue(),),
-                        );
-                        let __arg0 = __arg0.as_pointer();
-                        __return.write((__arg0.read()));
-                    };
+                    <p2_explicit_constructor_Celsius as Constructor<_>>::construct(
+                        (converted.clone()).with(|__p| __p.0.as_pointer()),
+                        ((*__tmp_2.upgrade().deref()).0.as_pointer().bind_rvalue(),),
+                    );
+                    <i32 as Constructor<_>>::construct(
+                        (converted.clone()).with(|__p| __p.1.as_pointer()),
+                        ((*__tmp_2.upgrade().deref()).1.as_pointer().bind_rvalue(),),
+                    );
                 }
             }
         }
@@ -227,6 +193,7 @@ pub fn test_2() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p2_explicit_constructor_and_conversion_function_Source {
@@ -235,9 +202,8 @@ pub struct p2_explicit_constructor_and_conversion_function_Source {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, LvalueRef<Const<p2_explicit_constructor_and_conversion_function_Source >>)]
-#[constructor(constructor_2, i32)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct p2_explicit_constructor_and_conversion_function_Target {
     #[offset(0)]
@@ -297,5 +263,32 @@ fn main_0() -> i32 {
     ({ test_2() });
     ({ test_3() });
     return 0;
+}
+impl Constructor<(LvalueRef<Const<i32>>,)> for p1_implicit_conversion_by_constructor_Meters {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<i32>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        p1_implicit_conversion_by_constructor_Meters::constructor_1(
+            __return.clone(),
+            (args.read()),
+        );
+    }
+}
+impl Constructor<(RvalueRef<i32>,)> for p1_implicit_conversion_by_constructor_Meters {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<i32>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        p1_implicit_conversion_by_constructor_Meters::constructor_1(
+            __return.clone(),
+            (args.read()),
+        );
+    }
+}
+impl Constructor<(RvalueRef<i32>,)> for p2_explicit_constructor_Celsius {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<i32>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        p2_explicit_constructor_Celsius::constructor_1(__return.clone(), (args.read()));
+    }
 }
 pub fn __cpp2rust_init_globals() {}

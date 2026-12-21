@@ -1,4 +1,6 @@
 #include <cassert>
+#include <memory>
+#include <utility>
 #include <vector>
 
 // N4950 [sequence.reqmts]/37-38: a.insert(p, i, j) requires T to be
@@ -44,6 +46,21 @@ void test() {
   assert(v.size() == 4 && v[0] == 6 && v[3] == 9);
 }
 } // namespace p18_assign_initializer_list
+
+// N4950 [sequence.reqmts]/30: a.insert(p, rv) inserts a copy of rv (copy
+// according to [container.alloc.reqmts]/2.3, where T is Cpp17MoveInsertable)
+// before p.
+namespace p30_insert_moves_pair {
+void test() {
+  std::pair<std::unique_ptr<int>, int> source(std::unique_ptr<int>(new int(1)),
+                                              2);
+  std::vector<std::pair<std::unique_ptr<int>, int>> pairs;
+  pairs.insert(pairs.end(), std::move(source));
+  assert(*pairs[0].first == 1);
+  assert(source.first == nullptr);
+  assert(source.second == 2);
+}
+} // namespace p30_insert_moves_pair
 
 // N4950 [sequence.reqmts]/51-52: a.erase(q1, q2) erases the elements in
 // [q1, q2) and returns an iterator to the element q2 pointed to.
@@ -106,13 +123,29 @@ void test() {
 }
 } // namespace p71_front_const
 
+// N4950 [sequence.reqmts]/104: a.push_back(rv) appends a copy of rv (copy
+// according to [container.alloc.reqmts]/2.3, where T is Cpp17MoveInsertable).
+namespace p104_push_back_moves_pair {
+void test() {
+  std::pair<std::unique_ptr<int>, int> source(std::unique_ptr<int>(new int(1)),
+                                              2);
+  std::vector<std::pair<std::unique_ptr<int>, int>> pairs;
+  pairs.push_back(std::move(source));
+  assert(*pairs[0].first == 1);
+  assert(source.first == nullptr);
+  assert(source.second == 2);
+}
+} // namespace p104_push_back_moves_pair
+
 int main() {
   p38_insert_range_by_conversion_function::test();
   p38_insert_range_best_conversion_function::test();
   p18_assign_initializer_list::test();
+  p30_insert_moves_pair::test();
   p52_erase_range::test();
   p64_assign_initializer_list::test();
   p67_assign_fill::test();
   p71_front_const::test();
+  p104_push_back_moves_pair::test();
   return 0;
 }

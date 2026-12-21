@@ -23,6 +23,7 @@ pub unsafe fn more_refs_0(mut x1: i32, mut x2: i32, r1: LvalueRef<i32>, r2: Lval
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Val {
     pub x: i32,

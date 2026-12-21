@@ -14,7 +14,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, (CxxVector<bool>), |v| Constructor::constructor(
+    object!(v, (CxxVector<bool>), |v| Constructor::construct(
         (v),
         (
             (&mut (CxxInitializerList::new((&mut ([true,]) as *const bool), 1)))
@@ -38,9 +38,10 @@ unsafe fn main_0() -> i32 {
     object!(r, (VectorBoolReference), |r| (r).write(
         VectorBoolReference::new(CxxVector::element((&mut v).bind_lvalue(), (0_usize)).as_ptr(),)
     ));
-    object!(copy, (VectorBoolReference), |copy| {
-        CopyConstructible::copy_constructor((copy), (&mut r).bind_lvalue_const())
-    });
+    object!(copy, (VectorBoolReference), |copy| Constructor::construct(
+        (copy),
+        ((&mut r).bind_lvalue_const(),)
+    ));
     assert!((VectorBoolReference::operator_bool((&mut copy).bind_lvalue_const())));
     return 0;
 }

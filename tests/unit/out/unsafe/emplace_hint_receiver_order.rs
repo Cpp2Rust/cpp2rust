@@ -42,7 +42,7 @@ unsafe fn main_0() -> i32 {
                 let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
                     Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
                 });
-                object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+                object!(v, (CxxVector<i32>), |v| Constructor::construct(
                     (v),
                     (
                         (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
@@ -68,7 +68,7 @@ unsafe fn main_0() -> i32 {
                                 },
                                 (temporary!(
                                     __tmp_2,
-                                    Constructor::constructor(
+                                    Constructor::construct(
                                         (&raw mut __tmp_2),
                                         ((temporary!(
                                             __tmp_3,
@@ -102,7 +102,7 @@ unsafe fn main_0() -> i32 {
                             {
                                 let _ = (temporary!(
                                     __tmp_5,
-                                    Constructor::constructor(
+                                    Constructor::construct(
                                         (&raw mut __tmp_5),
                                         ((temporary!(
                                             __tmp_6,

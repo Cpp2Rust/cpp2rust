@@ -25,29 +25,20 @@ pub fn scaled_3(v: LvalueRef<Const<V>>, mut k: f64) -> f64 {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct V {
     #[offset(0)]
     pub x: i32,
 }
-operators!(
-    V,
-    is_equal = |__lhs, __rhs| {
-        ({
-            operator_eq_1(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
 pub fn get_4(w: LvalueRef<Const<W_int_>>) -> i32 {
     let w = w.as_pointer();
     return w.with(|__s| __s.x);
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct W_int_ {
@@ -60,6 +51,7 @@ pub fn get_5(w: LvalueRef<Const<W_long_>>) -> i64 {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct W_long_ {
@@ -68,6 +60,7 @@ pub struct W_long_ {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct D {

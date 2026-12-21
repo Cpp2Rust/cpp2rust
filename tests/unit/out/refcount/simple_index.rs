@@ -11,7 +11,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, (CxxVector<bool>), |v| Constructor::constructor(
+    object!(v, (CxxVector<bool>), |v| Constructor::construct(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([true,])))).decay()),
@@ -39,9 +39,10 @@ fn main_0() -> i32 {
             CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).as_pointer(),
         )
     ));
-    object!(copy, (VectorBoolReference), |copy| {
-        CopyConstructible::copy_constructor((copy.clone()), (r.as_pointer()).bind_lvalue_const())
-    });
+    object!(copy, (VectorBoolReference), |copy| Constructor::construct(
+        (copy.clone()),
+        ((r.as_pointer()).bind_lvalue_const(),)
+    ));
     assert!((VectorBoolReference::operator_bool((copy.as_pointer()).bind_lvalue_const())));
     return 0;
 }

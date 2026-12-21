@@ -10,6 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct S {
     pub v: u32,
@@ -103,97 +104,6 @@ impl S {
         return LvalueRef::bind(&mut (*this));
     }
 }
-operators!(
-    S,
-    multiplication_assignment = |__lhs, __rhs| -> LvalueRef<S> {
-        (LvalueRef::bind(
-            &mut (*((S::operator_mul_assign(
-                LvalueRef::bind(&raw mut (*__lhs)),
-                LvalueRef::bind(__rhs),
-            ))
-            .as_ptr() as *mut S)),
-        ))
-    },
-    division_assignment = |__lhs, __rhs| -> LvalueRef<S> {
-        (LvalueRef::bind(
-            &mut (*((S::operator_div_assign(
-                LvalueRef::bind(&raw mut (*__lhs)),
-                LvalueRef::bind(__rhs),
-            ))
-            .as_ptr() as *mut S)),
-        ))
-    },
-    remainder_assignment = |__lhs, __rhs| -> LvalueRef<S> {
-        (LvalueRef::bind(
-            &mut (*((S::operator_rem_assign(
-                LvalueRef::bind(&raw mut (*__lhs)),
-                LvalueRef::bind(__rhs),
-            ))
-            .as_ptr() as *mut S)),
-        ))
-    },
-    addition_assignment = |__lhs, __rhs| -> LvalueRef<S> {
-        (LvalueRef::bind(
-            &mut (*((S::operator_add_assign(
-                LvalueRef::bind(&raw mut (*__lhs)),
-                LvalueRef::bind(__rhs),
-            ))
-            .as_ptr() as *mut S)),
-        ))
-    },
-    subtraction_assignment = |__lhs, __rhs| -> LvalueRef<S> {
-        (LvalueRef::bind(
-            &mut (*((S::operator_sub_assign(
-                LvalueRef::bind(&raw mut (*__lhs)),
-                LvalueRef::bind(__rhs),
-            ))
-            .as_ptr() as *mut S)),
-        ))
-    },
-    bitwise_and_assignment = |__lhs, __rhs| -> LvalueRef<S> {
-        (LvalueRef::bind(
-            &mut (*((S::operator_bitand_assign(
-                LvalueRef::bind(&raw mut (*__lhs)),
-                LvalueRef::bind(__rhs),
-            ))
-            .as_ptr() as *mut S)),
-        ))
-    },
-    bitwise_xor_assignment = |__lhs, __rhs| -> LvalueRef<S> {
-        (LvalueRef::bind(
-            &mut (*((S::operator_bitxor_assign(
-                LvalueRef::bind(&raw mut (*__lhs)),
-                LvalueRef::bind(__rhs),
-            ))
-            .as_ptr() as *mut S)),
-        ))
-    },
-    bitwise_or_assignment = |__lhs, __rhs| -> LvalueRef<S> {
-        (LvalueRef::bind(
-            &mut (*((S::operator_bitor_assign(
-                LvalueRef::bind(&raw mut (*__lhs)),
-                LvalueRef::bind(__rhs),
-            ))
-            .as_ptr() as *mut S)),
-        ))
-    },
-);
-operators!(
-    S,
-    i32,
-    left_shift_assignment = |__lhs, __rhs| -> LvalueRef<S> {
-        (LvalueRef::bind(
-            &mut (*((S::operator_shl_assign(LvalueRef::bind(&raw mut (*__lhs)), (*__rhs))).as_ptr()
-                as *mut S)),
-        ))
-    },
-    right_shift_assignment = |__lhs, __rhs| -> LvalueRef<S> {
-        (LvalueRef::bind(
-            &mut (*((S::operator_shr_assign(LvalueRef::bind(&raw mut (*__lhs)), (*__rhs))).as_ptr()
-                as *mut S)),
-        ))
-    },
-);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

@@ -10,6 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct S {
     pub v: i32,
@@ -81,67 +82,6 @@ impl S {
         return old;
     }
 }
-operators!(
-    S,
-    unary_plus = |__return, __lhs| -> S {
-        __return.write(S::operator_pos_6(LvalueRef::bind(&raw const (*__lhs))));
-    },
-    unary_minus = |__return, __lhs| -> S {
-        __return.write(S::operator_neg_7(LvalueRef::bind(&raw const (*__lhs))));
-    },
-    prefix_increment = |__lhs| -> LvalueRef<S> {
-        (LvalueRef::bind(
-            &mut (*((S::operator_inc_8(LvalueRef::bind(&raw mut (*__lhs)))).as_ptr() as *mut S)),
-        ))
-    },
-    postfix_increment = |__return, __lhs| -> S {
-        __return.write(S::operator_post_inc_9(
-            LvalueRef::bind(&raw mut (*__lhs)),
-            0,
-        ));
-    },
-    prefix_decrement = |__lhs| -> LvalueRef<S> {
-        (LvalueRef::bind(
-            &mut (*((S::operator_dec_10(LvalueRef::bind(&raw mut (*__lhs)))).as_ptr() as *mut S)),
-        ))
-    },
-    postfix_decrement = |__return, __lhs| -> S {
-        __return.write(S::operator_post_dec_11(
-            LvalueRef::bind(&raw mut (*__lhs)),
-            0,
-        ));
-    },
-    multiplication = |__return, __lhs, __rhs| -> S {
-        __return.write(S::operator_mul(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        ));
-    },
-    division = |__return, __lhs, __rhs| -> S {
-        __return.write(S::operator_div(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        ));
-    },
-    remainder = |__return, __lhs, __rhs| -> S {
-        __return.write(S::operator_rem(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        ));
-    },
-    addition = |__return, __lhs, __rhs| -> S {
-        __return.write(S::operator_add_1(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        ));
-    },
-    subtraction = |__return, __lhs, __rhs| -> S {
-        __return.write(S::operator_sub_2(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        ));
-    },
-);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

@@ -8,10 +8,9 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 #[byte_size(32)]
 pub struct UserDefined {
     #[offset(0)]
@@ -23,15 +22,30 @@ pub struct UserDefined {
     pub v: CxxVector<i32>,
 }
 impl UserDefined {
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<UserDefined>) {
+        let _a0 = _a0.as_pointer();
+        {
+            (field_ptr!(this, a)).write((0..1).map(|_| ZeroInitialization::zero_init()).collect());
+            let __p: Ptr<i32> = (field_ptr!(this, a)).decay();
+            for __i in 0..1 {
+                Constructor::construct(
+                    __p.offset(__i),
+                    ((field_ref!(_a0, a).decay()).offset(__i).bind_rvalue(),),
+                );
+            }
+        };
+        Constructor::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
+    }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, a).write(Box::<[i32]>::from(std::array::from_fn::<_, 1, _>(|_| {
             0_i32
         })));
-        DefaultConstructible::default_constructor((field_ptr!(this, v)));
+        Constructor::construct((field_ptr!(this, v)), ());
     }
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct FieldIsLibcType {

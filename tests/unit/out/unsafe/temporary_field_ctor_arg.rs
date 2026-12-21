@@ -10,21 +10,27 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct Outer {
     pub values: CxxVector<i32>,
 }
 impl Outer {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Outer>) {
+        let _a0 = (_a0.as_ptr() as *mut Outer);
+        Constructor::construct(
+            (&raw mut (*this).values),
+            ((&mut (*_a0).values).bind_rvalue(),),
+        );
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor((&raw mut (*this).values));
+        Constructor::construct((&raw mut (*this).values), ());
     }
 }
 pub unsafe fn make_0(__return: *mut Outer) {
     {
-        Constructor::constructor(
+        Constructor::construct(
             (&raw mut (*__return).values),
             (
                 (&mut (CxxInitializerList::new((&mut ([1, 2, 3, 4]) as *const i32), 4)))
@@ -37,7 +43,8 @@ pub unsafe fn make_0(__return: *mut Outer) {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct H {
     pub last: i32,
 }

@@ -6,11 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(
-    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Swappable, Constructors,
-)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_3, RvalueRef<NoCopy >)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct NoCopy {
     #[offset(0)]
@@ -35,9 +31,7 @@ impl MoveAssignable for NoCopy {
         return LvalueRef::bind((this).clone());
     }
 }
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Swappable, Constructors)]
-#[constructor(constructor_2)]
-#[constructor(constructor_3, RvalueRef<PrivateCopy >)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct PrivateCopy {
     #[offset(0)]
@@ -67,8 +61,7 @@ impl Default for PrivateCopy {
         { PrivateCopy { v: 0 } }
     }
 }
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct Immovable {
     #[offset(0)]
@@ -84,10 +77,8 @@ impl Default for Immovable {
         { Immovable { v: 0 } }
     }
 }
-#[derive(
-    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable,
-)]
-#[memberwise(move_constructor, move_assign)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Memberwise)]
+#[memberwise(move_assign)]
 #[byte_size(8)]
 pub struct Container {
     #[offset(0)]
@@ -96,13 +87,20 @@ pub struct Container {
     #[offset(4)]
     pub tag: i32,
 }
-impl Container {}
+impl Container {
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Container>) {
+        let _a0 = _a0.as_pointer();
+        NoCopy::constructor_3(
+            field_ptr!(this, inner),
+            RvalueRef::bind(field_ptr!(_a0, inner)),
+        );
+        field!(this, tag).write({ (*_a0.upgrade().deref()).tag });
+    }
+}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
-#[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[memberwise(move_assign)]
 #[byte_size(24)]
 pub struct VecHolder {
     #[offset(0)]
@@ -110,8 +108,15 @@ pub struct VecHolder {
     pub items: CxxVector<NoCopy>,
 }
 impl VecHolder {
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<VecHolder>) {
+        let _a0 = _a0.as_pointer();
+        Constructor::construct(
+            (field_ptr!(this, items)),
+            ((field_ptr!(_a0, items)).bind_rvalue(),),
+        );
+    }
     pub fn constructor_1(this: Ptr<Self>) {
-        DefaultConstructible::default_constructor((field_ptr!(this, items)));
+        Constructor::construct((field_ptr!(this, items)), ());
     }
 }
 pub fn bump_0(mut p: Ptr<NoCopy>) {
@@ -151,34 +156,22 @@ fn main_0() -> i32 {
         NoCopy::constructor_1(field_ptr!(c.clone(), inner), 6);
         (field_ptr!(c.clone(), tag)).write(7);
     });
-    object!(d, (Container), |d| {
-        <Container as MoveConstructible>::move_constructor(
-            d.clone(),
-            RvalueRef::bind(c.as_pointer()),
-        )
-    });
+    object!(d, Container::constructor_3(RvalueRef::bind(c.as_pointer())));
     assert!(
         ((({ (*d.borrow()).inner.v } == 6) && ({ (*d.borrow()).tag } == 7))
             && ({ (*c.borrow()).inner.v } == 0))
     );
     object!(h, VecHolder::constructor_1());
-    object!(h2, (VecHolder), |h2| {
-        <VecHolder as MoveConstructible>::move_constructor(
-            h2.clone(),
-            RvalueRef::bind(h.as_pointer()),
-        )
-    });
+    object!(
+        h2,
+        VecHolder::constructor_3(RvalueRef::bind(h.as_pointer()))
+    );
     assert!((CxxVector::size((field_ptr!(h2.as_pointer(), items)).bind_lvalue_const()) == 0_usize));
     return 0;
 }
 impl CopyAssignable for PrivateCopy {
     fn copy_assign(this: LvalueRef<Self>, _: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         unreachable!("PrivateCopy::copy_assign is never defined")
-    }
-}
-impl Constructor<(LvalueRef<Const<Self>>,)> for PrivateCopy {
-    fn constructor(this: Ptr<Self>, _: (LvalueRef<Const<Self>>,)) {
-        unreachable!("PrivateCopy::copy_constructor is never defined")
     }
 }
 pub fn __cpp2rust_init_globals() {}

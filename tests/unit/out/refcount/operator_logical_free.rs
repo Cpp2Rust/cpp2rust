@@ -8,32 +8,13 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct S {
     #[offset(0)]
     pub v: i32,
 }
-operators!(
-    S,
-    logical_not = |__lhs| -> bool { ({ operator_not_0(LvalueRef::bind((__lhs).clone()),) }) },
-    logical_and = |__lhs, __rhs| -> bool {
-        ({
-            operator_and_1(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    logical_or = |__lhs, __rhs| -> bool {
-        ({
-            operator_or_2(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
 pub fn operator_not_0(a: LvalueRef<Const<S>>) -> bool {
     let a = a.as_pointer();
     return (a.with(|__s| __s.v) == 0);

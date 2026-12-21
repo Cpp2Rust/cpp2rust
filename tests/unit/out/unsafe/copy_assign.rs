@@ -9,18 +9,9 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut assigns_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    TypeTraits,
-    CppRecord,
-    DefaultInitializable,
-    TriviallyDestructible,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-    Constructors,
-)]
-#[constructor(constructor_1, i32, i32)]
-#[constructor(constructor_2, LvalueRef<Const<Partial >>)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, MoveAssignable)]
 pub struct Partial {
     pub v: i32,
     pub keep: i32,
@@ -54,10 +45,17 @@ impl CopyAssignable for Partial {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(
-    Copy, Clone, VaArg, CppRecord, Destructible, TriviallyDestructible, Copyable, Constructors,
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    Destructible,
+    TriviallyDestructible,
+    CopyAssignable,
+    MoveAssignable,
 )]
-#[constructor(constructor_1)]
 pub struct NonConstAssign {
     pub mark: i32,
 }
@@ -92,18 +90,8 @@ impl Default for NonConstAssign {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    CppRecord,
-    Destructible,
-    TriviallyDestructible,
-    CopyConstructible,
-    Movable,
-    Constructors,
-)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Destructible, TriviallyDestructible, MoveAssignable)]
 pub struct RefQualified {
     pub mark: i32,
 }
@@ -129,31 +117,42 @@ impl Default for RefQualified {
     }
 }
 #[repr(C)]
-#[derive(
-    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable,
-)]
-#[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct Holder {
     pub p: Partial,
     pub arr: [Partial; 2],
 }
-impl Holder {}
+impl Holder {
+    pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<Holder>>) {
+        let _a0 = (_a0.as_ptr() as *const Holder);
+        Partial::constructor_2(&raw mut (*this).p, LvalueRef::bind(&(*_a0).p));
+        for __tmp_0 in 0..2 {
+            Partial::constructor_2(
+                &raw mut (*&raw mut (*this).arr)[__tmp_0],
+                LvalueRef::bind(&(*_a0).arr[(__tmp_0)]),
+            );
+        }
+    }
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Holder>) {
+        let _a0 = (_a0.as_ptr() as *mut Holder);
+        Partial::constructor_2(&raw mut (*this).p, LvalueRef::bind(&(*_a0).p));
+        for __tmp_1 in 0..2 {
+            Partial::constructor_2(
+                &raw mut (*&raw mut (*this).arr)[__tmp_1],
+                LvalueRef::bind(&(*_a0).arr[(__tmp_1)]),
+            );
+        }
+    }
+}
 pub static mut copies_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    TypeTraits,
-    CppRecord,
-    DefaultInitializable,
-    TriviallyDestructible,
-    Memberwise,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<CopyCounted >>)]
 pub struct CopyCounted {
     pub v: i32,
 }
@@ -168,26 +167,46 @@ impl CopyCounted {
     }
 }
 #[repr(C)]
-#[derive(
-    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable,
-)]
-#[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
+#[memberwise(move_assign, copy_assign)]
 pub struct HasCopyCounted {
     pub c: CopyCounted,
     pub arr: [CopyCounted; 2],
 }
-impl HasCopyCounted {}
+impl HasCopyCounted {
+    pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<HasCopyCounted>>) {
+        let _a0 = (_a0.as_ptr() as *const HasCopyCounted);
+        CopyCounted::constructor_2(&raw mut (*this).c, LvalueRef::bind(&(*_a0).c));
+        for __tmp_2 in 0..2 {
+            CopyCounted::constructor_2(
+                &raw mut (*&raw mut (*this).arr)[__tmp_2],
+                LvalueRef::bind(&(*_a0).arr[(__tmp_2)]),
+            );
+        }
+    }
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<HasCopyCounted>) {
+        let _a0 = (_a0.as_ptr() as *mut HasCopyCounted);
+        CopyCounted::constructor_2(&raw mut (*this).c, LvalueRef::bind(&(*_a0).c));
+        for __tmp_3 in 0..2 {
+            CopyCounted::constructor_2(
+                &raw mut (*&raw mut (*this).arr)[__tmp_3],
+                LvalueRef::bind(&(*_a0).arr[(__tmp_3)]),
+            );
+        }
+    }
+}
 #[repr(C)]
-#[derive(
-    TypeTraits, Clone, VaArg, CppRecord, Destructible, CopyConstructible, Movable, Constructors,
-)]
-#[constructor(constructor_1)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, MoveAssignable)]
 pub struct ExplicitOperatorCall {
     pub w: CxxVector<i32>,
 }
 impl ExplicitOperatorCall {
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor((&raw mut (*this).w));
+        Constructor::construct((&raw mut (*this).w), ());
     }
 }
 impl CopyAssignable for ExplicitOperatorCall {
@@ -206,17 +225,9 @@ impl CopyAssignable for ExplicitOperatorCall {
 }
 pub static mut swap_copies_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    TypeTraits,
-    CppRecord,
-    DefaultInitializable,
-    TriviallyDestructible,
-    MoveConstructible,
-    Swappable,
-    Constructors,
-)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<Swapped >>)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct Swapped {
     pub v: i32,
 }
@@ -245,8 +256,7 @@ impl CopyAssignable for Swapped {
     unsafe fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         object!(
             __o,
-            Swapped,
-            LvalueRef::bind((src.as_ptr() as *const Swapped))
+            Swapped::constructor_2(LvalueRef::bind((src.as_ptr() as *const Swapped)))
         );
         Swapped::copy_assign(this, ParameterObject::bind(&raw mut __o));
         this
@@ -256,38 +266,35 @@ impl MoveAssignable for Swapped {
     unsafe fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> LvalueRef<Self> {
         object!(
             __o,
-            Swapped,
-            RvalueRef::bind((src.as_ptr() as *mut Swapped))
+            Swapped::constructor_2(LvalueRef::bind((src.as_ptr() as *mut Swapped)))
         );
         Swapped::copy_assign(this, ParameterObject::bind(&raw mut __o));
         this
     }
 }
 #[repr(C)]
-#[derive(
-    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable,
-)]
-#[memberwise(copy_constructor, move_constructor, copy_assign, move_assign)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct HoldsSwapped {
     pub s: Swapped,
 }
-impl HoldsSwapped {}
+impl HoldsSwapped {
+    pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<HoldsSwapped>>) {
+        let _a0 = (_a0.as_ptr() as *const HoldsSwapped);
+        Swapped::constructor_2(&raw mut (*this).s, LvalueRef::bind(&(*_a0).s));
+    }
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<HoldsSwapped>) {
+        let _a0 = (_a0.as_ptr() as *mut HoldsSwapped);
+        Swapped::constructor_2(&raw mut (*this).s, LvalueRef::bind(&(*_a0).s));
+    }
+}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(
-    Copy,
-    Clone,
-    VaArg,
-    CppRecord,
-    Destructible,
-    TriviallyDestructible,
-    CopyConstructible,
-    MoveConstructible,
-    Swappable,
-    Constructors,
-)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Destructible, TriviallyDestructible)]
 pub struct VoidAssign {
     pub x: i32,
 }
@@ -321,20 +328,11 @@ impl Default for VoidAssign {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(
-    Copy,
-    Clone,
-    VaArg,
-    CppRecord,
-    Destructible,
-    TriviallyDestructible,
-    Memberwise,
-    CopyConstructible,
-    Movable,
+    Copy, Clone, VaArg, CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
 pub struct HoldsVoidAssign {
     pub v: VoidAssign,
 }
@@ -374,10 +372,10 @@ unsafe fn main_0() -> i32 {
     });
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assigns_0)) == (3)));
     {
-        temporary!(__tmp_0: Partial = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: Partial = ZeroInitialization::zero_init());
         ({
-            temporary!(__tmp_0, Partial::constructor_1(&raw mut __tmp_0, 9, 900));
-            assign!(a = __tmp_0)
+            temporary!(__tmp_4, Partial::constructor_1(&raw mut __tmp_4, 9, 900));
+            assign!(a = __tmp_4)
         })
     };
     assert!((((a.v) == (9)) && ((a.keep) == (100))));
@@ -460,15 +458,15 @@ unsafe fn main_0() -> i32 {
     object!(sw1, Swapped::constructor_1(1));
     object!(sw2, Swapped::constructor_1(2));
     {
-        temporary!(__tmp_1: Swapped = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: Swapped = ZeroInitialization::zero_init());
         ({
             temporary!(
-                __tmp_1,
-                Swapped::constructor_2(&raw mut __tmp_1, LvalueRef::bind(&sw2))
+                __tmp_5,
+                Swapped::constructor_2(&raw mut __tmp_5, LvalueRef::bind(&sw2))
             );
             Swapped::copy_assign(
                 LvalueRef::bind(&raw mut sw1),
-                ParameterObject::bind(&mut __tmp_1),
+                ParameterObject::bind(&mut __tmp_5),
             )
         })
     };

@@ -11,7 +11,7 @@ pub fn sink_0(it: ParameterObject<BidirectionalIterator<(Value<i32>, Value<i32>)
     object!(
         cit,
         (BidirectionalIterator<(Value<i32>, Value<i32>)>),
-        |cit| Constructor::constructor((cit.clone()), (((it).clone()).bind_lvalue_const(),))
+        |cit| Constructor::construct((cit.clone()), (((it).clone()).bind_lvalue_const(),))
     );
     return if {
         temporary!(__tmp_0: Value<BidirectionalIterator<(Value<i32>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -19,7 +19,7 @@ pub fn sink_0(it: ParameterObject<BidirectionalIterator<(Value<i32>, Value<i32>)
             (cit.as_pointer()).bind_lvalue_const(),
             (temporary!(
                 __tmp_0,
-                Constructor::constructor(
+                Constructor::construct(
                     (__tmp_0.as_pointer()),
                     (((it).clone()).bind_lvalue_const(),)
                 )
@@ -80,7 +80,7 @@ fn main_0() -> i32 {
     object!(
         const_it,
         (BidirectionalIterator<(Value<i32>, Value<i32>)>),
-        |const_it| Constructor::constructor(
+        |const_it| Constructor::construct(
             (const_it.clone()),
             ((it0.as_pointer()).bind_lvalue_const(),)
         )
@@ -91,7 +91,7 @@ fn main_0() -> i32 {
             (const_it.as_pointer()).bind_lvalue_const(),
             (temporary!(
                 __tmp_5,
-                Constructor::constructor(
+                Constructor::construct(
                     (__tmp_5.as_pointer()),
                     ((end.as_pointer()).bind_lvalue_const(),)
                 )
@@ -108,9 +108,9 @@ fn main_0() -> i32 {
         r += ({
             temporary!(
                 __tmp_6,
-                CopyConstructible::copy_constructor(
+                Constructor::construct(
                     (__tmp_6.as_pointer()),
-                    (it0.as_pointer()).bind_lvalue_const()
+                    ((it0.as_pointer()).bind_lvalue_const(),)
                 )
             );
             sink_0(ParameterObject::bind(__tmp_6.as_pointer()))
@@ -125,7 +125,7 @@ fn main_0() -> i32 {
         1
     };
     assert!((r == 2));
-    object!(values, (CxxVector<u32>), |values| Constructor::constructor(
+    object!(values, (CxxVector<u32>), |values| Constructor::construct(
         (values.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([7_u32, 8_u32, 9_u32,])))).decay()),
@@ -151,7 +151,7 @@ fn main_0() -> i32 {
         }
     });
     object!(const_middle, (RandomAccessIterator<u32>), |const_middle| {
-        Constructor::constructor(
+        Constructor::construct(
             (const_middle.clone()),
             ((middle.as_pointer()).bind_lvalue_const(),),
         )

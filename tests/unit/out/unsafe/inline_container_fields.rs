@@ -10,29 +10,38 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct Elem {
     pub id: i32,
     pub hist: [i32; 4],
     pub coeffs: CxxVector<i16>,
 }
 impl Elem {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Elem>) {
+        let _a0 = (_a0.as_ptr() as *mut Elem);
+        (&raw mut (*this).id).write((*_a0).id);
+        (&raw mut (*this).hist).write(std::array::from_fn::<_, 4, _>(|__i: usize| {
+            (*_a0).hist[(__i)]
+        }));
+        Constructor::construct(
+            (&raw mut (*this).coeffs),
+            ((&mut (*_a0).coeffs).bind_rvalue(),),
+        );
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).id).write(0_i32);
         (&raw mut (*this).hist).write([0_i32; 4]);
-        DefaultConstructible::default_constructor((&raw mut (*this).coeffs));
+        Constructor::construct((&raw mut (*this).coeffs), ());
     }
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct State {
     pub count: i32,
     pub grid: [[i32; 3]; 2],
@@ -41,12 +50,30 @@ pub struct State {
     pub rows: CxxVector<CxxVector<i32>>,
 }
 impl State {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<State>) {
+        let _a0 = (_a0.as_ptr() as *mut State);
+        (&raw mut (*this).count).write((*_a0).count);
+        (&raw mut (*this).grid).write(std::array::from_fn::<_, 2, _>(|__i: usize| {
+            std::array::from_fn::<_, 3, _>(|__i2: usize| (*_a0).grid[(__i)][(__i2)])
+        }));
+        for __i in 0..3 {
+            Constructor::construct(
+                &raw mut (*(&raw mut (*this).arr))[__i],
+                ((&raw mut ((&mut (*_a0)).arr)[__i]).bind_rvalue(),),
+            );
+        }
+        Constructor::construct(
+            (&raw mut (*this).elems),
+            ((&mut (*_a0).elems).bind_rvalue(),),
+        );
+        Constructor::construct((&raw mut (*this).rows), ((&mut (*_a0).rows).bind_rvalue(),));
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).count).write(0_i32);
         (&raw mut (*this).grid).write([[0_i32; 3]; 2]);
         (&raw mut (*this).arr).write(std::array::from_fn::<_, 3, _>(|_| 0_i32));
-        DefaultConstructible::default_constructor((&raw mut (*this).elems));
-        DefaultConstructible::default_constructor((&raw mut (*this).rows));
+        Constructor::construct((&raw mut (*this).elems), ());
+        Constructor::construct((&raw mut (*this).rows), ());
     }
 }
 pub unsafe fn sum_0(mut p: *const i32, mut n: i32) -> i32 {
@@ -110,7 +137,7 @@ pub unsafe fn fill_1(mut s: *mut State) {
             (&mut (*s).rows).bind_lvalue(),
             (temporary!(
                 __tmp_0,
-                Constructor::constructor(
+                Constructor::construct(
                     (&raw mut __tmp_0),
                     (
                         (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
@@ -127,10 +154,9 @@ pub static mut moves_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 pub static mut copy_assigns_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut move_assigns_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Swappable, Constructors)]
-#[constructor(constructor_1)]
-#[constructor(constructor_2, LvalueRef<Const<Counted >>)]
-#[constructor(constructor_3, RvalueRef<Counted >)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct Counted {
     pub v: i32,
 }
@@ -188,8 +214,8 @@ unsafe fn main_0() -> i32 {
         (&raw mut (*s).count).write(0_i32);
         (&raw mut (*s).grid).write(std::array::from_fn::<_, 2, _>(|_| Default::default()));
         (&raw mut (*s).arr).write(std::array::from_fn::<_, 3, _>(|_| 0_i32));
-        DefaultConstructible::default_constructor((&raw mut (*s).elems));
-        DefaultConstructible::default_constructor((&raw mut (*s).rows));
+        Constructor::construct((&raw mut (*s).elems), ());
+        Constructor::construct((&raw mut (*s).rows), ());
     });
     fill_1((&mut s as *mut State));
     assert!(
@@ -326,7 +352,7 @@ unsafe fn main_0() -> i32 {
                 .hist[(0) as usize])
                 == (100)))
     );
-    object!(elems, (CxxVector<Elem>), |elems| Constructor::constructor(
+    object!(elems, (CxxVector<Elem>), |elems| Constructor::construct(
         (elems),
         ((2_usize),)
     ));
@@ -364,9 +390,7 @@ unsafe fn main_0() -> i32 {
             == (5))
             && (((*first).hist[(2) as usize]) == (0)))
     );
-    object!(moved, (State), |moved| {
-        <State as MoveConstructible>::move_constructor(moved, RvalueRef::bind(&mut t))
-    });
+    object!(moved, State::constructor_3(RvalueRef::bind(&mut t)));
     assert!(
         (((moved.grid[(0) as usize][(0) as usize]) == (100))
             && ((moved.grid[(1) as usize][(2) as usize]) == (5)))
@@ -381,8 +405,8 @@ unsafe fn main_0() -> i32 {
         (&raw mut (*assigned).count).write(0_i32);
         (&raw mut (*assigned).grid).write(std::array::from_fn::<_, 2, _>(|_| Default::default()));
         (&raw mut (*assigned).arr).write(std::array::from_fn::<_, 3, _>(|_| 0_i32));
-        DefaultConstructible::default_constructor((&raw mut (*assigned).elems));
-        DefaultConstructible::default_constructor((&raw mut (*assigned).rows));
+        Constructor::construct((&raw mut (*assigned).elems), ());
+        Constructor::construct((&raw mut (*assigned).rows), ());
     });
     assign!(assigned = RvalueRef(moved));
     assert!(
@@ -405,10 +429,7 @@ unsafe fn main_0() -> i32 {
     let mut ca: [Counted; 3] = std::array::from_fn::<_, 3, _>(|_| <Counted>::default_constructed());
     ca[(1_usize)].v = 5;
     object!(cb, ([Counted; 3]), |cb| for __i in 0..3 {
-        MoveConstructible::move_constructor(
-            &raw mut (*(cb))[__i],
-            (&raw mut (ca)[__i]).bind_rvalue(),
-        );
+        Constructor::construct(&raw mut (*(cb))[__i], ((&raw mut (ca)[__i]).bind_rvalue(),));
     });
     assert!(
         (((((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_3)) == (3))
@@ -416,11 +437,10 @@ unsafe fn main_0() -> i32 {
             && ((cb[(1_usize)].v) == (5)))
             && ((ca[(1_usize)].v) == (-1_i32)))
     );
-    object!(
-        cc,
-        ([Counted; 3]),
-        |cc| CopyConstructible::copy_constructor((cc), (&raw const *(&mut cb)).bind_lvalue_const())
-    );
+    object!(cc, ([Counted; 3]), |cc| Constructor::construct(
+        (cc),
+        ((&raw const *(&mut cb)).bind_lvalue_const(),)
+    ));
     assert!(
         ((((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_2)) == (3))
             && ((cc[(1_usize)].v) == (5)))
@@ -462,10 +482,7 @@ unsafe fn main_0() -> i32 {
     });
     CxxVector::push_back_rvalue((&mut va[(0_usize)]).bind_lvalue(), (&mut (1)).bind_rvalue());
     object!(vb, ([CxxVector<i32>; 2]), |vb| for __i in 0..2 {
-        MoveConstructible::move_constructor(
-            &raw mut (*(vb))[__i],
-            (&raw mut (va)[__i]).bind_rvalue(),
-        );
+        Constructor::construct(&raw mut (*(vb))[__i], ((&raw mut (va)[__i]).bind_rvalue(),));
     });
     assert!(
         (((CxxVector::size((&mut vb[(0_usize)]).bind_lvalue_const())) == (1_usize))
@@ -487,6 +504,46 @@ unsafe fn main_0() -> i32 {
             && (CxxVector::empty((&mut vb[(0_usize)]).bind_lvalue_const())))
     );
     return 0;
+}
+impl Constructor<(RvalueRef<Self>,)> for Elem {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        Elem::constructor_3(__return, RvalueRef::bind(args));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for Elem {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args).clone());
+    }
+}
+impl Constructor<()> for Counted {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
+}
+impl Constructor<()> for Elem {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        Elem::constructor_1(__return);
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Counted {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        Counted::constructor_3(__return, RvalueRef::bind(args));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for Counted {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        Counted::constructor_2(__return, LvalueRef::bind(args));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const copies_2);

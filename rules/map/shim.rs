@@ -131,7 +131,7 @@ where
     K: LessThanComparable + CopyConstructible + ZeroInitialization + ByteRepr,
     V: CopyConstructible + ZeroInitialization + ByteRepr,
 {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<Self>>,)) {
+    fn construct(this: Ptr<Self>, (src,): (LvalueRef<Const<Self>>,)) {
         this.write(Self::copied(src.as_pointer()));
     }
 }
@@ -508,7 +508,7 @@ impl<K: LessThanComparableUnsafe + CopyConstructibleUnsafe, V: CopyConstructible
 impl<K: LessThanComparableUnsafe + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe>
     ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for MapUnsafe<K, (K, V)>
 {
-    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<Self>>,)) {
+    unsafe fn construct(this: *mut Self, (src,): (LvalueRefUnsafe<Const<Self>>,)) {
         let src = src.as_const_ptr();
         unsafe { std::ptr::write(this, (*src).copied()) }
     }

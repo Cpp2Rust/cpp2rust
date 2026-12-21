@@ -12,7 +12,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(v, (CxxVector<Vec<CxxVector<Vec<i8>>>>), |v| {
-        DefaultConstructible::default_constructor((v.clone()))
+        Constructor::construct((v.clone()), ())
     });
     {
         let __init: Value<Vec<CxxVector<Vec<i8>>>> = Rc::new(RefCell::new(Vec::new()));
@@ -34,9 +34,10 @@ fn main_0() -> i32 {
             ),),
         )
     };
-    object!(row, (CxxVector<Vec<i8>>), |row| {
-        DefaultConstructible::default_constructor((row.clone()))
-    });
+    object!(row, (CxxVector<Vec<i8>>), |row| Constructor::construct(
+        (row.clone()),
+        ()
+    ));
     {
         temporary!(__tmp_0: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
@@ -90,7 +91,7 @@ fn main_0() -> i32 {
             let __init: CxxVector<Vec<i8>> = {
                 let __v: Value<CxxVector<Vec<i8>>> =
                     Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                DefaultConstructible::default_constructor((__v.as_pointer()));
+                Constructor::construct((__v.as_pointer()), ());
                 Rc::try_unwrap(__v).ok().unwrap().into_inner()
             };
             (__tmp_3).with_mut(|__v| __v.push(__init));
@@ -165,7 +166,7 @@ fn main_0() -> i32 {
         })
     );
     object!(copy, (CxxVector<Vec<CxxVector<Vec<i8>>>>), |copy| {
-        CopyConstructible::copy_constructor((copy.clone()), (v.as_pointer()).bind_lvalue_const())
+        Constructor::construct((copy.clone()), ((v.as_pointer()).bind_lvalue_const(),))
     });
     {
         temporary!(__tmp_11: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));

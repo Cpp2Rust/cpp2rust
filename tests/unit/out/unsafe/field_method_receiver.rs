@@ -10,6 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Counter {
     pub n: i32,
@@ -36,10 +37,9 @@ impl Counter {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct S {
     pub tag: i32,
     pub c: Counter,
@@ -54,11 +54,20 @@ impl S {
             Counter::add(LvalueRef::bind(&raw mut (*this).c), _k)
         });
     }
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<S>) {
+        let _a0 = (_a0.as_ptr() as *mut S);
+        (&raw mut (*this).tag).write((*_a0).tag);
+        (&raw mut (*this).c).write((*_a0).c);
+        (&raw mut (*this).arr).write(std::array::from_fn::<_, 2, _>(|__i: usize| {
+            (*_a0).arr[(__i)]
+        }));
+        Constructor::construct((&raw mut (*this).v), ((&mut (*_a0).v).bind_rvalue(),));
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).tag).write(0_i32);
         (&raw mut (*this).c).write(<Counter>::default());
         (&raw mut (*this).arr).write([<Counter>::default(); 2]);
-        DefaultConstructible::default_constructor((&raw mut (*this).v));
+        Constructor::construct((&raw mut (*this).v), ());
     }
 }
 pub unsafe fn run_0(mut o: *mut S) {
@@ -108,7 +117,7 @@ unsafe fn main_0() -> i32 {
         (&raw mut (*local).tag).write(0_i32);
         (&raw mut (*local).c).write(<Counter>::default());
         (&raw mut (*local).arr).write([<Counter>::default(); 2]);
-        DefaultConstructible::default_constructor((&raw mut (*local).v));
+        Constructor::construct((&raw mut (*local).v), ());
     });
     local.tag = 1;
     run_0((&mut local as *mut S));
@@ -118,7 +127,7 @@ unsafe fn main_0() -> i32 {
             (&raw mut (*__p).tag).write(0_i32);
             (&raw mut (*__p).c).write(<Counter>::default());
             (&raw mut (*__p).arr).write([<Counter>::default(); 2]);
-            DefaultConstructible::default_constructor((&raw mut (*__p).v));
+            Constructor::construct((&raw mut (*__p).v), ());
         };
         __p
     };

@@ -8,6 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct P {
@@ -21,25 +22,15 @@ impl P {
         return ({ this.with(|__s| __s.x) } == { o.with(|__s| __s.x) });
     }
 }
-operators!(
-    P,
-    is_equal = |__lhs, __rhs| {
-        ({
-            P::operator_eq(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, (CxxVector<i32>), |v| {
-        DefaultConstructible::default_constructor((v.clone()))
-    });
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
+        (v.clone()),
+        ()
+    ));
     CxxVector::push_back_rvalue(
         (v.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
@@ -65,17 +56,17 @@ fn main_0() -> i32 {
             (__tmp_0,) => {
                 let __it = (temporary!(
                     __tmp_2,
-                    CopyConstructible::copy_constructor(
+                    Constructor::construct(
                         (__tmp_2.as_pointer()),
-                        (v_begin.as_pointer()).bind_lvalue_const()
+                        ((v_begin.as_pointer()).bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object();
                 let __last = (temporary!(
                     __tmp_3,
-                    CopyConstructible::copy_constructor(
+                    Constructor::construct(
                         (__tmp_3.as_pointer()),
-                        (v_end.as_pointer()).bind_lvalue_const()
+                        ((v_end.as_pointer()).bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object();
@@ -83,14 +74,12 @@ fn main_0() -> i32 {
                     __it.as_pointer().bind_lvalue_const(),
                     __last.as_pointer().bind_lvalue_const(),
                 ) && !Cpp17EqualityComparable::is_equal(
-                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                        .as_pointer()
-                        .bind_lvalue_const(),
+                    Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                     ((__tmp_0).clone()).clone().bind_lvalue_const(),
                 ) {
                     PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                 }
-                MoveConstructible::move_constructor((it.clone()), __it.as_pointer().bind_rvalue());
+                Constructor::construct((it.clone()), (__it.as_pointer().bind_rvalue(),));
             }
         }
     });
@@ -182,18 +171,16 @@ fn main_0() -> i32 {
                                     ) && !Cpp17EqualityComparable::is_equal(
                                         Indirection::indirection(
                                             __it.as_pointer().bind_lvalue_const(),
-                                        )
-                                        .as_pointer()
-                                        .bind_lvalue_const(),
+                                        ),
                                         ((__tmp_12).clone()).clone().bind_lvalue_const(),
                                     ) {
                                         PrefixIncrement::prefix_increment(
                                             __it.as_pointer().bind_lvalue(),
                                         );
                                     }
-                                    MoveConstructible::move_constructor(
+                                    Constructor::construct(
                                         (__tmp_11.as_pointer()),
-                                        __it.as_pointer().bind_rvalue(),
+                                        (__it.as_pointer().bind_rvalue(),),
                                     );
                                 }
                             }
@@ -209,7 +196,7 @@ fn main_0() -> i32 {
                 )))
         )
     };
-    object!(w, (CxxVector<i32>), |w| Constructor::constructor(
+    object!(w, (CxxVector<i32>), |w| Constructor::construct(
         (w.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4, 5,])))).decay()),
@@ -257,18 +244,16 @@ fn main_0() -> i32 {
                                     __it.as_pointer().bind_lvalue_const(),
                                     __last.as_pointer().bind_lvalue_const(),
                                 ) && !Cpp17EqualityComparable::is_equal(
-                                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                                        .as_pointer()
-                                        .bind_lvalue_const(),
+                                    Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                                     ((__tmp_17).clone()).clone().bind_lvalue_const(),
                                 ) {
                                     PrefixIncrement::prefix_increment(
                                         __it.as_pointer().bind_lvalue(),
                                     );
                                 }
-                                MoveConstructible::move_constructor(
+                                Constructor::construct(
                                     (__tmp_16.as_pointer()),
-                                    __it.as_pointer().bind_rvalue(),
+                                    (__it.as_pointer().bind_rvalue(),),
                                 );
                             }
                         }
@@ -330,18 +315,16 @@ fn main_0() -> i32 {
                                     __it.as_pointer().bind_lvalue_const(),
                                     __last.as_pointer().bind_lvalue_const(),
                                 ) && !Cpp17EqualityComparable::is_equal(
-                                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                                        .as_pointer()
-                                        .bind_lvalue_const(),
+                                    Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                                     ((__tmp_24).clone()).clone().bind_lvalue_const(),
                                 ) {
                                     PrefixIncrement::prefix_increment(
                                         __it.as_pointer().bind_lvalue(),
                                     );
                                 }
-                                MoveConstructible::move_constructor(
+                                Constructor::construct(
                                     (__tmp_23.as_pointer()),
-                                    __it.as_pointer().bind_rvalue(),
+                                    (__it.as_pointer().bind_rvalue(),),
                                 );
                             }
                         }
@@ -405,18 +388,16 @@ fn main_0() -> i32 {
                                     __it.as_pointer().bind_lvalue_const(),
                                     __last.as_pointer().bind_lvalue_const(),
                                 ) && !Cpp17EqualityComparable::is_equal(
-                                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                                        .as_pointer()
-                                        .bind_lvalue_const(),
+                                    Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                                     ((__tmp_30).clone()).clone().bind_lvalue_const(),
                                 ) {
                                     PrefixIncrement::prefix_increment(
                                         __it.as_pointer().bind_lvalue(),
                                     );
                                 }
-                                MoveConstructible::move_constructor(
+                                Constructor::construct(
                                     (__tmp_29.as_pointer()),
-                                    __it.as_pointer().bind_rvalue(),
+                                    (__it.as_pointer().bind_rvalue(),),
                                 );
                             }
                         }
@@ -440,7 +421,7 @@ fn main_0() -> i32 {
             ))
         )
     };
-    object!(p, (CxxVector<P>), |p| Constructor::constructor(
+    object!(p, (CxxVector<P>), |p| Constructor::construct(
         (p.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([
@@ -483,18 +464,16 @@ fn main_0() -> i32 {
                                     __it.as_pointer().bind_lvalue_const(),
                                     __last.as_pointer().bind_lvalue_const(),
                                 ) && !Cpp17EqualityComparable::is_equal(
-                                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                                        .as_pointer()
-                                        .bind_lvalue_const(),
+                                    Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                                     ((__tmp_38).clone()).clone().bind_lvalue_const(),
                                 ) {
                                     PrefixIncrement::prefix_increment(
                                         __it.as_pointer().bind_lvalue(),
                                     );
                                 }
-                                MoveConstructible::move_constructor(
+                                Constructor::construct(
                                     (__tmp_37.as_pointer()),
-                                    __it.as_pointer().bind_rvalue(),
+                                    (__it.as_pointer().bind_rvalue(),),
                                 );
                             }
                         }
@@ -519,5 +498,29 @@ fn main_0() -> i32 {
         )
     };
     return 0;
+}
+impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for P {
+    type EqualResult = bool;
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Self>, b: LvalueRef<Const<Self>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(
+            ({ Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
+        );
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for P {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for P {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
 }
 pub fn __cpp2rust_init_globals() {}

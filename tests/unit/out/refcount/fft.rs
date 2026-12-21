@@ -8,6 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct Complex {
@@ -370,5 +371,11 @@ fn main_0() -> i32 {
     assert!((narrowed_ll == 8));
     assert!((({ magnitude_4() }) == 9_i64));
     return 0;
+}
+impl Constructor<()> for Complex {
+    fn construct(__return: Ptr<Self>, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
 }
 pub fn __cpp2rust_init_globals() {}

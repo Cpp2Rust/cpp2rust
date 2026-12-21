@@ -15,11 +15,12 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(outer, (CxxVector<CxxVector<i32>>), |outer| {
-        DefaultConstructible::default_constructor((outer))
+        Constructor::construct((outer), ())
     });
-    object!(inner, (CxxVector<i32>), |inner| {
-        DefaultConstructible::default_constructor((inner))
-    });
+    object!(inner, (CxxVector<i32>), |inner| Constructor::construct(
+        (inner),
+        ()
+    ));
     CxxVector::push_back((&mut outer).bind_lvalue(), (&mut inner).bind_lvalue_const());
     let mut sink: *mut CxxVector<i32> =
         ((CxxVector::back((&mut outer).bind_lvalue())).as_ptr() as *mut CxxVector<i32>);
