@@ -75,23 +75,25 @@ where
 }
 
 unsafe fn f12<
-    T1: Cpp17EmplaceConstructible<CxxAllocator<T1>, T2, Instantiations> + ZeroInitialization,
-    T2,
+    T1: Cpp17EmplaceConstructible<T2, T3, Instantiations> + ZeroInitialization,
+    T2: ZeroInitialization,
+    T3,
 >(
     a0: &mut Vec<T1>,
-    a1: T2,
+    a1: T3,
 ) -> &mut T1 {
-    a0.push_mut(emplace_constructed::<T1, Instantiations, _>(a1))
+    deque_emplace_back::<T1, T2, Instantiations, _>(a0, a1)
 }
 
 unsafe fn f15<
-    T1: Cpp17EmplaceConstructible<CxxAllocator<T1>, T2, Instantiations> + ZeroInitialization,
-    T2,
+    T1: Cpp17EmplaceConstructible<T2, T3, Instantiations> + ZeroInitialization,
+    T2: ZeroInitialization,
+    T3,
 >(
     a0: &mut Vec<T1>,
-    a1: T2,
+    a1: T3,
 ) {
-    a0.push(emplace_constructed::<T1, Instantiations, _>(a1))
+    deque_emplace_back::<T1, T2, Instantiations, _>(a0, a1);
 }
 
 fn f14<T1>() -> Vec<T1> {

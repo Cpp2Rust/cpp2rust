@@ -45,17 +45,15 @@ where
     MoveAssignable::move_assign(a0, a1).as_pointer()
 }
 
-fn f12<T1: Cpp17EmplaceConstructible<CxxAllocator<T1>, T2, Instantiations> + ZeroInitialization, T2>(
+fn f12<
+    T1: Cpp17EmplaceConstructible<T2, T3, Instantiations> + ZeroInitialization,
+    T2: ZeroInitialization + ByteRepr,
+    T3,
+>(
     a0: LvalueRef<Vec<T1>>,
-    a1: T2,
+    a1: T3,
 ) -> Ptr<T1> {
-    let __value: T1 = emplace_constructed::<T1, Instantiations, _>(a1);
-    let __vec = a0.as_pointer();
-    let __n = __vec.with_mut(|__v: &mut Vec<T1>| {
-        __v.push(__value);
-        __v.len() - 1
-    });
-    __vec.decay().offset(__n)
+    deque_emplace_back::<T1, T2, Instantiations, _>(a0, a1)
 }
 
 fn f4<T1: MoveConstructible + ZeroInitialization>(a0: &mut Vec<T1>, a1: Ptr<T1>) {

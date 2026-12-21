@@ -14,9 +14,8 @@ use std::rc::Rc;
 
 use crate::capture::{Destructible, DestructibleUnsafe};
 use crate::constructor::{
-    CopyConstructible, CopyConstructibleUnsafe, Cpp17EmplaceConstructible,
-    Cpp17EmplaceConstructibleUnsafe, MoveAssignable, MoveAssignableUnsafe, MoveConstructible,
-    MoveConstructibleUnsafe,
+    CopyConstructible, CopyConstructibleUnsafe, MoveAssignable, MoveAssignableUnsafe,
+    MoveConstructible, MoveConstructibleUnsafe,
 };
 use crate::initialization::{ZeroInitialization, ZeroInitializationUnsafe};
 use crate::rc::{AsPointer, Ptr, Value};
@@ -51,43 +50,6 @@ pub fn move_constructed<T: ZeroInitialization + MoveConstructible>(src: &Ptr<T>)
         (crate::RvalueRef::bind(src.clone()),),
     );
     Rc::try_unwrap(dst).ok().unwrap().into_inner()
-}
-
-// TODO: remove me.
-// A value constructed from forwarded arguments.
-pub fn emplace_constructed<T, A, I, Args>(args: Args) -> T
-where
-    T: Cpp17EmplaceConstructible<A, Args, I> + ZeroInitialization,
-    A: ByteRepr + ZeroInitialization,
-{
-    let alloc: Value<A> = Rc::new(RefCell::new(A::zero_init()));
-    let dst: Value<T> = Rc::new(RefCell::new(T::zero_init()));
-    <T as Cpp17EmplaceConstructible<A, Args, I>>::emplace_construct(
-        crate::LvalueRef::bind(pointer(&alloc)),
-        pointer(&dst),
-        args,
-    );
-    Rc::try_unwrap(dst).ok().unwrap().into_inner()
-}
-
-// TODO: remove me.
-/// # Safety
-/// `args` refer to live objects.
-pub unsafe fn emplace_constructed_unsafe<T, A, I, Args>(args: Args) -> T
-where
-    T: Cpp17EmplaceConstructibleUnsafe<A, Args, I> + ZeroInitializationUnsafe,
-    A: ZeroInitializationUnsafe,
-{
-    unsafe {
-        let mut alloc = A::zero_init();
-        let mut dst = MaybeUninit::<T>::new(T::zero_init());
-        <T as Cpp17EmplaceConstructibleUnsafe<A, Args, I>>::emplace_construct(
-            crate::LvalueRefUnsafe::bind(&raw mut alloc),
-            dst.as_mut_ptr(),
-            args,
-        );
-        dst.assume_init()
-    }
 }
 
 // A copy of the value that src points to, by its copy constructor, which a
