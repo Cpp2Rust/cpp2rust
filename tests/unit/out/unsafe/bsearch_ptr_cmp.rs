@@ -27,8 +27,8 @@ unsafe fn main_0() -> i32 {
             *const (),
             unsafe extern "C" fn(*const ::libc::c_void, *const ::libc::c_void) -> i32,
         >(
-            (int_cmp_0 as unsafe fn(*const ::libc::c_void, *const ::libc::c_void) -> i32)
-                as *const (),
+            (Some(int_cmp_0 as unsafe fn(*const ::libc::c_void, *const ::libc::c_void) -> i32))
+                .expect("ub: null fn pointer call") as *const (),
         )),
     );
     assert!(((vptr1) == ((&mut a1[(0) as usize] as *mut i32) as *mut ::libc::c_void)));

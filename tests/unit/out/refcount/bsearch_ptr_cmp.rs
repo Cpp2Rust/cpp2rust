@@ -24,7 +24,8 @@ fn main_0() -> i32 {
         while __lo <= __hi && __found.is_null() {
             let __mid = __lo + (__hi - __lo) / 2;
             let __elem = __base.offset(__mid as usize * (::std::mem::size_of::<i32>()));
-            let __r = (int_cmp_0)((__tmp_0).clone(), __elem.to_any());
+            let __r = (FnPtr::<fn(AnyPtr, AnyPtr) -> i32>::new(int_cmp_0))
+                .call((__tmp_0).clone(), __elem.to_any());
             if __r == 0 {
                 __found = __elem.to_any();
             } else if __r < 0 {

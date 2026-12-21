@@ -65,11 +65,14 @@ unsafe fn main_0() -> i32 {
         }
         c_free((zeros as *mut ::libc::c_void));
     }
-    let mut pmalloc: Option<unsafe fn(usize) -> *mut ::libc::c_void> = Some(c_malloc);
-    let mut pfree: Option<unsafe fn(*mut ::libc::c_void)> = Some(c_free);
+    let mut pmalloc: Option<unsafe fn(usize) -> *mut ::libc::c_void> =
+        Some(c_malloc as unsafe fn(usize) -> *mut ::libc::c_void);
+    let mut pfree: Option<unsafe fn(*mut ::libc::c_void)> =
+        Some(c_free as unsafe fn(*mut ::libc::c_void));
     let mut prealloc: Option<unsafe fn(*mut ::libc::c_void, usize) -> *mut ::libc::c_void> =
-        Some(c_realloc);
-    let mut pcalloc: Option<unsafe fn(usize, usize) -> *mut ::libc::c_void> = Some(c_calloc);
+        Some(c_realloc as unsafe fn(*mut ::libc::c_void, usize) -> *mut ::libc::c_void);
+    let mut pcalloc: Option<unsafe fn(usize, usize) -> *mut ::libc::c_void> =
+        Some(c_calloc as unsafe fn(usize, usize) -> *mut ::libc::c_void);
     let mut __do_while = true;
     'loop_: while __do_while || (false) {
         __do_while = false;

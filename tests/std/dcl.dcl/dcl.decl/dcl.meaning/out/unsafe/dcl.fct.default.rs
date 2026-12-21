@@ -219,13 +219,14 @@ pub unsafe fn descending_19(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<i32>>) 
     return ((*a) > (*b));
 }
 pub unsafe fn test_20() {
-    let mut p: Option<unsafe fn(i32, i32) -> i32> = Some(add_18);
-    let mut q: Option<unsafe fn(i32, i32) -> i32> = (Some(add_18));
+    let mut p: Option<unsafe fn(i32, i32) -> i32> = Some(add_18 as unsafe fn(i32, i32) -> i32);
+    let mut q: Option<unsafe fn(i32, i32) -> i32> = (Some(add_18 as unsafe fn(i32, i32) -> i32));
     assert!(((p) == (q)));
     assert!((((p).unwrap()(1, 5,)) == (6)));
     assert!((((q).unwrap()(2, 5,)) == (7)));
     assert!(((add_18(1, 2,)) == (3)));
-    let mut s: Option<unsafe fn(i32, i32) -> i32> = (Some(p9_not_part_of_the_type_Scale::times));
+    let mut s: Option<unsafe fn(i32, i32) -> i32> =
+        (Some(p9_not_part_of_the_type_Scale::times as unsafe fn(i32, i32) -> i32));
     assert!((((s).unwrap()(2, 5,)) == (10)));
     assert!(((p9_not_part_of_the_type_Scale::times(2, 3,)) == (6)));
     object!(values, (CxxVector<i32>), |values| Constructor::construct(
@@ -238,55 +239,22 @@ pub unsafe fn test_20() {
     {
         temporary!(__tmp_0: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_1: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        {
-            let __first = (temporary!(
+        stable_sort(
+            (temporary!(
                 __tmp_0,
                 (&raw mut __tmp_0).write(CxxVector::begin((&mut values).bind_lvalue()))
             ))
-            .bind_parameter_object()
-            .as_ptr();
-            let __last = (temporary!(
+            .bind_parameter_object(),
+            (temporary!(
                 __tmp_1,
                 (&raw mut __tmp_1).write(CxxVector::end((&mut values).bind_lvalue()))
             ))
-            .bind_parameter_object()
-            .as_ptr();
-            let mut __n: isize = 0;
-            Subtraction::subtraction(
-                &raw mut __n,
-                __last.bind_lvalue_const(),
-                __first.bind_lvalue_const(),
-            );
-            let __at = |__i: isize| -> *mut i32 {
-                Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const())
-                    .as_ptr()
-            };
-            let mut __order: Vec<isize> = (0..__n).collect();
-            __order.sort_by(|&__x, &__y| {
-                let __a = __at(__x) as *const i32;
-                let __b = __at(__y) as *const i32;
-                if (descending_19
-                    as unsafe fn(LvalueRef<Const<i32>>, LvalueRef<Const<i32>>) -> bool)
-                    .call(__a.bind_lvalue_const(), __b.bind_lvalue_const())
-                {
-                    std::cmp::Ordering::Less
-                } else if (descending_19
-                    as unsafe fn(LvalueRef<Const<i32>>, LvalueRef<Const<i32>>) -> bool)
-                    .call(__b.bind_lvalue_const(), __a.bind_lvalue_const())
-                {
-                    std::cmp::Ordering::Greater
-                } else {
-                    std::cmp::Ordering::Equal
-                }
-            });
-            let __values: Vec<_> = __order
-                .iter()
-                .map(|&__i| std::ptr::read(__at(__i)))
-                .collect();
-            for (__i, __v) in (0..__n).zip(__values) {
-                std::ptr::write(__at(__i), __v);
-            }
-        }
+            .bind_parameter_object(),
+            (&mut (Some(
+                descending_19 as unsafe fn(LvalueRef<Const<i32>>, LvalueRef<Const<i32>>) -> bool,
+            )))
+                .bind_parameter_object(),
+        )
     };
     assert!(((*CxxVector::element((&mut values).bind_lvalue(), (0_usize))) == (5)));
     assert!(((*CxxVector::element((&mut values).bind_lvalue(), (1_usize))) == (4)));

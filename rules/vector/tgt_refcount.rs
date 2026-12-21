@@ -727,3 +727,17 @@ fn f154<
 ) {
     Destructible::destroy(a0)
 }
+
+fn f155<
+    T1: MoveAssignable + Cpp17Erasable<T2> + ZeroInitialization,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
+    T3,
+>(
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: ParameterObject<T3>,
+) -> usize
+where
+    T3: Predicate<LvalueRef<T1>>,
+{
+    CxxVector::erase_if(a0, a1)
+}

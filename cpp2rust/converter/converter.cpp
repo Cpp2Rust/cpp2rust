@@ -2656,21 +2656,10 @@ void Converter::ConvertFunctionToFunctionPointer(
                               method->getParent()->getLambdaCallOperator());
     return;
   }
-  EmitFresh(std::format("Some({})", GetFunctionRefName(fn_decl)));
-}
-
-std::string Converter::ConvertFnPtrCallee(clang::Expr *arg) {
-  PushExprKind push(*this, ExprKind::Callee);
-  Buffer buf(*this);
-  Convert(arg);
-  return std::move(buf).str();
-}
-
-std::string Converter::ConvertFnPtrPlaceholder(clang::Expr *arg) {
-  auto proto =
-      arg->getType()->getPointeeType()->getAs<clang::FunctionProtoType>();
-  return std::format("({} as {} {})", ConvertFnPtrCallee(arg), keyword_unsafe_,
-                     ConvertFunctionPointerType(proto));
+  EmitFresh(std::format(
+      "Some({} as {} {})", GetFunctionRefName(fn_decl), keyword_unsafe_,
+      ConvertFunctionPointerType(
+          fn_decl->getType()->getAs<clang::FunctionProtoType>())));
 }
 
 Converter::CallInfo Converter::CollectCallInfo(clang::CallExpr *expr) {
@@ -6778,10 +6767,6 @@ std::string Converter::ConvertPlaceholder(clang::Expr *expr, clang::Expr *arg,
       rule_temporaries_in_place_ && !ph_ctx.conditional &&
           (is_call ? !CallCanReturnArg(ctx_, expr, ph_ctx.arg_idx)
                    : inline_temporaries_));
-  if (arg->getType()->isFunctionPointerType()) {
-    return ConvertFnPtrPlaceholder(arg);
-  }
-
   if (ph_ctx.declared_in_rule_as_rust_ptr && arg->getType()->isArrayType()) {
     return ConvertElementPtr(arg);
   }

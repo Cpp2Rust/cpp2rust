@@ -27,7 +27,7 @@ pub unsafe fn test_2() {
     (*object_pointer) = 4;
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut shared_0)) == (4)));
     let mut function_pointer: Option<unsafe fn()> =
-        (Some(p3_2_static_member_is_ordinary_pointer_HasStaticMembers::run));
+        (Some(p3_2_static_member_is_ordinary_pointer_HasStaticMembers::run as unsafe fn()));
     (function_pointer).unwrap()();
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut calls_1)) == (1)));
 }
@@ -59,7 +59,15 @@ pub unsafe fn test_3() {
             >,
             i32,
         ) -> i32,
-    > = (Some(p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember::add));
+    > = (Some(
+        p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember::add
+            as unsafe fn(
+                LvalueRef<
+                    Const<p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember>,
+                >,
+                i32,
+            ) -> i32,
+    ));
     let mut object: p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember =
         p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember { base: 3 };
     assert!((((function_pointer).unwrap()(LvalueRef::bind(&object), 4,)) == (7)));
