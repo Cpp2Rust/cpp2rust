@@ -52,7 +52,8 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new(lambda!(
             {
                 let u: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
-                    let __value: Value<i32> = Rc::new(RefCell::new(<i32>::zero_init()));
+                    let __value: Value<i32> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                     <i32 as ConstructibleFrom<_, Instantiations>>::construct_from(
                         __value.as_pointer(),
                         (<RvalueRef<i32>>::bind(temporary!(

@@ -20,7 +20,7 @@ fn main_0() -> i32 {
     let f: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
         temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            let __value: Value<i32> = Rc::new(RefCell::new(<i32>::zero_init()));
+            let __value: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             <i32 as ConstructibleFrom<_, Instantiations>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<i32>>::bind(temporary!(
@@ -44,7 +44,8 @@ fn main_0() -> i32 {
         {
             (*f.borrow_mut()) = (temporary!(
                 __tmp_1 = Rc::new(RefCell::new({
-                    let __value: Value<i32> = Rc::new(RefCell::new(<i32>::zero_init()));
+                    let __value: Value<i32> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                     <i32 as ConstructibleFrom<_, Instantiations>>::construct_from(
                         __value.as_pointer(),
                         (<RvalueRef<i32>>::bind(temporary!(

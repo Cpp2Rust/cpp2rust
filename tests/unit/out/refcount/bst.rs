@@ -56,7 +56,7 @@ fn main_0() -> i32 {
     let tree: Value<Option<Value<node_t>>> = Rc::new(RefCell::new({
         temporary!(__tmp_0: Value<node_t > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            let __value: Value<node_t> = Rc::new(RefCell::new(<node_t>::zero_init()));
+            let __value: Value<node_t> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             <node_t as ConstructibleFrom<_, Instantiations>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<node_t>>::bind(temporary!(
@@ -76,7 +76,7 @@ fn main_0() -> i32 {
     let n1: Value<Option<Value<node_t>>> = Rc::new(RefCell::new({
         temporary!(__tmp_1: Value<node_t > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            let __value: Value<node_t> = Rc::new(RefCell::new(<node_t>::zero_init()));
+            let __value: Value<node_t> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             <node_t as ConstructibleFrom<_, Instantiations>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<node_t>>::bind(temporary!(
@@ -96,7 +96,7 @@ fn main_0() -> i32 {
     let n2: Value<Option<Value<node_t>>> = Rc::new(RefCell::new({
         temporary!(__tmp_2: Value<node_t > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            let __value: Value<node_t> = Rc::new(RefCell::new(<node_t>::zero_init()));
+            let __value: Value<node_t> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             <node_t as ConstructibleFrom<_, Instantiations>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<node_t>>::bind(temporary!(
@@ -116,7 +116,7 @@ fn main_0() -> i32 {
     let n3: Value<Option<Value<node_t>>> = Rc::new(RefCell::new({
         temporary!(__tmp_3: Value<node_t > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            let __value: Value<node_t> = Rc::new(RefCell::new(<node_t>::zero_init()));
+            let __value: Value<node_t> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             <node_t as ConstructibleFrom<_, Instantiations>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<node_t>>::bind(temporary!(
@@ -136,7 +136,7 @@ fn main_0() -> i32 {
     let n4: Value<Option<Value<node_t>>> = Rc::new(RefCell::new({
         temporary!(__tmp_4: Value<node_t > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            let __value: Value<node_t> = Rc::new(RefCell::new(<node_t>::zero_init()));
+            let __value: Value<node_t> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             <node_t as ConstructibleFrom<_, Instantiations>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<node_t>>::bind(temporary!(

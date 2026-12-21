@@ -28,7 +28,7 @@ fn main_0() -> i32 {
     let p: Value<Option<Value<Point>>> = Rc::new(RefCell::new({
         temporary!(__tmp_0: Value<Point > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            let __value: Value<Point> = Rc::new(RefCell::new(<Point>::zero_init()));
+            let __value: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             <Point as ConstructibleFrom<_, Instantiations>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<Point>>::bind(temporary!(

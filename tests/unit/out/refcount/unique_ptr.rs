@@ -61,7 +61,7 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Value<SafePointer>>>)
     let x1: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
         temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            let __value: Value<i32> = Rc::new(RefCell::new(<i32>::zero_init()));
+            let __value: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             <i32 as ConstructibleFrom<_, Instantiations>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<i32>>::bind(temporary!(
@@ -77,7 +77,7 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Value<SafePointer>>>)
     let x2: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
         temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            let __value: Value<i32> = Rc::new(RefCell::new(<i32>::zero_init()));
+            let __value: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             <i32 as ConstructibleFrom<_, Instantiations>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<i32>>::bind(temporary!(
@@ -120,7 +120,7 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Value<SafePointer>>>)
     let x3: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
         temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            let __value: Value<i32> = Rc::new(RefCell::new(<i32>::zero_init()));
+            let __value: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             <i32 as ConstructibleFrom<_, Instantiations>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<i32>>::bind(temporary!(
@@ -136,7 +136,7 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Value<SafePointer>>>)
     let x4: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
         temporary!(__tmp_4: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            let __value: Value<i32> = Rc::new(RefCell::new(<i32>::zero_init()));
+            let __value: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             <i32 as ConstructibleFrom<_, Instantiations>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<i32>>::bind(temporary!(
@@ -162,7 +162,7 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Value<SafePointer>>>)
     let pair: Value<Option<Value<Pair>>> = Rc::new(RefCell::new({
         temporary!(__tmp_5: Value<Pair > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            let __value: Value<Pair> = Rc::new(RefCell::new(<Pair>::zero_init()));
+            let __value: Value<Pair> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             <Pair as ConstructibleFrom<_, Instantiations>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<Pair>>::bind(temporary!(
@@ -365,7 +365,7 @@ fn main_0() -> i32 {
     let x: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
         temporary!(__tmp_6: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            let __value: Value<i32> = Rc::new(RefCell::new(<i32>::zero_init()));
+            let __value: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             <i32 as ConstructibleFrom<_, Instantiations>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<i32>>::bind(temporary!(
@@ -381,7 +381,8 @@ fn main_0() -> i32 {
     let safe_ptr: Value<Option<Value<SafePointer>>> = Rc::new(RefCell::new({
         temporary!(__tmp_7: Value<SafePointer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            let __value: Value<SafePointer> = Rc::new(RefCell::new(<SafePointer>::zero_init()));
+            let __value: Value<SafePointer> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             <SafePointer as ConstructibleFrom<_, Instantiations>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<SafePointer>>::bind(temporary!(

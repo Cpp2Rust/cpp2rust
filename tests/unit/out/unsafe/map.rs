@@ -486,11 +486,12 @@ unsafe fn main_0() -> i32 {
     let mut key1: i32 = 1;
     let mut tried: (BidirectionalIterator<(i32, i32)>, bool) = {
         temporary!(__tmp_23: i32 = ZeroInitialization::zero_init());
-        (m3).try_emplace((key1), || {
-            map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, Instantiations, _>((
-                <RvalueRef<i32>>::bind(temporary!(__tmp_23 = 9)),
-            ))
-        })
+        {
+            let __args = (<RvalueRef<i32>>::bind(temporary!(__tmp_23 = 9)),);
+            (m3).try_emplace((key1), || {
+                map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, Instantiations, _>(__args)
+            })
+        }
     };
     assert!((!((tried).1)));
     assert!(
@@ -499,11 +500,12 @@ unsafe fn main_0() -> i32 {
     let mut key8: i32 = 8;
     let mut tried_new: (BidirectionalIterator<(i32, i32)>, bool) = {
         temporary!(__tmp_24: i32 = ZeroInitialization::zero_init());
-        (m3).try_emplace((key8), || {
-            map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, Instantiations, _>((
-                <RvalueRef<i32>>::bind(temporary!(__tmp_24 = 9)),
-            ))
-        })
+        {
+            let __args = (<RvalueRef<i32>>::bind(temporary!(__tmp_24 = 9)),);
+            (m3).try_emplace((key8), || {
+                map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, Instantiations, _>(__args)
+            })
+        }
     };
     assert!((((tried_new).1) as bool));
     assert!(((*(m3).subscript_move((&mut (8)), || 0_i32)) == (9)));
@@ -515,12 +517,17 @@ unsafe fn main_0() -> i32 {
     let mut point_new: (BidirectionalIterator<(i32, Point)>, bool) = {
         temporary!(__tmp_25: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_26: i32 = ZeroInitialization::zero_init());
-        (points).try_emplace((key1), || {
-            map_emplace_constructed::<Point, CxxAllocator<(i32, Point)>, Instantiations, _>((
+        {
+            let __args = (
                 <RvalueRef<i32>>::bind(temporary!(__tmp_25 = 3)),
                 <RvalueRef<i32>>::bind(temporary!(__tmp_26 = 4)),
-            ))
-        })
+            );
+            (points).try_emplace((key1), || {
+                map_emplace_constructed::<Point, CxxAllocator<(i32, Point)>, Instantiations, _>(
+                    __args,
+                )
+            })
+        }
     };
     assert!((((point_new).1) as bool));
     assert!((((*(points).subscript_move((&mut (1)), || <Point>::default_constructed())).x) == (3)));

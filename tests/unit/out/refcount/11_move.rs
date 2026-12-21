@@ -11,7 +11,7 @@ pub fn change_0(n: LvalueRef<Option<Value<i32>>>) {
     let m: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
         temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            let __value: Value<i32> = Rc::new(RefCell::new(<i32>::zero_init()));
+            let __value: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             <i32 as ConstructibleFrom<_, Instantiations>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<i32>>::bind(temporary!(
@@ -37,7 +37,7 @@ fn main_0() -> i32 {
     let n: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
         temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            let __value: Value<i32> = Rc::new(RefCell::new(<i32>::zero_init()));
+            let __value: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             <i32 as ConstructibleFrom<_, Instantiations>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<i32>>::bind(temporary!(

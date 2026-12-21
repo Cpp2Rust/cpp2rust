@@ -59,7 +59,7 @@ fn f7<T1: ByteRepr>(a0: Option<Value<Box<[T1]>>>) -> Ptr<T1> {
 fn f8<T1: ConstructibleFrom<T2, Instantiations> + ZeroInitialization, T2>(
     a0: T2,
 ) -> Option<Value<T1>> {
-    let __value: Value<T1> = Rc::new(RefCell::new(T1::zero_init()));
+    let __value: Value<T1> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
     <T1 as ConstructibleFrom<_, Instantiations>>::construct_from(__value.as_pointer(), a0);
     Some(__value)
 }

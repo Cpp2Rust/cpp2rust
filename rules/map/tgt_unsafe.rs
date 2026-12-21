@@ -183,7 +183,8 @@ unsafe fn f73<
     a1: T1,
     a2: T5,
 ) -> (BidirectionalIterator<(T1, T2)>, bool) {
+    let __args = a2;
     a0.try_emplace(a1, || {
-        map_emplace_constructed::<T2, T4, Instantiations, _>(a2)
+        map_emplace_constructed::<T2, T4, Instantiations, _>(__args)
     })
 }

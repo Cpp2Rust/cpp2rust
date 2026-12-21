@@ -74,7 +74,10 @@ unsafe fn main_0() -> i32 {
         CxxAllocator<CxxVector<Vec<libc::c_char>>>,
         Instantiations,
         _,
-    >((*CxxVector::element((&mut v).bind_lvalue(), (1_usize))), ());
+    >(
+        (*CxxVector::element((&mut v).bind_lvalue(), (1_usize))).as_mut(),
+        (),
+    );
     {
         temporary!(__tmp_4: Vec<libc::c_char> = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(

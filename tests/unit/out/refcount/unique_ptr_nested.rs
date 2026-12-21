@@ -46,13 +46,14 @@ fn main_0() -> i32 {
         temporary!(__tmp_1: Value<Inner > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_0: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            let __value: Value<Outer> = Rc::new(RefCell::new(<Outer>::zero_init()));
+            let __value: Value<Outer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             <Outer as ConstructibleFrom<_, Instantiations>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<Outer>>::bind(temporary!(
                     __tmp_0 = Rc::new(RefCell::new(Outer {
                         inner: {
-                            let __value: Value<Inner> = Rc::new(RefCell::new(<Inner>::zero_init()));
+                            let __value: Value<Inner> =
+                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                             <Inner as ConstructibleFrom<_, Instantiations>>::construct_from(
                                 __value.as_pointer(),
                                 (<RvalueRef<Inner>>::bind(temporary!(
@@ -86,7 +87,7 @@ fn main_0() -> i32 {
     let a: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
         temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            let __value: Value<i32> = Rc::new(RefCell::new(<i32>::zero_init()));
+            let __value: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             <i32 as ConstructibleFrom<_, Instantiations>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<i32>>::bind(temporary!(
@@ -102,7 +103,7 @@ fn main_0() -> i32 {
     let b: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
         temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            let __value: Value<i32> = Rc::new(RefCell::new(<i32>::zero_init()));
+            let __value: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             <i32 as ConstructibleFrom<_, Instantiations>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<i32>>::bind(temporary!(

@@ -175,13 +175,13 @@ pub unsafe fn emplace_ctor_args_7(mut pairs: *mut CxxVector<Pair>) {
 }
 pub unsafe fn emplace_deque_8(mut queue: *mut Vec<Pair>) {
     deque_emplace_back::<Pair, CxxAllocator<Pair>, Instantiations, _>(
-        (*queue),
+        (*queue).as_mut(),
         (
             <RvalueRef<i32>>::bind(&mut (6)),
             <RvalueRef<i32>>::bind(&mut (7)),
         ),
     );
-    deque_emplace_back::<Pair, CxxAllocator<Pair>, Instantiations, _>((*queue), ());
+    deque_emplace_back::<Pair, CxxAllocator<Pair>, Instantiations, _>((*queue).as_mut(), ());
 }
 pub unsafe fn emplace_scalar_9(mut values: *mut CxxVector<i64>, mut x: i32) {
     &mut *CxxVector::emplace_back::<Instantiations, _>((values).bind_lvalue(), ());
@@ -538,7 +538,7 @@ unsafe fn main_0() -> i32 {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     (*deque_emplace_back::<i32, CxxAllocator<i32>, Instantiations, _>(
-        (ints_queue),
+        (ints_queue).as_mut(),
         (<RvalueRef<i32>>::bind(&mut (2)),),
     )) += 3;
     assert!((((ints_queue)[0]) == (5)));
