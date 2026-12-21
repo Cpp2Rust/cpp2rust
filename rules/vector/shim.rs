@@ -1101,7 +1101,14 @@ impl<
         T: MoveAssignable + Cpp17MoveInsertable<A>,
         A: Cpp17AllocatorConstruct<T, (R,)>,
     {
-        Self::emplace::<(), _>(this, pos, (value,))
+        let this = this.as_pointer();
+        let p = pos.as_pointer().with(RandomAccessIterator::index);
+        let alloc = Self::allocator(LvalueRef::bind(this.clone()));
+        let mut value = Some(value);
+        Self::insert_with(LvalueRef::bind(this.clone()), p, 1, |dst| {
+            construct_at(alloc.clone(), dst, (value.take().unwrap(),))
+        });
+        RandomAccessIterator::Vec(Self::element(LvalueRef::bind(this), p))
     }
 
     // [vector.capacity]/18: appends sz - size() copies of c to the sequence.
@@ -2571,7 +2578,16 @@ impl<
         T: MoveAssignableUnsafe + Cpp17MoveInsertableUnsafe<A>,
         A: Cpp17AllocatorConstructUnsafe<T, (R,)>,
     {
-        unsafe { Self::emplace::<(), _>(this, pos, (value,)) }
+        let this = this.as_ptr();
+        unsafe {
+            let p = Self::position(LvalueRefUnsafe::bind(this), &*pos.as_ptr());
+            let alloc = &raw mut (*this).alloc;
+            let mut value = Some(value);
+            Self::insert_with(LvalueRefUnsafe::bind(this), p, 1, |dst| {
+                construct_at_unsafe(alloc, dst, (value.take().unwrap(),))
+            });
+            RandomAccessIteratorUnsafe::Vec((*this).start.add(p))
+        }
     }
 
     // [vector.capacity]/18: appends sz - size() copies of c to the sequence.
