@@ -6,8 +6,8 @@ use std::rc::Rc;
 
 use crate::{
     AllocatorTraits, AllocatorTraitsUnsafe, ArgRepr, AsPointer, ByteRepr, Const, Constructor,
-    ConstructorUnsafe, CopyAssignable, CopyAssignableUnsafe, CopyConstructible,
-    CopyConstructibleUnsafe, Cpp17CopyInsertable, Cpp17CopyInsertableUnsafe,
+    ConstructorUnsafe, ConvertibleTo, ConvertibleToUnsafe, CopyAssignable, CopyAssignableUnsafe,
+    CopyConstructible, CopyConstructibleUnsafe, Cpp17CopyInsertable, Cpp17CopyInsertableUnsafe,
     Cpp17DefaultInsertable, Cpp17DefaultInsertableUnsafe, Cpp17EmplaceConstructible,
     Cpp17EmplaceConstructibleUnsafe, Cpp17EqualityComparable, Cpp17EqualityComparableUnsafe,
     Cpp17Erasable, Cpp17ErasableUnsafe, Cpp17MoveInsertable, Cpp17MoveInsertableUnsafe,
@@ -18,15 +18,15 @@ use crate::{
     LessThanComparable, LessThanComparableUnsafe, LvalueRef, LvalueRefUnsafe, MoveAssignable,
     MoveAssignableUnsafe, MoveConstructible, MoveConstructibleUnsafe, MoveIfNoexceptType,
     MoveIfNoexceptTypeUnsafe, NotEqualComparable, NotEqualComparableUnsafe, ParameterObject,
-    ParameterObjectUnsafe, PrefixIncrement, PrefixIncrementUnsafe, PropagateCopyAssignment,
-    PropagateCopyAssignmentUnsafe, PropagateMoveAssignment, PropagateMoveAssignmentUnsafe,
-    PropagateSwap, PropagateSwapUnsafe, Ptr, RandomAccessIterator, RandomAccessIteratorUnsafe,
-    ReferenceBinding, RvalueRef, RvalueRefUnsafe, StrongOrdering, Swappable, SwappableUnsafe,
-    SynthThreeWay, SynthThreeWayResult, SynthThreeWayResultUnsafe, SynthThreeWayUnsafe,
-    ThreeWayComparable, ThreeWayComparableUnsafe, TrueType, Value, ZeroInitialization,
-    ZeroInitializationUnsafe, copy_constructed_unsafe, is_neq, move_if_noexcept,
-    move_if_noexcept_unsafe, record_from_repr, synth_three_way, synth_three_way_unsafe,
-    ConvertibleTo, ConvertibleToUnsafe, Predicate, PredicateUnsafe,
+    ParameterObjectUnsafe, Predicate, PredicateUnsafe, PrefixIncrement, PrefixIncrementUnsafe,
+    PropagateCopyAssignment, PropagateCopyAssignmentUnsafe, PropagateMoveAssignment,
+    PropagateMoveAssignmentUnsafe, PropagateSwap, PropagateSwapUnsafe, Ptr, RandomAccessIterator,
+    RandomAccessIteratorUnsafe, ReferenceBinding, RvalueRef, RvalueRefUnsafe, StrongOrdering,
+    Swappable, SwappableUnsafe, SynthThreeWay, SynthThreeWayResult, SynthThreeWayResultUnsafe,
+    SynthThreeWayUnsafe, ThreeWayComparable, ThreeWayComparableUnsafe, TrueType, Value,
+    ZeroInitialization, ZeroInitializationUnsafe, copy_constructed_unsafe, is_neq,
+    move_if_noexcept, move_if_noexcept_unsafe, record_from_repr, synth_three_way,
+    synth_three_way_unsafe,
 };
 
 // std::vector<T, A> in the refcount model. The elements are in an array of
