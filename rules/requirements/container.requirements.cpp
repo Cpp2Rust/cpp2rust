@@ -3,7 +3,10 @@
 
 #pragma once
 
+#include <memory>
+#include <new>
 #include <type_traits>
+#include <utility>
 
 #include "allocator.traits.cpp"
 
@@ -54,3 +57,45 @@ template <class Self, class A> void check() {
 } // namespace Cpp17Erasable
 
 } // namespace cpp2rust_concepts
+
+// The requirements of the bounds that name Instantiations. They are apart from
+// cpp2rust_requirements so that the bounds that do not name it, such as the
+// ones of Cpp17MoveInsertable, use the impls of libcc2rs.
+namespace cpp2rust_instantiations {
+
+// [container.alloc.reqmts]/2.5, [allocator.traits.members]/6:
+// a.construct(p, args...) if it is well-formed, and construct_at(p, args...)
+// otherwise.
+namespace Cpp17EmplaceConstructible {
+template <class A, class C, class... Args> struct HasConstruct {
+  template <class B>
+  static auto test(B *b, C *p)
+      -> decltype(void(b->construct(p, std::declval<Args>()...)),
+                  std::true_type());
+  template <class B> static std::false_type test(...);
+
+  static constexpr bool value = decltype(test<A>(nullptr, nullptr))::value;
+};
+
+// std::allocator has construct until C++20, which does the same as
+// construct_at.
+template <class T, class C, class... Args>
+struct HasConstruct<std::allocator<T>, C, Args...> : std::false_type {};
+
+namespace optional_members {
+template <class Self, class A, class... Args>
+auto emplace_construct(A &a, Self *p, Args &&...args) ->
+    typename std::enable_if<HasConstruct<A, Self, Args...>::value>::type {
+  return (void)a.construct(p, static_cast<Args &&>(args)...);
+}
+
+template <class Self, class A, class... Args>
+auto emplace_construct(A &a, Self *p, Args &&...args) ->
+    typename std::enable_if<!HasConstruct<A, Self, Args...>::value>::type {
+  return (void)::new (static_cast<void *>(p))
+      Self(static_cast<Args &&>(args)...);
+}
+} // namespace optional_members
+} // namespace Cpp17EmplaceConstructible
+
+} // namespace cpp2rust_instantiations
