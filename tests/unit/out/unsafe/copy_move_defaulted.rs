@@ -620,22 +620,12 @@ unsafe fn main_0() -> i32 {
         ()
     ));
     CxxVector::push_back_rvalue((&mut bufs).bind_lvalue(), (&mut r).bind_rvalue());
-    {
-        let mut __init: Buffer = {
-            let mut __v: Buffer = ZeroInitialization::zero_init();
-            Buffer::constructor_3(
-                &raw mut __v,
-                RvalueRef::bind(&mut (*CxxVector::element((&mut bufs).bind_lvalue(), (0_usize)))),
-            );
-            __v
-        };
-        let __elem = CxxVector::emplace_back(
-            (&mut bufs).bind_lvalue(),
-            (RvalueRef::<Buffer>::bind(&raw mut __init),),
-        );
-        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
-        &mut *__elem
-    };
+    &mut *CxxVector::emplace_back::<Instantiations, _>(
+        (&mut bufs).bind_lvalue(),
+        (<RvalueRef<Buffer>>::bind(
+            &mut (*CxxVector::element((&mut bufs).bind_lvalue(), (0_usize))),
+        ),),
+    );
     assert!(
         (((((*CxxVector::element((&mut bufs).bind_lvalue(), (1_usize))).n) == (3))
             && ((CxxVector::size(
@@ -826,6 +816,23 @@ unsafe fn main_0() -> i32 {
         assert!(((r) == (&mut a1 as *mut OutOfLineAssign)));
     }
     return 0;
+}
+pub struct Instantiations;
+impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<Self>,), Instantiations> for Buffer {
+    unsafe fn emplace_construct(
+        a: LvalueRef<CxxAllocator<Self>>,
+        p: *mut Self,
+        __args: (RvalueRef<Self>,),
+    ) {
+        let (args,) = __args;
+        let a = (a.as_ptr() as *mut CxxAllocator<Self>);
+        let args = (args.as_ptr() as *mut Self);
+        &({
+            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
+            Buffer::constructor_3(__p, RvalueRef::bind(args));
+            __p
+        });
+    }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Explicit {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {

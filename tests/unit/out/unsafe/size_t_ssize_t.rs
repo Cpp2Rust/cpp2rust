@@ -264,15 +264,10 @@ pub unsafe fn size_t_in_rules_3() {
         (&mut v).bind_lvalue(),
         (&mut (k as u64)).bind_lvalue_const(),
     );
-    {
-        let mut __init: u64 = (k as u64);
-        let __elem = CxxVector::emplace_back(
-            (&mut v).bind_lvalue(),
-            (RvalueRef::<u64>::bind(&raw mut __init),),
-        );
-        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
-        &mut *__elem
-    };
+    &mut *CxxVector::emplace_back::<Instantiations, _>(
+        (&mut v).bind_lvalue(),
+        (<LvalueRef<u64>>::bind(&mut *(&raw mut k).cast::<u64>()),),
+    );
     {
         temporary!(__tmp_15: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
         temporary!(__tmp_16: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
@@ -324,7 +319,15 @@ pub unsafe fn size_t_in_rules_3() {
         &mut *(&raw mut (*CxxVector::element((&mut v).bind_lvalue(), (2_usize)))).cast::<usize>();
     (*elem) = k;
     k = ((*CxxVector::back((&mut v).bind_lvalue())) as usize);
-    (m2).emplace(((k as u64), (k as u64)));
+    (m2).emplace(map_emplace_constructed::<
+        (u64, u64),
+        CxxAllocator<(u64, u64)>,
+        Instantiations,
+        _,
+    >((
+        <LvalueRef<u64>>::bind(&mut *(&raw mut k).cast::<u64>()),
+        <LvalueRef<u64>>::bind(&mut *(&raw mut k).cast::<u64>()),
+    )));
     {
         temporary!(__tmp_18: BidirectionalIterator<(u64, u64)> = ZeroInitialization::zero_init());
         assert!(
@@ -700,5 +703,45 @@ unsafe fn main_0() -> i32 {
     assert!(((u32::from_be((u32::to_be((7_u32))))) == (7_u32)));
     size_t_in_rules_3();
     return 0;
+}
+pub struct Instantiations;
+impl Cpp17EmplaceConstructible<CxxAllocator<u64>, (RvalueRef<u64>,), Instantiations> for u64 {
+    unsafe fn emplace_construct(
+        a: LvalueRef<CxxAllocator<u64>>,
+        p: *mut u64,
+        __args: (RvalueRef<u64>,),
+    ) {
+        let (args,) = __args;
+        let a = (a.as_ptr() as *mut CxxAllocator<u64>);
+        let args = (args.as_ptr() as *mut u64);
+        &({
+            let __p: *mut u64 = (p as *mut ::libc::c_void).cast();
+            (__p).write((*args));
+            __p
+        });
+    }
+}
+impl
+    Cpp17EmplaceConstructible<
+        CxxAllocator<(u64, u64)>,
+        (RvalueRef<u64>, RvalueRef<u64>),
+        Instantiations,
+    > for (u64, u64)
+{
+    unsafe fn emplace_construct(
+        a: LvalueRef<CxxAllocator<(u64, u64)>>,
+        p: *mut (u64, u64),
+        __args: (RvalueRef<u64>, RvalueRef<u64>),
+    ) {
+        let (args_2, args_3) = __args;
+        let a = (a.as_ptr() as *mut CxxAllocator<(u64, u64)>);
+        let args_2 = (args_2.as_ptr() as *mut u64);
+        let args_3 = (args_3.as_ptr() as *mut u64);
+        &({
+            let __p: *mut (u64, u64) = (p as *mut ::libc::c_void).cast();
+            (__p).write(((cpp_move!(args_2)), (cpp_move!(args_3))));
+            __p
+        });
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

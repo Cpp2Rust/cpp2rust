@@ -518,6 +518,29 @@ impl Constructor<()> for Alloc_int_ {
         __return.write(<Self>::default());
     }
 }
+impl Cpp17AllocatorConstruct<i32, (RvalueRef<i32>,)> for Alloc_int_ {
+    fn construct_at(__return: Ptr<i32>, a: LvalueRef<Self>, __args: (RvalueRef<i32>,)) {
+        let (args,) = __args;
+        let a = a.as_pointer();
+        let args = args.as_pointer();
+        __return.write((args.read()));
+    }
+}
+impl Cpp17AllocatorConstruct<i32, (LvalueRef<Const<i32>>,)> for Alloc_int_ {
+    fn construct_at(__return: Ptr<i32>, a: LvalueRef<Self>, __args: (LvalueRef<Const<i32>>,)) {
+        let (args,) = __args;
+        let a = a.as_pointer();
+        let args = args.as_pointer();
+        __return.write((args.read()));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for Alloc_int_ {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
 impl Cpp17AllocatorDestroy<i32> for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {}
 impl Cpp17Allocator for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ {
     type ValueType = i32;
@@ -542,6 +565,16 @@ impl Constructor<()> for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_ 
         __return.write(<Self>::default());
     }
 }
+impl Cpp17AllocatorConstruct<i32, (RvalueRef<i32>,)>
+    for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_
+{
+    fn construct_at(__return: Ptr<i32>, a: LvalueRef<Self>, __args: (RvalueRef<i32>,)) {
+        let (args,) = __args;
+        let a = a.as_pointer();
+        let args = args.as_pointer();
+        __return.write((args.read()));
+    }
+}
 impl Cpp17AllocatorDestroy<i32> for p91_move_assignment_empty_allocator_EmptyAlloc_int_ {}
 impl Cpp17Allocator for p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
     type ValueType = i32;
@@ -564,39 +597,6 @@ impl Constructor<()> for p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
     fn construct(__return: Ptr<Self>, __args: ()) {
         let () = __args;
         __return.write(<Self>::default());
-    }
-}
-impl Cpp17AllocatorConstruct<i32, (RvalueRef<i32>,)> for Alloc_int_ {
-    fn construct_at(__return: Ptr<i32>, a: LvalueRef<Self>, __args: (RvalueRef<i32>,)) {
-        let (args,) = __args;
-        let a = a.as_pointer();
-        let args = args.as_pointer();
-        __return.write((args.read()));
-    }
-}
-impl Cpp17AllocatorConstruct<i32, (LvalueRef<Const<i32>>,)> for Alloc_int_ {
-    fn construct_at(__return: Ptr<i32>, a: LvalueRef<Self>, __args: (LvalueRef<Const<i32>>,)) {
-        let (args,) = __args;
-        let a = a.as_pointer();
-        let args = args.as_pointer();
-        __return.write((args.read()));
-    }
-}
-impl Constructor<(LvalueRef<Const<Self>>,)> for Alloc_int_ {
-    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
-        let (args,) = __args;
-        let args = args.as_pointer();
-        __return.write(args.read());
-    }
-}
-impl Cpp17AllocatorConstruct<i32, (RvalueRef<i32>,)>
-    for p90_move_assignment_always_equal_AlwaysEqualAlloc_int_
-{
-    fn construct_at(__return: Ptr<i32>, a: LvalueRef<Self>, __args: (RvalueRef<i32>,)) {
-        let (args,) = __args;
-        let a = a.as_pointer();
-        let args = args.as_pointer();
-        __return.write((args.read()));
     }
 }
 impl Cpp17AllocatorConstruct<i32, (RvalueRef<i32>,)>

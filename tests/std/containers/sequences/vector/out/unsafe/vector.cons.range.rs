@@ -345,6 +345,13 @@ impl Constructor<(LvalueRef<(i32, i32)>,)> for Foo {
         Foo::constructor_2(__return, LvalueRef::bind(args));
     }
 }
+impl Constructor<(RvalueRef<Self>,)> for Foo {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        Foo::constructor_4(__return, RvalueRef::bind(args));
+    }
+}
 impl Swappable for p10_input_iterators_Input {
     unsafe fn swap(t: LvalueRef<Self>, u: LvalueRef<Self>) {
         let t = (t.as_ptr() as *mut Self);
@@ -409,65 +416,6 @@ impl PostfixIncrement<LvalueRef<Self>> for p10_non_trivial_input_iterators_Input
         Self::operator_post_inc_7(LvalueRef::bind(&raw mut (*a)), __return, 0);
     }
 }
-impl Constructor<(RvalueRef<Self>,)> for Foo {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
-        let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
-        Foo::constructor_4(__return, RvalueRef::bind(args));
-    }
-}
-impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
-    for p10_input_iterators_Input
-{
-    type EqualResult = bool;
-    unsafe fn equal(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
-        let a = (a.as_ptr() as *const Self);
-        let b = (b.as_ptr() as *const Self);
-        __return.write(Self::operator_eq(
-            LvalueRef::bind(&raw const (*a)),
-            LvalueRef::bind(b),
-        ));
-    }
-}
-impl NotEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
-    for p10_input_iterators_Input
-{
-    type NotEqualResult = bool;
-    unsafe fn not_equal(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
-        let a = (a.as_ptr() as *const Self);
-        let b = (b.as_ptr() as *const Self);
-        __return.write(Self::operator_ne(
-            LvalueRef::bind(&raw const (*a)),
-            LvalueRef::bind(b),
-        ));
-    }
-}
-impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
-    for p10_non_trivial_input_iterators_Input
-{
-    type EqualResult = bool;
-    unsafe fn equal(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
-        let a = (a.as_ptr() as *const Self);
-        let b = (b.as_ptr() as *const Self);
-        __return.write(Self::operator_eq(
-            LvalueRef::bind(&raw const (*a)),
-            LvalueRef::bind(b),
-        ));
-    }
-}
-impl NotEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
-    for p10_non_trivial_input_iterators_Input
-{
-    type NotEqualResult = bool;
-    unsafe fn not_equal(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
-        let a = (a.as_ptr() as *const Self);
-        let b = (b.as_ptr() as *const Self);
-        __return.write(Self::operator_ne(
-            LvalueRef::bind(&raw const (*a)),
-            LvalueRef::bind(b),
-        ));
-    }
-}
 impl Constructor<(LvalueRef<Const<Self>>,)> for p10_input_iterators_Input {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
@@ -475,11 +423,63 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for p10_input_iterators_Input {
         __return.write((*args));
     }
 }
+impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p10_input_iterators_Input
+{
+    type EqualResult = bool;
+    unsafe fn equal(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(Self::operator_eq(
+            LvalueRef::bind(&raw const (*a)),
+            LvalueRef::bind(b),
+        ));
+    }
+}
+impl NotEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p10_input_iterators_Input
+{
+    type NotEqualResult = bool;
+    unsafe fn not_equal(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(Self::operator_ne(
+            LvalueRef::bind(&raw const (*a)),
+            LvalueRef::bind(b),
+        ));
+    }
+}
 impl Constructor<(LvalueRef<Const<Self>>,)> for p10_non_trivial_input_iterators_Input {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *const Self);
         p10_non_trivial_input_iterators_Input::constructor_2(__return, LvalueRef::bind(args));
+    }
+}
+impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p10_non_trivial_input_iterators_Input
+{
+    type EqualResult = bool;
+    unsafe fn equal(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(Self::operator_eq(
+            LvalueRef::bind(&raw const (*a)),
+            LvalueRef::bind(b),
+        ));
+    }
+}
+impl NotEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p10_non_trivial_input_iterators_Input
+{
+    type NotEqualResult = bool;
+    unsafe fn not_equal(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = (a.as_ptr() as *const Self);
+        let b = (b.as_ptr() as *const Self);
+        __return.write(Self::operator_ne(
+            LvalueRef::bind(&raw const (*a)),
+            LvalueRef::bind(b),
+        ));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for p10_input_iterators_Input {

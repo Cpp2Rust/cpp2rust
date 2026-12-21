@@ -638,17 +638,17 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
             .write(({ operator_lt_1(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }));
     }
 }
-impl Constructor<()> for Mapped {
-    fn construct(__return: Ptr<Self>, __args: ()) {
-        let () = __args;
-        Mapped::constructor_1(__return.clone());
-    }
-}
 impl Constructor<(LvalueRef<Const<Self>>,)> for Key {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         __return.write(args.read());
+    }
+}
+impl Constructor<()> for Mapped {
+    fn construct(__return: Ptr<Self>, __args: ()) {
+        let () = __args;
+        Mapped::constructor_1(__return.clone());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Key {

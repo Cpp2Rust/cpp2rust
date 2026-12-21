@@ -413,42 +413,18 @@ impl Cpp17Allocator for TestAllocator_int_ {
         &(Self::deallocate(LvalueRef::bind(&raw mut (*a)), p, n));
     }
 }
-impl Constructor<()> for TestAllocator_int_ {
-    unsafe fn construct(__return: *mut Self, __args: ()) {
-        let () = __args;
-        __return.write(<Self>::default());
-    }
-}
-impl Cpp17AllocatorDestroy<f64> for TestAllocator_double_ {}
-impl Cpp17Allocator for TestAllocator_double_ {
-    type ValueType = f64;
-    type DifferenceType = isize;
-    type SizeType = usize;
-    type PropagateOnContainerCopyAssignment = FalseType;
-    type PropagateOnContainerMoveAssignment = FalseType;
-    type PropagateOnContainerSwap = FalseType;
-    type IsAlwaysEqual = TrueType;
-    unsafe fn allocate(a: LvalueRef<Self>, n: usize) -> *mut f64 {
-        let a = (a.as_ptr() as *mut Self);
-        Self::allocate(LvalueRef::bind(&raw mut (*a)), n)
-    }
-    unsafe fn deallocate(a: LvalueRef<Self>, p: *mut f64, n: usize) {
-        let a = (a.as_ptr() as *mut Self);
-        &(Self::deallocate(LvalueRef::bind(&raw mut (*a)), p, n));
-    }
-}
-impl Constructor<()> for TestAllocator_double_ {
-    unsafe fn construct(__return: *mut Self, __args: ()) {
-        let () = __args;
-        __return.write(<Self>::default());
-    }
-}
 impl Cpp17AllocatorConstruct<i32, (RvalueRef<i32>,)> for TestAllocator_int_ {
     unsafe fn construct_at(__return: *mut i32, a: LvalueRef<Self>, __args: (RvalueRef<i32>,)) {
         let (args,) = __args;
         let a = (a.as_ptr() as *mut Self);
         let args = (args.as_ptr() as *mut i32);
         __return.write((*args));
+    }
+}
+impl Constructor<()> for TestAllocator_int_ {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
     }
 }
 impl Cpp17AllocatorConstruct<i32, ()> for TestAllocator_int_ {
@@ -477,6 +453,24 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for TestAllocator_int_ {
         __return.write((*args));
     }
 }
+impl Cpp17AllocatorDestroy<f64> for TestAllocator_double_ {}
+impl Cpp17Allocator for TestAllocator_double_ {
+    type ValueType = f64;
+    type DifferenceType = isize;
+    type SizeType = usize;
+    type PropagateOnContainerCopyAssignment = FalseType;
+    type PropagateOnContainerMoveAssignment = FalseType;
+    type PropagateOnContainerSwap = FalseType;
+    type IsAlwaysEqual = TrueType;
+    unsafe fn allocate(a: LvalueRef<Self>, n: usize) -> *mut f64 {
+        let a = (a.as_ptr() as *mut Self);
+        Self::allocate(LvalueRef::bind(&raw mut (*a)), n)
+    }
+    unsafe fn deallocate(a: LvalueRef<Self>, p: *mut f64, n: usize) {
+        let a = (a.as_ptr() as *mut Self);
+        &(Self::deallocate(LvalueRef::bind(&raw mut (*a)), p, n));
+    }
+}
 impl Cpp17AllocatorConstruct<f64, (LvalueRef<Const<f64>>,)> for TestAllocator_double_ {
     unsafe fn construct_at(
         __return: *mut f64,
@@ -487,6 +481,12 @@ impl Cpp17AllocatorConstruct<f64, (LvalueRef<Const<f64>>,)> for TestAllocator_do
         let a = (a.as_ptr() as *mut Self);
         let args = (args.as_ptr() as *const f64);
         __return.write((*args));
+    }
+}
+impl Constructor<()> for TestAllocator_double_ {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for TestAllocator_int_ {

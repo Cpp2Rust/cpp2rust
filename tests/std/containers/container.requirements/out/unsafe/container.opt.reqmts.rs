@@ -471,6 +471,20 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for p4_user_three_way_elements_Versi
         __return.write((*args));
     }
 }
+impl Constructor<(RvalueRef<Self>,)> for p4_less_than_comparable_elements_Key {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for p4_user_three_way_elements_Version {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
+}
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
     for p4_user_three_way_elements_Version
 {
@@ -525,20 +539,6 @@ impl GreaterEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>
         __return.write(libcc2rs::is_gteq(
             (Self::operator_cmp(LvalueRef::bind(&raw const (*a)), LvalueRef::bind(b))),
         ));
-    }
-}
-impl Constructor<(RvalueRef<Self>,)> for p4_less_than_comparable_elements_Key {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
-        let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
-    }
-}
-impl Constructor<(RvalueRef<Self>,)> for p4_user_three_way_elements_Version {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
-        let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
-        __return.write((*args));
     }
 }
 impl NotEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
