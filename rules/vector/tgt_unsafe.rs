@@ -42,6 +42,22 @@ fn t14<T1>() -> *const T1 {
     ::std::ptr::null()
 }
 
+fn t17<T1>() -> *mut T1 {
+    ::std::ptr::null_mut()
+}
+
+fn t18<T1>() -> *const T1 {
+    ::std::ptr::null()
+}
+
+fn t19() -> isize {
+    0_isize
+}
+
+unsafe fn t20<T1, T2: ZeroInitialization>() -> T2 {
+    ZeroInitialization::zero_init()
+}
+
 unsafe fn f38(
     ret: *mut CxxVector<bool, CxxAllocator<bool>>,
     a0: usize,
