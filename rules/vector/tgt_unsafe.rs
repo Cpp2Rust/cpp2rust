@@ -1,6 +1,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use crate::Instantiations;
 use libcc2rs::unsafe_model::*;
 
 unsafe fn t5<
@@ -370,28 +371,31 @@ unsafe fn f110<
 
 unsafe fn f114<
     'a,
-    T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + Destructible + ZeroInitialization,
+    T1: Cpp17EmplaceConstructible<T2, T3, Instantiations>
+        + Cpp17Erasable<T2>
+        + Cpp17MoveInsertable<T2>
+        + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
+    T3,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
-    init: T1,
+    a1: T3,
 ) -> &'a mut T1 {
-    let mut __init: T1 = init;
-    let __elem = CxxVector::emplace_back(a0, (RvalueRef::<T1>::bind(&raw mut __init),));
-    Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
-    &mut *__elem
+    &mut *CxxVector::emplace_back::<Instantiations, _>(a0, a1)
 }
 
 unsafe fn f122<
-    T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + Destructible + ZeroInitialization,
+    T1: Cpp17EmplaceConstructible<T2, T3, Instantiations>
+        + Cpp17Erasable<T2>
+        + Cpp17MoveInsertable<T2>
+        + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
+    T3,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
-    init: T1,
+    a1: T3,
 ) {
-    let mut __init: T1 = init;
-    CxxVector::push_back_rvalue(a0, RvalueRef::<T1>::bind(&raw mut __init));
-    Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
+    CxxVector::emplace_back::<Instantiations, _>(a0, a1);
 }
 
 unsafe fn f115<
@@ -724,4 +728,21 @@ unsafe fn f154<
     a0: LvalueRef<CxxVector<T1, T2>>,
 ) {
     Destructible::destroy(a0)
+}
+
+unsafe fn f155<
+    T1: Cpp17EmplaceConstructible<T2, T3, Instantiations>
+        + Cpp17Erasable<T2>
+        + Cpp17MoveInsertable<T2>
+        + MoveAssignable
+        + ZeroInitialization,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
+    T3,
+>(
+    ret: *mut RandomAccessIterator<T1>,
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: ParameterObject<RandomAccessIterator<T1>>,
+    a2: T3,
+) {
+    ret.write(CxxVector::emplace::<Instantiations, _>(a0, a1, a2))
 }

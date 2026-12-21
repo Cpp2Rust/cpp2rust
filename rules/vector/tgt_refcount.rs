@@ -1,6 +1,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use crate::Instantiations;
 use libcc2rs::*;
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -370,27 +371,31 @@ fn f110<
 }
 
 fn f114<
-    T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + Destructible + ZeroInitialization,
+    T1: Cpp17EmplaceConstructible<T2, T3, Instantiations>
+        + Cpp17Erasable<T2>
+        + Cpp17MoveInsertable<T2>
+        + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
+    T3,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
-    init: T1,
+    a1: T3,
 ) -> Ptr<T1> {
-    let __init: Value<T1> = Rc::new(RefCell::new(init));
-    object!(@guard __init);
-    CxxVector::emplace_back(a0, (RvalueRef::<T1>::bind(__init.as_pointer()),))
+    CxxVector::emplace_back::<Instantiations, _>(a0, a1)
 }
 
 fn f122<
-    T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + Destructible + ZeroInitialization,
+    T1: Cpp17EmplaceConstructible<T2, T3, Instantiations>
+        + Cpp17Erasable<T2>
+        + Cpp17MoveInsertable<T2>
+        + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
+    T3,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
-    init: T1,
+    a1: T3,
 ) {
-    let __init: Value<T1> = Rc::new(RefCell::new(init));
-    object!(@guard __init);
-    CxxVector::push_back_rvalue(a0, RvalueRef::<T1>::bind(__init.as_pointer()))
+    CxxVector::emplace_back::<Instantiations, _>(a0, a1);
 }
 
 fn f115<
@@ -726,4 +731,21 @@ fn f154<
     a0: LvalueRef<CxxVector<T1, T2>>,
 ) {
     Destructible::destroy(a0)
+}
+
+fn f155<
+    T1: Cpp17EmplaceConstructible<T2, T3, Instantiations>
+        + Cpp17Erasable<T2>
+        + Cpp17MoveInsertable<T2>
+        + MoveAssignable
+        + ZeroInitialization,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
+    T3,
+>(
+    ret: Ptr<RandomAccessIterator<T1>>,
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: ParameterObject<RandomAccessIterator<T1>>,
+    a2: T3,
+) {
+    ret.write(CxxVector::emplace::<Instantiations, _>(a0, a1, a2))
 }
