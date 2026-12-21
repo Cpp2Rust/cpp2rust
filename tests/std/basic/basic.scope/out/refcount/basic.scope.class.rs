@@ -11,8 +11,8 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct p1_member_hides_namespace_variable_HasBalance {
     #[offset(0)]
@@ -70,8 +70,8 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
     #[offset(0)]

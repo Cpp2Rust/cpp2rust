@@ -148,7 +148,7 @@ impl<A: Cpp17AllocatorSelectOnContainerCopyConstruction> SelectOnContainerCopyCo
 
 impl<A: Cpp17Allocator + CopyConstructible> SelectOnContainerCopyConstruction<A> for FalseType {
     fn select_on_container_copy_construction(__return: Ptr<A>, a: LvalueRef<Const<A>>) {
-        A::copy_constructor(__return, a)
+        Constructor::construct(__return, (a,))
     }
 }
 
@@ -227,7 +227,7 @@ impl<A: Cpp17AllocatorUnsafe + CopyConstructibleUnsafe> SelectOnContainerCopyCon
         __return: *mut A,
         a: LvalueRefUnsafe<Const<A>>,
     ) {
-        unsafe { A::copy_constructor(__return, a) }
+        unsafe { ConstructorUnsafe::construct(__return, (a,)) }
     }
 }
 
@@ -307,7 +307,7 @@ where
     }
 
     fn construct<C: Constructor<Args> + ByteRepr, Args>(_: LvalueRef<Self>, p: Ptr<C>, args: Args) {
-        C::constructor(p, args)
+        C::construct(p, args)
     }
 
     fn destroy<C: Destructible + ByteRepr>(_: LvalueRef<Self>, p: Ptr<C>) {
@@ -428,7 +428,7 @@ where
         p: *mut C,
         args: Args,
     ) {
-        unsafe { C::constructor(p, args) }
+        unsafe { C::construct(p, args) }
     }
 
     unsafe fn destroy<C: DestructibleUnsafe + ZeroInitializationUnsafe>(

@@ -20,10 +20,7 @@ pub unsafe fn operator_lt_1(x: LvalueRef<Const<S>>, y: LvalueRef<Const<S>>) -> b
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise)]
-#[memberwise(move_constructor)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct S {
     data_: i32,
 }
@@ -31,22 +28,11 @@ impl S {
     pub unsafe fn constructor_1(this: *mut Self, mut data: i32) {
         (&raw mut (*this).data_).write(data);
     }
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<S>) {
+        let _a0 = (_a0.as_ptr() as *mut S);
+        (&raw mut (*this).data_).write((*_a0).data_);
+    }
 }
-operators!(
-    S,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _x: *const S = __lhs;
-            operator_eq_0(LvalueRef::bind(_x), LvalueRef::bind(__rhs))
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({
-            let _x: *const S = __lhs;
-            operator_lt_1(LvalueRef::bind(_x), LvalueRef::bind(__rhs))
-        })
-    },
-);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

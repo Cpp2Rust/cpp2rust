@@ -10,8 +10,8 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, i32)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct Degrees {
     pub value: i32,
 }
@@ -23,6 +23,7 @@ impl Degrees {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Counter {
     pub hits: i32,
@@ -30,8 +31,8 @@ pub struct Counter {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct Tally {
     pub seen: i32,
     pub mutated: bool,
@@ -99,23 +100,20 @@ unsafe fn main_0() -> i32 {
                 __first.bind_lvalue_const(),
                 __last.bind_lvalue_const(),
             ) {
-                {
-                    let (__lhs, __arg0) = (
-                        Indirection::indirection(__out.bind_lvalue_const()).as_ptr(),
-                        Indirection::indirection(__first.bind_lvalue_const()),
-                    );
-                    let __arg0 = (__arg0.as_ptr() as *mut i32);
-                    (*__lhs) = (*__arg0);
-                };
+                <i32 as AssignableFrom<_>>::assign_from(
+                    Indirection::indirection(__out.bind_lvalue_const()),
+                    Indirection::indirection(__first.bind_lvalue_const()),
+                );
                 PrefixIncrement::prefix_increment(__first.bind_lvalue());
                 PrefixIncrement::prefix_increment(__out.bind_lvalue());
             }
-            MoveConstructible::move_constructor((&raw mut __tmp_0), __out.bind_rvalue());
+            Constructor::construct((&raw mut __tmp_0), (__out.bind_rvalue(),));
         })
     };
-    object!(widened, (CxxVector<i64>), |widened| {
-        Constructor::constructor((widened), ((3_usize), (&mut (0_i64)).bind_lvalue_const()))
-    });
+    object!(widened, (CxxVector<i64>), |widened| Constructor::construct(
+        (widened),
+        ((3_usize), (&mut (0_i64)).bind_lvalue_const())
+    ));
     {
         temporary!(__tmp_4: *mut i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_5: *mut i32 = ZeroInitialization::zero_init());
@@ -139,18 +137,14 @@ unsafe fn main_0() -> i32 {
                     __first.bind_lvalue_const(),
                     __last.bind_lvalue_const(),
                 ) {
-                    {
-                        let (__lhs, __arg0) = (
-                            Indirection::indirection(__out.bind_lvalue_const()).as_ptr(),
-                            Indirection::indirection(__first.bind_lvalue_const()),
-                        );
-                        let __arg0 = (__arg0.as_ptr() as *mut i32);
-                        (*__lhs) = ((*__arg0) as i64);
-                    };
+                    <i64 as AssignableFrom<_>>::assign_from(
+                        Indirection::indirection(__out.bind_lvalue_const()),
+                        Indirection::indirection(__first.bind_lvalue_const()),
+                    );
                     PrefixIncrement::prefix_increment(__first.bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.bind_lvalue());
                 }
-                MoveConstructible::move_constructor((&raw mut __v), __out.bind_rvalue());
+                Constructor::construct((&raw mut __v), (__out.bind_rvalue(),));
             };
         }
     };
@@ -160,7 +154,7 @@ unsafe fn main_0() -> i32 {
     );
     object!(constructed, (CxxVector<Degrees>), |constructed| {
         temporary!(__tmp_7: Degrees = ZeroInitialization::zero_init());
-        Constructor::constructor(
+        Constructor::construct(
             (constructed),
             (
                 (3_usize),
@@ -192,22 +186,14 @@ unsafe fn main_0() -> i32 {
                     __first.bind_lvalue_const(),
                     __last.bind_lvalue_const(),
                 ) {
-                    {
-                        let (__lhs, __arg0) = (
-                            Indirection::indirection(__out.bind_lvalue_const()).as_ptr(),
-                            Indirection::indirection(__first.bind_lvalue_const()),
-                        );
-                        let __arg0 = (__arg0.as_ptr() as *mut i32);
-                        (*__lhs) = {
-                            let mut __v: Degrees = ZeroInitialization::zero_init();
-                            Degrees::constructor_1(&raw mut __v, (*__arg0));
-                            __v
-                        };
-                    };
+                    <Degrees as AssignableFrom<_>>::assign_from(
+                        Indirection::indirection(__out.bind_lvalue_const()),
+                        Indirection::indirection(__first.bind_lvalue_const()),
+                    );
                     PrefixIncrement::prefix_increment(__first.bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.bind_lvalue());
                 }
-                MoveConstructible::move_constructor((&raw mut __v), __out.bind_rvalue());
+                Constructor::construct((&raw mut __v), (__out.bind_rvalue(),));
             };
         }
     };
@@ -217,7 +203,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut wide: [i64; 2] = [7_i64, 8_i64];
     object!(floating, (CxxVector<f64>), |floating| {
-        Constructor::constructor((floating), ((2_usize), (&mut (0_f64)).bind_lvalue_const()))
+        Constructor::construct((floating), ((2_usize), (&mut (0_f64)).bind_lvalue_const()))
     });
     {
         temporary!(__tmp_11: *mut i64 = ZeroInitialization::zero_init());
@@ -242,25 +228,21 @@ unsafe fn main_0() -> i32 {
                     __first.bind_lvalue_const(),
                     __last.bind_lvalue_const(),
                 ) {
-                    {
-                        let (__lhs, __arg0) = (
-                            Indirection::indirection(__out.bind_lvalue_const()).as_ptr(),
-                            Indirection::indirection(__first.bind_lvalue_const()),
-                        );
-                        let __arg0 = (__arg0.as_ptr() as *mut i64);
-                        (*__lhs) = ((*__arg0) as f64);
-                    };
+                    <f64 as AssignableFrom<_>>::assign_from(
+                        Indirection::indirection(__out.bind_lvalue_const()),
+                        Indirection::indirection(__first.bind_lvalue_const()),
+                    );
                     PrefixIncrement::prefix_increment(__first.bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.bind_lvalue());
                 }
-                MoveConstructible::move_constructor((&raw mut __v), __out.bind_rvalue());
+                Constructor::construct((&raw mut __v), (__out.bind_rvalue(),));
             };
         }
     };
     assert!(((*CxxVector::element((&mut floating).bind_lvalue(), (1_usize))) == (8_f64)));
     let mut counters: [Counter; 2] = [Counter { hits: 1 }, Counter { hits: 2 }];
     object!(tallies, (CxxVector<Tally>), |tallies| {
-        Constructor::constructor((tallies), ((2_usize),))
+        Constructor::construct((tallies), ((2_usize),))
     });
     {
         temporary!(__tmp_14: *mut Counter = ZeroInitialization::zero_init());
@@ -285,21 +267,14 @@ unsafe fn main_0() -> i32 {
                     __first.bind_lvalue_const(),
                     __last.bind_lvalue_const(),
                 ) {
-                    {
-                        let (__lhs, __arg0) = (
-                            Indirection::indirection(__out.bind_lvalue_const()).as_ptr(),
-                            Indirection::indirection(__first.bind_lvalue_const()),
-                        );
-                        let __arg0 = (__arg0.as_ptr() as *mut Counter);
-                        Tally::operator_assign_1(
-                            LvalueRef::bind(&raw mut (*__lhs)),
-                            LvalueRef::bind(__arg0),
-                        );
-                    };
+                    <Tally as AssignableFrom<_>>::assign_from(
+                        Indirection::indirection(__out.bind_lvalue_const()),
+                        Indirection::indirection(__first.bind_lvalue_const()),
+                    );
                     PrefixIncrement::prefix_increment(__first.bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.bind_lvalue());
                 }
-                MoveConstructible::move_constructor((&raw mut __v), __out.bind_rvalue());
+                Constructor::construct((&raw mut __v), (__out.bind_rvalue(),));
             };
         }
     };
@@ -332,21 +307,14 @@ unsafe fn main_0() -> i32 {
                     __first.bind_lvalue_const(),
                     __last.bind_lvalue_const(),
                 ) {
-                    {
-                        let (__lhs, __arg0) = (
-                            Indirection::indirection(__out.bind_lvalue_const()).as_ptr(),
-                            Indirection::indirection(__first.bind_lvalue_const()),
-                        );
-                        let __arg0 = (__arg0.as_ptr() as *const Counter);
-                        Tally::operator_assign_2(
-                            LvalueRef::bind(&raw mut (*__lhs)),
-                            LvalueRef::bind(__arg0),
-                        );
-                    };
+                    <Tally as AssignableFrom<_>>::assign_from(
+                        Indirection::indirection(__out.bind_lvalue_const()),
+                        Indirection::indirection(__first.bind_lvalue_const()),
+                    );
                     PrefixIncrement::prefix_increment(__first.bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.bind_lvalue());
                 }
-                MoveConstructible::move_constructor((&raw mut __v), __out.bind_rvalue());
+                Constructor::construct((&raw mut __v), (__out.bind_rvalue(),));
             };
         }
     };
@@ -356,5 +324,65 @@ unsafe fn main_0() -> i32 {
             && ((counters[(1) as usize].hits) == (3)))
     );
     return 0;
+}
+impl AssignableFrom<LvalueRef<i32>> for Degrees {
+    unsafe fn assign_from(lhs: LvalueRef<Self>, rhs: LvalueRef<i32>) -> LvalueRef<Self> {
+        let lhs = (lhs.as_ptr() as *mut Self);
+        let rhs = (rhs.as_ptr() as *mut i32);
+        LvalueRef::bind({
+            (*lhs) = {
+                let mut __v: Self = ZeroInitialization::zero_init();
+                Degrees::constructor_1(&raw mut __v, (*rhs));
+                __v
+            };
+            lhs
+        })
+    }
+}
+impl AssignableFrom<LvalueRef<Counter>> for Tally {
+    unsafe fn assign_from(lhs: LvalueRef<Self>, rhs: LvalueRef<Counter>) -> LvalueRef<Self> {
+        let lhs = (lhs.as_ptr() as *mut Self);
+        let rhs = (rhs.as_ptr() as *mut Counter);
+        LvalueRef::bind(
+            &mut (*((Self::operator_assign_1(
+                LvalueRef::bind(&raw mut (*lhs)),
+                LvalueRef::bind(rhs),
+            ))
+            .as_ptr() as *mut Self)),
+        )
+    }
+}
+impl AssignableFrom<LvalueRef<Const<Counter>>> for Tally {
+    unsafe fn assign_from(lhs: LvalueRef<Self>, rhs: LvalueRef<Const<Counter>>) -> LvalueRef<Self> {
+        let lhs = (lhs.as_ptr() as *mut Self);
+        let rhs = (rhs.as_ptr() as *const Counter);
+        LvalueRef::bind(
+            &mut (*((Self::operator_assign_2(
+                LvalueRef::bind(&raw mut (*lhs)),
+                LvalueRef::bind(rhs),
+            ))
+            .as_ptr() as *mut Self)),
+        )
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for Degrees {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<()> for Tally {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Degrees {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

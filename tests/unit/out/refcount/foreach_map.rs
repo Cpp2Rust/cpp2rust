@@ -47,7 +47,8 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let i: Ptr<(Value<i32>, Value<f64>)> =
-                Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).as_pointer();
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer();
             sum += (*(*i.upgrade().deref()).1.borrow());
         }
     }
@@ -73,24 +74,24 @@ fn main_0() -> i32 {
                 i,
                 ((Value<i32>, Value<f64>)),
                 |i| match (
-                    Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const())
+                    (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                         .as_pointer(),
                 ) {
                     (__tmp_0,) => {
                         {
-                            CopyConstructible::copy_constructor(
+                            Constructor::construct(
                                 (i.clone()).with(|__p| __p.0.as_pointer()),
-                                (*__tmp_0.upgrade().deref())
+                                ((*__tmp_0.upgrade().deref())
                                     .0
                                     .as_pointer()
-                                    .bind_lvalue_const(),
+                                    .bind_lvalue_const(),),
                             );
-                            CopyConstructible::copy_constructor(
+                            Constructor::construct(
                                 (i.clone()).with(|__p| __p.1.as_pointer()),
-                                (*__tmp_0.upgrade().deref())
+                                ((*__tmp_0.upgrade().deref())
                                     .1
                                     .as_pointer()
-                                    .bind_lvalue_const(),
+                                    .bind_lvalue_const(),),
                             );
                         }
                     }
@@ -122,24 +123,24 @@ fn main_0() -> i32 {
                 i,
                 ((Value<i32>, Value<f64>)),
                 |i| match (
-                    Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const())
+                    (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                         .as_pointer(),
                 ) {
                     (__tmp_1,) => {
                         {
-                            CopyConstructible::copy_constructor(
+                            Constructor::construct(
                                 (i.clone()).with(|__p| __p.0.as_pointer()),
-                                (*__tmp_1.upgrade().deref())
+                                ((*__tmp_1.upgrade().deref())
                                     .0
                                     .as_pointer()
-                                    .bind_lvalue_const(),
+                                    .bind_lvalue_const(),),
                             );
-                            CopyConstructible::copy_constructor(
+                            Constructor::construct(
                                 (i.clone()).with(|__p| __p.1.as_pointer()),
-                                (*__tmp_1.upgrade().deref())
+                                ((*__tmp_1.upgrade().deref())
                                     .1
                                     .as_pointer()
-                                    .bind_lvalue_const(),
+                                    .bind_lvalue_const(),),
                             );
                         }
                     }
@@ -168,7 +169,8 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let i: Ptr<(Value<i32>, Value<f64>)> =
-                Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).as_pointer();
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer();
             assert!(({ ((*(*i.upgrade().deref()).1.borrow()) != (-1_i32 as f64)) }));
         }
     }

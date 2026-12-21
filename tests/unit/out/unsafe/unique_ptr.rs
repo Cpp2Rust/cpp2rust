@@ -10,10 +10,8 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
-#[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[memberwise(move_assign)]
 pub struct SafePointer {
     pub ptr: Option<Box<i32>>,
 }
@@ -25,6 +23,10 @@ impl SafePointer {
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
         .prefix_inc();
     }
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<SafePointer>) {
+        let _a0 = (_a0.as_ptr() as *mut SafePointer);
+        (&raw mut (*this).ptr).write(((*_a0).ptr).take());
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).ptr).write(None);
     }
@@ -32,6 +34,7 @@ impl SafePointer {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Pair {
     pub x: i32,
@@ -355,5 +358,11 @@ unsafe fn main_0() -> i32 {
     assert!(((p).is_none()));
     unique_ptr_that_wraps_container_3();
     return 0;
+}
+impl Constructor<()> for Pair {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

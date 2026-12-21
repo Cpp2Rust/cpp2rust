@@ -14,7 +14,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v),
         (
             (&mut (CxxInitializerList::new((&mut ([1, 2,]) as *const i32), 2)))
@@ -25,7 +25,7 @@ unsafe fn main_0() -> i32 {
         {
             let v: CxxVector<i32> = {
                 let mut __v: CxxVector<i32> = ZeroInitialization::zero_init();
-                CopyConstructible::copy_constructor((&raw mut __v), (&mut v).bind_lvalue_const());
+                Constructor::construct((&raw mut __v), ((&mut v).bind_lvalue_const(),));
                 __v
             };
         },

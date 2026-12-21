@@ -16,6 +16,7 @@ pub unsafe fn test_0() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p9_move_trivially_copyable_Point {
     pub x: i32,
@@ -37,7 +38,7 @@ pub unsafe fn test_1() {
     object!(
         points,
         (CxxVector<p9_move_trivially_copyable_Point>),
-        |points| DefaultConstructible::default_constructor((points))
+        |points| Constructor::construct((points), ())
     );
     let mut element: p9_move_trivially_copyable_Point =
         p9_move_trivially_copyable_Point { x: 5, y: 6 };
@@ -49,9 +50,7 @@ pub unsafe fn test_1() {
     assert!((((element.x) == (5)) && ((element.y) == (6))));
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, RvalueRef<p10_move_constructor_A >)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
 pub struct p10_move_constructor_A {
     pub value: i32,
 }
@@ -74,7 +73,7 @@ pub unsafe fn test_2() {
     assert!(((target.value) == (1)));
     assert!(((source.value) == (0)));
     object!(values, (CxxVector<p10_move_constructor_A>), |values| {
-        DefaultConstructible::default_constructor((values))
+        Constructor::construct((values), ())
     });
     object!(element, p10_move_constructor_A::constructor_1(2));
     CxxVector::push_back_rvalue((&mut values).bind_lvalue(), (&mut element).bind_rvalue());
@@ -92,5 +91,19 @@ unsafe fn main_0() -> i32 {
     test_1();
     test_2();
     return 0;
+}
+impl Constructor<(RvalueRef<Self>,)> for p9_move_trivially_copyable_Point {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for p10_move_constructor_A {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        p10_move_constructor_A::constructor_2(__return, RvalueRef::bind(args));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

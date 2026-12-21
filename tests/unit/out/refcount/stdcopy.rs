@@ -8,8 +8,8 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, i32)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct Degrees {
     #[offset(0)]
@@ -22,6 +22,7 @@ impl Degrees {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Counter {
@@ -30,8 +31,8 @@ pub struct Counter {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct Tally {
     #[offset(0)]
@@ -97,33 +98,23 @@ fn main_0() -> i32 {
                 __first.as_pointer().bind_lvalue_const(),
                 __last.as_pointer().bind_lvalue_const(),
             ) {
-                {
-                    let (__lhs, __arg0) = (
-                        Indirection::indirection(__out.as_pointer().bind_lvalue_const())
-                            .as_pointer(),
-                        Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
-                    );
-                    let __arg0 = __arg0.as_pointer();
-                    __lhs.write((__arg0.read()));
-                };
+                <i32 as AssignableFrom<_>>::assign_from(
+                    Indirection::indirection(__out.as_pointer().bind_lvalue_const()),
+                    Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
+                );
                 PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
                 PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
             }
-            MoveConstructible::move_constructor(
-                (__tmp_0.as_pointer()),
-                __out.as_pointer().bind_rvalue(),
-            );
+            Constructor::construct((__tmp_0.as_pointer()), (__out.as_pointer().bind_rvalue(),));
         })
     };
-    object!(widened, (CxxVector<i64>), |widened| {
-        Constructor::constructor(
-            (widened.clone()),
-            (
-                (3_usize),
-                ((Rc::new(RefCell::new(0_i64))).as_pointer()).bind_lvalue_const(),
-            ),
+    object!(widened, (CxxVector<i64>), |widened| Constructor::construct(
+        (widened.clone()),
+        (
+            (3_usize),
+            ((Rc::new(RefCell::new(0_i64))).as_pointer()).bind_lvalue_const()
         )
-    });
+    ));
     {
         temporary!(__tmp_4: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_5: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -148,22 +139,14 @@ fn main_0() -> i32 {
                     __first.as_pointer().bind_lvalue_const(),
                     __last.as_pointer().bind_lvalue_const(),
                 ) {
-                    {
-                        let (__lhs, __arg0) = (
-                            Indirection::indirection(__out.as_pointer().bind_lvalue_const())
-                                .as_pointer(),
-                            Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
-                        );
-                        let __arg0 = __arg0.as_pointer();
-                        __lhs.write(((__arg0.read()) as i64));
-                    };
+                    <i64 as AssignableFrom<_>>::assign_from(
+                        Indirection::indirection(__out.as_pointer().bind_lvalue_const()),
+                        Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
+                    );
                     PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
                 }
-                MoveConstructible::move_constructor(
-                    (__v.as_pointer()),
-                    __out.as_pointer().bind_rvalue(),
-                );
+                Constructor::construct((__v.as_pointer()), (__out.as_pointer().bind_rvalue(),));
             };
         }
     };
@@ -174,7 +157,7 @@ fn main_0() -> i32 {
     );
     object!(constructed, (CxxVector<Degrees>), |constructed| {
         temporary!(__tmp_7: Value<Degrees > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Constructor::constructor(
+        Constructor::construct(
             (constructed.clone()),
             (
                 (3_usize),
@@ -207,28 +190,14 @@ fn main_0() -> i32 {
                     __first.as_pointer().bind_lvalue_const(),
                     __last.as_pointer().bind_lvalue_const(),
                 ) {
-                    {
-                        let (__lhs, __arg0) = (
-                            Indirection::indirection(__out.as_pointer().bind_lvalue_const())
-                                .as_pointer(),
-                            Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
-                        );
-                        let __arg0 = __arg0.as_pointer();
-                        let __rhs = {
-                            let __v: Value<Degrees> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            Degrees::constructor_1(__v.as_pointer(), (__arg0.read()));
-                            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                        };
-                        __lhs.write(__rhs);
-                    };
+                    <Degrees as AssignableFrom<_>>::assign_from(
+                        Indirection::indirection(__out.as_pointer().bind_lvalue_const()),
+                        Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
+                    );
                     PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
                 }
-                MoveConstructible::move_constructor(
-                    (__v.as_pointer()),
-                    __out.as_pointer().bind_rvalue(),
-                );
+                Constructor::construct((__v.as_pointer()), (__out.as_pointer().bind_rvalue(),));
             };
         }
     };
@@ -242,7 +211,7 @@ fn main_0() -> i32 {
     );
     let wide: Value<Box<[i64]>> = Rc::new(RefCell::new(Box::<[_]>::from([7_i64, 8_i64])));
     object!(floating, (CxxVector<f64>), |floating| {
-        Constructor::constructor(
+        Constructor::construct(
             (floating.clone()),
             (
                 (2_usize),
@@ -274,22 +243,14 @@ fn main_0() -> i32 {
                     __first.as_pointer().bind_lvalue_const(),
                     __last.as_pointer().bind_lvalue_const(),
                 ) {
-                    {
-                        let (__lhs, __arg0) = (
-                            Indirection::indirection(__out.as_pointer().bind_lvalue_const())
-                                .as_pointer(),
-                            Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
-                        );
-                        let __arg0 = __arg0.as_pointer();
-                        __lhs.write(((__arg0.read()) as f64));
-                    };
+                    <f64 as AssignableFrom<_>>::assign_from(
+                        Indirection::indirection(__out.as_pointer().bind_lvalue_const()),
+                        Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
+                    );
                     PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
                 }
-                MoveConstructible::move_constructor(
-                    (__v.as_pointer()),
-                    __out.as_pointer().bind_rvalue(),
-                );
+                Constructor::construct((__v.as_pointer()), (__out.as_pointer().bind_rvalue(),));
             };
         }
     };
@@ -301,7 +262,7 @@ fn main_0() -> i32 {
         Counter { hits: 2 },
     ])));
     object!(tallies, (CxxVector<Tally>), |tallies| {
-        Constructor::constructor((tallies.clone()), ((2_usize),))
+        Constructor::construct((tallies.clone()), ((2_usize),))
     });
     {
         temporary!(__tmp_14: Value<Ptr< Counter > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -327,25 +288,14 @@ fn main_0() -> i32 {
                     __first.as_pointer().bind_lvalue_const(),
                     __last.as_pointer().bind_lvalue_const(),
                 ) {
-                    {
-                        let (__lhs, __arg0) = (
-                            Indirection::indirection(__out.as_pointer().bind_lvalue_const())
-                                .as_pointer(),
-                            Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
-                        );
-                        let __arg0 = __arg0.as_pointer();
-                        Tally::operator_assign_1(
-                            LvalueRef::bind((__lhs).clone()),
-                            LvalueRef::bind((__arg0).clone()),
-                        );
-                    };
+                    <Tally as AssignableFrom<_>>::assign_from(
+                        Indirection::indirection(__out.as_pointer().bind_lvalue_const()),
+                        Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
+                    );
                     PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
                 }
-                MoveConstructible::move_constructor(
-                    (__v.as_pointer()),
-                    __out.as_pointer().bind_rvalue(),
-                );
+                Constructor::construct((__v.as_pointer()), (__out.as_pointer().bind_rvalue(),));
             };
         }
     };
@@ -383,25 +333,14 @@ fn main_0() -> i32 {
                     __first.as_pointer().bind_lvalue_const(),
                     __last.as_pointer().bind_lvalue_const(),
                 ) {
-                    {
-                        let (__lhs, __arg0) = (
-                            Indirection::indirection(__out.as_pointer().bind_lvalue_const())
-                                .as_pointer(),
-                            Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
-                        );
-                        let __arg0 = __arg0.as_pointer();
-                        Tally::operator_assign_2(
-                            LvalueRef::bind((__lhs).clone()),
-                            LvalueRef::bind((__arg0).clone()),
-                        );
-                    };
+                    <Tally as AssignableFrom<_>>::assign_from(
+                        Indirection::indirection(__out.as_pointer().bind_lvalue_const()),
+                        Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
+                    );
                     PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
                     PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
                 }
-                MoveConstructible::move_constructor(
-                    (__v.as_pointer()),
-                    __out.as_pointer().bind_rvalue(),
-                );
+                Constructor::construct((__v.as_pointer()), (__out.as_pointer().bind_rvalue(),));
             };
         }
     };
@@ -414,5 +353,73 @@ fn main_0() -> i32 {
             && ({ (*counters.borrow())[(1) as usize].hits } == 3))
     );
     return 0;
+}
+impl AssignableFrom<LvalueRef<i32>> for Degrees {
+    fn assign_from(lhs: LvalueRef<Self>, rhs: LvalueRef<i32>) -> LvalueRef<Self> {
+        let lhs = lhs.as_pointer();
+        let rhs = rhs.as_pointer();
+        LvalueRef::bind(
+            ({
+                let __rhs = {
+                    let __v: Value<Self> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    Degrees::constructor_1(__v.as_pointer(), (rhs.read()));
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                };
+                lhs.write(__rhs);
+                lhs
+            })
+            .clone(),
+        )
+    }
+}
+impl AssignableFrom<LvalueRef<Counter>> for Tally {
+    fn assign_from(lhs: LvalueRef<Self>, rhs: LvalueRef<Counter>) -> LvalueRef<Self> {
+        let lhs = lhs.as_pointer();
+        let rhs = rhs.as_pointer();
+        LvalueRef::bind(
+            ({
+                Self::operator_assign_1(
+                    LvalueRef::bind((lhs).clone()),
+                    LvalueRef::bind((rhs).clone()),
+                )
+            })
+            .as_pointer(),
+        )
+    }
+}
+impl AssignableFrom<LvalueRef<Const<Counter>>> for Tally {
+    fn assign_from(lhs: LvalueRef<Self>, rhs: LvalueRef<Const<Counter>>) -> LvalueRef<Self> {
+        let lhs = lhs.as_pointer();
+        let rhs = rhs.as_pointer();
+        LvalueRef::bind(
+            ({
+                Self::operator_assign_2(
+                    LvalueRef::bind((lhs).clone()),
+                    LvalueRef::bind((rhs).clone()),
+                )
+            })
+            .as_pointer(),
+        )
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for Degrees {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
+impl Constructor<()> for Tally {
+    fn construct(__return: Ptr<Self>, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Degrees {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
 }
 pub fn __cpp2rust_init_globals() {}

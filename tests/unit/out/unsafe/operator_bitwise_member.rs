@@ -10,6 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct S {
     pub v: u32,
@@ -53,46 +54,6 @@ impl S {
         };
     }
 }
-operators!(
-    S,
-    bitwise_not = |__return, __lhs| -> S {
-        __return.write(S::operator_bitnot(LvalueRef::bind(&raw const (*__lhs))));
-    },
-    bitwise_and = |__return, __lhs, __rhs| -> S {
-        __return.write(S::operator_bitand(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        ));
-    },
-    bitwise_xor = |__return, __lhs, __rhs| -> S {
-        __return.write(S::operator_bitxor(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        ));
-    },
-    bitwise_or = |__return, __lhs, __rhs| -> S {
-        __return.write(S::operator_bitor(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        ));
-    },
-);
-operators!(
-    S,
-    i32,
-    left_shift = |__return, __lhs, __rhs| -> S {
-        __return.write(S::operator_shl(
-            LvalueRef::bind(&raw const (*__lhs)),
-            (*__rhs),
-        ));
-    },
-    right_shift = |__return, __lhs, __rhs| -> S {
-        __return.write(S::operator_shr(
-            LvalueRef::bind(&raw const (*__lhs)),
-            (*__rhs),
-        ));
-    },
-);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

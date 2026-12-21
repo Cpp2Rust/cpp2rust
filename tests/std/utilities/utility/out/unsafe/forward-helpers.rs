@@ -16,10 +16,9 @@ pub unsafe fn test_0() {
     assert!(((value) == (2)));
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<p6_forward_like_Movable >>)]
-#[constructor(constructor_3, RvalueRef<p6_forward_like_Movable >)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct p6_forward_like_Movable {
     pub value: i32,
 }
@@ -38,14 +37,27 @@ impl p6_forward_like_Movable {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Memberwise)]
-#[memberwise(copy_constructor, move_constructor)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct p6_forward_like_Holder {
     pub member: p6_forward_like_Movable,
 }
 impl p6_forward_like_Holder {
+    pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<p6_forward_like_Holder>>) {
+        let _a0 = (_a0.as_ptr() as *const p6_forward_like_Holder);
+        p6_forward_like_Movable::constructor_2(
+            &raw mut (*this).member,
+            LvalueRef::bind(&(*_a0).member),
+        );
+    }
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<p6_forward_like_Holder>) {
+        let _a0 = (_a0.as_ptr() as *mut p6_forward_like_Holder);
+        p6_forward_like_Movable::constructor_3(
+            &raw mut (*this).member,
+            RvalueRef::bind(&mut (*_a0).member),
+        );
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
         p6_forward_like_Movable::constructor_1(&raw mut (*this).member, 1);
     }
@@ -80,9 +92,7 @@ pub unsafe fn test_3() {
     assert!((((moved.value) == (1)) && ((holder.member.value) == (0))));
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, RvalueRef<p9_move_Movable >)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
 pub struct p9_move_Movable {
     pub value: i32,
 }
@@ -114,7 +124,7 @@ pub unsafe fn test_4() {
     );
     assert!((((destination.value) == (3)) && ((source.value) == (0))));
     object!(strings, (CxxVector<Vec<libc::c_char>>), |strings| {
-        DefaultConstructible::default_constructor((strings))
+        Constructor::construct((strings), ())
     });
     object!(text, (Vec<libc::c_char>), |text| (text).write(
         std::slice::from_raw_parts(
@@ -141,10 +151,9 @@ pub unsafe fn test_4() {
     );
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<p10_forward_in_template_A >>)]
-#[constructor(constructor_3, RvalueRef<p10_forward_in_template_A >)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct p10_forward_in_template_A {
     pub value: i32,
     pub copies: i32,
@@ -207,10 +216,8 @@ pub unsafe fn test_7() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<p11_move_if_noexcept_NoexceptMove >>)]
-#[constructor(constructor_3, RvalueRef<p11_move_if_noexcept_NoexceptMove >)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct p11_move_if_noexcept_NoexceptMove {
     pub value: i32,
 }
@@ -235,10 +242,9 @@ impl p11_move_if_noexcept_NoexceptMove {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<p11_move_if_noexcept_ThrowingMove >>)]
-#[constructor(constructor_3, RvalueRef<p11_move_if_noexcept_ThrowingMove >)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct p11_move_if_noexcept_ThrowingMove {
     pub value: i32,
 }

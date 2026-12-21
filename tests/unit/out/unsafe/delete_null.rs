@@ -13,9 +13,8 @@ pub static mut calls_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(
-    Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
-)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct Counter {
     pub x: i32,
@@ -29,9 +28,8 @@ impl Destructible for Counter {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(
-    Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
-)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct Reader {
     pub x: i32,
@@ -45,17 +43,8 @@ impl Destructible for Reader {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(
-    Clone,
-    VaArg,
-    CppRecord,
-    TriviallyDefaultConstructible,
-    Destructible,
-    Memberwise,
-    CopyConstructible,
-    MoveConstructible,
-    Swappable,
-)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Destructible, Memberwise)]
 #[memberwise(move_assign, copy_assign)]
 pub struct Wrapper {
     pub inner: Reader,

@@ -14,12 +14,9 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_3, LvalueRef<Const<Foo >>)]
-#[constructor(constructor_4, RvalueRef<Foo >)]
 #[byte_size(4)]
 pub struct Foo {
     #[offset(0)]
@@ -54,7 +51,7 @@ pub fn test_2() {
         temporary!(__tmp_0: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_1: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            DefaultConstructible::default_constructor((v.clone()));
+            Constructor::construct((v.clone()), ());
             let __pos: Value<RandomAccessIterator<Foo>> =
                 Rc::new(RefCell::new(CxxVector::end((v.clone()).bind_lvalue())));
             CxxVector::insert_iterators(
@@ -63,11 +60,6 @@ pub fn test_2() {
                 (temporary!(__tmp_0 = Rc::new(RefCell::new(src.decay())))).bind_parameter_object(),
                 (temporary!(__tmp_1 = Rc::new(RefCell::new(src.decay().offset((5) as isize)))))
                     .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = __arg0.as_pointer();
-                    Foo::constructor_1(__return.clone(), (__arg0.read()));
-                },
             );
         }
     });
@@ -101,7 +93,7 @@ pub fn test_3() {
         temporary!(__tmp_2: Value<BidirectionalIterator<(Value<i32>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_3: Value<BidirectionalIterator<(Value<i32>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            DefaultConstructible::default_constructor((v.clone()));
+            Constructor::construct((v.clone()), ());
             let __pos: Value<RandomAccessIterator<Foo>> =
                 Rc::new(RefCell::new(CxxVector::end((v.clone()).bind_lvalue())));
             CxxVector::insert_iterators(
@@ -123,11 +115,6 @@ pub fn test_3() {
                     )
                 ))
                 .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = __arg0.as_pointer();
-                    Foo::constructor_2(__return.clone(), LvalueRef::bind((__arg0).clone()));
-                },
             );
         }
     });
@@ -143,6 +130,7 @@ pub fn test_3() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p10_input_iterators_Input {
@@ -187,44 +175,6 @@ impl p10_input_iterators_Input {
         return ({ this.with(|__s| __s.p.clone()) } != { other.with(|__s| __s.p.clone()) });
     }
 }
-operators!(
-    p10_input_iterators_Input,
-    is_equal = |__lhs, __rhs| {
-        ({
-            p10_input_iterators_Input::operator_eq(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ({
-            p10_input_iterators_Input::operator_ne(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    indirection = |__lhs| -> LvalueRef<i32> {
-        (LvalueRef::bind(
-            ({ p10_input_iterators_Input::operator_deref(LvalueRef::bind((__lhs).clone())) })
-                .as_pointer(),
-        ))
-    },
-    prefix_increment = |__lhs| -> LvalueRef<p10_input_iterators_Input> {
-        (LvalueRef::bind(
-            ({ p10_input_iterators_Input::operator_inc_2(LvalueRef::bind((__lhs).clone())) })
-                .as_pointer(),
-        ))
-    },
-    postfix_increment = |__return, __lhs| -> p10_input_iterators_Input {
-        __return.write(
-            ({
-                p10_input_iterators_Input::operator_post_inc_3(LvalueRef::bind((__lhs).clone()), 0)
-            }),
-        );
-    },
-);
 impl IteratorTraits for p10_input_iterators_Input {
     type DifferenceType = isize;
     type ValueType = i32;
@@ -239,7 +189,7 @@ pub fn test_4() {
         temporary!(__tmp_4: Value<p10_input_iterators_Input > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_5: Value<p10_input_iterators_Input > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            DefaultConstructible::default_constructor((v.clone()));
+            Constructor::construct((v.clone()), ());
             let __pos: Value<RandomAccessIterator<Foo>> =
                 Rc::new(RefCell::new(CxxVector::end((v.clone()).bind_lvalue())));
             CxxVector::insert_iterators(
@@ -255,11 +205,6 @@ pub fn test_4() {
                     }))
                 ))
                 .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = __arg0.as_pointer();
-                    Foo::constructor_1(__return.clone(), (__arg0.read()));
-                },
             );
         }
     });
@@ -275,19 +220,10 @@ pub fn test_4() {
 thread_local!(
     pub static live_5: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    TypeTraits,
-    CppRecord,
-    DefaultConstructible,
-    Memberwise,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, Ptr< i32 > )]
-#[constructor(constructor_2, LvalueRef<Const<p10_non_trivial_input_iterators_Input >>)]
 #[byte_size(8)]
 pub struct p10_non_trivial_input_iterators_Input {
     #[offset(0)]
@@ -362,52 +298,6 @@ impl Destructible for p10_non_trivial_input_iterators_Input {
         (*live_5.with(Value::clone).borrow_mut()).prefix_dec();
     }
 }
-operators!(
-    p10_non_trivial_input_iterators_Input,
-    is_equal = |__lhs, __rhs| {
-        ({
-            p10_non_trivial_input_iterators_Input::operator_eq(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ({
-            p10_non_trivial_input_iterators_Input::operator_ne(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    indirection = |__lhs| -> LvalueRef<i32> {
-        (LvalueRef::bind(
-            ({
-                p10_non_trivial_input_iterators_Input::operator_deref(LvalueRef::bind(
-                    (__lhs).clone(),
-                ))
-            })
-            .as_pointer(),
-        ))
-    },
-    prefix_increment = |__lhs| -> LvalueRef<p10_non_trivial_input_iterators_Input> {
-        (LvalueRef::bind(
-            ({
-                p10_non_trivial_input_iterators_Input::operator_inc_6(LvalueRef::bind(
-                    (__lhs).clone(),
-                ))
-            })
-            .as_pointer(),
-        ))
-    },
-    postfix_increment = |__return, __lhs| -> p10_non_trivial_input_iterators_Input {
-        p10_non_trivial_input_iterators_Input::operator_post_inc_7(
-            LvalueRef::bind((__lhs).clone()),
-            __return.clone(),
-            0,
-        );
-    },
-);
 impl IteratorTraits for p10_non_trivial_input_iterators_Input {
     type DifferenceType = isize;
     type ValueType = i32;
@@ -429,7 +319,7 @@ pub fn test_6() {
         temporary!(__tmp_6: Value<p10_non_trivial_input_iterators_Input > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_7: Value<p10_non_trivial_input_iterators_Input > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            DefaultConstructible::default_constructor((v.clone()));
+            Constructor::construct((v.clone()), ());
             let __pos: Value<RandomAccessIterator<Foo>> =
                 Rc::new(RefCell::new(CxxVector::end((v.clone()).bind_lvalue())));
             CxxVector::insert_iterators(
@@ -451,11 +341,6 @@ pub fn test_6() {
                     )
                 ))
                 .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = __arg0.as_pointer();
-                    Foo::constructor_1(__return.clone(), (__arg0.read()));
-                },
             );
         }
     });
@@ -482,6 +367,165 @@ fn main_0() -> i32 {
     ({ test_4() });
     ({ test_6() });
     return 0;
+}
+impl Constructor<(LvalueRef<i32>,)> for Foo {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<i32>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Foo::constructor_1(__return.clone(), (args.read()));
+    }
+}
+impl Constructor<(LvalueRef<(Value<i32>, Value<i32>)>,)> for Foo {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<(Value<i32>, Value<i32>)>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Foo::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Foo {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        Foo::constructor_4(__return.clone(), RvalueRef::bind((args).clone()));
+    }
+}
+impl Swappable for p10_input_iterators_Input {
+    fn swap(t: LvalueRef<Self>, u: LvalueRef<Self>) {
+        let t = t.as_pointer();
+        let u = u.as_pointer();
+        swap(((t).clone()).bind_lvalue(), ((u).clone()).bind_lvalue())
+    }
+}
+impl Indirection<LvalueRef<Const<Self>>> for p10_input_iterators_Input {
+    type IndirectionResult = LvalueRef<i32>;
+    fn indirection(a: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
+        let a = a.as_pointer();
+        LvalueRef::bind(({ Self::operator_deref(LvalueRef::bind((a).clone())) }).as_pointer())
+    }
+}
+impl PrefixIncrement<LvalueRef<Self>> for p10_input_iterators_Input {
+    type PrefixIncrementResult = LvalueRef<Self>;
+    fn prefix_increment(a: LvalueRef<Self>) -> LvalueRef<Self> {
+        let a = a.as_pointer();
+        LvalueRef::bind(({ Self::operator_inc_2(LvalueRef::bind((a).clone())) }).as_pointer())
+    }
+}
+impl PostfixIncrement<LvalueRef<Self>> for p10_input_iterators_Input {
+    type PostfixIncrementResult = Self;
+    fn postfix_increment(__return: Ptr<Self>, a: LvalueRef<Self>) {
+        let a = a.as_pointer();
+        __return.write(({ Self::operator_post_inc_3(LvalueRef::bind((a).clone()), 0) }));
+    }
+}
+impl Swappable for p10_non_trivial_input_iterators_Input {
+    fn swap(t: LvalueRef<Self>, u: LvalueRef<Self>) {
+        let t = t.as_pointer();
+        let u = u.as_pointer();
+        swap(((t).clone()).bind_lvalue(), ((u).clone()).bind_lvalue())
+    }
+}
+impl Indirection<LvalueRef<Const<Self>>> for p10_non_trivial_input_iterators_Input {
+    type IndirectionResult = LvalueRef<i32>;
+    fn indirection(a: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
+        let a = a.as_pointer();
+        LvalueRef::bind(({ Self::operator_deref(LvalueRef::bind((a).clone())) }).as_pointer())
+    }
+}
+impl PrefixIncrement<LvalueRef<Self>> for p10_non_trivial_input_iterators_Input {
+    type PrefixIncrementResult = LvalueRef<Self>;
+    fn prefix_increment(a: LvalueRef<Self>) -> LvalueRef<Self> {
+        let a = a.as_pointer();
+        LvalueRef::bind(({ Self::operator_inc_6(LvalueRef::bind((a).clone())) }).as_pointer())
+    }
+}
+impl PostfixIncrement<LvalueRef<Self>> for p10_non_trivial_input_iterators_Input {
+    type PostfixIncrementResult = Self;
+    fn postfix_increment(__return: Ptr<Self>, a: LvalueRef<Self>) {
+        let a = a.as_pointer();
+        Self::operator_post_inc_7(LvalueRef::bind((a).clone()), __return.clone(), 0);
+    }
+}
+impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p10_input_iterators_Input
+{
+    type EqualResult = bool;
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(
+            ({ Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
+        );
+    }
+}
+impl NotEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p10_input_iterators_Input
+{
+    type NotEqualResult = bool;
+    fn not_equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(
+            ({ Self::operator_ne(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
+        );
+    }
+}
+impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p10_non_trivial_input_iterators_Input
+{
+    type EqualResult = bool;
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(
+            ({ Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
+        );
+    }
+}
+impl NotEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p10_non_trivial_input_iterators_Input
+{
+    type NotEqualResult = bool;
+    fn not_equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(
+            ({ Self::operator_ne(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
+        );
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for p10_input_iterators_Input {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for p10_non_trivial_input_iterators_Input {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        p10_non_trivial_input_iterators_Input::constructor_2(
+            __return.clone(),
+            LvalueRef::bind((args).clone()),
+        );
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for p10_input_iterators_Input {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for p10_non_trivial_input_iterators_Input {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        p10_non_trivial_input_iterators_Input::constructor_2(
+            __return.clone(),
+            LvalueRef::bind((args).clone()),
+        );
+    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = constructions_0.with(|_| ());

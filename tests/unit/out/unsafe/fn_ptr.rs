@@ -36,7 +36,8 @@ pub unsafe fn identity_hash_6(mut v: bool) -> usize {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct HashHolder_unsigned_long__ptr__bool__ {
     pub h: Option<unsafe fn(bool) -> u64>,
 }
@@ -152,7 +153,7 @@ unsafe fn main_0() -> i32 {
             (({
                 temporary!(
                     __tmp_3,
-                    Constructor::constructor(
+                    Constructor::construct(
                         (&raw mut __tmp_3),
                         (
                             (&mut (CxxInitializerList::new((&mut ([1, 2,]) as *const i32), 2)))

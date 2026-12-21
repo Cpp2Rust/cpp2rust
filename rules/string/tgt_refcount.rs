@@ -179,7 +179,7 @@ fn f25(a0: &mut Vec<i8>) {
 }
 
 fn f27(ret: Ptr<Vec<i8>>, a0: LvalueRef<Const<Vec<i8>>>) {
-    CopyConstructible::copy_constructor(ret, a0)
+    Constructor::construct(ret, (a0,))
 }
 
 fn f28(ret: Ptr<Vec<i8>>, a0: Ptr<Vec<i8>>) {

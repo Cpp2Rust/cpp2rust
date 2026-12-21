@@ -19,13 +19,13 @@ fn f2<T1: CopyConstructible, T2: CopyConstructible>(
     ret: Ptr<(Value<T1>, Value<T2>)>,
     a0: (Value<T1>, Value<T2>),
 ) {
-    CopyConstructible::copy_constructor(
+    Constructor::construct(
         ret.with(|__p| __p.0.as_pointer()),
-        a0.0.as_pointer().bind_lvalue_const(),
+        (a0.0.as_pointer().bind_lvalue_const(),),
     );
-    CopyConstructible::copy_constructor(
+    Constructor::construct(
         ret.with(|__p| __p.1.as_pointer()),
-        a0.1.as_pointer().bind_lvalue_const(),
+        (a0.1.as_pointer().bind_lvalue_const(),),
     );
 }
 
@@ -45,13 +45,13 @@ fn f12<T1: MoveConstructible, T2: MoveConstructible>(
     ret: Ptr<(Value<T1>, Value<T2>)>,
     a0: &mut (Value<T1>, Value<T2>),
 ) {
-    MoveConstructible::move_constructor(
+    Constructor::construct(
         ret.with(|__p| __p.0.as_pointer()),
-        a0.0.as_pointer().bind_rvalue(),
+        (a0.0.as_pointer().bind_rvalue(),),
     );
-    MoveConstructible::move_constructor(
+    Constructor::construct(
         ret.with(|__p| __p.1.as_pointer()),
-        a0.1.as_pointer().bind_rvalue(),
+        (a0.1.as_pointer().bind_rvalue(),),
     );
 }
 
@@ -112,8 +112,8 @@ where
 }
 
 fn f23<
-    T1: ConstructibleFrom<(RvalueRef<T3>,)> + ByteRepr,
-    T2: ConstructibleFrom<(RvalueRef<T4>,)> + ByteRepr,
+    T1: Constructor<(RvalueRef<T3>,)> + ByteRepr,
+    T2: Constructor<(RvalueRef<T4>,)> + ByteRepr,
     T3: ByteRepr,
     T4: ByteRepr,
 >(
@@ -131,8 +131,8 @@ fn f23<
 }
 
 fn f24<
-    T1: ConstructibleFrom<(LvalueRef<Const<T3>>,)> + ByteRepr,
-    T2: ConstructibleFrom<(LvalueRef<Const<T4>>,)> + ByteRepr,
+    T1: Constructor<(LvalueRef<Const<T3>>,)> + ByteRepr,
+    T2: Constructor<(LvalueRef<Const<T4>>,)> + ByteRepr,
     T3: ByteRepr,
     T4: ByteRepr,
 >(
@@ -158,8 +158,14 @@ fn f25<
     a0: &mut (Value<T1>, Value<T2>),
     a1: (Value<T3>, Value<T4>),
 ) -> &mut (Value<T1>, Value<T2>) {
-    T1::assign_from(a0.0.as_pointer(), a1.0.as_pointer().bind_lvalue_const());
-    T2::assign_from(a0.1.as_pointer(), a1.1.as_pointer().bind_lvalue_const());
+    T1::assign_from(
+        a0.0.as_pointer().bind_lvalue(),
+        a1.0.as_pointer().bind_lvalue_const(),
+    );
+    T2::assign_from(
+        a0.1.as_pointer().bind_lvalue(),
+        a1.1.as_pointer().bind_lvalue_const(),
+    );
     a0
 }
 
@@ -173,8 +179,14 @@ fn f26<
     a0: &'a mut (Value<T1>, Value<T2>),
     a1: &mut (Value<T3>, Value<T4>),
 ) -> &'a mut (Value<T1>, Value<T2>) {
-    T1::assign_from(a0.0.as_pointer(), a1.0.as_pointer().bind_rvalue());
-    T2::assign_from(a0.1.as_pointer(), a1.1.as_pointer().bind_rvalue());
+    T1::assign_from(
+        a0.0.as_pointer().bind_lvalue(),
+        a1.0.as_pointer().bind_rvalue(),
+    );
+    T2::assign_from(
+        a0.1.as_pointer().bind_lvalue(),
+        a1.1.as_pointer().bind_rvalue(),
+    );
     a0
 }
 
@@ -202,8 +214,8 @@ fn f28<T1: Cpp17EqualityComparable<T1>, T2: Cpp17EqualityComparable<T2>>(
 }
 
 fn f34<
-    T1: ConstructibleFrom<(LvalueRef<T3>,)> + ByteRepr,
-    T2: ConstructibleFrom<(LvalueRef<T4>,)> + ByteRepr,
+    T1: Constructor<(LvalueRef<T3>,)> + ByteRepr,
+    T2: Constructor<(LvalueRef<T4>,)> + ByteRepr,
     T3: ByteRepr,
     T4: ByteRepr,
 >(
@@ -264,5 +276,5 @@ fn f33<T1: Cpp17EqualityComparable<T1>, T2: Cpp17EqualityComparable<T2>>(
 fn f35<T1: DefaultConstructible + ByteRepr, T2: DefaultConstructible + ByteRepr>(
     ret: Ptr<(Value<T1>, Value<T2>)>,
 ) {
-    DefaultConstructible::default_constructor(ret)
+    Constructor::construct(ret, ())
 }

@@ -10,6 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Text {
     pub value: *mut Vec<libc::c_char>,
@@ -304,7 +305,7 @@ unsafe fn main_0() -> i32 {
     );
     object!(strings, (CxxVector<Vec<libc::c_char>>), |strings| {
         temporary!(__tmp_10: [ Vec<libc::c_char> ; 2] = ZeroInitialization::zero_init());
-        Constructor::constructor(
+        Constructor::construct(
             (strings),
             ((&mut (CxxInitializerList::new(
                 (temporary!(__tmp_10, {

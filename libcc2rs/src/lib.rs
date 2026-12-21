@@ -77,8 +77,9 @@ pub use reference::*;
 
 mod conversion;
 pub use conversion::{
-    AssignableFrom, AssignableFromUnsafe, ConstructibleFrom, ConstructibleFromUnsafe, Constructor,
-    ConstructorUnsafe,
+    AssignableFrom, AssignableFromUnsafe, BooleanTestable, BooleanTestableUnsafe,
+    ConstructibleFrom, ConstructibleFromUnsafe, Constructor, ConstructorUnsafe, ConversionFunction,
+    ConversionFunctionUnsafe, ConvertibleTo, ConvertibleToUnsafe,
 };
 
 mod initialization;
@@ -86,8 +87,8 @@ pub use initialization::{ZeroInitialization, ZeroInitializationUnsafe};
 
 mod swap;
 pub use swap::{
-    copy_constructed, copy_constructed_unsafe, move_constructed, move_constructed_unsafe,
-    swap_by_move, swap_by_move_unsafe,
+    copy_constructed, copy_constructed_unsafe, move_constructed, move_constructed_unsafe, swap,
+    swap_unsafe,
 };
 // Used by cpp_move! and cpp_move_unsafe!.
 #[doc(hidden)]
@@ -149,17 +150,16 @@ mod format;
 pub use format::*;
 
 pub use libcc2rs_macros::{
-    ByteRepr, Constructors, ConstructorsUnsafe, CopyAssignable, CopyAssignableUnsafe,
-    CopyConstructible, CopyConstructibleUnsafe, Copyable, CopyableUnsafe, Cpp17Allocator,
-    Cpp17AllocatorUnsafe, CppRecord, CppRecordUnsafe, DefaultConstructible,
-    DefaultConstructibleUnsafe, DefaultInitializable, DefaultInitializableUnsafe, Destructible,
-    DestructibleUnsafe, FnPtrArg, Memberwise, MemberwiseUnsafe, Movable, MovableUnsafe,
-    MoveAssignable, MoveAssignableUnsafe, MoveConstructible, MoveConstructibleUnsafe, Record,
-    Swappable, SwappableUnsafe, Trivial, TrivialUnsafe, TriviallyCopyable, TriviallyCopyableUnsafe,
-    TriviallyDefaultConstructible, TriviallyDefaultConstructibleUnsafe, TriviallyDestructible,
-    TriviallyDestructibleUnsafe, TypeTraits, VaArg, ZeroInitialization, ZeroInitializationUnsafe,
-    assign, assign_unsafe, goto, goto_block, lambda, lambda_unsafe, operators, operators_unsafe,
-    switch, temporary, temporary_unsafe,
+    ByteRepr, CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe,
+    Cpp17Allocator, Cpp17AllocatorUnsafe, CppRecord, CppRecordUnsafe, DefaultConstructible,
+    DefaultConstructibleUnsafe, Destructible, DestructibleUnsafe, FnPtrArg, Memberwise,
+    MemberwiseUnsafe, MoveAssignable, MoveAssignableUnsafe, MoveConstructible,
+    MoveConstructibleUnsafe, Record, Swappable, SwappableUnsafe, Trivial, TrivialUnsafe,
+    TriviallyCopyable, TriviallyCopyableUnsafe, TriviallyDefaultConstructible,
+    TriviallyDefaultConstructibleUnsafe, TriviallyDestructible, TriviallyDestructibleUnsafe,
+    TypeTraits, VaArg, ZeroInitialization, ZeroInitializationUnsafe, assign, assign_unsafe, goto,
+    goto_block, lambda, lambda_unsafe, operators, operators_unsafe, switch, temporary,
+    temporary_unsafe,
 };
 
 // The unsafe model's names, without the Unsafe suffix that tells them apart
@@ -182,6 +182,7 @@ pub mod unsafe_model {
     pub use crate::BitwiseOrUnsafe as BitwiseOr;
     pub use crate::BitwiseXorAssignmentUnsafe as BitwiseXorAssignment;
     pub use crate::BitwiseXorUnsafe as BitwiseXor;
+    pub use crate::BooleanTestableUnsafe as BooleanTestable;
     pub use crate::BrotliDecoderCreateInstance_unsafe as BrotliDecoderCreateInstance;
     pub use crate::BrotliDecoderDecompress_unsafe as BrotliDecoderDecompress;
     pub use crate::BrotliDecoderDecompressStream_unsafe as BrotliDecoderDecompressStream;
@@ -194,7 +195,8 @@ pub mod unsafe_model {
     pub use crate::CommaUnsafe as Comma;
     pub use crate::ConstructibleFromUnsafe as ConstructibleFrom;
     pub use crate::ConstructorUnsafe as Constructor;
-    pub use crate::ConstructorsUnsafe as Constructors;
+    pub use crate::ConversionFunctionUnsafe as ConversionFunction;
+    pub use crate::ConvertibleToUnsafe as ConvertibleTo;
     pub use crate::CopyAssignableUnsafe as CopyAssignable;
     pub use crate::CopyConstructibleUnsafe as CopyConstructible;
     pub use crate::CopyableUnsafe as Copyable;
@@ -226,7 +228,6 @@ pub mod unsafe_model {
     pub use crate::EqualityComparableWithUnsafe as EqualityComparableWith;
     pub use crate::GreaterEqualComparableUnsafe as GreaterEqualComparable;
     pub use crate::GreaterThanComparableUnsafe as GreaterThanComparable;
-    pub use crate::IndirectionResultUnsafe as IndirectionResult;
     pub use crate::IndirectionUnsafe as Indirection;
     pub use crate::IteratorUnsafe as Iterator;
     pub use crate::LeftShiftAssignmentUnsafe as LeftShiftAssignment;
@@ -312,7 +313,7 @@ pub mod unsafe_model {
     pub use crate::move_if_noexcept_unsafe as move_if_noexcept;
     pub use crate::object_unsafe as object;
     pub use crate::operators_unsafe as operators;
-    pub use crate::swap_by_move_unsafe as swap_by_move;
+    pub use crate::swap_unsafe as swap;
     pub use crate::temporary_unsafe as temporary;
     pub use crate::*;
 }

@@ -3,8 +3,8 @@
 
 // cpp_move!(p), or cpp_move_unsafe!(p), constructs a value from the one that
 // p points to as C++ does with T(std::move(*p)): with the move constructor
-// (MoveConstructible), or else with the copy constructor (Clone), as picked
-// by autoref specialization.
+// (MoveConstructible), or else with the copy constructor (CopyConstructible),
+// as picked by autoref specialization.
 
 #![allow(private_bounds, clippy::missing_safety_doc)]
 
@@ -25,7 +25,7 @@ use crate::reinterpret::ByteRepr;
 macro_rules! cpp_move {
     ($p:expr) => {{
         #[allow(unused_imports)]
-        use $crate::__swap::{ConstructCopy, ConstructMove, ConstructNone};
+        use $crate::__swap::{ConstructCopy, ConstructMove};
         (&&&$crate::__swap::Construct(&$p)).construct()
     }};
 }
@@ -34,15 +34,9 @@ macro_rules! cpp_move {
 macro_rules! cpp_move_unsafe {
     ($p:expr) => {{
         #[allow(unused_imports)]
-        use $crate::__swap::{ConstructCopyUnsafe, ConstructMoveUnsafe, ConstructNoneUnsafe};
+        use $crate::__swap::{ConstructCopyUnsafe, ConstructMoveUnsafe};
         unsafe { (&&&$crate::__swap::ConstructUnsafe($p)).construct() }
     }};
-}
-
-#[cold]
-#[inline(never)]
-fn not_movable() -> ! {
-    panic!("move of a type that can't be copied nor moved")
 }
 
 pub fn pointer<T: ByteRepr>(value: &Value<T>) -> Ptr<T> {
@@ -51,7 +45,7 @@ pub fn pointer<T: ByteRepr>(value: &Value<T>) -> Ptr<T> {
 
 pub fn move_constructed<T: ZeroInitialization + MoveConstructible>(src: &Ptr<T>) -> T {
     let dst: Value<T> = Rc::new(RefCell::new(T::zero_init()));
-    <T as crate::Constructor<(crate::RvalueRef<T>,)>>::constructor(
+    <T as crate::Constructor<(crate::RvalueRef<T>,)>>::construct(
         pointer(&dst),
         (crate::RvalueRef::bind(src.clone()),),
     );
@@ -68,7 +62,7 @@ pub(crate) fn copy_constructed_in_storage<T: ZeroInitialization + CopyConstructi
     src: Ptr<T>,
 ) -> T {
     let dst: Value<T> = Rc::new(RefCell::new(T::zero_init()));
-    <T as crate::Constructor<(crate::LvalueRef<crate::Const<T>>,)>>::constructor(
+    <T as crate::Constructor<(crate::LvalueRef<crate::Const<T>>,)>>::construct(
         pointer(&dst),
         (crate::LvalueRef::bind(src),),
     );
@@ -80,7 +74,7 @@ pub(crate) fn copy_constructed_in_storage<T: ZeroInitialization + CopyConstructi
 pub unsafe fn copy_constructed_unsafe<T: CopyConstructibleUnsafe>(src: *const T) -> T {
     let mut dst = std::mem::MaybeUninit::<T>::uninit();
     unsafe {
-        <T as crate::ConstructorUnsafe<(crate::LvalueRefUnsafe<crate::Const<T>>,)>>::constructor(
+        <T as crate::ConstructorUnsafe<(crate::LvalueRefUnsafe<crate::Const<T>>,)>>::construct(
             &mut *dst.as_mut_ptr(),
             (crate::LvalueRefUnsafe::bind(src),),
         );
@@ -91,7 +85,7 @@ pub unsafe fn copy_constructed_unsafe<T: CopyConstructibleUnsafe>(src: *const T)
 pub unsafe fn move_constructed_unsafe<T: MoveConstructibleUnsafe>(src: *mut T) -> T {
     let mut dst = std::mem::MaybeUninit::<T>::uninit();
     unsafe {
-        <T as crate::ConstructorUnsafe<(crate::RvalueRefUnsafe<T>,)>>::constructor(
+        <T as crate::ConstructorUnsafe<(crate::RvalueRefUnsafe<T>,)>>::construct(
             &mut *dst.as_mut_ptr(),
             (crate::RvalueRefUnsafe::bind(src),),
         );
@@ -109,10 +103,6 @@ pub trait ConstructCopy<T> {
     fn construct(self) -> T;
 }
 
-pub trait ConstructNone<T> {
-    fn construct(self) -> T;
-}
-
 impl<T: ZeroInitialization + MoveConstructible> ConstructMove<T> for &&&Construct<'_, T> {
     fn construct(self) -> T {
         move_constructed(self.0)
@@ -125,12 +115,6 @@ impl<T: ZeroInitialization + CopyConstructible> ConstructCopy<T> for &&Construct
     }
 }
 
-impl<T: ByteRepr> ConstructNone<T> for &Construct<'_, T> {
-    fn construct(self) -> T {
-        not_movable()
-    }
-}
-
 pub struct ConstructUnsafe<T>(pub *mut T);
 
 pub trait ConstructMoveUnsafe<T> {
@@ -138,10 +122,6 @@ pub trait ConstructMoveUnsafe<T> {
 }
 
 pub trait ConstructCopyUnsafe<T> {
-    unsafe fn construct(self) -> T;
-}
-
-pub trait ConstructNoneUnsafe<T> {
     unsafe fn construct(self) -> T;
 }
 
@@ -157,19 +137,13 @@ impl<T: CopyConstructibleUnsafe> ConstructCopyUnsafe<T> for &&ConstructUnsafe<T>
     }
 }
 
-impl<T> ConstructNoneUnsafe<T> for &ConstructUnsafe<T> {
-    unsafe fn construct(self) -> T {
-        not_movable()
-    }
-}
-
-pub fn swap_by_move<T>(this: crate::LvalueRef<T>, other: crate::LvalueRef<T>)
+pub fn swap<T>(this: crate::LvalueRef<T>, other: crate::LvalueRef<T>)
 where
     T: MoveConstructible + MoveAssignable + Destructible + ZeroInitialization,
 {
     let storage: Value<T> = Rc::new(RefCell::new(T::zero_init()));
     let tmp = AsPointer::<T>::as_pointer(&storage);
-    <T as crate::Constructor<(crate::RvalueRef<T>,)>>::constructor(
+    <T as crate::Constructor<(crate::RvalueRef<T>,)>>::construct(
         tmp.clone(),
         (crate::RvalueRef::bind(this.as_pointer()),),
     );
@@ -180,15 +154,13 @@ where
 
 /// # Safety
 /// `other` must point to a live value.
-pub unsafe fn swap_by_move_unsafe<T>(
-    this: crate::LvalueRefUnsafe<T>,
-    other: crate::LvalueRefUnsafe<T>,
-) where
+pub unsafe fn swap_unsafe<T>(this: crate::LvalueRefUnsafe<T>, other: crate::LvalueRefUnsafe<T>)
+where
     T: MoveConstructibleUnsafe + MoveAssignableUnsafe + DestructibleUnsafe,
 {
     let mut tmp = MaybeUninit::<T>::uninit();
     unsafe {
-        <T as crate::ConstructorUnsafe<(crate::RvalueRefUnsafe<T>,)>>::constructor(
+        <T as crate::ConstructorUnsafe<(crate::RvalueRefUnsafe<T>,)>>::construct(
             tmp.as_mut_ptr(),
             (crate::RvalueRefUnsafe::bind(this.as_ptr()),),
         );

@@ -8,6 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p3_arrow_star_HasTwoInts {
@@ -32,6 +33,7 @@ pub fn test_0() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p4_object_expression_sequenced_first_HasValue {
@@ -79,6 +81,7 @@ pub fn test_7() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p6_data_member_of_lvalue_is_lvalue_HasTwoInts {
@@ -110,16 +113,9 @@ thread_local!(
 thread_local!(
     pub static moveCount_10: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(
-    TypeTraits,
-    CppRecord,
-    TriviallyDefaultConstructible,
-    Destructible,
-    TriviallyDestructible,
-    Constructors,
-)]
-#[constructor(constructor_2, LvalueRef<Const<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves >>)]
-#[constructor(constructor_3, RvalueRef<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves >)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, TriviallyDefaultConstructible, Destructible, TriviallyDestructible)]
 #[byte_size(1)]
 pub struct p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {}
 impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
@@ -138,22 +134,37 @@ impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
         (*moveCount_10.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-#[derive(
-    TypeTraits,
-    CppRecord,
-    TriviallyDefaultConstructible,
-    Destructible,
-    TriviallyDestructible,
-    Memberwise,
-)]
-#[memberwise(copy_constructor, move_constructor)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, TriviallyDefaultConstructible, Destructible, TriviallyDestructible)]
 #[byte_size(1)]
 pub struct p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
     #[offset(0)]
     #[byte_size(1)]
     pub member: p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves,
 }
-impl p6_data_member_of_rvalue_is_xvalue_HoldsCounted {}
+impl p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
+    pub fn constructor_2(
+        this: Ptr<Self>,
+        _a0: LvalueRef<Const<p6_data_member_of_rvalue_is_xvalue_HoldsCounted>>,
+    ) {
+        let _a0 = _a0.as_pointer();
+        p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::constructor_2(
+            field_ptr!(this, member),
+            LvalueRef::bind(field_ptr!(_a0, member)),
+        );
+    }
+    pub fn constructor_3(
+        this: Ptr<Self>,
+        _a0: RvalueRef<p6_data_member_of_rvalue_is_xvalue_HoldsCounted>,
+    ) {
+        let _a0 = _a0.as_pointer();
+        p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::constructor_3(
+            field_ptr!(this, member),
+            RvalueRef::bind(field_ptr!(_a0, member)),
+        );
+    }
+}
 pub fn test_11() {
     let mut pm: DataMemberPointer = DataMemberPointer::from_offset(offset_of_field!(
         p6_data_member_of_rvalue_is_xvalue_HoldsCounted,

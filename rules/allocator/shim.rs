@@ -32,7 +32,7 @@ impl<T> crate::IsCopyConstructible for CxxAllocator<T> {
 impl<T: ByteRepr> ByteRepr for CxxAllocator<T> {}
 
 impl<T: ByteRepr> Constructor<()> for CxxAllocator<T> {
-    fn constructor(this: Ptr<Self>, _: ()) {
+    fn construct(this: Ptr<Self>, _: ()) {
         this.write(Self(PhantomData));
     }
 }
@@ -42,13 +42,13 @@ impl<T: ByteRepr> Destructible for CxxAllocator<T> {
 }
 
 impl<T: ByteRepr> Constructor<(RvalueRef<Self>,)> for CxxAllocator<T> {
-    fn constructor(this: Ptr<Self>, _: (RvalueRef<Self>,)) {
+    fn construct(this: Ptr<Self>, _: (RvalueRef<Self>,)) {
         this.write(Self(PhantomData));
     }
 }
 
 impl<T: ByteRepr> Constructor<(LvalueRef<Const<Self>>,)> for CxxAllocator<T> {
-    fn constructor(this: Ptr<Self>, _: (LvalueRef<Const<Self>>,)) {
+    fn construct(this: Ptr<Self>, _: (LvalueRef<Const<Self>>,)) {
         this.write(Self(PhantomData));
     }
 }
@@ -124,7 +124,7 @@ impl<T> crate::IsCopyConstructible for CxxAllocatorUnsafe<T> {
 }
 
 impl<T> ConstructorUnsafe<()> for CxxAllocatorUnsafe<T> {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+    unsafe fn construct(this: *mut Self, _: ()) {
         unsafe { this.write(Self(PhantomData)) }
     }
 }
@@ -134,13 +134,13 @@ impl<T> DestructibleUnsafe for CxxAllocatorUnsafe<T> {
 }
 
 impl<T> ConstructorUnsafe<(RvalueRefUnsafe<Self>,)> for CxxAllocatorUnsafe<T> {
-    unsafe fn constructor(this: *mut Self, _: (RvalueRefUnsafe<Self>,)) {
+    unsafe fn construct(this: *mut Self, _: (RvalueRefUnsafe<Self>,)) {
         unsafe { this.write(Self(PhantomData)) }
     }
 }
 
 impl<T> ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for CxxAllocatorUnsafe<T> {
-    unsafe fn constructor(this: *mut Self, _: (LvalueRefUnsafe<Const<Self>>,)) {
+    unsafe fn construct(this: *mut Self, _: (LvalueRefUnsafe<Const<Self>>,)) {
         unsafe { this.write(Self(PhantomData)) }
     }
 }

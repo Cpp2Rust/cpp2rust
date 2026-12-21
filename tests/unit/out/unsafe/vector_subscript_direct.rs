@@ -10,6 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Point {
     pub x: i32,
@@ -24,18 +25,28 @@ impl Point {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct Holder {
     pub values: CxxVector<i32>,
     pub points: CxxVector<Point>,
 }
 impl Holder {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Holder>) {
+        let _a0 = (_a0.as_ptr() as *mut Holder);
+        Constructor::construct(
+            (&raw mut (*this).values),
+            ((&mut (*_a0).values).bind_rvalue(),),
+        );
+        Constructor::construct(
+            (&raw mut (*this).points),
+            ((&mut (*_a0).points).bind_rvalue(),),
+        );
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor((&raw mut (*this).values));
-        DefaultConstructible::default_constructor((&raw mut (*this).points));
+        Constructor::construct((&raw mut (*this).values), ());
+        Constructor::construct((&raw mut (*this).points), ());
     }
 }
 pub unsafe fn push_and_index_0(v: LvalueRef<CxxVector<i32>>) -> i32 {
@@ -64,7 +75,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v),
         (
             (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
@@ -138,7 +149,7 @@ unsafe fn main_0() -> i32 {
     q.x = 0;
     assert!((((*CxxVector::element((&mut h.points).bind_lvalue(), (0_usize))).x) == (7)));
     object!(grid, (CxxVector<CxxVector<i32>>), |grid| {
-        DefaultConstructible::default_constructor((grid))
+        Constructor::construct((grid), ())
     });
     {
         temporary!(__tmp_0: CxxVector<i32> = ZeroInitialization::zero_init());
@@ -146,7 +157,7 @@ unsafe fn main_0() -> i32 {
             (&mut grid).bind_lvalue(),
             (temporary!(
                 __tmp_0,
-                Constructor::constructor(
+                Constructor::construct(
                     (&raw mut __tmp_0),
                     ((3_usize), (&mut (0)).bind_lvalue_const())
                 )
@@ -160,7 +171,7 @@ unsafe fn main_0() -> i32 {
             (&mut grid).bind_lvalue(),
             (temporary!(
                 __tmp_1,
-                Constructor::constructor(
+                Constructor::construct(
                     (&raw mut __tmp_1),
                     ((3_usize), (&mut (0)).bind_lvalue_const())
                 )
@@ -210,5 +221,19 @@ unsafe fn main_0() -> i32 {
     a[(1_usize)] = ((a[(0_usize)]) + (a[(2_usize)]));
     assert!(((a[(1_usize)]) == (10)));
     return 0;
+}
+impl Constructor<(RvalueRef<Self>,)> for Point {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for Point {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

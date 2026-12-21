@@ -10,8 +10,8 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, DefaultConstructible, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1, i32)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct p1_constructible_from_Meters {
     pub value: i32,
 }
@@ -23,6 +23,7 @@ impl p1_constructible_from_Meters {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_constructible_from_Ratio {
     pub numerator: i32,
@@ -51,36 +52,23 @@ pub unsafe fn test_0() {
         converted,
         ((p1_constructible_from_Meters, i32)),
         |converted| {
-            {
-                let (__return, (__arg0,)) = (
-                    &raw mut (*(converted)).0,
-                    ((&mut (source).0).bind_lvalue(),),
-                );
-                let __arg0 = (__arg0.as_ptr() as *mut i32);
-                p1_constructible_from_Meters::constructor_1(__return, (*__arg0));
-            };
-            {
-                let (__return, (__arg0,)) = (
-                    &raw mut (*(converted)).1,
-                    ((&mut (source).1).bind_lvalue(),),
-                );
-                let __arg0 = (__arg0.as_ptr() as *mut p1_constructible_from_Ratio);
-                __return.write(p1_constructible_from_Ratio::to_i32(LvalueRef::bind(
-                    &raw const (*__arg0),
-                )));
-            };
+            <p1_constructible_from_Meters as Constructor<_>>::construct(
+                &raw mut (*(converted)).0,
+                ((&raw mut (source).0).bind_lvalue(),),
+            );
+            <i32 as Constructor<_>>::construct(
+                &raw mut (*(converted)).1,
+                ((&raw mut (source).1).bind_lvalue(),),
+            );
         }
     );
     assert!(((((converted).0.value) == (2)) && (((converted).1) == (3))));
 }
 #[repr(C)]
 #[derive(
-    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, MoveAssignable,
+    TypeTraits, CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable,
 )]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<p1_copy_constructible_NonConstCopy >)]
 pub struct p1_copy_constructible_NonConstCopy {
     pub value: i32,
 }
@@ -126,5 +114,18 @@ unsafe fn main_0() -> i32 {
     test_0();
     test_1();
     return 0;
+}
+impl Constructor<(LvalueRef<i32>,)> for p1_constructible_from_Meters {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<i32>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut i32);
+        p1_constructible_from_Meters::constructor_1(__return, (*args));
+    }
+}
+impl ConversionFunction<i32> for p1_constructible_from_Ratio {
+    unsafe fn convert(__return: *mut i32, from: RvalueRef<Self>) {
+        let from = (from.as_ptr() as *mut Self);
+        __return.write(Self::to_i32(LvalueRef::bind(&(*from))));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

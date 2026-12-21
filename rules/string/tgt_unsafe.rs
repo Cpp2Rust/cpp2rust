@@ -186,7 +186,7 @@ fn f26(a0: &mut Vec<libc::c_char>, a1: usize) -> &mut libc::c_char {
 }
 
 unsafe fn f27(ret: *mut Vec<libc::c_char>, a0: LvalueRef<Const<Vec<libc::c_char>>>) {
-    CopyConstructible::copy_constructor(ret, a0)
+    Constructor::construct(ret, (a0,))
 }
 
 unsafe fn f28(ret: *mut Vec<libc::c_char>, a0: &mut Vec<libc::c_char>) {

@@ -23,6 +23,7 @@ pub const Tag_TAG_TWO: Tag = 2;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Entry {
     pub name: *const libc::c_char,

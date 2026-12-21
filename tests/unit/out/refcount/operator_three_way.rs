@@ -8,6 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[is_three_way_comparable]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
@@ -36,73 +37,6 @@ impl S {
         return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
     }
 }
-operators!(
-    S,
-    is_equal = |__lhs, __rhs| {
-        ({
-            S::operator_eq(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !({
-            S::operator_eq(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        libcc2rs::is_lt(
-            ({
-                S::operator_cmp(
-                    LvalueRef::bind((__lhs).clone()),
-                    LvalueRef::bind((__rhs).clone()),
-                )
-            }),
-        )
-    },
-    is_greater = |__lhs, __rhs| {
-        libcc2rs::is_gt(
-            ({
-                S::operator_cmp(
-                    LvalueRef::bind((__lhs).clone()),
-                    LvalueRef::bind((__rhs).clone()),
-                )
-            }),
-        )
-    },
-    is_less_equal = |__lhs, __rhs| {
-        libcc2rs::is_lteq(
-            ({
-                S::operator_cmp(
-                    LvalueRef::bind((__lhs).clone()),
-                    LvalueRef::bind((__rhs).clone()),
-                )
-            }),
-        )
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        libcc2rs::is_gteq(
-            ({
-                S::operator_cmp(
-                    LvalueRef::bind((__lhs).clone()),
-                    LvalueRef::bind((__rhs).clone()),
-                )
-            }),
-        )
-    },
-    three_way = |__lhs, __rhs| -> libcc2rs::StrongOrdering {
-        ({
-            S::operator_cmp(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

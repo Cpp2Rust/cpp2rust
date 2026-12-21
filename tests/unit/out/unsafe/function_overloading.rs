@@ -27,6 +27,7 @@ pub unsafe fn bar_4(x: LvalueRef<i32>) -> i32 {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Foo {}
 impl Foo {

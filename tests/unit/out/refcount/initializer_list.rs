@@ -12,13 +12,13 @@ pub fn f_0(bytes: ParameterObject<CxxInitializerList<i32>>) -> usize {
         let __p = Ptr::alloc(<CxxVector<i32>>::zero_init());
         {
             temporary!(__tmp_0: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            Constructor::constructor(
+            Constructor::construct(
                 (__p.clone()),
                 ((temporary!(
                     __tmp_0,
-                    CopyConstructible::copy_constructor(
+                    Constructor::construct(
                         (__tmp_0.as_pointer()),
-                        ((bytes).clone()).bind_lvalue_const()
+                        (((bytes).clone()).bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),),
@@ -57,7 +57,7 @@ fn main_0() -> i32 {
             }) == 3_usize)
         )
     };
-    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([4, 5, 6,])))).decay()),

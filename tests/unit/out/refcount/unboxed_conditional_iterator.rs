@@ -40,7 +40,7 @@ pub fn assign_2(mut c: bool, mut v: i32) -> i32 {
     return (((*a.borrow()) * 10) + (*b.borrow()));
 }
 pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
-    object!(items, (CxxVector<u32>), |items| Constructor::constructor(
+    object!(items, (CxxVector<u32>), |items| Constructor::construct(
         (items.clone()),
         ((len as usize),)
     ));
@@ -77,17 +77,12 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                             __it.as_pointer().bind_lvalue_const(),
                             __last.as_pointer().bind_lvalue_const(),
                         ) && !Cpp17EqualityComparable::is_equal(
-                            Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                                .as_pointer()
-                                .bind_lvalue_const(),
+                            Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                             (sigma.offset((i) as isize)).clone().bind_lvalue_const(),
                         ) {
                             PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                         }
-                        MoveConstructible::move_constructor(
-                            (it.clone()),
-                            __it.as_pointer().bind_rvalue(),
-                        );
+                        Constructor::construct((it.clone()), (__it.as_pointer().bind_rvalue(),));
                     }
                 });
                 {
@@ -129,9 +124,9 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                             (items.as_pointer()).bind_lvalue(),
                             (temporary!(
                                 __tmp_3,
-                                CopyConstructible::copy_constructor(
+                                Constructor::construct(
                                     (__tmp_3.as_pointer()),
-                                    (it.as_pointer()).bind_lvalue_const()
+                                    ((it.as_pointer()).bind_lvalue_const(),)
                                 )
                             ))
                             .bind_parameter_object(),
@@ -161,7 +156,7 @@ pub fn sum_4(v: LvalueRef<CxxVector<i32>>) -> i32 {
             )
         } {
             'for_body: {
-                s += (Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+                s += ((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
                     .as_pointer()
                     .read());
             }
@@ -195,7 +190,7 @@ fn main_0() -> i32 {
                 && ((*code.borrow())[(3) as usize] == 0_u32)
         })
     );
-    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay()),

@@ -74,19 +74,19 @@ impl<T: ByteRepr> Destructible for CxxInitializerList<T> {
 }
 
 impl<T: ByteRepr> Constructor<()> for CxxInitializerList<T> {
-    fn constructor(this: Ptr<Self>, _: ()) {
+    fn construct(this: Ptr<Self>, _: ()) {
         this.write(Self::empty());
     }
 }
 
 impl<T: ByteRepr> Constructor<(LvalueRef<Const<Self>>,)> for CxxInitializerList<T> {
-    fn constructor(this: Ptr<Self>, (src,): (LvalueRef<Const<Self>>,)) {
+    fn construct(this: Ptr<Self>, (src,): (LvalueRef<Const<Self>>,)) {
         this.write(Self::shared(LvalueRef::bind(src.as_pointer())));
     }
 }
 
 impl<T: ByteRepr> Constructor<(RvalueRef<Self>,)> for CxxInitializerList<T> {
-    fn constructor(this: Ptr<Self>, (src,): (RvalueRef<Self>,)) {
+    fn construct(this: Ptr<Self>, (src,): (RvalueRef<Self>,)) {
         this.write(Self::shared(LvalueRef::bind(src.as_pointer())));
     }
 }
@@ -169,19 +169,19 @@ impl<T> DestructibleUnsafe for CxxInitializerListUnsafe<T> {
 }
 
 impl<T> ConstructorUnsafe<()> for CxxInitializerListUnsafe<T> {
-    unsafe fn constructor(this: *mut Self, _: ()) {
+    unsafe fn construct(this: *mut Self, _: ()) {
         unsafe { this.write(Self::empty()) }
     }
 }
 
 impl<T> ConstructorUnsafe<(LvalueRefUnsafe<Const<Self>>,)> for CxxInitializerListUnsafe<T> {
-    unsafe fn constructor(this: *mut Self, (src,): (LvalueRefUnsafe<Const<Self>>,)) {
+    unsafe fn construct(this: *mut Self, (src,): (LvalueRefUnsafe<Const<Self>>,)) {
         unsafe { this.write((*src.as_const_ptr()).clone()) }
     }
 }
 
 impl<T> ConstructorUnsafe<(RvalueRefUnsafe<Self>,)> for CxxInitializerListUnsafe<T> {
-    unsafe fn constructor(this: *mut Self, (src,): (RvalueRefUnsafe<Self>,)) {
+    unsafe fn construct(this: *mut Self, (src,): (RvalueRefUnsafe<Self>,)) {
         unsafe { this.write((*src.as_ptr()).clone()) }
     }
 }

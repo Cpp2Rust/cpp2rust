@@ -8,6 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct S {
@@ -55,52 +56,6 @@ impl S {
         };
     }
 }
-operators!(
-    S,
-    bitwise_not = |__return, __lhs| -> S {
-        __return.write(({ S::operator_bitnot(LvalueRef::bind((__lhs).clone())) }));
-    },
-    bitwise_and = |__return, __lhs, __rhs| -> S {
-        __return.write(
-            ({
-                S::operator_bitand(
-                    LvalueRef::bind((__lhs).clone()),
-                    LvalueRef::bind((__rhs).clone()),
-                )
-            }),
-        );
-    },
-    bitwise_xor = |__return, __lhs, __rhs| -> S {
-        __return.write(
-            ({
-                S::operator_bitxor(
-                    LvalueRef::bind((__lhs).clone()),
-                    LvalueRef::bind((__rhs).clone()),
-                )
-            }),
-        );
-    },
-    bitwise_or = |__return, __lhs, __rhs| -> S {
-        __return.write(
-            ({
-                S::operator_bitor(
-                    LvalueRef::bind((__lhs).clone()),
-                    LvalueRef::bind((__rhs).clone()),
-                )
-            }),
-        );
-    },
-);
-operators!(
-    S,
-    i32,
-    left_shift = |__return, __lhs, __rhs| -> S {
-        __return.write(({ S::operator_shl(LvalueRef::bind((__lhs).clone()), (__rhs.read())) }));
-    },
-    right_shift = |__return, __lhs, __rhs| -> S {
-        __return.write(({ S::operator_shr(LvalueRef::bind((__lhs).clone()), (__rhs.read())) }));
-    },
-);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

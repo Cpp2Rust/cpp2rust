@@ -12,6 +12,7 @@ pub static mut not_equal_calls_0: std::cell::LazyCell<i32> =
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_3_not_equal_Meters {
     pub value: i32,
@@ -35,21 +36,6 @@ impl p1_3_not_equal_Meters {
         return (((*this).value) != ((*other).value));
     }
 }
-operators!(
-    p1_3_not_equal_Meters,
-    is_equal = |__lhs, __rhs| {
-        p1_3_not_equal_Meters::operator_eq(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        )
-    },
-    is_not_equal = |__lhs, __rhs| {
-        p1_3_not_equal_Meters::operator_ne(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        )
-    },
-);
 pub unsafe fn test_1() {
     let mut three: p1_3_not_equal_Meters = p1_3_not_equal_Meters { value: 3 };
     let mut also_three: p1_3_not_equal_Meters = p1_3_not_equal_Meters { value: 3 };
@@ -77,6 +63,7 @@ pub unsafe fn test_1() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_2_reversed_operands_Meters {
     pub value: i32,
@@ -88,38 +75,6 @@ impl p1_2_reversed_operands_Meters {
         return (((*this).value) == (*other));
     }
 }
-operators!(
-    p1_2_reversed_operands_Meters,
-    i32,
-    is_equal = |__lhs, __rhs| {
-        p1_2_reversed_operands_Meters::operator_eq(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        )
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !(p1_2_reversed_operands_Meters::operator_eq(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        ))
-    },
-);
-operators!(
-    i32,
-    p1_2_reversed_operands_Meters,
-    is_equal = |__lhs, __rhs| {
-        p1_2_reversed_operands_Meters::operator_eq(
-            LvalueRef::bind(&raw const (*__rhs)),
-            LvalueRef::bind(__lhs),
-        )
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !(p1_2_reversed_operands_Meters::operator_eq(
-            LvalueRef::bind(&raw const (*__rhs)),
-            LvalueRef::bind(__lhs),
-        ))
-    },
-);
 pub unsafe fn test_2() {
     let mut three: p1_2_reversed_operands_Meters = p1_2_reversed_operands_Meters { value: 3 };
     {
@@ -174,6 +129,7 @@ pub unsafe fn test_2() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_different_types_Meters {
     pub value: i32,
@@ -185,41 +141,9 @@ impl p1_different_types_Meters {
         return (((*this).value) == (*other));
     }
 }
-operators!(
-    p1_different_types_Meters,
-    i32,
-    is_equal = |__lhs, __rhs| {
-        p1_different_types_Meters::operator_eq(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        )
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !(p1_different_types_Meters::operator_eq(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        ))
-    },
-);
-operators!(
-    i32,
-    p1_different_types_Meters,
-    is_equal = |__lhs, __rhs| {
-        p1_different_types_Meters::operator_eq(
-            LvalueRef::bind(&raw const (*__rhs)),
-            LvalueRef::bind(__lhs),
-        )
-    },
-    is_not_equal = |__lhs, __rhs| {
-        !(p1_different_types_Meters::operator_eq(
-            LvalueRef::bind(&raw const (*__rhs)),
-            LvalueRef::bind(__lhs),
-        ))
-    },
-);
 pub unsafe fn test_3() {
     object!(lengths, (CxxVector<p1_different_types_Meters>), |lengths| {
-        Constructor::constructor(
+        Constructor::construct(
             (lengths),
             ((&mut (CxxInitializerList::new(
                 (&mut ([
@@ -257,14 +181,12 @@ pub unsafe fn test_3() {
                         __it.bind_lvalue_const(),
                         __last.bind_lvalue_const(),
                     ) && !Cpp17EqualityComparable::is_equal(
-                        Indirection::indirection(__it.bind_lvalue_const())
-                            .as_ptr()
-                            .bind_lvalue_const(),
+                        Indirection::indirection(__it.bind_lvalue_const()),
                         (&(*__tmp_4)).bind_lvalue_const(),
                     ) {
                         PrefixIncrement::prefix_increment(__it.bind_lvalue());
                     }
-                    MoveConstructible::move_constructor((found), __it.bind_rvalue());
+                    Constructor::construct((found), (__it.bind_rvalue(),));
                 }
             }
         }
@@ -324,17 +246,12 @@ pub unsafe fn test_3() {
                                     __it.bind_lvalue_const(),
                                     __last.bind_lvalue_const(),
                                 ) && !Cpp17EqualityComparable::is_equal(
-                                    Indirection::indirection(__it.bind_lvalue_const())
-                                        .as_ptr()
-                                        .bind_lvalue_const(),
+                                    Indirection::indirection(__it.bind_lvalue_const()),
                                     (&(*__tmp_11)).bind_lvalue_const(),
                                 ) {
                                     PrefixIncrement::prefix_increment(__it.bind_lvalue());
                                 }
-                                MoveConstructible::move_constructor(
-                                    (&raw mut __tmp_10),
-                                    __it.bind_rvalue(),
-                                );
+                                Constructor::construct((&raw mut __tmp_10), (__it.bind_rvalue(),));
                             }
                         }
                     }
@@ -352,6 +269,7 @@ pub unsafe fn test_3() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_not_equal_only_Code {
     pub value: i32,
@@ -366,15 +284,6 @@ impl p1_not_equal_only_Code {
         return (((*this).value) != ((*other).value));
     }
 }
-operators!(
-    p1_not_equal_only_Code,
-    is_not_equal = |__lhs, __rhs| {
-        p1_not_equal_only_Code::operator_ne(
-            LvalueRef::bind(&raw const (*__lhs)),
-            LvalueRef::bind(__rhs),
-        )
-    },
-);
 const _: () = assert!(!(false), "!std::equality_comparable<Code>");
 pub unsafe fn test_4() {
     let mut a: p1_not_equal_only_Code = p1_not_equal_only_Code { value: 1 };
@@ -404,6 +313,33 @@ unsafe fn main_0() -> i32 {
     test_3();
     test_4();
     return 0;
+}
+impl Cpp17EqualityComparable<i32, LvalueRef<Self>, LvalueRef<Const<i32>>>
+    for p1_different_types_Meters
+{
+    type EqualResult = bool;
+    unsafe fn equal(__return: *mut bool, a: LvalueRef<Self>, b: LvalueRef<Const<i32>>) {
+        let a = (a.as_ptr() as *mut Self);
+        let b = (b.as_ptr() as *const i32);
+        __return.write(Self::operator_eq(
+            LvalueRef::bind(&raw const (*a)),
+            LvalueRef::bind(b),
+        ));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for p1_different_types_Meters {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for p1_different_types_Meters {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const not_equal_calls_0);

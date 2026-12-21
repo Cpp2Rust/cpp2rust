@@ -737,6 +737,7 @@ pub unsafe fn test_reference_members_9() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Slot_6 {
     pub value: *mut u32,
@@ -744,6 +745,7 @@ pub struct Slot_6 {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Slot_8 {
     pub value: *mut i16,
@@ -751,6 +753,7 @@ pub struct Slot_8 {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Slot_10 {
     pub value: *mut i32,
@@ -796,6 +799,7 @@ pub unsafe fn test_pointer_elements_11() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Holder_12 {
     pub p: *mut i32,
@@ -822,6 +826,7 @@ pub unsafe fn test_reference_pointer_13() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Node_14 {
     pub link: *mut *mut Node_14,
@@ -889,6 +894,7 @@ pub unsafe fn test_reference_subfields_18() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Index_16 {
     pub value: u32,
@@ -896,6 +902,7 @@ pub struct Index_16 {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Slot_17 {
     pub ref_: *mut Index_16,
@@ -903,6 +910,7 @@ pub struct Slot_17 {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Index_19 {
     pub value: i16,
@@ -910,6 +918,7 @@ pub struct Index_19 {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Slot_20 {
     pub ref_: *mut Index_19,
@@ -950,6 +959,7 @@ pub unsafe fn observe_24(mut assigned: i32, mut stored: *const i32) -> i32 {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct GlobalRecord_Inner {
     pub value: i32,
@@ -957,6 +967,7 @@ pub struct GlobalRecord_Inner {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct GlobalRecord {
     pub inner: GlobalRecord_Inner,
@@ -1152,7 +1163,7 @@ pub unsafe fn test_borrows_29() {
         (((selected) == (&mut second as *mut Link_33)) as i32),
         (((first.next) == (&mut second as *mut Link_33)) as i32),
     );
-    object!(values, (CxxVector<i32>), |values| Constructor::constructor(
+    object!(values, (CxxVector<i32>), |values| Constructor::construct(
         (values),
         ((1_usize), (&mut (10)).bind_lvalue_const())
     ));
@@ -1198,6 +1209,7 @@ static mut flag_31: std::cell::LazyCell<bool> = std::cell::LazyCell::new(|| unsa
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Record_32 {
     pub value: i32,
@@ -1205,6 +1217,7 @@ pub struct Record_32 {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Link_33 {
     pub next: *mut Link_33,
@@ -1214,6 +1227,7 @@ pub static mut selected_values_34: std::cell::LazyCell<[u32; 3]> =
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct IndexedBinding {}
 impl IndexedBinding {
@@ -1420,6 +1434,7 @@ pub static mut global_rows_46: std::cell::LazyCell<[[u32; 2]; 2]> =
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct IndexedMember {
     pub key: i32,
@@ -1657,6 +1672,7 @@ pub static mut scoped_pointers_53: std::cell::LazyCell<[*mut u32; 1]> =
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct PointerSelector {
     pub ptr: *mut u32,
@@ -1719,7 +1735,7 @@ static mut saved_record_57: std::cell::LazyCell<PointerSelector> =
 pub unsafe fn test_stable_containers_58() {
     let mut k: i32 = 1;
     let mut key: u8 = 3_u8;
-    object!(buf, (CxxVector<u8>), |buf| Constructor::constructor(
+    object!(buf, (CxxVector<u8>), |buf| Constructor::construct(
         (buf),
         ((2_usize), (&mut (10_u8)).bind_lvalue_const())
     ));
@@ -1742,7 +1758,7 @@ pub unsafe fn test_stable_containers_58() {
     ));
     s[(k as usize)] = ((s[(k as usize)] as i32) + 1) as libc::c_char;
     object!(owner, (Counts_59), |owner| {
-        Constructor::constructor(
+        Constructor::construct(
             (&raw mut (*owner).counts),
             (
                 (&mut (CxxInitializerList::new((&mut ([10_u32, 20_u32]) as *const u32), 2)))
@@ -1758,12 +1774,12 @@ pub unsafe fn test_stable_containers_58() {
             (*__tmp_139) = (*__tmp_139).wrapping_add(__tmp_138);
         }
     };
-    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v),
         ((2_usize), (&mut (10)).bind_lvalue_const())
     ));
     object!(vector_values, (CxxVector<u32>), |vector_values| {
-        Constructor::constructor(
+        Constructor::construct(
             (vector_values),
             ((2_usize), (&mut (10_u32)).bind_lvalue_const()),
         )
@@ -1777,7 +1793,7 @@ pub unsafe fn test_stable_containers_58() {
             (*__tmp_141) = (*__tmp_141).wrapping_add(__tmp_140);
         }
     };
-    object!(ps, (CxxVector<Pair_60>), |ps| Constructor::constructor(
+    object!(ps, (CxxVector<Pair_60>), |ps| Constructor::construct(
         (ps),
         (
             (2_usize),
@@ -1821,13 +1837,13 @@ pub unsafe fn test_stable_containers_58() {
     });
     object!(g, (CxxVector<CxxVector<i32>>), |g| {
         temporary!(__tmp_150: CxxVector<i32> = ZeroInitialization::zero_init());
-        Constructor::constructor(
+        Constructor::construct(
             (g),
             (
                 (2_usize),
                 (temporary!(
                     __tmp_150,
-                    Constructor::constructor(
+                    Constructor::construct(
                         (&raw mut __tmp_150),
                         ((2_usize), (&mut (10)).bind_lvalue_const())
                     )
@@ -1875,7 +1891,7 @@ pub unsafe fn test_stable_containers_58() {
         .write(CxxVector::begin((&mut v).bind_lvalue())));
     let mut iterator_value: u32 = ((match (
         { 1_u32 },
-        &mut (*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()),
+        &mut (*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32)),
     ) {
         (__tmp_153, __tmp_154) => {
             (*__tmp_154) = (((*__tmp_154) as u32).wrapping_add(__tmp_153)) as i32;
@@ -1899,21 +1915,28 @@ pub unsafe fn test_stable_containers_58() {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct Counts_59 {
     pub counts: CxxVector<u32>,
 }
 impl Counts_59 {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Counts_59>) {
+        let _a0 = (_a0.as_ptr() as *mut Counts_59);
+        Constructor::construct(
+            (&raw mut (*this).counts),
+            ((&mut (*_a0).counts).bind_rvalue(),),
+        );
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor((&raw mut (*this).counts));
+        Constructor::construct((&raw mut (*this).counts), ());
     }
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Pair_60 {
     pub u: u32,
@@ -2192,6 +2215,7 @@ unsafe fn main_0() -> i32 {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Index_62 {
     pub value: i32,
@@ -2199,10 +2223,25 @@ pub struct Index_62 {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Owner_63 {
     pub values: [i32; 2],
     pub index: i32,
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for Pair_60 {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Pair_60 {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const global_22);

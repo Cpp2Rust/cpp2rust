@@ -18,7 +18,7 @@ fn main_0() -> i32 {
     object!(v, (Option<Value<CxxVector<u8>>>), |v| (v.clone()).write(
         ({
             let __p = Ptr::alloc(<CxxVector<u8>>::zero_init());
-            Constructor::constructor((__p.clone()), ((3_usize),));
+            Constructor::construct((__p.clone()), ((3_usize),));
             __p
         })
         .to_owned_opt()

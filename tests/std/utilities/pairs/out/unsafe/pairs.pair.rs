@@ -19,13 +19,13 @@ pub unsafe fn test_0() {
         )
     ));
     object!(target, ((Option<Box<i32>>, i32)), |target| {
-        MoveConstructible::move_constructor(
+        Constructor::construct(
             &raw mut (*(target)).0,
-            (&raw mut (source).0).bind_rvalue(),
+            ((&raw mut (source).0).bind_rvalue(),),
         );
-        MoveConstructible::move_constructor(
+        Constructor::construct(
             &raw mut (*(target)).1,
-            (&raw mut (source).1).bind_rvalue(),
+            ((&raw mut (source).1).bind_rvalue(),),
         );
     });
     assert!(
@@ -82,7 +82,7 @@ pub unsafe fn test_1() {
             .to_vec()
         })
     );
-    object!(values, (CxxVector<i32>), |values| Constructor::constructor(
+    object!(values, (CxxVector<i32>), |values| Constructor::construct(
         (values),
         ((2_usize), (&mut (7)).bind_lvalue_const())
     ));
@@ -117,22 +117,14 @@ pub unsafe fn test_2() {
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
     object!(converted, ((i64, Option<Box<i32>>)), |converted| {
-        {
-            let (__return, (__arg0,)) = (
-                &raw mut (*(converted)).0,
-                ((&mut (source).0).bind_rvalue(),),
-            );
-            let __arg0 = (__arg0.as_ptr() as *mut i32);
-            __return.write(((*__arg0) as i64));
-        };
-        {
-            let (__return, (__arg0,)) = (
-                &raw mut (*(converted)).1,
-                ((&mut (source).1).bind_rvalue(),),
-            );
-            let __arg0 = (__arg0.as_ptr() as *mut Option<Box<i32>>);
-            (__return).write((*__arg0).take());
-        };
+        <i64 as Constructor<_>>::construct(
+            &raw mut (*(converted)).0,
+            ((&raw mut (source).0).bind_rvalue(),),
+        );
+        <Option<Box<i32>> as Constructor<_>>::construct(
+            &raw mut (*(converted)).1,
+            ((&raw mut (source).1).bind_rvalue(),),
+        );
     });
     assert!((((converted).0) == (0_i64)));
     assert!(
@@ -169,21 +161,17 @@ pub unsafe fn test_3() {
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
     object!(target, ((i64, Option<Box<i32>>)), |target| {
-        DefaultConstructible::default_constructor((target))
+        Constructor::construct((target), ())
     });
     {
-        {
-            let (__lhs, __arg0) = (&raw mut (target).0, (&mut (source).0).bind_rvalue());
-            let __arg0 = (__arg0.as_ptr() as *mut i32);
-            (*__lhs) = ((*__arg0) as i64);
-        };
-        {
-            let (__lhs, __arg0) = (&raw mut (target).1, (&mut (source).1).bind_rvalue());
-            let __arg0 = (__arg0.as_ptr() as *mut Option<Box<i32>>);
-            {
-                (*__lhs) = (*__arg0).take();
-            };
-        };
+        <i64 as AssignableFrom<_>>::assign_from(
+            (&raw mut (target).0).bind_lvalue(),
+            (&raw mut (source).0).bind_rvalue(),
+        );
+        <Option<Box<i32>> as AssignableFrom<_>>::assign_from(
+            (&raw mut (target).1).bind_lvalue(),
+            (&raw mut (source).1).bind_rvalue(),
+        );
     };
     assert!((((target).0) == (4_i64)));
     assert!(

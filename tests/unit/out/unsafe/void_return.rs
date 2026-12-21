@@ -19,16 +19,13 @@ pub unsafe fn f1_0(
         {
             let __first = (temporary!(
                 __tmp_0,
-                CopyConstructible::copy_constructor(
-                    (&raw mut __tmp_0),
-                    (first).bind_lvalue_const()
-                )
+                Constructor::construct((&raw mut __tmp_0), ((first).bind_lvalue_const(),))
             ))
             .bind_parameter_object()
             .as_ptr();
             let __last = (temporary!(
                 __tmp_1,
-                CopyConstructible::copy_constructor((&raw mut __tmp_1), (last).bind_lvalue_const())
+                Constructor::construct((&raw mut __tmp_1), ((last).bind_lvalue_const(),))
             ))
             .bind_parameter_object()
             .as_ptr();
@@ -122,7 +119,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v),
         (
             (&mut (CxxInitializerList::new((&mut ([1, 3, 0, 2, 8, 7,]) as *const i32), 6)))

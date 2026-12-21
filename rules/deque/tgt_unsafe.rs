@@ -51,11 +51,11 @@ fn f7<T1>(a0: &mut Vec<T1>, a1: T1) {
 }
 
 unsafe fn f8<T1: CopyConstructible>(ret: *mut Vec<T1>, a0: *const Vec<T1>) {
-    CopyConstructible::copy_constructor(ret, (&raw const *a0).bind_lvalue_const())
+    Constructor::construct(ret, ((&raw const *a0).bind_lvalue_const(),))
 }
 
 unsafe fn f9<T1>(ret: *mut Vec<T1>, a0: &mut Vec<T1>) {
-    MoveConstructible::move_constructor(ret, (&raw mut *a0).bind_rvalue())
+    Constructor::construct(ret, ((&raw mut *a0).bind_rvalue(),))
 }
 
 unsafe fn f10<'a, T1: CopyConstructible>(

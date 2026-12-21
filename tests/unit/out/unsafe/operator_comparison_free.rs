@@ -10,69 +10,11 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct S {
     pub v: i32,
 }
-operators!(
-    S,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _a: *const S = __lhs;
-            operator_eq_0(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ({
-            let _a: *const S = __lhs;
-            operator_ne_1(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({
-            let _a: *const S = __lhs;
-            operator_lt_2(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
-        })
-    },
-    is_greater = |__lhs, __rhs| {
-        ({
-            let _a: *const S = __lhs;
-            operator_gt_3(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
-        })
-    },
-    is_less_equal = |__lhs, __rhs| {
-        ({
-            let _a: *const S = __lhs;
-            operator_le_4(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
-        })
-    },
-    is_greater_equal = |__lhs, __rhs| {
-        ({
-            let _a: *const S = __lhs;
-            operator_ge_5(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
-        })
-    },
-);
-operators!(
-    S,
-    i32,
-    is_less = |__lhs, __rhs| {
-        ({
-            let _a: *const S = __lhs;
-            operator_lt_6(LvalueRef::bind(_a), (*__rhs))
-        })
-    },
-);
-operators!(
-    i32,
-    S,
-    is_less = |__lhs, __rhs| {
-        ({
-            let _a: i32 = (*__lhs);
-            operator_lt_7(_a, LvalueRef::bind(__rhs))
-        })
-    },
-);
 pub unsafe fn operator_eq_0(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> bool {
     let a = (a.as_ptr() as *const S);
     let b = (b.as_ptr() as *const S);
@@ -114,37 +56,11 @@ pub unsafe fn operator_lt_7(mut a: i32, b: LvalueRef<Const<S>>) -> bool {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct V {
     pub v: i32,
 }
-operators!(
-    V,
-    is_equal = |__lhs, __rhs| {
-        ({
-            let _a: V = (*__lhs);
-            operator_eq_8(_a, (*__rhs))
-        })
-    },
-    is_not_equal = |__lhs, __rhs| {
-        ({
-            let _a: V = (*__lhs);
-            operator_ne_9(_a, (*__rhs))
-        })
-    },
-    is_less = |__lhs, __rhs| {
-        ({
-            let _a: V = (*__lhs);
-            operator_lt_10(_a, (*__rhs))
-        })
-    },
-    is_greater = |__lhs, __rhs| {
-        ({
-            let _a: V = (*__lhs);
-            operator_gt_11(_a, (*__rhs))
-        })
-    },
-);
 pub unsafe fn operator_eq_8(mut a: V, mut b: V) -> bool {
     return ((a.v) == (b.v));
 }

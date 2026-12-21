@@ -43,7 +43,7 @@ fn main_0() -> i32 {
                 object!(m, (Map<i32, (Value<i32>, Value<CxxVector<i32>>)>), |m| (m
                     .clone())
                 .write(Map::new()));
-                object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+                object!(v, (CxxVector<i32>), |v| Constructor::construct(
                     (v.clone()),
                     (((Rc::new(RefCell::new(CxxInitializerList::new(
                         ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay()),
@@ -74,9 +74,9 @@ fn main_0() -> i32 {
                                 },
                                 temporary!(
                                     __tmp_2,
-                                    CopyConstructible::copy_constructor(
+                                    Constructor::construct(
                                         (__tmp_2.as_pointer()),
-                                        (temporary!(
+                                        ((temporary!(
                                             __tmp_3,
                                             ({
                                                 hint_1(
@@ -87,7 +87,7 @@ fn main_0() -> i32 {
                                                 )
                                             })
                                         ))
-                                        .bind_lvalue_const()
+                                        .bind_lvalue_const(),)
                                     )
                                 ),
                                 {
@@ -127,9 +127,9 @@ fn main_0() -> i32 {
                             match (
                                 temporary!(
                                     __tmp_6,
-                                    CopyConstructible::copy_constructor(
+                                    Constructor::construct(
                                         (__tmp_6.as_pointer()),
-                                        (temporary!(
+                                        ((temporary!(
                                             __tmp_7,
                                             ({
                                                 hint_1(
@@ -140,7 +140,7 @@ fn main_0() -> i32 {
                                                 )
                                             })
                                         ))
-                                        .bind_lvalue_const()
+                                        .bind_lvalue_const(),)
                                     )
                                 ),
                                 {

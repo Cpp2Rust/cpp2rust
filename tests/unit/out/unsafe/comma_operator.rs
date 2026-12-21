@@ -10,26 +10,17 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Pair {
     pub first: i32,
     pub second: i32,
 }
 #[repr(C)]
-#[derive(
-    TypeTraits,
-    CppRecord,
-    DefaultInitializable,
-    TriviallyDestructible,
-    Memberwise,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<Counted >>)]
 pub struct Counted {
     pub value: i32,
 }
@@ -94,23 +85,21 @@ unsafe fn main_0() -> i32 {
         assert!(((a) == (1)));
         assert!(((b) == (2)));
     }
-    object!(v1, (CxxVector<i32>), |v1| Constructor::constructor(
+    object!(v1, (CxxVector<i32>), |v1| Constructor::construct(
         (v1),
         (
             (&mut (CxxInitializerList::new((&mut ([1, 2,]) as *const i32), 2)))
                 .bind_parameter_object(),
         )
     ));
-    object!(v2, (CxxVector<i32>), |v2| {
-        CopyConstructible::copy_constructor(
-            (v2),
-            ({
-                a = 5;
-                &mut v1
-            })
-            .bind_lvalue_const(),
-        )
-    });
+    object!(v2, (CxxVector<i32>), |v2| Constructor::construct(
+        (v2),
+        (({
+            a = 5;
+            &mut v1
+        })
+        .bind_lvalue_const(),)
+    ));
     CxxVector::push_back_rvalue((&mut v2).bind_lvalue(), (&mut (3)).bind_rvalue());
     assert!(((a) == (5)));
     assert!(((CxxVector::size((&mut v1).bind_lvalue_const())) == (2_usize)));

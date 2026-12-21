@@ -8,6 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Text {
@@ -241,7 +242,7 @@ fn main_0() -> i32 {
     );
     object!(strings, (CxxVector<Vec<i8>>), |strings| {
         temporary!(__tmp_8: Value<Box<[ Vec<i8> ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-        Constructor::constructor(
+        Constructor::construct(
             (strings.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 (temporary!(__tmp_8, {

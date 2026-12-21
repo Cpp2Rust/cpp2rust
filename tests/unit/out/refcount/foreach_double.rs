@@ -11,9 +11,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, (CxxVector<i32>), |v| {
-        DefaultConstructible::default_constructor((v.clone()))
-    });
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
+        (v.clone()),
+        ()
+    ));
     CxxVector::push_back_rvalue(
         (v.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
@@ -39,7 +40,7 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut e1: i32 =
-                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const())
+                ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                     .as_pointer()
                     .read());
             {
@@ -54,7 +55,7 @@ fn main_0() -> i32 {
                     (__end2.as_pointer()).bind_lvalue_const(),
                 ) {
                     let mut e2: i32 =
-                        (Indirection::indirection((__begin2.as_pointer()).bind_lvalue_const())
+                        ((Indirection::indirection((__begin2.as_pointer()).bind_lvalue_const()))
                             .as_pointer()
                             .read());
                     square += (e1 * e2);
@@ -74,7 +75,8 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let e1: Ptr<i32> =
-                Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).as_pointer();
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer();
             {
                 object!(__begin2, (RandomAccessIterator<i32>), |__begin2| (__begin2
                     .clone())
@@ -87,7 +89,7 @@ fn main_0() -> i32 {
                     (__end2.as_pointer()).bind_lvalue_const(),
                 ) {
                     let e2: Ptr<i32> =
-                        Indirection::indirection((__begin2.as_pointer()).bind_lvalue_const())
+                        (Indirection::indirection((__begin2.as_pointer()).bind_lvalue_const()))
                             .as_pointer();
                     square += ({ (e1.read()) } * { (e2.read()) });
                 }
@@ -106,7 +108,8 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let e1: Ptr<i32> =
-                Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).as_pointer();
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer();
             {
                 object!(__begin2, (RandomAccessIterator<i32>), |__begin2| (__begin2
                     .clone())
@@ -119,7 +122,7 @@ fn main_0() -> i32 {
                     (__end2.as_pointer()).bind_lvalue_const(),
                 ) {
                     let e2: Ptr<i32> =
-                        Indirection::indirection((__begin2.as_pointer()).bind_lvalue_const())
+                        (Indirection::indirection((__begin2.as_pointer()).bind_lvalue_const()))
                             .as_pointer();
                     square += ({ (e1.read()) } * { (e2.read()) });
                 }
@@ -138,7 +141,8 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let e1: Ptr<i32> =
-                Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).as_pointer();
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer();
             {
                 object!(__begin2, (RandomAccessIterator<i32>), |__begin2| (__begin2
                     .clone())
@@ -151,33 +155,37 @@ fn main_0() -> i32 {
                     (__end2.as_pointer()).bind_lvalue_const(),
                 ) {
                     let e2: Ptr<i32> =
-                        Indirection::indirection((__begin2.as_pointer()).bind_lvalue_const())
+                        (Indirection::indirection((__begin2.as_pointer()).bind_lvalue_const()))
                             .as_pointer();
                     square += ({ (e1.read()) } * { (e2.read()) });
                 }
             }
         }
     }
-    object!(m, (CxxVector<CxxVector<i32>>), |m| {
-        DefaultConstructible::default_constructor((m.clone()))
-    });
-    object!(v1, (CxxVector<i32>), |v1| {
-        DefaultConstructible::default_constructor((v1.clone()))
-    });
+    object!(m, (CxxVector<CxxVector<i32>>), |m| Constructor::construct(
+        (m.clone()),
+        ()
+    ));
+    object!(v1, (CxxVector<i32>), |v1| Constructor::construct(
+        (v1.clone()),
+        ()
+    ));
     CxxVector::push_back_rvalue(
         (m.as_pointer()).bind_lvalue(),
         (v1.as_pointer()).bind_rvalue(),
     );
-    object!(v2, (CxxVector<i32>), |v2| {
-        DefaultConstructible::default_constructor((v2.clone()))
-    });
+    object!(v2, (CxxVector<i32>), |v2| Constructor::construct(
+        (v2.clone()),
+        ()
+    ));
     CxxVector::push_back_rvalue(
         (m.as_pointer()).bind_lvalue(),
         (v2.as_pointer()).bind_rvalue(),
     );
-    object!(v3, (CxxVector<i32>), |v3| {
-        DefaultConstructible::default_constructor((v3.clone()))
-    });
+    object!(v3, (CxxVector<i32>), |v3| Constructor::construct(
+        (v3.clone()),
+        ()
+    ));
     CxxVector::push_back_rvalue(
         (m.as_pointer()).bind_lvalue(),
         (v3.as_pointer()).bind_rvalue(),
@@ -196,7 +204,8 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let row: Ptr<CxxVector<i32>> =
-                Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).as_pointer();
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer();
             {
                 object!(__begin2, (RandomAccessIterator<i32>), |__begin2| (__begin2
                     .clone())
@@ -209,7 +218,7 @@ fn main_0() -> i32 {
                     (__end2.as_pointer()).bind_lvalue_const(),
                 ) {
                     let col: Ptr<i32> =
-                        Indirection::indirection((__begin2.as_pointer()).bind_lvalue_const())
+                        (Indirection::indirection((__begin2.as_pointer()).bind_lvalue_const()))
                             .as_pointer();
                     square += (col.read());
                 }

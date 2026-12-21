@@ -26,13 +26,13 @@ pub fn test_0() {
         target,
         ((Value<Option<Value<i32>>>, Value<i32>)),
         |target| {
-            MoveConstructible::move_constructor(
+            Constructor::construct(
                 (target.clone()).with(|__p| __p.0.as_pointer()),
-                (*source.borrow()).0.as_pointer().bind_rvalue(),
+                ((*source.borrow()).0.as_pointer().bind_rvalue(),),
             );
-            MoveConstructible::move_constructor(
+            Constructor::construct(
                 (target.clone()).with(|__p| __p.1.as_pointer()),
-                (*source.borrow()).1.as_pointer().bind_rvalue(),
+                ((*source.borrow()).1.as_pointer().bind_rvalue(),),
             );
         }
     );
@@ -77,7 +77,7 @@ pub fn test_1() {
             })
         })
     );
-    object!(values, (CxxVector<i32>), |values| Constructor::constructor(
+    object!(values, (CxxVector<i32>), |values| Constructor::construct(
         (values.clone()),
         (
             (2_usize),
@@ -139,23 +139,14 @@ pub fn test_2() {
         converted,
         ((Value<i64>, Value<Option<Value<i32>>>)),
         |converted| {
-            {
-                let (__return, (__arg0,)) = (
-                    (converted.clone()).with(|__p| __p.0.as_pointer()),
-                    ((*source.borrow()).0.as_pointer().bind_rvalue(),),
-                );
-                let __arg0 = __arg0.as_pointer();
-                __return.write(((__arg0.read()) as i64));
-            };
-            {
-                let (__return, (__arg0,)) = (
-                    (converted.clone()).with(|__p| __p.1.as_pointer()),
-                    ((*source.borrow()).1.as_pointer().bind_rvalue(),),
-                );
-                let __arg0 = __arg0.as_pointer();
-                (__return.clone())
-                    .write(__arg0.with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
-            };
+            <i64 as Constructor<_>>::construct(
+                (converted.clone()).with(|__p| __p.0.as_pointer()),
+                ((*source.borrow()).0.as_pointer().bind_rvalue(),),
+            );
+            <Option<Value<i32>> as Constructor<_>>::construct(
+                (converted.clone()).with(|__p| __p.1.as_pointer()),
+                ((*source.borrow()).1.as_pointer().bind_rvalue(),),
+            );
         }
     );
     assert!(({ ((*(*converted.borrow()).0.borrow()) == 0_i64) }));
@@ -183,27 +174,17 @@ pub fn test_3() {
     object!(
         target,
         ((Value<i64>, Value<Option<Value<i32>>>)),
-        |target| DefaultConstructible::default_constructor((target.clone()))
+        |target| Constructor::construct((target.clone()), ())
     );
     {
-        {
-            let (__lhs, __arg0) = (
-                (*target.borrow()).0.as_pointer(),
-                (*source.borrow()).0.as_pointer().bind_rvalue(),
-            );
-            let __arg0 = __arg0.as_pointer();
-            __lhs.write(((__arg0.read()) as i64));
-        };
-        {
-            let (__lhs, __arg0) = (
-                (*target.borrow()).1.as_pointer(),
-                (*source.borrow()).1.as_pointer().bind_rvalue(),
-            );
-            let __arg0 = __arg0.as_pointer();
-            __lhs.with_mut(|__b0| {
-                (*__b0) = __arg0.with_mut(|__v: &mut Option<Value<i32>>| __v.take());
-            });
-        };
+        <i64 as AssignableFrom<_>>::assign_from(
+            (*target.borrow()).0.as_pointer().bind_lvalue(),
+            (*source.borrow()).0.as_pointer().bind_rvalue(),
+        );
+        <Option<Value<i32>> as AssignableFrom<_>>::assign_from(
+            (*target.borrow()).1.as_pointer().bind_lvalue(),
+            (*source.borrow()).1.as_pointer().bind_rvalue(),
+        );
     };
     assert!(({ ((*(*target.borrow()).0.borrow()) == 4_i64) }));
     assert!(({ ({ (*(*target.borrow()).1.borrow()).as_pointer() }) } == { (original).clone() }));

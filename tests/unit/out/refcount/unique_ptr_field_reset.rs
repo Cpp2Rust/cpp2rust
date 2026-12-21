@@ -8,6 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Data {
@@ -16,10 +17,8 @@ pub struct Data {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
-#[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[memberwise(move_assign)]
 #[byte_size(16)]
 pub struct Holder {
     #[offset(0)]
@@ -32,6 +31,12 @@ impl Holder {
     pub fn set(this: LvalueRef<Self>, mut p: Ptr<Data>) {
         let this = this.as_pointer();
         (field_ptr!(this, data)).write((p).to_owned_opt());
+    }
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Holder>) {
+        let _a0 = _a0.as_pointer();
+        (field_ptr!(this, data))
+            .write(field!(_a0, data).with_mut(|__v: &mut Option<Value<Data>>| __v.take()));
+        field!(this, n).write({ (*_a0.upgrade().deref()).n });
     }
     pub fn constructor_1(this: Ptr<Self>) {
         (field_ptr!(this, data)).write(None);

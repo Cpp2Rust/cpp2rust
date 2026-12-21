@@ -34,6 +34,7 @@ pub fn more_refs_0(x1: i32, x2: i32, r1: LvalueRef<i32>, r2: LvalueRef<Const<i32
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Val {

@@ -10,6 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Pair {
     pub x: i32,
@@ -23,12 +24,6 @@ impl Pair {
             || ((((*this).x) == ((*other).x)) && (((*this).y) < ((*other).y)));
     }
 }
-operators!(
-    Pair,
-    is_less = |__lhs: LvalueRef<Pair>, __rhs: LvalueRef<Const<Pair>>| {
-        Pair::operator_lt(LvalueRef::bind(&raw mut (*__lhs)), LvalueRef::bind(__rhs))
-    },
-);
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

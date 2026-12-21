@@ -27,13 +27,13 @@ unsafe fn main_0() -> i32 {
     assert!(((*positive) as bool));
     object!(p, ((i32, i32)), |p| (p).write(((1), (2))));
     object!(__decomp_2, ((i32, i32)), |__decomp_2| {
-        CopyConstructible::copy_constructor(
+        Constructor::construct(
             &raw mut (*(__decomp_2)).0,
-            (&raw const (*(&mut p).bind_lvalue_const().as_const_ptr()).0).bind_lvalue_const(),
+            ((&raw const (*(&mut p).bind_lvalue_const().as_const_ptr()).0).bind_lvalue_const(),),
         );
-        CopyConstructible::copy_constructor(
+        Constructor::construct(
             &raw mut (*(__decomp_2)).1,
-            (&raw const (*(&mut p).bind_lvalue_const().as_const_ptr()).1).bind_lvalue_const(),
+            ((&raw const (*(&mut p).bind_lvalue_const().as_const_ptr()).1).bind_lvalue_const(),),
         );
     });
     let a: *mut i32 = &mut *(__decomp_2).get_mut::<0>();

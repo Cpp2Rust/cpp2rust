@@ -9,10 +9,9 @@ use std::rc::{Rc, Weak};
 pub fn unused_param_0(mut x: i32) {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 #[byte_size(24)]
 pub struct NonTrivial {
     #[offset(0)]
@@ -20,8 +19,15 @@ pub struct NonTrivial {
     pub data: CxxVector<i32>,
 }
 impl NonTrivial {
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<NonTrivial>) {
+        let _a0 = _a0.as_pointer();
+        Constructor::construct(
+            (field_ptr!(this, data)),
+            ((field_ptr!(_a0, data)).bind_rvalue(),),
+        );
+    }
     pub fn constructor_1(this: Ptr<Self>) {
-        DefaultConstructible::default_constructor((field_ptr!(this, data)));
+        Constructor::construct((field_ptr!(this, data)), ());
     }
 }
 pub fn unused_ref_param_1(x: LvalueRef<Const<NonTrivial>>) {
@@ -37,6 +43,7 @@ pub fn bump_and_return_4() -> i32 {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Holder {
@@ -45,10 +52,8 @@ pub struct Holder {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
-#[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[memberwise(move_assign)]
 #[byte_size(8)]
 pub struct NonCopyable {
     #[offset(0)]
@@ -56,6 +61,11 @@ pub struct NonCopyable {
     pub value: Option<Value<i32>>,
 }
 impl NonCopyable {
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<NonCopyable>) {
+        let _a0 = _a0.as_pointer();
+        (field_ptr!(this, value))
+            .write(field!(_a0, value).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
+    }
     pub fn constructor_1(this: Ptr<Self>) {
         (field_ptr!(this, value)).write(None);
     }

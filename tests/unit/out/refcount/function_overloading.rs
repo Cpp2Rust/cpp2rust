@@ -25,6 +25,7 @@ pub fn bar_4(x: LvalueRef<i32>) -> i32 {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct Foo {}

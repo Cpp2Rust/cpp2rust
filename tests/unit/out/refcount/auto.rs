@@ -14,9 +14,10 @@ fn main_0() -> i32 {
     let mut x1: i32 = 1;
     let mut x2: i16 = 2_i16;
     let mut x3: u32 = 4_u32;
-    object!(v, (CxxVector<i32>), |v| {
-        DefaultConstructible::default_constructor((v.clone()))
-    });
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
+        (v.clone()),
+        ()
+    ));
     CxxVector::push_back_rvalue(
         (v.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
@@ -38,7 +39,7 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut elem: i32 =
-                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const())
+                ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                     .as_pointer()
                     .read());
             sum += elem;

@@ -10,6 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Inner {
     pub a: i32,
@@ -18,6 +19,7 @@ pub struct Inner {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Header {
     pub tag: i32,
@@ -26,10 +28,9 @@ pub struct Header {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct Outer {
     pub x: i32,
     pub inner: Inner,
@@ -54,11 +55,24 @@ impl Outer {
             (&mut ((k) + ((*this).x))).bind_rvalue(),
         );
     }
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Outer>) {
+        let _a0 = (_a0.as_ptr() as *mut Outer);
+        (&raw mut (*this).x).write((*_a0).x);
+        (&raw mut (*this).inner).write((*_a0).inner);
+        (&raw mut (*this).items).write(std::array::from_fn::<_, 3, _>(|__i: usize| {
+            (*_a0).items[(__i)]
+        }));
+        Constructor::construct((&raw mut (*this).v), ((&mut (*_a0).v).bind_rvalue(),));
+        (&raw mut (*this).cursor).write((*_a0).cursor);
+        (&raw mut (*this).buf).write(std::array::from_fn::<_, 4, _>(|__i: usize| {
+            (*_a0).buf[(__i)]
+        }));
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).x).write(0_i32);
         (&raw mut (*this).inner).write(<Inner>::default());
         (&raw mut (*this).items).write([<Inner>::default(); 3]);
-        DefaultConstructible::default_constructor((&raw mut (*this).v));
+        Constructor::construct((&raw mut (*this).v), ());
         (&raw mut (*this).cursor).write(std::ptr::null_mut());
         (&raw mut (*this).buf).write([0_i32; 4]);
     }
@@ -81,7 +95,7 @@ unsafe fn main_0() -> i32 {
         (&raw mut (*o).x).write(0_i32);
         (&raw mut (*o).inner).write(<Inner>::default());
         (&raw mut (*o).items).write([<Inner>::default(); 3]);
-        DefaultConstructible::default_constructor((&raw mut (*o).v));
+        Constructor::construct((&raw mut (*o).v), ());
         (&raw mut (*o).cursor).write(std::ptr::null_mut());
         (&raw mut (*o).buf).write([0; 4]);
     });

@@ -13,10 +13,17 @@ pub unsafe trait Animal {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(
-    Copy, Clone, VaArg, CppRecord, Destructible, TriviallyDestructible, Copyable, Constructors,
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    Destructible,
+    TriviallyDestructible,
+    CopyAssignable,
+    MoveAssignable,
 )]
-#[constructor(constructor_1)]
 pub struct Dog {}
 impl Dog {
     pub unsafe fn constructor_1(this: *mut Self) {}
@@ -24,10 +31,17 @@ impl Dog {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(
-    Copy, Clone, VaArg, CppRecord, Destructible, TriviallyDestructible, Copyable, Constructors,
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    Destructible,
+    TriviallyDestructible,
+    CopyAssignable,
+    MoveAssignable,
 )]
-#[constructor(constructor_1)]
 pub struct Cat {}
 impl Cat {
     unsafe fn meow(this: LvalueRef<Const<Self>>) -> bool {

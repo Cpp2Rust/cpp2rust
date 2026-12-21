@@ -19,9 +19,8 @@ pub fn inc_2(x: LvalueRef<i32>) {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
-#[constructor(constructor_2, i32, i32)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct Point {
     #[offset(0)]
@@ -225,9 +224,9 @@ fn main_0() -> i32 {
         (BidirectionalIterator<(Value<i16>, Value<u32>)>),
         |const_it| {
             temporary!(__tmp_29: Value<BidirectionalIterator<(Value<i16>, Value<u32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            CopyConstructible::copy_constructor(
+            Constructor::construct(
                 (const_it.clone()),
-                (temporary!(
+                ((temporary!(
                     __tmp_29,
                     match ((Rc::new(RefCell::new(10_i16))).as_pointer(),) {
                         (__tmp_30,) => {
@@ -239,7 +238,7 @@ fn main_0() -> i32 {
                         }
                     }
                 ))
-                .bind_lvalue_const(),
+                .bind_lvalue_const(),),
             )
         }
     );
@@ -273,9 +272,9 @@ fn main_0() -> i32 {
                 (const_it.as_pointer()).bind_lvalue_const(),
                 (temporary!(
                     __tmp_32,
-                    CopyConstructible::copy_constructor(
+                    Constructor::construct(
                         (__tmp_32.as_pointer()),
-                        (end.as_pointer()).bind_lvalue_const()
+                        ((end.as_pointer()).bind_lvalue_const(),)
                     )
                 ))
                 .bind_lvalue_const(),
@@ -338,16 +337,16 @@ fn main_0() -> i32 {
                 (const_it.as_pointer()).bind_lvalue_const(),
                 (temporary!(
                     __tmp_36,
-                    CopyConstructible::copy_constructor(
+                    Constructor::construct(
                         (__tmp_36.as_pointer()),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_37,
                             (__tmp_37.as_pointer()).write(
                                 (m.as_pointer())
                                     .with(|__m: &Map<i16, (Value<i16>, Value<u32>)>| __m.end())
                             )
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_lvalue_const(),
@@ -474,9 +473,9 @@ fn main_0() -> i32 {
         (BidirectionalIterator<(Value<i16>, Value<u32>)>),
         |const_it4| {
             temporary!(__tmp_48: Value<BidirectionalIterator<(Value<i16>, Value<u32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            CopyConstructible::copy_constructor(
+            Constructor::construct(
                 (const_it4.clone()),
-                (temporary!(
+                ((temporary!(
                     __tmp_48,
                     match ((Rc::new(RefCell::new(4_i16))).as_pointer(),) {
                         (__tmp_49,) => {
@@ -488,13 +487,13 @@ fn main_0() -> i32 {
                         }
                     }
                 ))
-                .bind_lvalue_const(),
+                .bind_lvalue_const(),),
             )
         }
     );
     assert!(
         ({
-            ((*(*Indirection::indirection((const_it4.as_pointer()).bind_lvalue_const())
+            ((*(*(Indirection::indirection((const_it4.as_pointer()).bind_lvalue_const()))
                 .as_pointer()
                 .upgrade()
                 .deref())
@@ -541,9 +540,9 @@ fn main_0() -> i32 {
             (__v.as_pointer()).write(
                 (temporary!(
                     __tmp_53,
-                    CopyConstructible::copy_constructor(
+                    Constructor::construct(
                         (__tmp_53.as_pointer()),
-                        (it4.as_pointer()).bind_lvalue_const()
+                        ((it4.as_pointer()).bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object()
@@ -622,9 +621,9 @@ fn main_0() -> i32 {
         (BidirectionalIterator<(Value<i16>, Value<u32>)>),
         |cit| {
             temporary!(__tmp_63: Value<BidirectionalIterator<(Value<i16>, Value<u32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            CopyConstructible::copy_constructor(
+            Constructor::construct(
                 (cit.clone()),
-                (temporary!(
+                ((temporary!(
                     __tmp_63,
                     match ((Rc::new(RefCell::new(7_i16))).as_pointer(),) {
                         (__tmp_64,) => {
@@ -636,7 +635,7 @@ fn main_0() -> i32 {
                         }
                     }
                 ))
-                .bind_lvalue_const(),
+                .bind_lvalue_const(),),
             )
         }
     );
@@ -648,9 +647,9 @@ fn main_0() -> i32 {
             (next.clone()).write(
                 (temporary!(
                     __tmp_65,
-                    CopyConstructible::copy_constructor(
+                    Constructor::construct(
                         (__tmp_65.as_pointer()),
-                        (cit.as_pointer()).bind_lvalue_const()
+                        ((cit.as_pointer()).bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object()
@@ -690,9 +689,9 @@ fn main_0() -> i32 {
                 (__tmp_68.as_pointer()).write(
                     (temporary!(
                         __tmp_69,
-                        CopyConstructible::copy_constructor(
+                        Constructor::construct(
                             (__tmp_69.as_pointer()),
-                            (next.as_pointer()).bind_lvalue_const()
+                            ((next.as_pointer()).bind_lvalue_const(),)
                         )
                     ))
                     .bind_parameter_object()
@@ -815,9 +814,10 @@ fn main_0() -> i32 {
     object!(m2, (Map<i32, (Value<i32>, Value<bool>)>), |m2| (m2.clone())
         .write(Map::new()));
     assert!(({ ((*m2.borrow()).len() == 0_usize) }));
-    object!(indexes, (CxxVector<i32>), |indexes| {
-        DefaultConstructible::default_constructor((indexes.clone()))
-    });
+    object!(indexes, (CxxVector<i32>), |indexes| Constructor::construct(
+        (indexes.clone()),
+        ()
+    ));
     {
         let mut i: u32 = 60_u32;
         'loop_: while (i > 30_u32) {
@@ -894,7 +894,8 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let pair: Ptr<(Value<i32>, Value<bool>)> =
-                Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).as_pointer();
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer();
             assert!(({ ({ (*(*pair.upgrade().deref()).0.borrow()) } > { last }) }));
             assert!(
                 ({
@@ -1031,28 +1032,14 @@ fn main_0() -> i32 {
                         ),)
                         {
                             (__tmp_82,) => {
-                                {
-                                    let (__return, (__arg0,)) = (
-                                        (__v.as_pointer()).with(|__p| __p.0.as_pointer()),
-                                        ((*__tmp_82.upgrade().deref())
-                                            .0
-                                            .as_pointer()
-                                            .bind_rvalue(),),
-                                    );
-                                    let __arg0 = __arg0.as_pointer();
-                                    __return.write((__arg0.read()));
-                                };
-                                {
-                                    let (__return, (__arg0,)) = (
-                                        (__v.as_pointer()).with(|__p| __p.1.as_pointer()),
-                                        ((*__tmp_82.upgrade().deref())
-                                            .1
-                                            .as_pointer()
-                                            .bind_rvalue(),),
-                                    );
-                                    let __arg0 = __arg0.as_pointer();
-                                    __return.write((__arg0.read()));
-                                };
+                                <i32 as Constructor<_>>::construct(
+                                    (__v.as_pointer()).with(|__p| __p.0.as_pointer()),
+                                    ((*__tmp_82.upgrade().deref()).0.as_pointer().bind_rvalue(),),
+                                );
+                                <i32 as Constructor<_>>::construct(
+                                    (__v.as_pointer()).with(|__p| __p.1.as_pointer()),
+                                    ((*__tmp_82.upgrade().deref()).1.as_pointer().bind_rvalue(),),
+                                );
                             }
                         };
                         Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -1098,16 +1085,16 @@ fn main_0() -> i32 {
             match (
                 temporary!(
                     __tmp_88,
-                    CopyConstructible::copy_constructor(
+                    Constructor::construct(
                         (__tmp_88.as_pointer()),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_89,
                             (__tmp_89.as_pointer()).write(
                                 (m3.as_pointer())
                                     .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end())
                             )
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ),
                 {
@@ -1558,7 +1545,7 @@ fn main_0() -> i32 {
                 ))
             })
         };
-        Swappable::swap(
+        swap(
             (match ((Rc::new(RefCell::new(1_i64))).as_pointer(),) {
                 (__tmp_124,) => ({ (*t.borrow_mut()).subscript_move((__tmp_124), || 0_i32) }),
             })
@@ -1606,5 +1593,11 @@ fn main_0() -> i32 {
         );
     }
     return 0;
+}
+impl Constructor<()> for Point {
+    fn construct(__return: Ptr<Self>, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
 }
 pub fn __cpp2rust_init_globals() {}

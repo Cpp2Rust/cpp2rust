@@ -16,8 +16,8 @@ pub const anon_2_reserve: anon_2 = 30;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct p7_1_function_body_names_later_member_HasLaterMembers {
     pub stock: i32,
 }
@@ -61,8 +61,8 @@ pub static mut step_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| un
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct p7_2_default_argument_names_later_member_HasLaterStaticStep {
     pub total: i32,
 }
@@ -109,8 +109,8 @@ pub static mut base_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands {
     pub first: i32,
     pub second: i32,

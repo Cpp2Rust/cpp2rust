@@ -488,8 +488,8 @@ std::string ConverterRefCount::ConvertFreshRValue(
     clang::Expr *expr, std::optional<clang::QualType> implicit_convert_to) {
   std::string str;
   {
-    ScopedValue<const clang::Expr *> copied(copied_expr_,
-                                            expr->IgnoreParenImpCasts());
+    ScopedValue<const clang::Expr *> copied(
+        copied_expr_, expr->IgnoreParenImpCasts()->IgnoreParenNoopCasts(ctx_));
     PushExprKind push(*this, ExprKind::FreshRValue);
     str = ToString(expr, implicit_convert_to);
   }
@@ -572,6 +572,10 @@ std::string ConverterRefCount::TemporaryReferencePointer(std::string pointer,
     return std::format("{}.decay()", pointer);
   }
   return pointer;
+}
+
+std::string ConverterRefCount::GetStoragePointerAsString(std::string object) {
+  return std::format("Ptr<{}>", object);
 }
 
 std::string ConverterRefCount::ConvertPtrType(clang::QualType type) {
@@ -1051,6 +1055,12 @@ void ConverterRefCount::ConvertDeclRefValue(clang::Expr *expr,
     } else {
       if (str == "self") {
         StrCat(str);
+      } else if (auto *record = ref->getPointeeType()->getAsRecordDecl();
+                 record && isRValue() && !record_ptr_ && expr == copied_expr_ &&
+                 IsUserDefinedDecl(record) && !record->isLambda() &&
+                 RecordDerivesTriviallyCopyable(record)) {
+        EmitFresh(std::format("{}.read()", str));
+        return;
       } else {
         EmitPointee(str, ref->getPointeeType(), /*fresh=*/false);
         return;
@@ -1961,6 +1971,9 @@ std::string ConverterRefCount::ReadField(clang::MemberExpr *expr,
 
 bool ConverterRefCount::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
   auto pointee = std::exchange(new_pointee_, std::nullopt);
+  if (ConvertNewInStorage(expr)) {
+    return false;
+  }
   if (expr->isArray()) {
     if (auto *init = llvm::dyn_cast_or_null<clang::InitListExpr>(
             expr->getInitializer())) {
@@ -1996,14 +2009,6 @@ bool ConverterRefCount::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
           array_size_as_string, default_alloc_type_as_string,
           alloc_type_as_string));
     }
-  } else if (expr->getInitializer() &&
-             BuildsInStorage(expr->getInitializer())) {
-    PushBrace block(*this);
-    StrCat(std::format(
-        "let __p = Ptr::alloc(<{}>::zero_init());",
-        GetUnboxedTypeAsString(expr->getAllocatedType().getUnqualifiedType())));
-    ConstructInPlace(expr->getInitializer(), "__p.clone()");
-    StrCat("__p");
   } else {
     StrCat("Ptr::alloc(");
     if (expr->getInitializer() == nullptr) {
@@ -2018,6 +2023,17 @@ bool ConverterRefCount::VisitCXXNewExpr(clang::CXXNewExpr *expr) {
   }
   MarkFresh();
   return false;
+}
+
+std::string ConverterRefCount::CreateNewStorage(clang::CXXNewExpr *expr) {
+  auto type =
+      GetUnboxedTypeAsString(expr->getAllocatedType().getUnqualifiedType());
+  if (!IsPlacementNew(expr)) {
+    return std::format("let __p = Ptr::alloc(<{}>::zero_init());", type);
+  }
+  PushConversionKind push(*this, ConversionKind::Unboxed);
+  return std::format("let __p = ({}).reinterpret_cast::<{}>();",
+                     ConvertRValue(expr->getPlacementArg(0)), type);
 }
 
 bool ConverterRefCount::VisitCXXDeleteExpr(clang::CXXDeleteExpr *expr) {
@@ -2478,7 +2494,7 @@ void ConverterRefCount::ConvertAssignment(clang::Expr *lhs, clang::Expr *rhs,
   auto rhs_as_string = ConvertFreshRValue(rhs, lhs->getType());
   bool rhs_borrows = std::exchange(borrows_, outer_borrows);
 
-  PushBrace brace(*this, isRValue());
+  PushBrace brace(*this, isRValue() || isAddrOf());
 
   // C++ evaluates the assigned value first. Its borrows, which last until the
   // end of the statement, must end before the object is written if they may
@@ -2542,6 +2558,8 @@ void ConverterRefCount::ConvertAssignment(clang::Expr *lhs, clang::Expr *rhs,
 
   if (isRValue()) {
     StrCat(token::kSemiColon, ConvertFreshRValue(lhs));
+  } else if (isAddrOf()) {
+    StrCat(token::kSemiColon, ToString(lhs));
   }
 }
 
@@ -3119,6 +3137,11 @@ ConverterRefCount::ConvertCopyThroughPointer(const std::string &ptr) {
   return std::format("copy_constructed({})", ptr);
 }
 
+std::string
+ConverterRefCount::ConvertCloneThroughPointer(const std::string &ptr) {
+  return std::format("{}.with(Clone::clone)", ptr);
+}
+
 std::string ConverterRefCount::ConvertTake(clang::Expr *arg) {
   auto moved_from =
       IsImplicitReturnMove(arg) ? "" : GetMovedFromValue(arg->getType());
@@ -3425,7 +3448,7 @@ std::vector<bool> ConverterRefCount::ArgsToEvaluateFirst(
     // that they outlive the borrows, which end with the call.
     first[i] = uses[i].count && !uses[i].borrow_mut && uses[i].only_read &&
                (!BorrowsNothing(arg, borrowed) ||
-                (rule.return_type.is_pointer() && CreatesTemporary(arg))) &&
+                (rule.returnsPointer(expr) && CreatesTemporary(arg))) &&
                (arg->isPRValue() || rule.takesAddress(ctx_, expr, i, arg) ||
                 (arg->isLValue() && uses[i].only_moved));
     if (!first[i] && arg->HasSideEffects(ctx_)) {

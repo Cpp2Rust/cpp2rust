@@ -10,23 +10,33 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct UserDefined {
     pub a: [i32; 1],
     pub v: CxxVector<i32>,
 }
 impl UserDefined {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<UserDefined>) {
+        let _a0 = (_a0.as_ptr() as *mut UserDefined);
+        for __i in 0..1 {
+            Constructor::construct(
+                &raw mut (*(&raw mut (*this).a))[__i],
+                ((&raw mut ((&mut (*_a0)).a)[__i]).bind_rvalue(),),
+            );
+        }
+        Constructor::construct((&raw mut (*this).v), ((&mut (*_a0).v).bind_rvalue(),));
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor((&raw mut (*this).a));
-        DefaultConstructible::default_constructor((&raw mut (*this).v));
+        Constructor::construct((&raw mut (*this).a), ());
+        Constructor::construct((&raw mut (*this).v), ());
     }
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct FieldIsLibcType {
     pub addr: libc::sockaddr,

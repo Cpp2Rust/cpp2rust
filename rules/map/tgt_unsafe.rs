@@ -46,7 +46,7 @@ unsafe fn f6<T1: LessThanComparable + CopyConstructible, T2: CopyConstructible>(
     ret: *mut Map<T1, (T1, T2)>,
     a0: *const Map<T1, (T1, T2)>,
 ) {
-    CopyConstructible::copy_constructor(ret, (&raw const *a0).bind_lvalue_const())
+    Constructor::construct(ret, ((&raw const *a0).bind_lvalue_const(),))
 }
 
 unsafe fn f7<T1: LessThanComparable, T2>(a0: &mut Map<T1, (T1, T2)>, a1: T1) -> *const T2 {
@@ -93,7 +93,7 @@ unsafe fn f17<T1: LessThanComparable, T2>(
 }
 
 unsafe fn f24<T1, T2>(ret: *mut Map<T1, (T1, T2)>, a0: &mut Map<T1, (T1, T2)>) {
-    MoveConstructible::move_constructor(ret, (&raw mut *a0).bind_rvalue())
+    Constructor::construct(ret, ((&raw mut *a0).bind_rvalue(),))
 }
 
 unsafe fn f25<'a, T1, T2>(

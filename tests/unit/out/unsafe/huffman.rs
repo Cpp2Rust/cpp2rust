@@ -10,6 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct MinHeapNode {
     pub data: libc::c_char,
@@ -48,10 +49,8 @@ pub unsafe fn Swap_0(a: LvalueRef<MinHeapNode>, b: LvalueRef<MinHeapNode>) {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
-#[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[memberwise(move_assign)]
 pub struct MinHeap {
     pub size: i32,
     pub capacity: i32,
@@ -239,6 +238,14 @@ impl MinHeap {
                 i.prefix_dec();
             }
         }
+    }
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<MinHeap>) {
+        let _a0 = (_a0.as_ptr() as *mut MinHeap);
+        (&raw mut (*this).size).write((*_a0).size);
+        (&raw mut (*this).capacity).write((*_a0).capacity);
+        (&raw mut (*this).arr).write(((*_a0).arr).take());
+        (&raw mut (*this).next).write((*_a0).next);
+        (&raw mut (*this).alloc).write(((*_a0).alloc).take());
     }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).size).write(0_i32);
@@ -539,5 +546,11 @@ unsafe fn main_0() -> i32 {
                 == (111)))
     );
     return 0;
+}
+impl Constructor<()> for MinHeapNode {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

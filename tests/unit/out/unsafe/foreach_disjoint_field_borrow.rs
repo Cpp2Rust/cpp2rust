@@ -10,17 +10,21 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct S {
     pub v: CxxVector<i32>,
     pub a: i32,
 }
 impl S {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<S>) {
+        let _a0 = (_a0.as_ptr() as *mut S);
+        Constructor::construct((&raw mut (*this).v), ((&mut (*_a0).v).bind_rvalue(),));
+        (&raw mut (*this).a).write((*_a0).a);
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor((&raw mut (*this).v));
+        Constructor::construct((&raw mut (*this).v), ());
         (&raw mut (*this).a).write(0_i32);
     }
 }
@@ -42,8 +46,8 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut e: i32 =
-                (*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+            let mut e: i32 = (*((Indirection::indirection((&mut __begin1).bind_lvalue_const()))
+                .as_ptr() as *mut i32));
             s.a.postfix_inc();
         }
     }

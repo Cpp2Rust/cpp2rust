@@ -28,7 +28,8 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let c: Ptr<i8> =
-                Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).as_pointer();
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer();
             c.with_mut(|__v| {
                 __v.prefix_inc();
             });
@@ -46,7 +47,8 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let c: Ptr<i8> =
-                Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).as_pointer();
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer();
             printf!(b"%c\n", ((c.read()) as i32));
         }
     }
@@ -61,15 +63,17 @@ fn main_0() -> i32 {
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
-            let mut c: i8 = (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const())
-                .as_pointer()
-                .read());
+            let mut c: i8 =
+                ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
+                    .as_pointer()
+                    .read());
             printf!(b"%c\n", (c as i32));
         }
     }
-    object!(v, (CxxVector<Ptr<i32>>), |v| {
-        DefaultConstructible::default_constructor((v.clone()))
-    });
+    object!(v, (CxxVector<Ptr<i32>>), |v| Constructor::construct(
+        (v.clone()),
+        ()
+    ));
     CxxVector::push_back_rvalue(
         (v.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(Ptr::alloc(2)))).as_pointer()).bind_rvalue(),
@@ -90,7 +94,7 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut p: Ptr<i32> =
-                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const())
+                ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                     .as_pointer()
                     .read());
             printf!(b"%d\n", (p.read()));

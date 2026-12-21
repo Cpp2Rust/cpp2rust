@@ -6,9 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(TypeTraits, CppRecord, DefaultConstructible, Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_3, RvalueRef<Owner >)]
+#[derive(TypeTraits, CppRecord)]
 #[byte_size(8)]
 pub struct Owner {
     #[offset(0)]
@@ -28,6 +26,7 @@ impl Owner {
         let this = this.as_pointer();
         return lambda!(
             {
+                #[move_constructor(Owner::constructor_3)]
                 let self_: Value<Owner> = Rc::new(RefCell::new({
                     let __v: Value<Owner> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                     Owner::constructor_3(__v.as_pointer(), RvalueRef::bind((this).clone()));
@@ -54,6 +53,7 @@ fn main_0() -> i32 {
     object!(o, Owner::constructor_1(5));
     let f: Value<FnPtr<fn() -> i32>> = Rc::new(RefCell::new(lambda!(
         {
+            #[move_constructor(Owner::constructor_3)]
             let h: Value<Owner> = Rc::new(RefCell::new({
                 let __v: Value<Owner> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 Owner::constructor_3(__v.as_pointer(), RvalueRef::bind(o.as_pointer()));
@@ -77,6 +77,7 @@ fn main_0() -> i32 {
     let total: Value<i32> = Rc::new(RefCell::new(0));
     let consume: Value<FnPtr<fn()>> = Rc::new(RefCell::new(lambda!(
         {
+            #[move_constructor(Owner::constructor_3)]
             let h: Value<Owner> = Rc::new(RefCell::new({
                 let __v: Value<Owner> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                 Owner::constructor_1(__v.as_pointer(), 7);

@@ -8,9 +8,8 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable, Constructors)]
-#[constructor(constructor_1)]
-#[constructor(constructor_2, LvalueRef<Const<p2_reference_does_not_instantiate_Wrapper_int_ >>)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct p2_reference_does_not_instantiate_Member {
     #[offset(0)]
@@ -35,10 +34,7 @@ impl Default for p2_reference_does_not_instantiate_Member {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
-#[memberwise(move_constructor)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct p2_reference_does_not_instantiate_Holder {
     #[offset(0)]
@@ -48,6 +44,13 @@ pub struct p2_reference_does_not_instantiate_Holder {
 impl p2_reference_does_not_instantiate_Holder {
     pub fn constructor_1(this: Ptr<Self>) {
         this.write(<Self as Default>::default());
+    }
+    pub fn constructor_3(
+        this: Ptr<Self>,
+        _a0: RvalueRef<p2_reference_does_not_instantiate_Holder>,
+    ) {
+        let _a0 = _a0.as_pointer();
+        field!(this, member).write({ (*_a0.upgrade().deref()).member });
     }
 }
 impl Default for p2_reference_does_not_instantiate_Holder {

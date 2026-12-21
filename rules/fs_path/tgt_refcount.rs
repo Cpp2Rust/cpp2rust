@@ -19,5 +19,5 @@ fn f1(ret: Ptr<Vec<i8>>, a0: Ptr<i8>) {
 }
 
 fn f2(ret: Ptr<Vec<i8>>, a0: LvalueRef<Const<Vec<i8>>>) {
-    CopyConstructible::copy_constructor(ret, a0)
+    Constructor::construct(ret, (a0,))
 }

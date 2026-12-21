@@ -17,6 +17,7 @@ pub unsafe fn inc_1(r: LvalueRef<i32>) {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Pair {
     pub first: i32,
@@ -34,8 +35,8 @@ pub unsafe fn total_2(v: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut x: i32 =
-                (*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+            let mut x: i32 = (*((Indirection::indirection((&mut __begin1).bind_lvalue_const()))
+                .as_ptr() as *const i32));
             s += x;
         }
     }
@@ -68,8 +69,8 @@ pub unsafe trait Shape {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Destructible, Copyable, Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Destructible, CopyAssignable, MoveAssignable)]
 pub struct Square {
     pub side: i32,
 }
@@ -153,7 +154,7 @@ unsafe fn main_0() -> i32 {
             ::std::mem::drop(Box::from_raw(__p))
         }
     };
-    object!(vec_, (CxxVector<i32>), |vec_| Constructor::constructor(
+    object!(vec_, (CxxVector<i32>), |vec_| Constructor::construct(
         (vec_),
         ((3_usize), (&mut (1)).bind_lvalue_const())
     ));
@@ -184,20 +185,20 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(((low) == (2)));
-    object!(by_ref, (CxxVector<i32>), |by_ref| Constructor::constructor(
+    object!(by_ref, (CxxVector<i32>), |by_ref| Constructor::construct(
         (by_ref),
         ((2_usize), (&mut (3)).bind_lvalue_const())
     ));
     assert!(((total_2(LvalueRef::bind(&by_ref),)) == (6)));
     object!(elem_ptr, (CxxVector<i32>), |elem_ptr| {
-        Constructor::constructor((elem_ptr), ((2_usize), (&mut (0)).bind_lvalue_const()))
+        Constructor::construct((elem_ptr), ((2_usize), (&mut (0)).bind_lvalue_const()))
     });
     set_0(
         (&mut (*CxxVector::element((&mut elem_ptr).bind_lvalue(), (1_usize))) as *mut i32),
         7,
     );
     assert!(((*CxxVector::element((&mut elem_ptr).bind_lvalue(), (1_usize))) == (7)));
-    object!(data, (CxxVector<i32>), |data| Constructor::constructor(
+    object!(data, (CxxVector<i32>), |data| Constructor::construct(
         (data),
         ((2_usize), (&mut (0)).bind_lvalue_const())
     ));

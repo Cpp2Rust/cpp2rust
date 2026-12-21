@@ -27,9 +27,9 @@ fn f5<T1: ByteRepr>(
     ret: Ptr<CxxInitializerList<T1>>,
     a0: LvalueRef<Const<CxxInitializerList<T1>>>,
 ) {
-    CopyConstructible::copy_constructor(ret, a0)
+    Constructor::construct(ret, (a0,))
 }
 
 fn f6<T1: ByteRepr>(ret: Ptr<CxxInitializerList<T1>>, a0: RvalueRef<CxxInitializerList<T1>>) {
-    MoveConstructible::move_constructor(ret, a0)
+    Constructor::construct(ret, (a0,))
 }

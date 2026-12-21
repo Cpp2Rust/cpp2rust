@@ -22,5 +22,5 @@ unsafe fn f1(ret: *mut Vec<libc::c_char>, a0: *const libc::c_char) {
 }
 
 unsafe fn f2(ret: *mut Vec<libc::c_char>, a0: LvalueRef<Const<Vec<libc::c_char>>>) {
-    CopyConstructible::copy_constructor(ret, a0)
+    Constructor::construct(ret, (a0,))
 }

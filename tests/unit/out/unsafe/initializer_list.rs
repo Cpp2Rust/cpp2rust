@@ -13,14 +13,11 @@ pub unsafe fn f_0(bytes: ParameterObject<CxxInitializerList<i32>>) -> usize {
         let __p: *mut CxxVector<i32> = Box::leak(Box::new(<CxxVector<i32>>::zero_init()));
         {
             temporary!(__tmp_0: CxxInitializerList<i32> = ZeroInitialization::zero_init());
-            Constructor::constructor(
+            Constructor::construct(
                 (__p),
                 ((temporary!(
                     __tmp_0,
-                    CopyConstructible::copy_constructor(
-                        (&raw mut __tmp_0),
-                        (bytes).bind_lvalue_const()
-                    )
+                    Constructor::construct((&raw mut __tmp_0), ((bytes).bind_lvalue_const(),))
                 ))
                 .bind_parameter_object(),),
             )
@@ -59,7 +56,7 @@ unsafe fn main_0() -> i32 {
             }) == (3_usize))
         )
     };
-    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v),
         (
             (&mut (CxxInitializerList::new((&mut ([4, 5, 6,]) as *const i32), 3)))

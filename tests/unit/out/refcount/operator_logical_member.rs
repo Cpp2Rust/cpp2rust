@@ -8,6 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct S {
@@ -30,26 +31,6 @@ impl S {
         return (this.with(|__s| __s.v) != 0) || (o.with(|__s| __s.v) != 0);
     }
 }
-operators!(
-    S,
-    logical_not = |__lhs| -> bool { ({ S::operator_not(LvalueRef::bind((__lhs).clone()),) }) },
-    logical_and = |__lhs, __rhs| -> bool {
-        ({
-            S::operator_and(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-    logical_or = |__lhs, __rhs| -> bool {
-        ({
-            S::operator_or(
-                LvalueRef::bind((__lhs).clone()),
-                LvalueRef::bind((__rhs).clone()),
-            )
-        })
-    },
-);
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());

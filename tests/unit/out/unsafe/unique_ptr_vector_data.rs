@@ -27,7 +27,7 @@ unsafe fn main_0() -> i32 {
         Box::from_raw(
             ({
                 let __p: *mut CxxVector<u8> = Box::leak(Box::new(<CxxVector<u8>>::zero_init()));
-                Constructor::constructor((__p), ((3_usize),));
+                Constructor::construct((__p), ((3_usize),));
                 __p
             })
         )

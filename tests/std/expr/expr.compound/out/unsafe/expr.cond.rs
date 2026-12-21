@@ -10,6 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p7_4_pointer_to_member_and_null_HasTwoInts {
     pub first: i32,
@@ -48,20 +49,10 @@ pub unsafe fn test_1() {
 }
 pub static mut constructed_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    TypeTraits,
-    CppRecord,
-    DefaultInitializable,
-    TriviallyDestructible,
-    Memberwise,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<p7_1_class_prvalue_operands_S >>)]
 pub struct p7_1_class_prvalue_operands_S {
     pub value: i32,
 }
@@ -96,12 +87,10 @@ pub unsafe fn read_5(s: LvalueRef<Const<p7_1_class_prvalue_operands_S>>) -> i32 
     return (*s).value;
 }
 #[repr(C)]
-#[derive(
-    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable,
-)]
-#[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, bool)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
+#[memberwise(move_assign, copy_assign)]
 pub struct p7_1_class_prvalue_operands_Holder {
     pub held: p7_1_class_prvalue_operands_S,
 }
@@ -112,6 +101,26 @@ impl p7_1_class_prvalue_operands_Holder {
         } else {
             p7_1_class_prvalue_operands_S::constructor_1(&raw mut (*this).held, 4);
         };
+    }
+    pub unsafe fn constructor_3(
+        this: *mut Self,
+        _a0: LvalueRef<Const<p7_1_class_prvalue_operands_Holder>>,
+    ) {
+        let _a0 = (_a0.as_ptr() as *const p7_1_class_prvalue_operands_Holder);
+        p7_1_class_prvalue_operands_S::constructor_2(
+            &raw mut (*this).held,
+            LvalueRef::bind(&(*_a0).held),
+        );
+    }
+    pub unsafe fn constructor_4(
+        this: *mut Self,
+        _a0: RvalueRef<p7_1_class_prvalue_operands_Holder>,
+    ) {
+        let _a0 = (_a0.as_ptr() as *mut p7_1_class_prvalue_operands_Holder);
+        p7_1_class_prvalue_operands_S::constructor_2(
+            &raw mut (*this).held,
+            LvalueRef::bind(&(*_a0).held),
+        );
     }
 }
 pub unsafe fn test_6() {

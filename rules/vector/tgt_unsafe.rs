@@ -44,7 +44,7 @@ unsafe fn f38(
     a0: usize,
     a1: LvalueRef<Const<bool>>,
 ) {
-    Constructor::constructor(ret, (a0, a1))
+    Constructor::construct(ret, (a0, a1))
 }
 
 unsafe fn f40<T1>(a0: Vec<T1>) -> *const T1 {
@@ -75,7 +75,7 @@ unsafe fn f62<T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> bool {
 }
 
 unsafe fn f63<T1, T2: DefaultConstructible>(ret: *mut CxxVector<T1, T2>) {
-    DefaultConstructible::default_constructor(ret)
+    Constructor::construct(ret, ())
 }
 
 unsafe fn f64<
@@ -102,7 +102,7 @@ unsafe fn f67<
     ret: *mut CxxVector<T1, T2>,
     a0: usize,
 ) {
-    Constructor::constructor(ret, (a0,))
+    Constructor::construct(ret, (a0,))
 }
 
 unsafe fn f68<'a, T1, T2>(a0: LvalueRef<CxxVector<T1, T2>>) -> &'a mut T1 {
@@ -184,7 +184,7 @@ unsafe fn f78<
     a0: usize,
     a1: LvalueRef<Const<T1>>,
 ) {
-    Constructor::constructor(ret, (a0, a1))
+    Constructor::construct(ret, (a0, a1))
 }
 
 unsafe fn f79<
@@ -216,11 +216,11 @@ unsafe fn f91<
     ret: *mut CxxVector<T1, T2>,
     a0: ParameterObject<CxxInitializerList<T1>>,
 ) {
-    Constructor::constructor(ret, (a0,))
+    Constructor::construct(ret, (a0,))
 }
 
 unsafe fn f92<
-    T1: ConstructibleFrom<(IndirectionResult<T3>,)>
+    T1: Constructor<(<T3 as Indirection>::IndirectionResult,)>
         + Cpp17MoveInsertable<T2>
         + MoveAssignable
         + Cpp17Erasable<T2>
@@ -235,14 +235,13 @@ unsafe fn f92<
 ) where
     T3::IteratorCategory: RangeInsertion<T1, T2, T3, T4>,
 {
-    Constructor::constructor(ret, ());
+    Constructor::construct(ret, ());
     let mut __pos = CxxVector::<T1, T2>::end(ret.bind_lvalue());
     CxxVector::<T1, T2>::insert_iterators(
         ret.bind_lvalue(),
         ParameterObject::bind(&raw mut __pos),
         a0,
         a1,
-        |__dst, __src| T1::construct(__dst, (__src,)),
     );
 }
 
@@ -274,7 +273,7 @@ unsafe fn f99<'a, T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> &'a T1 {
 }
 
 unsafe fn f101<
-    T1: ConstructibleFrom<(IndirectionResult<T3>,)>
+    T1: Constructor<(<T3 as Indirection>::IndirectionResult,)>
         + Cpp17MoveInsertable<T2>
         + MoveAssignable
         + Cpp17Erasable<T2>
@@ -291,13 +290,7 @@ unsafe fn f101<
 ) where
     T3::IteratorCategory: RangeInsertion<T1, T2, T3, T4>,
 {
-    ret.write(CxxVector::insert_iterators(
-        a0,
-        a1,
-        a2,
-        a3,
-        |__dst, __src| T1::construct(__dst, (__src,)),
-    ))
+    ret.write(CxxVector::insert_iterators(a0, a1, a2, a3))
 }
 
 unsafe fn f102<
@@ -314,7 +307,7 @@ unsafe fn f102<
 unsafe fn f103<
     'a,
     T1: Cpp17Erasable<T2> + ZeroInitialization,
-    T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize> + Cpp17EqualityComparable,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: RvalueRef<CxxVector<T1, T2>>,
@@ -335,7 +328,7 @@ unsafe fn f104<T1, T2>(
 unsafe fn f105<
     'a,
     T1: Cpp17Erasable<T2> + CopyConstructible + ZeroInitialization,
-    T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize> + Cpp17EqualityComparable,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: LvalueRef<Const<CxxVector<T1, T2>>>,
@@ -359,7 +352,7 @@ unsafe fn f108<T1, T2: MoveConstructible>(
     ret: *mut CxxVector<T1, T2>,
     a0: RvalueRef<CxxVector<T1, T2>>,
 ) {
-    MoveConstructible::move_constructor(ret, a0)
+    Constructor::construct(ret, (a0,))
 }
 
 unsafe fn f110<
@@ -369,7 +362,7 @@ unsafe fn f110<
     ret: *mut CxxVector<T1, T2>,
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
 ) {
-    CopyConstructible::copy_constructor(ret, a0)
+    Constructor::construct(ret, (a0,))
 }
 
 unsafe fn f114<
@@ -558,7 +551,7 @@ unsafe fn f137<T1: IsThreeWayComparable, T2>(
 }
 
 unsafe fn f138<T1, T2: CopyConstructible>(ret: *mut CxxVector<T1, T2>, a0: LvalueRef<Const<T2>>) {
-    Constructor::constructor(ret, (a0,))
+    Constructor::construct(ret, (a0,))
 }
 
 unsafe fn f139<
@@ -581,7 +574,7 @@ unsafe fn f140<
     a1: LvalueRef<Const<T1>>,
     a2: LvalueRef<Const<T2>>,
 ) {
-    Constructor::constructor(ret, (a0, a1, a2))
+    Constructor::construct(ret, (a0, a1, a2))
 }
 
 unsafe fn f141<
@@ -592,17 +585,17 @@ unsafe fn f141<
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
     a1: LvalueRef<Const<T2>>,
 ) {
-    Constructor::constructor(ret, (a0, a1))
+    Constructor::construct(ret, (a0, a1))
 }
 
-unsafe fn f142<T1, T2: ZeroInitialization>(
+unsafe fn f142<T1, T2: ZeroInitialization + Cpp17EqualityComparable>(
     ret: *mut CxxVector<T1, T2>,
     a0: RvalueRef<CxxVector<T1, T2>>,
     a1: LvalueRef<Const<T2>>,
 ) where
     CxxVector<T1, T2>: Constructor<(RvalueRef<CxxVector<T1, T2>>, LvalueRef<Const<T2>>)>,
 {
-    Constructor::constructor(ret, (a0, a1))
+    Constructor::construct(ret, (a0, a1))
 }
 
 unsafe fn f143<
@@ -613,11 +606,11 @@ unsafe fn f143<
     a0: ParameterObject<CxxInitializerList<T1>>,
     a1: LvalueRef<Const<T2>>,
 ) {
-    Constructor::constructor(ret, (a0, a1))
+    Constructor::construct(ret, (a0, a1))
 }
 
 unsafe fn f144<
-    T1: ConstructibleFrom<(IndirectionResult<T3>,)>
+    T1: Constructor<(<T3 as Indirection>::IndirectionResult,)>
         + Cpp17MoveInsertable<T2>
         + MoveAssignable
         + Destructible
@@ -633,14 +626,13 @@ unsafe fn f144<
 ) where
     T3::IteratorCategory: RangeInsertion<T1, T2, T3, T4>,
 {
-    Constructor::constructor(ret, (a2,));
+    Constructor::construct(ret, (a2,));
     let mut __pos = CxxVector::<T1, T2>::end(ret.bind_lvalue());
     CxxVector::<T1, T2>::insert_iterators(
         ret.bind_lvalue(),
         ParameterObject::bind(&raw mut __pos),
         a0,
         a1,
-        |__dst, __src| T1::construct(__dst, (__src,)),
     );
 }
 
@@ -662,7 +654,7 @@ unsafe fn f147<T1, T2: AllocatorTraits<SizeType = usize>>(
 }
 
 unsafe fn f148<T1, T2: CopyConstructible>(ret: *mut T2, a0: LvalueRef<Const<CxxVector<T1, T2>>>) {
-    CopyConstructible::copy_constructor(ret, CxxVector::get_allocator(a0))
+    Constructor::construct(ret, (CxxVector::get_allocator(a0),))
 }
 
 unsafe fn f149<

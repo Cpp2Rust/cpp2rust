@@ -10,14 +10,16 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
-#[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[memberwise(move_assign)]
 pub struct Holder {
     pub val: Option<Box<i32>>,
 }
 impl Holder {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Holder>) {
+        let _a0 = (_a0.as_ptr() as *mut Holder);
+        (&raw mut (*this).val).write(((*_a0).val).take());
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).val).write(None);
     }

@@ -11,16 +11,19 @@ pub unsafe fn unused_param_0(mut x: i32) {}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 pub struct NonTrivial {
     pub data: CxxVector<i32>,
 }
 impl NonTrivial {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<NonTrivial>) {
+        let _a0 = (_a0.as_ptr() as *mut NonTrivial);
+        Constructor::construct((&raw mut (*this).data), ((&mut (*_a0).data).bind_rvalue(),));
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
-        DefaultConstructible::default_constructor((&raw mut (*this).data));
+        Constructor::construct((&raw mut (*this).data), ());
     }
 }
 pub unsafe fn unused_ref_param_1(x: LvalueRef<Const<NonTrivial>>) {
@@ -36,6 +39,7 @@ pub unsafe fn bump_and_return_4() -> i32 {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Holder {
     pub field: i32,
@@ -43,14 +47,16 @@ pub struct Holder {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, Destructible, Memberwise, Swappable)]
-#[memberwise(move_constructor, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(CppRecord, Destructible, Memberwise)]
+#[memberwise(move_assign)]
 pub struct NonCopyable {
     pub value: Option<Box<i32>>,
 }
 impl NonCopyable {
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<NonCopyable>) {
+        let _a0 = (_a0.as_ptr() as *mut NonCopyable);
+        (&raw mut (*this).value).write(((*_a0).value).take());
+    }
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).value).write(None);
     }

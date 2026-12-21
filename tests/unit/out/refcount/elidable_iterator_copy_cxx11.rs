@@ -11,9 +11,10 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, (CxxVector<i32>), |v| {
-        DefaultConstructible::default_constructor((v.clone()))
-    });
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
+        (v.clone()),
+        ()
+    ));
     CxxVector::push_back_rvalue(
         (v.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(4))).as_pointer()).bind_rvalue(),
@@ -42,14 +43,12 @@ fn main_0() -> i32 {
                     __it.as_pointer().bind_lvalue_const(),
                     __last.as_pointer().bind_lvalue_const(),
                 ) && !Cpp17EqualityComparable::is_equal(
-                    Indirection::indirection(__it.as_pointer().bind_lvalue_const())
-                        .as_pointer()
-                        .bind_lvalue_const(),
+                    Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
                     ((__tmp_0).clone()).clone().bind_lvalue_const(),
                 ) {
                     PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                 }
-                MoveConstructible::move_constructor((it.clone()), __it.as_pointer().bind_rvalue());
+                Constructor::construct((it.clone()), (__it.as_pointer().bind_rvalue(),));
             }
         }
     });
@@ -67,7 +66,7 @@ fn main_0() -> i32 {
         )
     };
     assert!(
-        ((Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+        (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
             .as_pointer()
             .read())
             == 7)

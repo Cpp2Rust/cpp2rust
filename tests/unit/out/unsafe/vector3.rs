@@ -14,9 +14,10 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(v, (CxxVector<CxxVector<i32>>), |v| {
-        DefaultConstructible::default_constructor((v))
-    });
+    object!(v, (CxxVector<CxxVector<i32>>), |v| Constructor::construct(
+        (v),
+        ()
+    ));
     CxxVector::resize((&mut v).bind_lvalue(), (2_usize));
     CxxVector::resize(
         (&mut *CxxVector::element((&mut v).bind_lvalue(), (0_usize))).bind_lvalue(),
@@ -52,7 +53,8 @@ unsafe fn main_0() -> i32 {
             (&mut __end1).bind_lvalue_const(),
         ) {
             let v2: *mut CxxVector<i32> =
-                &mut (*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+                &mut (*((Indirection::indirection((&mut __begin1).bind_lvalue_const())).as_ptr()
+                    as *mut CxxVector<i32>));
             {
                 object!(__begin2, (RandomAccessIterator<i32>), |__begin2| (__begin2)
                     .write(CxxVector::begin((v2).bind_lvalue())));
@@ -63,8 +65,8 @@ unsafe fn main_0() -> i32 {
                     (&mut __end2).bind_lvalue_const(),
                 ) {
                     let i: *mut i32 =
-                        &mut (*Indirection::indirection((&mut __begin2).bind_lvalue_const())
-                            .as_ptr());
+                        &mut (*((Indirection::indirection((&mut __begin2).bind_lvalue_const()))
+                            .as_ptr() as *mut i32));
                     (*i).prefix_inc();
                 }
             }
@@ -84,7 +86,8 @@ unsafe fn main_0() -> i32 {
             (&mut __end1).bind_lvalue_const(),
         ) {
             let v2: *mut CxxVector<i32> =
-                &mut (*Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr());
+                &mut (*((Indirection::indirection((&mut __begin1).bind_lvalue_const())).as_ptr()
+                    as *mut CxxVector<i32>));
             {
                 object!(__begin2, (RandomAccessIterator<i32>), |__begin2| (__begin2)
                     .write(CxxVector::begin((v2).bind_lvalue())));
@@ -95,7 +98,8 @@ unsafe fn main_0() -> i32 {
                     (&mut __end2).bind_lvalue_const(),
                 ) {
                     let mut i: i32 =
-                        (*Indirection::indirection((&mut __begin2).bind_lvalue_const()).as_ptr());
+                        (*((Indirection::indirection((&mut __begin2).bind_lvalue_const())).as_ptr()
+                            as *mut i32));
                     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, ((i) + (3)));
                 }
             }
@@ -114,13 +118,14 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            object!(v2, (CxxVector<i32>), |v2| {
-                CopyConstructible::copy_constructor(
-                    (v2),
-                    (Indirection::indirection((&mut __begin1).bind_lvalue_const()).as_ptr())
+            object!(v2, (CxxVector<i32>), |v2| Constructor::construct(
+                (v2),
+                (
+                    ((Indirection::indirection((&mut __begin1).bind_lvalue_const())).as_ptr()
+                        as *mut CxxVector<i32>)
                         .bind_lvalue_const(),
                 )
-            });
+            ));
             {
                 object!(__begin2, (RandomAccessIterator<i32>), |__begin2| (__begin2)
                     .write(CxxVector::begin((&mut v2).bind_lvalue())));
@@ -131,7 +136,8 @@ unsafe fn main_0() -> i32 {
                     (&mut __end2).bind_lvalue_const(),
                 ) {
                     let mut i: i32 =
-                        (*Indirection::indirection((&mut __begin2).bind_lvalue_const()).as_ptr());
+                        (*((Indirection::indirection((&mut __begin2).bind_lvalue_const())).as_ptr()
+                            as *mut i32));
                     libc::printf(c"%d\n".as_ptr() as *const libc::c_char, (i));
                 }
             }

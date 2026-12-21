@@ -812,6 +812,7 @@ pub fn test_reference_members_9() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Slot_6 {
@@ -821,6 +822,7 @@ pub struct Slot_6 {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Slot_8 {
@@ -830,6 +832,7 @@ pub struct Slot_8 {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Slot_10 {
@@ -897,6 +900,7 @@ pub fn test_pointer_elements_11() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Holder_12 {
@@ -933,6 +937,7 @@ pub fn test_reference_pointer_13() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Node_14 {
@@ -1032,6 +1037,7 @@ pub fn test_reference_subfields_18() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Index_16 {
@@ -1040,6 +1046,7 @@ pub struct Index_16 {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Slot_17 {
@@ -1049,6 +1056,7 @@ pub struct Slot_17 {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(2)]
 pub struct Index_19 {
@@ -1057,6 +1065,7 @@ pub struct Index_19 {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Slot_20 {
@@ -1101,6 +1110,7 @@ pub fn observe_24(mut assigned: i32, mut stored: Ptr<i32>) -> i32 {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct GlobalRecord_Inner {
@@ -1109,6 +1119,7 @@ pub struct GlobalRecord_Inner {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct GlobalRecord {
@@ -1314,7 +1325,7 @@ pub fn test_borrows_29() {
         (({ (selected).clone() } == { (second.as_pointer()) }) as i32),
         (({ { (*first.borrow()).next.clone() } } == { (second.as_pointer()) }) as i32)
     );
-    object!(values, (CxxVector<i32>), |values| Constructor::constructor(
+    object!(values, (CxxVector<i32>), |values| Constructor::construct(
         (values.clone()),
         (
             (1_usize),
@@ -1366,6 +1377,7 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Record_32 {
@@ -1374,6 +1386,7 @@ pub struct Record_32 {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Link_33 {
@@ -1387,6 +1400,7 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct IndexedBinding {}
@@ -1639,6 +1653,7 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(12)]
 pub struct IndexedMember {
@@ -2004,6 +2019,7 @@ thread_local!(
 );
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct PointerSelector {
@@ -2104,7 +2120,7 @@ thread_local!(
 pub fn test_stable_containers_58() {
     let k: Value<i32> = Rc::new(RefCell::new(1));
     let mut key: u8 = 3_u8;
-    object!(buf, (CxxVector<u8>), |buf| Constructor::constructor(
+    object!(buf, (CxxVector<u8>), |buf| Constructor::construct(
         (buf.clone()),
         (
             (2_usize),
@@ -2134,7 +2150,7 @@ pub fn test_stable_containers_58() {
     (*s.borrow_mut())[((*k.borrow()) as usize)] =
         { (({ (*s.borrow())[((*k.borrow()) as usize)] } as i32) + 1) as i8 };
     object!(owner, (Counts_59), |owner| {
-        Constructor::constructor(
+        Constructor::construct(
             (field_ptr!(owner.clone(), counts)),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 ((Rc::new(RefCell::new(Box::<[_]>::from([10_u32, 20_u32])))).decay()),
@@ -2156,7 +2172,7 @@ pub fn test_stable_containers_58() {
             }),
         }
     };
-    object!(v, (CxxVector<i32>), |v| Constructor::constructor(
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v.clone()),
         (
             (2_usize),
@@ -2164,7 +2180,7 @@ pub fn test_stable_containers_58() {
         )
     ));
     object!(vector_values, (CxxVector<u32>), |vector_values| {
-        Constructor::constructor(
+        Constructor::construct(
             (vector_values.clone()),
             (
                 (2_usize),
@@ -2182,7 +2198,7 @@ pub fn test_stable_containers_58() {
             }),
         }
     };
-    object!(ps, (CxxVector<Pair_60>), |ps| Constructor::constructor(
+    object!(ps, (CxxVector<Pair_60>), |ps| Constructor::construct(
         (ps.clone()),
         (
             (2_usize),
@@ -2249,13 +2265,13 @@ pub fn test_stable_containers_58() {
     });
     object!(g, (CxxVector<CxxVector<i32>>), |g| {
         temporary!(__tmp_150: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Constructor::constructor(
+        Constructor::construct(
             (g.clone()),
             (
                 (2_usize),
                 (temporary!(
                     __tmp_150,
-                    Constructor::constructor(
+                    Constructor::construct(
                         (__tmp_150.as_pointer()),
                         (
                             (2_usize),
@@ -2324,7 +2340,7 @@ pub fn test_stable_containers_58() {
         .write(CxxVector::begin((v.as_pointer()).bind_lvalue())));
     let mut iterator_value: u32 = (({
         match ({ 1_u32 }, {
-            Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer()
+            (Indirection::indirection((it.as_pointer()).bind_lvalue_const())).as_pointer()
         }) {
             (__tmp_153, __tmp_154) => __tmp_154.with_mut(|__tmp_154| {
                 (*__tmp_154) = (((*__tmp_154) as u32).wrapping_add(__tmp_153)) as i32;
@@ -2349,10 +2365,9 @@ pub fn test_stable_containers_58() {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise, CopyConstructible, Swappable)]
-#[memberwise(move_constructor, copy_assign, move_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
+#[memberwise(copy_assign, move_assign)]
 #[byte_size(24)]
 pub struct Counts_59 {
     #[offset(0)]
@@ -2360,12 +2375,20 @@ pub struct Counts_59 {
     pub counts: CxxVector<u32>,
 }
 impl Counts_59 {
+    pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Counts_59>) {
+        let _a0 = _a0.as_pointer();
+        Constructor::construct(
+            (field_ptr!(this, counts)),
+            ((field_ptr!(_a0, counts)).bind_rvalue(),),
+        );
+    }
     pub fn constructor_1(this: Ptr<Self>) {
-        DefaultConstructible::default_constructor((field_ptr!(this, counts)));
+        Constructor::construct((field_ptr!(this, counts)), ());
     }
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Pair_60 {
@@ -2681,6 +2704,7 @@ fn main_0() -> i32 {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Index_62 {
@@ -2689,6 +2713,7 @@ pub struct Index_62 {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(12)]
 pub struct Owner_63 {
@@ -2698,6 +2723,20 @@ pub struct Owner_63 {
     pub values: Box<[i32]>,
     #[offset(8)]
     pub index: i32,
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for Pair_60 {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Pair_60 {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
 }
 pub fn __cpp2rust_init_globals() {
     let _ = global_22.with(|_| ());

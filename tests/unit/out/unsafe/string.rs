@@ -590,10 +590,7 @@ unsafe fn main_0() -> i32 {
             c"copy: %s\n".as_ptr() as *const libc::c_char,
             ((*temporary!(
                 __tmp_5,
-                CopyConstructible::copy_constructor(
-                    (&raw mut __tmp_5),
-                    (&mut target).bind_lvalue_const()
-                )
+                Constructor::construct((&raw mut __tmp_5), ((&mut target).bind_lvalue_const(),))
             ))
             .as_ptr()),
         )

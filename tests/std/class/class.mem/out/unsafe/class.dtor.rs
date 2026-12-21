@@ -13,10 +13,9 @@ pub static mut next_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| un
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
 pub struct p5_cv_semantics_not_applied_under_destruction_Recorder {
     pub value: i32,
 }
@@ -72,10 +71,9 @@ pub static mut next_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| un
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
 pub struct p13_array_elements_in_reverse_order_Tracked {
     pub id: i32,
 }
@@ -101,19 +99,9 @@ pub unsafe fn id_of_5(
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(
-    Clone,
-    VaArg,
-    CppRecord,
-    Destructible,
-    Memberwise,
-    CopyConstructible,
-    MoveConstructible,
-    Swappable,
-)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
 #[memberwise(move_assign, copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
 pub struct p13_array_elements_in_reverse_order_Holder {
     pub elems: [p13_array_elements_in_reverse_order_Tracked; 2],
 }
@@ -260,9 +248,8 @@ pub static mut next_13: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(
-    Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, CopyConstructible, Movable,
-)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct p14_1_static_array_Checker {}
 impl Destructible for p14_1_static_array_Checker {
@@ -281,10 +268,9 @@ impl Destructible for p14_1_static_array_Checker {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, VaArg, CppRecord, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
 pub struct p14_1_static_array_Tracked {
     pub id: i32,
 }

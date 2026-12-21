@@ -10,65 +10,11 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct S {
     pub v: u32,
 }
-operators!(
-    S,
-    bitwise_not = |__return, __lhs| -> S {
-        __return.write(
-            ({
-                let _a: *const S = __lhs;
-                operator_bitnot_0(LvalueRef::bind(_a))
-            }),
-        );
-    },
-    bitwise_and = |__return, __lhs, __rhs| -> S {
-        __return.write(
-            ({
-                let _a: *const S = __lhs;
-                operator_bitand_1(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
-            }),
-        );
-    },
-    bitwise_xor = |__return, __lhs, __rhs| -> S {
-        __return.write(
-            ({
-                let _a: *const S = __lhs;
-                operator_bitxor_2(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
-            }),
-        );
-    },
-    bitwise_or = |__return, __lhs, __rhs| -> S {
-        __return.write(
-            ({
-                let _a: *const S = __lhs;
-                operator_bitor_3(LvalueRef::bind(_a), LvalueRef::bind(__rhs))
-            }),
-        );
-    },
-);
-operators!(
-    S,
-    i32,
-    left_shift = |__return, __lhs, __rhs| -> S {
-        __return.write(
-            ({
-                let _a: *const S = __lhs;
-                operator_shl_4(LvalueRef::bind(_a), (*__rhs))
-            }),
-        );
-    },
-    right_shift = |__return, __lhs, __rhs| -> S {
-        __return.write(
-            ({
-                let _a: *const S = __lhs;
-                operator_shr_5(LvalueRef::bind(_a), (*__rhs))
-            }),
-        );
-    },
-);
 pub unsafe fn operator_bitnot_0(a: LvalueRef<Const<S>>) -> S {
     let a = (a.as_ptr() as *const S);
     return S { v: !(*a).v };
@@ -80,14 +26,14 @@ pub unsafe fn operator_bitand_1(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) 
         v: (((*a).v) & ((*b).v)),
     };
 }
-pub unsafe fn operator_bitor_3(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> S {
+pub unsafe fn operator_bitor_2(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> S {
     let a = (a.as_ptr() as *const S);
     let b = (b.as_ptr() as *const S);
     return S {
         v: (((*a).v) | ((*b).v)),
     };
 }
-pub unsafe fn operator_bitxor_2(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> S {
+pub unsafe fn operator_bitxor_3(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> S {
     let a = (a.as_ptr() as *const S);
     let b = (b.as_ptr() as *const S);
     return S {
@@ -132,14 +78,14 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((({
             let _a: *const S = &a;
-            operator_bitor_3(LvalueRef::bind(_a), LvalueRef::bind(&b))
+            operator_bitor_2(LvalueRef::bind(_a), LvalueRef::bind(&b))
         })
         .v) == (14_u32))
     );
     assert!(
         ((({
             let _a: *const S = &a;
-            operator_bitxor_2(LvalueRef::bind(_a), LvalueRef::bind(&b))
+            operator_bitxor_3(LvalueRef::bind(_a), LvalueRef::bind(&b))
         })
         .v) == (6_u32))
     );

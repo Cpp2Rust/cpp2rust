@@ -21,9 +21,9 @@ fn main_0() -> i32 {
         __v.push(0);
         (p.clone()).write(__v)
     });
-    object!(s, (Vec<i8>), |s| CopyConstructible::copy_constructor(
+    object!(s, (Vec<i8>), |s| Constructor::construct(
         (s.clone()),
-        (p.as_pointer()).bind_lvalue_const()
+        ((p.as_pointer()).bind_lvalue_const(),)
     ));
     assert!(({ (((*s.borrow()).len() - 1) == 12_usize) }));
     assert!(

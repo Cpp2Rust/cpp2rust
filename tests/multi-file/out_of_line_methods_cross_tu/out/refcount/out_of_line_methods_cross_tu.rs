@@ -8,7 +8,8 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, DefaultConstructible, Memberwise, CopyConstructible, Movable)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct S {
@@ -21,7 +22,9 @@ impl S {
         return this.with(|__s| __s.v);
     }
 }
-#[derive(TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct M {
     #[offset(0)]
@@ -30,7 +33,8 @@ pub struct M {
 impl M {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Clone, CppRecord, VaArg, Memberwise, CopyConstructible, Movable)]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(16)]
 pub struct D {
@@ -46,7 +50,8 @@ pub trait Base {
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, DefaultInitializable, Copyable)]
+#[is_copy_constructible]
+#[derive(Copy, Clone, CppRecord, VaArg, Destructible, CopyAssignable, MoveAssignable)]
 #[byte_size(16)]
 pub struct Derived {
     #[offset(8)]
@@ -55,6 +60,7 @@ pub struct Derived {
 impl Derived {}
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Pair {
@@ -162,21 +168,6 @@ pub fn move_m_1(mut x: i32) -> i32 {
 impl Derived {}
 pub fn pair_sum_2(mut p: Ptr<Pair>) -> i32 {
     return ({ p.with(|__s| __s.first) } + { p.with(|__s| __s.second) });
-}
-impl Constructor<()> for D {
-    fn constructor(this: Ptr<Self>, _: ()) {
-        unreachable!("D::default_constructor is never defined")
-    }
-}
-impl Constructor<(LvalueRef<Const<Self>>,)> for M {
-    fn constructor(this: Ptr<Self>, _: (LvalueRef<Const<Self>>,)) {
-        unreachable!("M::copy_constructor is never defined")
-    }
-}
-impl Constructor<(RvalueRef<Self>,)> for M {
-    fn constructor(this: Ptr<Self>, _: (RvalueRef<Self>,)) {
-        unreachable!("M::move_constructor is never defined")
-    }
 }
 impl Base for Derived {
     fn apply(&mut self, mut x: i32) -> i32 {

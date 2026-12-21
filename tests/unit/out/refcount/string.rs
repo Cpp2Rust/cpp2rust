@@ -531,9 +531,9 @@ fn main_0() -> i32 {
             b"copy: %s\n",
             (temporary!(
                 __tmp_6,
-                CopyConstructible::copy_constructor(
+                Constructor::construct(
                     (__tmp_6.as_pointer()),
-                    (target.as_pointer()).bind_lvalue_const()
+                    ((target.as_pointer()).bind_lvalue_const(),)
                 )
             )
             .decay())

@@ -7,7 +7,6 @@ mod allocator;
 mod assign;
 mod byte_repr;
 mod constructor;
-mod constructors;
 mod destructor;
 mod fn_ptr_arg;
 mod goto;
@@ -308,26 +307,6 @@ pub fn derive_copy_constructible_unsafe(input: TokenStream) -> TokenStream {
     constructor::expand(input, "copy", false, true)
 }
 
-#[proc_macro_derive(Copyable)]
-pub fn derive_copyable(input: TokenStream) -> TokenStream {
-    constructor::expand_copyable(input, false)
-}
-
-#[proc_macro_derive(CopyableUnsafe)]
-pub fn derive_copyable_unsafe(input: TokenStream) -> TokenStream {
-    constructor::expand_copyable(input, true)
-}
-
-#[proc_macro_derive(Movable)]
-pub fn derive_movable(input: TokenStream) -> TokenStream {
-    constructor::expand_movable(input, false)
-}
-
-#[proc_macro_derive(MovableUnsafe)]
-pub fn derive_movable_unsafe(input: TokenStream) -> TokenStream {
-    constructor::expand_movable(input, true)
-}
-
 #[proc_macro_derive(Swappable)]
 pub fn derive_swappable(input: TokenStream) -> TokenStream {
     constructor::expand_swappable(input, false)
@@ -369,12 +348,12 @@ pub fn derive_move_assignable_unsafe(input: TokenStream) -> TokenStream {
 }
 
 //     #[derive(Memberwise)]
-//     #[memberwise(move_constructor, move_assign)]
+//     #[memberwise(copy_assign, move_assign)]
 //     pub struct S { ... }
 //
-// Implements the C++ defaulted copy and move members of S that are named by the
-// memberwise attribute (copy_constructor, move_constructor, copy_assign,
-// move_assign), which do the operation on each field, in declaration order.
+// Implements the C++ defaulted copy and move assignments of S that are named by
+// the memberwise attribute (copy_assign, move_assign), which assign each field,
+// in declaration order.
 
 #[proc_macro_derive(Memberwise, attributes(memberwise))]
 pub fn derive_memberwise(input: TokenStream) -> TokenStream {
@@ -421,30 +400,6 @@ pub fn derive_trivial_unsafe(input: TokenStream) -> TokenStream {
     impls
 }
 
-#[proc_macro_derive(DefaultInitializable)]
-pub fn derive_default_initializable(input: TokenStream) -> TokenStream {
-    let mut impls = constructor::expand_default_constructible(input.clone(), false);
-    impls.extend(destructor::expand(input, false));
-    impls
-}
-
-#[proc_macro_derive(DefaultInitializableUnsafe)]
-pub fn derive_default_initializable_unsafe(input: TokenStream) -> TokenStream {
-    let mut impls = constructor::expand_default_constructible(input.clone(), true);
-    impls.extend(destructor::expand(input, true));
-    impls
-}
-
-#[proc_macro_derive(Constructors, attributes(constructor))]
-pub fn derive_constructors(input: TokenStream) -> TokenStream {
-    constructors::expand(input, false)
-}
-
-#[proc_macro_derive(ConstructorsUnsafe, attributes(constructor))]
-pub fn derive_constructors_unsafe(input: TokenStream) -> TokenStream {
-    constructors::expand(input, true)
-}
-
 #[proc_macro_derive(Destructible)]
 pub fn derive_destructible(input: TokenStream) -> TokenStream {
     destructor::expand(input, false)
@@ -467,7 +422,11 @@ pub fn derive_trivially_destructible_unsafe(input: TokenStream) -> TokenStream {
 
 #[proc_macro_derive(
     TypeTraits,
-    attributes(is_nothrow_move_constructible, is_three_way_comparable)
+    attributes(
+        is_nothrow_move_constructible,
+        is_copy_constructible,
+        is_three_way_comparable
+    )
 )]
 pub fn derive_type_traits(input: TokenStream) -> TokenStream {
     type_traits::expand(input)

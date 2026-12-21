@@ -10,6 +10,7 @@ use std::rc::Rc;
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial, Cpp17Allocator)]
 #[value_type(i32)]
 #[is_always_equal]
@@ -36,6 +37,7 @@ impl TestAllocator_int_ {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial, Cpp17Allocator)]
 #[value_type(f64)]
 #[is_always_equal]
@@ -72,7 +74,7 @@ pub unsafe fn fn_1(
     let mut x: i32 = 0_i32;
     let mut v4: *mut CxxVector<i32, TestAllocator_int_> = (v3);
     object!(v2, (CxxVector<i32, TestAllocator_int_>), |v2| {
-        DefaultConstructible::default_constructor((v2))
+        Constructor::construct((v2), ())
     });
     CxxVector::push_back_rvalue((&mut v2).bind_lvalue(), (&mut (0)).bind_rvalue());
     CxxVector::push_back_rvalue((&mut v2).bind_lvalue(), (&mut (1)).bind_rvalue());
@@ -98,7 +100,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(v1, (CxxVector<i32, TestAllocator_int_>), |v1| {
-        DefaultConstructible::default_constructor((v1))
+        Constructor::construct((v1), ())
     });
     assert!(((CxxVector::size((&mut v1).bind_lvalue_const())) == (0_usize)));
     assert!((CxxVector::empty((&mut v1).bind_lvalue_const())));
@@ -115,7 +117,7 @@ unsafe fn main_0() -> i32 {
     assert!(((*CxxVector::element((&mut v1).bind_lvalue(), (0_usize))) == (40)));
     assert!(((*CxxVector::element((&mut v1).bind_lvalue(), (99_usize))) == (50)));
     object!(v2, (CxxVector<i32, TestAllocator_int_>), |v2| {
-        DefaultConstructible::default_constructor((v2))
+        Constructor::construct((v2), ())
     });
     assert!(((CxxVector::size((&mut v2).bind_lvalue_const())) == (0_usize)));
     CxxVector::push_back_rvalue((&mut v2).bind_lvalue(), (&mut (1)).bind_rvalue());
@@ -131,13 +133,13 @@ unsafe fn main_0() -> i32 {
                 (&mut v2).bind_lvalue(),
                 (temporary!(
                     __tmp_0,
-                    CopyConstructible::copy_constructor(
+                    Constructor::construct(
                         (&raw mut __tmp_0),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_1,
                             (&raw mut __tmp_1).write(CxxVector::begin((&mut v2).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -156,13 +158,13 @@ unsafe fn main_0() -> i32 {
                 (&mut v2).bind_lvalue(),
                 (temporary!(
                     __tmp_2,
-                    CopyConstructible::copy_constructor(
+                    Constructor::construct(
                         (&raw mut __tmp_2),
-                        (temporary!(
+                        ((temporary!(
                             __tmp_3,
                             (&raw mut __tmp_3).write(CxxVector::begin((&mut v2).bind_lvalue()))
                         ))
-                        .bind_lvalue_const()
+                        .bind_lvalue_const(),)
                     )
                 ))
                 .bind_parameter_object(),
@@ -175,10 +177,7 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_4,
-                CopyConstructible::copy_constructor(
-                    (&raw mut __tmp_4),
-                    (&mut v2).bind_lvalue_const()
-                )
+                Constructor::construct((&raw mut __tmp_4), ((&mut v2).bind_lvalue_const(),))
             );
             copy_0(ParameterObject::bind(&mut __tmp_4))
         })
@@ -189,7 +188,7 @@ unsafe fn main_0() -> i32 {
     assert!(((*CxxVector::element((&mut v2).bind_lvalue(), (2_usize))) == (3)));
     let mut s2: usize = CxxVector::size((&mut v2).bind_lvalue_const());
     object!(v3, (CxxVector<i32, TestAllocator_int_>), |v3| {
-        Constructor::constructor((v3), ((100_usize), (&mut (1)).bind_lvalue_const()))
+        Constructor::construct((v3), ((100_usize), (&mut (1)).bind_lvalue_const()))
     });
     assert!(((CxxVector::size((&mut v3).bind_lvalue_const())) == (100_usize)));
     {
@@ -202,7 +201,7 @@ unsafe fn main_0() -> i32 {
         }
     }
     object!(v6, (CxxVector<f64, TestAllocator_double_>), |v6| {
-        Constructor::constructor((v6), ((s2), (&mut (2_f64)).bind_lvalue_const()))
+        Constructor::construct((v6), ((s2), (&mut (2_f64)).bind_lvalue_const()))
     });
     assert!(((CxxVector::size((&mut v6).bind_lvalue_const())) == (s2)));
     {
@@ -263,10 +262,10 @@ unsafe fn main_0() -> i32 {
     x1 -= 1.5_f64;
     assert!(((*CxxVector::at((&mut v6).bind_lvalue(), ((s2).wrapping_sub(1_usize)))) == (6.5_f64)));
     object!(v7, (CxxVector<i32, TestAllocator_int_>), |v7| {
-        DefaultConstructible::default_constructor((v7))
+        Constructor::construct((v7), ())
     });
     object!(v8, (CxxVector<i32, TestAllocator_int_>), |v8| {
-        DefaultConstructible::default_constructor((v8))
+        Constructor::construct((v8), ())
     });
     CxxVector::push_back_rvalue((&mut v7).bind_lvalue(), (&mut (4)).bind_rvalue());
     CxxVector::push_back_rvalue((&mut v7).bind_lvalue(), (&mut (5)).bind_rvalue());
@@ -278,10 +277,7 @@ unsafe fn main_0() -> i32 {
         ({
             temporary!(
                 __tmp_5,
-                CopyConstructible::copy_constructor(
-                    (&raw mut __tmp_5),
-                    (&mut v8).bind_lvalue_const()
-                )
+                Constructor::construct((&raw mut __tmp_5), ((&mut v8).bind_lvalue_const(),))
             );
             fn_1(
                 LvalueRef::bind(&mut v7),
@@ -294,7 +290,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_6: *mut u32 = ZeroInitialization::zero_init());
         temporary!(__tmp_7: *mut u32 = ZeroInitialization::zero_init());
         {
-            Constructor::constructor((v9), ());
+            Constructor::construct((v9), ());
             let mut __pos = CxxVector::<u32, CxxAllocator<u32>>::end((v9).bind_lvalue());
             CxxVector::<u32, CxxAllocator<u32>>::insert_iterators(
                 (v9).bind_lvalue(),
@@ -302,11 +298,6 @@ unsafe fn main_0() -> i32 {
                 (temporary!(__tmp_6 = src.as_mut_ptr())).bind_parameter_object(),
                 (temporary!(__tmp_7 = src.as_mut_ptr().offset((3) as isize)))
                     .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *mut u32);
-                    __return.write((*__arg0));
-                },
             );
         }
     });
@@ -320,7 +311,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_8: *mut u32 = ZeroInitialization::zero_init());
         temporary!(__tmp_9: *mut u32 = ZeroInitialization::zero_init());
         {
-            Constructor::constructor((v10), ());
+            Constructor::construct((v10), ());
             let mut __pos = CxxVector::<u64, CxxAllocator<u64>>::end((v10).bind_lvalue());
             CxxVector::<u64, CxxAllocator<u64>>::insert_iterators(
                 (v10).bind_lvalue(),
@@ -328,11 +319,6 @@ unsafe fn main_0() -> i32 {
                 (temporary!(__tmp_8 = src.as_mut_ptr())).bind_parameter_object(),
                 (temporary!(__tmp_9 = src.as_mut_ptr().offset((3) as isize)))
                     .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *mut u32);
-                    __return.write(((*__arg0) as u64));
-                },
             );
         }
     });
@@ -346,7 +332,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_10: *mut u32 = ZeroInitialization::zero_init());
         temporary!(__tmp_11: *mut u32 = ZeroInitialization::zero_init());
         {
-            Constructor::constructor((v11), ());
+            Constructor::construct((v11), ());
             let mut __pos = CxxVector::<i32, CxxAllocator<i32>>::end((v11).bind_lvalue());
             CxxVector::<i32, CxxAllocator<i32>>::insert_iterators(
                 (v11).bind_lvalue(),
@@ -354,11 +340,6 @@ unsafe fn main_0() -> i32 {
                 (temporary!(__tmp_10 = src.as_mut_ptr())).bind_parameter_object(),
                 (temporary!(__tmp_11 = src.as_mut_ptr().offset((3) as isize)))
                     .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *mut u32);
-                    __return.write(((*__arg0) as i32));
-                },
             );
         }
     });
@@ -373,18 +354,13 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_12: *const u32 = ZeroInitialization::zero_init());
         temporary!(__tmp_13: *const u32 = ZeroInitialization::zero_init());
         {
-            Constructor::constructor((v12), ());
+            Constructor::construct((v12), ());
             let mut __pos = CxxVector::<u32, CxxAllocator<u32>>::end((v12).bind_lvalue());
             CxxVector::<u32, CxxAllocator<u32>>::insert_iterators(
                 (v12).bind_lvalue(),
                 ParameterObject::bind(&raw mut __pos),
                 (temporary!(__tmp_12 = src1.as_ptr())).bind_parameter_object(),
                 (temporary!(__tmp_13 = (src1).as_ptr().add((src1).len()))).bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *const u32);
-                    __return.write((*__arg0));
-                },
             );
         }
     });
@@ -401,18 +377,13 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_14: *const u8 = ZeroInitialization::zero_init());
         temporary!(__tmp_15: *const u8 = ZeroInitialization::zero_init());
         {
-            Constructor::constructor((v13), ());
+            Constructor::construct((v13), ());
             let mut __pos = CxxVector::<u8, CxxAllocator<u8>>::end((v13).bind_lvalue());
             CxxVector::<u8, CxxAllocator<u8>>::insert_iterators(
                 (v13).bind_lvalue(),
                 ParameterObject::bind(&raw mut __pos),
                 (temporary!(__tmp_14 = start)).bind_parameter_object(),
                 (temporary!(__tmp_15 = start.offset((len) as isize))).bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *const u8);
-                    __return.write((*__arg0));
-                },
             );
         }
     });
@@ -427,5 +398,31 @@ unsafe fn main_0() -> i32 {
             == (103_usize))
     );
     return 0;
+}
+impl Constructor<()> for TestAllocator_int_ {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
+}
+impl Constructor<()> for TestAllocator_double_ {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for TestAllocator_int_ {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for TestAllocator_int_ {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

@@ -9,20 +9,10 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(
-    TypeTraits,
-    CppRecord,
-    DefaultInitializable,
-    TriviallyDestructible,
-    Memberwise,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<Counted >>)]
 pub struct Counted {
     pub v: i32,
 }
@@ -37,21 +27,10 @@ impl Counted {
     }
 }
 #[repr(C)]
-#[derive(
-    TypeTraits,
-    CppRecord,
-    Destructible,
-    TriviallyDestructible,
-    Memberwise,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
-#[constructor(constructor_2, LvalueRef<NonConst >)]
-#[constructor(constructor_3, LvalueRef<Const<NonConst >>)]
 pub struct NonConst {
     pub mark: i32,
 }
@@ -74,20 +53,10 @@ impl Default for NonConst {
     }
 }
 #[repr(C)]
-#[derive(
-    TypeTraits,
-    CppRecord,
-    DefaultInitializable,
-    TriviallyDestructible,
-    Memberwise,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<Ignored >>)]
 pub struct Ignored {
     pub v: i32,
 }
@@ -102,23 +71,41 @@ impl Ignored {
     }
 }
 #[repr(C)]
-#[derive(
-    TypeTraits, CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise, Swappable,
-)]
-#[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
+#[memberwise(move_assign, copy_assign)]
 pub struct Holder {
     pub c: Counted,
     pub arr: [Counted; 2],
 }
-impl Holder {}
+impl Holder {
+    pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<Holder>>) {
+        let _a0 = (_a0.as_ptr() as *const Holder);
+        Counted::constructor_2(&raw mut (*this).c, LvalueRef::bind(&(*_a0).c));
+        for __tmp_0 in 0..2 {
+            Counted::constructor_2(
+                &raw mut (*&raw mut (*this).arr)[__tmp_0],
+                LvalueRef::bind(&(*_a0).arr[(__tmp_0)]),
+            );
+        }
+    }
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Holder>) {
+        let _a0 = (_a0.as_ptr() as *mut Holder);
+        Counted::constructor_2(&raw mut (*this).c, LvalueRef::bind(&(*_a0).c));
+        for __tmp_1 in 0..2 {
+            Counted::constructor_2(
+                &raw mut (*&raw mut (*this).arr)[__tmp_1],
+                LvalueRef::bind(&(*_a0).arr[(__tmp_1)]),
+            );
+        }
+    }
+}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise)]
-#[memberwise(move_constructor)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<Box_int_ >>)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct Box_int_ {
     pub val: i32,
 }
@@ -130,31 +117,34 @@ impl Box_int_ {
         let o = (o.as_ptr() as *const Box_int_);
         (&raw mut (*this).val).write((*o).val);
     }
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Box_int_>) {
+        let _a0 = (_a0.as_ptr() as *mut Box_int_);
+        (&raw mut (*this).val).write((*_a0).val);
+    }
 }
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
-#[derive(CppRecord, DefaultInitializable, TriviallyDestructible, Memberwise)]
-#[memberwise(copy_constructor, move_constructor)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct Owner {
     pub box_: Box_int_,
 }
-impl Owner {}
+impl Owner {
+    pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<Owner>>) {
+        let _a0 = (_a0.as_ptr() as *const Owner);
+        Box_int_::constructor_2(&raw mut (*this).box_, LvalueRef::bind(&(*_a0).box_));
+    }
+    pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Owner>) {
+        let _a0 = (_a0.as_ptr() as *mut Owner);
+        Box_int_::constructor_3(&raw mut (*this).box_, RvalueRef::bind(&mut (*_a0).box_));
+    }
+}
 #[repr(C)]
-#[derive(
-    TypeTraits,
-    CppRecord,
-    DefaultInitializable,
-    TriviallyDestructible,
-    Memberwise,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1, i32)]
-#[constructor(constructor_2, LvalueRef<Const<OutOfLine >>)]
 pub struct OutOfLine {
     pub v: i32,
 }
@@ -170,18 +160,9 @@ impl OutOfLine {
 }
 impl OutOfLine {}
 #[repr(C)]
-#[derive(
-    TypeTraits,
-    CppRecord,
-    Destructible,
-    TriviallyDestructible,
-    MoveConstructible,
-    MoveAssignable,
-    Swappable,
-    Constructors,
-)]
-#[constructor(constructor_1)]
-#[constructor(constructor_2, LvalueRef<Const<Tracked >>)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, MoveAssignable)]
 pub struct Tracked {
     pub copied_from: i32,
 }
@@ -224,10 +205,9 @@ pub unsafe fn make_3(__return: *mut Counted, mut v: i32) {
     return;
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Constructors)]
-#[constructor(constructor_1)]
-#[constructor(constructor_2, LvalueRef<Const<SelfPtr >>)]
-#[constructor(constructor_3, RvalueRef<SelfPtr >)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct SelfPtr {
     pub self_: *mut SelfPtr,
 }
@@ -247,19 +227,28 @@ impl SelfPtr {
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
+#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct EmptyBase {}
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible, Memberwise, Swappable)]
-#[memberwise(copy_constructor, move_constructor, move_assign, copy_assign)]
-#[derive(Constructors)]
-#[constructor(constructor_1)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
+#[memberwise(move_assign, copy_assign)]
 pub struct Derived {
     pub c: Counted,
 }
 impl Derived {
     pub unsafe fn constructor_1(this: *mut Self) {
         Counted::constructor_1(&raw mut (*this).c, 20);
+    }
+    pub unsafe fn constructor_3(this: *mut Self, _a0: LvalueRef<Const<Derived>>) {
+        let _a0 = (_a0.as_ptr() as *const Derived);
+        Counted::constructor_2(&raw mut (*this).c, LvalueRef::bind(&(*_a0).c));
+    }
+    pub unsafe fn constructor_4(this: *mut Self, _a0: RvalueRef<Derived>) {
+        let _a0 = (_a0.as_ptr() as *mut Derived);
+        Counted::constructor_2(&raw mut (*this).c, LvalueRef::bind(&(*_a0).c));
     }
 }
 pub fn main() {
@@ -276,14 +265,14 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (3)));
     assert!(((((b.v) == (1)) && ((c.v) == (1))) && ((d.v) == (1))));
     {
-        temporary!(__tmp_0: Counted = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: Counted = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(
-                    __tmp_0,
-                    Counted::constructor_2(&raw mut __tmp_0, LvalueRef::bind(&a))
+                    __tmp_2,
+                    Counted::constructor_2(&raw mut __tmp_2, LvalueRef::bind(&a))
                 );
-                by_value_2(ParameterObject::bind(&mut __tmp_0))
+                by_value_2(ParameterObject::bind(&mut __tmp_2))
             }) == (1))
         )
     };
@@ -305,17 +294,16 @@ unsafe fn main_0() -> i32 {
             Counted::constructor_1(&raw mut (*&raw mut (*hold).arr)[1], 10);
         };
     });
-    object!(hold2, (Holder), |hold2| {
-        <Holder as CopyConstructible>::copy_constructor(hold2, LvalueRef::bind(&hold))
-    });
+    object!(hold2, Holder::constructor_2(LvalueRef::bind(&hold)));
     assert!(
         ((((hold2.c.v) == (8)) && ((hold2.arr[(0) as usize].v) == (9)))
             && ((hold2.arr[(1) as usize].v) == (10)))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (9)));
-    object!(vec_, (CxxVector<Counted>), |vec_| {
-        DefaultConstructible::default_constructor((vec_))
-    });
+    object!(vec_, (CxxVector<Counted>), |vec_| Constructor::construct(
+        (vec_),
+        ()
+    ));
     CxxVector::push_back((&mut vec_).bind_lvalue(), (&mut a).bind_lvalue_const());
     assert!((((*CxxVector::element((&mut vec_).bind_lvalue(), (0_usize))).v) == (1)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (10)));
@@ -326,9 +314,7 @@ unsafe fn main_0() -> i32 {
     object!(o, (Owner), |o| {
         Box_int_::constructor_1(&raw mut (*o).box_, 3);
     });
-    object!(o2, (Owner), |o2| {
-        <Owner as MoveConstructible>::move_constructor(o2, RvalueRef::bind(&mut o))
-    });
+    object!(o2, Owner::constructor_3(RvalueRef::bind(&mut o)));
     assert!(((o2.box_.val) == (3)));
     object!(ol1, OutOfLine::constructor_1(5));
     object!(ol2, OutOfLine::constructor_2(LvalueRef::bind(&ol1)));
@@ -350,37 +336,30 @@ unsafe fn main_0() -> i32 {
     assert!(((ct.copied_from) == (2)));
     let mut before: i32 = (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
     object!(der, Derived::constructor_1());
-    object!(der2, (Derived), |der2| {
-        <Derived as CopyConstructible>::copy_constructor(der2, LvalueRef::bind(&der))
-    });
+    object!(der2, Derived::constructor_3(LvalueRef::bind(&der)));
     assert!(
         (((der2.c.v) == (20))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((before) + (1))))
     );
     object!(range, (CxxVector<Counted>), |range| {
-        temporary!(__tmp_1: RandomAccessIterator<Counted> = ZeroInitialization::zero_init());
-        temporary!(__tmp_2: RandomAccessIterator<Counted> = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: RandomAccessIterator<Counted> = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: RandomAccessIterator<Counted> = ZeroInitialization::zero_init());
         {
-            Constructor::constructor((range), ());
+            Constructor::construct((range), ());
             let mut __pos = CxxVector::<Counted, CxxAllocator<Counted>>::end((range).bind_lvalue());
             CxxVector::<Counted, CxxAllocator<Counted>>::insert_iterators(
                 (range).bind_lvalue(),
                 ParameterObject::bind(&raw mut __pos),
                 (temporary!(
-                    __tmp_1,
-                    (&raw mut __tmp_1).write(CxxVector::begin((&mut vec_).bind_lvalue()))
+                    __tmp_3,
+                    (&raw mut __tmp_3).write(CxxVector::begin((&mut vec_).bind_lvalue()))
                 ))
                 .bind_parameter_object(),
                 (temporary!(
-                    __tmp_2,
-                    (&raw mut __tmp_2).write(CxxVector::end((&mut vec_).bind_lvalue()))
+                    __tmp_4,
+                    (&raw mut __tmp_4).write(CxxVector::end((&mut vec_).bind_lvalue()))
                 ))
                 .bind_parameter_object(),
-                |__dst, __src| {
-                    let (__return, (__arg0,)) = (__dst, (__src,));
-                    let __arg0 = (__arg0.as_ptr() as *mut Counted);
-                    Counted::constructor_2(__return, LvalueRef::bind(__arg0));
-                },
             );
         }
     });
@@ -388,15 +367,16 @@ unsafe fn main_0() -> i32 {
         ((((*CxxVector::element((&mut range).bind_lvalue(), (0_usize))).v) == (1))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((before) + (2))))
     );
-    object!(selfs, (CxxVector<SelfPtr>), |selfs| {
-        DefaultConstructible::default_constructor((selfs))
-    });
+    object!(selfs, (CxxVector<SelfPtr>), |selfs| Constructor::construct(
+        (selfs),
+        ()
+    ));
     CxxVector::reserve((&mut selfs).bind_lvalue(), (2_usize));
     {
-        temporary!(__tmp_3: SelfPtr = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: SelfPtr = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut selfs).bind_lvalue(),
-            (temporary!(__tmp_3, SelfPtr::constructor_1(&raw mut __tmp_3))).bind_rvalue(),
+            (temporary!(__tmp_5, SelfPtr::constructor_1(&raw mut __tmp_5))).bind_rvalue(),
         )
     };
     object!(self_src, SelfPtr::constructor_1());
@@ -412,15 +392,16 @@ unsafe fn main_0() -> i32 {
                 == (&mut (*CxxVector::element((&mut selfs).bind_lvalue(), (1_usize)))
                     as *mut SelfPtr)))
     );
-    object!(temps, (CxxVector<Counted>), |temps| {
-        DefaultConstructible::default_constructor((temps))
-    });
+    object!(temps, (CxxVector<Counted>), |temps| Constructor::construct(
+        (temps),
+        ()
+    ));
     CxxVector::reserve((&mut temps).bind_lvalue(), (1_usize));
     {
-        temporary!(__tmp_4: Counted = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: Counted = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
             (&mut temps).bind_lvalue(),
-            (temporary!(__tmp_4, Counted::constructor_1(&raw mut __tmp_4, 30))).bind_rvalue(),
+            (temporary!(__tmp_6, Counted::constructor_1(&raw mut __tmp_6, 30))).bind_rvalue(),
         )
     };
     assert!(
@@ -428,6 +409,41 @@ unsafe fn main_0() -> i32 {
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((before) + (3))))
     );
     return 0;
+}
+impl Constructor<(LvalueRef<Self>,)> for Counted {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        Counted::constructor_2(__return, LvalueRef::bind(args));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for Counted {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        Counted::constructor_2(__return, LvalueRef::bind(args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Counted {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        Counted::constructor_2(__return, LvalueRef::bind(args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for SelfPtr {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        SelfPtr::constructor_3(__return, RvalueRef::bind(args));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for SelfPtr {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        SelfPtr::constructor_2(__return, LvalueRef::bind(args));
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const copies_0);
