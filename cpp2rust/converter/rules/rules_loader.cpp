@@ -668,7 +668,7 @@ private:
     case Kind::kProjection:
       return llvm::all_of(arg.args, HasType);
     case Kind::kPath:
-      return arg.name == "Instantiations" ||
+      return arg.name == "OrphanRuleMarker" ||
              (arg.args.size() == 1 &&
               (arg.name == "LvalueRef" || arg.name == "RvalueRef" ||
                arg.name == "Const") &&
@@ -685,7 +685,7 @@ private:
                    std::vector<clang::QualType> &types) {
     if (arg.kind == TranslationRule::BoundArg::Kind::kAssoc ||
         (arg.kind == TranslationRule::BoundArg::Kind::kPath &&
-         arg.name == "Instantiations")) {
+         arg.name == "OrphanRuleMarker")) {
       return;
     }
     if (IsPack(arg, bindings)) {

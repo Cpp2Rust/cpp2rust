@@ -211,11 +211,11 @@ impl<
         Self::emplace_back_with(this, |alloc, p| move_insert_at(alloc, p, value));
     }
 
-    pub fn emplace_back<I, Args>(this: LvalueRef<Self>, args: Args) -> Ptr<T>
+    pub fn emplace_back<O, Args>(this: LvalueRef<Self>, args: Args) -> Ptr<T>
     where
-        T: Cpp17EmplaceConstructible<A, Args, I> + Cpp17MoveInsertable<A>,
+        T: Cpp17EmplaceConstructible<A, Args, O> + Cpp17MoveInsertable<A>,
     {
-        Self::emplace_back_with(this, |alloc, p| emplace_at::<I, _, _, _>(alloc, p, args))
+        Self::emplace_back_with(this, |alloc, p| emplace_at::<O, _, _, _>(alloc, p, args))
     }
 
     fn emplace_back_with(this: LvalueRef<Self>, construct: impl FnOnce(Ptr<A>, Ptr<T>)) -> Ptr<T>
@@ -246,20 +246,20 @@ impl<
         new_start.offset(len)
     }
 
-    pub fn emplace<I, Args>(
+    pub fn emplace<O, Args>(
         this: LvalueRef<Self>,
         pos: ParameterObject<RandomAccessIterator<T>>,
         args: Args,
     ) -> RandomAccessIterator<T>
     where
-        T: Cpp17EmplaceConstructible<A, Args, I> + MoveAssignable + Cpp17MoveInsertable<A>,
+        T: Cpp17EmplaceConstructible<A, Args, O> + MoveAssignable + Cpp17MoveInsertable<A>,
     {
         let this = this.as_pointer();
         let p = pos.as_pointer().with(RandomAccessIterator::index);
         let alloc = Self::allocator(LvalueRef::bind(this.clone()));
         let mut args = Some(args);
         Self::insert_with(LvalueRef::bind(this.clone()), p, 1, |dst| {
-            emplace_at::<I, _, _, _>(alloc.clone(), dst, args.take().unwrap())
+            emplace_at::<O, _, _, _>(alloc.clone(), dst, args.take().unwrap())
         });
         RandomAccessIterator::Vec(Self::element(LvalueRef::bind(this), p))
     }
@@ -1503,13 +1503,13 @@ impl<
 
     /// # Safety
     /// `this` points to a live vector, and `args` refer to live objects.
-    pub unsafe fn emplace_back<I, Args>(this: LvalueRefUnsafe<Self>, args: Args) -> *mut T
+    pub unsafe fn emplace_back<O, Args>(this: LvalueRefUnsafe<Self>, args: Args) -> *mut T
     where
-        T: Cpp17EmplaceConstructibleUnsafe<A, Args, I> + Cpp17MoveInsertableUnsafe<A>,
+        T: Cpp17EmplaceConstructibleUnsafe<A, Args, O> + Cpp17MoveInsertableUnsafe<A>,
     {
         unsafe {
             Self::emplace_back_with(this, |alloc, p| {
-                emplace_at_unsafe::<I, _, _, _>(alloc, p, args)
+                emplace_at_unsafe::<O, _, _, _>(alloc, p, args)
             })
         }
     }
@@ -1550,13 +1550,13 @@ impl<
     /// # Safety
     /// `this` points to a live vector, `pos` into it, and `args` refer to live
     /// objects.
-    pub unsafe fn emplace<I, Args>(
+    pub unsafe fn emplace<O, Args>(
         this: LvalueRefUnsafe<Self>,
         pos: ParameterObjectUnsafe<RandomAccessIteratorUnsafe<T>>,
         args: Args,
     ) -> RandomAccessIteratorUnsafe<T>
     where
-        T: Cpp17EmplaceConstructibleUnsafe<A, Args, I>
+        T: Cpp17EmplaceConstructibleUnsafe<A, Args, O>
             + MoveAssignableUnsafe
             + Cpp17MoveInsertableUnsafe<A>,
     {
@@ -1566,7 +1566,7 @@ impl<
             let alloc = &raw mut (*this).alloc;
             let mut args = Some(args);
             Self::insert_with(LvalueRefUnsafe::bind(this), p, 1, |dst| {
-                emplace_at_unsafe::<I, _, _, _>(alloc, dst, args.take().unwrap())
+                emplace_at_unsafe::<O, _, _, _>(alloc, dst, args.take().unwrap())
             });
             RandomAccessIteratorUnsafe::Vec((*this).start.add(p))
         }
@@ -3079,12 +3079,12 @@ fn copy_insert_at<T: Cpp17CopyInsertable<A>, A: AllocatorTraits>(
     T::copy_insert(LvalueRef::bind(alloc), p, v)
 }
 
-fn emplace_at<I, T: Cpp17EmplaceConstructible<A, Args, I>, A: AllocatorTraits, Args>(
+fn emplace_at<O, T: Cpp17EmplaceConstructible<A, Args, O>, A: AllocatorTraits, Args>(
     alloc: Ptr<A>,
     p: Ptr<T>,
     args: Args,
 ) {
-    <T as Cpp17EmplaceConstructible<A, Args, I>>::emplace_construct(LvalueRef::bind(alloc), p, args)
+    <T as Cpp17EmplaceConstructible<A, Args, O>>::emplace_construct(LvalueRef::bind(alloc), p, args)
 }
 
 fn destroy_with<T: Cpp17Erasable<A>, A: AllocatorTraits>(alloc: Ptr<A>, p: Ptr<T>) {
@@ -3235,8 +3235,8 @@ unsafe fn copy_insert_at_unsafe<T: Cpp17CopyInsertableUnsafe<A>, A: AllocatorTra
 /// `alloc` points to a live allocator, `p` to storage for an object, and
 /// `args` refer to live objects.
 unsafe fn emplace_at_unsafe<
-    I,
-    T: Cpp17EmplaceConstructibleUnsafe<A, Args, I>,
+    O,
+    T: Cpp17EmplaceConstructibleUnsafe<A, Args, O>,
     A: AllocatorTraitsUnsafe,
     Args,
 >(
@@ -3245,7 +3245,7 @@ unsafe fn emplace_at_unsafe<
     args: Args,
 ) {
     unsafe {
-        <T as Cpp17EmplaceConstructibleUnsafe<A, Args, I>>::emplace_construct(
+        <T as Cpp17EmplaceConstructibleUnsafe<A, Args, O>>::emplace_construct(
             LvalueRefUnsafe::bind(alloc),
             p,
             args,

@@ -1,7 +1,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use crate::Instantiations;
+use crate::OrphanRuleMarker;
 use libcc2rs::*;
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -364,7 +364,7 @@ fn f110<
 }
 
 fn f114<
-    T1: Cpp17EmplaceConstructible<T2, T3, Instantiations>
+    T1: Cpp17EmplaceConstructible<T2, T3, OrphanRuleMarker>
         + Cpp17Erasable<T2>
         + Cpp17MoveInsertable<T2>
         + ZeroInitialization,
@@ -374,11 +374,11 @@ fn f114<
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: T3,
 ) -> Ptr<T1> {
-    CxxVector::emplace_back::<Instantiations, _>(a0, a1)
+    CxxVector::emplace_back::<OrphanRuleMarker, _>(a0, a1)
 }
 
 fn f122<
-    T1: Cpp17EmplaceConstructible<T2, T3, Instantiations>
+    T1: Cpp17EmplaceConstructible<T2, T3, OrphanRuleMarker>
         + Cpp17Erasable<T2>
         + Cpp17MoveInsertable<T2>
         + ZeroInitialization,
@@ -388,7 +388,7 @@ fn f122<
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: T3,
 ) {
-    CxxVector::emplace_back::<Instantiations, _>(a0, a1);
+    CxxVector::emplace_back::<OrphanRuleMarker, _>(a0, a1);
 }
 
 fn f115<
@@ -724,7 +724,7 @@ fn f154<
 }
 
 fn f155<
-    T1: Cpp17EmplaceConstructible<T2, T3, Instantiations>
+    T1: Cpp17EmplaceConstructible<T2, T3, OrphanRuleMarker>
         + Cpp17Erasable<T2>
         + Cpp17MoveInsertable<T2>
         + MoveAssignable
@@ -737,7 +737,7 @@ fn f155<
     a1: ParameterObject<RandomAccessIterator<T1>>,
     a2: T3,
 ) {
-    ret.write(CxxVector::emplace::<Instantiations, _>(a0, a1, a2))
+    ret.write(CxxVector::emplace::<OrphanRuleMarker, _>(a0, a1, a2))
 }
 
 fn f156<

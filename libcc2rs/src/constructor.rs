@@ -72,7 +72,7 @@ pub trait CopyConstructible: MoveConstructible + Constructor<(LvalueRef<Const<Se
 impl<T: MoveConstructible + Constructor<(LvalueRef<Const<T>>,)>> CopyConstructible for T {}
 
 // [container.alloc.reqmts]/2.5
-pub trait Cpp17EmplaceConstructible<A: ByteRepr, Args, I>: ByteRepr + Sized {
+pub trait Cpp17EmplaceConstructible<A: ByteRepr, Args, O>: ByteRepr + Sized {
     fn emplace_construct(a: LvalueRef<A>, p: Ptr<Self>, args: Args);
 }
 
@@ -237,7 +237,7 @@ impl<T: MoveConstructibleUnsafe + ConstructorUnsafe<(LvalueRefUnsafe<Const<T>>,)
 }
 
 // [container.alloc.reqmts]/2.5
-pub trait Cpp17EmplaceConstructibleUnsafe<A, Args, I>: Sized {
+pub trait Cpp17EmplaceConstructibleUnsafe<A, Args, O>: Sized {
     /// # Safety
     /// `a` refers to a live allocator, `p` is storage for an object, and `args` refer to live
     /// objects.

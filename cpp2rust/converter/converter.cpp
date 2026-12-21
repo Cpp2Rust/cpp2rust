@@ -549,8 +549,8 @@ void Converter::EmitRequirementImpls() {
     auto type = impl.types.front();
     auto *self = type->getAsRecordDecl();
     if (impl.forwards) {
-      if (decl_ids_.insert("Instantiations").second) {
-        StrCat("pub struct Instantiations;");
+      if (decl_ids_.insert("OrphanRuleMarker").second) {
+        StrCat("pub struct OrphanRuleMarker;");
       }
     } else if (!self || !IsUserDefinedDecl(self) || AsLambdaClass(type)) {
       continue;
@@ -606,7 +606,7 @@ Converter::GetRequirementTraitArgs(const RuleRegistry::RequirementImpl &impl) {
     args.push_back(tuple + ")");
   }
   if (impl.forwards) {
-    args.push_back("Instantiations");
+    args.push_back("OrphanRuleMarker");
   }
   return args;
 }

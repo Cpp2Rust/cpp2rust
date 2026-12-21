@@ -1,7 +1,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use crate::Instantiations;
+use crate::OrphanRuleMarker;
 use libcc2rs::*;
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -56,11 +56,11 @@ fn f7<T1: ByteRepr>(a0: Option<Value<Box<[T1]>>>) -> Ptr<T1> {
     a0.decay()
 }
 
-fn f8<T1: ConstructibleFrom<T2, Instantiations> + ZeroInitialization, T2>(
+fn f8<T1: ConstructibleFrom<T2, OrphanRuleMarker> + ZeroInitialization, T2>(
     a0: T2,
 ) -> Option<Value<T1>> {
     let __value: Value<T1> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-    <T1 as ConstructibleFrom<_, Instantiations>>::construct_from(__value.as_pointer(), a0);
+    <T1 as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(__value.as_pointer(), a0);
     Some(__value)
 }
 

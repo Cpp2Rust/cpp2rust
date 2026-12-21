@@ -1,7 +1,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use crate::Instantiations;
+use crate::OrphanRuleMarker;
 use libcc2rs::unsafe_model::*;
 
 unsafe fn t5<
@@ -366,7 +366,7 @@ unsafe fn f110<
 
 unsafe fn f114<
     'a,
-    T1: Cpp17EmplaceConstructible<T2, T3, Instantiations>
+    T1: Cpp17EmplaceConstructible<T2, T3, OrphanRuleMarker>
         + Cpp17Erasable<T2>
         + Cpp17MoveInsertable<T2>
         + ZeroInitialization,
@@ -376,11 +376,11 @@ unsafe fn f114<
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: T3,
 ) -> &'a mut T1 {
-    &mut *CxxVector::emplace_back::<Instantiations, _>(a0, a1)
+    &mut *CxxVector::emplace_back::<OrphanRuleMarker, _>(a0, a1)
 }
 
 unsafe fn f122<
-    T1: Cpp17EmplaceConstructible<T2, T3, Instantiations>
+    T1: Cpp17EmplaceConstructible<T2, T3, OrphanRuleMarker>
         + Cpp17Erasable<T2>
         + Cpp17MoveInsertable<T2>
         + ZeroInitialization,
@@ -390,7 +390,7 @@ unsafe fn f122<
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: T3,
 ) {
-    CxxVector::emplace_back::<Instantiations, _>(a0, a1);
+    CxxVector::emplace_back::<OrphanRuleMarker, _>(a0, a1);
 }
 
 unsafe fn f115<
@@ -724,7 +724,7 @@ unsafe fn f154<
 }
 
 unsafe fn f155<
-    T1: Cpp17EmplaceConstructible<T2, T3, Instantiations>
+    T1: Cpp17EmplaceConstructible<T2, T3, OrphanRuleMarker>
         + Cpp17Erasable<T2>
         + Cpp17MoveInsertable<T2>
         + MoveAssignable
@@ -737,7 +737,7 @@ unsafe fn f155<
     a1: ParameterObject<RandomAccessIterator<T1>>,
     a2: T3,
 ) {
-    ret.write(CxxVector::emplace::<Instantiations, _>(a0, a1, a2))
+    ret.write(CxxVector::emplace::<OrphanRuleMarker, _>(a0, a1, a2))
 }
 
 unsafe fn f156<

@@ -1,7 +1,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
-use crate::Instantiations;
+use crate::OrphanRuleMarker;
 use libcc2rs::unsafe_model::*;
 
 fn t1<T1, T2>() -> Map<T1, (T1, T2)> {
@@ -142,11 +142,9 @@ unsafe fn f67<
     a1: T5,
 ) -> (BidirectionalIterator<(T1, T2)>, bool)
 where
-    <T4 as Cpp17Allocator>::ValueType: Cpp17EmplaceConstructible<T4, T5, Instantiations>,
+    <T4 as Cpp17Allocator>::ValueType: Cpp17EmplaceConstructible<T4, T5, OrphanRuleMarker>,
 {
-    a0.emplace(map_emplace_constructed::<(T1, T2), T4, Instantiations, _>(
-        a1,
-    ))
+    a0.emplace(map_emplace_constructed::<(T1, T2), T4, OrphanRuleMarker, _>(a1))
 }
 
 unsafe fn f68<
@@ -161,20 +159,18 @@ unsafe fn f68<
     a1: ParameterObject<BidirectionalIterator<(T1, T2)>>,
     a2: T5,
 ) where
-    <T4 as Cpp17Allocator>::ValueType: Cpp17EmplaceConstructible<T4, T5, Instantiations>,
+    <T4 as Cpp17Allocator>::ValueType: Cpp17EmplaceConstructible<T4, T5, OrphanRuleMarker>,
 {
     let _ = a1;
     ret.write(
-        a0.emplace(map_emplace_constructed::<(T1, T2), T4, Instantiations, _>(
-            a2,
-        ))
-        .0,
+        a0.emplace(map_emplace_constructed::<(T1, T2), T4, OrphanRuleMarker, _>(a2))
+            .0,
     )
 }
 
 unsafe fn f73<
     T1: LessThanComparable,
-    T2: Cpp17EmplaceConstructible<T4, T5, Instantiations> + ZeroInitialization,
+    T2: Cpp17EmplaceConstructible<T4, T5, OrphanRuleMarker> + ZeroInitialization,
     T3,
     T4: ZeroInitialization,
     T5,
@@ -185,6 +181,6 @@ unsafe fn f73<
 ) -> (BidirectionalIterator<(T1, T2)>, bool) {
     let __args = a2;
     a0.try_emplace(a1, || {
-        map_emplace_constructed::<T2, T4, Instantiations, _>(__args)
+        map_emplace_constructed::<T2, T4, OrphanRuleMarker, _>(__args)
     })
 }

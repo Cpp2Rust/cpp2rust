@@ -28,11 +28,11 @@ pub trait ConstructorUnsafe<Args>: Sized {
 }
 
 // [concept.constructible]: destructible<T> && is_constructible_v<T, Args...>.
-pub trait ConstructibleFrom<Args, I>: Destructible {
+pub trait ConstructibleFrom<Args, O>: Destructible {
     fn construct_from(p: Ptr<Self>, args: Args);
 }
 
-pub trait ConstructibleFromUnsafe<Args, I>: DestructibleUnsafe {
+pub trait ConstructibleFromUnsafe<Args, O>: DestructibleUnsafe {
     /// # Safety
     /// `p` is storage for an object, and `args` refer to live objects.
     unsafe fn construct_from(p: *mut Self, args: Args);

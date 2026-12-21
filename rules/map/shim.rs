@@ -741,14 +741,14 @@ impl<K, T> crate::DestructibleUnsafe for MapUnsafe<K, T> {
 }
 
 // TODO: remove me.
-pub fn map_emplace_constructed<T, A, I, Args>(args: Args) -> T
+pub fn map_emplace_constructed<T, A, O, Args>(args: Args) -> T
 where
-    T: crate::Cpp17EmplaceConstructible<A, Args, I> + ZeroInitialization,
+    T: crate::Cpp17EmplaceConstructible<A, Args, O> + ZeroInitialization,
     A: ByteRepr + ZeroInitialization,
 {
     let alloc: Value<A> = Rc::new(RefCell::new(A::zero_init()));
     let dst: Value<T> = Rc::new(RefCell::new(T::zero_init()));
-    <T as crate::Cpp17EmplaceConstructible<A, Args, I>>::emplace_construct(
+    <T as crate::Cpp17EmplaceConstructible<A, Args, O>>::emplace_construct(
         LvalueRef::bind(alloc.as_pointer()),
         dst.as_pointer(),
         args,
@@ -759,15 +759,15 @@ where
 // TODO: remove me.
 /// # Safety
 /// `args` refer to live objects.
-pub unsafe fn map_emplace_constructed_unsafe<T, A, I, Args>(args: Args) -> T
+pub unsafe fn map_emplace_constructed_unsafe<T, A, O, Args>(args: Args) -> T
 where
-    T: crate::Cpp17EmplaceConstructibleUnsafe<A, Args, I> + crate::ZeroInitializationUnsafe,
+    T: crate::Cpp17EmplaceConstructibleUnsafe<A, Args, O> + crate::ZeroInitializationUnsafe,
     A: crate::ZeroInitializationUnsafe,
 {
     unsafe {
         let mut alloc = A::zero_init();
         let mut dst = T::zero_init();
-        <T as crate::Cpp17EmplaceConstructibleUnsafe<A, Args, I>>::emplace_construct(
+        <T as crate::Cpp17EmplaceConstructibleUnsafe<A, Args, O>>::emplace_construct(
             LvalueRefUnsafe::bind(&raw mut alloc),
             &raw mut dst,
             args,

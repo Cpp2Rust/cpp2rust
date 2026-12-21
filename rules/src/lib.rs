@@ -3,6 +3,6 @@
 
 #![allow(warnings)]
 
-include!("instantiations.rs");
+include!("orphan_rule_marker.rs");
 
 include!(concat!(env!("OUT_DIR"), "/modules.rs"));
