@@ -1,9 +1,18 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use std::cell::RefCell;
+use std::mem::MaybeUninit;
+use std::rc::Rc;
+
 use crate::capture::{Destructible, DestructibleUnsafe};
-use crate::rc::Ptr;
-use crate::reference::{Cv, CvUnsafe, LvalueRef, LvalueRefUnsafe, RvalueRef, RvalueRefUnsafe};
+use crate::initialization::ZeroInitialization;
+use crate::object::storage;
+use crate::rc::{AsPointer, Ptr, Value};
+use crate::reference::{
+    Const, Cv, CvUnsafe, LvalueRef, LvalueRefUnsafe, ParameterObject, ParameterObjectUnsafe,
+    RvalueRef, RvalueRefUnsafe,
+};
 use crate::reinterpret::ByteRepr;
 
 // [meta.unary.prop]/9: `T::construct(this, (args,...))` direct-initializes
@@ -225,43 +234,117 @@ impl<T> ConvertibleToUnsafe<*const T> for *const T {
 // [conv.lval], [over.match.copy]: a reference converts as the object that it
 // refers to.
 macro_rules! reference_conversions {
-    ($($reference:ident, $reference_unsafe:ident;)*) => {$(
-        impl<M: Cv + 'static, To> ConvertibleTo<To> for $reference<M>
+    (refcount: $(<$($param:ident),*> $to:ty),* $(,)?) => {$(
+        reference_conversions!(@refcount LvalueRef, <$($param),*> $to);
+        reference_conversions!(@refcount RvalueRef, <$($param),*> $to);
+    )*};
+    (unsafe: $(<$($param:ident),*> $to:ty),* $(,)?) => {$(
+        reference_conversions!(@unsafe LvalueRefUnsafe, <$($param),*> $to);
+        reference_conversions!(@unsafe RvalueRefUnsafe, <$($param),*> $to);
+    )*};
+    (@refcount $reference:ident, <$($param:ident),*> $to:ty) => {
+        impl<$($param,)* M: Cv + 'static> ConvertibleTo<$to> for $reference<M>
         where
-            M::Object: ConvertibleTo<To>,
+            M::Object: ConvertibleTo<$to>,
         {
             #[inline]
-            fn convert(to: Ptr<To>, from: RvalueRef<Self>) {
+            fn convert(to: Ptr<$to>, from: RvalueRef<Self>) {
                 let reference = from.as_pointer().with($reference::clone);
-                <M::Object as ConvertibleTo<To>>::convert(
+                <M::Object as ConvertibleTo<$to>>::convert(
                     to,
                     RvalueRef::bind(reference.as_pointer()),
                 );
             }
         }
-
-        impl<M: CvUnsafe, To> ConvertibleToUnsafe<To> for $reference_unsafe<M>
+    };
+    (@unsafe $reference:ident, <$($param:ident),*> $to:ty) => {
+        impl<$($param,)* M: CvUnsafe> ConvertibleToUnsafe<$to> for $reference<M>
         where
-            M::Object: ConvertibleToUnsafe<To>,
+            M::Object: ConvertibleToUnsafe<$to>,
         {
             #[inline]
-            unsafe fn convert(to: *mut To, from: RvalueRefUnsafe<Self>) {
+            unsafe fn convert(to: *mut $to, from: RvalueRefUnsafe<Self>) {
                 unsafe {
                     let reference = *from.as_ptr();
-                    <M::Object as ConvertibleToUnsafe<To>>::convert(
+                    <M::Object as ConvertibleToUnsafe<$to>>::convert(
                         to,
                         RvalueRefUnsafe::bind(reference.as_ptr()),
                     )
                 }
             }
         }
-    )*};
+    };
 }
 
 reference_conversions!(
-    LvalueRef, LvalueRefUnsafe;
-    RvalueRef, RvalueRefUnsafe;
+    refcount: <> bool, <> i8, <> i16, <> i32, <> i64, <> isize, <> u8, <> u16, <> u32, <> u64,
+    <> usize, <> f32, <> f64, <T> Ptr<T>,
 );
+reference_conversions!(
+    unsafe: <> bool, <> i8, <> i16, <> i32, <> i64, <> isize, <> u8, <> u16, <> u32, <> u64,
+    <> usize, <> f32, <> f64, <T> *mut T, <T> *const T,
+);
+
+// [dcl.init.ref]/5.1: a reference to T, or to const T, binds to an lvalue of
+// type T.
+impl<T: Cv + 'static> ConvertibleTo<LvalueRef<T>> for LvalueRef<T> {
+    #[inline]
+    fn convert(to: Ptr<LvalueRef<T>>, from: RvalueRef<Self>) {
+        to.write(from.as_pointer().with(LvalueRef::clone));
+    }
+}
+
+impl<T: Cv + 'static> ConvertibleTo<LvalueRef<Const<T>>> for LvalueRef<T> {
+    #[inline]
+    fn convert(to: Ptr<LvalueRef<Const<T>>>, from: RvalueRef<Self>) {
+        to.write(LvalueRef::bind(
+            from.as_pointer().with(LvalueRef::as_pointer),
+        ));
+    }
+}
+
+impl<T> ConvertibleToUnsafe<LvalueRefUnsafe<T>> for LvalueRefUnsafe<T> {
+    #[inline]
+    unsafe fn convert(to: *mut LvalueRefUnsafe<T>, from: RvalueRefUnsafe<Self>) {
+        unsafe { to.write(*from.as_ptr()) }
+    }
+}
+
+impl<T> ConvertibleToUnsafe<LvalueRefUnsafe<Const<T>>> for LvalueRefUnsafe<T> {
+    #[inline]
+    unsafe fn convert(to: *mut LvalueRefUnsafe<Const<T>>, from: RvalueRefUnsafe<Self>) {
+        unsafe { to.write(LvalueRefUnsafe::bind((*from.as_ptr()).as_ptr())) }
+    }
+}
+
+// [expr.call]/7: a parameter of class type is an object, copy-initialized
+// from the argument, that the parameter object refers to.
+impl<M: Cv + 'static, T: ByteRepr + ZeroInitialization> ConvertibleTo<ParameterObject<T>>
+    for LvalueRef<M>
+where
+    LvalueRef<M>: ConvertibleTo<T>,
+{
+    #[inline]
+    fn convert(to: Ptr<ParameterObject<T>>, from: RvalueRef<Self>) {
+        let object: Value<T> = storage::<T>();
+        <LvalueRef<M> as ConvertibleTo<T>>::convert(object.as_pointer(), from);
+        to.write(ParameterObject::bind(object.as_pointer()));
+    }
+}
+
+impl<M: CvUnsafe, T> ConvertibleToUnsafe<ParameterObjectUnsafe<T>> for LvalueRefUnsafe<M>
+where
+    LvalueRefUnsafe<M>: ConvertibleToUnsafe<T>,
+{
+    #[inline]
+    unsafe fn convert(to: *mut ParameterObjectUnsafe<T>, from: RvalueRefUnsafe<Self>) {
+        let object: *mut T = Box::into_raw(Box::new(MaybeUninit::<T>::uninit())).cast();
+        unsafe {
+            <LvalueRefUnsafe<M> as ConvertibleToUnsafe<T>>::convert(object, from);
+            to.write(ParameterObjectUnsafe::bind(object));
+        }
+    }
+}
 
 macro_rules! scalar_requirements {
     (refcount: $(<$($param:ident),*> $ty:ty),* $(,)?) => {$(
@@ -345,3 +428,19 @@ arithmetic_requirements!(
 );
 scalar_requirements!(refcount: <T> Ptr<T>);
 scalar_requirements!(unsafe: <T> *mut T, <T> *const T);
+
+// [expr.call]/7: a parameter is copy-initialized from its argument.
+pub(crate) fn copy_initialize<A: ConvertibleTo<P>, P: ByteRepr + ZeroInitialization>(arg: A) -> P {
+    let object: Value<P> = storage::<P>();
+    let arg: Value<A> = Rc::new(RefCell::new(arg));
+    A::convert(object.as_pointer(), RvalueRef::bind(arg.as_pointer()));
+    object.replace(P::zero_init())
+}
+
+pub(crate) unsafe fn copy_initialize_unsafe<A: ConvertibleToUnsafe<P>, P>(mut arg: A) -> P {
+    let mut object = MaybeUninit::<P>::uninit();
+    unsafe {
+        A::convert(object.as_mut_ptr(), RvalueRefUnsafe::bind(&raw mut arg));
+        object.assume_init()
+    }
+}

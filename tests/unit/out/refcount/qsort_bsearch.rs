@@ -22,7 +22,7 @@ fn main_0() -> i32 {
         for __i in 0..(8_usize) {
             let mut __min = __i;
             for __j in (__i + 1)..(8_usize) {
-                if (cmp_int_0)(
+                if (FnPtr::<fn(AnyPtr, AnyPtr) -> i32>::new(cmp_int_0)).call(
                     __base.offset(__j * (::std::mem::size_of::<i32>())).to_any(),
                     __base
                         .offset(__min * (::std::mem::size_of::<i32>()))
@@ -65,7 +65,8 @@ fn main_0() -> i32 {
         while __lo <= __hi && __found.is_null() {
             let __mid = __lo + (__hi - __lo) / 2;
             let __elem = __base.offset(__mid as usize * (::std::mem::size_of::<i32>()));
-            let __r = (cmp_int_0)((__tmp_0).clone(), __elem.to_any());
+            let __r = (FnPtr::<fn(AnyPtr, AnyPtr) -> i32>::new(cmp_int_0))
+                .call((__tmp_0).clone(), __elem.to_any());
             if __r == 0 {
                 __found = __elem.to_any();
             } else if __r < 0 {
@@ -89,7 +90,8 @@ fn main_0() -> i32 {
         while __lo <= __hi && __found.is_null() {
             let __mid = __lo + (__hi - __lo) / 2;
             let __elem = __base.offset(__mid as usize * (::std::mem::size_of::<i32>()));
-            let __r = (cmp_int_0)((__tmp_1).clone(), __elem.to_any());
+            let __r = (FnPtr::<fn(AnyPtr, AnyPtr) -> i32>::new(cmp_int_0))
+                .call((__tmp_1).clone(), __elem.to_any());
             if __r == 0 {
                 __found = __elem.to_any();
             } else if __r < 0 {

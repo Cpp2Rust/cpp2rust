@@ -93,40 +93,11 @@ unsafe fn f3<
 unsafe fn f6<T1: CppRandomAccessIterator<T3>, T2, T3>(
     a0: ParameterObject<T1>,
     a1: ParameterObject<T1>,
-    a2: T2,
+    a2: ParameterObject<T2>,
 ) where
-    T2: Callable2<LvalueRef<Const<T3>>, LvalueRef<Const<T3>>, bool>,
+    T2: BinaryPredicate<LvalueRef<T3>, LvalueRef<T3>>,
 {
-    let __first = a0.as_ptr();
-    let __last = a1.as_ptr();
-    let mut __n: isize = 0;
-    Subtraction::subtraction(
-        &raw mut __n,
-        __last.bind_lvalue_const(),
-        __first.bind_lvalue_const(),
-    );
-    let __at = |__i: isize| -> *mut T3 {
-        Subscripting::subscripting(__first.bind_lvalue_const(), (&__i).bind_lvalue_const()).as_ptr()
-    };
-    let mut __order: Vec<isize> = (0..__n).collect();
-    __order.sort_by(|&__x, &__y| {
-        let __a = __at(__x) as *const T3;
-        let __b = __at(__y) as *const T3;
-        if a2.call(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
-            std::cmp::Ordering::Less
-        } else if a2.call(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
-            std::cmp::Ordering::Greater
-        } else {
-            std::cmp::Ordering::Equal
-        }
-    });
-    let __values: Vec<_> = __order
-        .iter()
-        .map(|&__i| std::ptr::read(__at(__i)))
-        .collect();
-    for (__i, __v) in (0..__n).zip(__values) {
-        std::ptr::write(__at(__i), __v);
-    }
+    stable_sort(a0, a1, a2)
 }
 
 unsafe fn f8<
@@ -240,22 +211,6 @@ where
     }
     __out.write_all(&__bytes);
     a2
-}
-
-unsafe fn f14<T1: Copy, T2>(a0: *mut T1, a1: *mut T1, a2: T2)
-where
-    T2: Callable2<T1, T1, bool>,
-{
-    let len = a1.offset_from(a0) as usize;
-    ::std::slice::from_raw_parts_mut(a0, len).sort_by(|x, y| {
-        if a2.call(*x, *y) {
-            std::cmp::Ordering::Less
-        } else if a2.call(*y, *x) {
-            std::cmp::Ordering::Greater
-        } else {
-            std::cmp::Ordering::Equal
-        }
-    })
 }
 
 unsafe fn f16<T1: LessThanComparable>(a0: *const T1, a1: *const T1) -> *const T1 {

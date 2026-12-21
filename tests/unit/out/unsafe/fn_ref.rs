@@ -43,14 +43,16 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    assert!(((call_ref_2(Some(square_0), 3,)) == (9)));
-    assert!(((call_ref_2(Some(twice_1), 3,)) == (6)));
-    let r: Option<unsafe fn(i32) -> i32> = Some(square_0);
+    assert!(((call_ref_2(Some(square_0 as unsafe fn(i32) -> i32), 3,)) == (9)));
+    assert!(((call_ref_2(Some(twice_1 as unsafe fn(i32) -> i32), 3,)) == (6)));
+    let r: Option<unsafe fn(i32) -> i32> = Some(square_0 as unsafe fn(i32) -> i32);
     assert!((((r).unwrap()(4,)) == (16)));
     assert!(((call_ref_2(r, 5,)) == (25)));
-    assert!(((call_deduced_3(Some(twice_1), 7,)) == (14)));
-    assert!(((call_forwarded_4(Some(square_0), 6,)) == (36)));
-    let mut h: Holder = Holder { f: Some(twice_1) };
+    assert!(((call_deduced_3(Some(twice_1 as unsafe fn(i32) -> i32), 7,)) == (14)));
+    assert!(((call_forwarded_4(Some(square_0 as unsafe fn(i32) -> i32), 6,)) == (36)));
+    let mut h: Holder = Holder {
+        f: Some(twice_1 as unsafe fn(i32) -> i32),
+    };
     assert!(((Holder::run(LvalueRef::bind(&raw const h), 8,)) == (16)));
     return 0;
 }
