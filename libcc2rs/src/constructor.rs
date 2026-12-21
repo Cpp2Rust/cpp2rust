@@ -72,52 +72,62 @@ pub trait CopyConstructible: MoveConstructible + Constructor<(LvalueRef<Const<Se
 impl<T: MoveConstructible + Constructor<(LvalueRef<Const<T>>,)>> CopyConstructible for T {}
 
 // [container.alloc.reqmts]/2.5
-// I is () for the impl below, and a type of the translated program for the
-// impls generated there, which the orphan rule requires.
-pub trait Cpp17EmplaceConstructible<A: ByteRepr, Args, I = ()>: ByteRepr + Sized {
+pub trait Cpp17EmplaceConstructible<A: ByteRepr, Args, I>: ByteRepr + Sized {
     fn emplace_construct(a: LvalueRef<A>, p: Ptr<Self>, args: Args);
 }
 
-impl<T: ByteRepr, A, Args> Cpp17EmplaceConstructible<A, Args> for T
+// [container.alloc.reqmts]/2.1
+pub trait Cpp17DefaultInsertable<A: ByteRepr>: ByteRepr + Sized {
+    fn default_insert(a: LvalueRef<A>, p: Ptr<Self>);
+}
+
+impl<T: ByteRepr, A> Cpp17DefaultInsertable<A> for T
 where
-    A: AllocatorTraits + Cpp17AllocatorConstruct<T, Args>,
+    A: AllocatorTraits + Cpp17AllocatorConstruct<T, ()>,
 {
-    fn emplace_construct(a: LvalueRef<A>, p: Ptr<T>, args: Args) {
-        <A as AllocatorTraits>::construct(a, p, args)
+    fn default_insert(a: LvalueRef<A>, p: Ptr<T>) {
+        <A as AllocatorTraits>::construct(a, p, ())
     }
 }
 
-// [container.alloc.reqmts]/2.1
-pub trait Cpp17DefaultInsertable<A: ByteRepr>: Cpp17EmplaceConstructible<A, ()> {}
-
-impl<T: Cpp17EmplaceConstructible<A, ()>, A: ByteRepr> Cpp17DefaultInsertable<A> for T {}
-
 // [container.alloc.reqmts]/2.3
 pub trait Cpp17MoveInsertable<A: ByteRepr>:
-    IsNothrowMoveConstructible
-    + IsCopyConstructible
-    + Cpp17EmplaceConstructible<A, (RvalueRef<Self>,)>
-    + Cpp17EmplaceConstructible<A, (MoveIfNoexceptType<Self>,)>
+    IsNothrowMoveConstructible + IsCopyConstructible + ByteRepr + Sized
 {
+    fn move_insert(a: LvalueRef<A>, p: Ptr<Self>, rv: RvalueRef<Self>);
+
+    fn move_if_noexcept_insert(a: LvalueRef<A>, p: Ptr<Self>, rv: MoveIfNoexceptType<Self>);
 }
 
-impl<T, A: ByteRepr> Cpp17MoveInsertable<A> for T where
-    T: IsNothrowMoveConstructible
-        + IsCopyConstructible
-        + Cpp17EmplaceConstructible<A, (RvalueRef<T>,)>
-        + Cpp17EmplaceConstructible<A, (MoveIfNoexceptType<T>,)>
+impl<T, A> Cpp17MoveInsertable<A> for T
+where
+    T: IsNothrowMoveConstructible + IsCopyConstructible + ByteRepr,
+    A: AllocatorTraits
+        + Cpp17AllocatorConstruct<T, (RvalueRef<T>,)>
+        + Cpp17AllocatorConstruct<T, (MoveIfNoexceptType<T>,)>,
 {
+    fn move_insert(a: LvalueRef<A>, p: Ptr<T>, rv: RvalueRef<T>) {
+        <A as AllocatorTraits>::construct(a, p, (rv,))
+    }
+
+    fn move_if_noexcept_insert(a: LvalueRef<A>, p: Ptr<T>, rv: MoveIfNoexceptType<T>) {
+        <A as AllocatorTraits>::construct(a, p, (rv,))
+    }
 }
 
 // [container.alloc.reqmts]/2.4
-pub trait Cpp17CopyInsertable<A: ByteRepr>:
-    Cpp17MoveInsertable<A> + Cpp17EmplaceConstructible<A, (LvalueRef<Const<Self>>,)>
-{
+pub trait Cpp17CopyInsertable<A: ByteRepr>: Cpp17MoveInsertable<A> {
+    fn copy_insert(a: LvalueRef<A>, p: Ptr<Self>, v: LvalueRef<Const<Self>>);
 }
 
-impl<T, A: ByteRepr> Cpp17CopyInsertable<A> for T where
-    T: Cpp17MoveInsertable<A> + Cpp17EmplaceConstructible<A, (LvalueRef<Const<T>>,)>
+impl<T, A> Cpp17CopyInsertable<A> for T
+where
+    T: Cpp17MoveInsertable<A>,
+    A: AllocatorTraits + Cpp17AllocatorConstruct<T, (LvalueRef<Const<T>>,)>,
 {
+    fn copy_insert(a: LvalueRef<A>, p: Ptr<T>, v: LvalueRef<Const<T>>) {
+        <A as AllocatorTraits>::construct(a, p, (v,))
+    }
 }
 
 // [container.alloc.reqmts]/2.6
@@ -227,54 +237,84 @@ impl<T: MoveConstructibleUnsafe + ConstructorUnsafe<(LvalueRefUnsafe<Const<T>>,)
 }
 
 // [container.alloc.reqmts]/2.5
-pub trait Cpp17EmplaceConstructibleUnsafe<A, Args, I = ()>: Sized {
+pub trait Cpp17EmplaceConstructibleUnsafe<A, Args, I>: Sized {
     /// # Safety
     /// `a` refers to a live allocator, `p` is storage for an object, and `args` refer to live
     /// objects.
     unsafe fn emplace_construct(a: LvalueRefUnsafe<A>, p: *mut Self, args: Args);
 }
 
-impl<T, A, Args> Cpp17EmplaceConstructibleUnsafe<A, Args> for T
+// [container.alloc.reqmts]/2.1
+pub trait Cpp17DefaultInsertableUnsafe<A>: Sized {
+    /// # Safety
+    /// `a` refers to a live allocator, and `p` is storage for an object.
+    unsafe fn default_insert(a: LvalueRefUnsafe<A>, p: *mut Self);
+}
+
+impl<T, A> Cpp17DefaultInsertableUnsafe<A> for T
 where
-    A: AllocatorTraitsUnsafe + Cpp17AllocatorConstructUnsafe<T, Args>,
+    A: AllocatorTraitsUnsafe + Cpp17AllocatorConstructUnsafe<T, ()>,
 {
-    unsafe fn emplace_construct(a: LvalueRefUnsafe<A>, p: *mut T, args: Args) {
-        unsafe { <A as AllocatorTraitsUnsafe>::construct(a, p, args) }
+    unsafe fn default_insert(a: LvalueRefUnsafe<A>, p: *mut T) {
+        unsafe { <A as AllocatorTraitsUnsafe>::construct(a, p, ()) }
     }
 }
 
-// [container.alloc.reqmts]/2.1
-pub trait Cpp17DefaultInsertableUnsafe<A>: Cpp17EmplaceConstructibleUnsafe<A, ()> {}
-
-impl<T: Cpp17EmplaceConstructibleUnsafe<A, ()>, A> Cpp17DefaultInsertableUnsafe<A> for T {}
-
 // [container.alloc.reqmts]/2.3
 pub trait Cpp17MoveInsertableUnsafe<A>:
-    IsNothrowMoveConstructible
-    + IsCopyConstructible
-    + Cpp17EmplaceConstructibleUnsafe<A, (RvalueRefUnsafe<Self>,)>
-    + Cpp17EmplaceConstructibleUnsafe<A, (MoveIfNoexceptTypeUnsafe<Self>,)>
+    IsNothrowMoveConstructible + IsCopyConstructible + Sized
 {
+    /// # Safety
+    /// `a` refers to a live allocator, `p` is storage for an object, and `rv` refers to a live
+    /// object.
+    unsafe fn move_insert(a: LvalueRefUnsafe<A>, p: *mut Self, rv: RvalueRefUnsafe<Self>);
+
+    /// # Safety
+    /// `a` refers to a live allocator, `p` is storage for an object, and `rv` refers to a live
+    /// object.
+    unsafe fn move_if_noexcept_insert(
+        a: LvalueRefUnsafe<A>,
+        p: *mut Self,
+        rv: MoveIfNoexceptTypeUnsafe<Self>,
+    );
 }
 
-impl<T, A> Cpp17MoveInsertableUnsafe<A> for T where
-    T: IsNothrowMoveConstructible
-        + IsCopyConstructible
-        + Cpp17EmplaceConstructibleUnsafe<A, (RvalueRefUnsafe<T>,)>
-        + Cpp17EmplaceConstructibleUnsafe<A, (MoveIfNoexceptTypeUnsafe<T>,)>
+impl<T, A> Cpp17MoveInsertableUnsafe<A> for T
+where
+    T: IsNothrowMoveConstructible + IsCopyConstructible,
+    A: AllocatorTraitsUnsafe
+        + Cpp17AllocatorConstructUnsafe<T, (RvalueRefUnsafe<T>,)>
+        + Cpp17AllocatorConstructUnsafe<T, (MoveIfNoexceptTypeUnsafe<T>,)>,
 {
+    unsafe fn move_insert(a: LvalueRefUnsafe<A>, p: *mut T, rv: RvalueRefUnsafe<T>) {
+        unsafe { <A as AllocatorTraitsUnsafe>::construct(a, p, (rv,)) }
+    }
+
+    unsafe fn move_if_noexcept_insert(
+        a: LvalueRefUnsafe<A>,
+        p: *mut T,
+        rv: MoveIfNoexceptTypeUnsafe<T>,
+    ) {
+        unsafe { <A as AllocatorTraitsUnsafe>::construct(a, p, (rv,)) }
+    }
 }
 
 // [container.alloc.reqmts]/2.4
-pub trait Cpp17CopyInsertableUnsafe<A>:
-    Cpp17MoveInsertableUnsafe<A> + Cpp17EmplaceConstructibleUnsafe<A, (LvalueRefUnsafe<Const<Self>>,)>
-{
+pub trait Cpp17CopyInsertableUnsafe<A>: Cpp17MoveInsertableUnsafe<A> {
+    /// # Safety
+    /// `a` refers to a live allocator, `p` is storage for an object, and `v` refers to a live
+    /// object.
+    unsafe fn copy_insert(a: LvalueRefUnsafe<A>, p: *mut Self, v: LvalueRefUnsafe<Const<Self>>);
 }
 
-impl<T, A> Cpp17CopyInsertableUnsafe<A> for T where
-    T: Cpp17MoveInsertableUnsafe<A>
-        + Cpp17EmplaceConstructibleUnsafe<A, (LvalueRefUnsafe<Const<T>>,)>
+impl<T, A> Cpp17CopyInsertableUnsafe<A> for T
+where
+    T: Cpp17MoveInsertableUnsafe<A>,
+    A: AllocatorTraitsUnsafe + Cpp17AllocatorConstructUnsafe<T, (LvalueRefUnsafe<Const<T>>,)>,
 {
+    unsafe fn copy_insert(a: LvalueRefUnsafe<A>, p: *mut T, v: LvalueRefUnsafe<Const<T>>) {
+        unsafe { <A as AllocatorTraitsUnsafe>::construct(a, p, (v,)) }
+    }
 }
 
 // [container.alloc.reqmts]/2.6
