@@ -17,10 +17,8 @@ namespace p3_allocator_type {
 void test() {
   std::vector<int> v = {1, 2, 3};
   std::vector<int>::allocator_type a = v.get_allocator();
-  int *p = a.allocate(1);
-  *p = 4;
-  assert(*p == 4);
-  a.deallocate(p, 1);
+  std::vector<int> w(2, 5, a);
+  assert(w.size() == 2 && w[1] == 5);
 }
 } // namespace p3_allocator_type
 
