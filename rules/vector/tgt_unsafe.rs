@@ -224,12 +224,10 @@ unsafe fn f91<
 }
 
 unsafe fn f92<
-    T1: Cpp17EmplaceConstructible<T2, (<T3 as Indirection>::IndirectionResult,)>
-        + Cpp17MoveInsertable<T2>
-        + MoveAssignable
-        + Cpp17Erasable<T2>
-        + ZeroInitialization,
-    T2: AllocatorTraits<ValueType = T1, SizeType = usize> + DefaultConstructible,
+    T1: Cpp17MoveInsertable<T2> + MoveAssignable + Cpp17Erasable<T2> + ZeroInitialization,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize>
+        + Cpp17AllocatorConstruct<T1, (<T3 as Indirection>::IndirectionResult,)>
+        + DefaultConstructible,
     T3: CppInputIterator<T4> + IteratorTraits,
     T4: ZeroInitialization,
 >(
@@ -277,12 +275,9 @@ unsafe fn f99<'a, T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> &'a T1 {
 }
 
 unsafe fn f101<
-    T1: Cpp17EmplaceConstructible<T2, (<T3 as Indirection>::IndirectionResult,)>
-        + Cpp17MoveInsertable<T2>
-        + MoveAssignable
-        + Cpp17Erasable<T2>
-        + ZeroInitialization,
-    T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
+    T1: Cpp17MoveInsertable<T2> + MoveAssignable + Cpp17Erasable<T2> + ZeroInitialization,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize>
+        + Cpp17AllocatorConstruct<T1, (<T3 as Indirection>::IndirectionResult,)>,
     T3: CppInputIterator<T4> + IteratorTraits,
     T4: ZeroInitialization,
 >(
@@ -617,12 +612,10 @@ unsafe fn f143<
 }
 
 unsafe fn f144<
-    T1: Cpp17EmplaceConstructible<T2, (<T3 as Indirection>::IndirectionResult,)>
-        + Cpp17MoveInsertable<T2>
-        + MoveAssignable
-        + Cpp17Erasable<T2>
-        + ZeroInitialization,
-    T2: AllocatorTraits<ValueType = T1, SizeType = usize> + CopyConstructible,
+    T1: Cpp17MoveInsertable<T2> + MoveAssignable + Cpp17Erasable<T2> + ZeroInitialization,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize>
+        + Cpp17AllocatorConstruct<T1, (<T3 as Indirection>::IndirectionResult,)>
+        + CopyConstructible,
     T3: CppInputIterator<T4> + IteratorTraits,
     T4: ZeroInitialization,
 >(

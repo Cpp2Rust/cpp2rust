@@ -216,13 +216,10 @@ fn f91<
 }
 
 fn f92<
-    T1: Cpp17EmplaceConstructible<T2, (<T3 as Indirection>::IndirectionResult,)>
-        + Cpp17MoveInsertable<T2>
-        + MoveAssignable
-        + Cpp17Erasable<T2>
-        + ZeroInitialization
-        + ByteRepr,
-    T2: AllocatorTraits<ValueType = T1, SizeType = usize> + DefaultConstructible,
+    T1: Cpp17MoveInsertable<T2> + MoveAssignable + Cpp17Erasable<T2> + ZeroInitialization + ByteRepr,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize>
+        + Cpp17AllocatorConstruct<T1, (<T3 as Indirection>::IndirectionResult,)>
+        + DefaultConstructible,
     T3: CppInputIterator<T4> + IteratorTraits,
     T4: ByteRepr,
 >(
@@ -279,13 +276,9 @@ fn f99<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> P
 }
 
 fn f101<
-    T1: Cpp17EmplaceConstructible<T2, (<T3 as Indirection>::IndirectionResult,)>
-        + Cpp17MoveInsertable<T2>
-        + MoveAssignable
-        + Cpp17Erasable<T2>
-        + ZeroInitialization
-        + ByteRepr,
-    T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
+    T1: Cpp17MoveInsertable<T2> + MoveAssignable + Cpp17Erasable<T2> + ZeroInitialization + ByteRepr,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize>
+        + Cpp17AllocatorConstruct<T1, (<T3 as Indirection>::IndirectionResult,)>,
     T3: CppInputIterator<T4> + IteratorTraits,
     T4: ByteRepr,
 >(
@@ -616,13 +609,10 @@ fn f143<
 }
 
 fn f144<
-    T1: Cpp17EmplaceConstructible<T2, (<T3 as Indirection>::IndirectionResult,)>
-        + Cpp17MoveInsertable<T2>
-        + MoveAssignable
-        + Cpp17Erasable<T2>
-        + ZeroInitialization
-        + ByteRepr,
-    T2: AllocatorTraits<ValueType = T1, SizeType = usize> + CopyConstructible,
+    T1: Cpp17MoveInsertable<T2> + MoveAssignable + Cpp17Erasable<T2> + ZeroInitialization + ByteRepr,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize>
+        + Cpp17AllocatorConstruct<T1, (<T3 as Indirection>::IndirectionResult,)>
+        + CopyConstructible,
     T3: CppInputIterator<T4> + IteratorTraits,
     T4: ByteRepr,
 >(
