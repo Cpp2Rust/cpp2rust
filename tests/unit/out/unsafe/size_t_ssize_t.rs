@@ -264,7 +264,7 @@ pub unsafe fn size_t_in_rules_3() {
         (&mut v).bind_lvalue(),
         (&mut (k as u64)).bind_lvalue_const(),
     );
-    &mut *CxxVector::emplace_back::<Instantiations, _>(
+    &mut *CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (&mut v).bind_lvalue(),
         (<LvalueRef<u64>>::bind(&mut *(&raw mut k).cast::<u64>()),),
     );
@@ -322,7 +322,7 @@ pub unsafe fn size_t_in_rules_3() {
     (m2).emplace(map_emplace_constructed::<
         (u64, u64),
         CxxAllocator<(u64, u64)>,
-        Instantiations,
+        OrphanRuleMarker,
         _,
     >((
         <LvalueRef<u64>>::bind(&mut *(&raw mut k).cast::<u64>()),
@@ -704,8 +704,8 @@ unsafe fn main_0() -> i32 {
     size_t_in_rules_3();
     return 0;
 }
-pub struct Instantiations;
-impl Cpp17EmplaceConstructible<CxxAllocator<u64>, (LvalueRef<u64>,), Instantiations> for u64 {
+pub struct OrphanRuleMarker;
+impl Cpp17EmplaceConstructible<CxxAllocator<u64>, (LvalueRef<u64>,), OrphanRuleMarker> for u64 {
     unsafe fn emplace_construct(
         a: LvalueRef<CxxAllocator<u64>>,
         p: *mut u64,
@@ -725,7 +725,7 @@ impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(u64, u64)>,
         (LvalueRef<u64>, LvalueRef<u64>),
-        Instantiations,
+        OrphanRuleMarker,
     > for (u64, u64)
 {
     unsafe fn emplace_construct(

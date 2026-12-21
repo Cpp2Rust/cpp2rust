@@ -752,7 +752,7 @@ fn main_0() -> i32 {
         (bufs.as_pointer()).bind_lvalue(),
         (r.as_pointer()).bind_rvalue(),
     );
-    CxxVector::emplace_back::<Instantiations, _>(
+    CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (bufs.as_pointer()).bind_lvalue(),
         (<RvalueRef<Buffer>>::bind(CxxVector::element(
             (bufs.as_pointer()).bind_lvalue(),
@@ -977,8 +977,10 @@ fn main_0() -> i32 {
     }
     return 0;
 }
-pub struct Instantiations;
-impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<Self>,), Instantiations> for Buffer {
+pub struct OrphanRuleMarker;
+impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<Self>,), OrphanRuleMarker>
+    for Buffer
+{
     fn emplace_construct(
         a: LvalueRef<CxxAllocator<Self>>,
         p: Ptr<Self>,

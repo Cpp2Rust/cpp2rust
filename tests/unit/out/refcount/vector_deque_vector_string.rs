@@ -14,8 +14,8 @@ fn main_0() -> i32 {
     object!(v, (CxxVector<Vec<CxxVector<Vec<i8>>>>), |v| {
         Constructor::construct((v.clone()), ())
     });
-    CxxVector::emplace_back::<Instantiations, _>((v.as_pointer()).bind_lvalue(), ());
-    CxxVector::emplace_back::<Instantiations, _>((v.as_pointer()).bind_lvalue(), ());
+    CxxVector::emplace_back::<OrphanRuleMarker, _>((v.as_pointer()).bind_lvalue(), ());
+    CxxVector::emplace_back::<OrphanRuleMarker, _>((v.as_pointer()).bind_lvalue(), ());
     object!(row, (CxxVector<Vec<i8>>), |row| Constructor::construct(
         (row.clone()),
         ()
@@ -66,7 +66,7 @@ fn main_0() -> i32 {
     };
     CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize))
         .with_mut(|__v: &mut Vec<CxxVector<Vec<i8>>>| __v.push(({ (*row.borrow()).clone() })));
-    deque_emplace_back::<CxxVector<Vec<i8>>, CxxAllocator<CxxVector<Vec<i8>>>, Instantiations, _>(
+    deque_emplace_back::<CxxVector<Vec<i8>>, CxxAllocator<CxxVector<Vec<i8>>>, OrphanRuleMarker, _>(
         (CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize))).bind_lvalue(),
         (),
     );
@@ -371,8 +371,8 @@ fn main_0() -> i32 {
     assert!((((d.decay().read()) == 5) && ((c.read()) == 2)));
     return 0;
 }
-pub struct Instantiations;
-impl Cpp17EmplaceConstructible<CxxAllocator<Vec<CxxVector<Vec<i8>>>>, (), Instantiations>
+pub struct OrphanRuleMarker;
+impl Cpp17EmplaceConstructible<CxxAllocator<Vec<CxxVector<Vec<i8>>>>, (), OrphanRuleMarker>
     for Vec<CxxVector<Vec<i8>>>
 {
     fn emplace_construct(
@@ -389,7 +389,7 @@ impl Cpp17EmplaceConstructible<CxxAllocator<Vec<CxxVector<Vec<i8>>>>, (), Instan
         });
     }
 }
-impl Cpp17EmplaceConstructible<CxxAllocator<CxxVector<Vec<i8>>>, (), Instantiations>
+impl Cpp17EmplaceConstructible<CxxAllocator<CxxVector<Vec<i8>>>, (), OrphanRuleMarker>
     for CxxVector<Vec<i8>>
 {
     fn emplace_construct(

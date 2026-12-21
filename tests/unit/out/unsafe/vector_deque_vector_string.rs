@@ -17,8 +17,8 @@ unsafe fn main_0() -> i32 {
     object!(v, (CxxVector<Vec<CxxVector<Vec<libc::c_char>>>>), |v| {
         Constructor::construct((v), ())
     });
-    &mut *CxxVector::emplace_back::<Instantiations, _>((&mut v).bind_lvalue(), ());
-    &mut *CxxVector::emplace_back::<Instantiations, _>((&mut v).bind_lvalue(), ());
+    &mut *CxxVector::emplace_back::<OrphanRuleMarker, _>((&mut v).bind_lvalue(), ());
+    &mut *CxxVector::emplace_back::<OrphanRuleMarker, _>((&mut v).bind_lvalue(), ());
     object!(row, (CxxVector<Vec<libc::c_char>>), |row| {
         Constructor::construct((row), ())
     });
@@ -72,7 +72,7 @@ unsafe fn main_0() -> i32 {
     deque_emplace_back::<
         CxxVector<Vec<libc::c_char>>,
         CxxAllocator<CxxVector<Vec<libc::c_char>>>,
-        Instantiations,
+        OrphanRuleMarker,
         _,
     >(
         (*CxxVector::element((&mut v).bind_lvalue(), (1_usize))).as_mut(),
@@ -287,8 +287,9 @@ unsafe fn main_0() -> i32 {
     assert!(((((d)[0]) == (5)) && ((*c) == (2))));
     return 0;
 }
-pub struct Instantiations;
-impl Cpp17EmplaceConstructible<CxxAllocator<Vec<CxxVector<Vec<libc::c_char>>>>, (), Instantiations>
+pub struct OrphanRuleMarker;
+impl
+    Cpp17EmplaceConstructible<CxxAllocator<Vec<CxxVector<Vec<libc::c_char>>>>, (), OrphanRuleMarker>
     for Vec<CxxVector<Vec<libc::c_char>>>
 {
     unsafe fn emplace_construct(
@@ -305,7 +306,7 @@ impl Cpp17EmplaceConstructible<CxxAllocator<Vec<CxxVector<Vec<libc::c_char>>>>, 
         });
     }
 }
-impl Cpp17EmplaceConstructible<CxxAllocator<CxxVector<Vec<libc::c_char>>>, (), Instantiations>
+impl Cpp17EmplaceConstructible<CxxAllocator<CxxVector<Vec<libc::c_char>>>, (), OrphanRuleMarker>
     for CxxVector<Vec<libc::c_char>>
 {
     unsafe fn emplace_construct(

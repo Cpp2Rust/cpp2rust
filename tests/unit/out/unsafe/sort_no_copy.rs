@@ -201,19 +201,19 @@ unsafe fn main_0() -> i32 {
         ()
     ));
     CxxVector::reserve((&mut vec_).bind_lvalue(), (4_usize));
-    &mut *CxxVector::emplace_back::<Instantiations, _>(
+    &mut *CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (&mut vec_).bind_lvalue(),
         (<RvalueRef<i32>>::bind(&mut (2)),),
     );
-    &mut *CxxVector::emplace_back::<Instantiations, _>(
+    &mut *CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (&mut vec_).bind_lvalue(),
         (<RvalueRef<i32>>::bind(&mut (7)),),
     );
-    &mut *CxxVector::emplace_back::<Instantiations, _>(
+    &mut *CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (&mut vec_).bind_lvalue(),
         (<RvalueRef<i32>>::bind(&mut (1)),),
     );
-    &mut *CxxVector::emplace_back::<Instantiations, _>(
+    &mut *CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (&mut vec_).bind_lvalue(),
         (<RvalueRef<i32>>::bind(&mut (8)),),
     );
@@ -374,15 +374,15 @@ unsafe fn main_0() -> i32 {
     let _dtor_bags = std::mem::DropGuard::new(&raw mut bags, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    &mut *CxxVector::emplace_back::<Instantiations, _>(
+    &mut *CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (&mut bags[(0) as usize].items).bind_lvalue(),
         (<RvalueRef<i32>>::bind(&mut (1)),),
     );
-    &mut *CxxVector::emplace_back::<Instantiations, _>(
+    &mut *CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (&mut bags[(0) as usize].items).bind_lvalue(),
         (<RvalueRef<i32>>::bind(&mut (2)),),
     );
-    &mut *CxxVector::emplace_back::<Instantiations, _>(
+    &mut *CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (&mut bags[(2) as usize].items).bind_lvalue(),
         (<RvalueRef<i32>>::bind(&mut (3)),),
     );
@@ -442,15 +442,15 @@ unsafe fn main_0() -> i32 {
         (bag_vec),
         ((3_usize),)
     ));
-    &mut *CxxVector::emplace_back::<Instantiations, _>(
+    &mut *CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (&mut (*CxxVector::element((&mut bag_vec).bind_lvalue(), (1_usize))).items).bind_lvalue(),
         (<RvalueRef<i32>>::bind(&mut (4)),),
     );
-    &mut *CxxVector::emplace_back::<Instantiations, _>(
+    &mut *CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (&mut (*CxxVector::element((&mut bag_vec).bind_lvalue(), (1_usize))).items).bind_lvalue(),
         (<RvalueRef<i32>>::bind(&mut (5)),),
     );
-    &mut *CxxVector::emplace_back::<Instantiations, _>(
+    &mut *CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (&mut (*CxxVector::element((&mut bag_vec).bind_lvalue(), (2_usize))).items).bind_lvalue(),
         (<RvalueRef<i32>>::bind(&mut (6)),),
     );
@@ -702,15 +702,15 @@ unsafe fn main_0() -> i32 {
         (CxxVector<MoveOnly>),
         |moves| Constructor::construct((moves), ())
     );
-    &mut *CxxVector::emplace_back::<Instantiations, _>(
+    &mut *CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (&mut moves).bind_lvalue(),
         (<RvalueRef<i32>>::bind(&mut (3)),),
     );
-    &mut *CxxVector::emplace_back::<Instantiations, _>(
+    &mut *CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (&mut moves).bind_lvalue(),
         (<RvalueRef<i32>>::bind(&mut (1)),),
     );
-    &mut *CxxVector::emplace_back::<Instantiations, _>(
+    &mut *CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (&mut moves).bind_lvalue(),
         (<RvalueRef<i32>>::bind(&mut (2)),),
     );
@@ -795,8 +795,10 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
         );
     }
 }
-pub struct Instantiations;
-impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<i32>,), Instantiations> for Tracked {
+pub struct OrphanRuleMarker;
+impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<i32>,), OrphanRuleMarker>
+    for Tracked
+{
     unsafe fn emplace_construct(
         a: LvalueRef<CxxAllocator<Self>>,
         p: *mut Self,
@@ -851,7 +853,9 @@ impl LessThanComparable<Self, LvalueRef<Self>, LvalueRef<Self>> for Bag {
         );
     }
 }
-impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<i32>,), Instantiations> for MoveOnly {
+impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<i32>,), OrphanRuleMarker>
+    for MoveOnly
+{
     unsafe fn emplace_construct(
         a: LvalueRef<CxxAllocator<Self>>,
         p: *mut Self,

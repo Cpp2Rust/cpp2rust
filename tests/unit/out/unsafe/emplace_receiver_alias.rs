@@ -46,7 +46,7 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_1: *mut i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_2: *mut i32 = ZeroInitialization::zero_init());
-        CxxVector::emplace_back::<Instantiations, _>(
+        CxxVector::emplace_back::<OrphanRuleMarker, _>(
             (select_rows_0(alias, (&mut calls as *mut i32))).bind_lvalue(),
             (
                 <RvalueRef<*mut i32>>::bind(temporary!(
@@ -74,12 +74,12 @@ unsafe fn main_0() -> i32 {
     );
     0
 }
-pub struct Instantiations;
+pub struct OrphanRuleMarker;
 impl
     Cpp17EmplaceConstructible<
         CxxAllocator<CxxVector<i32>>,
         (RvalueRef<*mut i32>, RvalueRef<*mut i32>),
-        Instantiations,
+        OrphanRuleMarker,
     > for CxxVector<i32>
 {
     unsafe fn emplace_construct(

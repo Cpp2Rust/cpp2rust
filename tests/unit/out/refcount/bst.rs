@@ -57,7 +57,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<node_t > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __value: Value<node_t> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            <node_t as ConstructibleFrom<_, Instantiations>>::construct_from(
+            <node_t as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<node_t>>::bind(temporary!(
                     __tmp_0 = Rc::new(RefCell::new(node_t {
@@ -77,7 +77,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_1: Value<node_t > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __value: Value<node_t> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            <node_t as ConstructibleFrom<_, Instantiations>>::construct_from(
+            <node_t as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<node_t>>::bind(temporary!(
                     __tmp_1 = Rc::new(RefCell::new(node_t {
@@ -97,7 +97,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_2: Value<node_t > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __value: Value<node_t> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            <node_t as ConstructibleFrom<_, Instantiations>>::construct_from(
+            <node_t as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<node_t>>::bind(temporary!(
                     __tmp_2 = Rc::new(RefCell::new(node_t {
@@ -117,7 +117,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_3: Value<node_t > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __value: Value<node_t> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            <node_t as ConstructibleFrom<_, Instantiations>>::construct_from(
+            <node_t as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<node_t>>::bind(temporary!(
                     __tmp_3 = Rc::new(RefCell::new(node_t {
@@ -137,7 +137,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_4: Value<node_t > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __value: Value<node_t> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            <node_t as ConstructibleFrom<_, Instantiations>>::construct_from(
+            <node_t as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<node_t>>::bind(temporary!(
                     __tmp_4 = Rc::new(RefCell::new(node_t {
@@ -168,8 +168,8 @@ fn main_0() -> i32 {
     );
     return 0;
 }
-pub struct Instantiations;
-impl ConstructibleFrom<(RvalueRef<Self>,), Instantiations> for node_t {
+pub struct OrphanRuleMarker;
+impl ConstructibleFrom<(RvalueRef<Self>,), OrphanRuleMarker> for node_t {
     fn construct_from(p: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();

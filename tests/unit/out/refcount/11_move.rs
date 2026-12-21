@@ -12,7 +12,7 @@ pub fn change_0(n: LvalueRef<Option<Value<i32>>>) {
         temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __value: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            <i32 as ConstructibleFrom<_, Instantiations>>::construct_from(
+            <i32 as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<i32>>::bind(temporary!(
                     __tmp_0 = Rc::new(RefCell::new(20))
@@ -38,7 +38,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __value: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            <i32 as ConstructibleFrom<_, Instantiations>>::construct_from(
+            <i32 as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<i32>>::bind(temporary!(
                     __tmp_1 = Rc::new(RefCell::new(10))
@@ -54,8 +54,8 @@ fn main_0() -> i32 {
     assert!(((({ (*n.borrow()).as_pointer() }).read()) == 20));
     return 0;
 }
-pub struct Instantiations;
-impl ConstructibleFrom<(RvalueRef<i32>,), Instantiations> for i32 {
+pub struct OrphanRuleMarker;
+impl ConstructibleFrom<(RvalueRef<i32>,), OrphanRuleMarker> for i32 {
     fn construct_from(p: Ptr<i32>, __args: (RvalueRef<i32>,)) {
         let (args,) = __args;
         let args = args.as_pointer();

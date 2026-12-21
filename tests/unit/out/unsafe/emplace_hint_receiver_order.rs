@@ -89,7 +89,7 @@ unsafe fn main_0() -> i32 {
                                         .emplace(map_emplace_constructed::<
                                             (i32, CxxVector<i32>),
                                             CxxAllocator<(i32, CxxVector<i32>)>,
-                                            Instantiations,
+                                            OrphanRuleMarker,
                                             _,
                                         >((
                                             <RvalueRef<i32>>::bind(temporary!(__tmp_3 = 1)),
@@ -130,7 +130,7 @@ unsafe fn main_0() -> i32 {
                                     (m).emplace(map_emplace_constructed::<
                                         (i32, CxxVector<i32>),
                                         CxxAllocator<(i32, CxxVector<i32>)>,
-                                        Instantiations,
+                                        OrphanRuleMarker,
                                         _,
                                     >((
                                         <RvalueRef<i32>>::bind(temporary!(__tmp_6 = 1)),
@@ -157,12 +157,12 @@ unsafe fn main_0() -> i32 {
     }
     0
 }
-pub struct Instantiations;
+pub struct OrphanRuleMarker;
 impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(i32, CxxVector<i32>)>,
         (RvalueRef<i32>, LvalueRef<CxxVector<i32>>),
-        Instantiations,
+        OrphanRuleMarker,
     > for (i32, CxxVector<i32>)
 {
     unsafe fn emplace_construct(

@@ -410,11 +410,11 @@ unsafe fn main_0() -> i32 {
         (vec_),
         ()
     ));
-    &mut *CxxVector::emplace_back::<Instantiations, _>(
+    &mut *CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (&mut vec_).bind_lvalue(),
         (<RvalueRef<i32>>::bind(&mut (4)),),
     );
-    &mut *CxxVector::emplace_back::<Instantiations, _>(
+    &mut *CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (&mut vec_).bind_lvalue(),
         (<RvalueRef<i32>>::bind(&mut (5)),),
     );
@@ -478,15 +478,15 @@ unsafe fn main_0() -> i32 {
     object!(grid, (CxxVector<CxxVector<Tracked>>), |grid| {
         Constructor::construct((grid), ((2_usize),))
     });
-    &mut *CxxVector::emplace_back::<Instantiations, _>(
+    &mut *CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (&mut *CxxVector::element((&mut grid).bind_lvalue(), (0_usize))).bind_lvalue(),
         (<RvalueRef<i32>>::bind(&mut (1)),),
     );
-    &mut *CxxVector::emplace_back::<Instantiations, _>(
+    &mut *CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (&mut *CxxVector::element((&mut grid).bind_lvalue(), (0_usize))).bind_lvalue(),
         (<RvalueRef<i32>>::bind(&mut (2)),),
     );
-    &mut *CxxVector::emplace_back::<Instantiations, _>(
+    &mut *CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (&mut *CxxVector::element((&mut grid).bind_lvalue(), (1_usize))).bind_lvalue(),
         (<RvalueRef<i32>>::bind(&mut (3)),),
     );
@@ -642,7 +642,7 @@ unsafe fn main_0() -> i32 {
         Owner {
             p: {
                 let mut __value = Box::new(<i32>::zero_init());
-                <i32 as ConstructibleFrom<_, Instantiations>>::construct_from(
+                <i32 as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
                     &raw mut *__value,
                     (<RvalueRef<i32>>::bind(temporary!(__tmp_9 = 1)),),
                 );
@@ -658,7 +658,7 @@ unsafe fn main_0() -> i32 {
         Owner {
             p: {
                 let mut __value = Box::new(<i32>::zero_init());
-                <i32 as ConstructibleFrom<_, Instantiations>>::construct_from(
+                <i32 as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
                     &raw mut *__value,
                     (<RvalueRef<i32>>::bind(temporary!(__tmp_10 = 2)),),
                 );
@@ -682,8 +682,10 @@ unsafe fn main_0() -> i32 {
     );
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
 }
-pub struct Instantiations;
-impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<i32>,), Instantiations> for Tracked {
+pub struct OrphanRuleMarker;
+impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<i32>,), OrphanRuleMarker>
+    for Tracked
+{
     unsafe fn emplace_construct(
         a: LvalueRef<CxxAllocator<Self>>,
         p: *mut Self,
@@ -699,7 +701,7 @@ impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<i32>,), Instantiat
         });
     }
 }
-impl ConstructibleFrom<(RvalueRef<i32>,), Instantiations> for i32 {
+impl ConstructibleFrom<(RvalueRef<i32>,), OrphanRuleMarker> for i32 {
     unsafe fn construct_from(p: *mut i32, __args: (RvalueRef<i32>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut i32);

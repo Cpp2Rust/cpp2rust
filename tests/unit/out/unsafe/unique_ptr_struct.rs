@@ -30,7 +30,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: Point = ZeroInitialization::zero_init());
         {
             let mut __value = Box::new(<Point>::zero_init());
-            <Point as ConstructibleFrom<_, Instantiations>>::construct_from(
+            <Point as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
                 &raw mut *__value,
                 (<RvalueRef<Point>>::bind(temporary!(
                     __tmp_0 = Point { x: 3, y: 4 }
@@ -64,8 +64,8 @@ unsafe fn main_0() -> i32 {
     assert!(((s) == (30)));
     return 0;
 }
-pub struct Instantiations;
-impl ConstructibleFrom<(RvalueRef<Self>,), Instantiations> for Point {
+pub struct OrphanRuleMarker;
+impl ConstructibleFrom<(RvalueRef<Self>,), OrphanRuleMarker> for Point {
     unsafe fn construct_from(p: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);

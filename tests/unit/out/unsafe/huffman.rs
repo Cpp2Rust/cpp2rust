@@ -260,7 +260,7 @@ pub unsafe fn AllocMinHeap_1(__return: *mut Option<Box<MinHeap>>, mut capacity: 
         temporary!(__tmp_0: MinHeap = ZeroInitialization::zero_init());
         {
             let mut __value = Box::new(<MinHeap>::zero_init());
-            <MinHeap as ConstructibleFrom<_, Instantiations>>::construct_from(
+            <MinHeap as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
                 &raw mut *__value,
                 (<RvalueRef<MinHeap>>::bind(temporary!(
                     __tmp_0 = MinHeap {
@@ -561,8 +561,8 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
-pub struct Instantiations;
-impl ConstructibleFrom<(RvalueRef<Self>,), Instantiations> for MinHeap {
+pub struct OrphanRuleMarker;
+impl ConstructibleFrom<(RvalueRef<Self>,), OrphanRuleMarker> for MinHeap {
     unsafe fn construct_from(p: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);

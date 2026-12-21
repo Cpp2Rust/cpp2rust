@@ -417,7 +417,7 @@ unsafe fn main_0() -> i32 {
         (m3).emplace(map_emplace_constructed::<
             (i32, i32),
             CxxAllocator<(i32, i32)>,
-            Instantiations,
+            OrphanRuleMarker,
             _,
         >((
             <RvalueRef<i32>>::bind(&mut (1)),
@@ -431,7 +431,7 @@ unsafe fn main_0() -> i32 {
         (m3).emplace(map_emplace_constructed::<
             (i32, i32),
             CxxAllocator<(i32, i32)>,
-            Instantiations,
+            OrphanRuleMarker,
             _,
         >((
             <RvalueRef<i32>>::bind(&mut (1)),
@@ -445,7 +445,7 @@ unsafe fn main_0() -> i32 {
     (m3).emplace(map_emplace_constructed::<
         (i32, i32),
         CxxAllocator<(i32, i32)>,
-        Instantiations,
+        OrphanRuleMarker,
         _,
     >((<RvalueRef<(i32, i32)>>::bind(&mut (((4), (5)))),)));
     assert!((((m3).len()) == (2_usize)));
@@ -472,7 +472,7 @@ unsafe fn main_0() -> i32 {
                 (m3).emplace(map_emplace_constructed::<
                     (i32, i32),
                     CxxAllocator<(i32, i32)>,
-                    Instantiations,
+                    OrphanRuleMarker,
                     _,
                 >((
                     <RvalueRef<i32>>::bind(temporary!(__tmp_21 = 6)),
@@ -489,7 +489,9 @@ unsafe fn main_0() -> i32 {
         {
             let __args = (<RvalueRef<i32>>::bind(temporary!(__tmp_23 = 9)),);
             (m3).try_emplace((key1), || {
-                map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, Instantiations, _>(__args)
+                map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, OrphanRuleMarker, _>(
+                    __args,
+                )
             })
         }
     };
@@ -503,7 +505,9 @@ unsafe fn main_0() -> i32 {
         {
             let __args = (<RvalueRef<i32>>::bind(temporary!(__tmp_24 = 9)),);
             (m3).try_emplace((key8), || {
-                map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, Instantiations, _>(__args)
+                map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, OrphanRuleMarker, _>(
+                    __args,
+                )
             })
         }
     };
@@ -523,7 +527,7 @@ unsafe fn main_0() -> i32 {
                 <RvalueRef<i32>>::bind(temporary!(__tmp_26 = 4)),
             );
             (points).try_emplace((key1), || {
-                map_emplace_constructed::<Point, CxxAllocator<(i32, Point)>, Instantiations, _>(
+                map_emplace_constructed::<Point, CxxAllocator<(i32, Point)>, OrphanRuleMarker, _>(
                     __args,
                 )
             })
@@ -537,7 +541,7 @@ unsafe fn main_0() -> i32 {
         (points).emplace(map_emplace_constructed::<
             (i32, Point),
             CxxAllocator<(i32, Point)>,
-            Instantiations,
+            OrphanRuleMarker,
             _,
         >((
             <LvalueRef<i32>>::bind(&mut key8),
@@ -621,12 +625,12 @@ unsafe fn main_0() -> i32 {
     }
     return 0;
 }
-pub struct Instantiations;
+pub struct OrphanRuleMarker;
 impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(i32, i32)>,
         (RvalueRef<i32>, RvalueRef<i32>),
-        Instantiations,
+        OrphanRuleMarker,
     > for (i32, i32)
 {
     unsafe fn emplace_construct(
@@ -645,7 +649,7 @@ impl
         });
     }
 }
-impl Cpp17EmplaceConstructible<CxxAllocator<(i32, i32)>, (RvalueRef<(i32, i32)>,), Instantiations>
+impl Cpp17EmplaceConstructible<CxxAllocator<(i32, i32)>, (RvalueRef<(i32, i32)>,), OrphanRuleMarker>
     for (i32, i32)
 {
     unsafe fn emplace_construct(
@@ -672,7 +676,7 @@ impl Cpp17EmplaceConstructible<CxxAllocator<(i32, i32)>, (RvalueRef<(i32, i32)>,
         });
     }
 }
-impl Cpp17EmplaceConstructible<CxxAllocator<(i32, i32)>, (RvalueRef<i32>,), Instantiations>
+impl Cpp17EmplaceConstructible<CxxAllocator<(i32, i32)>, (RvalueRef<i32>,), OrphanRuleMarker>
     for i32
 {
     unsafe fn emplace_construct(
@@ -694,7 +698,7 @@ impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(i32, Self)>,
         (RvalueRef<i32>, RvalueRef<i32>),
-        Instantiations,
+        OrphanRuleMarker,
     > for Point
 {
     unsafe fn emplace_construct(
@@ -717,7 +721,7 @@ impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(i32, Point)>,
         (LvalueRef<i32>, RvalueRef<Point>),
-        Instantiations,
+        OrphanRuleMarker,
     > for (i32, Point)
 {
     unsafe fn emplace_construct(

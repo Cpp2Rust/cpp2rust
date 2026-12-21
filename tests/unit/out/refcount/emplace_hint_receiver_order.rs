@@ -97,7 +97,7 @@ fn main_0() -> i32 {
                                 let __entry = map_emplace_constructed::<
                                     (Value<i32>, Value<CxxVector<i32>>),
                                     CxxAllocator<(Value<i32>, Value<CxxVector<i32>>)>,
-                                    Instantiations,
+                                    OrphanRuleMarker,
                                     _,
                                 >((
                                     <RvalueRef<i32>>::bind(temporary!(
@@ -148,7 +148,7 @@ fn main_0() -> i32 {
                                 let __entry = map_emplace_constructed::<
                                     (Value<i32>, Value<CxxVector<i32>>),
                                     CxxAllocator<(Value<i32>, Value<CxxVector<i32>>)>,
-                                    Instantiations,
+                                    OrphanRuleMarker,
                                     _,
                                 >((
                                     <RvalueRef<i32>>::bind(temporary!(
@@ -188,12 +188,12 @@ fn main_0() -> i32 {
     }
     0
 }
-pub struct Instantiations;
+pub struct OrphanRuleMarker;
 impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(Value<i32>, Value<CxxVector<i32>>)>,
         (RvalueRef<i32>, LvalueRef<CxxVector<i32>>),
-        Instantiations,
+        OrphanRuleMarker,
     > for (Value<i32>, Value<CxxVector<i32>>)
 {
     fn emplace_construct(

@@ -317,7 +317,7 @@ pub fn size_t_in_rules_3() {
         (v.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(((*k.borrow()) as u64)))).as_pointer()).bind_lvalue_const(),
     );
-    CxxVector::emplace_back::<Instantiations, _>(
+    CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (v.as_pointer()).bind_lvalue(),
         (<LvalueRef<u64>>::bind(
             (k.as_pointer()).reinterpret_cast::<u64>(),
@@ -389,7 +389,7 @@ pub fn size_t_in_rules_3() {
         let __entry = map_emplace_constructed::<
             (Value<u64>, Value<u64>),
             CxxAllocator<(Value<u64>, Value<u64>)>,
-            Instantiations,
+            OrphanRuleMarker,
             _,
         >((
             <LvalueRef<u64>>::bind((k.as_pointer()).reinterpret_cast::<u64>()),
@@ -855,8 +855,8 @@ fn main_0() -> i32 {
     ({ size_t_in_rules_3() });
     return 0;
 }
-pub struct Instantiations;
-impl Cpp17EmplaceConstructible<CxxAllocator<u64>, (LvalueRef<u64>,), Instantiations> for u64 {
+pub struct OrphanRuleMarker;
+impl Cpp17EmplaceConstructible<CxxAllocator<u64>, (LvalueRef<u64>,), OrphanRuleMarker> for u64 {
     fn emplace_construct(a: LvalueRef<CxxAllocator<u64>>, p: Ptr<u64>, __args: (LvalueRef<u64>,)) {
         let (args,) = __args;
         let a = a.as_pointer();
@@ -872,7 +872,7 @@ impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(Value<u64>, Value<u64>)>,
         (LvalueRef<u64>, LvalueRef<u64>),
-        Instantiations,
+        OrphanRuleMarker,
     > for (Value<u64>, Value<u64>)
 {
     fn emplace_construct(

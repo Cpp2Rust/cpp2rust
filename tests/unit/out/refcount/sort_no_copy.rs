@@ -191,25 +191,25 @@ fn main_0() -> i32 {
         ()
     ));
     CxxVector::reserve((vec_.as_pointer()).bind_lvalue(), (4_usize));
-    CxxVector::emplace_back::<Instantiations, _>(
+    CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (vec_.as_pointer()).bind_lvalue(),
         (<RvalueRef<i32>>::bind(
             (Rc::new(RefCell::new(2))).as_pointer(),
         ),),
     );
-    CxxVector::emplace_back::<Instantiations, _>(
+    CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (vec_.as_pointer()).bind_lvalue(),
         (<RvalueRef<i32>>::bind(
             (Rc::new(RefCell::new(7))).as_pointer(),
         ),),
     );
-    CxxVector::emplace_back::<Instantiations, _>(
+    CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (vec_.as_pointer()).bind_lvalue(),
         (<RvalueRef<i32>>::bind(
             (Rc::new(RefCell::new(1))).as_pointer(),
         ),),
     );
-    CxxVector::emplace_back::<Instantiations, _>(
+    CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (vec_.as_pointer()).bind_lvalue(),
         (<RvalueRef<i32>>::bind(
             (Rc::new(RefCell::new(8))).as_pointer(),
@@ -378,19 +378,19 @@ fn main_0() -> i32 {
     let _dtor_bags = std::mem::DropGuard::new(bags.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    CxxVector::emplace_back::<Instantiations, _>(
+    CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (field_ptr!(bags.decay().offset(0), items)).bind_lvalue(),
         (<RvalueRef<i32>>::bind(
             (Rc::new(RefCell::new(1))).as_pointer(),
         ),),
     );
-    CxxVector::emplace_back::<Instantiations, _>(
+    CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (field_ptr!(bags.decay().offset(0), items)).bind_lvalue(),
         (<RvalueRef<i32>>::bind(
             (Rc::new(RefCell::new(2))).as_pointer(),
         ),),
     );
-    CxxVector::emplace_back::<Instantiations, _>(
+    CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (field_ptr!(bags.decay().offset(2), items)).bind_lvalue(),
         (<RvalueRef<i32>>::bind(
             (Rc::new(RefCell::new(3))).as_pointer(),
@@ -437,7 +437,7 @@ fn main_0() -> i32 {
         (bag_vec.clone()),
         ((3_usize),)
     ));
-    CxxVector::emplace_back::<Instantiations, _>(
+    CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (field_ptr!(
             CxxVector::element((bag_vec.as_pointer()).bind_lvalue(), (1_usize)),
             items
@@ -447,7 +447,7 @@ fn main_0() -> i32 {
             (Rc::new(RefCell::new(4))).as_pointer(),
         ),),
     );
-    CxxVector::emplace_back::<Instantiations, _>(
+    CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (field_ptr!(
             CxxVector::element((bag_vec.as_pointer()).bind_lvalue(), (1_usize)),
             items
@@ -457,7 +457,7 @@ fn main_0() -> i32 {
             (Rc::new(RefCell::new(5))).as_pointer(),
         ),),
     );
-    CxxVector::emplace_back::<Instantiations, _>(
+    CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (field_ptr!(
             CxxVector::element((bag_vec.as_pointer()).bind_lvalue(), (2_usize)),
             items
@@ -743,19 +743,19 @@ fn main_0() -> i32 {
         (CxxVector<MoveOnly>),
         |moves| Constructor::construct((moves.clone()), ())
     );
-    CxxVector::emplace_back::<Instantiations, _>(
+    CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (moves.as_pointer()).bind_lvalue(),
         (<RvalueRef<i32>>::bind(
             (Rc::new(RefCell::new(3))).as_pointer(),
         ),),
     );
-    CxxVector::emplace_back::<Instantiations, _>(
+    CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (moves.as_pointer()).bind_lvalue(),
         (<RvalueRef<i32>>::bind(
             (Rc::new(RefCell::new(1))).as_pointer(),
         ),),
     );
-    CxxVector::emplace_back::<Instantiations, _>(
+    CxxVector::emplace_back::<OrphanRuleMarker, _>(
         (moves.as_pointer()).bind_lvalue(),
         (<RvalueRef<i32>>::bind(
             (Rc::new(RefCell::new(2))).as_pointer(),
@@ -855,8 +855,10 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
             .write(({ operator_lt_1(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }));
     }
 }
-pub struct Instantiations;
-impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<i32>,), Instantiations> for Tracked {
+pub struct OrphanRuleMarker;
+impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<i32>,), OrphanRuleMarker>
+    for Tracked
+{
     fn emplace_construct(
         a: LvalueRef<CxxAllocator<Self>>,
         p: Ptr<Self>,
@@ -899,7 +901,9 @@ impl LessThanComparable<Self, LvalueRef<Self>, LvalueRef<Self>> for Bag {
             .write(({ operator_lt_4(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }));
     }
 }
-impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<i32>,), Instantiations> for MoveOnly {
+impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<i32>,), OrphanRuleMarker>
+    for MoveOnly
+{
     fn emplace_construct(
         a: LvalueRef<CxxAllocator<Self>>,
         p: Ptr<Self>,

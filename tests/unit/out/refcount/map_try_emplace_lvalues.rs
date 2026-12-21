@@ -119,7 +119,7 @@ impl Owner {
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, ptr).write({
             let __value: Value<Temporary> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            <Temporary as ConstructibleFrom<_, Instantiations>>::construct_from(
+            <Temporary as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
                 __value.as_pointer(),
                 (),
             );
@@ -240,7 +240,7 @@ thread_local!(
                         Rc::new(RefCell::new(map_emplace_constructed::<
                             i32,
                             CxxAllocator<(Value<i32>, Value<i32>)>,
-                            Instantiations,
+                            OrphanRuleMarker,
                             _,
                         >(__args))),
                     )
@@ -290,7 +290,7 @@ thread_local!(
                     Rc::new(RefCell::new(map_emplace_constructed::<
                         i32,
                         CxxAllocator<(Value<i32>, Value<i32>)>,
-                        Instantiations,
+                        OrphanRuleMarker,
                         _,
                     >(__args))),
                 )
@@ -315,7 +315,7 @@ thread_local!(
                         __tmp_4 = Rc::new(RefCell::new({
                             let __value: Value<Temporary> =
                                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            <Temporary as ConstructibleFrom<_, Instantiations>>::construct_from(
+                            <Temporary as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
                                 __value.as_pointer(),
                                 (),
                             );
@@ -341,7 +341,7 @@ thread_local!(
                         Rc::new(RefCell::new(map_emplace_constructed::<
                             i32,
                             CxxAllocator<(Value<i32>, Value<i32>)>,
-                            Instantiations,
+                            OrphanRuleMarker,
                             _,
                         >(__args))),
                     )
@@ -444,7 +444,7 @@ fn main_0() -> i32 {
                         Rc::new(RefCell::new(map_emplace_constructed::<
                             Item,
                             CxxAllocator<(Value<i32>, Value<Item>)>,
-                            Instantiations,
+                            OrphanRuleMarker,
                             _,
                         >(__args))),
                     )
@@ -484,7 +484,7 @@ fn main_0() -> i32 {
                         Rc::new(RefCell::new(map_emplace_constructed::<
                             Item,
                             CxxAllocator<(Value<i32>, Value<Item>)>,
-                            Instantiations,
+                            OrphanRuleMarker,
                             _,
                         >(__args))),
                     )
@@ -529,7 +529,7 @@ fn main_0() -> i32 {
                         Rc::new(RefCell::new(map_emplace_constructed::<
                             Item,
                             CxxAllocator<(Value<i32>, Value<Item>)>,
-                            Instantiations,
+                            OrphanRuleMarker,
                             _,
                         >(__args))),
                     )
@@ -571,7 +571,7 @@ fn main_0() -> i32 {
                         Rc::new(RefCell::new(map_emplace_constructed::<
                             Item,
                             CxxAllocator<(Value<i32>, Value<Item>)>,
-                            Instantiations,
+                            OrphanRuleMarker,
                             _,
                         >(__args))),
                     )
@@ -614,7 +614,7 @@ fn main_0() -> i32 {
                         Rc::new(RefCell::new(map_emplace_constructed::<
                             Item,
                             CxxAllocator<(Value<i32>, Value<Item>)>,
-                            Instantiations,
+                            OrphanRuleMarker,
                             _,
                         >(__args))),
                     )
@@ -673,7 +673,7 @@ fn main_0() -> i32 {
                         Rc::new(RefCell::new(map_emplace_constructed::<
                             Item,
                             CxxAllocator<(Value<i32>, Value<Item>)>,
-                            Instantiations,
+                            OrphanRuleMarker,
                             _,
                         >(__args))),
                     )
@@ -713,7 +713,7 @@ fn main_0() -> i32 {
                         Rc::new(RefCell::new(map_emplace_constructed::<
                             Item,
                             CxxAllocator<(Value<i32>, Value<Item>)>,
-                            Instantiations,
+                            OrphanRuleMarker,
                             _,
                         >(__args))),
                     )
@@ -754,7 +754,7 @@ fn main_0() -> i32 {
                         Rc::new(RefCell::new(map_emplace_constructed::<
                             Item,
                             CxxAllocator<(Value<i32>, Value<Item>)>,
-                            Instantiations,
+                            OrphanRuleMarker,
                             _,
                         >(__args))),
                     )
@@ -802,7 +802,7 @@ fn main_0() -> i32 {
                         Rc::new(RefCell::new(map_emplace_constructed::<
                             Item,
                             CxxAllocator<(Value<i32>, Value<Item>)>,
-                            Instantiations,
+                            OrphanRuleMarker,
                             _,
                         >(__args))),
                     )
@@ -852,7 +852,7 @@ fn main_0() -> i32 {
                         Rc::new(RefCell::new(map_emplace_constructed::<
                             Item,
                             CxxAllocator<(Value<i32>, Value<Item>)>,
-                            Instantiations,
+                            OrphanRuleMarker,
                             _,
                         >(__args))),
                     )
@@ -890,7 +890,7 @@ fn main_0() -> i32 {
                         Rc::new(RefCell::new(map_emplace_constructed::<
                             Item,
                             CxxAllocator<(Value<i32>, Value<Item>)>,
-                            Instantiations,
+                            OrphanRuleMarker,
                             _,
                         >(__args))),
                     )
@@ -927,7 +927,7 @@ fn main_0() -> i32 {
                     Rc::new(RefCell::new(map_emplace_constructed::<
                         u32,
                         CxxAllocator<(Value<i32>, Value<u32>)>,
-                        Instantiations,
+                        OrphanRuleMarker,
                         _,
                     >(__args))),
                 )
@@ -976,7 +976,7 @@ fn main_0() -> i32 {
                     Rc::new(RefCell::new(map_emplace_constructed::<
                         u32,
                         CxxAllocator<(Value<i32>, Value<u32>)>,
-                        Instantiations,
+                        OrphanRuleMarker,
                         _,
                     >(__args))),
                 )
@@ -1030,7 +1030,7 @@ fn main_0() -> i32 {
                     Rc::new(RefCell::new(map_emplace_constructed::<
                         i32,
                         CxxAllocator<(Value<i32>, Value<i32>)>,
-                        Instantiations,
+                        OrphanRuleMarker,
                         _,
                     >(__args))),
                 )
@@ -1080,7 +1080,7 @@ fn main_0() -> i32 {
                     Rc::new(RefCell::new(map_emplace_constructed::<
                         i32,
                         CxxAllocator<(Value<i32>, Value<i32>)>,
-                        Instantiations,
+                        OrphanRuleMarker,
                         _,
                     >(__args))),
                 )
@@ -1130,7 +1130,7 @@ fn main_0() -> i32 {
                     Rc::new(RefCell::new(map_emplace_constructed::<
                         Ptr<i32>,
                         CxxAllocator<(Value<i32>, Value<Ptr<i32>>)>,
-                        Instantiations,
+                        OrphanRuleMarker,
                         _,
                     >(__args))),
                 )
@@ -1212,7 +1212,7 @@ fn main_0() -> i32 {
                                 Rc::new(RefCell::new(map_emplace_constructed::<
                                     i32,
                                     CxxAllocator<(Value<i32>, Value<i32>)>,
-                                    Instantiations,
+                                    OrphanRuleMarker,
                                     _,
                                 >(__args))),
                             )
@@ -1245,7 +1245,7 @@ fn main_0() -> i32 {
                                 Rc::new(RefCell::new(map_emplace_constructed::<
                                     i32,
                                     CxxAllocator<(Value<i32>, Value<i32>)>,
-                                    Instantiations,
+                                    OrphanRuleMarker,
                                     _,
                                 >(__args))),
                             )
@@ -1278,7 +1278,7 @@ fn main_0() -> i32 {
                                 Rc::new(RefCell::new(map_emplace_constructed::<
                                     i32,
                                     CxxAllocator<(Value<i32>, Value<i32>)>,
-                                    Instantiations,
+                                    OrphanRuleMarker,
                                     _,
                                 >(__args))),
                             )
@@ -1311,7 +1311,7 @@ fn main_0() -> i32 {
                                 Rc::new(RefCell::new(map_emplace_constructed::<
                                     i32,
                                     CxxAllocator<(Value<i32>, Value<i32>)>,
-                                    Instantiations,
+                                    OrphanRuleMarker,
                                     _,
                                 >(__args))),
                             )
@@ -1345,7 +1345,7 @@ fn main_0() -> i32 {
                                 Rc::new(RefCell::new(map_emplace_constructed::<
                                     i32,
                                     CxxAllocator<(Value<i32>, Value<i32>)>,
-                                    Instantiations,
+                                    OrphanRuleMarker,
                                     _,
                                 >(__args))),
                             )
@@ -1377,7 +1377,7 @@ fn main_0() -> i32 {
                                 Rc::new(RefCell::new(map_emplace_constructed::<
                                     i32,
                                     CxxAllocator<(Value<i32>, Value<i32>)>,
-                                    Instantiations,
+                                    OrphanRuleMarker,
                                     _,
                                 >(__args))),
                             )
@@ -1520,7 +1520,7 @@ fn main_0() -> i32 {
                                                 Rc::new(RefCell::new(map_emplace_constructed::<
                                                     Item,
                                                     CxxAllocator<(Value<i32>, Value<Item>)>,
-                                                    Instantiations,
+                                                    OrphanRuleMarker,
                                                     _,
                                                 >(
                                                     __args
@@ -1571,7 +1571,7 @@ fn main_0() -> i32 {
                                                 Rc::new(RefCell::new(map_emplace_constructed::<
                                                     Item,
                                                     CxxAllocator<(Value<i32>, Value<Item>)>,
-                                                    Instantiations,
+                                                    OrphanRuleMarker,
                                                     _,
                                                 >(
                                                     __args
@@ -1624,7 +1624,7 @@ fn main_0() -> i32 {
                                                 Rc::new(RefCell::new(map_emplace_constructed::<
                                                     Item,
                                                     CxxAllocator<(Value<i32>, Value<Item>)>,
-                                                    Instantiations,
+                                                    OrphanRuleMarker,
                                                     _,
                                                 >(
                                                     __args
@@ -1788,7 +1788,7 @@ fn main_0() -> i32 {
                                     Rc::new(RefCell::new(map_emplace_constructed::<
                                         i32,
                                         CxxAllocator<(Value<i32>, Value<i32>)>,
-                                        Instantiations,
+                                        OrphanRuleMarker,
                                         _,
                                     >(
                                         __args
@@ -1826,7 +1826,7 @@ fn main_0() -> i32 {
                                     Rc::new(RefCell::new(map_emplace_constructed::<
                                         i32,
                                         CxxAllocator<(Value<i32>, Value<i32>)>,
-                                        Instantiations,
+                                        OrphanRuleMarker,
                                         _,
                                     >(
                                         __args
@@ -1865,7 +1865,7 @@ fn main_0() -> i32 {
                                     Rc::new(RefCell::new(map_emplace_constructed::<
                                         i32,
                                         CxxAllocator<(Value<i32>, Value<i32>)>,
-                                        Instantiations,
+                                        OrphanRuleMarker,
                                         _,
                                     >(
                                         __args
@@ -1947,7 +1947,7 @@ fn main_0() -> i32 {
                                                 Rc::new(RefCell::new(map_emplace_constructed::<
                                                     Held,
                                                     CxxAllocator<(Value<i32>, Value<Held>)>,
-                                                    Instantiations,
+                                                    OrphanRuleMarker,
                                                     _,
                                                 >(
                                                     __args
@@ -1999,7 +1999,7 @@ fn main_0() -> i32 {
                                                         map_emplace_constructed::<
                                                             Held,
                                                             CxxAllocator<(Value<i32>, Value<Held>)>,
-                                                            Instantiations,
+                                                            OrphanRuleMarker,
                                                             _,
                                                         >(
                                                             __args
@@ -2066,7 +2066,7 @@ fn main_0() -> i32 {
                                                         map_emplace_constructed::<
                                                             Held,
                                                             CxxAllocator<(Value<i32>, Value<Held>)>,
-                                                            Instantiations,
+                                                            OrphanRuleMarker,
                                                             _,
                                                         >(
                                                             __args
@@ -2126,7 +2126,7 @@ fn main_0() -> i32 {
                                                         map_emplace_constructed::<
                                                             Held,
                                                             CxxAllocator<(Value<i32>, Value<Held>)>,
-                                                            Instantiations,
+                                                            OrphanRuleMarker,
                                                             _,
                                                         >(
                                                             __args
@@ -2201,7 +2201,7 @@ fn main_0() -> i32 {
                     temporary!(__tmp_76: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
                         let __args = (<LvalueRef<i32>>::bind({
-                            field_ptr!(((*temporary!(__tmp_76 = Rc::new(RefCell::new({let __value: Value<Temporary > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); <Temporary  as ConstructibleFrom<_, Instantiations>>::construct_from(__value.as_pointer(), ()); Some(__value)} ))) .upgrade().deref()) ).as_pointer() , n)
+                            field_ptr!(((*temporary!(__tmp_76 = Rc::new(RefCell::new({let __value: Value<Temporary > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); <Temporary  as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(__value.as_pointer(), ()); Some(__value)} ))) .upgrade().deref()) ).as_pointer() , n)
                         }),);
                         let (__it, __inserted) = Map::emplace(
                             (values.as_pointer()).bind_lvalue().as_pointer(),
@@ -2214,7 +2214,7 @@ fn main_0() -> i32 {
                                     Rc::new(RefCell::new(map_emplace_constructed::<
                                         i32,
                                         CxxAllocator<(Value<i32>, Value<i32>)>,
-                                        Instantiations,
+                                        OrphanRuleMarker,
                                         _,
                                     >(
                                         __args
@@ -2235,7 +2235,7 @@ fn main_0() -> i32 {
                     temporary!(__tmp_77: Value<Option<Value<Nested>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
                         let __args = (<LvalueRef<i32>>::bind({
-                            field_ptr!(field_ptr!(((*temporary!(__tmp_77 = Rc::new(RefCell::new({let __value: Value<Nested > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); <Nested  as ConstructibleFrom<_, Instantiations>>::construct_from(__value.as_pointer(), ()); Some(__value)} ))) .upgrade().deref()) ).as_pointer() , inner) , n)
+                            field_ptr!(field_ptr!(((*temporary!(__tmp_77 = Rc::new(RefCell::new({let __value: Value<Nested > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); <Nested  as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(__value.as_pointer(), ()); Some(__value)} ))) .upgrade().deref()) ).as_pointer() , inner) , n)
                         }),);
                         let (__it, __inserted) = Map::emplace(
                             (values.as_pointer()).bind_lvalue().as_pointer(),
@@ -2248,7 +2248,7 @@ fn main_0() -> i32 {
                                     Rc::new(RefCell::new(map_emplace_constructed::<
                                         i32,
                                         CxxAllocator<(Value<i32>, Value<i32>)>,
-                                        Instantiations,
+                                        OrphanRuleMarker,
                                         _,
                                     >(
                                         __args
@@ -2269,7 +2269,7 @@ fn main_0() -> i32 {
                     temporary!(__tmp_78: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
                         let __args = (<LvalueRef<i32>>::bind({
-                            array_field_ptr!(((*temporary!(__tmp_78 = Rc::new(RefCell::new({let __value: Value<Temporary > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); <Temporary  as ConstructibleFrom<_, Instantiations>>::construct_from(__value.as_pointer(), ()); Some(__value)} ))) .upgrade().deref()) ).as_pointer() , data) . offset ( ( index . postfix_inc () ) as isize )
+                            array_field_ptr!(((*temporary!(__tmp_78 = Rc::new(RefCell::new({let __value: Value<Temporary > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); <Temporary  as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(__value.as_pointer(), ()); Some(__value)} ))) .upgrade().deref()) ).as_pointer() , data) . offset ( ( index . postfix_inc () ) as isize )
                         }),);
                         let (__it, __inserted) = Map::emplace(
                             (values.as_pointer()).bind_lvalue().as_pointer(),
@@ -2282,7 +2282,7 @@ fn main_0() -> i32 {
                                     Rc::new(RefCell::new(map_emplace_constructed::<
                                         i32,
                                         CxxAllocator<(Value<i32>, Value<i32>)>,
-                                        Instantiations,
+                                        OrphanRuleMarker,
                                         _,
                                     >(
                                         __args
@@ -2303,7 +2303,7 @@ fn main_0() -> i32 {
                     temporary!(__tmp_79: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
                         let __args = (<LvalueRef<i32>>::bind({
-                            field_ptr!(((*temporary!(__tmp_79 = Rc::new(RefCell::new({let __value: Value<Temporary > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); <Temporary  as ConstructibleFrom<_, Instantiations>>::construct_from(__value.as_pointer(), ()); Some(__value)} ))) .upgrade().deref()) ).as_pointer() , n)
+                            field_ptr!(((*temporary!(__tmp_79 = Rc::new(RefCell::new({let __value: Value<Temporary > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); <Temporary  as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(__value.as_pointer(), ()); Some(__value)} ))) .upgrade().deref()) ).as_pointer() , n)
                         }),);
                         let (__it, __inserted) = Map::emplace(
                             (values.as_pointer()).bind_lvalue().as_pointer(),
@@ -2316,7 +2316,7 @@ fn main_0() -> i32 {
                                     Rc::new(RefCell::new(map_emplace_constructed::<
                                         i32,
                                         CxxAllocator<(Value<i32>, Value<i32>)>,
-                                        Instantiations,
+                                        OrphanRuleMarker,
                                         _,
                                     >(
                                         __args
@@ -2337,7 +2337,7 @@ fn main_0() -> i32 {
                     temporary!(__tmp_80: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
                         let __args = (<LvalueRef<i32>>::bind({
-                            field_ptr!(( ((*temporary!(__tmp_80 = Rc::new(RefCell::new({let __value: Value<Temporary > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); <Temporary  as ConstructibleFrom<_, Instantiations>>::construct_from(__value.as_pointer(), ()); Some(__value)} ))) .upgrade().deref()) ).as_pointer() ) , n)
+                            field_ptr!(( ((*temporary!(__tmp_80 = Rc::new(RefCell::new({let __value: Value<Temporary > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); <Temporary  as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(__value.as_pointer(), ()); Some(__value)} ))) .upgrade().deref()) ).as_pointer() ) , n)
                         }),);
                         let (__it, __inserted) = Map::emplace(
                             (values.as_pointer()).bind_lvalue().as_pointer(),
@@ -2350,7 +2350,7 @@ fn main_0() -> i32 {
                                     Rc::new(RefCell::new(map_emplace_constructed::<
                                         i32,
                                         CxxAllocator<(Value<i32>, Value<i32>)>,
-                                        Instantiations,
+                                        OrphanRuleMarker,
                                         _,
                                     >(
                                         __args
@@ -2379,7 +2379,7 @@ fn main_0() -> i32 {
                                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
                                         <Option<Value<Temporary>> as ConstructibleFrom<
                                             _,
-                                            Instantiations,
+                                            OrphanRuleMarker,
                                         >>::construct_from(
                                             __value.as_pointer(),
                                             (<RvalueRef<Option<Value<Temporary>>>>::bind(
@@ -2391,7 +2391,7 @@ fn main_0() -> i32 {
                                                             ));
                                                         <Temporary as ConstructibleFrom<
                                                             _,
-                                                            Instantiations,
+                                                            OrphanRuleMarker,
                                                         >>::construct_from(
                                                             __value.as_pointer(),
                                                             (),
@@ -2424,7 +2424,7 @@ fn main_0() -> i32 {
                                     Rc::new(RefCell::new(map_emplace_constructed::<
                                         i32,
                                         CxxAllocator<(Value<i32>, Value<i32>)>,
-                                        Instantiations,
+                                        OrphanRuleMarker,
                                         _,
                                     >(
                                         __args
@@ -2500,7 +2500,7 @@ fn main_0() -> i32 {
                                                 Rc::new(RefCell::new(map_emplace_constructed::<
                                                     Held,
                                                     CxxAllocator<(Value<i32>, Value<Held>)>,
-                                                    Instantiations,
+                                                    OrphanRuleMarker,
                                                     _,
                                                 >(
                                                     __args
@@ -2533,7 +2533,7 @@ fn main_0() -> i32 {
                                                                 ));
                                                             <Temporary as ConstructibleFrom<
                                                                 _,
-                                                                Instantiations,
+                                                                OrphanRuleMarker,
                                                             >>::construct_from(
                                                                 __value.as_pointer(),
                                                                 (),
@@ -2556,7 +2556,7 @@ fn main_0() -> i32 {
                                                                 ));
                                                             <Temporary as ConstructibleFrom<
                                                                 _,
-                                                                Instantiations,
+                                                                OrphanRuleMarker,
                                                             >>::construct_from(
                                                                 __value.as_pointer(),
                                                                 (),
@@ -2584,7 +2584,7 @@ fn main_0() -> i32 {
                                                         map_emplace_constructed::<
                                                             Held,
                                                             CxxAllocator<(Value<i32>, Value<Held>)>,
-                                                            Instantiations,
+                                                            OrphanRuleMarker,
                                                             _,
                                                         >(
                                                             __args
@@ -2652,7 +2652,7 @@ fn main_0() -> i32 {
                                                         map_emplace_constructed::<
                                                             Held,
                                                             CxxAllocator<(Value<i32>, Value<Held>)>,
-                                                            Instantiations,
+                                                            OrphanRuleMarker,
                                                             _,
                                                         >(
                                                             __args
@@ -2713,7 +2713,7 @@ fn main_0() -> i32 {
                     __tmp_86 = Rc::new(RefCell::new({
                         let __value: Value<Noncopy> =
                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        <Noncopy as ConstructibleFrom<_, Instantiations>>::construct_from(
+                        <Noncopy as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
                             __value.as_pointer(),
                             (),
                         );
@@ -2734,7 +2734,7 @@ fn main_0() -> i32 {
                                 Value<i32>,
                                 Value<(Value<Option<Value<Noncopy>>>, Value<i32>)>,
                             )>,
-                            Instantiations,
+                            OrphanRuleMarker,
                             _,
                         >(__args))),
                     )
@@ -2763,7 +2763,7 @@ fn main_0() -> i32 {
                     __tmp_88 = Rc::new(RefCell::new({
                         let __value: Value<Noncopy> =
                             Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                        <Noncopy as ConstructibleFrom<_, Instantiations>>::construct_from(
+                        <Noncopy as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
                             __value.as_pointer(),
                             (),
                         );
@@ -2784,7 +2784,7 @@ fn main_0() -> i32 {
                                 Value<i32>,
                                 Value<(Value<Option<Value<Noncopy>>>, Value<i32>)>,
                             )>,
-                            Instantiations,
+                            OrphanRuleMarker,
                             _,
                         >(__args))),
                     )
@@ -2850,7 +2850,7 @@ fn main_0() -> i32 {
                     Rc::new(RefCell::new(map_emplace_constructed::<
                         Vec<i8>,
                         CxxAllocator<(Value<i32>, Value<Vec<i8>>)>,
-                        Instantiations,
+                        OrphanRuleMarker,
                         _,
                     >(__args))),
                 )
@@ -2880,7 +2880,7 @@ fn main_0() -> i32 {
                     Rc::new(RefCell::new(map_emplace_constructed::<
                         Vec<i8>,
                         CxxAllocator<(Value<i32>, Value<Vec<i8>>)>,
-                        Instantiations,
+                        OrphanRuleMarker,
                         _,
                     >(__args))),
                 )
@@ -2919,7 +2919,7 @@ fn main_0() -> i32 {
                     Rc::new(RefCell::new(map_emplace_constructed::<
                         Vec<i8>,
                         CxxAllocator<(Value<i32>, Value<Vec<i8>>)>,
-                        Instantiations,
+                        OrphanRuleMarker,
                         _,
                     >(__args))),
                 )
@@ -2952,8 +2952,8 @@ fn main_0() -> i32 {
     );
     return 0;
 }
-pub struct Instantiations;
-impl ConstructibleFrom<(), Instantiations> for Temporary {
+pub struct OrphanRuleMarker;
+impl ConstructibleFrom<(), OrphanRuleMarker> for Temporary {
     fn construct_from(p: Ptr<Self>, __args: ()) {
         let () = __args;
         &({
@@ -2967,7 +2967,7 @@ impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(Value<i32>, Value<i32>)>,
         (RvalueRef<i32>,),
-        Instantiations,
+        OrphanRuleMarker,
     > for i32
 {
     fn emplace_construct(
@@ -2989,7 +2989,7 @@ impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(Value<i32>, Value<i32>)>,
         (LvalueRef<i32>,),
-        Instantiations,
+        OrphanRuleMarker,
     > for i32
 {
     fn emplace_construct(
@@ -3011,7 +3011,7 @@ impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(Value<i32>, Value<Self>)>,
         (LvalueRef<i32>, RvalueRef<i32>),
-        Instantiations,
+        OrphanRuleMarker,
     > for Item
 {
     fn emplace_construct(
@@ -3038,7 +3038,7 @@ impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(Value<i32>, Value<u32>)>,
         (LvalueRef<u32>,),
-        Instantiations,
+        OrphanRuleMarker,
     > for u32
 {
     fn emplace_construct(
@@ -3060,7 +3060,7 @@ impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(Value<i32>, Value<u32>)>,
         (LvalueRef<u8>,),
-        Instantiations,
+        OrphanRuleMarker,
     > for u32
 {
     fn emplace_construct(
@@ -3082,7 +3082,7 @@ impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(Value<i32>, Value<Ptr<i32>>)>,
         (LvalueRef<Ptr<i32>>,),
-        Instantiations,
+        OrphanRuleMarker,
     > for Ptr<i32>
 {
     fn emplace_construct(
@@ -3104,7 +3104,7 @@ impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(Value<i32>, Value<Self>)>,
         (LvalueRef<i32>,),
-        Instantiations,
+        OrphanRuleMarker,
     > for Held
 {
     fn emplace_construct(
@@ -3126,7 +3126,7 @@ impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(Value<i32>, Value<Self>)>,
         (RvalueRef<i32>,),
-        Instantiations,
+        OrphanRuleMarker,
     > for Held
 {
     fn emplace_construct(
@@ -3148,7 +3148,7 @@ impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(Value<i32>, Value<Self>)>,
         (Ptr<i32>, RvalueRef<i32>),
-        Instantiations,
+        OrphanRuleMarker,
     > for Held
 {
     fn emplace_construct(
@@ -3166,7 +3166,7 @@ impl
         });
     }
 }
-impl ConstructibleFrom<(), Instantiations> for Nested {
+impl ConstructibleFrom<(), OrphanRuleMarker> for Nested {
     fn construct_from(p: Ptr<Self>, __args: ()) {
         let () = __args;
         &({
@@ -3176,7 +3176,7 @@ impl ConstructibleFrom<(), Instantiations> for Nested {
         });
     }
 }
-impl ConstructibleFrom<(RvalueRef<Option<Value<Temporary>>>,), Instantiations>
+impl ConstructibleFrom<(RvalueRef<Option<Value<Temporary>>>,), OrphanRuleMarker>
     for Option<Value<Temporary>>
 {
     fn construct_from(
@@ -3196,7 +3196,7 @@ impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(Value<i32>, Value<Self>)>,
         (LvalueRef<Const<i32>>,),
-        Instantiations,
+        OrphanRuleMarker,
     > for Held
 {
     fn emplace_construct(
@@ -3221,7 +3221,7 @@ impl
             Value<(Value<Option<Value<Noncopy>>>, Value<i32>)>,
         )>,
         (RvalueRef<Option<Value<Noncopy>>>, RvalueRef<i32>),
-        Instantiations,
+        OrphanRuleMarker,
     > for (Value<Option<Value<Noncopy>>>, Value<i32>)
 {
     fn emplace_construct(
@@ -3249,7 +3249,7 @@ impl
         });
     }
 }
-impl ConstructibleFrom<(), Instantiations> for Noncopy {
+impl ConstructibleFrom<(), OrphanRuleMarker> for Noncopy {
     fn construct_from(p: Ptr<Self>, __args: ()) {
         let () = __args;
         &({
@@ -3263,7 +3263,7 @@ impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(Value<i32>, Value<Vec<i8>>)>,
         (Ptr<i8>,),
-        Instantiations,
+        OrphanRuleMarker,
     > for Vec<i8>
 {
     fn emplace_construct(
@@ -3288,7 +3288,7 @@ impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(Value<i32>, Value<Vec<i8>>)>,
         (RvalueRef<Vec<i8>>,),
-        Instantiations,
+        OrphanRuleMarker,
     > for Vec<i8>
 {
     fn emplace_construct(

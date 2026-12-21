@@ -121,7 +121,7 @@ unsafe fn main_0() -> i32 {
         NonCopyable {
             value: {
                 let mut __value = Box::new(<i32>::zero_init());
-                <i32 as ConstructibleFrom<_, Instantiations>>::construct_from(
+                <i32 as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
                     &raw mut *__value,
                     (<RvalueRef<i32>>::bind(temporary!(__tmp_0 = 9)),),
                 );
@@ -142,8 +142,8 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
-pub struct Instantiations;
-impl ConstructibleFrom<(RvalueRef<i32>,), Instantiations> for i32 {
+pub struct OrphanRuleMarker;
+impl ConstructibleFrom<(RvalueRef<i32>,), OrphanRuleMarker> for i32 {
     unsafe fn construct_from(p: *mut i32, __args: (RvalueRef<i32>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut i32);

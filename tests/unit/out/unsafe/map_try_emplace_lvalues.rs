@@ -102,7 +102,7 @@ impl Owner {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).ptr).write({
             let mut __value = Box::new(<Temporary>::zero_init());
-            <Temporary as ConstructibleFrom<_, Instantiations>>::construct_from(
+            <Temporary as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
                 &raw mut *__value,
                 (),
             );
@@ -197,14 +197,7 @@ pub static mut global_temporary_14: std::cell::LazyCell<(BidirectionalIterator<(
                 let __args = (<RvalueRef<i32>>::bind(
                     &mut (*(temporary!(__tmp_0 = make_temporary_5()))).n,
                 ),);
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut global_values_7)).try_emplace(
-                    (*std::cell::LazyCell::force_mut(&mut *&raw mut global_key_8)),
-                    || {
-                        map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, Instantiations, _>(
-                            __args,
-                        )
-                    },
-                )
+                ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_values_7)) ).try_emplace(((*std::cell::LazyCell::force_mut(&mut *&raw mut global_key_8)) ), || { map_emplace_constructed::<i32 , CxxAllocator<(i32, i32)> , OrphanRuleMarker, _>(__args) })
             }
         }
     });
@@ -224,7 +217,11 @@ pub static mut global_conditional_15: std::cell::LazyCell<(
         ),);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut global_values_7)).try_emplace(
             (*std::cell::LazyCell::force_mut(&mut *&raw mut conditional_key_9)),
-            || map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, Instantiations, _>(__args),
+            || {
+                map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, OrphanRuleMarker, _>(
+                    __args,
+                )
+            },
         )
     }
 });
@@ -237,7 +234,7 @@ pub static mut global_owned_16: std::cell::LazyCell<(BidirectionalIterator<(i32,
                     &mut (*(*temporary!(
                         __tmp_1 = {
                             let mut __value = Box::new(<Temporary>::zero_init());
-                            <Temporary as ConstructibleFrom<_, Instantiations>>::construct_from(
+                            <Temporary as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
                                 &raw mut *__value,
                                 (),
                             );
@@ -250,14 +247,7 @@ pub static mut global_owned_16: std::cell::LazyCell<(BidirectionalIterator<(i32,
                     }))
                     .n,
                 ),);
-                (*std::cell::LazyCell::force_mut(&mut *&raw mut global_values_7)).try_emplace(
-                    (*std::cell::LazyCell::force_mut(&mut *&raw mut owned_key_10)),
-                    || {
-                        map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, Instantiations, _>(
-                            __args,
-                        )
-                    },
-                )
+                ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_values_7)) ).try_emplace(((*std::cell::LazyCell::force_mut(&mut *&raw mut owned_key_10)) ), || { map_emplace_constructed::<i32 , CxxAllocator<(i32, i32)> , OrphanRuleMarker, _>(__args) })
             }
         }
     });
@@ -311,7 +301,7 @@ unsafe fn main_0() -> i32 {
                 <RvalueRef<i32>>::bind(temporary!(__tmp_2 = 3)),
             );
             (m).try_emplace((key), || {
-                map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, Instantiations, _>(
+                map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, OrphanRuleMarker, _>(
                     __args,
                 )
             })
@@ -330,7 +320,7 @@ unsafe fn main_0() -> i32 {
             );
             (*((receiver_2(LvalueRef::bind(&mut m))).as_ptr() as *mut Map<i32, (i32, Item)>))
                 .try_emplace((key), || {
-                    map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, Instantiations, _>(
+                    map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, OrphanRuleMarker, _>(
                         __args,
                     )
                 })
@@ -351,7 +341,7 @@ unsafe fn main_0() -> i32 {
                 <RvalueRef<i32>>::bind(temporary!(__tmp_4 = 2)),
             );
             (m).try_emplace((key), || {
-                map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, Instantiations, _>(
+                map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, OrphanRuleMarker, _>(
                     __args,
                 )
             })
@@ -374,7 +364,7 @@ unsafe fn main_0() -> i32 {
                 <RvalueRef<i32>>::bind(temporary!(__tmp_7 = 2)),
             );
             (m).try_emplace((key), || {
-                map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, Instantiations, _>(
+                map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, OrphanRuleMarker, _>(
                     __args,
                 )
             })
@@ -398,7 +388,7 @@ unsafe fn main_0() -> i32 {
                 <RvalueRef<i32>>::bind(temporary!(__tmp_10 = 2)),
             );
             (m).try_emplace((key), || {
-                map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, Instantiations, _>(
+                map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, OrphanRuleMarker, _>(
                     __args,
                 )
             })
@@ -430,7 +420,7 @@ unsafe fn main_0() -> i32 {
                 <RvalueRef<i32>>::bind(temporary!(__tmp_11 = 3)),
             );
             (m).try_emplace((key), || {
-                map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, Instantiations, _>(
+                map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, OrphanRuleMarker, _>(
                     __args,
                 )
             })
@@ -459,7 +449,7 @@ unsafe fn main_0() -> i32 {
                 <RvalueRef<i32>>::bind(temporary!(__tmp_14 = 3)),
             );
             (m).try_emplace((key), || {
-                map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, Instantiations, _>(
+                map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, OrphanRuleMarker, _>(
                     __args,
                 )
             })
@@ -482,7 +472,7 @@ unsafe fn main_0() -> i32 {
                 <RvalueRef<i32>>::bind(temporary!(__tmp_17 = 3)),
             );
             (m).try_emplace((key), || {
-                map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, Instantiations, _>(
+                map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, OrphanRuleMarker, _>(
                     __args,
                 )
             })
@@ -506,7 +496,7 @@ unsafe fn main_0() -> i32 {
                 <RvalueRef<i32>>::bind(temporary!(__tmp_18 = 3)),
             );
             (m).try_emplace((key), || {
-                map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, Instantiations, _>(
+                map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, OrphanRuleMarker, _>(
                     __args,
                 )
             })
@@ -529,7 +519,7 @@ unsafe fn main_0() -> i32 {
                 <RvalueRef<i32>>::bind(temporary!(__tmp_19 = 3)),
             );
             (m).try_emplace((key), || {
-                map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, Instantiations, _>(
+                map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, OrphanRuleMarker, _>(
                     __args,
                 )
             })
@@ -552,7 +542,7 @@ unsafe fn main_0() -> i32 {
                 <RvalueRef<i32>>::bind(temporary!(__tmp_20 = 3)),
             );
             (m).try_emplace((key), || {
-                map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, Instantiations, _>(
+                map_emplace_constructed::<Item, CxxAllocator<(i32, Item)>, OrphanRuleMarker, _>(
                     __args,
                 )
             })
@@ -576,7 +566,7 @@ unsafe fn main_0() -> i32 {
             },
         ),);
         (unsigned_map).try_emplace((key), || {
-            map_emplace_constructed::<u32, CxxAllocator<(i32, u32)>, Instantiations, _>(__args)
+            map_emplace_constructed::<u32, CxxAllocator<(i32, u32)>, OrphanRuleMarker, _>(__args)
         })
     };
     assert!(
@@ -600,7 +590,7 @@ unsafe fn main_0() -> i32 {
             },
         ),);
         (unsigned_map).try_emplace((key), || {
-            map_emplace_constructed::<u32, CxxAllocator<(i32, u32)>, Instantiations, _>(__args)
+            map_emplace_constructed::<u32, CxxAllocator<(i32, u32)>, OrphanRuleMarker, _>(__args)
         })
     };
     assert!(
@@ -626,7 +616,7 @@ unsafe fn main_0() -> i32 {
             })),
         ),);
         (changed).try_emplace((key), || {
-            map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, Instantiations, _>(__args)
+            map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, OrphanRuleMarker, _>(__args)
         })
     };
     assert!(
@@ -646,7 +636,7 @@ unsafe fn main_0() -> i32 {
             })),
         ),);
         (changed).try_emplace((key), || {
-            map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, Instantiations, _>(__args)
+            map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, OrphanRuleMarker, _>(__args)
         })
     };
     assert!(
@@ -669,7 +659,7 @@ unsafe fn main_0() -> i32 {
             },
         ),);
         (pointers).try_emplace((key), || {
-            map_emplace_constructed::<*mut i32, CxxAllocator<(i32, *mut i32)>, Instantiations, _>(
+            map_emplace_constructed::<*mut i32, CxxAllocator<(i32, *mut i32)>, OrphanRuleMarker, _>(
                 __args,
             )
         })
@@ -709,35 +699,19 @@ unsafe fn main_0() -> i32 {
                 let mut nested: i32 = 0;
                 let mut r0: (BidirectionalIterator<(i32, i32)>, bool) = {
                     let __args = (<RvalueRef<i32>>::bind(&mut (*moved.prefix_inc())),);
-                    (values).try_emplace((keys[(0) as usize]), || {
-                        map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, Instantiations, _>(
-                            __args,
-                        )
-                    })
+                    (values ).try_emplace((keys [ ( 0 ) as usize ] ), || { map_emplace_constructed::<i32 , CxxAllocator<(i32, i32)> , OrphanRuleMarker, _>(__args) })
                 };
                 let mut r1: (BidirectionalIterator<(i32, i32)>, bool) = {
                     let __args = (<LvalueRef<i32>>::bind(&mut (*forwarded.prefix_inc())),);
-                    (values).try_emplace((keys[(1) as usize]), || {
-                        map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, Instantiations, _>(
-                            __args,
-                        )
-                    })
+                    (values ).try_emplace((keys [ ( 1 ) as usize ] ), || { map_emplace_constructed::<i32 , CxxAllocator<(i32, i32)> , OrphanRuleMarker, _>(__args) })
                 };
                 let mut r2: (BidirectionalIterator<(i32, i32)>, bool) = {
                     let __args = (<RvalueRef<i32>>::bind(&mut (*xvalue.prefix_inc())),);
-                    (values).try_emplace((keys[(2) as usize]), || {
-                        map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, Instantiations, _>(
-                            __args,
-                        )
-                    })
+                    (values ).try_emplace((keys [ ( 2 ) as usize ] ), || { map_emplace_constructed::<i32 , CxxAllocator<(i32, i32)> , OrphanRuleMarker, _>(__args) })
                 };
                 let mut r3: (BidirectionalIterator<(i32, i32)>, bool) = {
                     let __args = (<LvalueRef<i32>>::bind(&mut (*lvalue.prefix_inc())),);
-                    (values).try_emplace((keys[(3) as usize]), || {
-                        map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, Instantiations, _>(
-                            __args,
-                        )
-                    })
+                    (values ).try_emplace((keys [ ( 3 ) as usize ] ), || { map_emplace_constructed::<i32 , CxxAllocator<(i32, i32)> , OrphanRuleMarker, _>(__args) })
                 };
                 let mut r4: (BidirectionalIterator<(i32, i32)>, bool) = {
                     let __args = (<RvalueRef<i32>>::bind(
@@ -748,11 +722,7 @@ unsafe fn main_0() -> i32 {
                             }
                         })),
                     ),);
-                    (values).try_emplace((keys[(4) as usize]), || {
-                        map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, Instantiations, _>(
-                            __args,
-                        )
-                    })
+                    (values ).try_emplace((keys [ ( 4 ) as usize ] ), || { map_emplace_constructed::<i32 , CxxAllocator<(i32, i32)> , OrphanRuleMarker, _>(__args) })
                 };
                 let mut r5: (BidirectionalIterator<(i32, i32)>, bool) = {
                     let __args = (<RvalueRef<i32>>::bind(
@@ -763,11 +733,7 @@ unsafe fn main_0() -> i32 {
                             }
                         },
                     ),);
-                    (values).try_emplace((keys[(5) as usize]), || {
-                        map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, Instantiations, _>(
-                            __args,
-                        )
-                    })
+                    (values ).try_emplace((keys [ ( 5 ) as usize ] ), || { map_emplace_constructed::<i32 , CxxAllocator<(i32, i32)> , OrphanRuleMarker, _>(__args) })
                 };
                 assert!(
                     (((((((moved) == (1)) && ((forwarded) == (1))) && ((xvalue) == (1)))
@@ -856,7 +822,7 @@ unsafe fn main_0() -> i32 {
                                         map_emplace_constructed::<
                                             Item,
                                             CxxAllocator<(i32, Item)>,
-                                            Instantiations,
+                                            OrphanRuleMarker,
                                             _,
                                         >(__args)
                                     })
@@ -889,7 +855,7 @@ unsafe fn main_0() -> i32 {
                                         map_emplace_constructed::<
                                             Item,
                                             CxxAllocator<(i32, Item)>,
-                                            Instantiations,
+                                            OrphanRuleMarker,
                                             _,
                                         >(__args)
                                     })
@@ -922,7 +888,7 @@ unsafe fn main_0() -> i32 {
                                         map_emplace_constructed::<
                                             Item,
                                             CxxAllocator<(i32, Item)>,
-                                            Instantiations,
+                                            OrphanRuleMarker,
                                             _,
                                         >(__args)
                                     })
@@ -1045,7 +1011,7 @@ unsafe fn main_0() -> i32 {
                             map_emplace_constructed::<
                                 i32,
                                 CxxAllocator<(i32, i32)>,
-                                Instantiations,
+                                OrphanRuleMarker,
                                 _,
                             >(__args)
                         })
@@ -1061,7 +1027,7 @@ unsafe fn main_0() -> i32 {
                             map_emplace_constructed::<
                                 i32,
                                 CxxAllocator<(i32, i32)>,
-                                Instantiations,
+                                OrphanRuleMarker,
                                 _,
                             >(__args)
                         })
@@ -1078,7 +1044,7 @@ unsafe fn main_0() -> i32 {
                             map_emplace_constructed::<
                                 i32,
                                 CxxAllocator<(i32, i32)>,
-                                Instantiations,
+                                OrphanRuleMarker,
                                 _,
                             >(__args)
                         })
@@ -1122,7 +1088,7 @@ unsafe fn main_0() -> i32 {
                                         map_emplace_constructed::<
                                             Held,
                                             CxxAllocator<(i32, Held)>,
-                                            Instantiations,
+                                            OrphanRuleMarker,
                                             _,
                                         >(__args)
                                     })
@@ -1150,7 +1116,7 @@ unsafe fn main_0() -> i32 {
                                             map_emplace_constructed::<
                                                 Held,
                                                 CxxAllocator<(i32, Held)>,
-                                                Instantiations,
+                                                OrphanRuleMarker,
                                                 _,
                                             >(__args)
                                         })
@@ -1192,7 +1158,7 @@ unsafe fn main_0() -> i32 {
                                             map_emplace_constructed::<
                                                 Held,
                                                 CxxAllocator<(i32, Held)>,
-                                                Instantiations,
+                                                OrphanRuleMarker,
                                                 _,
                                             >(__args)
                                         })
@@ -1220,7 +1186,7 @@ unsafe fn main_0() -> i32 {
                                             map_emplace_constructed::<
                                                 Held,
                                                 CxxAllocator<(i32, Held)>,
-                                                Instantiations,
+                                                OrphanRuleMarker,
                                                 _,
                                             >(__args)
                                         })
@@ -1273,12 +1239,12 @@ unsafe fn main_0() -> i32 {
                 let mut arrow: (BidirectionalIterator<(i32, i32)>, bool) = {
                     temporary!(__tmp_51: Option<Box<Temporary>> = ZeroInitialization::zero_init());
                     {
-                        let __args = (<LvalueRef<i32 >>::bind(& mut ( * ((*temporary!(__tmp_51 = {let mut __value = Box::new(<Temporary >::zero_init()); <Temporary  as ConstructibleFrom<_, Instantiations>>::construct_from(&raw mut *__value, ()); Some(__value)} ) ) ).as_deref().map_or(::std::ptr::null_mut(), |v| v as *const Temporary  as *mut Temporary ) ) . n ),);
+                        let __args = (<LvalueRef<i32 >>::bind(& mut ( * ((*temporary!(__tmp_51 = {let mut __value = Box::new(<Temporary >::zero_init()); <Temporary  as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(&raw mut *__value, ()); Some(__value)} ) ) ).as_deref().map_or(::std::ptr::null_mut(), |v| v as *const Temporary  as *mut Temporary ) ) . n ),);
                         (values).try_emplace((keys[(0) as usize]), || {
                             map_emplace_constructed::<
                                 i32,
                                 CxxAllocator<(i32, i32)>,
-                                Instantiations,
+                                OrphanRuleMarker,
                                 _,
                             >(__args)
                         })
@@ -1287,12 +1253,12 @@ unsafe fn main_0() -> i32 {
                 let mut nested: (BidirectionalIterator<(i32, i32)>, bool) = {
                     temporary!(__tmp_52: Option<Box<Nested>> = ZeroInitialization::zero_init());
                     {
-                        let __args = (<LvalueRef<i32 >>::bind(& mut ( * ((*temporary!(__tmp_52 = {let mut __value = Box::new(<Nested >::zero_init()); <Nested  as ConstructibleFrom<_, Instantiations>>::construct_from(&raw mut *__value, ()); Some(__value)} ) ) ).as_deref().map_or(::std::ptr::null_mut(), |v| v as *const Nested  as *mut Nested ) ) . inner . n ),);
+                        let __args = (<LvalueRef<i32 >>::bind(& mut ( * ((*temporary!(__tmp_52 = {let mut __value = Box::new(<Nested >::zero_init()); <Nested  as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(&raw mut *__value, ()); Some(__value)} ) ) ).as_deref().map_or(::std::ptr::null_mut(), |v| v as *const Nested  as *mut Nested ) ) . inner . n ),);
                         (values).try_emplace((keys[(1) as usize]), || {
                             map_emplace_constructed::<
                                 i32,
                                 CxxAllocator<(i32, i32)>,
-                                Instantiations,
+                                OrphanRuleMarker,
                                 _,
                             >(__args)
                         })
@@ -1301,12 +1267,12 @@ unsafe fn main_0() -> i32 {
                 let mut element: (BidirectionalIterator<(i32, i32)>, bool) = {
                     temporary!(__tmp_53: Option<Box<Temporary>> = ZeroInitialization::zero_init());
                     {
-                        let __args = (<LvalueRef<i32 >>::bind(& mut ( * ((*temporary!(__tmp_53 = {let mut __value = Box::new(<Temporary >::zero_init()); <Temporary  as ConstructibleFrom<_, Instantiations>>::construct_from(&raw mut *__value, ()); Some(__value)} ) ) ).as_deref().map_or(::std::ptr::null_mut(), |v| v as *const Temporary  as *mut Temporary ) ) . data [ ( index .postfix_inc() ) as usize ] ),);
+                        let __args = (<LvalueRef<i32 >>::bind(& mut ( * ((*temporary!(__tmp_53 = {let mut __value = Box::new(<Temporary >::zero_init()); <Temporary  as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(&raw mut *__value, ()); Some(__value)} ) ) ).as_deref().map_or(::std::ptr::null_mut(), |v| v as *const Temporary  as *mut Temporary ) ) . data [ ( index .postfix_inc() ) as usize ] ),);
                         (values).try_emplace((keys[(2) as usize]), || {
                             map_emplace_constructed::<
                                 i32,
                                 CxxAllocator<(i32, i32)>,
-                                Instantiations,
+                                OrphanRuleMarker,
                                 _,
                             >(__args)
                         })
@@ -1315,12 +1281,12 @@ unsafe fn main_0() -> i32 {
                 let mut get: (BidirectionalIterator<(i32, i32)>, bool) = {
                     temporary!(__tmp_54: Option<Box<Temporary>> = ZeroInitialization::zero_init());
                     {
-                        let __args = (<LvalueRef<i32 >>::bind(& mut ( * (( * (temporary!(__tmp_54 = {let mut __value = Box::new(<Temporary >::zero_init()); <Temporary  as ConstructibleFrom<_, Instantiations>>::construct_from(&raw mut *__value, ()); Some(__value)} ) ) ) ).as_deref_mut().map_or(::std::ptr::null_mut(), |v| v as *mut Temporary ) ) . n ),);
+                        let __args = (<LvalueRef<i32 >>::bind(& mut ( * (( * (temporary!(__tmp_54 = {let mut __value = Box::new(<Temporary >::zero_init()); <Temporary  as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(&raw mut *__value, ()); Some(__value)} ) ) ) ).as_deref_mut().map_or(::std::ptr::null_mut(), |v| v as *mut Temporary ) ) . n ),);
                         (values).try_emplace((keys[(3) as usize]), || {
                             map_emplace_constructed::<
                                 i32,
                                 CxxAllocator<(i32, i32)>,
-                                Instantiations,
+                                OrphanRuleMarker,
                                 _,
                             >(__args)
                         })
@@ -1329,12 +1295,12 @@ unsafe fn main_0() -> i32 {
                 let mut deref: (BidirectionalIterator<(i32, i32)>, bool) = {
                     temporary!(__tmp_55: Option<Box<Temporary>> = ZeroInitialization::zero_init());
                     {
-                        let __args = (<LvalueRef<i32 >>::bind(& mut ( ( * ((*temporary!(__tmp_55 = {let mut __value = Box::new(<Temporary >::zero_init()); <Temporary  as ConstructibleFrom<_, Instantiations>>::construct_from(&raw mut *__value, ()); Some(__value)} ) ) ).as_deref().map_or(::std::ptr::null_mut(), |v| v as *const Temporary  as *mut Temporary ) ) ) . n ),);
+                        let __args = (<LvalueRef<i32 >>::bind(& mut ( ( * ((*temporary!(__tmp_55 = {let mut __value = Box::new(<Temporary >::zero_init()); <Temporary  as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(&raw mut *__value, ()); Some(__value)} ) ) ).as_deref().map_or(::std::ptr::null_mut(), |v| v as *const Temporary  as *mut Temporary ) ) ) . n ),);
                         (values).try_emplace((keys[(4) as usize]), || {
                             map_emplace_constructed::<
                                 i32,
                                 CxxAllocator<(i32, i32)>,
-                                Instantiations,
+                                OrphanRuleMarker,
                                 _,
                             >(__args)
                         })
@@ -1351,7 +1317,7 @@ unsafe fn main_0() -> i32 {
                                         Box::new(<Option<Box<Temporary>>>::zero_init());
                                     <Option<Box<Temporary>> as ConstructibleFrom<
                                         _,
-                                        Instantiations,
+                                        OrphanRuleMarker,
                                     >>::construct_from(
                                         &raw mut *__value,
                                         (<RvalueRef<Option<Box<Temporary>>>>::bind(temporary!(
@@ -1360,7 +1326,7 @@ unsafe fn main_0() -> i32 {
                                                     Box::new(<Temporary>::zero_init());
                                                 <Temporary as ConstructibleFrom<
                                                     _,
-                                                    Instantiations,
+                                                    OrphanRuleMarker,
                                                 >>::construct_from(
                                                     &raw mut *__value, ()
                                                 );
@@ -1385,7 +1351,7 @@ unsafe fn main_0() -> i32 {
                             map_emplace_constructed::<
                                 i32,
                                 CxxAllocator<(i32, i32)>,
-                                Instantiations,
+                                OrphanRuleMarker,
                                 _,
                             >(__args)
                         })
@@ -1439,7 +1405,7 @@ unsafe fn main_0() -> i32 {
                                         map_emplace_constructed::<
                                             Held,
                                             CxxAllocator<(i32, Held)>,
-                                            Instantiations,
+                                            OrphanRuleMarker,
                                             _,
                                         >(__args)
                                     })
@@ -1461,7 +1427,7 @@ unsafe fn main_0() -> i32 {
                                                         Box::new(<Temporary>::zero_init());
                                                     <Temporary as ConstructibleFrom<
                                                         _,
-                                                        Instantiations,
+                                                        OrphanRuleMarker,
                                                     >>::construct_from(
                                                         &raw mut *__value, ()
                                                     );
@@ -1481,7 +1447,7 @@ unsafe fn main_0() -> i32 {
                                                         Box::new(<Temporary>::zero_init());
                                                     <Temporary as ConstructibleFrom<
                                                         _,
-                                                        Instantiations,
+                                                        OrphanRuleMarker,
                                                     >>::construct_from(
                                                         &raw mut *__value, ()
                                                     );
@@ -1500,7 +1466,7 @@ unsafe fn main_0() -> i32 {
                                             map_emplace_constructed::<
                                                 Held,
                                                 CxxAllocator<(i32, Held)>,
-                                                Instantiations,
+                                                OrphanRuleMarker,
                                                 _,
                                             >(__args)
                                         })
@@ -1547,7 +1513,7 @@ unsafe fn main_0() -> i32 {
                                             map_emplace_constructed::<
                                                 Held,
                                                 CxxAllocator<(i32, Held)>,
-                                                Instantiations,
+                                                OrphanRuleMarker,
                                                 _,
                                             >(__args)
                                         })
@@ -1581,7 +1547,7 @@ unsafe fn main_0() -> i32 {
                 <RvalueRef<Option<Box<Noncopy>>>>::bind(temporary!(
                     __tmp_61 = {
                         let mut __value = Box::new(<Noncopy>::zero_init());
-                        <Noncopy as ConstructibleFrom<_, Instantiations>>::construct_from(
+                        <Noncopy as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
                             &raw mut *__value,
                             (),
                         );
@@ -1594,7 +1560,7 @@ unsafe fn main_0() -> i32 {
                 map_emplace_constructed::<
                     (Option<Box<Noncopy>>, i32),
                     CxxAllocator<(i32, (Option<Box<Noncopy>>, i32))>,
-                    Instantiations,
+                    OrphanRuleMarker,
                     _,
                 >(__args)
             })
@@ -1611,7 +1577,7 @@ unsafe fn main_0() -> i32 {
                 <RvalueRef<Option<Box<Noncopy>>>>::bind(temporary!(
                     __tmp_63 = {
                         let mut __value = Box::new(<Noncopy>::zero_init());
-                        <Noncopy as ConstructibleFrom<_, Instantiations>>::construct_from(
+                        <Noncopy as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
                             &raw mut *__value,
                             (),
                         );
@@ -1624,7 +1590,7 @@ unsafe fn main_0() -> i32 {
                 map_emplace_constructed::<
                     (Option<Box<Noncopy>>, i32),
                     CxxAllocator<(i32, (Option<Box<Noncopy>>, i32))>,
-                    Instantiations,
+                    OrphanRuleMarker,
                     _,
                 >(__args)
             })
@@ -1665,7 +1631,7 @@ unsafe fn main_0() -> i32 {
             map_emplace_constructed::<
                 Vec<libc::c_char>,
                 CxxAllocator<(i32, Vec<libc::c_char>)>,
-                Instantiations,
+                OrphanRuleMarker,
                 _,
             >(__args)
         })
@@ -1681,7 +1647,7 @@ unsafe fn main_0() -> i32 {
             map_emplace_constructed::<
                 Vec<libc::c_char>,
                 CxxAllocator<(i32, Vec<libc::c_char>)>,
-                Instantiations,
+                OrphanRuleMarker,
                 _,
             >(__args)
         })
@@ -1712,7 +1678,7 @@ unsafe fn main_0() -> i32 {
             map_emplace_constructed::<
                 Vec<libc::c_char>,
                 CxxAllocator<(i32, Vec<libc::c_char>)>,
-                Instantiations,
+                OrphanRuleMarker,
                 _,
             >(__args)
         })
@@ -1734,8 +1700,8 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
-pub struct Instantiations;
-impl ConstructibleFrom<(), Instantiations> for Temporary {
+pub struct OrphanRuleMarker;
+impl ConstructibleFrom<(), OrphanRuleMarker> for Temporary {
     unsafe fn construct_from(p: *mut Self, __args: ()) {
         let () = __args;
         &({
@@ -1745,7 +1711,7 @@ impl ConstructibleFrom<(), Instantiations> for Temporary {
         });
     }
 }
-impl Cpp17EmplaceConstructible<CxxAllocator<(i32, i32)>, (RvalueRef<i32>,), Instantiations>
+impl Cpp17EmplaceConstructible<CxxAllocator<(i32, i32)>, (RvalueRef<i32>,), OrphanRuleMarker>
     for i32
 {
     unsafe fn emplace_construct(
@@ -1763,7 +1729,7 @@ impl Cpp17EmplaceConstructible<CxxAllocator<(i32, i32)>, (RvalueRef<i32>,), Inst
         });
     }
 }
-impl Cpp17EmplaceConstructible<CxxAllocator<(i32, i32)>, (LvalueRef<i32>,), Instantiations>
+impl Cpp17EmplaceConstructible<CxxAllocator<(i32, i32)>, (LvalueRef<i32>,), OrphanRuleMarker>
     for i32
 {
     unsafe fn emplace_construct(
@@ -1785,7 +1751,7 @@ impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(i32, Self)>,
         (LvalueRef<i32>, RvalueRef<i32>),
-        Instantiations,
+        OrphanRuleMarker,
     > for Item
 {
     unsafe fn emplace_construct(
@@ -1804,7 +1770,7 @@ impl
         });
     }
 }
-impl Cpp17EmplaceConstructible<CxxAllocator<(i32, u32)>, (LvalueRef<u32>,), Instantiations>
+impl Cpp17EmplaceConstructible<CxxAllocator<(i32, u32)>, (LvalueRef<u32>,), OrphanRuleMarker>
     for u32
 {
     unsafe fn emplace_construct(
@@ -1822,7 +1788,9 @@ impl Cpp17EmplaceConstructible<CxxAllocator<(i32, u32)>, (LvalueRef<u32>,), Inst
         });
     }
 }
-impl Cpp17EmplaceConstructible<CxxAllocator<(i32, u32)>, (LvalueRef<u8>,), Instantiations> for u32 {
+impl Cpp17EmplaceConstructible<CxxAllocator<(i32, u32)>, (LvalueRef<u8>,), OrphanRuleMarker>
+    for u32
+{
     unsafe fn emplace_construct(
         a: LvalueRef<CxxAllocator<(i32, u32)>>,
         p: *mut u32,
@@ -1839,8 +1807,11 @@ impl Cpp17EmplaceConstructible<CxxAllocator<(i32, u32)>, (LvalueRef<u8>,), Insta
     }
 }
 impl
-    Cpp17EmplaceConstructible<CxxAllocator<(i32, *mut i32)>, (LvalueRef<*mut i32>,), Instantiations>
-    for *mut i32
+    Cpp17EmplaceConstructible<
+        CxxAllocator<(i32, *mut i32)>,
+        (LvalueRef<*mut i32>,),
+        OrphanRuleMarker,
+    > for *mut i32
 {
     unsafe fn emplace_construct(
         a: LvalueRef<CxxAllocator<(i32, *mut i32)>>,
@@ -1857,7 +1828,7 @@ impl
         });
     }
 }
-impl Cpp17EmplaceConstructible<CxxAllocator<(i32, Self)>, (LvalueRef<i32>,), Instantiations>
+impl Cpp17EmplaceConstructible<CxxAllocator<(i32, Self)>, (LvalueRef<i32>,), OrphanRuleMarker>
     for Held
 {
     unsafe fn emplace_construct(
@@ -1875,7 +1846,7 @@ impl Cpp17EmplaceConstructible<CxxAllocator<(i32, Self)>, (LvalueRef<i32>,), Ins
         });
     }
 }
-impl Cpp17EmplaceConstructible<CxxAllocator<(i32, Self)>, (RvalueRef<i32>,), Instantiations>
+impl Cpp17EmplaceConstructible<CxxAllocator<(i32, Self)>, (RvalueRef<i32>,), OrphanRuleMarker>
     for Held
 {
     unsafe fn emplace_construct(
@@ -1897,7 +1868,7 @@ impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(i32, Self)>,
         (*const [i32; 2], RvalueRef<i32>),
-        Instantiations,
+        OrphanRuleMarker,
     > for Held
 {
     unsafe fn emplace_construct(
@@ -1919,7 +1890,7 @@ impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(i32, Self)>,
         (*mut [i32; 2], RvalueRef<i32>),
-        Instantiations,
+        OrphanRuleMarker,
     > for Held
 {
     unsafe fn emplace_construct(
@@ -1937,7 +1908,7 @@ impl
         });
     }
 }
-impl ConstructibleFrom<(), Instantiations> for Nested {
+impl ConstructibleFrom<(), OrphanRuleMarker> for Nested {
     unsafe fn construct_from(p: *mut Self, __args: ()) {
         let () = __args;
         &({
@@ -1947,7 +1918,7 @@ impl ConstructibleFrom<(), Instantiations> for Nested {
         });
     }
 }
-impl ConstructibleFrom<(RvalueRef<Option<Box<Temporary>>>,), Instantiations>
+impl ConstructibleFrom<(RvalueRef<Option<Box<Temporary>>>,), OrphanRuleMarker>
     for Option<Box<Temporary>>
 {
     unsafe fn construct_from(
@@ -1963,7 +1934,8 @@ impl ConstructibleFrom<(RvalueRef<Option<Box<Temporary>>>,), Instantiations>
         });
     }
 }
-impl Cpp17EmplaceConstructible<CxxAllocator<(i32, Self)>, (LvalueRef<Const<i32>>,), Instantiations>
+impl
+    Cpp17EmplaceConstructible<CxxAllocator<(i32, Self)>, (LvalueRef<Const<i32>>,), OrphanRuleMarker>
     for Held
 {
     unsafe fn emplace_construct(
@@ -1985,7 +1957,7 @@ impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(i32, (Option<Box<Noncopy>>, i32))>,
         (RvalueRef<Option<Box<Noncopy>>>, RvalueRef<i32>),
-        Instantiations,
+        OrphanRuleMarker,
     > for (Option<Box<Noncopy>>, i32)
 {
     unsafe fn emplace_construct(
@@ -2004,7 +1976,7 @@ impl
         });
     }
 }
-impl ConstructibleFrom<(), Instantiations> for Noncopy {
+impl ConstructibleFrom<(), OrphanRuleMarker> for Noncopy {
     unsafe fn construct_from(p: *mut Self, __args: ()) {
         let () = __args;
         &({
@@ -2018,7 +1990,7 @@ impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(i32, Vec<libc::c_char>)>,
         (*const [libc::c_char; 9],),
-        Instantiations,
+        OrphanRuleMarker,
     > for Vec<libc::c_char>
 {
     unsafe fn emplace_construct(
@@ -2046,7 +2018,7 @@ impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(i32, Vec<libc::c_char>)>,
         (RvalueRef<Vec<libc::c_char>>,),
-        Instantiations,
+        OrphanRuleMarker,
     > for Vec<libc::c_char>
 {
     unsafe fn emplace_construct(

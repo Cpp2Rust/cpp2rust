@@ -49,7 +49,7 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_1: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_2: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        CxxVector::emplace_back::<Instantiations, _>(
+        CxxVector::emplace_back::<OrphanRuleMarker, _>(
             ({ select_rows_0((alias).clone(), (calls.as_pointer())) }).bind_lvalue(),
             (
                 <RvalueRef<Ptr<i32>>>::bind(temporary!(
@@ -82,12 +82,12 @@ fn main_0() -> i32 {
     );
     0
 }
-pub struct Instantiations;
+pub struct OrphanRuleMarker;
 impl
     Cpp17EmplaceConstructible<
         CxxAllocator<CxxVector<i32>>,
         (RvalueRef<Ptr<i32>>, RvalueRef<Ptr<i32>>),
-        Instantiations,
+        OrphanRuleMarker,
     > for CxxVector<i32>
 {
     fn emplace_construct(

@@ -29,7 +29,7 @@ fn main_0() -> i32 {
         temporary!(__tmp_0: Value<Point > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __value: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            <Point as ConstructibleFrom<_, Instantiations>>::construct_from(
+            <Point as ConstructibleFrom<_, OrphanRuleMarker>>::construct_from(
                 __value.as_pointer(),
                 (<RvalueRef<Point>>::bind(temporary!(
                     __tmp_0 = Rc::new(RefCell::new(Point { x: 3, y: 4 }))
@@ -52,8 +52,8 @@ fn main_0() -> i32 {
     assert!((s == 30));
     return 0;
 }
-pub struct Instantiations;
-impl ConstructibleFrom<(RvalueRef<Self>,), Instantiations> for Point {
+pub struct OrphanRuleMarker;
+impl ConstructibleFrom<(RvalueRef<Self>,), OrphanRuleMarker> for Point {
     fn construct_from(p: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
