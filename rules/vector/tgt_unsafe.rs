@@ -767,3 +767,17 @@ unsafe fn f160<T1>(ret: *mut VectorBoolIterator<bool>, a0: LvalueRef<Const<CxxVe
 unsafe fn f161(a0: LvalueRef<VectorBoolReference>) {
     VectorBoolReference::flip(a0)
 }
+
+unsafe fn f162<
+    T1: MoveAssignable + Cpp17Erasable<T2> + ZeroInitialization,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
+    T3,
+>(
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: ParameterObject<T3>,
+) -> usize
+where
+    T3: Predicate<LvalueRef<T1>>,
+{
+    CxxVector::erase_if(a0, a1)
+}

@@ -32,12 +32,18 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     assert!(((call_op_4(5,)) == (5)));
-    set_op_3(Some(double_it_0));
+    set_op_3(Some(double_it_0 as unsafe fn(i32) -> i32));
     assert!((!((*std::cell::LazyCell::force_mut(&mut *&raw mut g_op_2)).is_none())));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut g_op_2)) == (Some(double_it_0))));
+    assert!(
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut g_op_2))
+            == (Some(double_it_0 as unsafe fn(i32) -> i32)))
+    );
     assert!(((call_op_4(5,)) == (10)));
-    set_op_3(Some(triple_it_1));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut g_op_2)) == (Some(triple_it_1))));
+    set_op_3(Some(triple_it_1 as unsafe fn(i32) -> i32));
+    assert!(
+        ((*std::cell::LazyCell::force_mut(&mut *&raw mut g_op_2))
+            == (Some(triple_it_1 as unsafe fn(i32) -> i32)))
+    );
     assert!(((call_op_4(5,)) == (15)));
     set_op_3(None);
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut g_op_2)).is_none()));

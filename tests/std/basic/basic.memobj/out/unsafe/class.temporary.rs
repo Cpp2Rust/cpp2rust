@@ -1203,7 +1203,8 @@ pub unsafe fn test_53() {
             && ((count_4()) == (0))
     };
     assert!(((alive) && ((count_4()) == (1))));
-    let mut pointer: Option<unsafe fn(LvalueRef<Const<Tracked>>) -> i32> = Some(id_of_11);
+    let mut pointer: Option<unsafe fn(LvalueRef<Const<Tracked>>) -> i32> =
+        Some(id_of_11 as unsafe fn(LvalueRef<Const<Tracked>>) -> i32);
     {
         temporary!(__tmp_66: Tracked = ZeroInitialization::zero_init());
         alive = (({

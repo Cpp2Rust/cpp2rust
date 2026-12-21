@@ -165,8 +165,6 @@ public:
   void
   ConvertFunctionToFunctionPointer(const clang::FunctionDecl *fn_decl) override;
 
-  std::string ConvertFnPtrPlaceholder(clang::Expr *arg) override;
-
   // FnPtr does not implement Copy
   bool TypeIsCopyable(clang::QualType ty) override {
     return !ty->isFunctionPointerType() && !ty->isFunctionType() &&

@@ -26,7 +26,7 @@ pub static mut table_1: std::cell::LazyCell<[label; 2]> = std::cell::LazyCell::n
         },
         label {
             name: ((c"second").as_ptr().cast_mut()).cast_const(),
-            probe: (Some(probe_two_0)),
+            probe: (Some(probe_two_0 as unsafe fn() -> i32)),
             mask: ((1) << (5)),
         },
     ]
