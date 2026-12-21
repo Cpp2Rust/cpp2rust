@@ -138,7 +138,12 @@ unsafe fn f67<T1: LessThanComparable + ZeroInitialization, T2: ZeroInitializatio
 where
     (T1, T2): Cpp17EmplaceConstructible<CxxAllocator<(T1, T2)>, T5, Instantiations>,
 {
-    a0.emplace(emplace_constructed::<(T1, T2), Instantiations, _>(a1))
+    a0.emplace(map_emplace_constructed::<
+        (T1, T2),
+        CxxAllocator<(T1, T2)>,
+        Instantiations,
+        _,
+    >(a1))
 }
 
 unsafe fn f68<T1: LessThanComparable + ZeroInitialization, T2: ZeroInitialization, T3, T4, T5>(
@@ -151,21 +156,28 @@ unsafe fn f68<T1: LessThanComparable + ZeroInitialization, T2: ZeroInitializatio
 {
     let _ = a1;
     ret.write(
-        a0.emplace(emplace_constructed::<(T1, T2), Instantiations, _>(a2))
+        a0.emplace(map_emplace_constructed::<
+            (T1, T2),
+            CxxAllocator<(T1, T2)>,
+            Instantiations,
+            _,
+        >(a2))
             .0,
     )
 }
 
 unsafe fn f73<
     T1: LessThanComparable,
-    T2: Cpp17EmplaceConstructible<CxxAllocator<T2>, T5, Instantiations> + ZeroInitialization,
+    T2: Cpp17EmplaceConstructible<T4, T5, Instantiations> + ZeroInitialization,
     T3,
-    T4,
+    T4: ZeroInitialization,
     T5,
 >(
     a0: &mut Map<T1, (T1, T2)>,
     a1: T1,
     a2: T5,
 ) -> (BidirectionalIterator<(T1, T2)>, bool) {
-    a0.try_emplace(a1, || emplace_constructed::<T2, Instantiations, _>(a2))
+    a0.try_emplace(a1, || {
+        map_emplace_constructed::<T2, T4, Instantiations, _>(a2)
+    })
 }
