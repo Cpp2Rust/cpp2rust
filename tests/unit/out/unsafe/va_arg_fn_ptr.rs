@@ -53,7 +53,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((apply_unary_3(
             5,
-            Box::new([(Some(square_0)
+            Box::new([(Some(square_0 as unsafe fn(i32) -> i32)
                 .map_or(::std::ptr::null_mut(), |f| f as *mut ::libc::c_void))
             .into(),])
         )) == (25))
@@ -61,7 +61,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         ((apply_unary_3(
             7,
-            Box::new([(Some(negate_1)
+            Box::new([(Some(negate_1 as unsafe fn(i32) -> i32)
                 .map_or(::std::ptr::null_mut(), |f| f as *mut ::libc::c_void))
             .into(),])
         )) == (-7_i32))
@@ -70,9 +70,9 @@ unsafe fn main_0() -> i32 {
         ((apply_binary_4(
             3,
             4,
-            Box::new([
-                (Some(add_2).map_or(::std::ptr::null_mut(), |f| f as *mut ::libc::c_void)).into(),
-            ])
+            Box::new([(Some(add_2 as unsafe fn(i32, i32) -> i32)
+                .map_or(::std::ptr::null_mut(), |f| f as *mut ::libc::c_void))
+            .into(),])
         )) == (7))
     );
     let mut dummy: i32 = 0;
@@ -80,22 +80,24 @@ unsafe fn main_0() -> i32 {
         (({
             let _ctx: *mut ::libc::c_void = ((&mut dummy as *mut i32) as *mut ::libc::c_void);
             let _extra: *mut ::libc::c_void = ((&mut dummy as *mut i32) as *mut ::libc::c_void);
-            not_supported_5(_ctx, Some(square_0), _extra)
+            not_supported_5(_ctx, Some(square_0 as unsafe fn(i32) -> i32), _extra)
         }) == (-3_i32))
     );
-    let mut vu: Option<unsafe fn(i32, Box<[VaArg]>) -> i32> = Some(apply_unary_3);
+    let mut vu: Option<unsafe fn(i32, Box<[VaArg]>) -> i32> =
+        Some(apply_unary_3 as unsafe fn(i32, Box<[VaArg]>) -> i32);
     assert!(
         (((vu).unwrap()(
             6,
-            Box::new([(Some(square_0)
+            Box::new([(Some(square_0 as unsafe fn(i32) -> i32)
                 .map_or(::std::ptr::null_mut(), |f| f as *mut ::libc::c_void))
             .into(),])
         )) == (36))
     );
-    let mut vb: Option<unsafe fn(i32, i32, Box<[VaArg]>) -> i32> = std::mem::transmute::<
-        Option<unsafe fn(i32, Box<[VaArg]>) -> i32>,
-        Option<unsafe fn(i32, i32, Box<[VaArg]>) -> i32>,
-    >(Some(apply_unary_3));
+    let mut vb: Option<unsafe fn(i32, i32, Box<[VaArg]>) -> i32> =
+        std::mem::transmute::<
+            Option<unsafe fn(i32, Box<[VaArg]>) -> i32>,
+            Option<unsafe fn(i32, i32, Box<[VaArg]>) -> i32>,
+        >(Some(apply_unary_3 as unsafe fn(i32, Box<[VaArg]>) -> i32));
     vu = std::mem::transmute::<
         Option<unsafe fn(i32, i32, Box<[VaArg]>) -> i32>,
         Option<unsafe fn(i32, Box<[VaArg]>) -> i32>,
@@ -103,7 +105,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         (((vu).unwrap()(
             2,
-            Box::new([(Some(negate_1)
+            Box::new([(Some(negate_1 as unsafe fn(i32) -> i32)
                 .map_or(::std::ptr::null_mut(), |f| f as *mut ::libc::c_void))
             .into(),])
         )) == (-2_i32))

@@ -212,9 +212,27 @@ unsafe fn main_0() -> i32 {
             }) == (102))
         )
     };
-    assert!(((S::apply_10(LvalueRef::bind(&raw const s), Some(inc_0), 1,)) == (102)));
-    assert!(((S::apply_11(LvalueRef::bind(&raw const s), Some(add_1), 1,)) == (111)));
-    assert!(((S::apply_12(LvalueRef::bind(&raw const s), Some(twice_2), 3,)) == (106)));
+    assert!(
+        ((S::apply_10(
+            LvalueRef::bind(&raw const s),
+            Some(inc_0 as unsafe fn(*mut i32)),
+            1,
+        )) == (102))
+    );
+    assert!(
+        ((S::apply_11(
+            LvalueRef::bind(&raw const s),
+            Some(add_1 as unsafe fn(*mut i32, i32)),
+            1,
+        )) == (111))
+    );
+    assert!(
+        ((S::apply_12(
+            LvalueRef::bind(&raw const s),
+            Some(twice_2 as unsafe fn(i32) -> i32),
+            3,
+        )) == (106))
+    );
     let c: i32 = 3;
     {
         temporary!(__tmp_3: (i32, i64) = ZeroInitialization::zero_init());
@@ -224,7 +242,7 @@ unsafe fn main_0() -> i32 {
                 S::combine_13(
                     LvalueRef::bind(&raw const s),
                     LvalueRef::bind(&mut __tmp_3),
-                    Some(twice_2),
+                    Some(twice_2 as unsafe fn(i32) -> i32),
                     (&c as *const i32),
                     4_u64,
                 )
@@ -240,7 +258,7 @@ unsafe fn main_0() -> i32 {
                 S::combine_14(
                     LvalueRef::bind(&raw const s),
                     LvalueRef::bind(&mut __tmp_4),
-                    Some(add_1),
+                    Some(add_1 as unsafe fn(*mut i32, i32)),
                     (&mut z as *mut i32),
                     5_u64,
                 )
