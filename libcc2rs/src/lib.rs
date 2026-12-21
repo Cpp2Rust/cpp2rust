@@ -88,8 +88,8 @@ pub use initialization::{ZeroInitialization, ZeroInitializationUnsafe};
 
 mod swap;
 pub use swap::{
-    copy_constructed, copy_constructed_unsafe, move_constructed, move_constructed_unsafe, swap,
-    swap_unsafe,
+    copy_constructed, copy_constructed_unsafe, emplace_constructed, emplace_constructed_unsafe,
+    move_constructed, move_constructed_unsafe, swap, swap_unsafe,
 };
 // Used by cpp_move! and cpp_move_unsafe!.
 #[doc(hidden)]
@@ -305,6 +305,7 @@ pub mod unsafe_model {
     pub use crate::cout_unsafe as cout;
     pub use crate::cpp_move_unsafe as cpp_move;
     pub use crate::cpp2rust_errno_unsafe as cpp2rust_errno;
+    pub use crate::emplace_constructed_unsafe as emplace_constructed;
     pub use crate::lambda_unsafe as lambda;
     pub use crate::move_constructed_unsafe as move_constructed;
     pub use crate::move_if_noexcept_unsafe as move_if_noexcept;

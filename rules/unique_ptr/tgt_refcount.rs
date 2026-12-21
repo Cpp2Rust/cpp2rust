@@ -1,6 +1,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use crate::Instantiations;
 use libcc2rs::*;
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -55,8 +56,14 @@ fn f7<T1: ByteRepr>(a0: Option<Value<Box<[T1]>>>) -> Ptr<T1> {
     a0.decay()
 }
 
-fn f8<T1>(init: T1) -> Option<Value<T1>> {
-    Some(Rc::new(RefCell::new(init)))
+fn f8<T1: Cpp17EmplaceConstructible<CxxAllocator<T1>, T2, Instantiations> + ZeroInitialization, T2>(
+    a0: T2,
+) -> Option<Value<T1>> {
+    Some(Rc::new(RefCell::new(emplace_constructed::<
+        T1,
+        Instantiations,
+        _,
+    >(a0))))
 }
 
 fn f9<T1: ByteRepr>(a0: Ptr<Option<Value<Box<[T1]>>>>) {

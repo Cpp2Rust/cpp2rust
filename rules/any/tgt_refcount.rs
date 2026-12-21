@@ -1,6 +1,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use crate::Instantiations;
 use libcc2rs::*;
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -21,11 +22,13 @@ fn f8(a0: Option<Rc<dyn std::any::Any>>) -> bool {
     a0.is_some()
 }
 
-fn f14<T1: ByteRepr>(
+fn f14<T1: Cpp17EmplaceConstructible<CxxAllocator<T1>, T2, Instantiations> + ZeroInitialization, T2>(
     a0: &mut Option<Rc<dyn std::any::Any>>,
-    init: cpp_type!("std::decay_t<T1>", T1),
+    a1: T2,
 ) -> Ptr<T1> {
-    let __value: Value<T1> = Rc::new(RefCell::new(init));
+    let __value: Value<T1> = Rc::new(RefCell::new(
+        emplace_constructed::<T1, Instantiations, _>(a1),
+    ));
     let __ptr = __value.as_pointer();
     *a0 = Some(__value);
     __ptr
@@ -44,6 +47,12 @@ fn f19<T1: ByteRepr>(a0: Ptr<Option<Rc<dyn std::any::Any>>>) -> Ptr<T1> {
     }
 }
 
-fn f27<T1: ByteRepr>(init: cpp_type!("std::decay_t<T1>", T1)) -> Option<Rc<dyn std::any::Any>> {
-    Some(Rc::new(RefCell::new(init)))
+fn f27<T1: Cpp17EmplaceConstructible<CxxAllocator<T1>, T2, Instantiations> + ZeroInitialization, T2>(
+    a0: T2,
+) -> Option<Rc<dyn std::any::Any>> {
+    Some(Rc::new(RefCell::new(emplace_constructed::<
+        T1,
+        Instantiations,
+        _,
+    >(a0))))
 }

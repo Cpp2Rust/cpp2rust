@@ -1,6 +1,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use crate::Instantiations;
 use libcc2rs::unsafe_model::*;
 
 fn t1<T1, T2>() -> Map<T1, (T1, T2)> {
@@ -130,27 +131,41 @@ unsafe fn f29<T1, T2>(ret: *mut BidirectionalIterator<(T1, T2)>, a0: Map<T1, (T1
     ret.write(a0.begin())
 }
 
-fn f67<T1: LessThanComparable, T2>(
+unsafe fn f67<T1: LessThanComparable + ZeroInitialization, T2: ZeroInitialization, T3, T4, T5>(
     a0: &mut Map<T1, (T1, T2)>,
-    init: cpp_type!("typename std::map<T1, T2, T3, T4>::value_type", (T1, T2)),
-) -> (BidirectionalIterator<(T1, T2)>, bool) {
-    a0.emplace(init)
+    a1: T5,
+) -> (BidirectionalIterator<(T1, T2)>, bool)
+where
+    (T1, T2): Cpp17EmplaceConstructible<CxxAllocator<(T1, T2)>, T5, Instantiations>,
+{
+    a0.emplace(emplace_constructed::<(T1, T2), Instantiations, _>(a1))
 }
 
-unsafe fn f68<T1: LessThanComparable, T2>(
+unsafe fn f68<T1: LessThanComparable + ZeroInitialization, T2: ZeroInitialization, T3, T4, T5>(
     ret: *mut BidirectionalIterator<(T1, T2)>,
     a0: &mut Map<T1, (T1, T2)>,
     a1: ParameterObject<BidirectionalIterator<(T1, T2)>>,
-    init: cpp_type!("typename std::map<T1, T2, T3, T4>::value_type", (T1, T2)),
-) {
+    a2: T5,
+) where
+    (T1, T2): Cpp17EmplaceConstructible<CxxAllocator<(T1, T2)>, T5, Instantiations>,
+{
     let _ = a1;
-    ret.write(a0.emplace(init).0)
+    ret.write(
+        a0.emplace(emplace_constructed::<(T1, T2), Instantiations, _>(a2))
+            .0,
+    )
 }
 
-fn f73<T1: LessThanComparable, T2>(
+unsafe fn f73<
+    T1: LessThanComparable,
+    T2: Cpp17EmplaceConstructible<CxxAllocator<T2>, T5, Instantiations> + ZeroInitialization,
+    T3,
+    T4,
+    T5,
+>(
     a0: &mut Map<T1, (T1, T2)>,
     a1: T1,
-    init: T2,
+    a2: T5,
 ) -> (BidirectionalIterator<(T1, T2)>, bool) {
-    a0.try_emplace(a1, || init)
+    a0.try_emplace(a1, || emplace_constructed::<T2, Instantiations, _>(a2))
 }

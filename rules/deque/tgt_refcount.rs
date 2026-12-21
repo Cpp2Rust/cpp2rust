@@ -1,6 +1,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use crate::Instantiations;
 use libcc2rs::*;
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -44,10 +45,17 @@ where
     MoveAssignable::move_assign(a0, a1).as_pointer()
 }
 
-fn f12<T1>(a0: &mut Vec<T1>, init: T1) -> &mut T1 {
-    a0.push(init);
-    let __n = a0.len() - 1;
-    &mut a0[__n]
+fn f12<T1: Cpp17EmplaceConstructible<CxxAllocator<T1>, T2, Instantiations> + ZeroInitialization, T2>(
+    a0: LvalueRef<Vec<T1>>,
+    a1: T2,
+) -> Ptr<T1> {
+    let __value: T1 = emplace_constructed::<T1, Instantiations, _>(a1);
+    let __vec = a0.as_pointer();
+    let __n = __vec.with_mut(|__v: &mut Vec<T1>| {
+        __v.push(__value);
+        __v.len() - 1
+    });
+    __vec.decay().offset(__n)
 }
 
 fn f4<T1: MoveConstructible + ZeroInitialization>(a0: &mut Vec<T1>, a1: Ptr<T1>) {

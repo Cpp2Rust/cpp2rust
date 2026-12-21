@@ -72,7 +72,9 @@ pub trait CopyConstructible: MoveConstructible + Constructor<(LvalueRef<Const<Se
 impl<T: MoveConstructible + Constructor<(LvalueRef<Const<T>>,)>> CopyConstructible for T {}
 
 // [container.alloc.reqmts]/2.5
-pub trait Cpp17EmplaceConstructible<A: ByteRepr, Args>: ByteRepr + Sized {
+// I is () for the impl below, and a type of the translated program for the
+// impls generated there, which the orphan rule requires.
+pub trait Cpp17EmplaceConstructible<A: ByteRepr, Args, I = ()>: ByteRepr + Sized {
     fn emplace_construct(a: LvalueRef<A>, p: Ptr<Self>, args: Args);
 }
 
@@ -225,7 +227,7 @@ impl<T: MoveConstructibleUnsafe + ConstructorUnsafe<(LvalueRefUnsafe<Const<T>>,)
 }
 
 // [container.alloc.reqmts]/2.5
-pub trait Cpp17EmplaceConstructibleUnsafe<A, Args>: Sized {
+pub trait Cpp17EmplaceConstructibleUnsafe<A, Args, I = ()>: Sized {
     /// # Safety
     /// `a` refers to a live allocator, `p` is storage for an object, and `args` refer to live
     /// objects.

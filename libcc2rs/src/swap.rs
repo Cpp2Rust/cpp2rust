@@ -14,12 +14,14 @@ use std::rc::Rc;
 
 use crate::capture::{Destructible, DestructibleUnsafe};
 use crate::constructor::{
-    CopyConstructible, CopyConstructibleUnsafe, MoveAssignable, MoveAssignableUnsafe,
-    MoveConstructible, MoveConstructibleUnsafe,
+    CopyConstructible, CopyConstructibleUnsafe, Cpp17EmplaceConstructible,
+    Cpp17EmplaceConstructibleUnsafe, MoveAssignable, MoveAssignableUnsafe, MoveConstructible,
+    MoveConstructibleUnsafe,
 };
-use crate::initialization::ZeroInitialization;
+use crate::initialization::{ZeroInitialization, ZeroInitializationUnsafe};
 use crate::rc::{AsPointer, Ptr, Value};
 use crate::reinterpret::ByteRepr;
+use crate::{CxxAllocator, CxxAllocatorUnsafe};
 
 #[macro_export]
 macro_rules! cpp_move {
@@ -50,6 +52,41 @@ pub fn move_constructed<T: ZeroInitialization + MoveConstructible>(src: &Ptr<T>)
         (crate::RvalueRef::bind(src.clone()),),
     );
     Rc::try_unwrap(dst).ok().unwrap().into_inner()
+}
+
+// TODO: remove me.
+// A value constructed from forwarded arguments.
+pub fn emplace_constructed<T, I, Args>(args: Args) -> T
+where
+    T: Cpp17EmplaceConstructible<CxxAllocator<T>, Args, I> + ZeroInitialization,
+{
+    let alloc: Value<CxxAllocator<T>> = Rc::new(RefCell::new(CxxAllocator::zero_init()));
+    let dst: Value<T> = Rc::new(RefCell::new(T::zero_init()));
+    <T as Cpp17EmplaceConstructible<CxxAllocator<T>, Args, I>>::emplace_construct(
+        crate::LvalueRef::bind(pointer(&alloc)),
+        pointer(&dst),
+        args,
+    );
+    Rc::try_unwrap(dst).ok().unwrap().into_inner()
+}
+
+// TODO: remove me.
+/// # Safety
+/// `args` refer to live objects.
+pub unsafe fn emplace_constructed_unsafe<T, I, Args>(args: Args) -> T
+where
+    T: Cpp17EmplaceConstructibleUnsafe<CxxAllocatorUnsafe<T>, Args, I> + ZeroInitializationUnsafe,
+{
+    unsafe {
+        let mut alloc = CxxAllocatorUnsafe::<T>::zero_init();
+        let mut dst = MaybeUninit::<T>::new(T::zero_init());
+        <T as Cpp17EmplaceConstructibleUnsafe<CxxAllocatorUnsafe<T>, Args, I>>::emplace_construct(
+            crate::LvalueRefUnsafe::bind(&raw mut alloc),
+            dst.as_mut_ptr(),
+            args,
+        );
+        dst.assume_init()
+    }
 }
 
 // A copy of the value that src points to, by its copy constructor, which a
