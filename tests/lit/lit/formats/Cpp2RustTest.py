@@ -245,6 +245,7 @@ class TestContext:
             cmd += ["-L", f"dependency={lib_dir}"]
         for crate in ("libcc2rs", "libc", "nix", "jiff"):
             cmd += ["--extern", f"{crate}={libs[crate]}"]
+            cmd += ["--extern", f"{crate}={libs[crate].with_suffix('.rmeta')}"]
         _, err, returncode = lit.util.executeCommand(cmd, str(self.tmp_dir))
         if exp.should_not_compile:
             if returncode != 0:

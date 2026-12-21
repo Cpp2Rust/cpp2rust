@@ -147,8 +147,18 @@ add_custom_target("check-libcc2rs"
                   USES_TERMINAL
                  )
 
+execute_process(
+  COMMAND ${CMAKE_COMMAND} -E env RUSTUP_TOOLCHAIN=${RUST_NIGHTLY_VERSION}
+          rustc --print host-tuple
+  OUTPUT_VARIABLE RUST_HOST
+  OUTPUT_STRIP_TRAILING_WHITESPACE
+)
+string(TOUPPER "${RUST_HOST}" RUST_HOST)
+string(REPLACE "-" "_" RUST_HOST "${RUST_HOST}")
+
 add_custom_target("check-libcc2rs-macros"
                   COMMAND ${CARGO_ENV_LIBCC2RS_MACROS}
+                          CARGO_TARGET_${RUST_HOST}_RUSTFLAGS=-Zthreads=1
                           cargo +${RUST_STABLE_VERSION} test
                   WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}/libcc2rs-macros"
                   DEPENDS "${RUST_STAMP_FILE}"

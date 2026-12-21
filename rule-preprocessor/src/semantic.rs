@@ -751,7 +751,7 @@ impl<'a, 'tcx> AstVisitor<'a, 'tcx> {
                 let callee_ty = type_check_results.expr_ty(callee);
                 match callee_ty.kind() {
                     rustc_middle::ty::TyKind::FnDef(def_id, _) => {
-                        let sig = self.tcx.fn_sig(*def_id).skip_binder();
+                        let sig = self.tcx.fn_sig(def_id).skip_binder();
                         Some(sig.inputs().skip_binder().to_vec())
                     }
                     rustc_middle::ty::TyKind::FnPtr(sig_tys, _) => {
@@ -775,7 +775,7 @@ impl<'a, 'tcx> AstVisitor<'a, 'tcx> {
             && let rustc_middle::ty::TyKind::FnDef(def_id, _) =
                 self.tcx.typeck(expr.hir_id.owner).expr_ty(callee).kind()
         {
-            let name = self.tcx.item_name(*def_id);
+            let name = self.tcx.item_name(def_id);
             return ["move_constructed", "move_constructed_unsafe"].contains(&name.as_str())
                 && self.tcx.crate_name(def_id.krate).as_str() == "libcc2rs";
         }
