@@ -103,22 +103,20 @@ void collectGenerics(llvm::StringRef type, std::unordered_set<unsigned> &used) {
 }
 
 bool isBoundArgument(const TranslationRule::ExprRule &rule, unsigned n) {
-  return llvm::any_of(rule.generics, [&](const auto &bounds) {
-    return llvm::any_of(bounds, [&](const TranslationRule::Bound &bound) {
-      return llvm::is_contained(bound.args, n);
-    });
+  return llvm::any_of(rule.bounds, [&](const TranslationRule::Bound &bound) {
+    return bound.self.kind == TranslationRule::BoundArg::Kind::kGeneric &&
+           llvm::is_contained(bound.args, n);
   });
 }
 
 unsigned iteratorOverGeneric(const TranslationRule::ExprRule &rule,
                              unsigned n) {
-  for (unsigned i = 0; i < rule.generics.size(); ++i) {
-    for (const auto &bound : rule.generics[i]) {
-      llvm::StringRef trait = bound.trait_name;
-      if ((trait.ends_with("Iterator") || trait == "CppArray") &&
-          llvm::is_contained(bound.args, n)) {
-        return i + 1;
-      }
+  for (const auto &bound : rule.bounds) {
+    llvm::StringRef trait = bound.trait_name;
+    if (bound.self.kind == TranslationRule::BoundArg::Kind::kGeneric &&
+        (trait.ends_with("Iterator") || trait == "CppArray") &&
+        llvm::is_contained(bound.args, n)) {
+      return bound.self.generic;
     }
   }
   return 0;
@@ -537,8 +535,8 @@ GetBoundTraits(Model model, const std::string &dir, const std::string &name) {
   if (!rule) {
     rule = findRule(Model::kUnsafe, dir, name);
   }
-  auto generics = rule ? rule->getObject("generics") : nullptr;
-  if (!generics) {
+  auto bounds = rule ? rule->getArray("bounds") : nullptr;
+  if (!bounds) {
     return traits;
   }
   std::function<void(const llvm::json::Value &)> add_projections =
@@ -554,11 +552,9 @@ GetBoundTraits(Model model, const std::string &dir, const std::string &name) {
           }
         }
       };
-  for (const auto &[generic, bounds] : *generics) {
-    for (const auto &bound : *bounds.getAsArray()) {
-      traits.insert(bound.getAsObject()->getString("trait")->str());
-      add_projections(*bound.getAsObject()->get("args"));
-    }
+  for (const auto &bound : *bounds) {
+    traits.insert(bound.getAsObject()->getString("trait")->str());
+    add_projections(bound);
   }
   return traits;
 }

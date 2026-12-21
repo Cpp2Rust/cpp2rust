@@ -551,24 +551,25 @@ private:
       return;
     }
     use_ = use;
-    for (unsigned i = 0; i < rule->generics.size(); ++i) {
-      for (const auto &bound : rule->generics[i]) {
-        if (!default_value && bound.trait_name == "DefaultConstructible") {
-          continue;
-        }
-        if (!RuleRegistry::GetRequirement(ctx_, bound.trait_name) &&
-            !RuleRegistry::GetConcept(ctx_, bound.trait_name)) {
-          continue;
-        }
-        std::vector<clang::QualType> types{GenericType(i + 1)};
-        for (const auto &arg : bound.types) {
-          AppendTypes(arg, bindings, types);
-        }
-        bool forwards = llvm::any_of(bound.types, [&](const auto &arg) {
-          return IsPack(arg, bindings);
-        });
-        InstantiateTrait(bound.trait_name, types, forwards);
+    for (const auto &bound : rule->bounds) {
+      if (!default_value && bound.trait_name == "DefaultConstructible") {
+        continue;
       }
+      if (!RuleRegistry::GetRequirement(ctx_, bound.trait_name) &&
+          !RuleRegistry::GetConcept(ctx_, bound.trait_name)) {
+        continue;
+      }
+      if (bound.self.kind != TranslationRule::BoundArg::Kind::kGeneric &&
+          !(HasType(bound.self) && llvm::all_of(bound.types, HasType))) {
+        continue;
+      }
+      std::vector<clang::QualType> types{Type(bound.self)};
+      for (const auto &arg : bound.types) {
+        AppendTypes(arg, bindings, types);
+      }
+      bool forwards = llvm::any_of(
+          bound.types, [&](const auto &arg) { return IsPack(arg, bindings); });
+      InstantiateTrait(bound.trait_name, types, forwards);
     }
   }
 
@@ -655,6 +656,28 @@ private:
     return arg.kind == TranslationRule::BoundArg::Kind::kGeneric &&
            arg.generic <= bindings.size() &&
            bindings[arg.generic - 1].getKind() == clang::TemplateArgument::Pack;
+  }
+
+  static bool HasType(const TranslationRule::BoundArg &arg) {
+    using Kind = TranslationRule::BoundArg::Kind;
+    switch (arg.kind) {
+    case Kind::kGeneric:
+    case Kind::kAssoc:
+      return true;
+    case Kind::kTuple:
+    case Kind::kProjection:
+      return llvm::all_of(arg.args, HasType);
+    case Kind::kPath:
+      return arg.name == "Instantiations" ||
+             (arg.args.size() == 1 &&
+              (arg.name == "LvalueRef" || arg.name == "RvalueRef" ||
+               arg.name == "Const") &&
+              HasType(arg.args[0]));
+    case Kind::kOther:
+      return false;
+    }
+    assert(0 && "a bound argument has a kind");
+    return false;
   }
 
   void AppendTypes(const TranslationRule::BoundArg &arg,

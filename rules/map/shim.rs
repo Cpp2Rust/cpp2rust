@@ -741,7 +741,6 @@ impl<K, T> crate::DestructibleUnsafe for MapUnsafe<K, T> {
 }
 
 // TODO: remove me.
-// A value constructed from forwarded arguments with an allocator of type A.
 pub fn map_emplace_constructed<T, A, I, Args>(args: Args) -> T
 where
     T: crate::Cpp17EmplaceConstructible<A, Args, I> + ZeroInitialization,

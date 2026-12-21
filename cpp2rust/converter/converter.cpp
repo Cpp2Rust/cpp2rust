@@ -7521,12 +7521,13 @@ std::string
 Converter::GetRequirementTrait(const TranslationRule::GenericCallFragment &call,
                                const clang::Expr *expr) {
   const auto *rule = expr ? RuleRegistry::GetExprRule(ctx_, expr) : nullptr;
-  if (!rule || call.generic > rule->generics.size()) {
+  if (!rule) {
     return {};
   }
-  for (const auto &bound : rule->generics[call.generic - 1]) {
+  for (const auto &bound : rule->bounds) {
     auto *requirement = RuleRegistry::GetRequirement(ctx_, bound.trait_name);
-    if (!requirement ||
+    if (bound.self.kind != TranslationRule::BoundArg::Kind::kGeneric ||
+        bound.self.generic != call.generic || !requirement ||
         requirement->lookup(&ctx_.Idents.get(call.method)).empty()) {
       continue;
     }

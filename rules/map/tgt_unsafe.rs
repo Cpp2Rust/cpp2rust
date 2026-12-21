@@ -131,38 +131,44 @@ unsafe fn f29<T1, T2>(ret: *mut BidirectionalIterator<(T1, T2)>, a0: Map<T1, (T1
     ret.write(a0.begin())
 }
 
-unsafe fn f67<T1: LessThanComparable + ZeroInitialization, T2: ZeroInitialization, T3, T4, T5>(
+unsafe fn f67<
+    T1: LessThanComparable + ZeroInitialization,
+    T2: ZeroInitialization,
+    T3,
+    T4: Cpp17Allocator<ValueType = (T1, T2)> + ZeroInitialization,
+    T5,
+>(
     a0: &mut Map<T1, (T1, T2)>,
     a1: T5,
 ) -> (BidirectionalIterator<(T1, T2)>, bool)
 where
-    (T1, T2): Cpp17EmplaceConstructible<CxxAllocator<(T1, T2)>, T5, Instantiations>,
+    <T4 as Cpp17Allocator>::ValueType: Cpp17EmplaceConstructible<T4, T5, Instantiations>,
 {
-    a0.emplace(map_emplace_constructed::<
-        (T1, T2),
-        CxxAllocator<(T1, T2)>,
-        Instantiations,
-        _,
-    >(a1))
+    a0.emplace(map_emplace_constructed::<(T1, T2), T4, Instantiations, _>(
+        a1,
+    ))
 }
 
-unsafe fn f68<T1: LessThanComparable + ZeroInitialization, T2: ZeroInitialization, T3, T4, T5>(
+unsafe fn f68<
+    T1: LessThanComparable + ZeroInitialization,
+    T2: ZeroInitialization,
+    T3,
+    T4: Cpp17Allocator<ValueType = (T1, T2)> + ZeroInitialization,
+    T5,
+>(
     ret: *mut BidirectionalIterator<(T1, T2)>,
     a0: &mut Map<T1, (T1, T2)>,
     a1: ParameterObject<BidirectionalIterator<(T1, T2)>>,
     a2: T5,
 ) where
-    (T1, T2): Cpp17EmplaceConstructible<CxxAllocator<(T1, T2)>, T5, Instantiations>,
+    <T4 as Cpp17Allocator>::ValueType: Cpp17EmplaceConstructible<T4, T5, Instantiations>,
 {
     let _ = a1;
     ret.write(
-        a0.emplace(map_emplace_constructed::<
-            (T1, T2),
-            CxxAllocator<(T1, T2)>,
-            Instantiations,
-            _,
-        >(a2))
-            .0,
+        a0.emplace(map_emplace_constructed::<(T1, T2), T4, Instantiations, _>(
+            a2,
+        ))
+        .0,
     )
 }
 

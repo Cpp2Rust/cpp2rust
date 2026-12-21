@@ -98,6 +98,7 @@ struct BoundArg {
 };
 
 struct Bound {
+  BoundArg self;
   std::string trait_name;
   std::vector<unsigned> args;
   std::vector<BoundArg> types;
@@ -143,7 +144,7 @@ struct ExprRule {
   std::vector<TypeInfo> params;
   TypeInfo ret;
   TypeInfo return_type;
-  std::vector<std::vector<Bound>> generics; // "T1" -> [Ord, Clone]
+  std::vector<Bound> bounds;
   std::vector<BodyFragment> body;
   bool multi_statement = false;
   bool is_extern = false;
@@ -210,7 +211,7 @@ struct DefaultedType {
 struct TypeRule {
   std::vector<BodyFragment> initializer; // Rust initializer expression
   unsigned generic = 0;
-  std::vector<std::vector<Bound>> generics;
+  std::vector<Bound> bounds;
   TypeInfo type_info;
   std::vector<DefaultedType> defaulted;
 

@@ -9,8 +9,6 @@ use crate::{
     LvalueRefUnsafe, Ptr, Value, ZeroInitialization, ZeroInitializationUnsafe,
 };
 
-// [sequence.reqmts]: emplace_back(args) appends an object constructed from
-// args, and returns a pointer to it.
 pub fn deque_emplace_back<T, A, I, Args>(this: LvalueRef<Vec<T>>, args: Args) -> Ptr<T>
 where
     T: Cpp17EmplaceConstructible<A, Args, I> + ZeroInitialization,

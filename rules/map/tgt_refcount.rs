@@ -160,7 +160,7 @@ fn f67<
     T1: LessThanComparable + ZeroInitialization + ByteRepr,
     T2: ZeroInitialization + ByteRepr,
     T3,
-    T4,
+    T4: Cpp17Allocator<ValueType = (Value<T1>, Value<T2>)> + ZeroInitialization,
     T5,
 >(
     a0: LvalueRef<Map<T1, (Value<T1>, Value<T2>)>>,
@@ -170,15 +170,9 @@ fn f67<
     Value<bool>,
 )
 where
-    (Value<T1>, Value<T2>):
-        Cpp17EmplaceConstructible<CxxAllocator<(Value<T1>, Value<T2>)>, T5, Instantiations>,
+    <T4 as Cpp17Allocator>::ValueType: Cpp17EmplaceConstructible<T4, T5, Instantiations>,
 {
-    let __entry = map_emplace_constructed::<
-        (Value<T1>, Value<T2>),
-        CxxAllocator<(Value<T1>, Value<T2>)>,
-        Instantiations,
-        _,
-    >(a1);
+    let __entry = map_emplace_constructed::<(Value<T1>, Value<T2>), T4, Instantiations, _>(a1);
     let (__it, __inserted) = Map::emplace(a0.as_pointer(), &__entry.0.as_pointer(), || __entry);
     (
         Rc::new(RefCell::new(__it)),
@@ -190,7 +184,7 @@ fn f68<
     T1: LessThanComparable + ZeroInitialization + ByteRepr,
     T2: ZeroInitialization + ByteRepr,
     T3,
-    T4,
+    T4: Cpp17Allocator<ValueType = (Value<T1>, Value<T2>)> + ZeroInitialization,
     T5,
 >(
     ret: Ptr<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
@@ -198,16 +192,10 @@ fn f68<
     a1: ParameterObject<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     a2: T5,
 ) where
-    (Value<T1>, Value<T2>):
-        Cpp17EmplaceConstructible<CxxAllocator<(Value<T1>, Value<T2>)>, T5, Instantiations>,
+    <T4 as Cpp17Allocator>::ValueType: Cpp17EmplaceConstructible<T4, T5, Instantiations>,
 {
     let _ = a1;
-    let __entry = map_emplace_constructed::<
-        (Value<T1>, Value<T2>),
-        CxxAllocator<(Value<T1>, Value<T2>)>,
-        Instantiations,
-        _,
-    >(a2);
+    let __entry = map_emplace_constructed::<(Value<T1>, Value<T2>), T4, Instantiations, _>(a2);
     ret.write(Map::emplace(a0.as_pointer(), &__entry.0.as_pointer(), || __entry).0)
 }
 

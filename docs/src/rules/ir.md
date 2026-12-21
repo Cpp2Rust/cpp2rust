@@ -57,7 +57,7 @@ its body as a list of _fragments_. For
         "receiver": [ { "placeholder": { "arg": 0, "access": "read" } } ],
         "body": [ { "text": ".as_mut_ptr()" } ] } }
   ],
-  "generics": { "T1": [] },
+  "generics": ["T1"],
   "params": { "a0": { "type": "&mut Vec<T1>" } },
   "return_type": { "type": "*mut T1", "is_unsafe_pointer": true }
 }
@@ -144,8 +144,10 @@ described above) and produces two maps keyed by rule name, one holding
   [fragments](#target-ir-ir_unsafejson--ir_refcountjson), the parameter and
   return `TypeInfo`s, and the two rule-level flags (`multi_statement` and
   `is_extern`). The name-keyed Rules IR maps become positional vectors:
-  parameter `aN` is entry N of `params`, generic `TN` is entry N-1 of `generics`
-  (each entry being the bound list). Rules support at most 9 generic parameters
+  parameter `aN` is entry N of `params`. The bounds of the rule, those of its
+  generics and those of its where clause, are one list, `bounds`: each bound
+  names the type it is on (`self`), its trait and the trait's arguments.
+  Rules support at most 9 generic parameters
   (`kMaxGenerics`).
 - A `TypeRule` holds the mapped type's `TypeInfo` and the `initializer`
   expression. The same struct also represents the built-in type mappings
