@@ -7093,7 +7093,8 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
   if (!binding_context) {
     auto unused_bind = bind;
     TranslationRule::AnyFragment(tgt_ir->body, [&](const auto &frag) {
-      if (auto *ph = std::get_if<TranslationRule::PlaceholderFragment>(&frag)) {
+      if (auto *ph = std::get_if<TranslationRule::PlaceholderFragment>(&frag);
+          ph && ph->n < unused_bind.size()) {
         unused_bind[ph->n] = false;
       }
       return false;
@@ -7407,6 +7408,10 @@ std::string Converter::ConvertIRFragment(
     } else if (auto *ph = std::get_if<PlaceholderFragment>(&frag)) {
       assert(expr && "placeholder outside an expression rule");
       auto arg_idx = ph->n;
+      if (arg_idx >= RuleRegistry::GetExprRule(ctx_, expr)->params.size()) {
+        result += ConvertForwardedArgs(expr, all_args, arg_idx);
+        continue;
+      }
       assert(arg_idx < all_args.size());
       auto *arg = all_args[arg_idx];
       // The argument is borrowed for the whole call.
@@ -7558,6 +7563,22 @@ Converter::ConvertVariadicTail(clang::Expr *expr,
                    /*into_va_arg=*/true);
   StrCat("])");
   return std::move(buf).str();
+}
+
+std::string Converter::ConvertForwardedArgs(
+    clang::Expr *expr, llvm::ArrayRef<clang::Expr *> all_args, unsigned first) {
+  ScopedValue inline_args(inline_temporaries_, rule_temporaries_in_place_);
+  std::string tuple = "(";
+  for (unsigned i = first; i < all_args.size(); ++i) {
+    auto type = *GetParamType(expr, i);
+    auto arg = ConvertArg(expr, [&] { ConvertVarInit(type, all_args[i]); });
+    if (IsReferenceToObject(type)) {
+      arg =
+          std::format("<{}>::bind({})", GetReferenceMarkerAsString(type), arg);
+    }
+    tuple += arg + ",";
+  }
+  return tuple + ")";
 }
 
 void Converter::ConvertInit(clang::QualType type, clang::Expr *init) {

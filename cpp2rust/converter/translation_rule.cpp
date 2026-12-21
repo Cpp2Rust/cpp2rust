@@ -394,7 +394,8 @@ std::vector<bool> ExprRule::argsToBind(clang::ASTContext &ctx,
       copies(args.size());
   unsigned position = 0;
   AnyFragment(body, [&](const BodyFragment &frag) {
-    if (auto *ph = std::get_if<PlaceholderFragment>(&frag)) {
+    if (auto *ph = std::get_if<PlaceholderFragment>(&frag);
+        ph && ph->n < args.size()) {
       if (uses[ph->n]++ == 0) {
         first[ph->n] = position;
       }

@@ -1143,6 +1143,10 @@ protected:
   std::string ConvertVariadicTail(clang::Expr *expr,
                                   llvm::ArrayRef<clang::Expr *> all_args);
 
+  std::string ConvertForwardedArgs(clang::Expr *expr,
+                                   llvm::ArrayRef<clang::Expr *> all_args,
+                                   unsigned first);
+
   void ConvertInit(clang::QualType type, clang::Expr *init);
 
   virtual void ConvertConstructedValue(clang::QualType type,

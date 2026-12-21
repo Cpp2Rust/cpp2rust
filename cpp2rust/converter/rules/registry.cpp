@@ -203,9 +203,15 @@ void addRule(clang::ASTContext &ctx, const std::string &dir,
   checkReturn(dir, name, target, decl, expr_rule);
   auto keys = RuleKeys::GetExprKeys(*sema_, decl);
   assert(!keys.empty() && "expression rule has no key");
+  auto function = decl->getAsFunction();
+  bool has_pack = function && function->getNumParams() > 0 &&
+                  function->parameters().back()->isParameterPack();
   for (const auto &key : keys) {
-    exprs_.emplace(
+    auto it = exprs_.emplace(
         key, ExprRuleDecl{decl, TranslationRule::ParseExprRuleJSON(*rule)});
+    if (has_pack) {
+      it->second.rule.params.pop_back();
+    }
   }
 }
 
