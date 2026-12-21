@@ -48,9 +48,45 @@ pub unsafe fn test_0() {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyDefaultConstructible,
+    Destructible,
+    TriviallyDestructible,
+)]
 pub struct p18_copy_insertable_only_Fixed {
     pub v: i32,
+}
+impl p18_copy_insertable_only_Fixed {
+    pub unsafe fn copy_assign(
+        this: LvalueRef<Self>,
+        _a0: LvalueRef<Const<p18_copy_insertable_only_Fixed>>,
+    ) {
+        let this = (this.as_ptr() as *mut p18_copy_insertable_only_Fixed);
+        let _a0 = (_a0.as_ptr() as *const p18_copy_insertable_only_Fixed);
+        assert!((false));
+    }
+}
+impl CopyAssignable for p18_copy_insertable_only_Fixed {
+    unsafe fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
+        p18_copy_insertable_only_Fixed::copy_assign(
+            this,
+            LvalueRef::bind((src.as_ptr() as *const p18_copy_insertable_only_Fixed)),
+        );
+        this
+    }
+}
+impl MoveAssignable for p18_copy_insertable_only_Fixed {
+    unsafe fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> LvalueRef<Self> {
+        p18_copy_insertable_only_Fixed::copy_assign(
+            this,
+            LvalueRef::bind((src.as_ptr() as *mut p18_copy_insertable_only_Fixed)),
+        );
+        this
+    }
 }
 pub unsafe fn test_1() {
     object!(v, (CxxVector<p18_copy_insertable_only_Fixed>), |v| {
