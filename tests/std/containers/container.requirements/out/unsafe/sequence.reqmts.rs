@@ -549,7 +549,7 @@ impl IteratorTraits for p63_assign_input_iterators_Input {
     type DifferenceType = isize;
     type ValueType = i32;
     type Pointer = *mut i32;
-    type Reference = *mut i32;
+    type Reference = LvalueRef<i32>;
     type IteratorCategory = InputIteratorTag;
 }
 pub unsafe fn test_6() {

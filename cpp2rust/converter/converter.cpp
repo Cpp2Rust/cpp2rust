@@ -1303,9 +1303,10 @@ void Converter::EmitIteratorTraits(const clang::CXXRecordDecl *decl) {
   PushBrace impl_brace(*this);
   for (auto [name, member] :
        llvm::zip_equal(kAssociatedTypes, RuleDecls::kIteratorTraitsMembers)) {
-    StrCat(std::format(
-        "type {} = {};", name,
-        ToString(RuleDecls::IteratorTraitsMember(*sema_, traits, member))));
+    StrCat(
+        std::format("type {} = {};", name,
+                    GetRequirementArgAsString(RuleDecls::IteratorTraitsMember(
+                        *sema_, traits, member))));
   }
 }
 

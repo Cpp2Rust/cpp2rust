@@ -340,7 +340,7 @@ impl IteratorTraits for p6_construct_member_Input {
     type DifferenceType = isize;
     type ValueType = i32;
     type Pointer = Ptr<i32>;
-    type Reference = Ptr<i32>;
+    type Reference = LvalueRef<i32>;
     type IteratorCategory = InputIteratorTag;
 }
 pub fn test_11() {
