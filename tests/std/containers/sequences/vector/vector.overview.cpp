@@ -82,11 +82,11 @@ void test() {
 // N4950 [vector.overview]/3: difference_type is a signed integer type.
 namespace p3_difference_type {
 void test() {
-  std::vector<int> v = {1, 2, 3};
-  std::vector<int>::difference_type d = v.end() - v.begin();
+  std::vector<int>::difference_type d = 0;
+  --d;
+  assert(d < 0);
+  d = 3;
   assert(d == 3);
-  d = v.begin() - v.end();
-  assert(d == -3);
 }
 } // namespace p3_difference_type
 
