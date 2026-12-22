@@ -157,7 +157,27 @@ pub unsafe fn test_fgets_getc_2() {
         }) == (0))
     );
     assert!(((libc::fgets((buf.as_mut_ptr()), (8), (fp))).is_null()));
+    let mut writer: *mut ::libc::FILE =
+        libc::fopen((path), ((c"ab".as_ptr().cast_mut()).cast_const()));
+    assert!((!((writer).is_null())));
+    assert!(((libc::fputc((255), (writer))) == (255)));
+    assert!(((libc::fclose((writer))) == (0)));
     assert!(((libc::fgetc((fp))) == (-1_i32)));
+    buf[(0) as usize] = (('x' as i32) as libc::c_char);
+    assert!(
+        ((c_fread(
+            (buf.as_mut_ptr() as *mut ::libc::c_void),
+            (1_usize),
+            (1_usize),
+            (fp)
+        )) == (0_usize))
+    );
+    assert!(((buf[(0) as usize] as i32) == ('x' as i32)));
+    assert!(((libc::feof((fp)) != 0) && (!(libc::ferror((fp)) != 0))));
+    assert!(((libc::ftell((fp)) as i64) == (12_i64)));
+    assert!(((libc::fseek((fp), (0_i64) as ::libc::c_long, (::libc::SEEK_CUR))) == (0)));
+    assert!((!(libc::feof((fp)) != 0)));
+    assert!(((libc::fgetc((fp))) == (255)));
     assert!(((libc::fclose((fp))) == (0)));
     assert!(((libc::unlink((path))) == (0)));
 }
