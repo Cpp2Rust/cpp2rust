@@ -18,11 +18,36 @@ pub struct S {
     #[offset(8)]
     pub after: i32,
 }
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(12)]
+pub struct Inner {
+    #[offset(0)]
+    #[byte_size(8)]
+    #[array_len(2)]
+    pub a: Box<[i32]>,
+    #[offset(8)]
+    pub b: i32,
+}
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(12)]
+pub struct Outer {
+    #[offset(0)]
+    #[byte_size(12)]
+    pub inner: Inner,
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
+    let o: Value<Outer> = Rc::new(RefCell::new(Outer {
+        inner: Inner {
+            a: Box::<[_]>::from([0_i32; 2]),
+            b: 0_i32,
+        },
+    }));
+    let mut p: Ptr<Inner> = (field_ptr!(o.as_pointer(), inner));
+    assert!(({ array_field_ptr!(p, a).offset((2) as isize) } == { (field_ptr!(p, b)) }));
     let mut s: Ptr<S> = libcc2rs::c_malloc((12usize)).reinterpret_cast::<S>();
     assert!((!((s).is_null())));
     field!(s, before).write(1);

@@ -8,7 +8,20 @@ struct S {
   int after;
 };
 
+struct Inner {
+  int a[2];
+  int b;
+};
+
+struct Outer {
+  struct Inner inner;
+};
+
 int main(void) {
+  struct Outer o = {0};
+  struct Inner *p = &o.inner;
+  assert(p->a + 2 == &p->b);
+
   struct S *s = malloc(sizeof(struct S));
   assert(s != NULL);
   s->before = 1;

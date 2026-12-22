@@ -14,6 +14,17 @@ pub struct S {
     pub mask: [u8; 4],
     pub after: i32,
 }
+#[repr(C)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct Inner {
+    pub a: [i32; 2],
+    pub b: i32,
+}
+#[repr(C)]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct Outer {
+    pub inner: Inner,
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -21,6 +32,14 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
+    let mut o: Outer = Outer {
+        inner: Inner {
+            a: [0_i32; 2],
+            b: 0_i32,
+        },
+    };
+    let mut p: *mut Inner = (&mut o.inner as *mut Inner);
+    assert!((((*p).a.as_mut_ptr().offset((2) as isize)) == (&mut (*p).b as *mut i32)));
     let mut s: *mut S = (c_malloc((::std::mem::size_of::<S>())) as *mut S);
     assert!((!((s).is_null())));
     (*s).before = 1;
