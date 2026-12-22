@@ -5,9 +5,10 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use crate::{
-    AllocatorTraits, AllocatorTraitsUnsafe, ArgRepr, AsPointer, ByteRepr, Const, Constructor,
-    ConstructorUnsafe, ConvertibleTo, ConvertibleToUnsafe, CopyAssignable, CopyAssignableUnsafe,
-    CopyConstructible, CopyConstructibleUnsafe, Cpp17CopyInsertable, Cpp17CopyInsertableUnsafe,
+    AllocatorTraits, AllocatorTraitsUnsafe, ArgRepr, AsPointer, AssignableFrom,
+    AssignableFromUnsafe, ByteRepr, Const, Constructor, ConstructorUnsafe, ConvertibleTo,
+    ConvertibleToUnsafe, CopyAssignable, CopyAssignableUnsafe, CopyConstructible,
+    CopyConstructibleUnsafe, Cpp17CopyInsertable, Cpp17CopyInsertableUnsafe,
     Cpp17DefaultInsertable, Cpp17DefaultInsertableUnsafe, Cpp17EmplaceConstructible,
     Cpp17EmplaceConstructibleUnsafe, Cpp17EqualityComparable, Cpp17EqualityComparableUnsafe,
     Cpp17Erasable, Cpp17ErasableUnsafe, Cpp17MoveInsertable, Cpp17MoveInsertableUnsafe,
@@ -482,23 +483,49 @@ impl<
         Self::assign_with(this, n, |i| from.offset(i));
     }
 
-    // Replaces the elements with copies of src(0), ..., src(n - 1): assigns
-    // to the existing elements and destroys or appends the rest.
+    // [sequence.reqmts]/60-63
+    pub fn assign_iterators<I: CppInputIterator<U> + IteratorTraits, U: ByteRepr>(
+        this: LvalueRef<Self>,
+        first: ParameterObject<I>,
+        last: ParameterObject<I>,
+    ) where
+        I::IteratorCategory: RangeAssignment<T, A, I, U>,
+    {
+        <I::IteratorCategory as RangeAssignment<T, A, I, U>>::assign(this, first, last);
+    }
+
+    // Replaces the elements with copies of src(0), ..., src(n - 1).
     fn assign_with(this: LvalueRef<Self>, n: usize, src: impl Fn(usize) -> Ptr<T>)
     where
         T: Cpp17CopyInsertable<A> + CopyAssignable,
     {
+        Self::assign_n(
+            this,
+            n,
+            src,
+            |dst, src| {
+                T::copy_assign(LvalueRef::bind(dst), LvalueRef::bind(src));
+            },
+            |alloc, dst, src| construct_at(alloc, dst, (LvalueRef::<Const<T>>::bind(src),)),
+        );
+    }
+
+    // Replaces the elements with n elements made from src(0), ..., src(n - 1):
+    // assigns to the existing elements and destroys or constructs the rest.
+    fn assign_n<S>(
+        this: LvalueRef<Self>,
+        n: usize,
+        mut src: impl FnMut(usize) -> S,
+        assign: impl Fn(Ptr<T>, S),
+        construct: impl Fn(Ptr<A>, Ptr<T>, S),
+    ) {
         let this = this.as_pointer();
         let alloc = Self::allocator(LvalueRef::bind(this.clone()));
         let (start, len, cap) = Self::raw(LvalueRef::bind(this.clone()));
         if n > cap {
             let new_start = allocate_with(alloc.clone(), n);
             for i in 0..n {
-                construct_at(
-                    alloc.clone(),
-                    new_start.offset(i),
-                    (LvalueRef::<Const<T>>::bind(src(i)),),
-                );
+                construct(alloc.clone(), new_start.offset(i), src(i));
             }
             destroy_range(alloc.clone(), start.clone(), len);
             deallocate_with(alloc, start, cap);
@@ -506,18 +533,14 @@ impl<
             return;
         }
         for i in 0..n.min(len) {
-            T::copy_assign(LvalueRef::bind(start.offset(i)), LvalueRef::bind(src(i)));
+            assign(start.offset(i), src(i));
         }
         if n <= len {
             Self::truncate(LvalueRef::bind(this), n);
             return;
         }
         for i in len..n {
-            construct_at(
-                alloc.clone(),
-                start.offset(i),
-                (LvalueRef::<Const<T>>::bind(src(i)),),
-            );
+            construct(alloc.clone(), start.offset(i), src(i));
         }
         Self::set_len(LvalueRef::bind(this), n);
     }
@@ -1805,12 +1828,51 @@ impl<
         }
     }
 
-    // Replaces the elements with copies of src(0), ..., src(n - 1): assigns
-    // to the existing elements and destroys or appends the rest.
+    // [sequence.reqmts]/60-63
+    /// # Safety
+    /// `this` points to a live vector, and `[first, last)` is a range of
+    /// live objects outside of it.
+    pub unsafe fn assign_iterators<I: CppInputIteratorUnsafe<U> + IteratorTraits, U>(
+        this: LvalueRefUnsafe<Self>,
+        first: ParameterObjectUnsafe<I>,
+        last: ParameterObjectUnsafe<I>,
+    ) where
+        I::IteratorCategory: RangeAssignmentUnsafe<T, A, I, U>,
+    {
+        unsafe {
+            <I::IteratorCategory as RangeAssignmentUnsafe<T, A, I, U>>::assign(this, first, last)
+        }
+    }
+
+    // Replaces the elements with copies of src(0), ..., src(n - 1).
     unsafe fn assign_with(this: LvalueRefUnsafe<Self>, n: usize, src: impl Fn(usize) -> *const T)
     where
         T: Cpp17CopyInsertableUnsafe<A> + CopyAssignableUnsafe,
     {
+        unsafe {
+            Self::assign_n(
+                this,
+                n,
+                src,
+                |dst, src| {
+                    T::copy_assign(LvalueRefUnsafe::bind(dst), LvalueRefUnsafe::bind(src));
+                },
+                |alloc, dst, src| {
+                    construct_at_unsafe(alloc, dst, (LvalueRefUnsafe::<Const<T>>::bind(src),))
+                },
+            )
+        }
+    }
+
+    // Replaces the elements with n elements made from src(0), ..., src(n - 1):
+    // assigns to the existing elements and destroys or constructs the rest.
+    unsafe fn assign_n<S>(
+        this: LvalueRefUnsafe<Self>,
+        n: usize,
+        mut src: impl FnMut(usize) -> S,
+        assign: impl Fn(*mut T, S),
+        construct: impl Fn(*mut A, *mut T, S),
+    ) {
         let this = this.as_ptr();
         unsafe {
             let alloc = &raw mut (*this).alloc;
@@ -1819,11 +1881,7 @@ impl<
                 let new_start = allocate_with_unsafe(alloc, n);
                 for i in 0..n {
                     prepare_unsafe(new_start.add(i));
-                    construct_at_unsafe(
-                        alloc,
-                        new_start.add(i),
-                        (LvalueRefUnsafe::<Const<T>>::bind(src(i)),),
-                    );
+                    construct(alloc, new_start.add(i), src(i));
                 }
                 destroy_range_unsafe(alloc, start, len);
                 deallocate_with_unsafe(alloc, start, cap);
@@ -1831,10 +1889,7 @@ impl<
                 return;
             }
             for i in 0..n.min(len) {
-                T::copy_assign(
-                    LvalueRefUnsafe::bind(start.add(i)),
-                    LvalueRefUnsafe::bind(src(i)),
-                );
+                assign(start.add(i), src(i));
             }
             if n <= len {
                 Self::truncate(LvalueRefUnsafe::bind(this), n);
@@ -1842,11 +1897,7 @@ impl<
             }
             for i in len..n {
                 prepare_unsafe(start.add(i));
-                construct_at_unsafe(
-                    alloc,
-                    start.add(i),
-                    (LvalueRefUnsafe::<Const<T>>::bind(src(i)),),
-                );
+                construct(alloc, start.add(i), src(i));
             }
             (*this).len = n;
         }
@@ -2828,6 +2879,110 @@ impl<
     }
 }
 
+// [sequence.reqmts]/60-63: a range of forward iterators is assigned with at
+// most one allocation, and a range of input iterators one element at a time,
+// which needs T to be Cpp17MoveInsertable too.
+pub trait RangeAssignment<T: ByteRepr, A: ByteRepr, I: Indirection + ByteRepr, U: ByteRepr> {
+    fn assign(
+        this: LvalueRef<CxxVector<T, A>>,
+        first: ParameterObject<I>,
+        last: ParameterObject<I>,
+    );
+}
+
+impl<
+    T: AssignableFrom<<I as Indirection>::IndirectionResult>
+        + Cpp17EmplaceConstructible<A, (<I as Indirection>::IndirectionResult,)>
+        + Cpp17MoveInsertable<A>
+        + Cpp17Erasable<A>
+        + ZeroInitialization
+        + ByteRepr,
+    A: AllocatorTraits<ValueType = T, SizeType = usize>,
+    I: CppInputIterator<U>,
+    U: ByteRepr,
+> RangeAssignment<T, A, I, U> for InputIteratorTag
+{
+    fn assign(
+        this: LvalueRef<CxxVector<T, A>>,
+        first: ParameterObject<I>,
+        last: ParameterObject<I>,
+    ) {
+        let this = this.as_pointer();
+        let alloc = CxxVector::<T, A>::allocator(LvalueRef::bind(this.clone()));
+        let (start, len) = CxxVector::<T, A>::live(LvalueRef::bind(this.clone()));
+        let it = first.as_pointer();
+        let last = last.as_pointer();
+        let mut n = 0;
+        while <I as NotEqualComparable>::is_not_equal(
+            LvalueRef::bind(it.clone()),
+            LvalueRef::bind(last.clone()),
+        ) {
+            let from = Indirection::indirection(LvalueRef::<Const<I>>::bind(it.clone()));
+            if n < len {
+                <T as AssignableFrom<<I as Indirection>::IndirectionResult>>::assign_from(
+                    LvalueRef::bind(start.offset(n)),
+                    from,
+                );
+            } else {
+                let mut from = Some(from);
+                CxxVector::<T, A>::append_with(LvalueRef::bind(this.clone()), 1, |dst| {
+                    construct_at(alloc.clone(), dst, (from.take().unwrap(),))
+                });
+            }
+            n += 1;
+            PrefixIncrement::prefix_increment(LvalueRef::<I>::bind(it.clone()));
+        }
+        if n < len {
+            CxxVector::<T, A>::truncate(LvalueRef::bind(this), n);
+        }
+    }
+}
+
+impl<
+    C: ForwardIteratorCategory,
+    T: AssignableFrom<<I as Indirection>::IndirectionResult>
+        + Cpp17EmplaceConstructible<A, (<I as Indirection>::IndirectionResult,)>
+        + Cpp17Erasable<A>
+        + ZeroInitialization
+        + ByteRepr,
+    A: AllocatorTraits<ValueType = T, SizeType = usize>,
+    I: CppInputIterator<U>,
+    U: ByteRepr,
+> RangeAssignment<T, A, I, U> for C
+{
+    fn assign(
+        this: LvalueRef<CxxVector<T, A>>,
+        first: ParameterObject<I>,
+        last: ParameterObject<I>,
+    ) {
+        let it = first.as_pointer();
+        let last = last.as_pointer();
+        let mut from = Vec::new();
+        while <I as NotEqualComparable>::is_not_equal(
+            LvalueRef::bind(it.clone()),
+            LvalueRef::bind(last.clone()),
+        ) {
+            from.push(Indirection::indirection(LvalueRef::<Const<I>>::bind(
+                it.clone(),
+            )));
+            PrefixIncrement::prefix_increment(LvalueRef::<I>::bind(it.clone()));
+        }
+        let mut from = from.into_iter();
+        CxxVector::<T, A>::assign_n(
+            this,
+            from.len(),
+            |_| from.next().unwrap(),
+            |dst, from| {
+                <T as AssignableFrom<<I as Indirection>::IndirectionResult>>::assign_from(
+                    LvalueRef::bind(dst),
+                    from,
+                );
+            },
+            |alloc, dst, from| construct_at(alloc, dst, (from,)),
+        );
+    }
+}
+
 pub trait RangeInsertionUnsafe<T, A, I: IndirectionUnsafe, U> {
     /// # Safety
     /// `this` points to a live vector, `pos` is at most its length, and
@@ -2932,6 +3087,112 @@ impl<
                 pos,
                 from.len(),
                 |dst| construct_at_unsafe(alloc, dst, (from.next().unwrap(),)),
+            );
+        }
+    }
+}
+
+pub trait RangeAssignmentUnsafe<T, A, I: IndirectionUnsafe, U> {
+    /// # Safety
+    /// `this` points to a live vector, and `[first, last)` is a range of
+    /// live objects outside of it.
+    unsafe fn assign(
+        this: LvalueRefUnsafe<CxxVectorUnsafe<T, A>>,
+        first: ParameterObjectUnsafe<I>,
+        last: ParameterObjectUnsafe<I>,
+    );
+}
+
+impl<
+    T: AssignableFromUnsafe<<I as IndirectionUnsafe>::IndirectionResult>
+        + Cpp17EmplaceConstructibleUnsafe<A, (<I as IndirectionUnsafe>::IndirectionResult,)>
+        + Cpp17MoveInsertableUnsafe<A>
+        + Cpp17ErasableUnsafe<A>
+        + ZeroInitializationUnsafe,
+    A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize>,
+    I: CppInputIteratorUnsafe<U>,
+    U,
+> RangeAssignmentUnsafe<T, A, I, U> for InputIteratorTag
+{
+    unsafe fn assign(
+        this: LvalueRefUnsafe<CxxVectorUnsafe<T, A>>,
+        first: ParameterObjectUnsafe<I>,
+        last: ParameterObjectUnsafe<I>,
+    ) {
+        let this = this.as_ptr();
+        unsafe {
+            let alloc = &raw mut (*this).alloc;
+            let (start, len) = ((*this).start, (*this).len);
+            let it = first.as_ptr();
+            let last = last.as_ptr();
+            let mut n = 0;
+            while <I as NotEqualComparableUnsafe>::is_not_equal(
+                LvalueRefUnsafe::bind(it),
+                LvalueRefUnsafe::bind(last),
+            ) {
+                let from = IndirectionUnsafe::indirection(LvalueRefUnsafe::<Const<I>>::bind(it));
+                if n < len {
+                    <T as AssignableFromUnsafe<<I as IndirectionUnsafe>::IndirectionResult>>::assign_from(
+                        LvalueRefUnsafe::bind(start.add(n)),
+                        from,
+                    );
+                } else {
+                    let mut from = Some(from);
+                    CxxVectorUnsafe::<T, A>::append_with(LvalueRefUnsafe::bind(this), 1, |dst| {
+                        construct_at_unsafe(alloc, dst, (from.take().unwrap(),))
+                    });
+                }
+                n += 1;
+                PrefixIncrementUnsafe::prefix_increment(LvalueRefUnsafe::<I>::bind(it));
+            }
+            if n < len {
+                CxxVectorUnsafe::<T, A>::truncate(LvalueRefUnsafe::bind(this), n);
+            }
+        }
+    }
+}
+
+impl<
+    C: ForwardIteratorCategory,
+    T: AssignableFromUnsafe<<I as IndirectionUnsafe>::IndirectionResult>
+        + Cpp17EmplaceConstructibleUnsafe<A, (<I as IndirectionUnsafe>::IndirectionResult,)>
+        + Cpp17ErasableUnsafe<A>
+        + ZeroInitializationUnsafe,
+    A: AllocatorTraitsUnsafe<ValueType = T, SizeType = usize>,
+    I: CppInputIteratorUnsafe<U>,
+    U,
+> RangeAssignmentUnsafe<T, A, I, U> for C
+{
+    unsafe fn assign(
+        this: LvalueRefUnsafe<CxxVectorUnsafe<T, A>>,
+        first: ParameterObjectUnsafe<I>,
+        last: ParameterObjectUnsafe<I>,
+    ) {
+        unsafe {
+            let it = first.as_ptr();
+            let last = last.as_ptr();
+            let mut from = Vec::new();
+            while <I as NotEqualComparableUnsafe>::is_not_equal(
+                LvalueRefUnsafe::bind(it),
+                LvalueRefUnsafe::bind(last),
+            ) {
+                from.push(IndirectionUnsafe::indirection(
+                    LvalueRefUnsafe::<Const<I>>::bind(it),
+                ));
+                PrefixIncrementUnsafe::prefix_increment(LvalueRefUnsafe::<I>::bind(it));
+            }
+            let mut from = from.into_iter();
+            CxxVectorUnsafe::<T, A>::assign_n(
+                this,
+                from.len(),
+                |_| from.next().unwrap(),
+                |dst, from| {
+                    <T as AssignableFromUnsafe<<I as IndirectionUnsafe>::IndirectionResult>>::assign_from(
+                        LvalueRefUnsafe::bind(dst),
+                        from,
+                    );
+                },
+                |alloc, dst, from| construct_at_unsafe(alloc, dst, (from,)),
             );
         }
     }
