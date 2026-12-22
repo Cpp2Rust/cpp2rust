@@ -155,7 +155,7 @@ impl IteratorTraits for p10_input_iterators_Input {
     type DifferenceType = isize;
     type ValueType = i32;
     type Pointer = *mut i32;
-    type Reference = *mut i32;
+    type Reference = LvalueRef<i32>;
     type IteratorCategory = InputIteratorTag;
 }
 pub unsafe fn test_4() {
@@ -266,7 +266,7 @@ impl IteratorTraits for p10_non_trivial_input_iterators_Input {
     type DifferenceType = isize;
     type ValueType = i32;
     type Pointer = *mut i32;
-    type Reference = *mut i32;
+    type Reference = LvalueRef<i32>;
     type IteratorCategory = InputIteratorTag;
 }
 pub unsafe fn test_6() {
