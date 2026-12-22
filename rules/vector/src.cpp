@@ -35,6 +35,18 @@ using t15 = typename std::vector<bool, T1>::iterator::reference;
 template <typename T1>
 using t16 = typename std::vector<bool, T1>::const_iterator::reference;
 
+template <typename T1, typename T2 = std::allocator<T1>>
+using t17 = typename std::vector<T1, T2>::pointer;
+
+template <typename T1, typename T2 = std::allocator<T1>>
+using t18 = typename std::vector<T1, T2>::const_pointer;
+
+template <typename T1, typename T2 = std::allocator<T1>>
+using t19 = typename std::vector<T1, T2>::difference_type;
+
+template <typename T1, typename T2 = std::allocator<T1>>
+using t20 = typename std::vector<T1, T2>::allocator_type;
+
 std::vector<bool> f38(std::size_t n, const bool &value) {
   return std::vector<bool>(n, value);
 }

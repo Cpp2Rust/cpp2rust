@@ -24,12 +24,38 @@ fn t15<T1>() -> Ptr<bool> {
     Ptr::null()
 }
 
+// TODO: LvalueRef<T1>
 fn t13<T1: ByteRepr>() -> Ptr<T1> {
     Ptr::null()
 }
 
+// TODO: LvalueRef<Const<T1>>
 fn t14<T1: ByteRepr>() -> Ptr<T1> {
     Ptr::null()
+}
+
+fn t9() -> usize {
+    0_usize
+}
+
+fn t10<T1: ZeroInitialization>() -> T1 {
+    ZeroInitialization::zero_init()
+}
+
+fn t17<T1: ByteRepr>() -> Ptr<T1> {
+    Ptr::null()
+}
+
+fn t18<T1: ByteRepr>() -> Ptr<T1> {
+    Ptr::null()
+}
+
+fn t19() -> isize {
+    0_isize
+}
+
+fn t20<T1, T2: ZeroInitialization>() -> T2 {
+    ZeroInitialization::zero_init()
 }
 
 fn f38(ret: Ptr<CxxVector<bool, CxxAllocator<bool>>>, a0: usize, a1: LvalueRef<Const<bool>>) {
