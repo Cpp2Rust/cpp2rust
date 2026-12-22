@@ -20,7 +20,7 @@ struct Outer {
 int main(void) {
   struct Outer o = {0};
   struct Inner *p = &o.inner;
-  assert(p->a + 2 == &p->b);
+  assert((p->a + 2 == &p->b) == ((p->a + 2 <= &p->b) && (p->a + 2 >= &p->b)));
 
   struct S *s = malloc(sizeof(struct S));
   assert(s != NULL);

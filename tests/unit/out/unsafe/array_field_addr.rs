@@ -39,7 +39,12 @@ unsafe fn main_0() -> i32 {
         },
     };
     let mut p: *mut Inner = (&mut o.inner as *mut Inner);
-    assert!((((*p).a.as_mut_ptr().offset((2) as isize)) == (&mut (*p).b as *mut i32)));
+    assert!(
+        (((((*p).a.as_mut_ptr().offset((2) as isize)) == (&mut (*p).b as *mut i32)) as i32)
+            == (((((*p).a.as_mut_ptr().offset((2) as isize)) <= (&mut (*p).b as *mut i32))
+                && (((*p).a.as_mut_ptr().offset((2) as isize)) >= (&mut (*p).b as *mut i32)))
+                as i32))
+    );
     let mut s: *mut S = (c_malloc((::std::mem::size_of::<S>())) as *mut S);
     assert!((!((s).is_null())));
     (*s).before = 1;

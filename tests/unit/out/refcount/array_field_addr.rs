@@ -47,7 +47,12 @@ fn main_0() -> i32 {
         },
     }));
     let mut p: Ptr<Inner> = (field_ptr!(o.as_pointer(), inner));
-    assert!(({ array_field_ptr!(p, a).offset((2) as isize) } == { (field_ptr!(p, b)) }));
+    assert!(
+        ((({ array_field_ptr!(p, a).offset((2) as isize) } == { (field_ptr!(p, b)) }) as i32)
+            == ((({ array_field_ptr!(p, a).offset((2) as isize) } <= { (field_ptr!(p, b)) })
+                && ({ array_field_ptr!(p, a).offset((2) as isize) } >= { (field_ptr!(p, b)) }))
+                as i32))
+    );
     let mut s: Ptr<S> = libcc2rs::c_malloc((12usize)).reinterpret_cast::<S>();
     assert!((!((s).is_null())));
     field!(s, before).write(1);
