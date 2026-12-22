@@ -1,6 +1,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use crate::OrphanRuleMarker;
 use libcc2rs::unsafe_model::*;
 
 fn t1<T1>() -> Option<Box<T1>> {
@@ -51,8 +52,12 @@ fn f7<T1>(a0: &mut Option<Box<[T1]>>) -> *mut T1 {
         .map_or(::std::ptr::null_mut(), |s| s.as_mut_ptr())
 }
 
-fn f8<T1>(init: T1) -> Option<Box<T1>> {
-    Some(Box::new(init))
+unsafe fn f8<T1: ConstructibleFrom<T2, OrphanRuleMarker> + ZeroInitialization, T2>(
+    a0: T2,
+) -> Option<Box<T1>> {
+    let mut __value = Box::new(T1::zero_init());
+    <T1 as ConstructibleFrom<_, _>>::construct_from(&raw mut *__value, a0);
+    Some(__value)
 }
 
 fn f9<T1>(a0: &mut Option<Box<[T1]>>) {

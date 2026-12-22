@@ -117,11 +117,11 @@ pub struct Owner {
 }
 impl Owner {
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, ptr).write(Some(Rc::new(RefCell::new({
-            let __v: Value<Temporary> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Temporary::constructor_1(__v.as_pointer());
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }))));
+        field!(this, ptr).write({
+            let __value: Value<Temporary> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            <Temporary as ConstructibleFrom<_, _>>::construct_from(__value.as_pointer(), ());
+            Some(__value)
+        });
     }
     pub fn value(this: LvalueRef<Self>) -> LvalueRef<Const<i32>> {
         let this = this.as_pointer();
@@ -217,32 +217,36 @@ thread_local!(
         Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        temporary!(__tmp_2: Value<Temporary > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match (
-            (match temporary!(__tmp_2 = Rc::new(RefCell::new(({ make_temporary_5() })))) {
-                __tmp_1 => field_ptr!(__tmp_1, n),
-            }),
-        ) {
-            (__tmp_0,) => {
-                let (__it, __inserted) = Map::emplace(
-                    (global_values_7.with(|v| v.as_pointer()))
-                        .bind_lvalue()
-                        .as_pointer(),
-                    &(global_key_8.with(|v| v.as_pointer())),
-                    || {
-                        (
-                            Rc::new(RefCell::new(copy_constructed(
-                                (global_key_8.with(|v| v.as_pointer())).clone(),
-                            ))),
-                            Rc::new(RefCell::new((__tmp_0.read()))),
-                        )
-                    },
-                );
-                (
-                    Rc::new(RefCell::new(__it)),
-                    Rc::new(RefCell::new(__inserted)),
-                )
-            }
+        temporary!(__tmp_1: Value<Temporary > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __args = (<RvalueRef<i32>>::bind(
+                (match temporary!(__tmp_1 = Rc::new(RefCell::new(({ make_temporary_5() })))) {
+                    __tmp_0 => field_ptr!(__tmp_0, n),
+                }),
+            ),);
+            let (__it, __inserted) = Map::emplace(
+                (global_values_7.with(|v| v.as_pointer()))
+                    .bind_lvalue()
+                    .as_pointer(),
+                &(global_key_8.with(|v| v.as_pointer())),
+                || {
+                    (
+                        Rc::new(RefCell::new(copy_constructed(
+                            (global_key_8.with(|v| v.as_pointer())).clone(),
+                        ))),
+                        Rc::new(RefCell::new(map_emplace_constructed::<
+                            i32,
+                            CxxAllocator<(Value<i32>, Value<i32>)>,
+                            _,
+                            _,
+                        >(__args))),
+                    )
+                },
+            );
+            (
+                Rc::new(RefCell::new(__it)),
+                Rc::new(RefCell::new(__inserted)),
+            )
         }
     }));
 );
@@ -250,89 +254,100 @@ thread_local!(
     pub static global_conditional_15: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
         Value<bool>,
-    )> = Rc::new(RefCell::new(
-        match (if global_choose_13.with(|rc| *rc.borrow()) {
-            ({
-                let __tmp_4 = global_a_11.with(|v| v.as_pointer());
-                __tmp_4.with_mut(|__v| {
-                    __v.prefix_inc();
-                });
-                __tmp_4
-            })
-        } else {
-            ({
-                let __tmp_5 = global_b_12.with(|v| v.as_pointer());
-                __tmp_5.with_mut(|__v| {
-                    __v.prefix_inc();
-                });
-                __tmp_5
-            })
-        },)
-        {
-            (__tmp_3,) => {
-                let (__it, __inserted) = Map::emplace(
-                    (global_values_7.with(|v| v.as_pointer()))
-                        .bind_lvalue()
-                        .as_pointer(),
-                    &(conditional_key_9.with(|v| v.as_pointer())),
-                    || {
-                        (
-                            Rc::new(RefCell::new(copy_constructed(
-                                (conditional_key_9.with(|v| v.as_pointer())).clone(),
-                            ))),
-                            Rc::new(RefCell::new((__tmp_3.read()))),
-                        )
-                    },
-                );
+    )> = Rc::new(RefCell::new({
+        let __args = (<LvalueRef<i32>>::bind(
+            if global_choose_13.with(|rc| *rc.borrow()) {
+                ({
+                    let __tmp_2 = global_a_11.with(|v| v.as_pointer());
+                    __tmp_2.with_mut(|__v| {
+                        __v.prefix_inc();
+                    });
+                    __tmp_2
+                })
+            } else {
+                ({
+                    let __tmp_3 = global_b_12.with(|v| v.as_pointer());
+                    __tmp_3.with_mut(|__v| {
+                        __v.prefix_inc();
+                    });
+                    __tmp_3
+                })
+            },
+        ),);
+        let (__it, __inserted) = Map::emplace(
+            (global_values_7.with(|v| v.as_pointer()))
+                .bind_lvalue()
+                .as_pointer(),
+            &(conditional_key_9.with(|v| v.as_pointer())),
+            || {
                 (
-                    Rc::new(RefCell::new(__it)),
-                    Rc::new(RefCell::new(__inserted)),
+                    Rc::new(RefCell::new(copy_constructed(
+                        (conditional_key_9.with(|v| v.as_pointer())).clone(),
+                    ))),
+                    Rc::new(RefCell::new(map_emplace_constructed::<
+                        i32,
+                        CxxAllocator<(Value<i32>, Value<i32>)>,
+                        _,
+                        _,
+                    >(__args))),
                 )
-            }
-        },
-    ));
+            },
+        );
+        (
+            Rc::new(RefCell::new(__it)),
+            Rc::new(RefCell::new(__inserted)),
+        )
+    }));
 );
 thread_local!(
     pub static global_owned_16: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        temporary!(__tmp_7: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match (field_ptr!(
-            (*temporary!(
-                __tmp_7 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
-                    let __v: Value<Temporary> =
-                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    Temporary::constructor_1(__v.as_pointer());
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                })))))
-            )
-            .upgrade()
-            .deref())
-            .as_pointer(),
-            n
-        ),)
+        temporary!(__tmp_4: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            (__tmp_6,) => {
-                let (__it, __inserted) = Map::emplace(
-                    (global_values_7.with(|v| v.as_pointer()))
-                        .bind_lvalue()
-                        .as_pointer(),
-                    &(owned_key_10.with(|v| v.as_pointer())),
-                    || {
-                        (
-                            Rc::new(RefCell::new(copy_constructed(
-                                (owned_key_10.with(|v| v.as_pointer())).clone(),
-                            ))),
-                            Rc::new(RefCell::new((__tmp_6.read()))),
-                        )
-                    },
-                );
-                (
-                    Rc::new(RefCell::new(__it)),
-                    Rc::new(RefCell::new(__inserted)),
+            let __args = (<LvalueRef<i32>>::bind({
+                field_ptr!(
+                    (*temporary!(
+                        __tmp_4 = Rc::new(RefCell::new({
+                            let __value: Value<Temporary> =
+                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                            <Temporary as ConstructibleFrom<_, _>>::construct_from(
+                                __value.as_pointer(),
+                                (),
+                            );
+                            Some(__value)
+                        }))
+                    )
+                    .upgrade()
+                    .deref())
+                    .as_pointer(),
+                    n
                 )
-            }
+            }),);
+            let (__it, __inserted) = Map::emplace(
+                (global_values_7.with(|v| v.as_pointer()))
+                    .bind_lvalue()
+                    .as_pointer(),
+                &(owned_key_10.with(|v| v.as_pointer())),
+                || {
+                    (
+                        Rc::new(RefCell::new(copy_constructed(
+                            (owned_key_10.with(|v| v.as_pointer())).clone(),
+                        ))),
+                        Rc::new(RefCell::new(map_emplace_constructed::<
+                            i32,
+                            CxxAllocator<(Value<i32>, Value<i32>)>,
+                            _,
+                            _,
+                        >(__args))),
+                    )
+                },
+            );
+            (
+                Rc::new(RefCell::new(__it)),
+                Rc::new(RefCell::new(__inserted)),
+            )
         }
     }));
 );
@@ -411,33 +426,31 @@ fn main_0() -> i32 {
     let key: Value<i32> = Rc::new(RefCell::new(0));
     let counter: Value<i32> = Rc::new(RefCell::new(0));
     {
-        temporary!(__tmp_9: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match (temporary!(__tmp_9 = Rc::new(RefCell::new(3))),) {
-            (__tmp_8,) => {
-                let (__it, __inserted) = Map::emplace(
-                    (m.as_pointer()).bind_lvalue().as_pointer(),
-                    &(key.as_pointer()),
-                    || {
-                        (
-                            Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
-                            Rc::new(RefCell::new({
-                                let __v: Value<Item> =
-                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                Item::constructor_2(
-                                    __v.as_pointer(),
-                                    LvalueRef::bind(counter.as_pointer()),
-                                    (__tmp_8.read()),
-                                );
-                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                            })),
-                        )
-                    },
-                );
-                (
-                    Rc::new(RefCell::new(__it)),
-                    Rc::new(RefCell::new(__inserted)),
-                )
-            }
+        temporary!(__tmp_5: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __args = (
+                <LvalueRef<i32>>::bind(counter.as_pointer()),
+                <RvalueRef<i32>>::bind(temporary!(__tmp_5 = Rc::new(RefCell::new(3)))),
+            );
+            let (__it, __inserted) = Map::emplace(
+                (m.as_pointer()).bind_lvalue().as_pointer(),
+                &(key.as_pointer()),
+                || {
+                    (
+                        Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
+                        Rc::new(RefCell::new(map_emplace_constructed::<
+                            Item,
+                            CxxAllocator<(Value<i32>, Value<Item>)>,
+                            _,
+                            _,
+                        >(__args))),
+                    )
+                },
+            );
+            (
+                Rc::new(RefCell::new(__it)),
+                Rc::new(RefCell::new(__inserted)),
+            )
         }
     };
     made_0.with(|rc| *rc.borrow_mut() = 0);
@@ -445,43 +458,39 @@ fn main_0() -> i32 {
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        temporary!(__tmp_14: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match (
-            ({ receiver_2(LvalueRef::bind(m.as_pointer())) }).as_pointer(),
-            {
-                let __tmp_12 = ({ place_3(LvalueRef::bind(counter.as_pointer())) }).as_pointer();
-                __tmp_12.with_mut(|__v| {
-                    __v.prefix_inc();
-                });
-                __tmp_12
-            },
-            temporary!(__tmp_14 = Rc::new(RefCell::new(2))),
-        ) {
-            (__tmp_10, __tmp_11, __tmp_13) => {
-                let (__it, __inserted) = Map::emplace(
-                    ((__tmp_10).clone()).bind_lvalue().as_pointer(),
-                    &(key.as_pointer()),
-                    || {
-                        (
-                            Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
-                            Rc::new(RefCell::new({
-                                let __v: Value<Item> =
-                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                Item::constructor_2(
-                                    __v.as_pointer(),
-                                    LvalueRef::bind((__tmp_11).clone()),
-                                    (__tmp_13.read()),
-                                );
-                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                            })),
-                        )
-                    },
-                );
-                (
-                    Rc::new(RefCell::new(__it)),
-                    Rc::new(RefCell::new(__inserted)),
-                )
-            }
+        temporary!(__tmp_7: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __args = (
+                <LvalueRef<i32>>::bind({
+                    let __tmp_6 = ({ place_3(LvalueRef::bind(counter.as_pointer())) }).as_pointer();
+                    __tmp_6.with_mut(|__v| {
+                        __v.prefix_inc();
+                    });
+                    __tmp_6
+                }),
+                <RvalueRef<i32>>::bind(temporary!(__tmp_7 = Rc::new(RefCell::new(2)))),
+            );
+            let (__it, __inserted) = Map::emplace(
+                (({ receiver_2(LvalueRef::bind(m.as_pointer())) }).as_pointer())
+                    .bind_lvalue()
+                    .as_pointer(),
+                &(key.as_pointer()),
+                || {
+                    (
+                        Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
+                        Rc::new(RefCell::new(map_emplace_constructed::<
+                            Item,
+                            CxxAllocator<(Value<i32>, Value<Item>)>,
+                            _,
+                            _,
+                        >(__args))),
+                    )
+                },
+            );
+            (
+                Rc::new(RefCell::new(__it)),
+                Rc::new(RefCell::new(__inserted)),
+            )
         }
     }));
     assert!(
@@ -496,42 +505,37 @@ fn main_0() -> i32 {
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        temporary!(__tmp_18: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match (
-            {
-                let __tmp_16 = counter.as_pointer();
-                __tmp_16.with_mut(|__v| {
-                    __v.prefix_inc();
-                });
-                __tmp_16
-            },
-            temporary!(__tmp_18 = Rc::new(RefCell::new(2))),
-        ) {
-            (__tmp_15, __tmp_17) => {
-                let (__it, __inserted) = Map::emplace(
-                    (m.as_pointer()).bind_lvalue().as_pointer(),
-                    &(key.as_pointer()),
-                    || {
-                        (
-                            Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
-                            Rc::new(RefCell::new({
-                                let __v: Value<Item> =
-                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                Item::constructor_2(
-                                    __v.as_pointer(),
-                                    LvalueRef::bind((__tmp_15).clone()),
-                                    (__tmp_17.read()),
-                                );
-                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                            })),
-                        )
-                    },
-                );
-                (
-                    Rc::new(RefCell::new(__it)),
-                    Rc::new(RefCell::new(__inserted)),
-                )
-            }
+        temporary!(__tmp_9: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __args = (
+                <LvalueRef<i32>>::bind({
+                    let __tmp_8 = counter.as_pointer();
+                    __tmp_8.with_mut(|__v| {
+                        __v.prefix_inc();
+                    });
+                    __tmp_8
+                }),
+                <RvalueRef<i32>>::bind(temporary!(__tmp_9 = Rc::new(RefCell::new(2)))),
+            );
+            let (__it, __inserted) = Map::emplace(
+                (m.as_pointer()).bind_lvalue().as_pointer(),
+                &(key.as_pointer()),
+                || {
+                    (
+                        Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
+                        Rc::new(RefCell::new(map_emplace_constructed::<
+                            Item,
+                            CxxAllocator<(Value<i32>, Value<Item>)>,
+                            _,
+                            _,
+                        >(__args))),
+                    )
+                },
+            );
+            (
+                Rc::new(RefCell::new(__it)),
+                Rc::new(RefCell::new(__inserted)),
+            )
         }
     }));
     assert!(
@@ -544,41 +548,36 @@ fn main_0() -> i32 {
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        temporary!(__tmp_23: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match (
-            match ({ 9 }, counter.as_pointer()) {
-                (__tmp_21, __tmp_20) => {
-                    __tmp_20.write(__tmp_21);
-                    __tmp_20
-                }
-            },
-            temporary!(__tmp_23 = Rc::new(RefCell::new(2))),
-        ) {
-            (__tmp_19, __tmp_22) => {
-                let (__it, __inserted) = Map::emplace(
-                    (m.as_pointer()).bind_lvalue().as_pointer(),
-                    &(key.as_pointer()),
-                    || {
-                        (
-                            Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
-                            Rc::new(RefCell::new({
-                                let __v: Value<Item> =
-                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                Item::constructor_2(
-                                    __v.as_pointer(),
-                                    LvalueRef::bind((__tmp_19).clone()),
-                                    (__tmp_22.read()),
-                                );
-                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                            })),
-                        )
-                    },
-                );
-                (
-                    Rc::new(RefCell::new(__it)),
-                    Rc::new(RefCell::new(__inserted)),
-                )
-            }
+        temporary!(__tmp_12: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __args = (
+                <LvalueRef<i32>>::bind(match ({ 9 }, counter.as_pointer()) {
+                    (__tmp_11, __tmp_10) => {
+                        __tmp_10.write(__tmp_11);
+                        __tmp_10
+                    }
+                }),
+                <RvalueRef<i32>>::bind(temporary!(__tmp_12 = Rc::new(RefCell::new(2)))),
+            );
+            let (__it, __inserted) = Map::emplace(
+                (m.as_pointer()).bind_lvalue().as_pointer(),
+                &(key.as_pointer()),
+                || {
+                    (
+                        Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
+                        Rc::new(RefCell::new(map_emplace_constructed::<
+                            Item,
+                            CxxAllocator<(Value<i32>, Value<Item>)>,
+                            _,
+                            _,
+                        >(__args))),
+                    )
+                },
+            );
+            (
+                Rc::new(RefCell::new(__it)),
+                Rc::new(RefCell::new(__inserted)),
+            )
         }
     }));
     assert!(
@@ -592,41 +591,36 @@ fn main_0() -> i32 {
         Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        temporary!(__tmp_28: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match (
-            match ({ 4 }, counter.as_pointer()) {
-                (__tmp_26, __tmp_25) => {
-                    __tmp_25.with_mut(|__v| *__v = (*__v) + __tmp_26);
-                    __tmp_25
-                }
-            },
-            temporary!(__tmp_28 = Rc::new(RefCell::new(2))),
-        ) {
-            (__tmp_24, __tmp_27) => {
-                let (__it, __inserted) = Map::emplace(
-                    (m.as_pointer()).bind_lvalue().as_pointer(),
-                    &(key.as_pointer()),
-                    || {
-                        (
-                            Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
-                            Rc::new(RefCell::new({
-                                let __v: Value<Item> =
-                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                Item::constructor_2(
-                                    __v.as_pointer(),
-                                    LvalueRef::bind((__tmp_24).clone()),
-                                    (__tmp_27.read()),
-                                );
-                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                            })),
-                        )
-                    },
-                );
-                (
-                    Rc::new(RefCell::new(__it)),
-                    Rc::new(RefCell::new(__inserted)),
-                )
-            }
+        temporary!(__tmp_15: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __args = (
+                <LvalueRef<i32>>::bind(match ({ 4 }, counter.as_pointer()) {
+                    (__tmp_14, __tmp_13) => {
+                        __tmp_13.with_mut(|__v| *__v = (*__v) + __tmp_14);
+                        __tmp_13
+                    }
+                }),
+                <RvalueRef<i32>>::bind(temporary!(__tmp_15 = Rc::new(RefCell::new(2)))),
+            );
+            let (__it, __inserted) = Map::emplace(
+                (m.as_pointer()).bind_lvalue().as_pointer(),
+                &(key.as_pointer()),
+                || {
+                    (
+                        Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
+                        Rc::new(RefCell::new(map_emplace_constructed::<
+                            Item,
+                            CxxAllocator<(Value<i32>, Value<Item>)>,
+                            _,
+                            _,
+                        >(__args))),
+                    )
+                },
+            );
+            (
+                Rc::new(RefCell::new(__it)),
+                Rc::new(RefCell::new(__inserted)),
+            )
         }
     }));
     assert!(
@@ -655,42 +649,37 @@ fn main_0() -> i32 {
     let mut index: i32 = 0;
     (*key.borrow_mut()).prefix_inc();
     {
-        temporary!(__tmp_32: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match (
-            {
-                let __tmp_30 = array.decay().offset(index.postfix_inc());
-                __tmp_30.with_mut(|__v| {
-                    __v.prefix_inc();
-                });
-                __tmp_30
-            },
-            temporary!(__tmp_32 = Rc::new(RefCell::new(3))),
-        ) {
-            (__tmp_29, __tmp_31) => {
-                let (__it, __inserted) = Map::emplace(
-                    (m.as_pointer()).bind_lvalue().as_pointer(),
-                    &(key.as_pointer()),
-                    || {
-                        (
-                            Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
-                            Rc::new(RefCell::new({
-                                let __v: Value<Item> =
-                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                Item::constructor_2(
-                                    __v.as_pointer(),
-                                    LvalueRef::bind((__tmp_29).clone()),
-                                    (__tmp_31.read()),
-                                );
-                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                            })),
-                        )
-                    },
-                );
-                (
-                    Rc::new(RefCell::new(__it)),
-                    Rc::new(RefCell::new(__inserted)),
-                )
-            }
+        temporary!(__tmp_17: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __args = (
+                <LvalueRef<i32>>::bind({
+                    let __tmp_16 = array.decay().offset(index.postfix_inc());
+                    __tmp_16.with_mut(|__v| {
+                        __v.prefix_inc();
+                    });
+                    __tmp_16
+                }),
+                <RvalueRef<i32>>::bind(temporary!(__tmp_17 = Rc::new(RefCell::new(3)))),
+            );
+            let (__it, __inserted) = Map::emplace(
+                (m.as_pointer()).bind_lvalue().as_pointer(),
+                &(key.as_pointer()),
+                || {
+                    (
+                        Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
+                        Rc::new(RefCell::new(map_emplace_constructed::<
+                            Item,
+                            CxxAllocator<(Value<i32>, Value<Item>)>,
+                            _,
+                            _,
+                        >(__args))),
+                    )
+                },
+            );
+            (
+                Rc::new(RefCell::new(__it)),
+                Rc::new(RefCell::new(__inserted)),
+            )
         }
     };
     assert!(
@@ -701,41 +690,36 @@ fn main_0() -> i32 {
     );
     (*key.borrow_mut()).prefix_inc();
     {
-        temporary!(__tmp_37: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match (
-            match ({ 5 }, array.decay().offset(index.postfix_inc())) {
-                (__tmp_35, __tmp_34) => {
-                    __tmp_34.write(__tmp_35);
-                    __tmp_34
-                }
-            },
-            temporary!(__tmp_37 = Rc::new(RefCell::new(3))),
-        ) {
-            (__tmp_33, __tmp_36) => {
-                let (__it, __inserted) = Map::emplace(
-                    (m.as_pointer()).bind_lvalue().as_pointer(),
-                    &(key.as_pointer()),
-                    || {
-                        (
-                            Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
-                            Rc::new(RefCell::new({
-                                let __v: Value<Item> =
-                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                Item::constructor_2(
-                                    __v.as_pointer(),
-                                    LvalueRef::bind((__tmp_33).clone()),
-                                    (__tmp_36.read()),
-                                );
-                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                            })),
-                        )
-                    },
-                );
-                (
-                    Rc::new(RefCell::new(__it)),
-                    Rc::new(RefCell::new(__inserted)),
-                )
-            }
+        temporary!(__tmp_20: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __args = (
+                <LvalueRef<i32>>::bind(match ({ 5 }, array.decay().offset(index.postfix_inc())) {
+                    (__tmp_19, __tmp_18) => {
+                        __tmp_18.write(__tmp_19);
+                        __tmp_18
+                    }
+                }),
+                <RvalueRef<i32>>::bind(temporary!(__tmp_20 = Rc::new(RefCell::new(3)))),
+            );
+            let (__it, __inserted) = Map::emplace(
+                (m.as_pointer()).bind_lvalue().as_pointer(),
+                &(key.as_pointer()),
+                || {
+                    (
+                        Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
+                        Rc::new(RefCell::new(map_emplace_constructed::<
+                            Item,
+                            CxxAllocator<(Value<i32>, Value<Item>)>,
+                            _,
+                            _,
+                        >(__args))),
+                    )
+                },
+            );
+            (
+                Rc::new(RefCell::new(__it)),
+                Rc::new(RefCell::new(__inserted)),
+            )
         }
     };
     assert!(
@@ -745,41 +729,38 @@ fn main_0() -> i32 {
         })
     );
     {
-        temporary!(__tmp_42: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match (
-            match ({ ((*counter.borrow()) + 1) }, counter.as_pointer()) {
-                (__tmp_40, __tmp_39) => {
-                    __tmp_39.write(__tmp_40);
-                    __tmp_39
-                }
-            },
-            temporary!(__tmp_42 = Rc::new(RefCell::new(3))),
-        ) {
-            (__tmp_38, __tmp_41) => {
-                let (__it, __inserted) = Map::emplace(
-                    (m.as_pointer()).bind_lvalue().as_pointer(),
-                    &(key.as_pointer()),
-                    || {
-                        (
-                            Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
-                            Rc::new(RefCell::new({
-                                let __v: Value<Item> =
-                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                Item::constructor_2(
-                                    __v.as_pointer(),
-                                    LvalueRef::bind((__tmp_38).clone()),
-                                    (__tmp_41.read()),
-                                );
-                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                            })),
-                        )
-                    },
-                );
-                (
-                    Rc::new(RefCell::new(__it)),
-                    Rc::new(RefCell::new(__inserted)),
-                )
-            }
+        temporary!(__tmp_23: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __args = (
+                <LvalueRef<i32>>::bind({
+                    match ({ ((*counter.borrow()) + 1) }, counter.as_pointer()) {
+                        (__tmp_22, __tmp_21) => {
+                            __tmp_21.write(__tmp_22);
+                            __tmp_21
+                        }
+                    }
+                }),
+                <RvalueRef<i32>>::bind(temporary!(__tmp_23 = Rc::new(RefCell::new(3)))),
+            );
+            let (__it, __inserted) = Map::emplace(
+                (m.as_pointer()).bind_lvalue().as_pointer(),
+                &(key.as_pointer()),
+                || {
+                    (
+                        Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
+                        Rc::new(RefCell::new(map_emplace_constructed::<
+                            Item,
+                            CxxAllocator<(Value<i32>, Value<Item>)>,
+                            _,
+                            _,
+                        >(__args))),
+                    )
+                },
+            );
+            (
+                Rc::new(RefCell::new(__it)),
+                Rc::new(RefCell::new(__inserted)),
+            )
         }
     };
     assert!(({ ((*counter.borrow()) == 16) && (made_0.with(|rc| *rc.borrow()) == 4) }));
@@ -787,52 +768,47 @@ fn main_0() -> i32 {
     let b: Value<i32> = Rc::new(RefCell::new(0));
     let mut choose: bool = false;
     {
-        temporary!(__tmp_47: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match (
-            if choose {
-                ({
-                    let __tmp_44 = a.as_pointer();
-                    __tmp_44.with_mut(|__v| {
-                        __v.prefix_inc();
-                    });
-                    __tmp_44
-                })
-            } else {
-                ({
-                    let __tmp_45 = b.as_pointer();
-                    __tmp_45.with_mut(|__v| {
-                        __v.prefix_inc();
-                    });
-                    __tmp_45
-                })
-            },
-            temporary!(__tmp_47 = Rc::new(RefCell::new(3))),
-        ) {
-            (__tmp_43, __tmp_46) => {
-                let (__it, __inserted) = Map::emplace(
-                    (m.as_pointer()).bind_lvalue().as_pointer(),
-                    &(key.as_pointer()),
-                    || {
-                        (
-                            Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
-                            Rc::new(RefCell::new({
-                                let __v: Value<Item> =
-                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                Item::constructor_2(
-                                    __v.as_pointer(),
-                                    LvalueRef::bind((__tmp_43).clone()),
-                                    (__tmp_46.read()),
-                                );
-                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                            })),
-                        )
-                    },
-                );
-                (
-                    Rc::new(RefCell::new(__it)),
-                    Rc::new(RefCell::new(__inserted)),
-                )
-            }
+        temporary!(__tmp_26: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __args = (
+                <LvalueRef<i32>>::bind(if choose {
+                    ({
+                        let __tmp_24 = a.as_pointer();
+                        __tmp_24.with_mut(|__v| {
+                            __v.prefix_inc();
+                        });
+                        __tmp_24
+                    })
+                } else {
+                    ({
+                        let __tmp_25 = b.as_pointer();
+                        __tmp_25.with_mut(|__v| {
+                            __v.prefix_inc();
+                        });
+                        __tmp_25
+                    })
+                }),
+                <RvalueRef<i32>>::bind(temporary!(__tmp_26 = Rc::new(RefCell::new(3)))),
+            );
+            let (__it, __inserted) = Map::emplace(
+                (m.as_pointer()).bind_lvalue().as_pointer(),
+                &(key.as_pointer()),
+                || {
+                    (
+                        Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
+                        Rc::new(RefCell::new(map_emplace_constructed::<
+                            Item,
+                            CxxAllocator<(Value<i32>, Value<Item>)>,
+                            _,
+                            _,
+                        >(__args))),
+                    )
+                },
+            );
+            (
+                Rc::new(RefCell::new(__it)),
+                Rc::new(RefCell::new(__inserted)),
+            )
         }
     };
     assert!(
@@ -842,52 +818,47 @@ fn main_0() -> i32 {
     );
     choose = true;
     {
-        temporary!(__tmp_52: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match (
-            if choose {
-                ({
-                    let __tmp_49 = a.as_pointer();
-                    __tmp_49.with_mut(|__v| {
-                        __v.prefix_inc();
-                    });
-                    __tmp_49
-                })
-            } else {
-                ({
-                    let __tmp_50 = b.as_pointer();
-                    __tmp_50.with_mut(|__v| {
-                        __v.prefix_inc();
-                    });
-                    __tmp_50
-                })
-            },
-            temporary!(__tmp_52 = Rc::new(RefCell::new(3))),
-        ) {
-            (__tmp_48, __tmp_51) => {
-                let (__it, __inserted) = Map::emplace(
-                    (m.as_pointer()).bind_lvalue().as_pointer(),
-                    &(key.as_pointer()),
-                    || {
-                        (
-                            Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
-                            Rc::new(RefCell::new({
-                                let __v: Value<Item> =
-                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                Item::constructor_2(
-                                    __v.as_pointer(),
-                                    LvalueRef::bind((__tmp_48).clone()),
-                                    (__tmp_51.read()),
-                                );
-                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                            })),
-                        )
-                    },
-                );
-                (
-                    Rc::new(RefCell::new(__it)),
-                    Rc::new(RefCell::new(__inserted)),
-                )
-            }
+        temporary!(__tmp_29: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __args = (
+                <LvalueRef<i32>>::bind(if choose {
+                    ({
+                        let __tmp_27 = a.as_pointer();
+                        __tmp_27.with_mut(|__v| {
+                            __v.prefix_inc();
+                        });
+                        __tmp_27
+                    })
+                } else {
+                    ({
+                        let __tmp_28 = b.as_pointer();
+                        __tmp_28.with_mut(|__v| {
+                            __v.prefix_inc();
+                        });
+                        __tmp_28
+                    })
+                }),
+                <RvalueRef<i32>>::bind(temporary!(__tmp_29 = Rc::new(RefCell::new(3)))),
+            );
+            let (__it, __inserted) = Map::emplace(
+                (m.as_pointer()).bind_lvalue().as_pointer(),
+                &(key.as_pointer()),
+                || {
+                    (
+                        Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
+                        Rc::new(RefCell::new(map_emplace_constructed::<
+                            Item,
+                            CxxAllocator<(Value<i32>, Value<Item>)>,
+                            _,
+                            _,
+                        >(__args))),
+                    )
+                },
+            );
+            (
+                Rc::new(RefCell::new(__it)),
+                Rc::new(RefCell::new(__inserted)),
+            )
         }
     };
     assert!(
@@ -896,39 +867,36 @@ fn main_0() -> i32 {
         })
     );
     {
-        temporary!(__tmp_55: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match (
-            {
-                (*counter.borrow_mut()).postfix_inc();
-                counter.as_pointer()
-            },
-            temporary!(__tmp_55 = Rc::new(RefCell::new(3))),
-        ) {
-            (__tmp_53, __tmp_54) => {
-                let (__it, __inserted) = Map::emplace(
-                    (m.as_pointer()).bind_lvalue().as_pointer(),
-                    &(key.as_pointer()),
-                    || {
-                        (
-                            Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
-                            Rc::new(RefCell::new({
-                                let __v: Value<Item> =
-                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                Item::constructor_2(
-                                    __v.as_pointer(),
-                                    LvalueRef::bind((__tmp_53).clone()),
-                                    (__tmp_54.read()),
-                                );
-                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                            })),
-                        )
-                    },
-                );
-                (
-                    Rc::new(RefCell::new(__it)),
-                    Rc::new(RefCell::new(__inserted)),
-                )
-            }
+        temporary!(__tmp_30: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __args = (
+                <LvalueRef<i32>>::bind({
+                    {
+                        (*counter.borrow_mut()).postfix_inc();
+                        counter.as_pointer()
+                    }
+                }),
+                <RvalueRef<i32>>::bind(temporary!(__tmp_30 = Rc::new(RefCell::new(3)))),
+            );
+            let (__it, __inserted) = Map::emplace(
+                (m.as_pointer()).bind_lvalue().as_pointer(),
+                &(key.as_pointer()),
+                || {
+                    (
+                        Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
+                        Rc::new(RefCell::new(map_emplace_constructed::<
+                            Item,
+                            CxxAllocator<(Value<i32>, Value<Item>)>,
+                            _,
+                            _,
+                        >(__args))),
+                    )
+                },
+            );
+            (
+                Rc::new(RefCell::new(__it)),
+                Rc::new(RefCell::new(__inserted)),
+            )
         }
     };
     assert!(({ ((*counter.borrow()) == 17) && (made_0.with(|rc| *rc.borrow()) == 4) }));
@@ -940,32 +908,33 @@ fn main_0() -> i32 {
     let wrapped: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<u32>)>>,
         Value<bool>,
-    )> = Rc::new(RefCell::new(
-        match (match ({ 1_u32 }, n.as_pointer()) {
-            (__tmp_58, __tmp_57) => {
-                __tmp_57.with_mut(|__v| *__v = (*__v).wrapping_add(__tmp_58));
-                __tmp_57
+    )> = Rc::new(RefCell::new({
+        let __args = (<LvalueRef<u32>>::bind(match ({ 1_u32 }, n.as_pointer()) {
+            (__tmp_32, __tmp_31) => {
+                __tmp_31.with_mut(|__v| *__v = (*__v).wrapping_add(__tmp_32));
+                __tmp_31
             }
-        },)
-        {
-            (__tmp_56,) => {
-                let (__it, __inserted) = Map::emplace(
-                    (unsigned_map.as_pointer()).bind_lvalue().as_pointer(),
-                    &(key.as_pointer()),
-                    || {
-                        (
-                            Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
-                            Rc::new(RefCell::new((__tmp_56.read()))),
-                        )
-                    },
-                );
+        }),);
+        let (__it, __inserted) = Map::emplace(
+            (unsigned_map.as_pointer()).bind_lvalue().as_pointer(),
+            &(key.as_pointer()),
+            || {
                 (
-                    Rc::new(RefCell::new(__it)),
-                    Rc::new(RefCell::new(__inserted)),
+                    Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
+                    Rc::new(RefCell::new(map_emplace_constructed::<
+                        u32,
+                        CxxAllocator<(Value<i32>, Value<u32>)>,
+                        _,
+                        _,
+                    >(__args))),
                 )
-            }
-        },
-    ));
+            },
+        );
+        (
+            Rc::new(RefCell::new(__it)),
+            Rc::new(RefCell::new(__inserted)),
+        )
+    }));
     assert!(
         ({
             ((*n.borrow()) == 0_u32)
@@ -986,32 +955,35 @@ fn main_0() -> i32 {
     let narrowed: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<u32>)>>,
         Value<bool>,
-    )> = Rc::new(RefCell::new(
-        match (match ({ 2 }, bytes.decay().offset(index.postfix_inc())) {
-            (__tmp_61, __tmp_60) => {
-                __tmp_60.with_mut(|__v| *__v = (((*__v) as i32) + __tmp_61) as u8);
-                __tmp_60
-            }
-        },)
-        {
-            (__tmp_59,) => {
-                let (__it, __inserted) = Map::emplace(
-                    (unsigned_map.as_pointer()).bind_lvalue().as_pointer(),
-                    &(key.as_pointer()),
-                    || {
-                        (
-                            Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
-                            Rc::new(RefCell::new(((__tmp_59.read()) as u32))),
-                        )
-                    },
-                );
+    )> = Rc::new(RefCell::new({
+        let __args = (<LvalueRef<u8>>::bind(
+            match ({ 2 }, bytes.decay().offset(index.postfix_inc())) {
+                (__tmp_34, __tmp_33) => {
+                    __tmp_33.with_mut(|__v| *__v = (((*__v) as i32) + __tmp_34) as u8);
+                    __tmp_33
+                }
+            },
+        ),);
+        let (__it, __inserted) = Map::emplace(
+            (unsigned_map.as_pointer()).bind_lvalue().as_pointer(),
+            &(key.as_pointer()),
+            || {
                 (
-                    Rc::new(RefCell::new(__it)),
-                    Rc::new(RefCell::new(__inserted)),
+                    Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
+                    Rc::new(RefCell::new(map_emplace_constructed::<
+                        u32,
+                        CxxAllocator<(Value<i32>, Value<u32>)>,
+                        _,
+                        _,
+                    >(__args))),
                 )
-            }
-        },
-    ));
+            },
+        );
+        (
+            Rc::new(RefCell::new(__it)),
+            Rc::new(RefCell::new(__inserted)),
+        )
+    }));
     assert!(
         ({
             ((index == 1) && (((*bytes.borrow())[(0) as usize] as i32) == 1))
@@ -1035,36 +1007,37 @@ fn main_0() -> i32 {
     let erased: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
         Value<bool>,
-    )> = Rc::new(RefCell::new(
-        match ({
+    )> = Rc::new(RefCell::new({
+        let __args = (<LvalueRef<i32>>::bind({
             Map::erase_key((changed.as_pointer()), &(key.as_pointer()));
             {
-                let __tmp_63 = effects.as_pointer();
-                __tmp_63.with_mut(|__v| {
+                let __tmp_35 = effects.as_pointer();
+                __tmp_35.with_mut(|__v| {
                     __v.prefix_inc();
                 });
-                __tmp_63
+                __tmp_35
             }
-        },)
-        {
-            (__tmp_62,) => {
-                let (__it, __inserted) = Map::emplace(
-                    (changed.as_pointer()).bind_lvalue().as_pointer(),
-                    &(key.as_pointer()),
-                    || {
-                        (
-                            Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
-                            Rc::new(RefCell::new((__tmp_62.read()))),
-                        )
-                    },
-                );
+        }),);
+        let (__it, __inserted) = Map::emplace(
+            (changed.as_pointer()).bind_lvalue().as_pointer(),
+            &(key.as_pointer()),
+            || {
                 (
-                    Rc::new(RefCell::new(__it)),
-                    Rc::new(RefCell::new(__inserted)),
+                    Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
+                    Rc::new(RefCell::new(map_emplace_constructed::<
+                        i32,
+                        CxxAllocator<(Value<i32>, Value<i32>)>,
+                        _,
+                        _,
+                    >(__args))),
                 )
-            }
-        },
-    ));
+            },
+        );
+        (
+            Rc::new(RefCell::new(__it)),
+            Rc::new(RefCell::new(__inserted)),
+        )
+    }));
     assert!(
         ({
             (((*effects.borrow()) == 1) && (*(*erased.borrow()).1.borrow()))
@@ -1082,38 +1055,39 @@ fn main_0() -> i32 {
     let updated: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
         Value<bool>,
-    )> = Rc::new(RefCell::new(
-        match ({
+    )> = Rc::new(RefCell::new({
+        let __args = (<LvalueRef<i32>>::bind({
             ({ (*changed.borrow_mut()).subscript((key.as_pointer()), || 0_i32) }).with_mut(|__v| {
                 __v.prefix_inc();
             });
             {
-                let __tmp_65 = effects.as_pointer();
-                __tmp_65.with_mut(|__v| {
+                let __tmp_36 = effects.as_pointer();
+                __tmp_36.with_mut(|__v| {
                     __v.prefix_inc();
                 });
-                __tmp_65
+                __tmp_36
             }
-        },)
-        {
-            (__tmp_64,) => {
-                let (__it, __inserted) = Map::emplace(
-                    (changed.as_pointer()).bind_lvalue().as_pointer(),
-                    &(key.as_pointer()),
-                    || {
-                        (
-                            Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
-                            Rc::new(RefCell::new((__tmp_64.read()))),
-                        )
-                    },
-                );
+        }),);
+        let (__it, __inserted) = Map::emplace(
+            (changed.as_pointer()).bind_lvalue().as_pointer(),
+            &(key.as_pointer()),
+            || {
                 (
-                    Rc::new(RefCell::new(__it)),
-                    Rc::new(RefCell::new(__inserted)),
+                    Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
+                    Rc::new(RefCell::new(map_emplace_constructed::<
+                        i32,
+                        CxxAllocator<(Value<i32>, Value<i32>)>,
+                        _,
+                        _,
+                    >(__args))),
                 )
-            }
-        },
-    ));
+            },
+        );
+        (
+            Rc::new(RefCell::new(__it)),
+            Rc::new(RefCell::new(__inserted)),
+        )
+    }));
     assert!(
         ({
             (((*effects.borrow()) == 2) && (!(*(*updated.borrow()).1.borrow())))
@@ -1137,32 +1111,33 @@ fn main_0() -> i32 {
     let pointer: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<Ptr<i32>>)>>,
         Value<bool>,
-    )> = Rc::new(RefCell::new(
-        match (match ({ 1 }, p.as_pointer()) {
-            (__tmp_68, __tmp_67) => {
-                __tmp_67.with_mut(|__v| *__v = (*__v).offset((__tmp_68 as isize)));
-                __tmp_67
+    )> = Rc::new(RefCell::new({
+        let __args = (<LvalueRef<Ptr<i32>>>::bind(match ({ 1 }, p.as_pointer()) {
+            (__tmp_38, __tmp_37) => {
+                __tmp_37.with_mut(|__v| *__v = (*__v).offset((__tmp_38 as isize)));
+                __tmp_37
             }
-        },)
-        {
-            (__tmp_66,) => {
-                let (__it, __inserted) = Map::emplace(
-                    (pointers.as_pointer()).bind_lvalue().as_pointer(),
-                    &(key.as_pointer()),
-                    || {
-                        (
-                            Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
-                            Rc::new(RefCell::new((__tmp_66.read()))),
-                        )
-                    },
-                );
+        }),);
+        let (__it, __inserted) = Map::emplace(
+            (pointers.as_pointer()).bind_lvalue().as_pointer(),
+            &(key.as_pointer()),
+            || {
                 (
-                    Rc::new(RefCell::new(__it)),
-                    Rc::new(RefCell::new(__inserted)),
+                    Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
+                    Rc::new(RefCell::new(map_emplace_constructed::<
+                        Ptr<i32>,
+                        CxxAllocator<(Value<i32>, Value<Ptr<i32>>)>,
+                        _,
+                        _,
+                    >(__args))),
                 )
-            }
-        },
-    ));
+            },
+        );
+        (
+            Rc::new(RefCell::new(__it)),
+            Rc::new(RefCell::new(__inserted)),
+        )
+    }));
     assert!(
         ({
             ({ (*p.borrow()).clone() } == { array.decay().offset((1) as isize) })
@@ -1215,193 +1190,201 @@ fn main_0() -> i32 {
                 let r0: Value<(
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
-                )> = Rc::new(RefCell::new(
-                    match ({
-                        let __tmp_70 = moved.as_pointer();
-                        __tmp_70.with_mut(|__v| {
+                )> = Rc::new(RefCell::new({
+                    let __args = (<RvalueRef<i32>>::bind({
+                        let __tmp_39 = moved.as_pointer();
+                        __tmp_39.with_mut(|__v| {
                             __v.prefix_inc();
                         });
-                        __tmp_70
-                    },)
-                    {
-                        (__tmp_69,) => {
-                            let (__it, __inserted) = Map::emplace(
-                                (values.as_pointer()).bind_lvalue().as_pointer(),
-                                &(keys.decay().offset(0)),
-                                || {
-                                    (
-                                        Rc::new(RefCell::new(copy_constructed(
-                                            (keys.decay().offset(0)).clone(),
-                                        ))),
-                                        Rc::new(RefCell::new((__tmp_69.read()))),
-                                    )
-                                },
-                            );
+                        __tmp_39
+                    }),);
+                    let (__it, __inserted) = Map::emplace(
+                        (values.as_pointer()).bind_lvalue().as_pointer(),
+                        &(keys.decay().offset(0)),
+                        || {
                             (
-                                Rc::new(RefCell::new(__it)),
-                                Rc::new(RefCell::new(__inserted)),
+                                Rc::new(RefCell::new(copy_constructed(
+                                    (keys.decay().offset(0)).clone(),
+                                ))),
+                                Rc::new(RefCell::new(map_emplace_constructed::<
+                                    i32,
+                                    CxxAllocator<(Value<i32>, Value<i32>)>,
+                                    _,
+                                    _,
+                                >(__args))),
                             )
-                        }
-                    },
-                ));
+                        },
+                    );
+                    (
+                        Rc::new(RefCell::new(__it)),
+                        Rc::new(RefCell::new(__inserted)),
+                    )
+                }));
                 let r1: Value<(
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
-                )> = Rc::new(RefCell::new(
-                    match ({
-                        let __tmp_72 = forwarded.as_pointer();
-                        __tmp_72.with_mut(|__v| {
+                )> = Rc::new(RefCell::new({
+                    let __args = (<LvalueRef<i32>>::bind({
+                        let __tmp_40 = forwarded.as_pointer();
+                        __tmp_40.with_mut(|__v| {
                             __v.prefix_inc();
                         });
-                        __tmp_72
-                    },)
-                    {
-                        (__tmp_71,) => {
-                            let (__it, __inserted) = Map::emplace(
-                                (values.as_pointer()).bind_lvalue().as_pointer(),
-                                &(keys.decay().offset(1)),
-                                || {
-                                    (
-                                        Rc::new(RefCell::new(copy_constructed(
-                                            (keys.decay().offset(1)).clone(),
-                                        ))),
-                                        Rc::new(RefCell::new((__tmp_71.read()))),
-                                    )
-                                },
-                            );
+                        __tmp_40
+                    }),);
+                    let (__it, __inserted) = Map::emplace(
+                        (values.as_pointer()).bind_lvalue().as_pointer(),
+                        &(keys.decay().offset(1)),
+                        || {
                             (
-                                Rc::new(RefCell::new(__it)),
-                                Rc::new(RefCell::new(__inserted)),
+                                Rc::new(RefCell::new(copy_constructed(
+                                    (keys.decay().offset(1)).clone(),
+                                ))),
+                                Rc::new(RefCell::new(map_emplace_constructed::<
+                                    i32,
+                                    CxxAllocator<(Value<i32>, Value<i32>)>,
+                                    _,
+                                    _,
+                                >(__args))),
                             )
-                        }
-                    },
-                ));
+                        },
+                    );
+                    (
+                        Rc::new(RefCell::new(__it)),
+                        Rc::new(RefCell::new(__inserted)),
+                    )
+                }));
                 let r2: Value<(
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
-                )> = Rc::new(RefCell::new(
-                    match ({
-                        let __tmp_74 = xvalue.as_pointer();
-                        __tmp_74.with_mut(|__v| {
+                )> = Rc::new(RefCell::new({
+                    let __args = (<RvalueRef<i32>>::bind({
+                        let __tmp_41 = xvalue.as_pointer();
+                        __tmp_41.with_mut(|__v| {
                             __v.prefix_inc();
                         });
-                        __tmp_74
-                    },)
-                    {
-                        (__tmp_73,) => {
-                            let (__it, __inserted) = Map::emplace(
-                                (values.as_pointer()).bind_lvalue().as_pointer(),
-                                &(keys.decay().offset(2)),
-                                || {
-                                    (
-                                        Rc::new(RefCell::new(copy_constructed(
-                                            (keys.decay().offset(2)).clone(),
-                                        ))),
-                                        Rc::new(RefCell::new((__tmp_73.read()))),
-                                    )
-                                },
-                            );
+                        __tmp_41
+                    }),);
+                    let (__it, __inserted) = Map::emplace(
+                        (values.as_pointer()).bind_lvalue().as_pointer(),
+                        &(keys.decay().offset(2)),
+                        || {
                             (
-                                Rc::new(RefCell::new(__it)),
-                                Rc::new(RefCell::new(__inserted)),
+                                Rc::new(RefCell::new(copy_constructed(
+                                    (keys.decay().offset(2)).clone(),
+                                ))),
+                                Rc::new(RefCell::new(map_emplace_constructed::<
+                                    i32,
+                                    CxxAllocator<(Value<i32>, Value<i32>)>,
+                                    _,
+                                    _,
+                                >(__args))),
                             )
-                        }
-                    },
-                ));
+                        },
+                    );
+                    (
+                        Rc::new(RefCell::new(__it)),
+                        Rc::new(RefCell::new(__inserted)),
+                    )
+                }));
                 let r3: Value<(
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
-                )> = Rc::new(RefCell::new(
-                    match ({
-                        let __tmp_76 = lvalue.as_pointer();
-                        __tmp_76.with_mut(|__v| {
+                )> = Rc::new(RefCell::new({
+                    let __args = (<LvalueRef<i32>>::bind({
+                        let __tmp_42 = lvalue.as_pointer();
+                        __tmp_42.with_mut(|__v| {
                             __v.prefix_inc();
                         });
-                        __tmp_76
-                    },)
-                    {
-                        (__tmp_75,) => {
-                            let (__it, __inserted) = Map::emplace(
-                                (values.as_pointer()).bind_lvalue().as_pointer(),
-                                &(keys.decay().offset(3)),
-                                || {
-                                    (
-                                        Rc::new(RefCell::new(copy_constructed(
-                                            (keys.decay().offset(3)).clone(),
-                                        ))),
-                                        Rc::new(RefCell::new((__tmp_75.read()))),
-                                    )
-                                },
-                            );
+                        __tmp_42
+                    }),);
+                    let (__it, __inserted) = Map::emplace(
+                        (values.as_pointer()).bind_lvalue().as_pointer(),
+                        &(keys.decay().offset(3)),
+                        || {
                             (
-                                Rc::new(RefCell::new(__it)),
-                                Rc::new(RefCell::new(__inserted)),
+                                Rc::new(RefCell::new(copy_constructed(
+                                    (keys.decay().offset(3)).clone(),
+                                ))),
+                                Rc::new(RefCell::new(map_emplace_constructed::<
+                                    i32,
+                                    CxxAllocator<(Value<i32>, Value<i32>)>,
+                                    _,
+                                    _,
+                                >(__args))),
                             )
-                        }
-                    },
-                ));
+                        },
+                    );
+                    (
+                        Rc::new(RefCell::new(__it)),
+                        Rc::new(RefCell::new(__inserted)),
+                    )
+                }));
                 let r4: Value<(
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
-                )> = Rc::new(RefCell::new(
-                    match (match ({ 5 }, assigned.as_pointer()) {
-                        (__tmp_79, __tmp_78) => {
-                            __tmp_78.write(__tmp_79);
-                            __tmp_78
-                        }
-                    },)
-                    {
-                        (__tmp_77,) => {
-                            let (__it, __inserted) = Map::emplace(
-                                (values.as_pointer()).bind_lvalue().as_pointer(),
-                                &(keys.decay().offset(4)),
-                                || {
-                                    (
-                                        Rc::new(RefCell::new(copy_constructed(
-                                            (keys.decay().offset(4)).clone(),
-                                        ))),
-                                        Rc::new(RefCell::new((__tmp_77.read()))),
-                                    )
-                                },
-                            );
+                )> = Rc::new(RefCell::new({
+                    let __args = (<RvalueRef<i32>>::bind(
+                        match ({ 5 }, assigned.as_pointer()) {
+                            (__tmp_44, __tmp_43) => {
+                                __tmp_43.write(__tmp_44);
+                                __tmp_43
+                            }
+                        },
+                    ),);
+                    let (__it, __inserted) = Map::emplace(
+                        (values.as_pointer()).bind_lvalue().as_pointer(),
+                        &(keys.decay().offset(4)),
+                        || {
                             (
-                                Rc::new(RefCell::new(__it)),
-                                Rc::new(RefCell::new(__inserted)),
+                                Rc::new(RefCell::new(copy_constructed(
+                                    (keys.decay().offset(4)).clone(),
+                                ))),
+                                Rc::new(RefCell::new(map_emplace_constructed::<
+                                    i32,
+                                    CxxAllocator<(Value<i32>, Value<i32>)>,
+                                    _,
+                                    _,
+                                >(__args))),
                             )
-                        }
-                    },
-                ));
+                        },
+                    );
+                    (
+                        Rc::new(RefCell::new(__it)),
+                        Rc::new(RefCell::new(__inserted)),
+                    )
+                }));
                 let r5: Value<(
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
-                )> = Rc::new(RefCell::new(
-                    match (match ({ 1 }, nested.as_pointer()) {
-                        (__tmp_82, __tmp_81) => {
-                            __tmp_81.with_mut(|__v| *__v = (*__v) + __tmp_82);
-                            __tmp_81
+                )> = Rc::new(RefCell::new({
+                    let __args = (<RvalueRef<i32>>::bind(match ({ 1 }, nested.as_pointer()) {
+                        (__tmp_46, __tmp_45) => {
+                            __tmp_45.with_mut(|__v| *__v = (*__v) + __tmp_46);
+                            __tmp_45
                         }
-                    },)
-                    {
-                        (__tmp_80,) => {
-                            let (__it, __inserted) = Map::emplace(
-                                (values.as_pointer()).bind_lvalue().as_pointer(),
-                                &(keys.decay().offset(5)),
-                                || {
-                                    (
-                                        Rc::new(RefCell::new(copy_constructed(
-                                            (keys.decay().offset(5)).clone(),
-                                        ))),
-                                        Rc::new(RefCell::new((__tmp_80.read()))),
-                                    )
-                                },
-                            );
+                    }),);
+                    let (__it, __inserted) = Map::emplace(
+                        (values.as_pointer()).bind_lvalue().as_pointer(),
+                        &(keys.decay().offset(5)),
+                        || {
                             (
-                                Rc::new(RefCell::new(__it)),
-                                Rc::new(RefCell::new(__inserted)),
+                                Rc::new(RefCell::new(copy_constructed(
+                                    (keys.decay().offset(5)).clone(),
+                                ))),
+                                Rc::new(RefCell::new(map_emplace_constructed::<
+                                    i32,
+                                    CxxAllocator<(Value<i32>, Value<i32>)>,
+                                    _,
+                                    _,
+                                >(__args))),
                             )
-                        }
-                    },
-                ));
+                        },
+                    );
+                    (
+                        Rc::new(RefCell::new(__it)),
+                        Rc::new(RefCell::new(__inserted)),
+                    )
+                }));
                 assert!(
                     ({
                         ((((((*moved.borrow()) == 1) && ((*forwarded.borrow()) == 1))
@@ -1499,173 +1482,157 @@ fn main_0() -> i32 {
                                 Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
                                 Value<bool>,
                             )> = Rc::new(RefCell::new({
-                                temporary!(__tmp_87: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                                match (
-                                    if (choose != 0) {
-                                        ({
-                                            let __tmp_84 = a.as_pointer();
-                                            __tmp_84.with_mut(|__v| {
-                                                __v.prefix_inc();
-                                            });
-                                            __tmp_84
-                                        })
-                                    } else {
-                                        ({
-                                            let __tmp_85 = b.as_pointer();
-                                            __tmp_85.with_mut(|__v| {
-                                                __v.prefix_inc();
-                                            });
-                                            __tmp_85
-                                        })
-                                    },
-                                    temporary!(__tmp_87 = Rc::new(RefCell::new(2))),
-                                ) {
-                                    (__tmp_83, __tmp_86) => {
-                                        let (__it, __inserted) = Map::emplace(
-                                            (selected.as_pointer()).bind_lvalue().as_pointer(),
-                                            &(keys.decay().offset(0)),
-                                            || {
-                                                (
-                                                    Rc::new(RefCell::new(copy_constructed(
-                                                        (keys.decay().offset(0)).clone(),
-                                                    ))),
-                                                    Rc::new(RefCell::new({
-                                                        let __v: Value<Item> =
-                                                            Rc::new(RefCell::new(
-                                                                ZeroInitialization::zero_init(),
-                                                            ));
-                                                        Item::constructor_2(
-                                                            __v.as_pointer(),
-                                                            LvalueRef::bind((__tmp_83).clone()),
-                                                            (__tmp_86.read()),
-                                                        );
-                                                        Rc::try_unwrap(__v)
-                                                            .ok()
-                                                            .unwrap()
-                                                            .into_inner()
-                                                    })),
-                                                )
-                                            },
-                                        );
-                                        (
-                                            Rc::new(RefCell::new(__it)),
-                                            Rc::new(RefCell::new(__inserted)),
-                                        )
-                                    }
+                                temporary!(__tmp_49: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                {
+                                    let __args = (
+                                        <LvalueRef<i32>>::bind(if (choose != 0) {
+                                            ({
+                                                let __tmp_47 = a.as_pointer();
+                                                __tmp_47.with_mut(|__v| {
+                                                    __v.prefix_inc();
+                                                });
+                                                __tmp_47
+                                            })
+                                        } else {
+                                            ({
+                                                let __tmp_48 = b.as_pointer();
+                                                __tmp_48.with_mut(|__v| {
+                                                    __v.prefix_inc();
+                                                });
+                                                __tmp_48
+                                            })
+                                        }),
+                                        <RvalueRef<i32>>::bind(temporary!(
+                                            __tmp_49 = Rc::new(RefCell::new(2))
+                                        )),
+                                    );
+                                    let (__it, __inserted) = Map::emplace(
+                                        (selected.as_pointer()).bind_lvalue().as_pointer(),
+                                        &(keys.decay().offset(0)),
+                                        || {
+                                            (
+                                                Rc::new(RefCell::new(copy_constructed(
+                                                    (keys.decay().offset(0)).clone(),
+                                                ))),
+                                                Rc::new(RefCell::new(map_emplace_constructed::<
+                                                    Item,
+                                                    CxxAllocator<(Value<i32>, Value<Item>)>,
+                                                    _,
+                                                    _,
+                                                >(
+                                                    __args
+                                                ))),
+                                            )
+                                        },
+                                    );
+                                    (
+                                        Rc::new(RefCell::new(__it)),
+                                        Rc::new(RefCell::new(__inserted)),
+                                    )
                                 }
                             }));
                             let assignment: Value<(
                                 Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
                                 Value<bool>,
                             )> = Rc::new(RefCell::new({
-                                temporary!(__tmp_94: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                                match (
-                                    if (choose != 0) {
-                                        (match ({ 5 }, c.as_pointer()) {
-                                            (__tmp_90, __tmp_89) => {
-                                                __tmp_89.write(__tmp_90);
-                                                __tmp_89
-                                            }
-                                        })
-                                    } else {
-                                        (match ({ 6 }, d.as_pointer()) {
-                                            (__tmp_92, __tmp_91) => {
-                                                __tmp_91.write(__tmp_92);
-                                                __tmp_91
-                                            }
-                                        })
-                                    },
-                                    temporary!(__tmp_94 = Rc::new(RefCell::new(2))),
-                                ) {
-                                    (__tmp_88, __tmp_93) => {
-                                        let (__it, __inserted) = Map::emplace(
-                                            (selected.as_pointer()).bind_lvalue().as_pointer(),
-                                            &(keys.decay().offset(1)),
-                                            || {
-                                                (
-                                                    Rc::new(RefCell::new(copy_constructed(
-                                                        (keys.decay().offset(1)).clone(),
-                                                    ))),
-                                                    Rc::new(RefCell::new({
-                                                        let __v: Value<Item> =
-                                                            Rc::new(RefCell::new(
-                                                                ZeroInitialization::zero_init(),
-                                                            ));
-                                                        Item::constructor_2(
-                                                            __v.as_pointer(),
-                                                            LvalueRef::bind((__tmp_88).clone()),
-                                                            (__tmp_93.read()),
-                                                        );
-                                                        Rc::try_unwrap(__v)
-                                                            .ok()
-                                                            .unwrap()
-                                                            .into_inner()
-                                                    })),
-                                                )
-                                            },
-                                        );
-                                        (
-                                            Rc::new(RefCell::new(__it)),
-                                            Rc::new(RefCell::new(__inserted)),
-                                        )
-                                    }
+                                temporary!(__tmp_54: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                {
+                                    let __args = (
+                                        <LvalueRef<i32>>::bind(if (choose != 0) {
+                                            (match ({ 5 }, c.as_pointer()) {
+                                                (__tmp_51, __tmp_50) => {
+                                                    __tmp_50.write(__tmp_51);
+                                                    __tmp_50
+                                                }
+                                            })
+                                        } else {
+                                            (match ({ 6 }, d.as_pointer()) {
+                                                (__tmp_53, __tmp_52) => {
+                                                    __tmp_52.write(__tmp_53);
+                                                    __tmp_52
+                                                }
+                                            })
+                                        }),
+                                        <RvalueRef<i32>>::bind(temporary!(
+                                            __tmp_54 = Rc::new(RefCell::new(2))
+                                        )),
+                                    );
+                                    let (__it, __inserted) = Map::emplace(
+                                        (selected.as_pointer()).bind_lvalue().as_pointer(),
+                                        &(keys.decay().offset(1)),
+                                        || {
+                                            (
+                                                Rc::new(RefCell::new(copy_constructed(
+                                                    (keys.decay().offset(1)).clone(),
+                                                ))),
+                                                Rc::new(RefCell::new(map_emplace_constructed::<
+                                                    Item,
+                                                    CxxAllocator<(Value<i32>, Value<Item>)>,
+                                                    _,
+                                                    _,
+                                                >(
+                                                    __args
+                                                ))),
+                                            )
+                                        },
+                                    );
+                                    (
+                                        Rc::new(RefCell::new(__it)),
+                                        Rc::new(RefCell::new(__inserted)),
+                                    )
                                 }
                             }));
                             let compound: Value<(
                                 Value<BidirectionalIterator<(Value<i32>, Value<Item>)>>,
                                 Value<bool>,
                             )> = Rc::new(RefCell::new({
-                                temporary!(__tmp_101: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                                match (
-                                    if (choose != 0) {
-                                        (match ({ 1 }, e.as_pointer()) {
-                                            (__tmp_97, __tmp_96) => {
-                                                __tmp_96.with_mut(|__v| *__v = (*__v) + __tmp_97);
-                                                __tmp_96
-                                            }
-                                        })
-                                    } else {
-                                        (match ({ 2 }, f.as_pointer()) {
-                                            (__tmp_99, __tmp_98) => {
-                                                __tmp_98.with_mut(|__v| *__v = (*__v) + __tmp_99);
-                                                __tmp_98
-                                            }
-                                        })
-                                    },
-                                    temporary!(__tmp_101 = Rc::new(RefCell::new(2))),
-                                ) {
-                                    (__tmp_95, __tmp_100) => {
-                                        let (__it, __inserted) = Map::emplace(
-                                            (selected.as_pointer()).bind_lvalue().as_pointer(),
-                                            &(keys.decay().offset(2)),
-                                            || {
-                                                (
-                                                    Rc::new(RefCell::new(copy_constructed(
-                                                        (keys.decay().offset(2)).clone(),
-                                                    ))),
-                                                    Rc::new(RefCell::new({
-                                                        let __v: Value<Item> =
-                                                            Rc::new(RefCell::new(
-                                                                ZeroInitialization::zero_init(),
-                                                            ));
-                                                        Item::constructor_2(
-                                                            __v.as_pointer(),
-                                                            LvalueRef::bind((__tmp_95).clone()),
-                                                            (__tmp_100.read()),
-                                                        );
-                                                        Rc::try_unwrap(__v)
-                                                            .ok()
-                                                            .unwrap()
-                                                            .into_inner()
-                                                    })),
-                                                )
-                                            },
-                                        );
-                                        (
-                                            Rc::new(RefCell::new(__it)),
-                                            Rc::new(RefCell::new(__inserted)),
-                                        )
-                                    }
+                                temporary!(__tmp_59: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                {
+                                    let __args = (
+                                        <LvalueRef<i32>>::bind(if (choose != 0) {
+                                            (match ({ 1 }, e.as_pointer()) {
+                                                (__tmp_56, __tmp_55) => {
+                                                    __tmp_55
+                                                        .with_mut(|__v| *__v = (*__v) + __tmp_56);
+                                                    __tmp_55
+                                                }
+                                            })
+                                        } else {
+                                            (match ({ 2 }, f.as_pointer()) {
+                                                (__tmp_58, __tmp_57) => {
+                                                    __tmp_57
+                                                        .with_mut(|__v| *__v = (*__v) + __tmp_58);
+                                                    __tmp_57
+                                                }
+                                            })
+                                        }),
+                                        <RvalueRef<i32>>::bind(temporary!(
+                                            __tmp_59 = Rc::new(RefCell::new(2))
+                                        )),
+                                    );
+                                    let (__it, __inserted) = Map::emplace(
+                                        (selected.as_pointer()).bind_lvalue().as_pointer(),
+                                        &(keys.decay().offset(2)),
+                                        || {
+                                            (
+                                                Rc::new(RefCell::new(copy_constructed(
+                                                    (keys.decay().offset(2)).clone(),
+                                                ))),
+                                                Rc::new(RefCell::new(map_emplace_constructed::<
+                                                    Item,
+                                                    CxxAllocator<(Value<i32>, Value<Item>)>,
+                                                    _,
+                                                    _,
+                                                >(
+                                                    __args
+                                                ))),
+                                            )
+                                        },
+                                    );
+                                    (
+                                        Rc::new(RefCell::new(__it)),
+                                        Rc::new(RefCell::new(__inserted)),
+                                    )
                                 }
                             }));
                             assert!(
@@ -1798,94 +1765,115 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_104: Value<Temporary > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                    match ((match temporary!(
-                        __tmp_104 = Rc::new(RefCell::new(({ make_temporary_5() })))
-                    ) {
-                        __tmp_103 => field_ptr!(__tmp_103, n),
-                    }),)
+                    temporary!(__tmp_61: Value<Temporary > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
-                        (__tmp_102,) => {
-                            let (__it, __inserted) = Map::emplace(
-                                (values.as_pointer()).bind_lvalue().as_pointer(),
-                                &(keys.decay().offset(0)),
-                                || {
-                                    (
-                                        Rc::new(RefCell::new(copy_constructed(
-                                            (keys.decay().offset(0)).clone(),
-                                        ))),
-                                        Rc::new(RefCell::new((__tmp_102.read()))),
-                                    )
-                                },
-                            );
-                            (
-                                Rc::new(RefCell::new(__it)),
-                                Rc::new(RefCell::new(__inserted)),
-                            )
-                        }
+                        let __args = (<RvalueRef<i32>>::bind(
+                            (match temporary!(
+                                __tmp_61 = Rc::new(RefCell::new(({ make_temporary_5() })))
+                            ) {
+                                __tmp_60 => field_ptr!(__tmp_60, n),
+                            }),
+                        ),);
+                        let (__it, __inserted) = Map::emplace(
+                            (values.as_pointer()).bind_lvalue().as_pointer(),
+                            &(keys.decay().offset(0)),
+                            || {
+                                (
+                                    Rc::new(RefCell::new(copy_constructed(
+                                        (keys.decay().offset(0)).clone(),
+                                    ))),
+                                    Rc::new(RefCell::new(map_emplace_constructed::<
+                                        i32,
+                                        CxxAllocator<(Value<i32>, Value<i32>)>,
+                                        _,
+                                        _,
+                                    >(
+                                        __args
+                                    ))),
+                                )
+                            },
+                        );
+                        (
+                            Rc::new(RefCell::new(__it)),
+                            Rc::new(RefCell::new(__inserted)),
+                        )
                     }
                 }));
                 let nested: Value<(
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_107: Value<Nested > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                    match ((match temporary!(
-                        __tmp_107 = Rc::new(RefCell::new(({ make_nested_6() })))
-                    ) {
-                        __tmp_106 => field_ptr!(field_ptr!(__tmp_106, inner), n),
-                    }),)
+                    temporary!(__tmp_63: Value<Nested > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
-                        (__tmp_105,) => {
-                            let (__it, __inserted) = Map::emplace(
-                                (values.as_pointer()).bind_lvalue().as_pointer(),
-                                &(keys.decay().offset(1)),
-                                || {
-                                    (
-                                        Rc::new(RefCell::new(copy_constructed(
-                                            (keys.decay().offset(1)).clone(),
-                                        ))),
-                                        Rc::new(RefCell::new((__tmp_105.read()))),
-                                    )
-                                },
-                            );
-                            (
-                                Rc::new(RefCell::new(__it)),
-                                Rc::new(RefCell::new(__inserted)),
-                            )
-                        }
+                        let __args = (<RvalueRef<i32>>::bind(
+                            (match temporary!(
+                                __tmp_63 = Rc::new(RefCell::new(({ make_nested_6() })))
+                            ) {
+                                __tmp_62 => field_ptr!(field_ptr!(__tmp_62, inner), n),
+                            }),
+                        ),);
+                        let (__it, __inserted) = Map::emplace(
+                            (values.as_pointer()).bind_lvalue().as_pointer(),
+                            &(keys.decay().offset(1)),
+                            || {
+                                (
+                                    Rc::new(RefCell::new(copy_constructed(
+                                        (keys.decay().offset(1)).clone(),
+                                    ))),
+                                    Rc::new(RefCell::new(map_emplace_constructed::<
+                                        i32,
+                                        CxxAllocator<(Value<i32>, Value<i32>)>,
+                                        _,
+                                        _,
+                                    >(
+                                        __args
+                                    ))),
+                                )
+                            },
+                        );
+                        (
+                            Rc::new(RefCell::new(__it)),
+                            Rc::new(RefCell::new(__inserted)),
+                        )
                     }
                 }));
                 let element: Value<(
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_110: Value<Temporary > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                    match ((match temporary!(
-                        __tmp_110 = Rc::new(RefCell::new(({ make_temporary_5() })))
-                    ) {
-                        __tmp_109 => array_field_ptr!(__tmp_109, data),
-                    })
-                    .offset((index.postfix_inc()) as isize),)
+                    temporary!(__tmp_65: Value<Temporary > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
-                        (__tmp_108,) => {
-                            let (__it, __inserted) = Map::emplace(
-                                (values.as_pointer()).bind_lvalue().as_pointer(),
-                                &(keys.decay().offset(2)),
-                                || {
-                                    (
-                                        Rc::new(RefCell::new(copy_constructed(
-                                            (keys.decay().offset(2)).clone(),
-                                        ))),
-                                        Rc::new(RefCell::new((__tmp_108.read()))),
-                                    )
-                                },
-                            );
-                            (
-                                Rc::new(RefCell::new(__it)),
-                                Rc::new(RefCell::new(__inserted)),
-                            )
-                        }
+                        let __args = (<RvalueRef<i32>>::bind(
+                            (match temporary!(
+                                __tmp_65 = Rc::new(RefCell::new(({ make_temporary_5() })))
+                            ) {
+                                __tmp_64 => array_field_ptr!(__tmp_64, data),
+                            })
+                            .offset((index.postfix_inc()) as isize),
+                        ),);
+                        let (__it, __inserted) = Map::emplace(
+                            (values.as_pointer()).bind_lvalue().as_pointer(),
+                            &(keys.decay().offset(2)),
+                            || {
+                                (
+                                    Rc::new(RefCell::new(copy_constructed(
+                                        (keys.decay().offset(2)).clone(),
+                                    ))),
+                                    Rc::new(RefCell::new(map_emplace_constructed::<
+                                        i32,
+                                        CxxAllocator<(Value<i32>, Value<i32>)>,
+                                        _,
+                                        _,
+                                    >(
+                                        __args
+                                    ))),
+                                )
+                            },
+                        );
+                        (
+                            Rc::new(RefCell::new(__it)),
+                            Rc::new(RefCell::new(__inserted)),
+                        )
                     }
                 }));
                 assert!(
@@ -1944,6 +1932,7 @@ fn main_0() -> i32 {
                             let ordinary: Value<i32> = Rc::new(RefCell::new(9));
                             if (hit != 0) {
                                 {
+                                    let __args = (<LvalueRef<i32>>::bind(ordinary.as_pointer()),);
                                     let (__it, __inserted) = Map::emplace(
                                         (references.as_pointer()).bind_lvalue().as_pointer(),
                                         &(key.as_pointer()),
@@ -1952,16 +1941,14 @@ fn main_0() -> i32 {
                                                 Rc::new(RefCell::new(copy_constructed(
                                                     (key.as_pointer()).clone(),
                                                 ))),
-                                                Rc::new(RefCell::new({
-                                                    let __v: Value<Held> = Rc::new(RefCell::new(
-                                                        ZeroInitialization::zero_init(),
-                                                    ));
-                                                    Held::constructor_2(
-                                                        __v.as_pointer(),
-                                                        LvalueRef::bind(ordinary.as_pointer()),
-                                                    );
-                                                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                                                })),
+                                                Rc::new(RefCell::new(map_emplace_constructed::<
+                                                    Held,
+                                                    CxxAllocator<(Value<i32>, Value<Held>)>,
+                                                    _,
+                                                    _,
+                                                >(
+                                                    __args
+                                                ))),
                                             )
                                         },
                                     );
@@ -1975,63 +1962,53 @@ fn main_0() -> i32 {
                             index = 0;
                             let mut value: i32 = 0;
                             {
-                                temporary!(__tmp_113: Value<Nested > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                                temporary!(__tmp_115: Value<Temporary > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                temporary!(__tmp_67: Value<Nested > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                temporary!(__tmp_69: Value<Temporary > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                 {
-                                    match (if (choose != 0) {
-                                        (match temporary!(
-                                            __tmp_113 =
-                                                Rc::new(RefCell::new(({ make_nested_6() })))
-                                        ) {
-                                            __tmp_112 => {
-                                                field_ptr!(field_ptr!(__tmp_112, inner), n)
-                                            }
-                                        })
-                                    } else {
-                                        (match temporary!(
-                                            __tmp_115 =
-                                                Rc::new(RefCell::new(({ make_temporary_5() })))
-                                        ) {
-                                            __tmp_114 => array_field_ptr!(__tmp_114, data),
-                                        })
-                                        .offset((index.postfix_inc()) as isize)
-                                    },)
                                     {
-                                        (__tmp_111,) => {
-                                            let (__it, __inserted) = Map::emplace(
-                                                (references.as_pointer())
-                                                    .bind_lvalue()
-                                                    .as_pointer(),
-                                                &(key.as_pointer()),
-                                                || {
-                                                    (
-                                                        Rc::new(RefCell::new(copy_constructed(
-                                                            (key.as_pointer()).clone(),
-                                                        ))),
-                                                        Rc::new(RefCell::new({
-                                                            let __v: Value<Held> =
-                                                                Rc::new(RefCell::new(
-                                                                    ZeroInitialization::zero_init(),
-                                                                ));
-                                                            Held::constructor_2(
-                                                                __v.as_pointer(),
-                                                                LvalueRef::bind(
-                                                                    (__tmp_111).clone(),
-                                                                ),
-                                                            );
-                                                            Rc::try_unwrap(__v)
-                                                                .ok()
-                                                                .unwrap()
-                                                                .into_inner()
-                                                        })),
-                                                    )
-                                                },
-                                            );
-                                            (
-                                                Rc::new(RefCell::new(__it)),
-                                                Rc::new(RefCell::new(__inserted)),
-                                            )
-                                        }
+                                        let __args = (<RvalueRef<i32>>::bind(if (choose != 0) {
+                                            (match temporary!(
+                                                __tmp_67 =
+                                                    Rc::new(RefCell::new(({ make_nested_6() })))
+                                            ) {
+                                                __tmp_66 => {
+                                                    field_ptr!(field_ptr!(__tmp_66, inner), n)
+                                                }
+                                            })
+                                        } else {
+                                            (match temporary!(
+                                                __tmp_69 =
+                                                    Rc::new(RefCell::new(({ make_temporary_5() })))
+                                            ) {
+                                                __tmp_68 => array_field_ptr!(__tmp_68, data),
+                                            })
+                                            .offset((index.postfix_inc()) as isize)
+                                        }),);
+                                        let (__it, __inserted) = Map::emplace(
+                                            (references.as_pointer()).bind_lvalue().as_pointer(),
+                                            &(key.as_pointer()),
+                                            || {
+                                                (
+                                                    Rc::new(RefCell::new(copy_constructed(
+                                                        (key.as_pointer()).clone(),
+                                                    ))),
+                                                    Rc::new(RefCell::new(
+                                                        map_emplace_constructed::<
+                                                            Held,
+                                                            CxxAllocator<(Value<i32>, Value<Held>)>,
+                                                            _,
+                                                            _,
+                                                        >(
+                                                            __args
+                                                        ),
+                                                    )),
+                                                )
+                                            },
+                                        );
+                                        (
+                                            Rc::new(RefCell::new(__it)),
+                                            Rc::new(RefCell::new(__inserted)),
+                                        )
                                     };
                                     value = (({
                                         (*references.borrow_mut())
@@ -2066,102 +2043,99 @@ fn main_0() -> i32 {
                                 Rc::new(RefCell::new(Box::<[_]>::from([9, 10])));
                             if (hit != 0) {
                                 {
-                                    temporary!(__tmp_117: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                                    match (temporary!(__tmp_117 = Rc::new(RefCell::new(0))),) {
-                                        (__tmp_116,) => {
-                                            let (__it, __inserted) = Map::emplace(
-                                                (arrays.as_pointer()).bind_lvalue().as_pointer(),
-                                                &(key.as_pointer()),
-                                                || {
-                                                    (
-                                                        Rc::new(RefCell::new(copy_constructed(
-                                                            (key.as_pointer()).clone(),
-                                                        ))),
-                                                        Rc::new(RefCell::new({
-                                                            let __v: Value<Held> =
-                                                                Rc::new(RefCell::new(
-                                                                    ZeroInitialization::zero_init(),
-                                                                ));
-                                                            Held::constructor_3(
-                                                                __v.as_pointer(),
-                                                                ordinary_array.decay(),
-                                                                (__tmp_116.read()),
-                                                            );
-                                                            Rc::try_unwrap(__v)
-                                                                .ok()
-                                                                .unwrap()
-                                                                .into_inner()
-                                                        })),
-                                                    )
-                                                },
-                                            );
-                                            (
-                                                Rc::new(RefCell::new(__it)),
-                                                Rc::new(RefCell::new(__inserted)),
-                                            )
-                                        }
+                                    temporary!(__tmp_70: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                    {
+                                        let __args = (
+                                            ordinary_array.decay(),
+                                            <RvalueRef<i32>>::bind(temporary!(
+                                                __tmp_70 = Rc::new(RefCell::new(0))
+                                            )),
+                                        );
+                                        let (__it, __inserted) = Map::emplace(
+                                            (arrays.as_pointer()).bind_lvalue().as_pointer(),
+                                            &(key.as_pointer()),
+                                            || {
+                                                (
+                                                    Rc::new(RefCell::new(copy_constructed(
+                                                        (key.as_pointer()).clone(),
+                                                    ))),
+                                                    Rc::new(RefCell::new(
+                                                        map_emplace_constructed::<
+                                                            Held,
+                                                            CxxAllocator<(Value<i32>, Value<Held>)>,
+                                                            _,
+                                                            _,
+                                                        >(
+                                                            __args
+                                                        ),
+                                                    )),
+                                                )
+                                            },
+                                        );
+                                        (
+                                            Rc::new(RefCell::new(__it)),
+                                            Rc::new(RefCell::new(__inserted)),
+                                        )
                                     }
                                 };
                             }
                             before = temporary_calls_4.with(|rc| *rc.borrow());
                             {
-                                temporary!(__tmp_120: Value<Nested > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                                temporary!(__tmp_122: Value<Temporary > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                                temporary!(__tmp_124: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                temporary!(__tmp_72: Value<Nested > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                temporary!(__tmp_74: Value<Temporary > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                temporary!(__tmp_75: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                 {
-                                    match (
-                                        if (choose != 0) {
-                                            (match temporary!(
-                                                __tmp_120 =
-                                                    Rc::new(RefCell::new(({ make_nested_6() })))
-                                            ) {
-                                                __tmp_119 => array_field_ptr!(
-                                                    field_ptr!(__tmp_119, inner),
-                                                    data
-                                                ),
-                                            })
-                                        } else {
-                                            (match temporary!(
-                                                __tmp_122 =
-                                                    Rc::new(RefCell::new(({ make_temporary_5() })))
-                                            ) {
-                                                __tmp_121 => array_field_ptr!(__tmp_121, data),
-                                            })
-                                        },
-                                        temporary!(__tmp_124 = Rc::new(RefCell::new(0))),
-                                    ) {
-                                        (__tmp_118, __tmp_123) => {
-                                            let (__it, __inserted) = Map::emplace(
-                                                (arrays.as_pointer()).bind_lvalue().as_pointer(),
-                                                &(key.as_pointer()),
-                                                || {
-                                                    (
-                                                        Rc::new(RefCell::new(copy_constructed(
-                                                            (key.as_pointer()).clone(),
-                                                        ))),
-                                                        Rc::new(RefCell::new({
-                                                            let __v: Value<Held> =
-                                                                Rc::new(RefCell::new(
-                                                                    ZeroInitialization::zero_init(),
-                                                                ));
-                                                            Held::constructor_3(
-                                                                __v.as_pointer(),
-                                                                (__tmp_118).clone(),
-                                                                (__tmp_123.read()),
-                                                            );
-                                                            Rc::try_unwrap(__v)
-                                                                .ok()
-                                                                .unwrap()
-                                                                .into_inner()
-                                                        })),
-                                                    )
-                                                },
-                                            );
-                                            (
-                                                Rc::new(RefCell::new(__it)),
-                                                Rc::new(RefCell::new(__inserted)),
-                                            )
-                                        }
+                                    {
+                                        let __args = (
+                                            if (choose != 0) {
+                                                (match temporary!(
+                                                    __tmp_72 = Rc::new(RefCell::new(
+                                                        ({ make_nested_6() })
+                                                    ))
+                                                ) {
+                                                    __tmp_71 => array_field_ptr!(
+                                                        field_ptr!(__tmp_71, inner),
+                                                        data
+                                                    ),
+                                                })
+                                            } else {
+                                                (match temporary!(
+                                                    __tmp_74 = Rc::new(RefCell::new(
+                                                        ({ make_temporary_5() })
+                                                    ))
+                                                ) {
+                                                    __tmp_73 => array_field_ptr!(__tmp_73, data),
+                                                })
+                                            },
+                                            <RvalueRef<i32>>::bind(temporary!(
+                                                __tmp_75 = Rc::new(RefCell::new(0))
+                                            )),
+                                        );
+                                        let (__it, __inserted) = Map::emplace(
+                                            (arrays.as_pointer()).bind_lvalue().as_pointer(),
+                                            &(key.as_pointer()),
+                                            || {
+                                                (
+                                                    Rc::new(RefCell::new(copy_constructed(
+                                                        (key.as_pointer()).clone(),
+                                                    ))),
+                                                    Rc::new(RefCell::new(
+                                                        map_emplace_constructed::<
+                                                            Held,
+                                                            CxxAllocator<(Value<i32>, Value<Held>)>,
+                                                            _,
+                                                            _,
+                                                        >(
+                                                            __args
+                                                        ),
+                                                    )),
+                                                )
+                                            },
+                                        );
+                                        (
+                                            Rc::new(RefCell::new(__it)),
+                                            Rc::new(RefCell::new(__inserted)),
+                                        )
                                     };
                                     value = (elem!(
                                         ({
@@ -2221,249 +2195,290 @@ fn main_0() -> i32 {
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_126: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                    match (field_ptr!(
-                        (*temporary!(
-                            __tmp_126 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
-                                let __v: Value<Temporary> =
-                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                Temporary::constructor_1(__v.as_pointer());
-                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                            })))))
-                        )
-                        .upgrade()
-                        .deref())
-                        .as_pointer(),
-                        n
-                    ),)
+                    temporary!(__tmp_76: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
-                        (__tmp_125,) => {
-                            let (__it, __inserted) = Map::emplace(
-                                (values.as_pointer()).bind_lvalue().as_pointer(),
-                                &(keys.decay().offset(0)),
-                                || {
-                                    (
-                                        Rc::new(RefCell::new(copy_constructed(
-                                            (keys.decay().offset(0)).clone(),
-                                        ))),
-                                        Rc::new(RefCell::new((__tmp_125.read()))),
-                                    )
-                                },
-                            );
-                            (
-                                Rc::new(RefCell::new(__it)),
-                                Rc::new(RefCell::new(__inserted)),
+                        let __args = (<LvalueRef<i32>>::bind({
+                            field_ptr!(
+                                (*temporary!(
+                                    __tmp_76 = Rc::new(RefCell::new({
+                                        let __value: Value<Temporary> =
+                                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                        <Temporary as ConstructibleFrom<_, _>>::construct_from(
+                                            __value.as_pointer(),
+                                            (),
+                                        );
+                                        Some(__value)
+                                    }))
+                                )
+                                .upgrade()
+                                .deref())
+                                .as_pointer(),
+                                n
                             )
-                        }
+                        }),);
+                        let (__it, __inserted) = Map::emplace(
+                            (values.as_pointer()).bind_lvalue().as_pointer(),
+                            &(keys.decay().offset(0)),
+                            || {
+                                (
+                                    Rc::new(RefCell::new(copy_constructed(
+                                        (keys.decay().offset(0)).clone(),
+                                    ))),
+                                    Rc::new(RefCell::new(map_emplace_constructed::<
+                                        i32,
+                                        CxxAllocator<(Value<i32>, Value<i32>)>,
+                                        _,
+                                        _,
+                                    >(
+                                        __args
+                                    ))),
+                                )
+                            },
+                        );
+                        (
+                            Rc::new(RefCell::new(__it)),
+                            Rc::new(RefCell::new(__inserted)),
+                        )
                     }
                 }));
                 let nested: Value<(
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_128: Value<Option<Value<Nested>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                    match (field_ptr!(
-                        field_ptr!(
-                            (*temporary!(
-                                __tmp_128 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
-                                    let __v: Value<Nested> =
-                                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                    Nested::constructor_1(__v.as_pointer());
-                                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                                })))))
-                            )
-                            .upgrade()
-                            .deref())
-                            .as_pointer(),
-                            inner
-                        ),
-                        n
-                    ),)
+                    temporary!(__tmp_77: Value<Option<Value<Nested>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
-                        (__tmp_127,) => {
-                            let (__it, __inserted) = Map::emplace(
-                                (values.as_pointer()).bind_lvalue().as_pointer(),
-                                &(keys.decay().offset(1)),
-                                || {
-                                    (
-                                        Rc::new(RefCell::new(copy_constructed(
-                                            (keys.decay().offset(1)).clone(),
-                                        ))),
-                                        Rc::new(RefCell::new((__tmp_127.read()))),
+                        let __args = (<LvalueRef<i32>>::bind({
+                            field_ptr!(
+                                field_ptr!(
+                                    (*temporary!(
+                                        __tmp_77 = Rc::new(RefCell::new({
+                                            let __value: Value<Nested> = Rc::new(RefCell::new(
+                                                ZeroInitialization::zero_init(),
+                                            ));
+                                            <Nested as ConstructibleFrom<_, _>>::construct_from(
+                                                __value.as_pointer(),
+                                                (),
+                                            );
+                                            Some(__value)
+                                        }))
                                     )
-                                },
-                            );
-                            (
-                                Rc::new(RefCell::new(__it)),
-                                Rc::new(RefCell::new(__inserted)),
+                                    .upgrade()
+                                    .deref())
+                                    .as_pointer(),
+                                    inner
+                                ),
+                                n
                             )
-                        }
+                        }),);
+                        let (__it, __inserted) = Map::emplace(
+                            (values.as_pointer()).bind_lvalue().as_pointer(),
+                            &(keys.decay().offset(1)),
+                            || {
+                                (
+                                    Rc::new(RefCell::new(copy_constructed(
+                                        (keys.decay().offset(1)).clone(),
+                                    ))),
+                                    Rc::new(RefCell::new(map_emplace_constructed::<
+                                        i32,
+                                        CxxAllocator<(Value<i32>, Value<i32>)>,
+                                        _,
+                                        _,
+                                    >(
+                                        __args
+                                    ))),
+                                )
+                            },
+                        );
+                        (
+                            Rc::new(RefCell::new(__it)),
+                            Rc::new(RefCell::new(__inserted)),
+                        )
                     }
                 }));
                 let element: Value<(
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_130: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                    match (array_field_ptr!(
-                        (*temporary!(
-                            __tmp_130 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
-                                let __v: Value<Temporary> =
-                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                Temporary::constructor_1(__v.as_pointer());
-                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                            })))))
-                        )
-                        .upgrade()
-                        .deref())
-                        .as_pointer(),
-                        data
-                    )
-                    .offset((index.postfix_inc()) as isize),)
+                    temporary!(__tmp_78: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
-                        (__tmp_129,) => {
-                            let (__it, __inserted) = Map::emplace(
-                                (values.as_pointer()).bind_lvalue().as_pointer(),
-                                &(keys.decay().offset(2)),
-                                || {
-                                    (
-                                        Rc::new(RefCell::new(copy_constructed(
-                                            (keys.decay().offset(2)).clone(),
-                                        ))),
-                                        Rc::new(RefCell::new((__tmp_129.read()))),
-                                    )
-                                },
-                            );
-                            (
-                                Rc::new(RefCell::new(__it)),
-                                Rc::new(RefCell::new(__inserted)),
+                        let __args = (<LvalueRef<i32>>::bind({
+                            array_field_ptr!(
+                                (*temporary!(
+                                    __tmp_78 = Rc::new(RefCell::new({
+                                        let __value: Value<Temporary> =
+                                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                        <Temporary as ConstructibleFrom<_, _>>::construct_from(
+                                            __value.as_pointer(),
+                                            (),
+                                        );
+                                        Some(__value)
+                                    }))
+                                )
+                                .upgrade()
+                                .deref())
+                                .as_pointer(),
+                                data
                             )
-                        }
+                            .offset((index.postfix_inc()) as isize)
+                        }),);
+                        let (__it, __inserted) = Map::emplace(
+                            (values.as_pointer()).bind_lvalue().as_pointer(),
+                            &(keys.decay().offset(2)),
+                            || {
+                                (
+                                    Rc::new(RefCell::new(copy_constructed(
+                                        (keys.decay().offset(2)).clone(),
+                                    ))),
+                                    Rc::new(RefCell::new(map_emplace_constructed::<
+                                        i32,
+                                        CxxAllocator<(Value<i32>, Value<i32>)>,
+                                        _,
+                                        _,
+                                    >(
+                                        __args
+                                    ))),
+                                )
+                            },
+                        );
+                        (
+                            Rc::new(RefCell::new(__it)),
+                            Rc::new(RefCell::new(__inserted)),
+                        )
                     }
                 }));
                 let get: Value<(
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_132: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                    match (field_ptr!(
-                        (*temporary!(
-                            __tmp_132 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
-                                let __v: Value<Temporary> =
-                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                Temporary::constructor_1(__v.as_pointer());
-                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                            })))))
-                        )
-                        .upgrade()
-                        .deref())
-                        .as_pointer(),
-                        n
-                    ),)
+                    temporary!(__tmp_79: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
-                        (__tmp_131,) => {
-                            let (__it, __inserted) = Map::emplace(
-                                (values.as_pointer()).bind_lvalue().as_pointer(),
-                                &(keys.decay().offset(3)),
-                                || {
-                                    (
-                                        Rc::new(RefCell::new(copy_constructed(
-                                            (keys.decay().offset(3)).clone(),
-                                        ))),
-                                        Rc::new(RefCell::new((__tmp_131.read()))),
-                                    )
-                                },
-                            );
-                            (
-                                Rc::new(RefCell::new(__it)),
-                                Rc::new(RefCell::new(__inserted)),
+                        let __args = (<LvalueRef<i32>>::bind({
+                            field_ptr!(
+                                (*temporary!(
+                                    __tmp_79 = Rc::new(RefCell::new({
+                                        let __value: Value<Temporary> =
+                                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                        <Temporary as ConstructibleFrom<_, _>>::construct_from(
+                                            __value.as_pointer(),
+                                            (),
+                                        );
+                                        Some(__value)
+                                    }))
+                                )
+                                .upgrade()
+                                .deref())
+                                .as_pointer(),
+                                n
                             )
-                        }
+                        }),);
+                        let (__it, __inserted) = Map::emplace(
+                            (values.as_pointer()).bind_lvalue().as_pointer(),
+                            &(keys.decay().offset(3)),
+                            || {
+                                (
+                                    Rc::new(RefCell::new(copy_constructed(
+                                        (keys.decay().offset(3)).clone(),
+                                    ))),
+                                    Rc::new(RefCell::new(map_emplace_constructed::<
+                                        i32,
+                                        CxxAllocator<(Value<i32>, Value<i32>)>,
+                                        _,
+                                        _,
+                                    >(
+                                        __args
+                                    ))),
+                                )
+                            },
+                        );
+                        (
+                            Rc::new(RefCell::new(__it)),
+                            Rc::new(RefCell::new(__inserted)),
+                        )
                     }
                 }));
                 let deref: Value<(
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_134: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                    match (field_ptr!(
-                        ((*temporary!(
-                            __tmp_134 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new({
-                                let __v: Value<Temporary> =
-                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                Temporary::constructor_1(__v.as_pointer());
-                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                            })))))
-                        )
-                        .upgrade()
-                        .deref())
-                        .as_pointer()),
-                        n
-                    ),)
+                    temporary!(__tmp_80: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
-                        (__tmp_133,) => {
-                            let (__it, __inserted) = Map::emplace(
-                                (values.as_pointer()).bind_lvalue().as_pointer(),
-                                &(keys.decay().offset(4)),
-                                || {
-                                    (
-                                        Rc::new(RefCell::new(copy_constructed(
-                                            (keys.decay().offset(4)).clone(),
-                                        ))),
-                                        Rc::new(RefCell::new((__tmp_133.read()))),
-                                    )
-                                },
-                            );
-                            (
-                                Rc::new(RefCell::new(__it)),
-                                Rc::new(RefCell::new(__inserted)),
+                        let __args = (<LvalueRef<i32>>::bind({
+                            field_ptr!(
+                                ((*temporary!(
+                                    __tmp_80 = Rc::new(RefCell::new({
+                                        let __value: Value<Temporary> =
+                                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                                        <Temporary as ConstructibleFrom<_, _>>::construct_from(
+                                            __value.as_pointer(),
+                                            (),
+                                        );
+                                        Some(__value)
+                                    }))
+                                )
+                                .upgrade()
+                                .deref())
+                                .as_pointer()),
+                                n
                             )
-                        }
+                        }),);
+                        let (__it, __inserted) = Map::emplace(
+                            (values.as_pointer()).bind_lvalue().as_pointer(),
+                            &(keys.decay().offset(4)),
+                            || {
+                                (
+                                    Rc::new(RefCell::new(copy_constructed(
+                                        (keys.decay().offset(4)).clone(),
+                                    ))),
+                                    Rc::new(RefCell::new(map_emplace_constructed::<
+                                        i32,
+                                        CxxAllocator<(Value<i32>, Value<i32>)>,
+                                        _,
+                                        _,
+                                    >(
+                                        __args
+                                    ))),
+                                )
+                            },
+                        );
+                        (
+                            Rc::new(RefCell::new(__it)),
+                            Rc::new(RefCell::new(__inserted)),
+                        )
                     }
                 }));
                 let indirect: Value<(
                     Value<BidirectionalIterator<(Value<i32>, Value<i32>)>>,
                     Value<bool>,
                 )> = Rc::new(RefCell::new({
-                    temporary!(__tmp_136: Value<Option<Value<Option<Value<Temporary>>>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                    match (field_ptr!(
-                        ((*(*temporary!(
-                            __tmp_136 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(Some(
-                                Rc::new(RefCell::new({
-                                    let __v: Value<Temporary> =
-                                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                    Temporary::constructor_1(__v.as_pointer());
-                                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                                }))
-                            ))))))
-                        )
-                        .upgrade()
-                        .deref())
-                        .as_pointer()
-                        .upgrade()
-                        .deref())
-                        .as_pointer()),
-                        n
-                    ),)
+                    temporary!(__tmp_82: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_81: Value<Option<Value<Option<Value<Temporary>>>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
-                        (__tmp_135,) => {
-                            let (__it, __inserted) = Map::emplace(
-                                (values.as_pointer()).bind_lvalue().as_pointer(),
-                                &(keys.decay().offset(5)),
-                                || {
-                                    (
-                                        Rc::new(RefCell::new(copy_constructed(
-                                            (keys.decay().offset(5)).clone(),
-                                        ))),
-                                        Rc::new(RefCell::new((__tmp_135.read()))),
-                                    )
-                                },
-                            );
-                            (
-                                Rc::new(RefCell::new(__it)),
-                                Rc::new(RefCell::new(__inserted)),
-                            )
-                        }
+                        let __args = (<LvalueRef<i32>>::bind({
+                            field_ptr!(( ((*((*temporary!(__tmp_81 = Rc::new(RefCell::new({let __value: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); <Option<Value<Temporary>>  as ConstructibleFrom<_, _>>::construct_from(__value.as_pointer(), (<RvalueRef<Option<Value<Temporary>> >>::bind(temporary!(__tmp_82 = Rc::new(RefCell::new({let __value: Value<Temporary > = Rc::new(RefCell::new(ZeroInitialization::zero_init())); <Temporary  as ConstructibleFrom<_, _>>::construct_from(__value.as_pointer(), ()); Some(__value)} ))) ),)); Some(__value)} ))) .upgrade().deref()) ).as_pointer() .upgrade().deref()) ).as_pointer() ) , n)
+                        }),);
+                        let (__it, __inserted) = Map::emplace(
+                            (values.as_pointer()).bind_lvalue().as_pointer(),
+                            &(keys.decay().offset(5)),
+                            || {
+                                (
+                                    Rc::new(RefCell::new(copy_constructed(
+                                        (keys.decay().offset(5)).clone(),
+                                    ))),
+                                    Rc::new(RefCell::new(map_emplace_constructed::<
+                                        i32,
+                                        CxxAllocator<(Value<i32>, Value<i32>)>,
+                                        _,
+                                        _,
+                                    >(
+                                        __args
+                                    ))),
+                                )
+                            },
+                        );
+                        (
+                            Rc::new(RefCell::new(__it)),
+                            Rc::new(RefCell::new(__inserted)),
+                        )
                     }
                 }));
                 assert!(
@@ -2516,6 +2531,7 @@ fn main_0() -> i32 {
                             let ordinary: Value<i32> = Rc::new(RefCell::new(9));
                             if (hit != 0) {
                                 {
+                                    let __args = (<LvalueRef<i32>>::bind(ordinary.as_pointer()),);
                                     let (__it, __inserted) = Map::emplace(
                                         (references.as_pointer()).bind_lvalue().as_pointer(),
                                         &(key.as_pointer()),
@@ -2524,16 +2540,14 @@ fn main_0() -> i32 {
                                                 Rc::new(RefCell::new(copy_constructed(
                                                     (key.as_pointer()).clone(),
                                                 ))),
-                                                Rc::new(RefCell::new({
-                                                    let __v: Value<Held> = Rc::new(RefCell::new(
-                                                        ZeroInitialization::zero_init(),
-                                                    ));
-                                                    Held::constructor_2(
-                                                        __v.as_pointer(),
-                                                        LvalueRef::bind(ordinary.as_pointer()),
-                                                    );
-                                                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                                                })),
+                                                Rc::new(RefCell::new(map_emplace_constructed::<
+                                                    Held,
+                                                    CxxAllocator<(Value<i32>, Value<Held>)>,
+                                                    _,
+                                                    _,
+                                                >(
+                                                    __args
+                                                ))),
                                             )
                                         },
                                     );
@@ -2547,91 +2561,85 @@ fn main_0() -> i32 {
                             index = 0;
                             let mut value: i32 = 0;
                             {
-                                temporary!(__tmp_138: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                                temporary!(__tmp_139: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                temporary!(__tmp_83: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                temporary!(__tmp_84: Value<Option<Value<Temporary>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                 {
-                                    match (if (choose != 0) {
-                                        (field_ptr!(
-                                            (*temporary!(
-                                                __tmp_138 = Rc::new(RefCell::new(Some(Rc::new(
-                                                    RefCell::new({
-                                                        let __v: Value<Temporary> =
-                                                            Rc::new(RefCell::new(
-                                                                ZeroInitialization::zero_init(),
-                                                            ));
-                                                        Temporary::constructor_1(__v.as_pointer());
-                                                        Rc::try_unwrap(__v)
-                                                            .ok()
-                                                            .unwrap()
-                                                            .into_inner()
-                                                    })
-                                                ))))
-                                            )
-                                            .upgrade()
-                                            .deref())
-                                            .as_pointer(),
-                                            n
-                                        ))
-                                    } else {
-                                        (array_field_ptr!(
-                                            (*temporary!(
-                                                __tmp_139 = Rc::new(RefCell::new(Some(Rc::new(
-                                                    RefCell::new({
-                                                        let __v: Value<Temporary> =
-                                                            Rc::new(RefCell::new(
-                                                                ZeroInitialization::zero_init(),
-                                                            ));
-                                                        Temporary::constructor_1(__v.as_pointer());
-                                                        Rc::try_unwrap(__v)
-                                                            .ok()
-                                                            .unwrap()
-                                                            .into_inner()
-                                                    })
-                                                ))))
-                                            )
-                                            .upgrade()
-                                            .deref())
-                                            .as_pointer(),
-                                            data
-                                        )
-                                        .offset((index.postfix_inc()) as isize))
-                                    },)
                                     {
-                                        (__tmp_137,) => {
-                                            let (__it, __inserted) = Map::emplace(
-                                                (references.as_pointer())
-                                                    .bind_lvalue()
-                                                    .as_pointer(),
-                                                &(key.as_pointer()),
-                                                || {
-                                                    (
-                                                        Rc::new(RefCell::new(copy_constructed(
-                                                            (key.as_pointer()).clone(),
-                                                        ))),
-                                                        Rc::new(RefCell::new({
-                                                            let __v: Value<Held> =
+                                        let __args = (<LvalueRef<i32>>::bind({
+                                            if (choose != 0) {
+                                                (field_ptr!(
+                                                    (*temporary!(
+                                                        __tmp_83 = Rc::new(RefCell::new({
+                                                            let __value: Value<Temporary> =
                                                                 Rc::new(RefCell::new(
                                                                     ZeroInitialization::zero_init(),
                                                                 ));
-                                                            Held::constructor_2(
-                                                                __v.as_pointer(),
-                                                                LvalueRef::bind(
-                                                                    (__tmp_137).clone(),
-                                                                ),
+                                                            <Temporary as ConstructibleFrom<
+                                                                _,
+                                                                _,
+                                                            >>::construct_from(
+                                                                __value.as_pointer(),
+                                                                (),
                                                             );
-                                                            Rc::try_unwrap(__v)
-                                                                .ok()
-                                                                .unwrap()
-                                                                .into_inner()
-                                                        })),
+                                                            Some(__value)
+                                                        }))
                                                     )
-                                                },
-                                            );
-                                            (
-                                                Rc::new(RefCell::new(__it)),
-                                                Rc::new(RefCell::new(__inserted)),
-                                            )
-                                        }
+                                                    .upgrade()
+                                                    .deref())
+                                                    .as_pointer(),
+                                                    n
+                                                ))
+                                            } else {
+                                                (array_field_ptr!(
+                                                    (*temporary!(
+                                                        __tmp_84 = Rc::new(RefCell::new({
+                                                            let __value: Value<Temporary> =
+                                                                Rc::new(RefCell::new(
+                                                                    ZeroInitialization::zero_init(),
+                                                                ));
+                                                            <Temporary as ConstructibleFrom<
+                                                                _,
+                                                                _,
+                                                            >>::construct_from(
+                                                                __value.as_pointer(),
+                                                                (),
+                                                            );
+                                                            Some(__value)
+                                                        }))
+                                                    )
+                                                    .upgrade()
+                                                    .deref())
+                                                    .as_pointer(),
+                                                    data
+                                                )
+                                                .offset((index.postfix_inc()) as isize))
+                                            }
+                                        }),);
+                                        let (__it, __inserted) = Map::emplace(
+                                            (references.as_pointer()).bind_lvalue().as_pointer(),
+                                            &(key.as_pointer()),
+                                            || {
+                                                (
+                                                    Rc::new(RefCell::new(copy_constructed(
+                                                        (key.as_pointer()).clone(),
+                                                    ))),
+                                                    Rc::new(RefCell::new(
+                                                        map_emplace_constructed::<
+                                                            Held,
+                                                            CxxAllocator<(Value<i32>, Value<Held>)>,
+                                                            _,
+                                                            _,
+                                                        >(
+                                                            __args
+                                                        ),
+                                                    )),
+                                                )
+                                            },
+                                        );
+                                        (
+                                            Rc::new(RefCell::new(__it)),
+                                            Rc::new(RefCell::new(__inserted)),
+                                        )
                                     };
                                     value = (({
                                         (*references.borrow_mut())
@@ -2663,49 +2671,43 @@ fn main_0() -> i32 {
                                 ))
                             });
                             {
-                                temporary!(__tmp_141: Value<Owner > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                                temporary!(__tmp_85: Value<Owner > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                                 {
-                                    match (({
-                                        Owner::value(LvalueRef::bind(temporary!(
-                                            __tmp_141,
-                                            Owner::constructor_1(__tmp_141.as_pointer())
-                                        )))
-                                    })
-                                    .as_pointer(),)
                                     {
-                                        (__tmp_140,) => {
-                                            let (__it, __inserted) = Map::emplace(
-                                                (owners.as_pointer()).bind_lvalue().as_pointer(),
-                                                &(key.as_pointer()),
-                                                || {
-                                                    (
-                                                        Rc::new(RefCell::new(copy_constructed(
-                                                            (key.as_pointer()).clone(),
-                                                        ))),
-                                                        Rc::new(RefCell::new({
-                                                            let __v: Value<Held> =
-                                                                Rc::new(RefCell::new(
-                                                                    ZeroInitialization::zero_init(),
-                                                                ));
-                                                            Held::constructor_2(
-                                                                __v.as_pointer(),
-                                                                LvalueRef::bind(
-                                                                    (__tmp_140).clone(),
-                                                                ),
-                                                            );
-                                                            Rc::try_unwrap(__v)
-                                                                .ok()
-                                                                .unwrap()
-                                                                .into_inner()
-                                                        })),
-                                                    )
-                                                },
-                                            );
-                                            (
-                                                Rc::new(RefCell::new(__it)),
-                                                Rc::new(RefCell::new(__inserted)),
-                                            )
-                                        }
+                                        let __args = (<LvalueRef<Const<i32>>>::bind(
+                                            ({
+                                                Owner::value(LvalueRef::bind(temporary!(
+                                                    __tmp_85,
+                                                    Owner::constructor_1(__tmp_85.as_pointer())
+                                                )))
+                                            })
+                                            .as_pointer(),
+                                        ),);
+                                        let (__it, __inserted) = Map::emplace(
+                                            (owners.as_pointer()).bind_lvalue().as_pointer(),
+                                            &(key.as_pointer()),
+                                            || {
+                                                (
+                                                    Rc::new(RefCell::new(copy_constructed(
+                                                        (key.as_pointer()).clone(),
+                                                    ))),
+                                                    Rc::new(RefCell::new(
+                                                        map_emplace_constructed::<
+                                                            Held,
+                                                            CxxAllocator<(Value<i32>, Value<Held>)>,
+                                                            _,
+                                                            _,
+                                                        >(
+                                                            __args
+                                                        ),
+                                                    )),
+                                                )
+                                            },
+                                        );
+                                        (
+                                            Rc::new(RefCell::new(__it)),
+                                            Rc::new(RefCell::new(__inserted)),
+                                        )
                                     };
                                     value = (({
                                         (*owners.borrow_mut()).subscript((key.as_pointer()), || {
@@ -2746,38 +2748,45 @@ fn main_0() -> i32 {
         >,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        temporary!(__tmp_143: Value<Option<Value<Noncopy>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_145: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match (
-            temporary!(
-                __tmp_143 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
-                    <Noncopy>::default()
-                )))))
-            ),
-            temporary!(__tmp_145 = Rc::new(RefCell::new(7))),
-        ) {
-            (__tmp_142, __tmp_144) => {
-                let (__it, __inserted) = Map::emplace(
-                    (move_only.as_pointer()).bind_lvalue().as_pointer(),
-                    &(key.as_pointer()),
-                    || {
-                        (
-                            Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
-                            Rc::new(RefCell::new((
-                                Rc::new(RefCell::new(
-                                    (__tmp_142
-                                        .with_mut(|__v: &mut Option<Value<Noncopy>>| __v.take())),
-                                )),
-                                Rc::new(RefCell::new((cpp_move!(__tmp_144)))),
-                            ))),
-                        )
-                    },
-                );
-                (
-                    Rc::new(RefCell::new(__it)),
-                    Rc::new(RefCell::new(__inserted)),
-                )
-            }
+        temporary!(__tmp_86: Value<Option<Value<Noncopy>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_87: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __args = (
+                <RvalueRef<Option<Value<Noncopy>>>>::bind(temporary!(
+                    __tmp_86 = Rc::new(RefCell::new({
+                        let __value: Value<Noncopy> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        <Noncopy as ConstructibleFrom<_, _>>::construct_from(
+                            __value.as_pointer(),
+                            (),
+                        );
+                        Some(__value)
+                    }))
+                )),
+                <RvalueRef<i32>>::bind(temporary!(__tmp_87 = Rc::new(RefCell::new(7)))),
+            );
+            let (__it, __inserted) = Map::emplace(
+                (move_only.as_pointer()).bind_lvalue().as_pointer(),
+                &(key.as_pointer()),
+                || {
+                    (
+                        Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
+                        Rc::new(RefCell::new(map_emplace_constructed::<
+                            (Value<Option<Value<Noncopy>>>, Value<i32>),
+                            CxxAllocator<(
+                                Value<i32>,
+                                Value<(Value<Option<Value<Noncopy>>>, Value<i32>)>,
+                            )>,
+                            _,
+                            _,
+                        >(__args))),
+                    )
+                },
+            );
+            (
+                Rc::new(RefCell::new(__it)),
+                Rc::new(RefCell::new(__inserted)),
+            )
         }
     }));
     let move_hit: Value<(
@@ -2789,38 +2798,45 @@ fn main_0() -> i32 {
         >,
         Value<bool>,
     )> = Rc::new(RefCell::new({
-        temporary!(__tmp_147: Value<Option<Value<Noncopy>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_149: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match (
-            temporary!(
-                __tmp_147 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
-                    <Noncopy>::default()
-                )))))
-            ),
-            temporary!(__tmp_149 = Rc::new(RefCell::new(9))),
-        ) {
-            (__tmp_146, __tmp_148) => {
-                let (__it, __inserted) = Map::emplace(
-                    (move_only.as_pointer()).bind_lvalue().as_pointer(),
-                    &(key.as_pointer()),
-                    || {
-                        (
-                            Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
-                            Rc::new(RefCell::new((
-                                Rc::new(RefCell::new(
-                                    (__tmp_146
-                                        .with_mut(|__v: &mut Option<Value<Noncopy>>| __v.take())),
-                                )),
-                                Rc::new(RefCell::new((cpp_move!(__tmp_148)))),
-                            ))),
-                        )
-                    },
-                );
-                (
-                    Rc::new(RefCell::new(__it)),
-                    Rc::new(RefCell::new(__inserted)),
-                )
-            }
+        temporary!(__tmp_88: Value<Option<Value<Noncopy>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_89: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __args = (
+                <RvalueRef<Option<Value<Noncopy>>>>::bind(temporary!(
+                    __tmp_88 = Rc::new(RefCell::new({
+                        let __value: Value<Noncopy> =
+                            Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                        <Noncopy as ConstructibleFrom<_, _>>::construct_from(
+                            __value.as_pointer(),
+                            (),
+                        );
+                        Some(__value)
+                    }))
+                )),
+                <RvalueRef<i32>>::bind(temporary!(__tmp_89 = Rc::new(RefCell::new(9)))),
+            );
+            let (__it, __inserted) = Map::emplace(
+                (move_only.as_pointer()).bind_lvalue().as_pointer(),
+                &(key.as_pointer()),
+                || {
+                    (
+                        Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
+                        Rc::new(RefCell::new(map_emplace_constructed::<
+                            (Value<Option<Value<Noncopy>>>, Value<i32>),
+                            CxxAllocator<(
+                                Value<i32>,
+                                Value<(Value<Option<Value<Noncopy>>>, Value<i32>)>,
+                            )>,
+                            _,
+                            _,
+                        >(__args))),
+                    )
+                },
+            );
+            (
+                Rc::new(RefCell::new(__it)),
+                Rc::new(RefCell::new(__inserted)),
+            )
         }
     }));
     assert!(({ (*(*move_new.borrow()).1.borrow()) && (!(*(*move_hit.borrow()).1.borrow())) }));
@@ -2867,18 +2883,19 @@ fn main_0() -> i32 {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     {
+        let __args = (Ptr::<i8>::from_string_literal(b"original"),);
         let (__it, __inserted) = Map::emplace(
             (strings.as_pointer()).bind_lvalue().as_pointer(),
             &(key.as_pointer()),
             || {
                 (
                     Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
-                    Rc::new(RefCell::new({
-                        let mut __bytes =
-                            (Ptr::<i8>::from_string_literal(b"original")).to_c_bytes();
-                        __bytes.push(0);
-                        __bytes
-                    })),
+                    Rc::new(RefCell::new(map_emplace_constructed::<
+                        Vec<i8>,
+                        CxxAllocator<(Value<i32>, Value<Vec<i8>>)>,
+                        _,
+                        _,
+                    >(__args))),
                 )
             },
         );
@@ -2890,38 +2907,33 @@ fn main_0() -> i32 {
     let string_hit: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<Vec<i8>>)>>,
         Value<bool>,
-    )> = Rc::new(RefCell::new(
-        match ({
-            (*visits_1.with(Value::clone).borrow_mut()).prefix_inc();
-            text.as_pointer()
-        },)
-        {
-            (__tmp_150,) => {
-                let (__it, __inserted) = Map::emplace(
-                    (strings.as_pointer()).bind_lvalue().as_pointer(),
-                    &(key.as_pointer()),
-                    || {
-                        (
-                            Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
-                            Rc::new(RefCell::new({
-                                let __v: Value<Vec<i8>> =
-                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                (__v.as_pointer()).write(
-                                    ((__tmp_150).clone())
-                                        .with_mut(|__v| std::mem::replace(__v, vec![0])),
-                                );
-                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                            })),
-                        )
-                    },
-                );
-                (
-                    Rc::new(RefCell::new(__it)),
-                    Rc::new(RefCell::new(__inserted)),
-                )
+    )> = Rc::new(RefCell::new({
+        let __args = (<RvalueRef<Vec<i8>>>::bind({
+            {
+                (*visits_1.with(Value::clone).borrow_mut()).prefix_inc();
+                text.as_pointer()
             }
-        },
-    ));
+        }),);
+        let (__it, __inserted) = Map::emplace(
+            (strings.as_pointer()).bind_lvalue().as_pointer(),
+            &(key.as_pointer()),
+            || {
+                (
+                    Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
+                    Rc::new(RefCell::new(map_emplace_constructed::<
+                        Vec<i8>,
+                        CxxAllocator<(Value<i32>, Value<Vec<i8>>)>,
+                        _,
+                        _,
+                    >(__args))),
+                )
+            },
+        );
+        (
+            Rc::new(RefCell::new(__it)),
+            Rc::new(RefCell::new(__inserted)),
+        )
+    }));
     assert!(
         ({
             ((visits_1.with(|rc| *rc.borrow()) == 3) && (!(*(*string_hit.borrow()).1.borrow())))
@@ -2934,38 +2946,33 @@ fn main_0() -> i32 {
     let string_new: Value<(
         Value<BidirectionalIterator<(Value<i32>, Value<Vec<i8>>)>>,
         Value<bool>,
-    )> = Rc::new(RefCell::new(
-        match ({
-            (*visits_1.with(Value::clone).borrow_mut()).prefix_inc();
-            text.as_pointer()
-        },)
-        {
-            (__tmp_151,) => {
-                let (__it, __inserted) = Map::emplace(
-                    (strings.as_pointer()).bind_lvalue().as_pointer(),
-                    &(key.as_pointer()),
-                    || {
-                        (
-                            Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
-                            Rc::new(RefCell::new({
-                                let __v: Value<Vec<i8>> =
-                                    Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                                (__v.as_pointer()).write(
-                                    ((__tmp_151).clone())
-                                        .with_mut(|__v| std::mem::replace(__v, vec![0])),
-                                );
-                                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                            })),
-                        )
-                    },
-                );
-                (
-                    Rc::new(RefCell::new(__it)),
-                    Rc::new(RefCell::new(__inserted)),
-                )
+    )> = Rc::new(RefCell::new({
+        let __args = (<RvalueRef<Vec<i8>>>::bind({
+            {
+                (*visits_1.with(Value::clone).borrow_mut()).prefix_inc();
+                text.as_pointer()
             }
-        },
-    ));
+        }),);
+        let (__it, __inserted) = Map::emplace(
+            (strings.as_pointer()).bind_lvalue().as_pointer(),
+            &(key.as_pointer()),
+            || {
+                (
+                    Rc::new(RefCell::new(copy_constructed((key.as_pointer()).clone()))),
+                    Rc::new(RefCell::new(map_emplace_constructed::<
+                        Vec<i8>,
+                        CxxAllocator<(Value<i32>, Value<Vec<i8>>)>,
+                        _,
+                        _,
+                    >(__args))),
+                )
+            },
+        );
+        (
+            Rc::new(RefCell::new(__it)),
+            Rc::new(RefCell::new(__inserted)),
+        )
+    }));
     assert!(
         ({
             ((visits_1.with(|rc| *rc.borrow()) == 4) && (*(*string_new.borrow()).1.borrow()))
@@ -2978,15 +2985,369 @@ fn main_0() -> i32 {
                 .1
                 .as_pointer(),)
                 {
-                    (__tmp_152,) => (Ptr::<i8>::from_string_literal(b"value")).with_c_str(|__s| {
-                        (*__tmp_152.upgrade().deref())
-                            [..(*__tmp_152.upgrade().deref()).len().saturating_sub(1)]
+                    (__tmp_90,) => (Ptr::<i8>::from_string_literal(b"value")).with_c_str(|__s| {
+                        (*__tmp_90.upgrade().deref())
+                            [..(*__tmp_90.upgrade().deref()).len().saturating_sub(1)]
                             == *__s
                     }),
                 })
         })
     );
     return 0;
+}
+pub struct OrphanRuleMarker;
+impl ConstructibleFrom<(), OrphanRuleMarker> for Temporary {
+    fn construct_from(p: Ptr<Self>, __args: ()) {
+        let () = __args;
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<Self>();
+            Temporary::constructor_1(__p.clone());
+            __p
+        });
+    }
+}
+impl
+    Cpp17EmplaceConstructible<
+        CxxAllocator<(Value<i32>, Value<i32>)>,
+        (RvalueRef<i32>,),
+        OrphanRuleMarker,
+    > for i32
+{
+    fn emplace_construct(
+        a: LvalueRef<CxxAllocator<(Value<i32>, Value<i32>)>>,
+        p: Ptr<i32>,
+        __args: (RvalueRef<i32>,),
+    ) {
+        let (args,) = __args;
+        let a = a.as_pointer();
+        let args = args.as_pointer();
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<i32>();
+            (__p.clone()).write((args.read()));
+            __p
+        });
+    }
+}
+impl
+    Cpp17EmplaceConstructible<
+        CxxAllocator<(Value<i32>, Value<i32>)>,
+        (LvalueRef<i32>,),
+        OrphanRuleMarker,
+    > for i32
+{
+    fn emplace_construct(
+        a: LvalueRef<CxxAllocator<(Value<i32>, Value<i32>)>>,
+        p: Ptr<i32>,
+        __args: (LvalueRef<i32>,),
+    ) {
+        let (args,) = __args;
+        let a = a.as_pointer();
+        let args = args.as_pointer();
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<i32>();
+            (__p.clone()).write((args.read()));
+            __p
+        });
+    }
+}
+impl
+    Cpp17EmplaceConstructible<
+        CxxAllocator<(Value<i32>, Value<Self>)>,
+        (LvalueRef<i32>, RvalueRef<i32>),
+        OrphanRuleMarker,
+    > for Item
+{
+    fn emplace_construct(
+        a: LvalueRef<CxxAllocator<(Value<i32>, Value<Self>)>>,
+        p: Ptr<Self>,
+        __args: (LvalueRef<i32>, RvalueRef<i32>),
+    ) {
+        let (args_2, args_3) = __args;
+        let a = a.as_pointer();
+        let args_2 = args_2.as_pointer();
+        let args_3 = args_3.as_pointer();
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<Self>();
+            Item::constructor_2(
+                __p.clone(),
+                LvalueRef::bind((args_2).clone()),
+                (args_3.read()),
+            );
+            __p
+        });
+    }
+}
+impl
+    Cpp17EmplaceConstructible<
+        CxxAllocator<(Value<i32>, Value<u32>)>,
+        (LvalueRef<u32>,),
+        OrphanRuleMarker,
+    > for u32
+{
+    fn emplace_construct(
+        a: LvalueRef<CxxAllocator<(Value<i32>, Value<u32>)>>,
+        p: Ptr<u32>,
+        __args: (LvalueRef<u32>,),
+    ) {
+        let (args,) = __args;
+        let a = a.as_pointer();
+        let args = args.as_pointer();
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<u32>();
+            (__p.clone()).write((args.read()));
+            __p
+        });
+    }
+}
+impl
+    Cpp17EmplaceConstructible<
+        CxxAllocator<(Value<i32>, Value<u32>)>,
+        (LvalueRef<u8>,),
+        OrphanRuleMarker,
+    > for u32
+{
+    fn emplace_construct(
+        a: LvalueRef<CxxAllocator<(Value<i32>, Value<u32>)>>,
+        p: Ptr<u32>,
+        __args: (LvalueRef<u8>,),
+    ) {
+        let (args,) = __args;
+        let a = a.as_pointer();
+        let args = args.as_pointer();
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<u32>();
+            (__p.clone()).write(((args.read()) as u32));
+            __p
+        });
+    }
+}
+impl
+    Cpp17EmplaceConstructible<
+        CxxAllocator<(Value<i32>, Value<Ptr<i32>>)>,
+        (LvalueRef<Ptr<i32>>,),
+        OrphanRuleMarker,
+    > for Ptr<i32>
+{
+    fn emplace_construct(
+        a: LvalueRef<CxxAllocator<(Value<i32>, Value<Ptr<i32>>)>>,
+        p: Ptr<Ptr<i32>>,
+        __args: (LvalueRef<Ptr<i32>>,),
+    ) {
+        let (args,) = __args;
+        let a = a.as_pointer();
+        let args = args.as_pointer();
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<Ptr<i32>>();
+            (__p.clone()).write((args.read()));
+            __p
+        });
+    }
+}
+impl
+    Cpp17EmplaceConstructible<
+        CxxAllocator<(Value<i32>, Value<Self>)>,
+        (LvalueRef<i32>,),
+        OrphanRuleMarker,
+    > for Held
+{
+    fn emplace_construct(
+        a: LvalueRef<CxxAllocator<(Value<i32>, Value<Self>)>>,
+        p: Ptr<Self>,
+        __args: (LvalueRef<i32>,),
+    ) {
+        let (args,) = __args;
+        let a = a.as_pointer();
+        let args = args.as_pointer();
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<Self>();
+            Held::constructor_2(__p.clone(), LvalueRef::bind((args).clone()));
+            __p
+        });
+    }
+}
+impl
+    Cpp17EmplaceConstructible<
+        CxxAllocator<(Value<i32>, Value<Self>)>,
+        (RvalueRef<i32>,),
+        OrphanRuleMarker,
+    > for Held
+{
+    fn emplace_construct(
+        a: LvalueRef<CxxAllocator<(Value<i32>, Value<Self>)>>,
+        p: Ptr<Self>,
+        __args: (RvalueRef<i32>,),
+    ) {
+        let (args,) = __args;
+        let a = a.as_pointer();
+        let args = args.as_pointer();
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<Self>();
+            Held::constructor_2(__p.clone(), LvalueRef::bind((args).clone()));
+            __p
+        });
+    }
+}
+impl
+    Cpp17EmplaceConstructible<
+        CxxAllocator<(Value<i32>, Value<Self>)>,
+        (Ptr<i32>, RvalueRef<i32>),
+        OrphanRuleMarker,
+    > for Held
+{
+    fn emplace_construct(
+        a: LvalueRef<CxxAllocator<(Value<i32>, Value<Self>)>>,
+        p: Ptr<Self>,
+        __args: (Ptr<i32>, RvalueRef<i32>),
+    ) {
+        let (args_2, args_3) = __args;
+        let a = a.as_pointer();
+        let args_3 = args_3.as_pointer();
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<Self>();
+            Held::constructor_3(__p.clone(), (args_2).clone(), (args_3.read()));
+            __p
+        });
+    }
+}
+impl ConstructibleFrom<(), OrphanRuleMarker> for Nested {
+    fn construct_from(p: Ptr<Self>, __args: ()) {
+        let () = __args;
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<Self>();
+            Nested::constructor_1(__p.clone());
+            __p
+        });
+    }
+}
+impl ConstructibleFrom<(RvalueRef<Option<Value<Temporary>>>,), OrphanRuleMarker>
+    for Option<Value<Temporary>>
+{
+    fn construct_from(
+        p: Ptr<Option<Value<Temporary>>>,
+        __args: (RvalueRef<Option<Value<Temporary>>>,),
+    ) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<Option<Value<Temporary>>>();
+            (__p.clone()).write(args.with_mut(|__v: &mut Option<Value<Temporary>>| __v.take()));
+            __p
+        });
+    }
+}
+impl
+    Cpp17EmplaceConstructible<
+        CxxAllocator<(Value<i32>, Value<Self>)>,
+        (LvalueRef<Const<i32>>,),
+        OrphanRuleMarker,
+    > for Held
+{
+    fn emplace_construct(
+        a: LvalueRef<CxxAllocator<(Value<i32>, Value<Self>)>>,
+        p: Ptr<Self>,
+        __args: (LvalueRef<Const<i32>>,),
+    ) {
+        let (args,) = __args;
+        let a = a.as_pointer();
+        let args = args.as_pointer();
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<Self>();
+            Held::constructor_2(__p.clone(), LvalueRef::bind((args).clone()));
+            __p
+        });
+    }
+}
+impl
+    Cpp17EmplaceConstructible<
+        CxxAllocator<(
+            Value<i32>,
+            Value<(Value<Option<Value<Noncopy>>>, Value<i32>)>,
+        )>,
+        (RvalueRef<Option<Value<Noncopy>>>, RvalueRef<i32>),
+        OrphanRuleMarker,
+    > for (Value<Option<Value<Noncopy>>>, Value<i32>)
+{
+    fn emplace_construct(
+        a: LvalueRef<
+            CxxAllocator<(
+                Value<i32>,
+                Value<(Value<Option<Value<Noncopy>>>, Value<i32>)>,
+            )>,
+        >,
+        p: Ptr<(Value<Option<Value<Noncopy>>>, Value<i32>)>,
+        __args: (RvalueRef<Option<Value<Noncopy>>>, RvalueRef<i32>),
+    ) {
+        let (args_2, args_3) = __args;
+        let a = a.as_pointer();
+        let args_2 = args_2.as_pointer();
+        let args_3 = args_3.as_pointer();
+        &({
+            let __p =
+                ((p).to_any()).reinterpret_cast::<(Value<Option<Value<Noncopy>>>, Value<i32>)>();
+            (__p.clone()).write((
+                Rc::new(RefCell::new((cpp_move!(args_2)))),
+                Rc::new(RefCell::new((cpp_move!(args_3)))),
+            ));
+            __p
+        });
+    }
+}
+impl ConstructibleFrom<(), OrphanRuleMarker> for Noncopy {
+    fn construct_from(p: Ptr<Self>, __args: ()) {
+        let () = __args;
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<Self>();
+            (__p.clone()).write(<Self>::default());
+            __p
+        });
+    }
+}
+impl
+    Cpp17EmplaceConstructible<
+        CxxAllocator<(Value<i32>, Value<Vec<i8>>)>,
+        (Ptr<i8>,),
+        OrphanRuleMarker,
+    > for Vec<i8>
+{
+    fn emplace_construct(
+        a: LvalueRef<CxxAllocator<(Value<i32>, Value<Vec<i8>>)>>,
+        p: Ptr<Vec<i8>>,
+        __args: (Ptr<i8>,),
+    ) {
+        let (args,) = __args;
+        let a = a.as_pointer();
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<Vec<i8>>();
+            (__p.clone()).write({
+                let mut __bytes = (args).to_c_bytes();
+                __bytes.push(0);
+                __bytes
+            });
+            __p
+        });
+    }
+}
+impl
+    Cpp17EmplaceConstructible<
+        CxxAllocator<(Value<i32>, Value<Vec<i8>>)>,
+        (RvalueRef<Vec<i8>>,),
+        OrphanRuleMarker,
+    > for Vec<i8>
+{
+    fn emplace_construct(
+        a: LvalueRef<CxxAllocator<(Value<i32>, Value<Vec<i8>>)>>,
+        p: Ptr<Vec<i8>>,
+        __args: (RvalueRef<Vec<i8>>,),
+    ) {
+        let (args,) = __args;
+        let a = a.as_pointer();
+        let args = args.as_pointer();
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<Vec<i8>>();
+            (__p.clone()).write(((args).clone()).with_mut(|__v| std::mem::replace(__v, vec![0])));
+            __p
+        });
+    }
 }
 impl Constructor<()> for Item {
     fn construct(__return: Ptr<Self>, __args: ()) {

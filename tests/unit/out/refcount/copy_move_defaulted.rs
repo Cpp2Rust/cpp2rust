@@ -752,24 +752,13 @@ fn main_0() -> i32 {
         (bufs.as_pointer()).bind_lvalue(),
         (r.as_pointer()).bind_rvalue(),
     );
-    {
-        let __init: Value<Buffer> = Rc::new(RefCell::new({
-            let __v: Value<Buffer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Buffer::constructor_3(
-                __v.as_pointer(),
-                RvalueRef::bind(CxxVector::element(
-                    (bufs.as_pointer()).bind_lvalue(),
-                    (0_usize),
-                )),
-            );
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
-        object!(@guard __init);
-        CxxVector::emplace_back(
+    CxxVector::emplace_back(
+        (bufs.as_pointer()).bind_lvalue(),
+        (<RvalueRef<Buffer>>::bind(CxxVector::element(
             (bufs.as_pointer()).bind_lvalue(),
-            (RvalueRef::<Buffer>::bind(__init.as_pointer()),),
-        )
-    };
+            (0_usize),
+        )),),
+    );
     assert!(
         (((CxxVector::element((bufs.as_pointer()).bind_lvalue(), (1_usize)).with(|__s| __s.n)
             == 3)
@@ -987,6 +976,25 @@ fn main_0() -> i32 {
         assert!(({ (r).clone() } == { (a1.as_pointer()) }));
     }
     return 0;
+}
+pub struct OrphanRuleMarker;
+impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<Self>,), OrphanRuleMarker>
+    for Buffer
+{
+    fn emplace_construct(
+        a: LvalueRef<CxxAllocator<Self>>,
+        p: Ptr<Self>,
+        __args: (RvalueRef<Self>,),
+    ) {
+        let (args,) = __args;
+        let a = a.as_pointer();
+        let args = args.as_pointer();
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<Self>();
+            Buffer::constructor_3(__p.clone(), RvalueRef::bind((args).clone()));
+            __p
+        });
+    }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Explicit {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {

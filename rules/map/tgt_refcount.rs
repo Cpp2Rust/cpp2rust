@@ -1,6 +1,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use crate::OrphanRuleMarker;
 use libcc2rs::*;
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -155,48 +156,70 @@ fn f29<T1: ByteRepr, T2: ByteRepr>(
     ret.write(a0.with(|__m: &Map<T1, (Value<T1>, Value<T2>)>| __m.begin()))
 }
 
-fn f67<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
+fn f67<
+    T1: LessThanComparable + ZeroInitialization + ByteRepr,
+    T2: ZeroInitialization + ByteRepr,
+    T3,
+    T4: Cpp17Allocator<ValueType = (Value<T1>, Value<T2>)> + ZeroInitialization,
+    T5,
+>(
     a0: LvalueRef<Map<T1, (Value<T1>, Value<T2>)>>,
-    init: cpp_type!(
-        "typename std::map<T1, T2, T3, T4>::value_type",
-        (Value<T1>, Value<T2>)
-    ),
+    a1: T5,
 ) -> (
     Value<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     Value<bool>,
-) {
-    let (__it, __inserted) = Map::emplace(a0.as_pointer(), &init.0.as_pointer(), || init);
+)
+where
+    <T4 as Cpp17Allocator>::ValueType: Cpp17EmplaceConstructible<T4, T5, OrphanRuleMarker>,
+{
+    let __entry = map_emplace_constructed::<(Value<T1>, Value<T2>), T4, _, _>(a1);
+    let (__it, __inserted) = Map::emplace(a0.as_pointer(), &__entry.0.as_pointer(), || __entry);
     (
         Rc::new(RefCell::new(__it)),
         Rc::new(RefCell::new(__inserted)),
     )
 }
 
-fn f68<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
+fn f68<
+    T1: LessThanComparable + ZeroInitialization + ByteRepr,
+    T2: ZeroInitialization + ByteRepr,
+    T3,
+    T4: Cpp17Allocator<ValueType = (Value<T1>, Value<T2>)> + ZeroInitialization,
+    T5,
+>(
     ret: Ptr<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     a0: LvalueRef<Map<T1, (Value<T1>, Value<T2>)>>,
     a1: ParameterObject<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
-    init: cpp_type!(
-        "typename std::map<T1, T2, T3, T4>::value_type",
-        (Value<T1>, Value<T2>)
-    ),
-) {
+    a2: T5,
+) where
+    <T4 as Cpp17Allocator>::ValueType: Cpp17EmplaceConstructible<T4, T5, OrphanRuleMarker>,
+{
     let _ = a1;
-    ret.write(Map::emplace(a0.as_pointer(), &init.0.as_pointer(), || init).0)
+    let __entry = map_emplace_constructed::<(Value<T1>, Value<T2>), T4, _, _>(a2);
+    ret.write(Map::emplace(a0.as_pointer(), &__entry.0.as_pointer(), || __entry).0)
 }
 
-fn f73<T1: LessThanComparable + ZeroInitialization + CopyConstructible + ByteRepr, T2: ByteRepr>(
+fn f73<
+    T1: LessThanComparable + ZeroInitialization + CopyConstructible + ByteRepr,
+    T2: Cpp17EmplaceConstructible<T4, T5, OrphanRuleMarker> + ZeroInitialization,
+    T3,
+    T4: ZeroInitialization + ByteRepr,
+    T5,
+>(
     a0: LvalueRef<Map<T1, (Value<T1>, Value<T2>)>>,
     a1: Ptr<T1>,
-    init: T2,
+    a2: T5,
 ) -> (
     Value<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     Value<bool>,
 ) {
+    let __args = a2;
     let (__it, __inserted) = Map::emplace(a0.as_pointer(), &a1, || {
         (
             Rc::new(RefCell::new(copy_constructed(a1.clone()))),
-            Rc::new(RefCell::new(init)),
+            Rc::new(RefCell::new(map_emplace_constructed::<T2, T4, _, _>(
+                __args,
+            ))),
         )
     });
     (

@@ -39,15 +39,39 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(h, Holder::constructor_1());
     {
+        temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_0: Value<Option<Value<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            ((*h.borrow_mut()).val) =
-                (temporary!(__tmp_0 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(10)))))))
-                    .with_mut(|__v: &mut Option<Value<i32>>| __v.take());
+            ((*h.borrow_mut()).val) = (temporary!(
+                __tmp_0 = Rc::new(RefCell::new({
+                    let __value: Value<i32> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    <i32 as ConstructibleFrom<_, _>>::construct_from(
+                        __value.as_pointer(),
+                        (<RvalueRef<i32>>::bind(temporary!(
+                            __tmp_1 = Rc::new(RefCell::new(10))
+                        )),),
+                    );
+                    Some(__value)
+                }))
+            ))
+            .with_mut(|__v: &mut Option<Value<i32>>| __v.take());
         }
     };
     ({ write_val_1((h.as_pointer()), 42) });
     assert!((({ read_val_0((h.as_pointer()),) }) == 42));
     return 0;
+}
+pub struct OrphanRuleMarker;
+impl ConstructibleFrom<(RvalueRef<i32>,), OrphanRuleMarker> for i32 {
+    fn construct_from(p: Ptr<i32>, __args: (RvalueRef<i32>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<i32>();
+            (__p.clone()).write((args.read()));
+            __p
+        });
+    }
 }
 pub fn __cpp2rust_init_globals() {}

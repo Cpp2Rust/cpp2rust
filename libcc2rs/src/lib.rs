@@ -311,7 +311,9 @@ pub mod unsafe_model {
     pub use crate::cout_unsafe as cout;
     pub use crate::cpp_move_unsafe as cpp_move;
     pub use crate::cpp2rust_errno_unsafe as cpp2rust_errno;
+    pub use crate::deque_emplace_back_unsafe as deque_emplace_back;
     pub use crate::lambda_unsafe as lambda;
+    pub use crate::map_emplace_constructed_unsafe as map_emplace_constructed;
     pub use crate::move_constructed_unsafe as move_constructed;
     pub use crate::move_if_noexcept_unsafe as move_if_noexcept;
     pub use crate::object_unsafe as object;

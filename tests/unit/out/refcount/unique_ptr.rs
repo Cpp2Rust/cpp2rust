@@ -58,11 +58,35 @@ impl Pair {
 }
 pub fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Value<SafePointer>>>) {
     let safe_ptr = safe_ptr.as_pointer();
-    let x1: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(0)))));
+    let x1: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
+        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __value: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            <i32 as ConstructibleFrom<_, _>>::construct_from(
+                __value.as_pointer(),
+                (<RvalueRef<i32>>::bind(temporary!(
+                    __tmp_0 = Rc::new(RefCell::new(0))
+                )),),
+            );
+            Some(__value)
+        }
+    }));
     let _dtor_x1 = std::mem::DropGuard::new(x1.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    let x2: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(0)))));
+    let x2: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
+        temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __value: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            <i32 as ConstructibleFrom<_, _>>::construct_from(
+                __value.as_pointer(),
+                (<RvalueRef<i32>>::bind(temporary!(
+                    __tmp_1 = Rc::new(RefCell::new(0))
+                )),),
+            );
+            Some(__value)
+        }
+    }));
     let _dtor_x2 = std::mem::DropGuard::new(x2.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
@@ -79,7 +103,7 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Value<SafePointer>>>)
         ptr
     ),)
     {
-        (__tmp_0,) => __tmp_0.with_mut(|__b0| {
+        (__tmp_2,) => __tmp_2.with_mut(|__b0| {
             (*__b0) = (*x1.borrow_mut()).take();
         }),
     };
@@ -93,11 +117,35 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Value<SafePointer>>>)
             ({ (*safe_ptr.upgrade().deref()).as_pointer() }),
         ))
     });
-    let x3: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(10)))));
+    let x3: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
+        temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __value: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            <i32 as ConstructibleFrom<_, _>>::construct_from(
+                __value.as_pointer(),
+                (<RvalueRef<i32>>::bind(temporary!(
+                    __tmp_3 = Rc::new(RefCell::new(10))
+                )),),
+            );
+            Some(__value)
+        }
+    }));
     let _dtor_x3 = std::mem::DropGuard::new(x3.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    let x4: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(20)))));
+    let x4: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
+        temporary!(__tmp_4: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __value: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            <i32 as ConstructibleFrom<_, _>>::construct_from(
+                __value.as_pointer(),
+                (<RvalueRef<i32>>::bind(temporary!(
+                    __tmp_4 = Rc::new(RefCell::new(20))
+                )),),
+            );
+            Some(__value)
+        }
+    }));
     let _dtor_x4 = std::mem::DropGuard::new(x4.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
@@ -111,11 +159,22 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Value<SafePointer>>>)
     {
         raw_ptr2.with_mut(|__v| *__v = *__v + 1)
     };
-    let pair: Value<Option<Value<Pair>>> =
-        Rc::new(RefCell::new(Some(Rc::new(RefCell::new(Pair {
-            x: (raw_ptr2.read()),
-            y: 5,
-        })))));
+    let pair: Value<Option<Value<Pair>>> = Rc::new(RefCell::new({
+        temporary!(__tmp_5: Value<Pair > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __value: Value<Pair> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            <Pair as ConstructibleFrom<_, _>>::construct_from(
+                __value.as_pointer(),
+                (<RvalueRef<Pair>>::bind(temporary!(
+                    __tmp_5 = Rc::new(RefCell::new(Pair {
+                        x: (raw_ptr2.read()),
+                        y: 5,
+                    }))
+                )),),
+            );
+            Some(__value)
+        }
+    }));
     let _dtor_pair = std::mem::DropGuard::new(pair.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
@@ -303,24 +362,48 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let x: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(0)))));
+    let x: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
+        temporary!(__tmp_6: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __value: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            <i32 as ConstructibleFrom<_, _>>::construct_from(
+                __value.as_pointer(),
+                (<RvalueRef<i32>>::bind(temporary!(
+                    __tmp_6 = Rc::new(RefCell::new(0))
+                )),),
+            );
+            Some(__value)
+        }
+    }));
     let _dtor_x = std::mem::DropGuard::new(x.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    let safe_ptr: Value<Option<Value<SafePointer>>> =
-        Rc::new(RefCell::new(Some(Rc::new(RefCell::new(SafePointer {
-            ptr: (*x.borrow_mut()).take(),
-        })))));
+    let safe_ptr: Value<Option<Value<SafePointer>>> = Rc::new(RefCell::new({
+        temporary!(__tmp_7: Value<SafePointer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __value: Value<SafePointer> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            <SafePointer as ConstructibleFrom<_, _>>::construct_from(
+                __value.as_pointer(),
+                (<RvalueRef<SafePointer>>::bind(temporary!(
+                    __tmp_7 = Rc::new(RefCell::new(SafePointer {
+                        ptr: (*x.borrow_mut()).take(),
+                    }))
+                )),),
+            );
+            Some(__value)
+        }
+    }));
     let _dtor_safe_ptr = std::mem::DropGuard::new(safe_ptr.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     ({ DoStuffWithSafePointer_0(LvalueRef::bind(safe_ptr.as_pointer())) });
     {
-        temporary!(__tmp_1: Value<Option<Value<SafePointer>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_8: Value<Option<Value<SafePointer>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
-                temporary!(__tmp_1 = Rc::new(RefCell::new((*safe_ptr.borrow_mut()).take())));
-                Consume_1(ParameterObject::bind(__tmp_1.as_pointer()))
+                temporary!(__tmp_8 = Rc::new(RefCell::new((*safe_ptr.borrow_mut()).take())));
+                Consume_1(ParameterObject::bind(__tmp_8.as_pointer()))
             }) == 60)
         )
     };
@@ -334,6 +417,40 @@ fn main_0() -> i32 {
     assert!(({ (*p.borrow()).is_none() }));
     ({ unique_ptr_that_wraps_container_3() });
     return 0;
+}
+pub struct OrphanRuleMarker;
+impl ConstructibleFrom<(RvalueRef<i32>,), OrphanRuleMarker> for i32 {
+    fn construct_from(p: Ptr<i32>, __args: (RvalueRef<i32>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<i32>();
+            (__p.clone()).write((args.read()));
+            __p
+        });
+    }
+}
+impl ConstructibleFrom<(RvalueRef<Self>,), OrphanRuleMarker> for Pair {
+    fn construct_from(p: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<Self>();
+            (__p.clone()).write(args.read());
+            __p
+        });
+    }
+}
+impl ConstructibleFrom<(RvalueRef<Self>,), OrphanRuleMarker> for SafePointer {
+    fn construct_from(p: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<Self>();
+            SafePointer::constructor_3(__p.clone(), RvalueRef::bind((args).clone()));
+            __p
+        });
+    }
 }
 impl Constructor<()> for Pair {
     fn construct(__return: Ptr<Self>, __args: ()) {

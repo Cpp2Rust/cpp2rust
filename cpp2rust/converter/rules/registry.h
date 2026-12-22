@@ -34,6 +34,7 @@ struct RequirementImpl {
   const clang::TemplateParameterList *params;
   std::vector<clang::QualType> types;
   std::vector<const clang::FunctionDecl *> methods;
+  bool forwards = false;
 };
 
 void Load(clang::Sema &sema, Model model);
@@ -48,12 +49,6 @@ std::vector<unsigned> GetDefaultedGenerics(clang::ASTContext &ctx,
 
 const TranslationRule::ExprRule *GetExprRule(clang::ASTContext &ctx,
                                              const clang::Expr *expr);
-clang::QualType GetInitType(clang::ASTContext &ctx, const clang::Expr *expr);
-
-std::string InitCppType(Model model, const std::string &dir,
-                        const std::string &name);
-
-std::string InitAliasName(Model model, const std::string &name);
 
 std::unordered_set<std::string>
 GetBoundTraits(Model model, const std::string &dir, const std::string &name);

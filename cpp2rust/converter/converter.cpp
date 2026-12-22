@@ -548,7 +548,11 @@ void Converter::EmitRequirementImpls() {
   for (const auto &impl : *requirements_) {
     auto type = impl.types.front();
     auto *self = type->getAsRecordDecl();
-    if (!self || !IsUserDefinedDecl(self) || AsLambdaClass(type)) {
+    if (impl.forwards) {
+      if (decl_ids_.insert("OrphanRuleMarker").second) {
+        StrCat("pub struct OrphanRuleMarker;");
+      }
+    } else if (!self || !IsUserDefinedDecl(self) || AsLambdaClass(type)) {
       continue;
     }
     auto self_name = GetUnboxedTypeAsString(type);
@@ -600,6 +604,9 @@ Converter::GetRequirementTraitArgs(const RuleRegistry::RequirementImpl &impl) {
       tuple += GetRequirementArgAsString(types[i]) + ",";
     }
     args.push_back(tuple + ")");
+  }
+  if (impl.forwards) {
+    args.push_back("OrphanRuleMarker");
   }
   return args;
 }
@@ -6870,23 +6877,15 @@ std::string Converter::ConvertPlaceholder(clang::Expr *expr, clang::Expr *arg,
   // The rule takes the argument by value from an rvalue reference parameter,
   // e.g., push_back(T &&), and so C++ moves it.
   if (MovesRuleArg(expr, ph_ctx.arg_idx, arg, ph_ctx.access)) {
-    auto *ref = clang::dyn_cast<clang::DeclRefExpr>(arg->IgnoreParenImpCasts());
-    auto *var = ref ? clang::dyn_cast<clang::VarDecl>(ref->getDecl()) : nullptr;
     if (auto *record = arg->getType()->getAsCXXRecordDecl();
-        record && (IsUserDefinedDecl(record) ||
-                   (ph_ctx.access == TranslationRule::Access::kMove &&
-                    GetBoundVar(var).init_arg))) {
-      // A bound rvalue is no longer a temporary expression. Reuse its move
-      // rule as well, rather than cloning the value through the binding.
+        record && IsUserDefinedDecl(record)) {
       if (auto moved = ConvertMoveConstruction(arg)) {
         return *moved;
       }
-      if (IsUserDefinedDecl(record)) {
-        if (TypeIsCopyable(arg->getType())) {
-          return ConvertRValue(arg);
-        }
-        return ConvertFreshRValue(arg);
+      if (TypeIsCopyable(arg->getType())) {
+        return ConvertRValue(arg);
       }
+      return ConvertFreshRValue(arg);
     }
   }
 
@@ -7055,7 +7054,7 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
     all_args[i] = returned;
   }
 
-  bool temporaries_in_place = !tgt_ir->usesInit() && tgt_ir->isFlatExpression();
+  bool temporaries_in_place = tgt_ir->isFlatExpression();
   ScopedValue in_place(rule_temporaries_in_place_, temporaries_in_place);
   auto bind = tgt_ir->argsToBind(ctx_, expr, all_args, temporaries_in_place);
   auto *operand = tgt_ir->refExprOperand();
@@ -7071,30 +7070,7 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
       ReturnsPointerToArg(all_args[base->n])) {
     bind[base->n] = true;
   }
-  // Construction happens inside the C++ call, after its fixed operands.
-  // Plan fixed-operand bindings before checking for conflicting init borrows.
-  auto num_params = std::min(tgt_ir->params.size(), all_args.size());
-  bool always_constructs_init = tgt_ir->alwaysConstructsInit();
-  auto init_bind = bind;
-  if (always_constructs_init && HasReceiver(expr)) {
-    for (size_t i = 0; i < num_params; ++i) {
-      init_bind[i] = init_bind[i] || all_args[i]->HasSideEffects(ctx_);
-    }
-  }
-  auto first = ArgsToEvaluateFirst(expr, *tgt_ir, all_args, init_bind);
-  // The object that init constructs is constructed first, rather than its
-  // arguments evaluated first one by one, and once if the body uses it more
-  // than once.
-  bool init_first =
-      always_constructs_init &&
-      (tgt_ir->initCopies() > 1 ||
-       std::find(first.begin() + num_params, first.end(), true) != first.end());
-  if (init_first) {
-    bind = std::move(init_bind);
-  } else if (init_bind != bind) {
-    // A declined plan must not hide bindings needed by the original borrows.
-    first = ArgsToEvaluateFirst(expr, *tgt_ir, all_args, bind);
-  }
+  auto first = ArgsToEvaluateFirst(expr, *tgt_ir, all_args, bind);
   std::vector<std::string> values, names;
   bool all_by_value = true;
 
@@ -7103,19 +7079,20 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
   if (!binding_context) {
     auto unused_bind = bind;
     TranslationRule::AnyFragment(tgt_ir->body, [&](const auto &frag) {
-      if (auto *ph = std::get_if<TranslationRule::PlaceholderFragment>(&frag)) {
+      if (auto *ph = std::get_if<TranslationRule::PlaceholderFragment>(&frag);
+          ph && ph->n < unused_bind.size()) {
         unused_bind[ph->n] = false;
       }
       return false;
     });
-    if (tgt_ir->usesInit() || llvm::is_contained(unused_bind, true)) {
+    if (llvm::is_contained(unused_bind, true)) {
       binding_context = clang::BlockDecl::Create(
           ctx_, ctx_.getTranslationUnitDecl(), expr->getExprLoc());
     }
   }
 
   for (size_t i = 0; binding_context && i < all_args.size(); ++i) {
-    if ((!bind[i] && !first[i]) || (init_first && i >= num_params)) {
+    if (!bind[i] && !first[i]) {
       continue;
     }
 
@@ -7149,7 +7126,6 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
     bound_vars_[var] = {
         .by_value = by_value,
         .moved = first[i] && UsedOnce(*tgt_ir, i),
-        .init_arg = tgt_ir->usesInit() && i >= tgt_ir->params.size(),
     };
 
     // The temporaries of a value, e.g., borrows, end with its block. The
@@ -7176,15 +7152,8 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
 
     names.push_back((by_value ? "mut " : "") + GetNamedDeclAsString(var));
 
-    // Preserve the value category used to forward an init argument to its
-    // constructor, in particular an rvalue that must be moved, not copied.
     all_args[i] = clang::DeclRefExpr::Create(ctx_, {}, {}, var, false, loc,
                                              type, clang::VK_LValue);
-    if (i >= tgt_ir->params.size() && arg->isXValue()) {
-      all_args[i] = clang::ImplicitCastExpr::Create(
-          ctx_, type, clang::CK_NoOp, all_args[i], nullptr, clang::VK_XValue,
-          clang::FPOptionsOverride());
-    }
     if (by_value && !type->isRecordType()) {
       all_args[i] = clang::ImplicitCastExpr::Create(
           ctx_, type, clang::CK_LValueToRValue, all_args[i], nullptr,
@@ -7195,14 +7164,6 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
     if (ctx && i >= HasReceiver(expr)) {
       ctx->materialized_args[i - HasReceiver(expr)].reset();
     }
-  }
-
-  if (init_first) {
-    values.push_back(
-        std::format("{{ {} }}", ConvertInitFragment(expr, all_args)));
-    auto name = NewTempName();
-    names.push_back("mut " + name);
-    bound_inits_.emplace(expr, std::move(name));
   }
 
   auto saved_borrows = std::exchange(mut_borrows_, {});
@@ -7319,7 +7280,6 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
   }
 
   returned_place_ = place && base;
-  bound_inits_.erase(expr);
 
   if (!effects.empty()) {
     result = std::format("{{ {} {} }}", effects, result);
@@ -7354,54 +7314,11 @@ bool Converter::UsedOnce(const TranslationRule::ExprRule &rule, unsigned n) {
   return uses == 1;
 }
 
-namespace {
-// The variables that expr names, other than pointers and references, whose
-// targets Rust doesn't borrow through the names.
-void CollectNamedObjects(const clang::Stmt *stmt,
-                         std::vector<const clang::VarDecl *> &vars) {
-  if (auto *ref = clang::dyn_cast<clang::DeclRefExpr>(stmt)) {
-    auto *var = clang::dyn_cast<clang::VarDecl>(ref->getDecl());
-    if (var && !var->getType()->isPointerType() &&
-        !var->getType()->isReferenceType()) {
-      vars.push_back(var);
-    }
-  }
-  for (auto *child : stmt->children()) {
-    if (child) {
-      CollectNamedObjects(child, vars);
-    }
-  }
-}
-} // namespace
-
-// The object that init constructs from the remaining arguments, unless it may
-// not be constructed, is constructed first if any of them names an object that
-// the body borrows mutably, which Rust doesn't let the construction borrow too.
-std::vector<bool> Converter::ArgsToEvaluateFirst(
-    clang::Expr *, const TranslationRule::ExprRule &rule,
-    llvm::ArrayRef<clang::Expr *> args, const std::vector<bool> &) {
-  std::vector<bool> first(args.size());
-  if (!rule.alwaysConstructsInit()) {
-    return first;
-  }
-  auto num_params = std::min(rule.params.size(), args.size());
-  std::vector<const clang::VarDecl *> borrowed;
-  TranslationRule::AnyFragment(rule.body, [&](const auto &frag) {
-    auto *ph = std::get_if<TranslationRule::PlaceholderFragment>(&frag);
-    if (ph && ph->n < num_params &&
-        ph->access == TranslationRule::Access::kBorrowMut) {
-      CollectNamedObjects(args[ph->n], borrowed);
-    }
-    return false;
-  });
-  if (llvm::any_of(args.drop_front(num_params), [&](clang::Expr *arg) {
-        return llvm::any_of(borrowed, [&](const clang::VarDecl *var) {
-          return ReferencesVar(arg, var);
-        });
-      })) {
-    std::fill(first.begin() + num_params, first.end(), true);
-  }
-  return first;
+std::vector<bool>
+Converter::ArgsToEvaluateFirst(clang::Expr *, const TranslationRule::ExprRule &,
+                               llvm::ArrayRef<clang::Expr *> args,
+                               const std::vector<bool> &) {
+  return std::vector<bool>(args.size());
 }
 
 std::string Converter::GetCvObjectAsString(clang::QualType object) {
@@ -7477,6 +7394,10 @@ std::string Converter::ConvertIRFragment(
     } else if (auto *ph = std::get_if<PlaceholderFragment>(&frag)) {
       assert(expr && "placeholder outside an expression rule");
       auto arg_idx = ph->n;
+      if (arg_idx >= RuleRegistry::GetExprRule(ctx_, expr)->params.size()) {
+        result += ConvertForwardedArgs(expr, all_args, arg_idx);
+        continue;
+      }
       assert(arg_idx < all_args.size());
       auto *arg = all_args[arg_idx];
       // The argument is borrowed for the whole call.
@@ -7535,9 +7456,6 @@ std::string Converter::ConvertIRFragment(
       assert(expr && in_place_.expr == expr &&
              "ret outside the storage of the result");
       result += std::format("({})", in_place_.receiver);
-    } else if (std::get_if<TranslationRule::InitFragment>(&frag)) {
-      assert(expr && "init outside an expression rule");
-      result += ConvertInitFragment(expr, all_args);
     } else if (auto *mc =
                    std::get_if<std::unique_ptr<MethodCallFragment>>(&frag)) {
       result += ConvertMappedMethodCall(expr, **mc, bindings, all_args, ctx);
@@ -7589,12 +7507,13 @@ std::string
 Converter::GetRequirementTrait(const TranslationRule::GenericCallFragment &call,
                                const clang::Expr *expr) {
   const auto *rule = expr ? RuleRegistry::GetExprRule(ctx_, expr) : nullptr;
-  if (!rule || call.generic > rule->generics.size()) {
+  if (!rule) {
     return {};
   }
-  for (const auto &bound : rule->generics[call.generic - 1]) {
+  for (const auto &bound : rule->bounds) {
     auto *requirement = RuleRegistry::GetRequirement(ctx_, bound.trait_name);
-    if (!requirement ||
+    if (bound.self.kind != TranslationRule::BoundArg::Kind::kGeneric ||
+        bound.self.generic != call.generic || !requirement ||
         requirement->lookup(&ctx_.Idents.get(call.method)).empty()) {
       continue;
     }
@@ -7633,39 +7552,20 @@ Converter::ConvertVariadicTail(clang::Expr *expr,
   return std::move(buf).str();
 }
 
-std::string
-Converter::ConvertInitFragment(clang::Expr *expr,
-                               llvm::ArrayRef<clang::Expr *> all_args) {
-  const auto *tgt_ir = RuleRegistry::GetExprRule(ctx_, expr);
-  if (!tgt_ir || !tgt_ir->usesInit()) {
-    llvm::report_fatal_error("expression rule does not use Init");
+std::string Converter::ConvertForwardedArgs(
+    clang::Expr *expr, llvm::ArrayRef<clang::Expr *> all_args, unsigned first) {
+  ScopedValue inline_args(inline_temporaries_, rule_temporaries_in_place_);
+  std::string tuple = "(";
+  for (unsigned i = first; i < all_args.size(); ++i) {
+    auto type = *GetParamType(expr, i);
+    auto arg = ConvertArg(expr, [&] { ConvertVarInit(type, all_args[i]); });
+    if (IsReferenceToObject(type)) {
+      arg =
+          std::format("<{}>::bind({})", GetReferenceMarkerAsString(type), arg);
+    }
+    tuple += arg + ",";
   }
-  if (auto it = bound_inits_.find(expr); it != bound_inits_.end()) {
-    return it->second;
-  }
-  auto type = RuleRegistry::GetInitType(ctx_, expr);
-
-  Buffer buf(*this);
-  PushExprKind push(*this, ExprKind::RValue);
-  auto *init = ConvertConstructFromArgs(
-      type, all_args.drop_front(tgt_ir->params.size()), expr->getExprLoc());
-  auto value = std::move(buf).str();
-  return IsStructLiteral(init) ? std::format("({})", value) : value;
-}
-
-clang::Expr *
-Converter::ConvertConstructFromArgs(clang::QualType type,
-                                    llvm::ArrayRef<clang::Expr *> args,
-                                    clang::SourceLocation loc) {
-  auto *init = BuildInitExpr(GetSema(), type, args, loc);
-  assert(init && "type cannot be initialized from the arguments");
-  if (args.empty() &&
-      !clang::isa<clang::CXXConstructExpr>(init->IgnoreImplicit())) {
-    StrCat(GetDefaultAsString(type));
-    return init;
-  }
-  ConvertInit(type, init);
-  return init;
+  return tuple + ")";
 }
 
 void Converter::ConvertInit(clang::QualType type, clang::Expr *init) {

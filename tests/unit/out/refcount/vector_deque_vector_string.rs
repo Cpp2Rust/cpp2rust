@@ -14,26 +14,8 @@ fn main_0() -> i32 {
     object!(v, (CxxVector<Vec<CxxVector<Vec<i8>>>>), |v| {
         Constructor::construct((v.clone()), ())
     });
-    {
-        let __init: Value<Vec<CxxVector<Vec<i8>>>> = Rc::new(RefCell::new(Vec::new()));
-        object!(@guard __init);
-        CxxVector::emplace_back(
-            (v.as_pointer()).bind_lvalue(),
-            (RvalueRef::<Vec<CxxVector<Vec<i8>>>>::bind(
-                __init.as_pointer(),
-            ),),
-        )
-    };
-    {
-        let __init: Value<Vec<CxxVector<Vec<i8>>>> = Rc::new(RefCell::new(Vec::new()));
-        object!(@guard __init);
-        CxxVector::emplace_back(
-            (v.as_pointer()).bind_lvalue(),
-            (RvalueRef::<Vec<CxxVector<Vec<i8>>>>::bind(
-                __init.as_pointer(),
-            ),),
-        )
-    };
+    CxxVector::emplace_back((v.as_pointer()).bind_lvalue(), ());
+    CxxVector::emplace_back((v.as_pointer()).bind_lvalue(), ());
     object!(row, (CxxVector<Vec<i8>>), |row| Constructor::construct(
         (row.clone()),
         ()
@@ -84,24 +66,12 @@ fn main_0() -> i32 {
     };
     CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize))
         .with_mut(|__v: &mut Vec<CxxVector<Vec<i8>>>| __v.push(({ (*row.borrow()).clone() })));
-    match (CxxVector::element(
-        (v.as_pointer()).bind_lvalue(),
-        (1_usize),
-    ),)
+    deque_emplace_back::<CxxVector<Vec<i8>>, CxxAllocator<CxxVector<Vec<i8>>>, _, _>(
+        (CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize))).bind_lvalue(),
+        (),
+    );
     {
-        (__tmp_3,) => {
-            __tmp_3.with_mut(|__v: &mut Vec<CxxVector<Vec<i8>>>| {
-                __v.push({
-                    let __v: Value<CxxVector<Vec<i8>>> =
-                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                    Constructor::construct((__v.as_pointer()), ());
-                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
-                })
-            });
-        }
-    };
-    {
-        temporary!(__tmp_5: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_4: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::push_back_rvalue(
             ({
                 match (CxxVector::element(
@@ -109,15 +79,15 @@ fn main_0() -> i32 {
                     (1_usize),
                 ),)
                 {
-                    (__tmp_4,) => {
-                        let __n = (*__tmp_4.upgrade().deref()).len() - 1;
-                        __tmp_4.decay().offset((__n) as isize)
+                    (__tmp_3,) => {
+                        let __n = (*__tmp_3.upgrade().deref()).len() - 1;
+                        __tmp_3.decay().offset((__n) as isize)
                     }
                 }
             })
             .bind_lvalue(),
             (temporary!(
-                __tmp_5 = Rc::new(RefCell::new({
+                __tmp_4 = Rc::new(RefCell::new({
                     let mut r = ({
                         (*CxxVector::element(
                             (match (CxxVector::element(
@@ -125,7 +95,7 @@ fn main_0() -> i32 {
                                 (0_usize),
                             ),)
                             {
-                                (__tmp_6,) => __tmp_6.decay(),
+                                (__tmp_5,) => __tmp_5.decay(),
                             })
                             .bind_lvalue(),
                             (1_usize),
@@ -151,8 +121,8 @@ fn main_0() -> i32 {
                 (0_usize)
             ),)
             {
-                (__tmp_7,) => {
-                    __tmp_7.decay()
+                (__tmp_6,) => {
+                    __tmp_6.decay()
                 }
             })
             .bind_lvalue_const()
@@ -166,7 +136,7 @@ fn main_0() -> i32 {
                     (1_usize),
                 ),)
                 {
-                    (__tmp_8,) => __tmp_8.decay(),
+                    (__tmp_7,) => __tmp_7.decay(),
                 })
                 .bind_lvalue_const(),
             ) == 3_usize)
@@ -176,15 +146,15 @@ fn main_0() -> i32 {
                         (1_usize),
                     ),)
                     {
-                        (__tmp_10,) => __tmp_10.decay(),
+                        (__tmp_9,) => __tmp_9.decay(),
                     })
                     .bind_lvalue(),
                     (2_usize),
                 ),)
                 {
-                    (__tmp_9,) => (Ptr::<i8>::from_string_literal(b"def")).with_c_str(|__s| {
-                        (*__tmp_9.upgrade().deref())
-                            [..(*__tmp_9.upgrade().deref()).len().saturating_sub(1)]
+                    (__tmp_8,) => (Ptr::<i8>::from_string_literal(b"def")).with_c_str(|__s| {
+                        (*__tmp_8.upgrade().deref())
+                            [..(*__tmp_8.upgrade().deref()).len().saturating_sub(1)]
                             == *__s
                     }),
                 })
@@ -199,9 +169,9 @@ fn main_0() -> i32 {
                         (1_usize),
                     ),)
                     {
-                        (__tmp_12,) => {
-                            let __n = (*__tmp_12.upgrade().deref()).len() - 1;
-                            __tmp_12.decay().offset((__n) as isize)
+                        (__tmp_11,) => {
+                            let __n = (*__tmp_11.upgrade().deref()).len() - 1;
+                            __tmp_11.decay().offset((__n) as isize)
                         }
                     }
                 })
@@ -209,9 +179,9 @@ fn main_0() -> i32 {
                 (0_usize),
             ),)
             {
-                (__tmp_11,) => (Ptr::<i8>::from_string_literal(b"bcx")).with_c_str(|__s| {
-                    (*__tmp_11.upgrade().deref())
-                        [..(*__tmp_11.upgrade().deref()).len().saturating_sub(1)]
+                (__tmp_10,) => (Ptr::<i8>::from_string_literal(b"bcx")).with_c_str(|__s| {
+                    (*__tmp_10.upgrade().deref())
+                        [..(*__tmp_10.upgrade().deref()).len().saturating_sub(1)]
                         == *__s
                 }),
             }
@@ -221,7 +191,7 @@ fn main_0() -> i32 {
         Constructor::construct((copy.clone()), ((v.as_pointer()).bind_lvalue_const(),))
     });
     {
-        temporary!(__tmp_16: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_15: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (
             CxxVector::element(
                 (match (CxxVector::element(
@@ -229,21 +199,21 @@ fn main_0() -> i32 {
                     (0_usize),
                 ),)
                 {
-                    (__tmp_14,) => __tmp_14.decay(),
+                    (__tmp_13,) => __tmp_13.decay(),
                 })
                 .bind_lvalue(),
                 (0_usize),
             ),
             temporary!(
-                __tmp_16 = Rc::new(RefCell::new({
+                __tmp_15 = Rc::new(RefCell::new({
                     let mut __bytes = (Ptr::<i8>::from_string_literal(b"z")).to_c_bytes();
                     __bytes.push(0);
                     __bytes
                 }))
             ),
         ) {
-            (__tmp_13, __tmp_15) => __tmp_13.with_mut(|__b0| {
-                (*__b0) = (__tmp_15.with_mut(|__v| std::mem::replace(__v, vec![0])));
+            (__tmp_12, __tmp_14) => __tmp_12.with_mut(|__b0| {
+                (*__b0) = (__tmp_14.with_mut(|__v| std::mem::replace(__v, vec![0])));
             }),
         }
     };
@@ -253,17 +223,17 @@ fn main_0() -> i32 {
             (0_usize),
         ),)
         {
-            (__tmp_18,) => __tmp_18.decay(),
+            (__tmp_17,) => __tmp_17.decay(),
         })
         .bind_lvalue(),
         (1_usize),
     ),)
     {
-        (__tmp_17,) => {
-            if (0_usize) >= (*__tmp_17.upgrade().deref()).len() - 1 {
+        (__tmp_16,) => {
+            if (0_usize) >= (*__tmp_16.upgrade().deref()).len() - 1 {
                 panic!("out of bounds access")
             }
-            __tmp_17.decay().offset((0_usize) as isize)
+            __tmp_16.decay().offset((0_usize) as isize)
         }
     }
     .write(('B' as i8));
@@ -275,15 +245,15 @@ fn main_0() -> i32 {
                     (0_usize),
                 ),)
                 {
-                    (__tmp_20,) => __tmp_20.decay(),
+                    (__tmp_19,) => __tmp_19.decay(),
                 })
                 .bind_lvalue(),
                 (0_usize),
             ),)
             {
-                (__tmp_19,) => (Ptr::<i8>::from_string_literal(b"a")).with_c_str(|__s| {
-                    (*__tmp_19.upgrade().deref())
-                        [..(*__tmp_19.upgrade().deref()).len().saturating_sub(1)]
+                (__tmp_18,) => (Ptr::<i8>::from_string_literal(b"a")).with_c_str(|__s| {
+                    (*__tmp_18.upgrade().deref())
+                        [..(*__tmp_18.upgrade().deref()).len().saturating_sub(1)]
                         == *__s
                 }),
             }) && (match (CxxVector::element(
@@ -292,15 +262,15 @@ fn main_0() -> i32 {
                     (0_usize),
                 ),)
                 {
-                    (__tmp_22,) => __tmp_22.decay(),
+                    (__tmp_21,) => __tmp_21.decay(),
                 })
                 .bind_lvalue(),
                 (0_usize),
             ),)
             {
-                (__tmp_21,) => (Ptr::<i8>::from_string_literal(b"z")).with_c_str(|__s| {
-                    (*__tmp_21.upgrade().deref())
-                        [..(*__tmp_21.upgrade().deref()).len().saturating_sub(1)]
+                (__tmp_20,) => (Ptr::<i8>::from_string_literal(b"z")).with_c_str(|__s| {
+                    (*__tmp_20.upgrade().deref())
+                        [..(*__tmp_20.upgrade().deref()).len().saturating_sub(1)]
                         == *__s
                 }),
             })
@@ -314,15 +284,15 @@ fn main_0() -> i32 {
                     (0_usize),
                 ),)
                 {
-                    (__tmp_24,) => __tmp_24.decay(),
+                    (__tmp_23,) => __tmp_23.decay(),
                 })
                 .bind_lvalue(),
                 (1_usize),
             ),)
             {
-                (__tmp_23,) => (Ptr::<i8>::from_string_literal(b"Bc")).with_c_str(|__s| {
-                    (*__tmp_23.upgrade().deref())
-                        [..(*__tmp_23.upgrade().deref()).len().saturating_sub(1)]
+                (__tmp_22,) => (Ptr::<i8>::from_string_literal(b"Bc")).with_c_str(|__s| {
+                    (*__tmp_22.upgrade().deref())
+                        [..(*__tmp_22.upgrade().deref()).len().saturating_sub(1)]
                         == *__s
                 }),
             }) && (match (CxxVector::element(
@@ -331,15 +301,15 @@ fn main_0() -> i32 {
                     (0_usize),
                 ),)
                 {
-                    (__tmp_26,) => __tmp_26.decay(),
+                    (__tmp_25,) => __tmp_25.decay(),
                 })
                 .bind_lvalue(),
                 (1_usize),
             ),)
             {
-                (__tmp_25,) => (Ptr::<i8>::from_string_literal(b"bc")).with_c_str(|__s| {
-                    (*__tmp_25.upgrade().deref())
-                        [..(*__tmp_25.upgrade().deref()).len().saturating_sub(1)]
+                (__tmp_24,) => (Ptr::<i8>::from_string_literal(b"bc")).with_c_str(|__s| {
+                    (*__tmp_24.upgrade().deref())
+                        [..(*__tmp_24.upgrade().deref()).len().saturating_sub(1)]
                         == *__s
                 }),
             })
@@ -355,15 +325,15 @@ fn main_0() -> i32 {
                     (1_usize),
                 ),)
                 {
-                    (__tmp_28,) => __tmp_28.decay(),
+                    (__tmp_27,) => __tmp_27.decay(),
                 })
                 .bind_lvalue(),
                 (0_usize),
             ),)
             {
-                (__tmp_27,) => (Ptr::<i8>::from_string_literal(b"bcx")).with_c_str(|__s| {
-                    (*__tmp_27.upgrade().deref())
-                        [..(*__tmp_27.upgrade().deref()).len().saturating_sub(1)]
+                (__tmp_26,) => (Ptr::<i8>::from_string_literal(b"bcx")).with_c_str(|__s| {
+                    (*__tmp_26.upgrade().deref())
+                        [..(*__tmp_26.upgrade().deref()).len().saturating_sub(1)]
                         == *__s
                 }),
             }
@@ -376,8 +346,8 @@ fn main_0() -> i32 {
                 (1_usize)
             ),)
             {
-                (__tmp_29,) => {
-                    __tmp_29.decay()
+                (__tmp_28,) => {
+                    __tmp_28.decay()
                 }
             })
             .bind_lvalue_const()
@@ -400,5 +370,40 @@ fn main_0() -> i32 {
     };
     assert!((((d.decay().read()) == 5) && ((c.read()) == 2)));
     return 0;
+}
+pub struct OrphanRuleMarker;
+impl Cpp17EmplaceConstructible<CxxAllocator<Vec<CxxVector<Vec<i8>>>>, (), OrphanRuleMarker>
+    for Vec<CxxVector<Vec<i8>>>
+{
+    fn emplace_construct(
+        a: LvalueRef<CxxAllocator<Vec<CxxVector<Vec<i8>>>>>,
+        p: Ptr<Vec<CxxVector<Vec<i8>>>>,
+        __args: (),
+    ) {
+        let () = __args;
+        let a = a.as_pointer();
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<Vec<CxxVector<Vec<i8>>>>();
+            (__p.clone()).write(Vec::new());
+            __p
+        });
+    }
+}
+impl Cpp17EmplaceConstructible<CxxAllocator<CxxVector<Vec<i8>>>, (), OrphanRuleMarker>
+    for CxxVector<Vec<i8>>
+{
+    fn emplace_construct(
+        a: LvalueRef<CxxAllocator<CxxVector<Vec<i8>>>>,
+        p: Ptr<CxxVector<Vec<i8>>>,
+        __args: (),
+    ) {
+        let () = __args;
+        let a = a.as_pointer();
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<CxxVector<Vec<i8>>>();
+            Constructor::construct((__p.clone()), ());
+            __p
+        });
+    }
 }
 pub fn __cpp2rust_init_globals() {}

@@ -341,16 +341,6 @@ const llvm::json::Object &CxxIndex() {
 std::string WrapRule(const llvm::json::Object &rule, bool is_cxx) {
   auto dir = rule.getString("dir")->str();
   auto text = rule.getString("text")->str();
-  if (auto header = rule.getString("template_header")) {
-    auto name = rule.getString("name")->str();
-    for (auto model : {Model::kUnsafe, Model::kRefCount}) {
-      auto cpp_type = RuleRegistry::InitCppType(model, dir, name);
-      if (!cpp_type.empty()) {
-        text += std::format("{} using {} = {};\n", header->str(),
-                            RuleRegistry::InitAliasName(model, name), cpp_type);
-      }
-    }
-  }
   if (!is_cxx) {
     return std::format("#define {0} cpp2rust_rules_{1}_{0}\n{2}#undef {0}\n",
                        rule.getString("name")->str(), dir, text);
@@ -561,28 +551,35 @@ private:
       return;
     }
     use_ = use;
-    for (unsigned i = 0; i < rule->generics.size(); ++i) {
-      for (const auto &bound : rule->generics[i]) {
-        if (!default_value && bound.trait_name == "DefaultConstructible") {
-          continue;
-        }
-        if (!RuleRegistry::GetRequirement(ctx_, bound.trait_name) &&
-            !RuleRegistry::GetConcept(ctx_, bound.trait_name)) {
-          continue;
-        }
-        std::vector<clang::QualType> types{GenericType(i + 1)};
-        for (const auto &arg : bound.types) {
-          AppendTypes(arg, types);
-        }
-        InstantiateTrait(bound.trait_name, types);
+    for (const auto &bound : rule->bounds) {
+      if (!default_value && bound.trait_name == "DefaultConstructible") {
+        continue;
       }
+      if (!RuleRegistry::GetRequirement(ctx_, bound.trait_name) &&
+          !RuleRegistry::GetConcept(ctx_, bound.trait_name)) {
+        continue;
+      }
+      if (bound.self.kind != TranslationRule::BoundArg::Kind::kGeneric &&
+          !(HasType(bound.self) && llvm::all_of(bound.types, HasType))) {
+        continue;
+      }
+      std::vector<clang::QualType> types{Type(bound.self)};
+      for (const auto &arg : bound.types) {
+        AppendTypes(arg, bindings, types);
+      }
+      bool forwards = llvm::any_of(
+          bound.types, [&](const auto &arg) { return IsPack(arg, bindings); });
+      InstantiateTrait(bound.trait_name, types, forwards);
     }
   }
 
   void InstantiateTrait(llvm::StringRef trait,
-                        llvm::ArrayRef<clang::QualType> types) {
+                        llvm::ArrayRef<clang::QualType> types,
+                        bool forwards = false) {
     if (auto *requirement = RuleRegistry::GetRequirement(ctx_, trait)) {
-      AddImpl(InstantiateAll(requirement, types));
+      auto impl = InstantiateAll(requirement, types);
+      impl.forwards = forwards;
+      AddImpl(std::move(impl));
     }
     if (auto *concept_ns = RuleRegistry::GetConcept(ctx_, trait)) {
       InstantiateAll(concept_ns, types);
@@ -654,9 +651,51 @@ private:
         use_);
   }
 
+  static bool IsPack(const TranslationRule::BoundArg &arg,
+                     const Matcher::Bindings &bindings) {
+    return arg.kind == TranslationRule::BoundArg::Kind::kGeneric &&
+           arg.generic <= bindings.size() &&
+           bindings[arg.generic - 1].getKind() == clang::TemplateArgument::Pack;
+  }
+
+  static bool HasType(const TranslationRule::BoundArg &arg) {
+    using Kind = TranslationRule::BoundArg::Kind;
+    switch (arg.kind) {
+    case Kind::kGeneric:
+    case Kind::kAssoc:
+      return true;
+    case Kind::kTuple:
+    case Kind::kProjection:
+      return llvm::all_of(arg.args, HasType);
+    case Kind::kPath:
+      return arg.name == "OrphanRuleMarker" ||
+             (arg.args.size() == 1 &&
+              (arg.name == "LvalueRef" || arg.name == "RvalueRef" ||
+               arg.name == "Const") &&
+              HasType(arg.args[0]));
+    case Kind::kOther:
+      return false;
+    }
+    assert(0 && "a bound argument has a kind");
+    return false;
+  }
+
   void AppendTypes(const TranslationRule::BoundArg &arg,
+                   const Matcher::Bindings &bindings,
                    std::vector<clang::QualType> &types) {
-    if (arg.kind == TranslationRule::BoundArg::Kind::kAssoc) {
+    if (arg.kind == TranslationRule::BoundArg::Kind::kAssoc ||
+        (arg.kind == TranslationRule::BoundArg::Kind::kPath &&
+         arg.name == "OrphanRuleMarker")) {
+      return;
+    }
+    if (IsPack(arg, bindings)) {
+      for (const auto &elem : bindings[arg.generic - 1].pack_elements()) {
+        auto type = elem.getAsType();
+        if (!type->isLValueReferenceType()) {
+          type = ctx_.getRValueReferenceType(type);
+        }
+        types.push_back(type);
+      }
       return;
     }
     if (arg.kind == TranslationRule::BoundArg::Kind::kTuple) {

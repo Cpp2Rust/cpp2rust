@@ -794,6 +794,18 @@ unsafe fn main_0() -> i32 {
     test_10();
     return 0;
 }
+impl ConversionFunction<i64> for p38_insert_range_by_conversion_function_Ratio {
+    unsafe fn convert(__return: *mut i64, from: RvalueRef<Self>) {
+        let from = (from.as_ptr() as *mut Self);
+        __return.write((Self::to_i32(LvalueRef::bind(&(*from))) as i64));
+    }
+}
+impl ConversionFunction<i32> for p38_insert_range_best_conversion_function_Level {
+    unsafe fn convert(__return: *mut i32, from: RvalueRef<Self>) {
+        let from = (from.as_ptr() as *mut Self);
+        __return.write((Self::to_i16(LvalueRef::bind(&(*from))) as i32));
+    }
+}
 impl Swappable for p63_assign_input_iterators_Input {
     unsafe fn swap(t: LvalueRef<Self>, u: LvalueRef<Self>) {
         let t = (t.as_ptr() as *mut Self);
@@ -826,16 +838,25 @@ impl PostfixIncrement<LvalueRef<Self>> for p63_assign_input_iterators_Input {
         __return.write(Self::operator_post_inc_3(LvalueRef::bind(&raw mut (*a)), 0));
     }
 }
-impl ConversionFunction<i64> for p38_insert_range_by_conversion_function_Ratio {
-    unsafe fn convert(__return: *mut i64, from: RvalueRef<Self>) {
-        let from = (from.as_ptr() as *mut Self);
-        __return.write((Self::to_i32(LvalueRef::bind(&(*from))) as i64));
+impl Constructor<(RvalueRef<Self>,)> for p67_assign_fill_Element {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        p67_assign_fill_Element::constructor_2(__return, LvalueRef::bind(args));
     }
 }
-impl ConversionFunction<i32> for p38_insert_range_best_conversion_function_Level {
-    unsafe fn convert(__return: *mut i32, from: RvalueRef<Self>) {
-        let from = (from.as_ptr() as *mut Self);
-        __return.write((Self::to_i16(LvalueRef::bind(&(*from))) as i32));
+impl Constructor<(LvalueRef<Const<Self>>,)> for p67_assign_fill_Element {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        p67_assign_fill_Element::constructor_2(__return, LvalueRef::bind(args));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for p63_assign_input_iterators_Input {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        __return.write((*args));
     }
 }
 impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
@@ -862,27 +883,6 @@ impl NotEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
             LvalueRef::bind(&raw const (*a)),
             LvalueRef::bind(b),
         ));
-    }
-}
-impl Constructor<(RvalueRef<Self>,)> for p67_assign_fill_Element {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
-        let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
-        p67_assign_fill_Element::constructor_2(__return, LvalueRef::bind(args));
-    }
-}
-impl Constructor<(LvalueRef<Const<Self>>,)> for p67_assign_fill_Element {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
-        let (args,) = __args;
-        let args = (args.as_ptr() as *const Self);
-        p67_assign_fill_Element::constructor_2(__return, LvalueRef::bind(args));
-    }
-}
-impl Constructor<(LvalueRef<Const<Self>>,)> for p63_assign_input_iterators_Input {
-    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
-        let (args,) = __args;
-        let args = (args.as_ptr() as *const Self);
-        __return.write((*args));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for p63_assign_input_iterators_Input {

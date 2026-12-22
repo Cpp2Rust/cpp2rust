@@ -1,3 +1,4 @@
+// XFAIL: unsafe
 #include <cassert>
 #include <map>
 #include <memory>

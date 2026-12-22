@@ -401,6 +401,13 @@ void f154(std::vector<T1, T2> &a0) {
   return a0.~vector();
 }
 
+template <typename T1, typename T2 = std::allocator<T1>, typename... T3>
+typename std::vector<T1, T2>::iterator
+f155(std::vector<T1, T2> &o, typename std::vector<T1, T2>::const_iterator it,
+     T3 &&...args) {
+  return o.emplace(it, std::forward<T3>(args)...);
+}
+
 template <typename T1, typename T2 = std::allocator<T1>, typename T3>
 void f157(std::vector<T1, T2> &a0, T3 a1, T3 a2) {
   return a0.assign(a1, a2);

@@ -1120,9 +1120,6 @@ protected:
     bool by_value = false;
     // The value, or the pointer, is moved into the body of the rule.
     bool moved = false;
-    // Bound to an argument of the init of the rule, which may need a mapped
-    // move constructor when forwarding the original rvalue from its pointer.
-    bool init_arg = false;
   };
   std::unordered_map<const clang::VarDecl *, BoundVar> bound_vars_;
 
@@ -1135,9 +1132,6 @@ protected:
   // Whether the body of rule evaluates argument n once.
   static bool UsedOnce(const TranslationRule::ExprRule &rule, unsigned n);
 
-  // The variables bound to the objects that the init of rules construct.
-  std::unordered_map<const clang::Expr *, std::string> bound_inits_;
-
   // Updates the pointee using its previous value, borrowing it once.
   virtual std::string
   AssignPtrExpr(std::string_view ptr, clang::QualType type,
@@ -1146,12 +1140,9 @@ protected:
   std::string ConvertVariadicTail(clang::Expr *expr,
                                   llvm::ArrayRef<clang::Expr *> all_args);
 
-  std::string ConvertInitFragment(clang::Expr *expr,
-                                  llvm::ArrayRef<clang::Expr *> all_args);
-
-  clang::Expr *ConvertConstructFromArgs(clang::QualType type,
-                                        llvm::ArrayRef<clang::Expr *> args,
-                                        clang::SourceLocation loc);
+  std::string ConvertForwardedArgs(clang::Expr *expr,
+                                   llvm::ArrayRef<clang::Expr *> all_args,
+                                   unsigned first);
 
   void ConvertInit(clang::QualType type, clang::Expr *init);
 

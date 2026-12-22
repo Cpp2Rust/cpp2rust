@@ -410,32 +410,14 @@ unsafe fn main_0() -> i32 {
         (vec_),
         ()
     ));
-    {
-        let mut __init: Tracked = {
-            let mut __v: Tracked = ZeroInitialization::zero_init();
-            Tracked::constructor_2(&raw mut __v, 4);
-            __v
-        };
-        let __elem = CxxVector::emplace_back(
-            (&mut vec_).bind_lvalue(),
-            (RvalueRef::<Tracked>::bind(&raw mut __init),),
-        );
-        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
-        &mut *__elem
-    };
-    {
-        let mut __init: Tracked = {
-            let mut __v: Tracked = ZeroInitialization::zero_init();
-            Tracked::constructor_2(&raw mut __v, 5);
-            __v
-        };
-        let __elem = CxxVector::emplace_back(
-            (&mut vec_).bind_lvalue(),
-            (RvalueRef::<Tracked>::bind(&raw mut __init),),
-        );
-        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
-        &mut *__elem
-    };
+    &mut *CxxVector::emplace_back(
+        (&mut vec_).bind_lvalue(),
+        (<RvalueRef<i32>>::bind(&mut (4)),),
+    );
+    &mut *CxxVector::emplace_back(
+        (&mut vec_).bind_lvalue(),
+        (<RvalueRef<i32>>::bind(&mut (5)),),
+    );
     swap(
         (&mut *CxxVector::element((&mut vec_).bind_lvalue(), (0_usize))).bind_lvalue(),
         (&mut *CxxVector::element((&mut vec_).bind_lvalue(), (1_usize))).bind_lvalue(),
@@ -496,45 +478,18 @@ unsafe fn main_0() -> i32 {
     object!(grid, (CxxVector<CxxVector<Tracked>>), |grid| {
         Constructor::construct((grid), ((2_usize),))
     });
-    {
-        let mut __init: Tracked = {
-            let mut __v: Tracked = ZeroInitialization::zero_init();
-            Tracked::constructor_2(&raw mut __v, 1);
-            __v
-        };
-        let __elem = CxxVector::emplace_back(
-            (&mut *CxxVector::element((&mut grid).bind_lvalue(), (0_usize))).bind_lvalue(),
-            (RvalueRef::<Tracked>::bind(&raw mut __init),),
-        );
-        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
-        &mut *__elem
-    };
-    {
-        let mut __init: Tracked = {
-            let mut __v: Tracked = ZeroInitialization::zero_init();
-            Tracked::constructor_2(&raw mut __v, 2);
-            __v
-        };
-        let __elem = CxxVector::emplace_back(
-            (&mut *CxxVector::element((&mut grid).bind_lvalue(), (0_usize))).bind_lvalue(),
-            (RvalueRef::<Tracked>::bind(&raw mut __init),),
-        );
-        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
-        &mut *__elem
-    };
-    {
-        let mut __init: Tracked = {
-            let mut __v: Tracked = ZeroInitialization::zero_init();
-            Tracked::constructor_2(&raw mut __v, 3);
-            __v
-        };
-        let __elem = CxxVector::emplace_back(
-            (&mut *CxxVector::element((&mut grid).bind_lvalue(), (1_usize))).bind_lvalue(),
-            (RvalueRef::<Tracked>::bind(&raw mut __init),),
-        );
-        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
-        &mut *__elem
-    };
+    &mut *CxxVector::emplace_back(
+        (&mut *CxxVector::element((&mut grid).bind_lvalue(), (0_usize))).bind_lvalue(),
+        (<RvalueRef<i32>>::bind(&mut (1)),),
+    );
+    &mut *CxxVector::emplace_back(
+        (&mut *CxxVector::element((&mut grid).bind_lvalue(), (0_usize))).bind_lvalue(),
+        (<RvalueRef<i32>>::bind(&mut (2)),),
+    );
+    &mut *CxxVector::emplace_back(
+        (&mut *CxxVector::element((&mut grid).bind_lvalue(), (1_usize))).bind_lvalue(),
+        (<RvalueRef<i32>>::bind(&mut (3)),),
+    );
     swap(
         (&mut *CxxVector::element(
             (&mut *CxxVector::element((&mut grid).bind_lvalue(), (0_usize))).bind_lvalue(),
@@ -682,14 +637,34 @@ unsafe fn main_0() -> i32 {
     assert!(((mv1.v) == (2)));
     assert!((swapped_once_6()));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    let mut o1: Owner = Owner {
-        p: Some(Box::new(1)),
+    let mut o1: Owner = {
+        temporary!(__tmp_9: i32 = ZeroInitialization::zero_init());
+        Owner {
+            p: {
+                let mut __value = Box::new(<i32>::zero_init());
+                <i32 as ConstructibleFrom<_, _>>::construct_from(
+                    &raw mut *__value,
+                    (<RvalueRef<i32>>::bind(temporary!(__tmp_9 = 1)),),
+                );
+                Some(__value)
+            },
+        }
     };
     let _dtor_o1 = std::mem::DropGuard::new(&raw mut o1, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    let mut o2: Owner = Owner {
-        p: Some(Box::new(2)),
+    let mut o2: Owner = {
+        temporary!(__tmp_10: i32 = ZeroInitialization::zero_init());
+        Owner {
+            p: {
+                let mut __value = Box::new(<i32>::zero_init());
+                <i32 as ConstructibleFrom<_, _>>::construct_from(
+                    &raw mut *__value,
+                    (<RvalueRef<i32>>::bind(temporary!(__tmp_10 = 2)),),
+                );
+                Some(__value)
+            },
+        }
     };
     let _dtor_o2 = std::mem::DropGuard::new(&raw mut o2, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
@@ -707,10 +682,34 @@ unsafe fn main_0() -> i32 {
     );
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
 }
-impl Constructor<()> for Tracked {
-    unsafe fn construct(__return: *mut Self, __args: ()) {
-        let () = __args;
-        __return.write(<Self>::default());
+pub struct OrphanRuleMarker;
+impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<i32>,), OrphanRuleMarker>
+    for Tracked
+{
+    unsafe fn emplace_construct(
+        a: LvalueRef<CxxAllocator<Self>>,
+        p: *mut Self,
+        __args: (RvalueRef<i32>,),
+    ) {
+        let (args,) = __args;
+        let a = (a.as_ptr() as *mut CxxAllocator<Self>);
+        let args = (args.as_ptr() as *mut i32);
+        &({
+            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
+            Tracked::constructor_2(__p, (*args));
+            __p
+        });
+    }
+}
+impl ConstructibleFrom<(RvalueRef<i32>,), OrphanRuleMarker> for i32 {
+    unsafe fn construct_from(p: *mut i32, __args: (RvalueRef<i32>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut i32);
+        &({
+            let __p: *mut i32 = (p as *mut ::libc::c_void).cast();
+            (__p).write((*args));
+            __p
+        });
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Tracked {
@@ -718,6 +717,12 @@ impl Constructor<(RvalueRef<Self>,)> for Tracked {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
         Tracked::constructor_4(__return, RvalueRef::bind(args));
+    }
+}
+impl Constructor<()> for Tracked {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Pair {

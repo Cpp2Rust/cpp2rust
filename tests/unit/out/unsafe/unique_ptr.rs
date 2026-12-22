@@ -49,11 +49,31 @@ impl Pair {
 }
 pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Box<SafePointer>>>) {
     let safe_ptr = (safe_ptr.as_ptr() as *mut Option<Box<SafePointer>>);
-    let mut x1: Option<Box<i32>> = Some(Box::new(0));
+    let mut x1: Option<Box<i32>> = {
+        temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
+        {
+            let mut __value = Box::new(<i32>::zero_init());
+            <i32 as ConstructibleFrom<_, _>>::construct_from(
+                &raw mut *__value,
+                (<RvalueRef<i32>>::bind(temporary!(__tmp_0 = 0)),),
+            );
+            Some(__value)
+        }
+    };
     let _dtor_x1 = std::mem::DropGuard::new(&raw mut x1, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    let mut x2: Option<Box<i32>> = Some(Box::new(0));
+    let mut x2: Option<Box<i32>> = {
+        temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
+        {
+            let mut __value = Box::new(<i32>::zero_init());
+            <i32 as ConstructibleFrom<_, _>>::construct_from(
+                &raw mut *__value,
+                (<RvalueRef<i32>>::bind(temporary!(__tmp_1 = 0)),),
+            );
+            Some(__value)
+        }
+    };
     let _dtor_x2 = std::mem::DropGuard::new(&raw mut x2, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
@@ -74,8 +94,8 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Box<SafePointe
         }))
         .ptr as *mut Option<Box<i32>>),
     ) {
-        (__tmp_0,) => {
-            (*__tmp_0) = (x1).take();
+        (__tmp_2,) => {
+            (*__tmp_2) = (x1).take();
         }
     };
     SafePointer::inc(LvalueRef::bind(
@@ -88,11 +108,31 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Box<SafePointe
             v as *const SafePointer as *mut SafePointer
         })),
     ));
-    let mut x3: Option<Box<i32>> = Some(Box::new(10));
+    let mut x3: Option<Box<i32>> = {
+        temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
+        {
+            let mut __value = Box::new(<i32>::zero_init());
+            <i32 as ConstructibleFrom<_, _>>::construct_from(
+                &raw mut *__value,
+                (<RvalueRef<i32>>::bind(temporary!(__tmp_3 = 10)),),
+            );
+            Some(__value)
+        }
+    };
     let _dtor_x3 = std::mem::DropGuard::new(&raw mut x3, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    let mut x4: Option<Box<i32>> = Some(Box::new(20));
+    let mut x4: Option<Box<i32>> = {
+        temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
+        {
+            let mut __value = Box::new(<i32>::zero_init());
+            <i32 as ConstructibleFrom<_, _>>::construct_from(
+                &raw mut *__value,
+                (<RvalueRef<i32>>::bind(temporary!(__tmp_4 = 20)),),
+            );
+            Some(__value)
+        }
+    };
     let _dtor_x4 = std::mem::DropGuard::new(&raw mut x4, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
@@ -112,10 +152,22 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Box<SafePointe
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
         as *mut i32);
     (*raw_ptr2) += 1;
-    let mut pair: Option<Box<Pair>> = Some(Box::new(Pair {
-        x: (*raw_ptr2),
-        y: 5,
-    }));
+    let mut pair: Option<Box<Pair>> = {
+        temporary!(__tmp_5: Pair = ZeroInitialization::zero_init());
+        {
+            let mut __value = Box::new(<Pair>::zero_init());
+            <Pair as ConstructibleFrom<_, _>>::construct_from(
+                &raw mut *__value,
+                (<RvalueRef<Pair>>::bind(temporary!(
+                    __tmp_5 = Pair {
+                        x: (*raw_ptr2),
+                        y: 5,
+                    }
+                )),),
+            );
+            Some(__value)
+        }
+    };
     let _dtor_pair = std::mem::DropGuard::new(&raw mut pair, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
@@ -347,21 +399,43 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut x: Option<Box<i32>> = Some(Box::new(0));
+    let mut x: Option<Box<i32>> = {
+        temporary!(__tmp_6: i32 = ZeroInitialization::zero_init());
+        {
+            let mut __value = Box::new(<i32>::zero_init());
+            <i32 as ConstructibleFrom<_, _>>::construct_from(
+                &raw mut *__value,
+                (<RvalueRef<i32>>::bind(temporary!(__tmp_6 = 0)),),
+            );
+            Some(__value)
+        }
+    };
     let _dtor_x = std::mem::DropGuard::new(&raw mut x, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    let mut safe_ptr: Option<Box<SafePointer>> = Some(Box::new(SafePointer { ptr: (x).take() }));
+    let mut safe_ptr: Option<Box<SafePointer>> = {
+        temporary!(__tmp_7: SafePointer = ZeroInitialization::zero_init());
+        {
+            let mut __value = Box::new(<SafePointer>::zero_init());
+            <SafePointer as ConstructibleFrom<_, _>>::construct_from(
+                &raw mut *__value,
+                (<RvalueRef<SafePointer>>::bind(temporary!(
+                    __tmp_7 = SafePointer { ptr: (x).take() }
+                )),),
+            );
+            Some(__value)
+        }
+    };
     let _dtor_safe_ptr = std::mem::DropGuard::new(&raw mut safe_ptr, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     DoStuffWithSafePointer_0(LvalueRef::bind(&mut safe_ptr));
     {
-        temporary!(__tmp_1: Option<Box<SafePointer>> = ZeroInitialization::zero_init());
+        temporary!(__tmp_8: Option<Box<SafePointer>> = ZeroInitialization::zero_init());
         assert!(
             (({
-                temporary!(__tmp_1 = (safe_ptr).take());
-                Consume_1(ParameterObject::bind(&mut __tmp_1))
+                temporary!(__tmp_8 = (safe_ptr).take());
+                Consume_1(ParameterObject::bind(&mut __tmp_8))
             }) == (60))
         )
     };
@@ -370,11 +444,11 @@ unsafe fn main_0() -> i32 {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     {
-        let mut __tmp_2 = { (Box::leak(Box::new(2)) as *mut i32) };
-        (p) = if (__tmp_2).is_null() {
+        let mut __tmp_9 = { (Box::leak(Box::new(2)) as *mut i32) };
+        (p) = if (__tmp_9).is_null() {
             None
         } else {
-            Some(Box::from_raw((__tmp_2)))
+            Some(Box::from_raw((__tmp_9)))
         }
     };
     assert!(
@@ -387,6 +461,40 @@ unsafe fn main_0() -> i32 {
     assert!(((p).is_none()));
     unique_ptr_that_wraps_container_3();
     return 0;
+}
+pub struct OrphanRuleMarker;
+impl ConstructibleFrom<(RvalueRef<i32>,), OrphanRuleMarker> for i32 {
+    unsafe fn construct_from(p: *mut i32, __args: (RvalueRef<i32>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut i32);
+        &({
+            let __p: *mut i32 = (p as *mut ::libc::c_void).cast();
+            (__p).write((*args));
+            __p
+        });
+    }
+}
+impl ConstructibleFrom<(RvalueRef<Self>,), OrphanRuleMarker> for Pair {
+    unsafe fn construct_from(p: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        &({
+            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
+            (__p).write((*args));
+            __p
+        });
+    }
+}
+impl ConstructibleFrom<(RvalueRef<Self>,), OrphanRuleMarker> for SafePointer {
+    unsafe fn construct_from(p: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        &({
+            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
+            SafePointer::constructor_3(__p, RvalueRef::bind(args));
+            __p
+        });
+    }
 }
 impl Constructor<()> for Pair {
     unsafe fn construct(__return: *mut Self, __args: ()) {

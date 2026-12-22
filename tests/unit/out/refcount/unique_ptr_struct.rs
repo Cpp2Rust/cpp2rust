@@ -25,11 +25,19 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let p: Value<Option<Value<Point>>> =
-        Rc::new(RefCell::new(Some(Rc::new(RefCell::new(Point {
-            x: 3,
-            y: 4,
-        })))));
+    let p: Value<Option<Value<Point>>> = Rc::new(RefCell::new({
+        temporary!(__tmp_0: Value<Point > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __value: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            <Point as ConstructibleFrom<_, _>>::construct_from(
+                __value.as_pointer(),
+                (<RvalueRef<Point>>::bind(temporary!(
+                    __tmp_0 = Rc::new(RefCell::new(Point { x: 3, y: 4 }))
+                )),),
+            );
+            Some(__value)
+        }
+    }));
     let _dtor_p = std::mem::DropGuard::new(p.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
@@ -43,5 +51,17 @@ fn main_0() -> i32 {
     let mut s: i32 = ({ sum_0({ (*({ (*p.borrow()).as_pointer() }).upgrade().deref()) }) });
     assert!((s == 30));
     return 0;
+}
+pub struct OrphanRuleMarker;
+impl ConstructibleFrom<(RvalueRef<Self>,), OrphanRuleMarker> for Point {
+    fn construct_from(p: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<Self>();
+            (__p.clone()).write(args.read());
+            __p
+        });
+    }
 }
 pub fn __cpp2rust_init_globals() {}

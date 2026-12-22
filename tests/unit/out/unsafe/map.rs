@@ -413,63 +413,84 @@ unsafe fn main_0() -> i32 {
     let _dtor_m3 = std::mem::DropGuard::new(&raw mut m3, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    let mut inserted: (BidirectionalIterator<(i32, i32)>, bool) = (m3).emplace(((1), (2)));
+    let mut inserted: (BidirectionalIterator<(i32, i32)>, bool) =
+        (m3).emplace(map_emplace_constructed::<
+            (i32, i32),
+            CxxAllocator<(i32, i32)>,
+            _,
+            _,
+        >((
+            <RvalueRef<i32>>::bind(&mut (1)),
+            <RvalueRef<i32>>::bind(&mut (2)),
+        )));
     assert!((((inserted).1) as bool));
     assert!(
         (((*Indirection::indirection((&mut (inserted).0).bind_lvalue_const()).as_ptr()).1) == (2))
     );
-    let mut not_inserted: (BidirectionalIterator<(i32, i32)>, bool) = (m3).emplace(((1), (3)));
+    let mut not_inserted: (BidirectionalIterator<(i32, i32)>, bool) =
+        (m3).emplace(map_emplace_constructed::<
+            (i32, i32),
+            CxxAllocator<(i32, i32)>,
+            _,
+            _,
+        >((
+            <RvalueRef<i32>>::bind(&mut (1)),
+            <RvalueRef<i32>>::bind(&mut (3)),
+        )));
     assert!((!((not_inserted).1)));
     assert!(
         (((*Indirection::indirection((&mut (not_inserted).0).bind_lvalue_const()).as_ptr()).1)
             == (2))
     );
-    {
-        temporary!(__tmp_20: (i32, i32) = ZeroInitialization::zero_init());
-        (m3).emplace({
-            let mut __v: (i32, i32) = ZeroInitialization::zero_init();
-            match ((temporary!(__tmp_20 = ((4), (5))) as *mut (i32, i32)),) {
-                (__tmp_19,) => {
-                    <i32 as Constructor<_>>::construct(
-                        &raw mut (*(&raw mut __v)).0,
-                        ((&raw mut (*__tmp_19).0).bind_rvalue(),),
-                    );
-                    <i32 as Constructor<_>>::construct(
-                        &raw mut (*(&raw mut __v)).1,
-                        ((&raw mut (*__tmp_19).1).bind_rvalue(),),
-                    );
-                }
-            };
-            __v
-        })
-    };
+    (m3).emplace(map_emplace_constructed::<
+        (i32, i32),
+        CxxAllocator<(i32, i32)>,
+        _,
+        _,
+    >((<RvalueRef<(i32, i32)>>::bind(&mut (((4), (5)))),)));
     assert!((((m3).len()) == (2_usize)));
     assert!(((*(m3).subscript_move((&mut (1)), || 0_i32)) == (2)));
     assert!(((*(m3).subscript_move((&mut (4)), || 0_i32)) == (5)));
     object!(hinted, (BidirectionalIterator<(i32, i32)>), |hinted| {
-        temporary!(__tmp_22: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
-        temporary!(__tmp_21: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_20: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_19: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_21: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_22: i32 = ZeroInitialization::zero_init());
         {
             let _ = (temporary!(
-                __tmp_21,
+                __tmp_19,
                 Constructor::construct(
-                    (&raw mut __tmp_21),
+                    (&raw mut __tmp_19),
                     (
-                        (temporary!(__tmp_22, (&raw mut __tmp_22).write((m3).end())))
+                        (temporary!(__tmp_20, (&raw mut __tmp_20).write((m3).end())))
                             .bind_lvalue_const(),
                     )
                 )
             ))
             .bind_parameter_object();
-            (hinted).write((m3).emplace(((6), (7))).0)
+            (hinted).write(
+                (m3).emplace(map_emplace_constructed::<
+                    (i32, i32),
+                    CxxAllocator<(i32, i32)>,
+                    _,
+                    _,
+                >((
+                    <RvalueRef<i32>>::bind(temporary!(__tmp_21 = 6)),
+                    <RvalueRef<i32>>::bind(temporary!(__tmp_22 = 7)),
+                )))
+                .0,
+            )
         }
     });
     assert!((((*Indirection::indirection((&mut hinted).bind_lvalue_const()).as_ptr()).1) == (7)));
     let mut key1: i32 = 1;
     let mut tried: (BidirectionalIterator<(i32, i32)>, bool) = {
-        temporary!(__tmp_24: i32 = ZeroInitialization::zero_init());
-        match ((temporary!(__tmp_24 = 9) as *mut i32),) {
-            (__tmp_23,) => (m3).try_emplace((key1), || (*__tmp_23)),
+        temporary!(__tmp_23: i32 = ZeroInitialization::zero_init());
+        {
+            let __args = (<RvalueRef<i32>>::bind(temporary!(__tmp_23 = 9)),);
+            (m3).try_emplace((key1), || {
+                map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, _, _>(__args)
+            })
         }
     };
     assert!((!((tried).1)));
@@ -478,9 +499,12 @@ unsafe fn main_0() -> i32 {
     );
     let mut key8: i32 = 8;
     let mut tried_new: (BidirectionalIterator<(i32, i32)>, bool) = {
-        temporary!(__tmp_26: i32 = ZeroInitialization::zero_init());
-        match ((temporary!(__tmp_26 = 9) as *mut i32),) {
-            (__tmp_25,) => (m3).try_emplace((key8), || (*__tmp_25)),
+        temporary!(__tmp_24: i32 = ZeroInitialization::zero_init());
+        {
+            let __args = (<RvalueRef<i32>>::bind(temporary!(__tmp_24 = 9)),);
+            (m3).try_emplace((key8), || {
+                map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, _, _>(__args)
+            })
         }
     };
     assert!((((tried_new).1) as bool));
@@ -491,30 +515,36 @@ unsafe fn main_0() -> i32 {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     let mut point_new: (BidirectionalIterator<(i32, Point)>, bool) = {
-        temporary!(__tmp_28: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_30: i32 = ZeroInitialization::zero_init());
-        match (
-            (temporary!(__tmp_28 = 3) as *mut i32),
-            (temporary!(__tmp_30 = 4) as *mut i32),
-        ) {
-            (__tmp_27, __tmp_29) => (points).try_emplace((key1), || {
-                let mut __v: Point = ZeroInitialization::zero_init();
-                Point::constructor_2(&raw mut __v, (*__tmp_27), (*__tmp_29));
-                __v
-            }),
+        temporary!(__tmp_25: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_26: i32 = ZeroInitialization::zero_init());
+        {
+            let __args = (
+                <RvalueRef<i32>>::bind(temporary!(__tmp_25 = 3)),
+                <RvalueRef<i32>>::bind(temporary!(__tmp_26 = 4)),
+            );
+            (points).try_emplace((key1), || {
+                map_emplace_constructed::<Point, CxxAllocator<(i32, Point)>, _, _>(__args)
+            })
         }
     };
     assert!((((point_new).1) as bool));
     assert!((((*(points).subscript_move((&mut (1)), || <Point>::default_constructed())).x) == (3)));
     assert!((((*(points).subscript_move((&mut (1)), || <Point>::default_constructed())).y) == (4)));
-    (points).emplace((
-        (key8),
-        ({
-            let mut __v: Point = ZeroInitialization::zero_init();
-            Point::constructor_2(&raw mut __v, 5, 6);
-            __v
-        }),
-    ));
+    {
+        temporary!(__tmp_27: Point = ZeroInitialization::zero_init());
+        (points).emplace(map_emplace_constructed::<
+            (i32, Point),
+            CxxAllocator<(i32, Point)>,
+            _,
+            _,
+        >((
+            <LvalueRef<i32>>::bind(&mut key8),
+            <RvalueRef<Point>>::bind(temporary!(
+                __tmp_27,
+                Point::constructor_2(&raw mut __tmp_27, 5, 6)
+            )),
+        )))
+    };
     assert!((((*(points).subscript_move((&mut (8)), || <Point>::default_constructed())).x) == (5)));
     assert!((((*(points).subscript_move((&mut (8)), || <Point>::default_constructed())).y) == (6)));
     assert!((((points).len()) == (2_usize)));
@@ -588,6 +618,121 @@ unsafe fn main_0() -> i32 {
         );
     }
     return 0;
+}
+pub struct OrphanRuleMarker;
+impl
+    Cpp17EmplaceConstructible<
+        CxxAllocator<(i32, i32)>,
+        (RvalueRef<i32>, RvalueRef<i32>),
+        OrphanRuleMarker,
+    > for (i32, i32)
+{
+    unsafe fn emplace_construct(
+        a: LvalueRef<CxxAllocator<(i32, i32)>>,
+        p: *mut (i32, i32),
+        __args: (RvalueRef<i32>, RvalueRef<i32>),
+    ) {
+        let (args_2, args_3) = __args;
+        let a = (a.as_ptr() as *mut CxxAllocator<(i32, i32)>);
+        let args_2 = (args_2.as_ptr() as *mut i32);
+        let args_3 = (args_3.as_ptr() as *mut i32);
+        &({
+            let __p: *mut (i32, i32) = (p as *mut ::libc::c_void).cast();
+            (__p).write(((cpp_move!(args_2)), (cpp_move!(args_3))));
+            __p
+        });
+    }
+}
+impl Cpp17EmplaceConstructible<CxxAllocator<(i32, i32)>, (RvalueRef<(i32, i32)>,), OrphanRuleMarker>
+    for (i32, i32)
+{
+    unsafe fn emplace_construct(
+        a: LvalueRef<CxxAllocator<(i32, i32)>>,
+        p: *mut (i32, i32),
+        __args: (RvalueRef<(i32, i32)>,),
+    ) {
+        let (args,) = __args;
+        let a = (a.as_ptr() as *mut CxxAllocator<(i32, i32)>);
+        let args = (args.as_ptr() as *mut (i32, i32));
+        &({
+            let __p: *mut (i32, i32) = (p as *mut ::libc::c_void).cast();
+            {
+                <i32 as Constructor<_>>::construct(
+                    &raw mut (*(__p)).0,
+                    ((&raw mut (*args).0).bind_rvalue(),),
+                );
+                <i32 as Constructor<_>>::construct(
+                    &raw mut (*(__p)).1,
+                    ((&raw mut (*args).1).bind_rvalue(),),
+                );
+            };
+            __p
+        });
+    }
+}
+impl Cpp17EmplaceConstructible<CxxAllocator<(i32, i32)>, (RvalueRef<i32>,), OrphanRuleMarker>
+    for i32
+{
+    unsafe fn emplace_construct(
+        a: LvalueRef<CxxAllocator<(i32, i32)>>,
+        p: *mut i32,
+        __args: (RvalueRef<i32>,),
+    ) {
+        let (args,) = __args;
+        let a = (a.as_ptr() as *mut CxxAllocator<(i32, i32)>);
+        let args = (args.as_ptr() as *mut i32);
+        &({
+            let __p: *mut i32 = (p as *mut ::libc::c_void).cast();
+            (__p).write((*args));
+            __p
+        });
+    }
+}
+impl
+    Cpp17EmplaceConstructible<
+        CxxAllocator<(i32, Self)>,
+        (RvalueRef<i32>, RvalueRef<i32>),
+        OrphanRuleMarker,
+    > for Point
+{
+    unsafe fn emplace_construct(
+        a: LvalueRef<CxxAllocator<(i32, Self)>>,
+        p: *mut Self,
+        __args: (RvalueRef<i32>, RvalueRef<i32>),
+    ) {
+        let (args_2, args_3) = __args;
+        let a = (a.as_ptr() as *mut CxxAllocator<(i32, Self)>);
+        let args_2 = (args_2.as_ptr() as *mut i32);
+        let args_3 = (args_3.as_ptr() as *mut i32);
+        &({
+            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
+            Point::constructor_2(__p, (*args_2), (*args_3));
+            __p
+        });
+    }
+}
+impl
+    Cpp17EmplaceConstructible<
+        CxxAllocator<(i32, Point)>,
+        (LvalueRef<i32>, RvalueRef<Point>),
+        OrphanRuleMarker,
+    > for (i32, Point)
+{
+    unsafe fn emplace_construct(
+        a: LvalueRef<CxxAllocator<(i32, Point)>>,
+        p: *mut (i32, Point),
+        __args: (LvalueRef<i32>, RvalueRef<Point>),
+    ) {
+        let (args_2, args_3) = __args;
+        let a = (a.as_ptr() as *mut CxxAllocator<(i32, Point)>);
+        let args_2 = (args_2.as_ptr() as *mut i32);
+        let args_3 = (args_3.as_ptr() as *mut Point);
+        &({
+            let __p: *mut (i32, Point) = (p as *mut ::libc::c_void).cast();
+            (__p).write(((*args_2), (*args_3)));
+            __p
+        });
+    }
 }
 impl Constructor<()> for Point {
     unsafe fn construct(__return: *mut Self, __args: ()) {

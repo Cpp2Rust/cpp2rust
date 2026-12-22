@@ -1544,17 +1544,17 @@ impl ConvertibleTo<bool> for table28_result_convertible_to_bool_Truth {
         __return.write(({ Self::to_bool(LvalueRef::bind((from).clone())) }));
     }
 }
-impl ConvertibleTo<bool> for table29_result_convertible_to_bool_Truth {
-    fn convert(__return: Ptr<bool>, from: RvalueRef<Self>) {
-        let from = from.as_pointer();
-        __return.write(({ Self::to_bool(LvalueRef::bind((from).clone())) }));
-    }
-}
 impl Constructor<(LvalueRef<Const<Self>>,)> for table29_member_operator_Version {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         __return.write(args.read());
+    }
+}
+impl ConvertibleTo<bool> for table29_result_convertible_to_bool_Truth {
+    fn convert(__return: Ptr<bool>, from: RvalueRef<Self>) {
+        let from = from.as_pointer();
+        __return.write(({ Self::to_bool(LvalueRef::bind((from).clone())) }));
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for table28_equal_operator_Ticket {

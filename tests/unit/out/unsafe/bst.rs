@@ -45,43 +45,103 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut tree: Option<Box<node_t>> = Some(Box::new(node_t {
-        left: std::ptr::null_mut(),
-        right: std::ptr::null_mut(),
-        value: 0,
-    }));
+    let mut tree: Option<Box<node_t>> = {
+        temporary!(__tmp_0: node_t = ZeroInitialization::zero_init());
+        {
+            let mut __value = Box::new(<node_t>::zero_init());
+            <node_t as ConstructibleFrom<_, _>>::construct_from(
+                &raw mut *__value,
+                (<RvalueRef<node_t>>::bind(temporary!(
+                    __tmp_0 = node_t {
+                        left: std::ptr::null_mut(),
+                        right: std::ptr::null_mut(),
+                        value: 0,
+                    }
+                )),),
+            );
+            Some(__value)
+        }
+    };
     let _dtor_tree = std::mem::DropGuard::new(&raw mut tree, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    let mut n1: Option<Box<node_t>> = Some(Box::new(node_t {
-        left: std::ptr::null_mut(),
-        right: std::ptr::null_mut(),
-        value: 1,
-    }));
+    let mut n1: Option<Box<node_t>> = {
+        temporary!(__tmp_1: node_t = ZeroInitialization::zero_init());
+        {
+            let mut __value = Box::new(<node_t>::zero_init());
+            <node_t as ConstructibleFrom<_, _>>::construct_from(
+                &raw mut *__value,
+                (<RvalueRef<node_t>>::bind(temporary!(
+                    __tmp_1 = node_t {
+                        left: std::ptr::null_mut(),
+                        right: std::ptr::null_mut(),
+                        value: 1,
+                    }
+                )),),
+            );
+            Some(__value)
+        }
+    };
     let _dtor_n1 = std::mem::DropGuard::new(&raw mut n1, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    let mut n2: Option<Box<node_t>> = Some(Box::new(node_t {
-        left: std::ptr::null_mut(),
-        right: std::ptr::null_mut(),
-        value: 2,
-    }));
+    let mut n2: Option<Box<node_t>> = {
+        temporary!(__tmp_2: node_t = ZeroInitialization::zero_init());
+        {
+            let mut __value = Box::new(<node_t>::zero_init());
+            <node_t as ConstructibleFrom<_, _>>::construct_from(
+                &raw mut *__value,
+                (<RvalueRef<node_t>>::bind(temporary!(
+                    __tmp_2 = node_t {
+                        left: std::ptr::null_mut(),
+                        right: std::ptr::null_mut(),
+                        value: 2,
+                    }
+                )),),
+            );
+            Some(__value)
+        }
+    };
     let _dtor_n2 = std::mem::DropGuard::new(&raw mut n2, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    let mut n3: Option<Box<node_t>> = Some(Box::new(node_t {
-        left: std::ptr::null_mut(),
-        right: std::ptr::null_mut(),
-        value: 3,
-    }));
+    let mut n3: Option<Box<node_t>> = {
+        temporary!(__tmp_3: node_t = ZeroInitialization::zero_init());
+        {
+            let mut __value = Box::new(<node_t>::zero_init());
+            <node_t as ConstructibleFrom<_, _>>::construct_from(
+                &raw mut *__value,
+                (<RvalueRef<node_t>>::bind(temporary!(
+                    __tmp_3 = node_t {
+                        left: std::ptr::null_mut(),
+                        right: std::ptr::null_mut(),
+                        value: 3,
+                    }
+                )),),
+            );
+            Some(__value)
+        }
+    };
     let _dtor_n3 = std::mem::DropGuard::new(&raw mut n3, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    let mut n4: Option<Box<node_t>> = Some(Box::new(node_t {
-        left: std::ptr::null_mut(),
-        right: std::ptr::null_mut(),
-        value: 4,
-    }));
+    let mut n4: Option<Box<node_t>> = {
+        temporary!(__tmp_4: node_t = ZeroInitialization::zero_init());
+        {
+            let mut __value = Box::new(<node_t>::zero_init());
+            <node_t as ConstructibleFrom<_, _>>::construct_from(
+                &raw mut *__value,
+                (<RvalueRef<node_t>>::bind(temporary!(
+                    __tmp_4 = node_t {
+                        left: std::ptr::null_mut(),
+                        right: std::ptr::null_mut(),
+                        value: 4,
+                    }
+                )),),
+            );
+            Some(__value)
+        }
+    };
     let _dtor_n4 = std::mem::DropGuard::new(&raw mut n4, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
@@ -120,5 +180,17 @@ unsafe fn main_0() -> i32 {
             && ((find_0(ptr1, 5,)).is_null()))
     );
     return 0;
+}
+pub struct OrphanRuleMarker;
+impl ConstructibleFrom<(RvalueRef<Self>,), OrphanRuleMarker> for node_t {
+    unsafe fn construct_from(p: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        &({
+            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
+            (__p).write((*args));
+            __p
+        });
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

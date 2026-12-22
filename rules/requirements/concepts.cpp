@@ -3,6 +3,9 @@
 
 #pragma once
 
+#include <new>
+#include <type_traits>
+
 #include "cmp.cpp"
 #include "type.traits.cpp"
 #include "utility.requirements.cpp"
@@ -16,22 +19,33 @@ template <class Self, class Rhs> Self &assign_from(Self &lhs, Rhs &&rhs) {
 }
 } // namespace AssignableFrom
 
+// [concept.constructible]
+namespace ConstructibleFrom {
+template <class Self, class... Args>
+auto construct_from(Self *p, Args &&...args) ->
+    typename std::enable_if<std::is_nothrow_destructible<Self>::value>::type {
+  return (void)::new (static_cast<void *>(p))
+      Self(static_cast<Args &&>(args)...);
+}
+} // namespace ConstructibleFrom
+
 } // namespace cpp2rust_requirements
 
 namespace cpp2rust_concepts {
 
-// [concept.constructible]
-namespace ConstructibleFrom {
-template <class Self, class... Args> void check(Args &&...args) {
-  return cpp2rust_requirements::Constructor::construct<Self, Args...>(
-      static_cast<Args &&>(args)...);
-}
-} // namespace ConstructibleFrom
+// [concept.destructible]
+namespace Destructible {
+template <class Self>
+auto check() ->
+    typename std::enable_if<std::is_nothrow_destructible<Self>::value>::type {}
+} // namespace Destructible
 
 // [concept.moveconstructible]
 namespace MoveConstructible {
 template <class Self> void check(Self &a) {
-  return ConstructibleFrom::check<Self, Self &&>(static_cast<Self &&>(a));
+  return Destructible::check<Self>(),
+         cpp2rust_requirements::Constructor::construct<Self, Self &&>(
+             static_cast<Self &&>(a));
 }
 } // namespace MoveConstructible
 
@@ -39,7 +53,7 @@ template <class Self> void check(Self &a) {
 namespace CopyConstructible {
 template <class Self> void check(Self &a) {
   return MoveConstructible::check<Self>(a),
-         ConstructibleFrom::check<Self, const Self &>(a);
+         cpp2rust_requirements::Constructor::construct<Self, const Self &>(a);
 }
 } // namespace CopyConstructible
 

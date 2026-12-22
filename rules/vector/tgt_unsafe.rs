@@ -1,6 +1,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use crate::OrphanRuleMarker;
 use libcc2rs::unsafe_model::*;
 
 unsafe fn t5<
@@ -241,12 +242,10 @@ unsafe fn f91<
 }
 
 unsafe fn f92<
-    T1: Cpp17EmplaceConstructible<T2, (<T3 as Indirection>::IndirectionResult,)>
-        + Cpp17MoveInsertable<T2>
-        + MoveAssignable
-        + Cpp17Erasable<T2>
-        + ZeroInitialization,
-    T2: AllocatorTraits<ValueType = T1, SizeType = usize> + DefaultConstructible,
+    T1: Cpp17MoveInsertable<T2> + MoveAssignable + Cpp17Erasable<T2> + ZeroInitialization,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize>
+        + Cpp17AllocatorConstruct<T1, (<T3 as Indirection>::IndirectionResult,)>
+        + DefaultConstructible,
     T3: CppInputIterator<T4> + IteratorTraits,
     T4: ZeroInitialization,
 >(
@@ -294,12 +293,9 @@ unsafe fn f99<'a, T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> &'a T1 {
 }
 
 unsafe fn f101<
-    T1: Cpp17EmplaceConstructible<T2, (<T3 as Indirection>::IndirectionResult,)>
-        + Cpp17MoveInsertable<T2>
-        + MoveAssignable
-        + Cpp17Erasable<T2>
-        + ZeroInitialization,
-    T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
+    T1: Cpp17MoveInsertable<T2> + MoveAssignable + Cpp17Erasable<T2> + ZeroInitialization,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize>
+        + Cpp17AllocatorConstruct<T1, (<T3 as Indirection>::IndirectionResult,)>,
     T3: CppInputIterator<T4> + IteratorTraits,
     T4: ZeroInitialization,
 >(
@@ -388,28 +384,31 @@ unsafe fn f110<
 
 unsafe fn f114<
     'a,
-    T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + Destructible + ZeroInitialization,
+    T1: Cpp17EmplaceConstructible<T2, T3, OrphanRuleMarker>
+        + Cpp17Erasable<T2>
+        + Cpp17MoveInsertable<T2>
+        + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
+    T3,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
-    init: T1,
+    a1: T3,
 ) -> &'a mut T1 {
-    let mut __init: T1 = init;
-    let __elem = CxxVector::emplace_back(a0, (RvalueRef::<T1>::bind(&raw mut __init),));
-    Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
-    &mut *__elem
+    &mut *CxxVector::emplace_back(a0, a1)
 }
 
 unsafe fn f122<
-    T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + Destructible + ZeroInitialization,
+    T1: Cpp17EmplaceConstructible<T2, T3, OrphanRuleMarker>
+        + Cpp17Erasable<T2>
+        + Cpp17MoveInsertable<T2>
+        + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
+    T3,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
-    init: T1,
+    a1: T3,
 ) {
-    let mut __init: T1 = init;
-    CxxVector::push_back_rvalue(a0, RvalueRef::<T1>::bind(&raw mut __init));
-    Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
+    CxxVector::emplace_back(a0, a1);
 }
 
 unsafe fn f115<
@@ -631,12 +630,10 @@ unsafe fn f143<
 }
 
 unsafe fn f144<
-    T1: Cpp17EmplaceConstructible<T2, (<T3 as Indirection>::IndirectionResult,)>
-        + Cpp17MoveInsertable<T2>
-        + MoveAssignable
-        + Cpp17Erasable<T2>
-        + ZeroInitialization,
-    T2: AllocatorTraits<ValueType = T1, SizeType = usize> + CopyConstructible,
+    T1: Cpp17MoveInsertable<T2> + MoveAssignable + Cpp17Erasable<T2> + ZeroInitialization,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize>
+        + Cpp17AllocatorConstruct<T1, (<T3 as Indirection>::IndirectionResult,)>
+        + CopyConstructible,
     T3: CppInputIterator<T4> + IteratorTraits,
     T4: ZeroInitialization,
 >(
@@ -745,6 +742,23 @@ unsafe fn f154<
 }
 
 unsafe fn f155<
+    T1: Cpp17EmplaceConstructible<T2, T3, OrphanRuleMarker>
+        + Cpp17Erasable<T2>
+        + Cpp17MoveInsertable<T2>
+        + MoveAssignable
+        + ZeroInitialization,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
+    T3,
+>(
+    ret: *mut RandomAccessIterator<T1>,
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: ParameterObject<RandomAccessIterator<T1>>,
+    a2: T3,
+) {
+    ret.write(CxxVector::emplace(a0, a1, a2))
+}
+
+unsafe fn f156<
     T1: MoveAssignable + Cpp17Erasable<T2> + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
     T3,
@@ -759,11 +773,9 @@ where
 }
 
 unsafe fn f157<
-    T1: AssignableFrom<<T3 as Indirection>::IndirectionResult>
-        + Cpp17EmplaceConstructible<T2, (<T3 as Indirection>::IndirectionResult,)>
-        + Cpp17Erasable<T2>
-        + ZeroInitialization,
-    T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
+    T1: AssignableFrom<<T3 as Indirection>::IndirectionResult> + Cpp17Erasable<T2> + ZeroInitialization,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize>
+        + Cpp17AllocatorConstruct<T1, (<T3 as Indirection>::IndirectionResult,)>,
     T3: CppInputIterator<T4> + IteratorTraits,
     T4: ZeroInitialization,
 >(

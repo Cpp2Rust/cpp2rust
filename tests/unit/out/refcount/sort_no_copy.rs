@@ -191,54 +191,30 @@ fn main_0() -> i32 {
         ()
     ));
     CxxVector::reserve((vec_.as_pointer()).bind_lvalue(), (4_usize));
-    {
-        let __init: Value<Tracked> = Rc::new(RefCell::new({
-            let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_2(__v.as_pointer(), 2);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
-        object!(@guard __init);
-        CxxVector::emplace_back(
-            (vec_.as_pointer()).bind_lvalue(),
-            (RvalueRef::<Tracked>::bind(__init.as_pointer()),),
-        )
-    };
-    {
-        let __init: Value<Tracked> = Rc::new(RefCell::new({
-            let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_2(__v.as_pointer(), 7);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
-        object!(@guard __init);
-        CxxVector::emplace_back(
-            (vec_.as_pointer()).bind_lvalue(),
-            (RvalueRef::<Tracked>::bind(__init.as_pointer()),),
-        )
-    };
-    {
-        let __init: Value<Tracked> = Rc::new(RefCell::new({
-            let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_2(__v.as_pointer(), 1);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
-        object!(@guard __init);
-        CxxVector::emplace_back(
-            (vec_.as_pointer()).bind_lvalue(),
-            (RvalueRef::<Tracked>::bind(__init.as_pointer()),),
-        )
-    };
-    {
-        let __init: Value<Tracked> = Rc::new(RefCell::new({
-            let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_2(__v.as_pointer(), 8);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
-        object!(@guard __init);
-        CxxVector::emplace_back(
-            (vec_.as_pointer()).bind_lvalue(),
-            (RvalueRef::<Tracked>::bind(__init.as_pointer()),),
-        )
-    };
+    CxxVector::emplace_back(
+        (vec_.as_pointer()).bind_lvalue(),
+        (<RvalueRef<i32>>::bind(
+            (Rc::new(RefCell::new(2))).as_pointer(),
+        ),),
+    );
+    CxxVector::emplace_back(
+        (vec_.as_pointer()).bind_lvalue(),
+        (<RvalueRef<i32>>::bind(
+            (Rc::new(RefCell::new(7))).as_pointer(),
+        ),),
+    );
+    CxxVector::emplace_back(
+        (vec_.as_pointer()).bind_lvalue(),
+        (<RvalueRef<i32>>::bind(
+            (Rc::new(RefCell::new(1))).as_pointer(),
+        ),),
+    );
+    CxxVector::emplace_back(
+        (vec_.as_pointer()).bind_lvalue(),
+        (<RvalueRef<i32>>::bind(
+            (Rc::new(RefCell::new(8))).as_pointer(),
+        ),),
+    );
     {
         temporary!(__tmp_2: Value<RandomAccessIterator<Tracked> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_3: Value<RandomAccessIterator<Tracked> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -402,42 +378,24 @@ fn main_0() -> i32 {
     let _dtor_bags = std::mem::DropGuard::new(bags.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    {
-        let __init: Value<Tracked> = Rc::new(RefCell::new({
-            let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_2(__v.as_pointer(), 1);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
-        object!(@guard __init);
-        CxxVector::emplace_back(
-            (field_ptr!(bags.decay().offset(0), items)).bind_lvalue(),
-            (RvalueRef::<Tracked>::bind(__init.as_pointer()),),
-        )
-    };
-    {
-        let __init: Value<Tracked> = Rc::new(RefCell::new({
-            let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_2(__v.as_pointer(), 2);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
-        object!(@guard __init);
-        CxxVector::emplace_back(
-            (field_ptr!(bags.decay().offset(0), items)).bind_lvalue(),
-            (RvalueRef::<Tracked>::bind(__init.as_pointer()),),
-        )
-    };
-    {
-        let __init: Value<Tracked> = Rc::new(RefCell::new({
-            let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_2(__v.as_pointer(), 3);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
-        object!(@guard __init);
-        CxxVector::emplace_back(
-            (field_ptr!(bags.decay().offset(2), items)).bind_lvalue(),
-            (RvalueRef::<Tracked>::bind(__init.as_pointer()),),
-        )
-    };
+    CxxVector::emplace_back(
+        (field_ptr!(bags.decay().offset(0), items)).bind_lvalue(),
+        (<RvalueRef<i32>>::bind(
+            (Rc::new(RefCell::new(1))).as_pointer(),
+        ),),
+    );
+    CxxVector::emplace_back(
+        (field_ptr!(bags.decay().offset(0), items)).bind_lvalue(),
+        (<RvalueRef<i32>>::bind(
+            (Rc::new(RefCell::new(2))).as_pointer(),
+        ),),
+    );
+    CxxVector::emplace_back(
+        (field_ptr!(bags.decay().offset(2), items)).bind_lvalue(),
+        (<RvalueRef<i32>>::bind(
+            (Rc::new(RefCell::new(3))).as_pointer(),
+        ),),
+    );
     {
         temporary!(__tmp_12: Value<Ptr< Bag > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_13: Value<Ptr< Bag > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -479,54 +437,36 @@ fn main_0() -> i32 {
         (bag_vec.clone()),
         ((3_usize),)
     ));
-    {
-        let __init: Value<Tracked> = Rc::new(RefCell::new({
-            let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_2(__v.as_pointer(), 4);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
-        object!(@guard __init);
-        CxxVector::emplace_back(
-            (field_ptr!(
-                CxxVector::element((bag_vec.as_pointer()).bind_lvalue(), (1_usize)),
-                items
-            ))
-            .bind_lvalue(),
-            (RvalueRef::<Tracked>::bind(__init.as_pointer()),),
-        )
-    };
-    {
-        let __init: Value<Tracked> = Rc::new(RefCell::new({
-            let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_2(__v.as_pointer(), 5);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
-        object!(@guard __init);
-        CxxVector::emplace_back(
-            (field_ptr!(
-                CxxVector::element((bag_vec.as_pointer()).bind_lvalue(), (1_usize)),
-                items
-            ))
-            .bind_lvalue(),
-            (RvalueRef::<Tracked>::bind(__init.as_pointer()),),
-        )
-    };
-    {
-        let __init: Value<Tracked> = Rc::new(RefCell::new({
-            let __v: Value<Tracked> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Tracked::constructor_2(__v.as_pointer(), 6);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
-        object!(@guard __init);
-        CxxVector::emplace_back(
-            (field_ptr!(
-                CxxVector::element((bag_vec.as_pointer()).bind_lvalue(), (2_usize)),
-                items
-            ))
-            .bind_lvalue(),
-            (RvalueRef::<Tracked>::bind(__init.as_pointer()),),
-        )
-    };
+    CxxVector::emplace_back(
+        (field_ptr!(
+            CxxVector::element((bag_vec.as_pointer()).bind_lvalue(), (1_usize)),
+            items
+        ))
+        .bind_lvalue(),
+        (<RvalueRef<i32>>::bind(
+            (Rc::new(RefCell::new(4))).as_pointer(),
+        ),),
+    );
+    CxxVector::emplace_back(
+        (field_ptr!(
+            CxxVector::element((bag_vec.as_pointer()).bind_lvalue(), (1_usize)),
+            items
+        ))
+        .bind_lvalue(),
+        (<RvalueRef<i32>>::bind(
+            (Rc::new(RefCell::new(5))).as_pointer(),
+        ),),
+    );
+    CxxVector::emplace_back(
+        (field_ptr!(
+            CxxVector::element((bag_vec.as_pointer()).bind_lvalue(), (2_usize)),
+            items
+        ))
+        .bind_lvalue(),
+        (<RvalueRef<i32>>::bind(
+            (Rc::new(RefCell::new(6))).as_pointer(),
+        ),),
+    );
     {
         temporary!(__tmp_14: Value<RandomAccessIterator<Bag> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_15: Value<RandomAccessIterator<Bag> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -803,42 +743,24 @@ fn main_0() -> i32 {
         (CxxVector<MoveOnly>),
         |moves| Constructor::construct((moves.clone()), ())
     );
-    {
-        let __init: Value<MoveOnly> = Rc::new(RefCell::new({
-            let __v: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            MoveOnly::constructor_1(__v.as_pointer(), 3);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
-        object!(@guard __init);
-        CxxVector::emplace_back(
-            (moves.as_pointer()).bind_lvalue(),
-            (RvalueRef::<MoveOnly>::bind(__init.as_pointer()),),
-        )
-    };
-    {
-        let __init: Value<MoveOnly> = Rc::new(RefCell::new({
-            let __v: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            MoveOnly::constructor_1(__v.as_pointer(), 1);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
-        object!(@guard __init);
-        CxxVector::emplace_back(
-            (moves.as_pointer()).bind_lvalue(),
-            (RvalueRef::<MoveOnly>::bind(__init.as_pointer()),),
-        )
-    };
-    {
-        let __init: Value<MoveOnly> = Rc::new(RefCell::new({
-            let __v: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            MoveOnly::constructor_1(__v.as_pointer(), 2);
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
-        object!(@guard __init);
-        CxxVector::emplace_back(
-            (moves.as_pointer()).bind_lvalue(),
-            (RvalueRef::<MoveOnly>::bind(__init.as_pointer()),),
-        )
-    };
+    CxxVector::emplace_back(
+        (moves.as_pointer()).bind_lvalue(),
+        (<RvalueRef<i32>>::bind(
+            (Rc::new(RefCell::new(3))).as_pointer(),
+        ),),
+    );
+    CxxVector::emplace_back(
+        (moves.as_pointer()).bind_lvalue(),
+        (<RvalueRef<i32>>::bind(
+            (Rc::new(RefCell::new(1))).as_pointer(),
+        ),),
+    );
+    CxxVector::emplace_back(
+        (moves.as_pointer()).bind_lvalue(),
+        (<RvalueRef<i32>>::bind(
+            (Rc::new(RefCell::new(2))).as_pointer(),
+        ),),
+    );
     {
         temporary!(__tmp_31: Value<RandomAccessIterator<MoveOnly> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_32: Value<RandomAccessIterator<MoveOnly> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -933,6 +855,25 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
             .write(({ operator_lt_1(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }));
     }
 }
+pub struct OrphanRuleMarker;
+impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<i32>,), OrphanRuleMarker>
+    for Tracked
+{
+    fn emplace_construct(
+        a: LvalueRef<CxxAllocator<Self>>,
+        p: Ptr<Self>,
+        __args: (RvalueRef<i32>,),
+    ) {
+        let (args,) = __args;
+        let a = a.as_pointer();
+        let args = args.as_pointer();
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<Self>();
+            Tracked::constructor_2(__p.clone(), (args.read()));
+            __p
+        });
+    }
+}
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Bag {
     type Result = bool;
     fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
@@ -958,6 +899,24 @@ impl LessThanComparable<Self, LvalueRef<Self>, LvalueRef<Self>> for Bag {
         let b = b.as_pointer();
         __return
             .write(({ operator_lt_4(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }));
+    }
+}
+impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<i32>,), OrphanRuleMarker>
+    for MoveOnly
+{
+    fn emplace_construct(
+        a: LvalueRef<CxxAllocator<Self>>,
+        p: Ptr<Self>,
+        __args: (RvalueRef<i32>,),
+    ) {
+        let (args,) = __args;
+        let a = a.as_pointer();
+        let args = args.as_pointer();
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<Self>();
+            MoveOnly::constructor_1(__p.clone(), (args.read()));
+            __p
+        });
     }
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for MoveOnly {

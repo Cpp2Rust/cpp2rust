@@ -201,58 +201,22 @@ unsafe fn main_0() -> i32 {
         ()
     ));
     CxxVector::reserve((&mut vec_).bind_lvalue(), (4_usize));
-    {
-        let mut __init: Tracked = {
-            let mut __v: Tracked = ZeroInitialization::zero_init();
-            Tracked::constructor_2(&raw mut __v, 2);
-            __v
-        };
-        let __elem = CxxVector::emplace_back(
-            (&mut vec_).bind_lvalue(),
-            (RvalueRef::<Tracked>::bind(&raw mut __init),),
-        );
-        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
-        &mut *__elem
-    };
-    {
-        let mut __init: Tracked = {
-            let mut __v: Tracked = ZeroInitialization::zero_init();
-            Tracked::constructor_2(&raw mut __v, 7);
-            __v
-        };
-        let __elem = CxxVector::emplace_back(
-            (&mut vec_).bind_lvalue(),
-            (RvalueRef::<Tracked>::bind(&raw mut __init),),
-        );
-        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
-        &mut *__elem
-    };
-    {
-        let mut __init: Tracked = {
-            let mut __v: Tracked = ZeroInitialization::zero_init();
-            Tracked::constructor_2(&raw mut __v, 1);
-            __v
-        };
-        let __elem = CxxVector::emplace_back(
-            (&mut vec_).bind_lvalue(),
-            (RvalueRef::<Tracked>::bind(&raw mut __init),),
-        );
-        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
-        &mut *__elem
-    };
-    {
-        let mut __init: Tracked = {
-            let mut __v: Tracked = ZeroInitialization::zero_init();
-            Tracked::constructor_2(&raw mut __v, 8);
-            __v
-        };
-        let __elem = CxxVector::emplace_back(
-            (&mut vec_).bind_lvalue(),
-            (RvalueRef::<Tracked>::bind(&raw mut __init),),
-        );
-        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
-        &mut *__elem
-    };
+    &mut *CxxVector::emplace_back(
+        (&mut vec_).bind_lvalue(),
+        (<RvalueRef<i32>>::bind(&mut (2)),),
+    );
+    &mut *CxxVector::emplace_back(
+        (&mut vec_).bind_lvalue(),
+        (<RvalueRef<i32>>::bind(&mut (7)),),
+    );
+    &mut *CxxVector::emplace_back(
+        (&mut vec_).bind_lvalue(),
+        (<RvalueRef<i32>>::bind(&mut (1)),),
+    );
+    &mut *CxxVector::emplace_back(
+        (&mut vec_).bind_lvalue(),
+        (<RvalueRef<i32>>::bind(&mut (8)),),
+    );
     {
         temporary!(__tmp_2: RandomAccessIterator<Tracked> = ZeroInitialization::zero_init());
         temporary!(__tmp_3: RandomAccessIterator<Tracked> = ZeroInitialization::zero_init());
@@ -410,45 +374,18 @@ unsafe fn main_0() -> i32 {
     let _dtor_bags = std::mem::DropGuard::new(&raw mut bags, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    {
-        let mut __init: Tracked = {
-            let mut __v: Tracked = ZeroInitialization::zero_init();
-            Tracked::constructor_2(&raw mut __v, 1);
-            __v
-        };
-        let __elem = CxxVector::emplace_back(
-            (&mut bags[(0) as usize].items).bind_lvalue(),
-            (RvalueRef::<Tracked>::bind(&raw mut __init),),
-        );
-        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
-        &mut *__elem
-    };
-    {
-        let mut __init: Tracked = {
-            let mut __v: Tracked = ZeroInitialization::zero_init();
-            Tracked::constructor_2(&raw mut __v, 2);
-            __v
-        };
-        let __elem = CxxVector::emplace_back(
-            (&mut bags[(0) as usize].items).bind_lvalue(),
-            (RvalueRef::<Tracked>::bind(&raw mut __init),),
-        );
-        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
-        &mut *__elem
-    };
-    {
-        let mut __init: Tracked = {
-            let mut __v: Tracked = ZeroInitialization::zero_init();
-            Tracked::constructor_2(&raw mut __v, 3);
-            __v
-        };
-        let __elem = CxxVector::emplace_back(
-            (&mut bags[(2) as usize].items).bind_lvalue(),
-            (RvalueRef::<Tracked>::bind(&raw mut __init),),
-        );
-        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
-        &mut *__elem
-    };
+    &mut *CxxVector::emplace_back(
+        (&mut bags[(0) as usize].items).bind_lvalue(),
+        (<RvalueRef<i32>>::bind(&mut (1)),),
+    );
+    &mut *CxxVector::emplace_back(
+        (&mut bags[(0) as usize].items).bind_lvalue(),
+        (<RvalueRef<i32>>::bind(&mut (2)),),
+    );
+    &mut *CxxVector::emplace_back(
+        (&mut bags[(2) as usize].items).bind_lvalue(),
+        (<RvalueRef<i32>>::bind(&mut (3)),),
+    );
     {
         temporary!(__tmp_12: *mut Bag = ZeroInitialization::zero_init());
         temporary!(__tmp_13: *mut Bag = ZeroInitialization::zero_init());
@@ -505,48 +442,18 @@ unsafe fn main_0() -> i32 {
         (bag_vec),
         ((3_usize),)
     ));
-    {
-        let mut __init: Tracked = {
-            let mut __v: Tracked = ZeroInitialization::zero_init();
-            Tracked::constructor_2(&raw mut __v, 4);
-            __v
-        };
-        let __elem = CxxVector::emplace_back(
-            (&mut (*CxxVector::element((&mut bag_vec).bind_lvalue(), (1_usize))).items)
-                .bind_lvalue(),
-            (RvalueRef::<Tracked>::bind(&raw mut __init),),
-        );
-        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
-        &mut *__elem
-    };
-    {
-        let mut __init: Tracked = {
-            let mut __v: Tracked = ZeroInitialization::zero_init();
-            Tracked::constructor_2(&raw mut __v, 5);
-            __v
-        };
-        let __elem = CxxVector::emplace_back(
-            (&mut (*CxxVector::element((&mut bag_vec).bind_lvalue(), (1_usize))).items)
-                .bind_lvalue(),
-            (RvalueRef::<Tracked>::bind(&raw mut __init),),
-        );
-        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
-        &mut *__elem
-    };
-    {
-        let mut __init: Tracked = {
-            let mut __v: Tracked = ZeroInitialization::zero_init();
-            Tracked::constructor_2(&raw mut __v, 6);
-            __v
-        };
-        let __elem = CxxVector::emplace_back(
-            (&mut (*CxxVector::element((&mut bag_vec).bind_lvalue(), (2_usize))).items)
-                .bind_lvalue(),
-            (RvalueRef::<Tracked>::bind(&raw mut __init),),
-        );
-        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
-        &mut *__elem
-    };
+    &mut *CxxVector::emplace_back(
+        (&mut (*CxxVector::element((&mut bag_vec).bind_lvalue(), (1_usize))).items).bind_lvalue(),
+        (<RvalueRef<i32>>::bind(&mut (4)),),
+    );
+    &mut *CxxVector::emplace_back(
+        (&mut (*CxxVector::element((&mut bag_vec).bind_lvalue(), (1_usize))).items).bind_lvalue(),
+        (<RvalueRef<i32>>::bind(&mut (5)),),
+    );
+    &mut *CxxVector::emplace_back(
+        (&mut (*CxxVector::element((&mut bag_vec).bind_lvalue(), (2_usize))).items).bind_lvalue(),
+        (<RvalueRef<i32>>::bind(&mut (6)),),
+    );
     {
         temporary!(__tmp_14: RandomAccessIterator<Bag> = ZeroInitialization::zero_init());
         temporary!(__tmp_15: RandomAccessIterator<Bag> = ZeroInitialization::zero_init());
@@ -795,45 +702,18 @@ unsafe fn main_0() -> i32 {
         (CxxVector<MoveOnly>),
         |moves| Constructor::construct((moves), ())
     );
-    {
-        let mut __init: MoveOnly = {
-            let mut __v: MoveOnly = ZeroInitialization::zero_init();
-            MoveOnly::constructor_1(&raw mut __v, 3);
-            __v
-        };
-        let __elem = CxxVector::emplace_back(
-            (&mut moves).bind_lvalue(),
-            (RvalueRef::<MoveOnly>::bind(&raw mut __init),),
-        );
-        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
-        &mut *__elem
-    };
-    {
-        let mut __init: MoveOnly = {
-            let mut __v: MoveOnly = ZeroInitialization::zero_init();
-            MoveOnly::constructor_1(&raw mut __v, 1);
-            __v
-        };
-        let __elem = CxxVector::emplace_back(
-            (&mut moves).bind_lvalue(),
-            (RvalueRef::<MoveOnly>::bind(&raw mut __init),),
-        );
-        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
-        &mut *__elem
-    };
-    {
-        let mut __init: MoveOnly = {
-            let mut __v: MoveOnly = ZeroInitialization::zero_init();
-            MoveOnly::constructor_1(&raw mut __v, 2);
-            __v
-        };
-        let __elem = CxxVector::emplace_back(
-            (&mut moves).bind_lvalue(),
-            (RvalueRef::<MoveOnly>::bind(&raw mut __init),),
-        );
-        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
-        &mut *__elem
-    };
+    &mut *CxxVector::emplace_back(
+        (&mut moves).bind_lvalue(),
+        (<RvalueRef<i32>>::bind(&mut (3)),),
+    );
+    &mut *CxxVector::emplace_back(
+        (&mut moves).bind_lvalue(),
+        (<RvalueRef<i32>>::bind(&mut (1)),),
+    );
+    &mut *CxxVector::emplace_back(
+        (&mut moves).bind_lvalue(),
+        (<RvalueRef<i32>>::bind(&mut (2)),),
+    );
     {
         temporary!(__tmp_29: RandomAccessIterator<MoveOnly> = ZeroInitialization::zero_init());
         temporary!(__tmp_30: RandomAccessIterator<MoveOnly> = ZeroInitialization::zero_init());
@@ -915,6 +795,25 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
         );
     }
 }
+pub struct OrphanRuleMarker;
+impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<i32>,), OrphanRuleMarker>
+    for Tracked
+{
+    unsafe fn emplace_construct(
+        a: LvalueRef<CxxAllocator<Self>>,
+        p: *mut Self,
+        __args: (RvalueRef<i32>,),
+    ) {
+        let (args,) = __args;
+        let a = (a.as_ptr() as *mut CxxAllocator<Self>);
+        let args = (args.as_ptr() as *mut i32);
+        &({
+            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
+            Tracked::constructor_2(__p, (*args));
+            __p
+        });
+    }
+}
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Bag {
     type Result = bool;
     unsafe fn less(__return: *mut bool, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
@@ -952,6 +851,24 @@ impl LessThanComparable<Self, LvalueRef<Self>, LvalueRef<Self>> for Bag {
                 operator_lt_4(LvalueRef::bind(_a), LvalueRef::bind(b))
             }),
         );
+    }
+}
+impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<i32>,), OrphanRuleMarker>
+    for MoveOnly
+{
+    unsafe fn emplace_construct(
+        a: LvalueRef<CxxAllocator<Self>>,
+        p: *mut Self,
+        __args: (RvalueRef<i32>,),
+    ) {
+        let (args,) = __args;
+        let a = (a.as_ptr() as *mut CxxAllocator<Self>);
+        let args = (args.as_ptr() as *mut i32);
+        &({
+            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
+            MoveOnly::constructor_1(__p, (*args));
+            __p
+        });
     }
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for MoveOnly {

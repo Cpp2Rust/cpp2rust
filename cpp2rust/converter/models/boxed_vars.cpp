@@ -379,14 +379,11 @@ private:
     // the reference.
     auto *referenced = RuleRegistry::GetReferencedArg(ctx_, expr);
     for (unsigned i = 0; i < all_args.size(); ++i) {
-      if (bound[i]) {
+      // A glvalue argument is bound to a reference.
+      if (bound[i] || i >= rule->params.size()) {
         if (all_args[i]->isGLValue()) {
           AddressUseVisitor(*this).Traverse(all_args[i]);
         }
-        continue;
-      }
-      // Unbound variadic arguments are not considered.
-      if (i >= rule->params.size()) {
         continue;
       }
       auto *arg = IgnoreNoOpCasts(all_args[i]);
