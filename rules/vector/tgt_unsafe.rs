@@ -27,6 +27,7 @@ fn t6<T1>() -> *mut bool {
     ::std::ptr::null_mut()
 }
 
+// TODO: LvalueRef<T1>
 fn t13<T1>() -> *mut T1 {
     ::std::ptr::null_mut()
 }
@@ -39,8 +40,25 @@ fn t16<T1>() -> bool {
     false
 }
 
+// TODO: LvalueRef<Const<T1>>
 fn t14<T1>() -> *const T1 {
     ::std::ptr::null()
+}
+
+fn t17<T1>() -> *mut T1 {
+    ::std::ptr::null_mut()
+}
+
+fn t18<T1>() -> *const T1 {
+    ::std::ptr::null()
+}
+
+fn t19() -> isize {
+    0_isize
+}
+
+unsafe fn t20<T1, T2: ZeroInitialization>() -> T2 {
+    ZeroInitialization::zero_init()
 }
 
 unsafe fn f38(
@@ -752,4 +770,20 @@ where
     T3: Predicate<LvalueRef<T1>>,
 {
     CxxVector::erase_if(a0, a1)
+}
+
+unsafe fn f157<
+    T1: AssignableFrom<<T3 as Indirection>::IndirectionResult> + Cpp17Erasable<T2> + ZeroInitialization,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize>
+        + Cpp17AllocatorConstruct<T1, (<T3 as Indirection>::IndirectionResult,)>,
+    T3: CppInputIterator<T4> + IteratorTraits,
+    T4: ZeroInitialization,
+>(
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: ParameterObject<T3>,
+    a2: ParameterObject<T3>,
+) where
+    T3::IteratorCategory: RangeAssignment<T1, T2, T3, T4>,
+{
+    CxxVector::assign_iterators(a0, a1, a2)
 }

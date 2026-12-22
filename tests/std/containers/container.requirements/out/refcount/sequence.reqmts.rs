@@ -459,6 +459,209 @@ pub fn test_4() {
     };
 }
 pub fn test_5() {
+    let src: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4, 5])));
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
+        (v.clone()),
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            ((Rc::new(RefCell::new(Box::<[_]>::from([7, 8,])))).decay()),
+            2
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
+    ));
+    CxxVector::assign_iterators(
+        (v.as_pointer()).bind_lvalue(),
+        ((Rc::new(RefCell::new(src.decay()))).as_pointer()).bind_parameter_object(),
+        ((Rc::new(RefCell::new(src.decay().offset((5) as isize)))).as_pointer())
+            .bind_parameter_object(),
+    );
+    assert!(
+        (((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 5_usize)
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).read()) == 1))
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (4_usize)).read()) == 5))
+    );
+    CxxVector::assign_iterators(
+        (v.as_pointer()).bind_lvalue(),
+        ((Rc::new(RefCell::new(src.decay().offset((1) as isize)))).as_pointer())
+            .bind_parameter_object(),
+        ((Rc::new(RefCell::new(src.decay().offset((3) as isize)))).as_pointer())
+            .bind_parameter_object(),
+    );
+    assert!(
+        (((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 2_usize)
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).read()) == 2))
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).read()) == 3))
+    );
+    assert!((CxxVector::capacity((v.as_pointer()).bind_lvalue_const()) >= 5_usize));
+    CxxVector::assign_iterators(
+        (v.as_pointer()).bind_lvalue(),
+        ((Rc::new(RefCell::new(src.decay()))).as_pointer()).bind_parameter_object(),
+        ((Rc::new(RefCell::new(src.decay().offset((4) as isize)))).as_pointer())
+            .bind_parameter_object(),
+    );
+    assert!(
+        (((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 4_usize)
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).read()) == 1))
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (3_usize)).read()) == 4))
+    );
+    object!(other, (CxxVector<i32>), |other| Constructor::construct(
+        (other.clone()),
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            ((Rc::new(RefCell::new(Box::<[_]>::from([9, 10, 11,])))).decay()),
+            3
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
+    ));
+    {
+        temporary!(__tmp_31: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_32: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        CxxVector::assign_iterators(
+            (v.as_pointer()).bind_lvalue(),
+            (temporary!(
+                __tmp_31,
+                (__tmp_31.as_pointer()).write(CxxVector::begin((other.as_pointer()).bind_lvalue()))
+            ))
+            .bind_parameter_object(),
+            (temporary!(
+                __tmp_32,
+                (__tmp_32.as_pointer()).write(CxxVector::end((other.as_pointer()).bind_lvalue()))
+            ))
+            .bind_parameter_object(),
+        )
+    };
+    assert!(
+        (((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 3_usize)
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).read()) == 9))
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize)).read()) == 11))
+    );
+    CxxVector::assign_iterators(
+        (v.as_pointer()).bind_lvalue(),
+        ((Rc::new(RefCell::new(src.decay()))).as_pointer()).bind_parameter_object(),
+        ((Rc::new(RefCell::new(src.decay()))).as_pointer()).bind_parameter_object(),
+    );
+    assert!((CxxVector::empty((v.as_pointer()).bind_lvalue_const())));
+}
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(8)]
+pub struct p63_assign_input_iterators_Input {
+    #[offset(0)]
+    #[byte_size(8)]
+    pub p: Ptr<i32>,
+}
+impl p63_assign_input_iterators_Input {
+    pub fn operator_deref(this: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
+        let this = this.as_pointer();
+        return LvalueRef::bind(this.with(|__s| __s.p.clone()));
+    }
+    pub fn operator_inc_2(this: LvalueRef<Self>) -> LvalueRef<p63_assign_input_iterators_Input> {
+        let this = this.as_pointer();
+        field!(this, p).with_mut(|__v| {
+            __v.prefix_inc();
+        });
+        return LvalueRef::bind((this).clone());
+    }
+    pub fn operator_post_inc_3(
+        this: LvalueRef<Self>,
+        mut _a0: i32,
+    ) -> p63_assign_input_iterators_Input {
+        let this = this.as_pointer();
+        let mut old: p63_assign_input_iterators_Input = (*this.upgrade().deref()).clone();
+        field!(this, p).with_mut(|__v| {
+            __v.prefix_inc();
+        });
+        return old;
+    }
+    pub fn operator_eq(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<p63_assign_input_iterators_Input>>,
+    ) -> bool {
+        let this = this.as_pointer();
+        let other = other.as_pointer();
+        return ({ this.with(|__s| __s.p.clone()) } == { other.with(|__s| __s.p.clone()) });
+    }
+    pub fn operator_ne(
+        this: LvalueRef<Const<Self>>,
+        other: LvalueRef<Const<p63_assign_input_iterators_Input>>,
+    ) -> bool {
+        let this = this.as_pointer();
+        let other = other.as_pointer();
+        return ({ this.with(|__s| __s.p.clone()) } != { other.with(|__s| __s.p.clone()) });
+    }
+}
+impl IteratorTraits for p63_assign_input_iterators_Input {
+    type DifferenceType = isize;
+    type ValueType = i32;
+    type Pointer = Ptr<i32>;
+    type Reference = Ptr<i32>;
+    type IteratorCategory = InputIteratorTag;
+}
+pub fn test_6() {
+    let src: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4, 5])));
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
+        (v.clone()),
+        (((Rc::new(RefCell::new(CxxInitializerList::new(
+            ((Rc::new(RefCell::new(Box::<[_]>::from([7, 8,])))).decay()),
+            2
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),)
+    ));
+    CxxVector::assign_iterators(
+        (v.as_pointer()).bind_lvalue(),
+        ((Rc::new(RefCell::new(p63_assign_input_iterators_Input {
+            p: src.decay(),
+        })))
+        .as_pointer())
+        .bind_parameter_object(),
+        ((Rc::new(RefCell::new(p63_assign_input_iterators_Input {
+            p: src.decay().offset((5) as isize),
+        })))
+        .as_pointer())
+        .bind_parameter_object(),
+    );
+    assert!(
+        (((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 5_usize)
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).read()) == 1))
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (4_usize)).read()) == 5))
+    );
+    CxxVector::assign_iterators(
+        (v.as_pointer()).bind_lvalue(),
+        ((Rc::new(RefCell::new(p63_assign_input_iterators_Input {
+            p: src.decay().offset((1) as isize),
+        })))
+        .as_pointer())
+        .bind_parameter_object(),
+        ((Rc::new(RefCell::new(p63_assign_input_iterators_Input {
+            p: src.decay().offset((3) as isize),
+        })))
+        .as_pointer())
+        .bind_parameter_object(),
+    );
+    assert!(
+        (((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 2_usize)
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).read()) == 2))
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).read()) == 3))
+    );
+    CxxVector::assign_iterators(
+        (v.as_pointer()).bind_lvalue(),
+        ((Rc::new(RefCell::new(p63_assign_input_iterators_Input {
+            p: src.decay(),
+        })))
+        .as_pointer())
+        .bind_parameter_object(),
+        ((Rc::new(RefCell::new(p63_assign_input_iterators_Input {
+            p: src.decay(),
+        })))
+        .as_pointer())
+        .bind_parameter_object(),
+    );
+    assert!((CxxVector::empty((v.as_pointer()).bind_lvalue_const())));
+}
+pub fn test_7() {
     object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -525,40 +728,40 @@ impl CopyAssignable for p67_assign_fill_Element {
         return LvalueRef::bind((this).clone());
     }
 }
-pub fn test_6() {
+pub fn test_8() {
     object!(v, (CxxVector<p67_assign_fill_Element>), |v| {
         Constructor::construct((v.clone()), ())
     });
     {
-        temporary!(__tmp_31: Value<p67_assign_fill_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        CxxVector::push_back_rvalue(
-            (v.as_pointer()).bind_lvalue(),
-            (temporary!(
-                __tmp_31,
-                p67_assign_fill_Element::constructor_1(__tmp_31.as_pointer(), 1)
-            ))
-            .bind_rvalue(),
-        )
-    };
-    {
-        temporary!(__tmp_32: Value<p67_assign_fill_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        CxxVector::push_back_rvalue(
-            (v.as_pointer()).bind_lvalue(),
-            (temporary!(
-                __tmp_32,
-                p67_assign_fill_Element::constructor_1(__tmp_32.as_pointer(), 2)
-            ))
-            .bind_rvalue(),
-        )
-    };
-    {
         temporary!(__tmp_33: Value<p67_assign_fill_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        CxxVector::push_back_rvalue(
+            (v.as_pointer()).bind_lvalue(),
+            (temporary!(
+                __tmp_33,
+                p67_assign_fill_Element::constructor_1(__tmp_33.as_pointer(), 1)
+            ))
+            .bind_rvalue(),
+        )
+    };
+    {
+        temporary!(__tmp_34: Value<p67_assign_fill_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        CxxVector::push_back_rvalue(
+            (v.as_pointer()).bind_lvalue(),
+            (temporary!(
+                __tmp_34,
+                p67_assign_fill_Element::constructor_1(__tmp_34.as_pointer(), 2)
+            ))
+            .bind_rvalue(),
+        )
+    };
+    {
+        temporary!(__tmp_35: Value<p67_assign_fill_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::assign_fill(
             (v.as_pointer()).bind_lvalue(),
             (3_usize),
             (temporary!(
-                __tmp_33,
-                p67_assign_fill_Element::constructor_1(__tmp_33.as_pointer(), 7)
+                __tmp_35,
+                p67_assign_fill_Element::constructor_1(__tmp_35.as_pointer(), 7)
             ))
             .bind_lvalue_const(),
         )
@@ -573,13 +776,13 @@ pub fn test_6() {
                 == 7))
     );
     {
-        temporary!(__tmp_34: Value<p67_assign_fill_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_36: Value<p67_assign_fill_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::assign_fill(
             (v.as_pointer()).bind_lvalue(),
             (1_usize),
             (temporary!(
-                __tmp_34,
-                p67_assign_fill_Element::constructor_1(__tmp_34.as_pointer(), 8)
+                __tmp_36,
+                p67_assign_fill_Element::constructor_1(__tmp_36.as_pointer(), 8)
             ))
             .bind_lvalue_const(),
         )
@@ -591,13 +794,13 @@ pub fn test_6() {
                 == 8))
     );
     {
-        temporary!(__tmp_35: Value<p67_assign_fill_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_37: Value<p67_assign_fill_Element > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::assign_fill(
             (v.as_pointer()).bind_lvalue(),
             (5_usize),
             (temporary!(
-                __tmp_35,
-                p67_assign_fill_Element::constructor_1(__tmp_35.as_pointer(), 9)
+                __tmp_37,
+                p67_assign_fill_Element::constructor_1(__tmp_37.as_pointer(), 9)
             ))
             .bind_lvalue_const(),
         )
@@ -612,7 +815,7 @@ pub fn test_6() {
                 == 9))
     );
 }
-pub fn test_7() {
+pub fn test_9() {
     object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
@@ -630,7 +833,7 @@ pub fn test_7() {
                     .read())))
     );
 }
-pub fn test_8() {
+pub fn test_10() {
     let source: Value<(Value<Option<Value<i32>>>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(((Ptr::alloc(1)).to_owned_opt()))),
         Rc::new(RefCell::new((2))),
@@ -676,6 +879,8 @@ fn main_0() -> i32 {
     ({ test_6() });
     ({ test_7() });
     ({ test_8() });
+    ({ test_9() });
+    ({ test_10() });
     return 0;
 }
 impl ConversionFunction<i64> for p38_insert_range_by_conversion_function_Ratio {
@@ -690,6 +895,34 @@ impl ConversionFunction<i32> for p38_insert_range_best_conversion_function_Level
         __return.write((({ Self::to_i16(LvalueRef::bind((from).clone())) }) as i32));
     }
 }
+impl Swappable for p63_assign_input_iterators_Input {
+    fn swap(t: LvalueRef<Self>, u: LvalueRef<Self>) {
+        let t = t.as_pointer();
+        let u = u.as_pointer();
+        swap(((t).clone()).bind_lvalue(), ((u).clone()).bind_lvalue());
+    }
+}
+impl Indirection<LvalueRef<Const<Self>>> for p63_assign_input_iterators_Input {
+    type IndirectionResult = LvalueRef<i32>;
+    fn indirection(a: LvalueRef<Const<Self>>) -> LvalueRef<i32> {
+        let a = a.as_pointer();
+        LvalueRef::bind(({ Self::operator_deref(LvalueRef::bind((a).clone())) }).as_pointer())
+    }
+}
+impl PrefixIncrement<LvalueRef<Self>> for p63_assign_input_iterators_Input {
+    type PrefixIncrementResult = LvalueRef<Self>;
+    fn prefix_increment(a: LvalueRef<Self>) -> LvalueRef<Self> {
+        let a = a.as_pointer();
+        LvalueRef::bind(({ Self::operator_inc_2(LvalueRef::bind((a).clone())) }).as_pointer())
+    }
+}
+impl PostfixIncrement<LvalueRef<Self>> for p63_assign_input_iterators_Input {
+    type PostfixIncrementResult = Self;
+    fn postfix_increment(__return: Ptr<Self>, a: LvalueRef<Self>) {
+        let a = a.as_pointer();
+        __return.write(({ Self::operator_post_inc_3(LvalueRef::bind((a).clone()), 0) }));
+    }
+}
 impl Constructor<(RvalueRef<Self>,)> for p67_assign_fill_Element {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
@@ -702,6 +935,44 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for p67_assign_fill_Element {
         let (args,) = __args;
         let args = args.as_pointer();
         p67_assign_fill_Element::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for p63_assign_input_iterators_Input {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
+impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p63_assign_input_iterators_Input
+{
+    type EqualResult = bool;
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(
+            ({ Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
+        );
+    }
+}
+impl NotEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p63_assign_input_iterators_Input
+{
+    type NotEqualResult = bool;
+    fn not_equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(
+            ({ Self::operator_ne(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
+        );
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for p63_assign_input_iterators_Input {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
     }
 }
 pub fn __cpp2rust_init_globals() {}

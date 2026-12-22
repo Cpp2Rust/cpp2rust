@@ -25,12 +25,38 @@ fn t15<T1>() -> Ptr<bool> {
     Ptr::null()
 }
 
+// TODO: LvalueRef<T1>
 fn t13<T1: ByteRepr>() -> Ptr<T1> {
     Ptr::null()
 }
 
+// TODO: LvalueRef<Const<T1>>
 fn t14<T1: ByteRepr>() -> Ptr<T1> {
     Ptr::null()
+}
+
+fn t9() -> usize {
+    0_usize
+}
+
+fn t10<T1: ZeroInitialization>() -> T1 {
+    ZeroInitialization::zero_init()
+}
+
+fn t17<T1: ByteRepr>() -> Ptr<T1> {
+    Ptr::null()
+}
+
+fn t18<T1: ByteRepr>() -> Ptr<T1> {
+    Ptr::null()
+}
+
+fn t19() -> isize {
+    0_isize
+}
+
+fn t20<T1, T2: ZeroInitialization>() -> T2 {
+    ZeroInitialization::zero_init()
 }
 
 fn f38(ret: Ptr<CxxVector<bool, CxxAllocator<bool>>>, a0: usize, a1: LvalueRef<Const<bool>>) {
@@ -752,4 +778,23 @@ where
     T3: Predicate<LvalueRef<T1>>,
 {
     CxxVector::erase_if(a0, a1)
+}
+
+fn f157<
+    T1: AssignableFrom<<T3 as Indirection>::IndirectionResult>
+        + Cpp17Erasable<T2>
+        + ZeroInitialization
+        + ByteRepr,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize>
+        + Cpp17AllocatorConstruct<T1, (<T3 as Indirection>::IndirectionResult,)>,
+    T3: CppInputIterator<T4> + IteratorTraits,
+    T4: ByteRepr,
+>(
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: ParameterObject<T3>,
+    a2: ParameterObject<T3>,
+) where
+    T3::IteratorCategory: RangeAssignment<T1, T2, T3, T4>,
+{
+    CxxVector::assign_iterators(a0, a1, a2)
 }

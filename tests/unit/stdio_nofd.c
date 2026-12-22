@@ -43,7 +43,20 @@ static void test_fgets_getc(void) {
   assert(fgets(buf, 8, fp) != NULL);
   assert(memcmp(buf, "2\n", 3) == 0);
   assert(fgets(buf, 8, fp) == NULL);
+
+  FILE *writer = fopen(path, "ab");
+  assert(writer != NULL);
+  assert(fputc(255, writer) == 255);
+  assert(fclose(writer) == 0);
   assert(getc(fp) == EOF);
+  buf[0] = 'x';
+  assert(fread(buf, 1, 1, fp) == 0);
+  assert(buf[0] == 'x');
+  assert(feof(fp) && !ferror(fp));
+  assert(ftell(fp) == 12);
+  assert(fseek(fp, 0, SEEK_CUR) == 0);
+  assert(!feof(fp));
+  assert(getc(fp) == 255);
   assert(fclose(fp) == 0);
   assert(unlink(path) == 0);
 }
