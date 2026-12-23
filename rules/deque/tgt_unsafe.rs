@@ -67,11 +67,11 @@ unsafe fn f10<'a, T1: CopyConstructible>(
     a0
 }
 
-unsafe fn f11<'a, T1>(a0: LvalueRef<Vec<T1>>, a1: RvalueRef<Vec<T1>>) -> &'a mut Vec<T1>
+unsafe fn f11<T1>(a0: LvalueRef<Vec<T1>>, a1: RvalueRef<Vec<T1>>) -> *mut Vec<T1>
 where
     Vec<T1>: MoveAssignable,
 {
-    &mut *MoveAssignable::move_assign(a0, a1).as_ptr()
+    MoveAssignable::move_assign(a0, a1).as_ptr()
 }
 
 unsafe fn f12<

@@ -129,12 +129,9 @@ unsafe fn main_0() -> i32 {
                 let __last = (temporary!(__tmp_4 = input.as_mut_ptr().offset((3) as isize)))
                     .bind_parameter_object()
                     .as_ptr();
-                let __out = (temporary!(
-                    __tmp_5,
-                    (&raw mut __tmp_5).write(CxxVector::begin((&mut widened).bind_lvalue()))
-                ))
-                .bind_parameter_object()
-                .as_ptr();
+                let __out = (temporary!(__tmp_5 = CxxVector::begin((&mut widened).bind_lvalue())))
+                    .bind_parameter_object()
+                    .as_ptr();
                 while NotEqualComparable::is_not_equal(
                     __first.bind_lvalue_const(),
                     __last.bind_lvalue_const(),
@@ -178,12 +175,10 @@ unsafe fn main_0() -> i32 {
                 let __last = (temporary!(__tmp_8 = input.as_mut_ptr().offset((3) as isize)))
                     .bind_parameter_object()
                     .as_ptr();
-                let __out = (temporary!(
-                    __tmp_9,
-                    (&raw mut __tmp_9).write(CxxVector::begin((&mut constructed).bind_lvalue()))
-                ))
-                .bind_parameter_object()
-                .as_ptr();
+                let __out =
+                    (temporary!(__tmp_9 = CxxVector::begin((&mut constructed).bind_lvalue())))
+                        .bind_parameter_object()
+                        .as_ptr();
                 while NotEqualComparable::is_not_equal(
                     __first.bind_lvalue_const(),
                     __last.bind_lvalue_const(),
@@ -220,12 +215,10 @@ unsafe fn main_0() -> i32 {
                 let __last = (temporary!(__tmp_11 = wide.as_mut_ptr().offset((2) as isize)))
                     .bind_parameter_object()
                     .as_ptr();
-                let __out = (temporary!(
-                    __tmp_12,
-                    (&raw mut __tmp_12).write(CxxVector::begin((&mut floating).bind_lvalue()))
-                ))
-                .bind_parameter_object()
-                .as_ptr();
+                let __out =
+                    (temporary!(__tmp_12 = CxxVector::begin((&mut floating).bind_lvalue())))
+                        .bind_parameter_object()
+                        .as_ptr();
                 while NotEqualComparable::is_not_equal(
                     __first.bind_lvalue_const(),
                     __last.bind_lvalue_const(),
@@ -259,12 +252,9 @@ unsafe fn main_0() -> i32 {
                 let __last = (temporary!(__tmp_14 = counters.as_mut_ptr().offset((2) as isize)))
                     .bind_parameter_object()
                     .as_ptr();
-                let __out = (temporary!(
-                    __tmp_15,
-                    (&raw mut __tmp_15).write(CxxVector::begin((&mut tallies).bind_lvalue()))
-                ))
-                .bind_parameter_object()
-                .as_ptr();
+                let __out = (temporary!(__tmp_15 = CxxVector::begin((&mut tallies).bind_lvalue())))
+                    .bind_parameter_object()
+                    .as_ptr();
                 while NotEqualComparable::is_not_equal(
                     __first.bind_lvalue_const(),
                     __last.bind_lvalue_const(),
@@ -299,12 +289,9 @@ unsafe fn main_0() -> i32 {
                 let __last = (temporary!(__tmp_17 = const_counters.offset((2) as isize)))
                     .bind_parameter_object()
                     .as_ptr();
-                let __out = (temporary!(
-                    __tmp_18,
-                    (&raw mut __tmp_18).write(CxxVector::begin((&mut tallies).bind_lvalue()))
-                ))
-                .bind_parameter_object()
-                .as_ptr();
+                let __out = (temporary!(__tmp_18 = CxxVector::begin((&mut tallies).bind_lvalue())))
+                    .bind_parameter_object()
+                    .as_ptr();
                 while NotEqualComparable::is_not_equal(
                     __first.bind_lvalue_const(),
                     __last.bind_lvalue_const(),

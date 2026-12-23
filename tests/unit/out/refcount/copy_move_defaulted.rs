@@ -579,17 +579,11 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(a, Explicit::constructor_1(1));
     let b: Value<Explicit> = Rc::new(RefCell::new((*a.borrow()).clone()));
-    let _dtor_b = std::mem::DropGuard::new(b.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_b = DestroyGuard::new(&b);
     let c: Value<Explicit> = Rc::new(RefCell::new((*a.borrow()).clone()));
-    let _dtor_c = std::mem::DropGuard::new(c.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_c = DestroyGuard::new(&c);
     let d: Value<Explicit> = Rc::new(RefCell::new((*a.borrow()).clone()));
-    let _dtor_d = std::mem::DropGuard::new(d.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_d = DestroyGuard::new(&d);
     assert!(
         ((({
             same_0(
@@ -827,9 +821,7 @@ fn main_0() -> i32 {
         );
     });
     let c2: Value<Copyable> = Rc::new(RefCell::new((*c1.borrow()).clone()));
-    let _dtor_c2 = std::mem::DropGuard::new(c2.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_c2 = DestroyGuard::new(&c2);
     object!(
         c3,
         Copyable::constructor_3(RvalueRef::bind(c1.as_pointer()))

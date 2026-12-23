@@ -943,10 +943,89 @@ impl_trivial_copy_move!(
     std::rc::Rc<dyn std::any::Any>,
 );
 
-// TODO: assign a pair memberwise, with the assignment members of A and B, and
-// then remove Clone from LvalueRef and RvalueRef.
-impl_copy_by_clone!(<A, B> (A, B));
-impl_move_by_clone!(<A, B> (A, B));
+// TODO: remove Clone from LvalueRef and RvalueRef.
+impl<A: CopyAssignable + ByteRepr, B: CopyAssignable + ByteRepr> CopyAssignable
+    for (Value<A>, Value<B>)
+{
+    fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
+        let (a, b) = pair_members(&this.as_pointer());
+        let (src_a, src_b) = pair_members(&src.as_pointer());
+        A::copy_assign(LvalueRef::bind(a), LvalueRef::bind(src_a));
+        B::copy_assign(LvalueRef::bind(b), LvalueRef::bind(src_b));
+        this
+    }
+}
+
+impl<A: MoveAssignable + ByteRepr, B: MoveAssignable + ByteRepr> MoveAssignable
+    for (Value<A>, Value<B>)
+{
+    fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> LvalueRef<Self> {
+        let (a, b) = pair_members(&this.as_pointer());
+        let (src_a, src_b) = pair_members(&src.as_pointer());
+        A::move_assign(LvalueRef::bind(a), RvalueRef::bind(src_a));
+        B::move_assign(LvalueRef::bind(b), RvalueRef::bind(src_b));
+        this
+    }
+}
+
+impl<A: Swappable, B: Swappable> Swappable for (Value<A>, Value<B>) {
+    fn swap(this: LvalueRef<Self>, other: LvalueRef<Self>) {
+        let (a, b) = pair_members(&this.as_pointer());
+        let (other_a, other_b) = pair_members(&other.as_pointer());
+        A::swap(LvalueRef::bind(a), LvalueRef::bind(other_a));
+        B::swap(LvalueRef::bind(b), LvalueRef::bind(other_b));
+    }
+}
+
+fn pair_members<A: ByteRepr, B: ByteRepr>(pair: &Ptr<(Value<A>, Value<B>)>) -> (Ptr<A>, Ptr<B>) {
+    pair.with(|p| (p.0.as_pointer(), p.1.as_pointer()))
+}
+
+impl<A: CopyAssignableUnsafe, B: CopyAssignableUnsafe> CopyAssignableUnsafe for (A, B) {
+    unsafe fn copy_assign(
+        this: LvalueRefUnsafe<Self>,
+        src: LvalueRefUnsafe<Const<Self>>,
+    ) -> LvalueRefUnsafe<Self> {
+        let (dst, src) = (this.as_ptr(), src.as_const_ptr());
+        unsafe {
+            A::copy_assign(
+                LvalueRefUnsafe::bind(&raw mut (*dst).0),
+                LvalueRefUnsafe::bind(&raw const (*src).0),
+            );
+            B::copy_assign(
+                LvalueRefUnsafe::bind(&raw mut (*dst).1),
+                LvalueRefUnsafe::bind(&raw const (*src).1),
+            );
+        }
+        this
+    }
+}
+
+impl<A: MoveAssignableUnsafe, B: MoveAssignableUnsafe> MoveAssignableUnsafe for (A, B) {
+    unsafe fn move_assign(
+        this: LvalueRefUnsafe<Self>,
+        src: RvalueRefUnsafe<Self>,
+    ) -> LvalueRefUnsafe<Self> {
+        let (dst, src) = (this.as_ptr(), src.as_ptr());
+        unsafe {
+            A::move_assign(
+                LvalueRefUnsafe::bind(&raw mut (*dst).0),
+                RvalueRefUnsafe::bind(&raw mut (*src).0),
+            );
+            B::move_assign(
+                LvalueRefUnsafe::bind(&raw mut (*dst).1),
+                RvalueRefUnsafe::bind(&raw mut (*src).1),
+            );
+        }
+        this
+    }
+}
+
+impl<A, B> SwappableUnsafe for (A, B) {
+    unsafe fn swap(this: LvalueRefUnsafe<Self>, other: LvalueRefUnsafe<Self>) {
+        unsafe { std::ptr::swap(this.as_ptr(), other.as_ptr()) }
+    }
+}
 
 impl<A: TriviallyCopyConstructible, B: TriviallyCopyConstructible> TriviallyCopyConstructible
     for (Value<A>, Value<B>)
@@ -1000,27 +1079,23 @@ where
     }
 }
 
-impl<A: TriviallyCopyAssignable, B: TriviallyCopyAssignable> TriviallyCopyAssignable for (A, B) where
-    Self: Clone + ByteRepr
+impl<A: TriviallyCopyAssignable + ByteRepr, B: TriviallyCopyAssignable + ByteRepr>
+    TriviallyCopyAssignable for (Value<A>, Value<B>)
 {
 }
 
-impl<A: TriviallyMoveAssignable, B: TriviallyMoveAssignable> TriviallyMoveAssignable for (A, B) where
-    Self: Clone + ByteRepr
+impl<A: TriviallyMoveAssignable + ByteRepr, B: TriviallyMoveAssignable + ByteRepr>
+    TriviallyMoveAssignable for (Value<A>, Value<B>)
 {
 }
 
 impl<A: TriviallyCopyAssignableUnsafe, B: TriviallyCopyAssignableUnsafe>
     TriviallyCopyAssignableUnsafe for (A, B)
-where
-    Self: Clone,
 {
 }
 
 impl<A: TriviallyMoveAssignableUnsafe, B: TriviallyMoveAssignableUnsafe>
     TriviallyMoveAssignableUnsafe for (A, B)
-where
-    Self: Clone,
 {
 }
 

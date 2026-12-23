@@ -32,9 +32,7 @@ unsafe fn main_0(mut argc: i32, mut argv: *mut *mut libc::c_char) -> i32 {
         )
         .to_vec()
     };
-    let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_s = DestroyGuard::new(&raw mut s);
     assert!(((argc) == (1)));
     assert!((((s).len() - 1) > (0_usize)));
     assert!((((argc) + ((((s).len() - 1) > (0_usize)) as i32)) == (2)));

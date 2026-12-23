@@ -24,7 +24,7 @@ pub unsafe fn hint_1(
 ) {
     (*calls).prefix_inc();
     (*CxxVector::element((v).bind_lvalue(), (2_usize))) = 7;
-    (__return).write((*m).end());
+    __return.write((*m).end());
     return;
 }
 pub fn main() {
@@ -39,9 +39,7 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((select_receiver) >= (0)) {
             'for_body: {
                 let mut m: Map<i32, (i32, CxxVector<i32>)> = Map::new();
-                let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
-                    Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-                });
+                let _dtor_m = DestroyGuard::new(&raw mut m);
                 object!(v, (CxxVector<i32>), |v| Constructor::construct(
                     (v),
                     (

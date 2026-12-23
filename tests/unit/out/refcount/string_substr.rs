@@ -46,9 +46,7 @@ fn main_0() -> i32 {
         __bytes.push(0);
         __bytes
     }));
-    let _dtor_s = std::mem::DropGuard::new(s.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_s = DestroyGuard::new(&s);
     let calls: Value<i32> = Rc::new(RefCell::new(0));
     let out: Value<Vec<i8>> = Rc::new(RefCell::new(
         match (
@@ -70,9 +68,7 @@ fn main_0() -> i32 {
             }),
         },
     ));
-    let _dtor_out = std::mem::DropGuard::new(out.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_out = DestroyGuard::new(&out);
     printf!(b"receiver: %s %d\n", (out.decay()), (*calls.borrow()));
     (*calls.borrow_mut()) = 0;
     {
@@ -193,9 +189,7 @@ fn main_0() -> i32 {
         __bytes.push(0);
         __bytes
     }));
-    let _dtor_field = std::mem::DropGuard::new(field.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_field = DestroyGuard::new(&field);
     let text: Value<Text> = Rc::new(RefCell::new(Text {
         value: field.as_pointer(),
     }));

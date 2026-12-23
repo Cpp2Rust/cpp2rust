@@ -271,9 +271,7 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((CxxVector::size((&mut row).bind_lvalue_const())) == (3_usize)));
     let mut d: Vec<i32> = Vec::new();
-    let _dtor_d = std::mem::DropGuard::new(&raw mut d, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_d = DestroyGuard::new(&raw mut d);
     let mut first: i32 = 1;
     let mut last: i32 = 2;
     (d).push((first));

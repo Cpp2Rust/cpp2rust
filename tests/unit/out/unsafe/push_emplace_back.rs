@@ -435,11 +435,8 @@ pub unsafe fn push_addresses_23(
 ) {
     let chunks = (chunks.as_ptr() as *mut CxxVector<Chunk>);
     {
-        object!(__begin1, (RandomAccessIterator<Chunk>), |__begin1| {
-            (__begin1).write(CxxVector::begin((chunks).bind_lvalue()))
-        });
-        object!(__end1, (RandomAccessIterator<Chunk>), |__end1| (__end1)
-            .write(CxxVector::end((chunks).bind_lvalue())));
+        let mut __begin1: RandomAccessIterator<Chunk> = CxxVector::begin((chunks).bind_lvalue());
+        let mut __end1: RandomAccessIterator<Chunk> = CxxVector::end((chunks).bind_lvalue());
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
@@ -586,9 +583,7 @@ unsafe fn main_0() -> i32 {
             && (((*CxxVector::element((&mut pairs).bind_lvalue(), (3_usize))).second) == (10)))
     );
     let mut queue: Vec<Pair> = Vec::new();
-    let _dtor_queue = std::mem::DropGuard::new(&raw mut queue, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_queue = DestroyGuard::new(&raw mut queue);
     emplace_deque_9((&mut queue as *mut Vec<Pair>));
     assert!((((((queue)[0]).first) == (6)) && ((((queue)[0]).second) == (14))));
     assert!(
@@ -621,9 +616,7 @@ unsafe fn main_0() -> i32 {
                 == (14)))
     );
     let mut owners: Vec<Owner> = Vec::new();
-    let _dtor_owners = std::mem::DropGuard::new(&raw mut owners, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_owners = DestroyGuard::new(&raw mut owners);
     {
         temporary!(__tmp_6: Owner = ZeroInitialization::zero_init());
         deque_emplace_back::<Owner, CxxAllocator<Owner>, _, _>(
@@ -670,9 +663,7 @@ unsafe fn main_0() -> i32 {
             && ((*CxxVector::element((&mut ints).bind_lvalue(), (2_usize))) == (10)))
     );
     let mut ints_queue: Vec<i32> = Vec::new();
-    let _dtor_ints_queue = std::mem::DropGuard::new(&raw mut ints_queue, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_ints_queue = DestroyGuard::new(&raw mut ints_queue);
     (*deque_emplace_back::<i32, CxxAllocator<i32>, _, _>((ints_queue).as_mut(), 2)) += 3;
     assert!((((ints_queue)[0]) == (5)));
     object!(more_pairs, (CxxVector<Pair>), |more_pairs| {

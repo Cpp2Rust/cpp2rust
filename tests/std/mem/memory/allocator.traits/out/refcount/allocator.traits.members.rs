@@ -363,36 +363,29 @@ pub fn test_11() {
     CxxVector::reserve((w.as_pointer()).bind_lvalue(), (8_usize));
     allocator_constructed_9.with(|rc| *rc.borrow_mut() = 0);
     {
-        temporary!(__tmp_2: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_1: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            let __v: Value<RandomAccessIterator<i32>> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            (__v.as_pointer()).write(CxxVector::insert_iterators(
-                (w.as_pointer()).bind_lvalue(),
-                (temporary!(
-                    __tmp_1,
-                    Constructor::construct(
-                        (__tmp_1.as_pointer()),
-                        ((temporary!(
-                            __tmp_2,
-                            (__tmp_2.as_pointer())
-                                .write(CxxVector::end((w.as_pointer()).bind_lvalue()))
-                        ))
-                        .bind_lvalue_const(),)
+        CxxVector::insert_iterators(
+            (w.as_pointer()).bind_lvalue(),
+            (temporary!(
+                __tmp_1,
+                Constructor::construct(
+                    (__tmp_1.as_pointer()),
+                    (
+                        ((Rc::new(RefCell::new(CxxVector::end((w.as_pointer()).bind_lvalue()))))
+                            .as_pointer())
+                        .bind_lvalue_const(),
                     )
-                ))
+                )
+            ))
+            .bind_parameter_object(),
+            ((Rc::new(RefCell::new(p6_construct_member_Input { p: src.decay() }))).as_pointer())
                 .bind_parameter_object(),
-                ((Rc::new(RefCell::new(p6_construct_member_Input { p: src.decay() })))
-                    .as_pointer())
-                .bind_parameter_object(),
-                ((Rc::new(RefCell::new(p6_construct_member_Input {
-                    p: src.decay().offset((3) as isize),
-                })))
-                .as_pointer())
-                .bind_parameter_object(),
-            ));
-        }
+            ((Rc::new(RefCell::new(p6_construct_member_Input {
+                p: src.decay().offset((3) as isize),
+            })))
+            .as_pointer())
+            .bind_parameter_object(),
+        )
     };
     assert!(
         (((CxxVector::size((w.as_pointer()).bind_lvalue_const()) == 3_usize)
@@ -482,12 +475,12 @@ pub fn test_15() {
         Constructor::construct((u.clone()), ((v.as_pointer()).bind_lvalue_const(),))
     });
     {
-        temporary!(__tmp_3: Value<FullAlloc_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_2: Value<FullAlloc_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (temporary!(
-                __tmp_3,
+                __tmp_2,
                 Constructor::construct(
-                    (__tmp_3.as_pointer()),
+                    (__tmp_2.as_pointer()),
                     (CxxVector::get_allocator(
                         (u.as_pointer()).bind_lvalue_const()
                     ),)

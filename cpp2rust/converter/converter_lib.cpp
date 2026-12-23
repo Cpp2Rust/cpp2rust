@@ -3208,6 +3208,13 @@ const clang::Expr *IgnoreTransparentStdCall(clang::ASTContext &ctx,
   return expr;
 }
 
+bool MayReferToObject(const clang::Expr *expr) {
+  auto type = expr->getType();
+  return expr->isGLValue() ||
+         !(type->isVoidType() || type->isArithmeticType() ||
+           type->isEnumeralType() || type->isNullPtrType());
+}
+
 bool IsTemporaryObject(clang::ASTContext &ctx, const clang::Expr *expr) {
   const auto *operand = IgnoreTransparentStdCall(ctx, expr);
   if (operand != expr) {

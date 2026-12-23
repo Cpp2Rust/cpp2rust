@@ -512,12 +512,12 @@ pub fn push_addresses_23(
 ) {
     let chunks = chunks.as_pointer();
     {
-        object!(__begin1, (RandomAccessIterator<Chunk>), |__begin1| {
-            (__begin1.clone()).write(CxxVector::begin(((chunks).clone()).bind_lvalue()))
-        });
-        object!(__end1, (RandomAccessIterator<Chunk>), |__end1| (__end1
-            .clone())
-        .write(CxxVector::end(((chunks).clone()).bind_lvalue())));
+        let __begin1: Value<RandomAccessIterator<Chunk>> = Rc::new(RefCell::new(CxxVector::begin(
+            ((chunks).clone()).bind_lvalue(),
+        )));
+        let __end1: Value<RandomAccessIterator<Chunk>> = Rc::new(RefCell::new(CxxVector::end(
+            ((chunks).clone()).bind_lvalue(),
+        )));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
@@ -721,9 +721,7 @@ fn main_0() -> i32 {
                 == 10))
     );
     let queue: Value<Vec<Pair>> = Rc::new(RefCell::new(Vec::new()));
-    let _dtor_queue = std::mem::DropGuard::new(queue.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_queue = DestroyGuard::new(&queue);
     ({ emplace_deque_9((queue.as_pointer())) });
     assert!(
         ((queue.decay().with(|__s| __s.first) == 6)
@@ -763,9 +761,7 @@ fn main_0() -> i32 {
         })
     );
     let owners: Value<Vec<Owner>> = Rc::new(RefCell::new(Vec::new()));
-    let _dtor_owners = std::mem::DropGuard::new(owners.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_owners = DestroyGuard::new(&owners);
     {
         temporary!(__tmp_6: Value<Owner > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         deque_emplace_back::<Owner, CxxAllocator<Owner>, _, _>(
@@ -816,9 +812,7 @@ fn main_0() -> i32 {
             && ((CxxVector::element((ints.as_pointer()).bind_lvalue(), (2_usize)).read()) == 10))
     );
     let ints_queue: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
-    let _dtor_ints_queue = std::mem::DropGuard::new(ints_queue.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_ints_queue = DestroyGuard::new(&ints_queue);
     {
         deque_emplace_back::<i32, CxxAllocator<i32>, _, _>(
             (ints_queue.as_pointer()).bind_lvalue(),

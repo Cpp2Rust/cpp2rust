@@ -21,8 +21,7 @@ unsafe fn main_0() -> i32 {
                 .bind_parameter_object(),
         )
     ));
-    object!(p, (RandomAccessIterator<i32>), |p| (p)
-        .write(CxxVector::begin((&mut v).bind_lvalue())));
+    let mut p: RandomAccessIterator<i32> = CxxVector::begin((&mut v).bind_lvalue());
     let r: *const i32 = &(*CxxVector::element((&mut v).bind_lvalue(), (1_usize)));
     (*((Indirection::indirection((&mut p).bind_lvalue_const())).as_ptr() as *mut i32)) = (*r);
     assert!(((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))) == (2)));

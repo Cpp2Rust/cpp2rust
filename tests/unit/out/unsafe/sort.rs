@@ -29,18 +29,12 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_1: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         {
-            let __first = (temporary!(
-                __tmp_0,
-                (&raw mut __tmp_0).write(CxxVector::begin((&mut v).bind_lvalue()))
-            ))
-            .bind_parameter_object()
-            .as_ptr();
-            let __last = (temporary!(
-                __tmp_1,
-                (&raw mut __tmp_1).write(CxxVector::end((&mut v).bind_lvalue()))
-            ))
-            .bind_parameter_object()
-            .as_ptr();
+            let __first = (temporary!(__tmp_0 = CxxVector::begin((&mut v).bind_lvalue())))
+                .bind_parameter_object()
+                .as_ptr();
+            let __last = (temporary!(__tmp_1 = CxxVector::end((&mut v).bind_lvalue())))
+                .bind_parameter_object()
+                .as_ptr();
             let mut __n: isize = 0;
             Subtraction::subtraction(
                 &raw mut __n,

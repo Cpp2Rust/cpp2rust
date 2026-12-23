@@ -12,9 +12,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let p: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(10))));
-    let _dtor_p = std::mem::DropGuard::new(p.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_p = DestroyGuard::new(&p);
     {
         ({ (*p.borrow()).as_pointer() }).with_mut(|__v| *__v = *__v + 5)
     };
@@ -25,9 +23,7 @@ fn main_0() -> i32 {
         ({ (*p.borrow()).as_pointer() }).with_mut(|__v| *__v = *__v * 2)
     };
     let q: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(1))));
-    let _dtor_q = std::mem::DropGuard::new(q.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_q = DestroyGuard::new(&q);
     let mut sum: i32 =
         ((({ (*p.borrow()).as_pointer() }).read()) + (({ (*q.borrow()).as_pointer() }).read()));
     assert!((sum == 25));

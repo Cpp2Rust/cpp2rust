@@ -169,13 +169,9 @@ fn main_0() -> i32 {
             },
             || {}
         )));
-        let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-        });
+        let _dtor_m = DestroyGuard::new(&m);
         let m2: Value<FnPtr<fn()>> = Rc::new(RefCell::new((*m.borrow()).move_from()));
-        let _dtor_m2 = std::mem::DropGuard::new(m2.clone(), |__p| {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-        });
+        let _dtor_m2 = DestroyGuard::new(&m2);
     }
     assert!((drops_0.with(|rc| *rc.borrow()) == 2));
     {
@@ -187,13 +183,9 @@ fn main_0() -> i32 {
             },
             || {}
         )));
-        let _dtor_k = std::mem::DropGuard::new(k.clone(), |__p| {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-        });
+        let _dtor_k = DestroyGuard::new(&k);
         let k2: Value<FnPtr<fn()>> = Rc::new(RefCell::new((*k.borrow()).copy_from()));
-        let _dtor_k2 = std::mem::DropGuard::new(k2.clone(), |__p| {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-        });
+        let _dtor_k2 = DestroyGuard::new(&k2);
     }
     assert!((drops_0.with(|rc| *rc.borrow()) == 4));
     {
@@ -205,9 +197,7 @@ fn main_0() -> i32 {
             },
             || {}
         )));
-        let _dtor_inner = std::mem::DropGuard::new(inner.clone(), |__p| {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-        });
+        let _dtor_inner = DestroyGuard::new(&inner);
         let outer: Value<FnPtr<fn()>> = Rc::new(RefCell::new(lambda!(
             {
                 let inner: Value<FnPtr<fn()>> =
@@ -215,9 +205,7 @@ fn main_0() -> i32 {
             },
             || {}
         )));
-        let _dtor_outer = std::mem::DropGuard::new(outer.clone(), |__p| {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-        });
+        let _dtor_outer = DestroyGuard::new(&outer);
     }
     assert!((drops_0.with(|rc| *rc.borrow()) == 6));
     return 0;

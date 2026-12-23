@@ -263,27 +263,23 @@ pub fn test_20() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    {
-        temporary!(__tmp_0: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_1: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        stable_sort(
-            (temporary!(
-                __tmp_0,
-                (__tmp_0.as_pointer()).write(CxxVector::begin((values.as_pointer()).bind_lvalue()))
-            ))
-            .bind_parameter_object(),
-            (temporary!(
-                __tmp_1,
-                (__tmp_1.as_pointer()).write(CxxVector::end((values.as_pointer()).bind_lvalue()))
-            ))
-            .bind_parameter_object(),
-            ((Rc::new(RefCell::new(FnPtr::<
-                fn(LvalueRef<Const<i32>>, LvalueRef<Const<i32>>) -> bool,
-            >::new(descending_19))))
-            .as_pointer())
-            .bind_parameter_object(),
-        )
-    };
+    stable_sort(
+        ((Rc::new(RefCell::new(CxxVector::begin(
+            (values.as_pointer()).bind_lvalue(),
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),
+        ((Rc::new(RefCell::new(CxxVector::end(
+            (values.as_pointer()).bind_lvalue(),
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),
+        ((Rc::new(RefCell::new(FnPtr::<
+            fn(LvalueRef<Const<i32>>, LvalueRef<Const<i32>>) -> bool,
+        >::new(descending_19))))
+        .as_pointer())
+        .bind_parameter_object(),
+    );
     assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), (0_usize)).read()) == 5));
     assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), (1_usize)).read()) == 4));
     assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), (2_usize)).read()) == 3));
@@ -292,29 +288,29 @@ pub fn test_20() {
         ((CxxVector::element((values.as_pointer()).bind_lvalue(), (4_usize)).read()) == -1_i32)
     );
     {
-        temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ({
-                temporary!(__tmp_2 = Rc::new(RefCell::new(1)));
-                temporary!(__tmp_3 = Rc::new(RefCell::new(0)));
+                temporary!(__tmp_0 = Rc::new(RefCell::new(1)));
+                temporary!(__tmp_1 = Rc::new(RefCell::new(0)));
                 descending_19(
-                    LvalueRef::bind(__tmp_2.as_pointer()),
-                    LvalueRef::bind(__tmp_3.as_pointer()),
+                    LvalueRef::bind(__tmp_0.as_pointer()),
+                    LvalueRef::bind(__tmp_1.as_pointer()),
                 )
             })
         )
     };
     {
-        temporary!(__tmp_4: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_5: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (!({
-                temporary!(__tmp_4 = Rc::new(RefCell::new(-1_i32)));
-                temporary!(__tmp_5 = Rc::new(RefCell::new(0)));
+                temporary!(__tmp_2 = Rc::new(RefCell::new(-1_i32)));
+                temporary!(__tmp_3 = Rc::new(RefCell::new(0)));
                 descending_19(
-                    LvalueRef::bind(__tmp_4.as_pointer()),
-                    LvalueRef::bind(__tmp_5.as_pointer()),
+                    LvalueRef::bind(__tmp_2.as_pointer()),
+                    LvalueRef::bind(__tmp_3.as_pointer()),
                 )
             }))
         )

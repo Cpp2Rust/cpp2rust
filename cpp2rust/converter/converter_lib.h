@@ -567,6 +567,9 @@ bool IsTransparentStdCall(clang::ASTContext &ctx, const clang::CallExpr *expr);
 const clang::Expr *IgnoreTransparentStdCall(clang::ASTContext &ctx,
                                             const clang::Expr *expr);
 
+// Whether the value of the expression may be, or hold, a pointer or reference.
+bool MayReferToObject(const clang::Expr *expr);
+
 bool IsTemporaryObject(clang::ASTContext &ctx, const clang::Expr *expr);
 
 bool ContainsVAArgExpr(const clang::Stmt *stmt);

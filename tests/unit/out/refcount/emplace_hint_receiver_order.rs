@@ -27,8 +27,7 @@ pub fn hint_1(
         __v.prefix_inc();
     });
     CxxVector::element(((v).clone()).bind_lvalue(), (2_usize)).write(7);
-    (__return.clone())
-        .write((m).with(|__m: &Map<i32, (Value<i32>, Value<CxxVector<i32>>)>| __m.end()));
+    __return.write(Map::end(((m).clone())));
     return;
 }
 pub fn main() {
@@ -42,9 +41,7 @@ fn main_0() -> i32 {
             'for_body: {
                 let m: Value<Map<i32, (Value<i32>, Value<CxxVector<i32>>)>> =
                     Rc::new(RefCell::new(Map::new()));
-                let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
-                    Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-                });
+                let _dtor_m = DestroyGuard::new(&m);
                 object!(v, (CxxVector<i32>), |v| Constructor::construct(
                     (v.clone()),
                     (((Rc::new(RefCell::new(CxxInitializerList::new(

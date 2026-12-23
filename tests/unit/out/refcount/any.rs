@@ -34,9 +34,7 @@ fn main_0() -> i32 {
             Point::constructor_1(__v.as_pointer(), 3, 4);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }))));
-    let _dtor_a = std::mem::DropGuard::new(a.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_a = DestroyGuard::new(&a);
     assert!(({ (*a.borrow()).is_some() }));
     let mut p: Ptr<Point> = {
         let mut __tmp_0 = { (a.as_pointer()) };
@@ -100,9 +98,7 @@ fn main_0() -> i32 {
     );
     let b: Value<Option<Rc<dyn std::any::Any>>> =
         Rc::new(RefCell::new(Some(new_object::<i32, _, _>(7))));
-    let _dtor_b = std::mem::DropGuard::new(b.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_b = DestroyGuard::new(&b);
     assert!(
         (({
             let mut __tmp_3 = { (b.as_pointer()) };

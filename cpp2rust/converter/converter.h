@@ -1273,6 +1273,9 @@ protected:
            temp->getExtendingDecl() == extending_decl_;
   }
   bool inline_temporaries_ = false;
+  // The expression is translated to a statement or a block that ends before
+  // the full-expression, and its temporaries may be used after it.
+  bool temporaries_outlive_block_ = false;
 
   // Owning temporaries needed by references bound before a rule expansion.
   std::string *full_expression_temporaries_ = nullptr;

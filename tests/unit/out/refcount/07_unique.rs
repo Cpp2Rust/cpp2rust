@@ -18,9 +18,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let f: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(8))));
-    let _dtor_f = std::mem::DropGuard::new(f.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_f = DestroyGuard::new(&f);
     ({ (*f.borrow()).as_pointer() }).write(9);
     let mut f_ptr1: Ptr<i32> = ({ (*f.borrow()).as_pointer() });
     f_ptr1.write(10);

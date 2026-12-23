@@ -9,9 +9,7 @@ use std::rc::{Rc, Weak};
 pub fn change_0(p: LvalueRef<Option<Value<i32>>>) {
     let p = p.as_pointer();
     let q: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(7))));
-    let _dtor_q = std::mem::DropGuard::new(q.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_q = DestroyGuard::new(&q);
     p.with_mut(|__b0| {
         (*__b0) = (*q.borrow_mut()).take();
     });
@@ -22,9 +20,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let a: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(5))));
-    let _dtor_a = std::mem::DropGuard::new(a.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_a = DestroyGuard::new(&a);
     ({ change_0(LvalueRef::bind(a.as_pointer())) });
     assert!(((({ (*a.borrow()).as_pointer() }).read()) == 7));
     return 0;

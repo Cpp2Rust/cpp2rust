@@ -108,6 +108,7 @@ pub mod __capture {
 }
 
 mod object;
+pub use object::{DestroyGuard, DestroyGuardUnsafe};
 // Used by object! and object_unsafe!.
 #[doc(hidden)]
 pub mod __object {
@@ -224,6 +225,7 @@ pub mod unsafe_model {
     pub use crate::CxxVectorUnsafe as CxxVector;
     pub use crate::DefaultConstructibleUnsafe as DefaultConstructible;
     pub use crate::DefaultInitializableUnsafe as DefaultInitializable;
+    pub use crate::DestroyGuardUnsafe as DestroyGuard;
     pub use crate::DestructibleUnsafe as Destructible;
     pub use crate::DivisionAssignmentUnsafe as DivisionAssignment;
     pub use crate::DivisionUnsafe as Division;

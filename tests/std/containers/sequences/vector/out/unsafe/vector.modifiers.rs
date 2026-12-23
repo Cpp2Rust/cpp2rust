@@ -336,61 +336,45 @@ pub unsafe fn test_6() {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut destructions_4)) = 0;
     (*std::cell::LazyCell::force_mut(&mut *&raw mut assignments_5)) = 0;
     {
-        temporary!(__tmp_9: RandomAccessIterator<p5_erase_range_counts_Element> = ZeroInitialization::zero_init());
         temporary!(__tmp_8: RandomAccessIterator<p5_erase_range_counts_Element> = ZeroInitialization::zero_init());
         temporary!(__tmp_7: RandomAccessIterator<p5_erase_range_counts_Element> = ZeroInitialization::zero_init());
-        temporary!(__tmp_12: RandomAccessIterator<p5_erase_range_counts_Element> = ZeroInitialization::zero_init());
-        temporary!(__tmp_11: RandomAccessIterator<p5_erase_range_counts_Element> = ZeroInitialization::zero_init());
         temporary!(__tmp_10: RandomAccessIterator<p5_erase_range_counts_Element> = ZeroInitialization::zero_init());
-        {
-            let mut __v: RandomAccessIterator<p5_erase_range_counts_Element> =
-                ZeroInitialization::zero_init();
-            (&raw mut __v).write(CxxVector::erase_range(
-                (&mut v).bind_lvalue(),
-                (temporary!(
-                    __tmp_7,
-                    Constructor::construct(
-                        (&raw mut __tmp_7),
-                        ((temporary!(
-                            __tmp_8,
-                            Addition::addition(
-                                (&raw mut __tmp_8),
-                                (temporary!(
-                                    __tmp_9,
-                                    (&raw mut __tmp_9)
-                                        .write(CxxVector::begin((&mut v).bind_lvalue()))
-                                ))
-                                .bind_lvalue_const(),
-                                (&(1_isize)).bind_lvalue_const()
-                            )
-                        ))
-                        .bind_lvalue_const(),)
-                    )
-                ))
-                .bind_parameter_object(),
-                (temporary!(
-                    __tmp_10,
-                    Constructor::construct(
-                        (&raw mut __tmp_10),
-                        ((temporary!(
-                            __tmp_11,
-                            Addition::addition(
-                                (&raw mut __tmp_11),
-                                (temporary!(
-                                    __tmp_12,
-                                    (&raw mut __tmp_12)
-                                        .write(CxxVector::begin((&mut v).bind_lvalue()))
-                                ))
-                                .bind_lvalue_const(),
-                                (&(3_isize)).bind_lvalue_const()
-                            )
-                        ))
-                        .bind_lvalue_const(),)
-                    )
-                ))
-                .bind_parameter_object(),
-            ));
-        }
+        temporary!(__tmp_9: RandomAccessIterator<p5_erase_range_counts_Element> = ZeroInitialization::zero_init());
+        CxxVector::erase_range(
+            (&mut v).bind_lvalue(),
+            (temporary!(
+                __tmp_7,
+                Constructor::construct(
+                    (&raw mut __tmp_7),
+                    ((temporary!(
+                        __tmp_8,
+                        Addition::addition(
+                            (&raw mut __tmp_8),
+                            (&mut (CxxVector::begin((&mut v).bind_lvalue()))).bind_lvalue_const(),
+                            (&(1_isize)).bind_lvalue_const()
+                        )
+                    ))
+                    .bind_lvalue_const(),)
+                )
+            ))
+            .bind_parameter_object(),
+            (temporary!(
+                __tmp_9,
+                Constructor::construct(
+                    (&raw mut __tmp_9),
+                    ((temporary!(
+                        __tmp_10,
+                        Addition::addition(
+                            (&raw mut __tmp_10),
+                            (&mut (CxxVector::begin((&mut v).bind_lvalue()))).bind_lvalue_const(),
+                            (&(3_isize)).bind_lvalue_const()
+                        )
+                    ))
+                    .bind_lvalue_const(),)
+                )
+            ))
+            .bind_parameter_object(),
+        )
     };
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut destructions_4)) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut assignments_5)) == (2)));

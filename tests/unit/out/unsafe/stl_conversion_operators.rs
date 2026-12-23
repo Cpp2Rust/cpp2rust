@@ -27,13 +27,9 @@ unsafe fn main_0() -> i32 {
         __v.push(0);
         __v
     };
-    let _dtor_p = std::mem::DropGuard::new(&raw mut p, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_p = DestroyGuard::new(&raw mut p);
     let mut s: Vec<libc::c_char> = (p);
-    let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_s = DestroyGuard::new(&raw mut s);
     assert!((((s).len() - 1) == (12_usize)));
     assert!(
         ((s) == {

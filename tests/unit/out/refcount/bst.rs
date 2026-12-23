@@ -59,45 +59,35 @@ fn main_0() -> i32 {
             right: Ptr::<node_t>::null(),
             value: 0,
         }))));
-    let _dtor_tree = std::mem::DropGuard::new(tree.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_tree = DestroyGuard::new(&tree);
     let n1: Value<Option<Value<node_t>>> =
         Rc::new(RefCell::new(Some(new_object::<node_t, _, _>(node_t {
             left: Ptr::<node_t>::null(),
             right: Ptr::<node_t>::null(),
             value: 1,
         }))));
-    let _dtor_n1 = std::mem::DropGuard::new(n1.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_n1 = DestroyGuard::new(&n1);
     let n2: Value<Option<Value<node_t>>> =
         Rc::new(RefCell::new(Some(new_object::<node_t, _, _>(node_t {
             left: Ptr::<node_t>::null(),
             right: Ptr::<node_t>::null(),
             value: 2,
         }))));
-    let _dtor_n2 = std::mem::DropGuard::new(n2.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_n2 = DestroyGuard::new(&n2);
     let n3: Value<Option<Value<node_t>>> =
         Rc::new(RefCell::new(Some(new_object::<node_t, _, _>(node_t {
             left: Ptr::<node_t>::null(),
             right: Ptr::<node_t>::null(),
             value: 3,
         }))));
-    let _dtor_n3 = std::mem::DropGuard::new(n3.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_n3 = DestroyGuard::new(&n3);
     let n4: Value<Option<Value<node_t>>> =
         Rc::new(RefCell::new(Some(new_object::<node_t, _, _>(node_t {
             left: Ptr::<node_t>::null(),
             right: Ptr::<node_t>::null(),
             value: 4,
         }))));
-    let _dtor_n4 = std::mem::DropGuard::new(n4.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_n4 = DestroyGuard::new(&n4);
     let mut ptr1: Ptr<node_t> = ({ (*tree.borrow()).as_pointer() });
     ptr1 = ({ insert_1((ptr1).clone(), ({ (*n1.borrow()).as_pointer() })) });
     ptr1 = ({ insert_1((ptr1).clone(), ({ (*n2.borrow()).as_pointer() })) });

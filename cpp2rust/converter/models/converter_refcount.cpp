@@ -895,10 +895,7 @@ bool ConverterRefCount::VisitVarDecl(clang::VarDecl *decl) {
 }
 
 std::string ConverterRefCount::DestructorGuard(std::string_view name) {
-  return std::format("std::mem::DropGuard::new({}.clone(), "
-                     "|__p| Destructible::destroy("
-                     "ReferenceBinding::bind_lvalue(__p.as_pointer())))",
-                     name);
+  return std::format("DestroyGuard::new(&{})", name);
 }
 
 std::string ConverterRefCount::StaticDestructorCall(std::string_view name) {

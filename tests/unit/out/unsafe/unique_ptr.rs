@@ -50,13 +50,9 @@ impl Pair {
 pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Box<SafePointer>>>) {
     let safe_ptr = (safe_ptr.as_ptr() as *mut Option<Box<SafePointer>>);
     let mut x1: Option<Box<i32>> = Some(new_object::<i32, _, _>(0));
-    let _dtor_x1 = std::mem::DropGuard::new(&raw mut x1, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_x1 = DestroyGuard::new(&raw mut x1);
     let mut x2: Option<Box<i32>> = Some(new_object::<i32, _, _>(0));
-    let _dtor_x2 = std::mem::DropGuard::new(&raw mut x2, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_x2 = DestroyGuard::new(&raw mut x2);
     (*(x2)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = 1;
@@ -89,13 +85,9 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Box<SafePointe
         })),
     ));
     let mut x3: Option<Box<i32>> = Some(new_object::<i32, _, _>(10));
-    let _dtor_x3 = std::mem::DropGuard::new(&raw mut x3, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_x3 = DestroyGuard::new(&raw mut x3);
     let mut x4: Option<Box<i32>> = Some(new_object::<i32, _, _>(20));
-    let _dtor_x4 = std::mem::DropGuard::new(&raw mut x4, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_x4 = DestroyGuard::new(&raw mut x4);
     (*(x3)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = ((*(x3)
@@ -116,9 +108,7 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Box<SafePointe
         x: (*raw_ptr2),
         y: 5,
     }));
-    let _dtor_pair = std::mem::DropGuard::new(&raw mut pair, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_pair = DestroyGuard::new(&raw mut pair);
     Pair::inc(
         LvalueRef::bind(
             &raw mut (*(pair)
@@ -151,15 +141,11 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Box<SafePointe
 pub unsafe fn Consume_1(safe_ptr: ParameterObject<Option<Box<SafePointer>>>) -> i32 {
     let safe_ptr = (safe_ptr.as_ptr() as *mut Option<Box<SafePointer>>);
     let mut x: Option<Box<SafePointer>> = (*safe_ptr).take();
-    let _dtor_x = std::mem::DropGuard::new(&raw mut x, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_x = DestroyGuard::new(&raw mut x);
     let mut p: Option<Box<Pair>> = Some(Box::from_raw(
         (Box::leak(Box::new(<Pair>::default())) as *mut Pair),
     ));
-    let _dtor_p = std::mem::DropGuard::new(&raw mut p, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_p = DestroyGuard::new(&raw mut p);
     return ((*((*(x).as_deref().map_or(::std::ptr::null_mut(), |v| {
         v as *const SafePointer as *mut SafePointer
     }))
@@ -173,15 +159,11 @@ pub unsafe fn Consume_1(safe_ptr: ParameterObject<Option<Box<SafePointer>>>) -> 
 }
 pub unsafe fn RndStuff_2() {
     let mut x1: Option<Box<[i32]>> = None;
-    let _dtor_x1 = std::mem::DropGuard::new(&raw mut x1, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_x1 = DestroyGuard::new(&raw mut x1);
     let mut x2: Option<Box<[i32]>> = Some(Box::from_raw(
         (Box::leak((0..100_usize).map(|_| 0_i32).collect::<Box<[i32]>>())),
     ));
-    let _dtor_x2 = std::mem::DropGuard::new(&raw mut x2, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_x2 = DestroyGuard::new(&raw mut x2);
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (100)) {
@@ -226,9 +208,7 @@ pub unsafe fn RndStuff_2() {
             .map(|_| <Pair>::default())
             .collect::<Box<[_]>>(),
     );
-    let _dtor_x3 = std::mem::DropGuard::new(&raw mut x3, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_x3 = DestroyGuard::new(&raw mut x3);
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (10)) {
@@ -316,9 +296,7 @@ pub unsafe fn RndStuff_2() {
 pub unsafe fn unique_ptr_that_wraps_container_3() {
     let mut v: Option<Box<[Vec<libc::c_char>]>> =
         Some((0..(2_usize)).map(|_| vec![0]).collect::<Box<[_]>>());
-    let _dtor_v = std::mem::DropGuard::new(&raw mut v, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_v = DestroyGuard::new(&raw mut v);
     assert!(
         (((*(v)
             .as_deref()
@@ -441,25 +419,19 @@ pub unsafe fn make_unique_constructors_4() {
         Point::constructor_1(&raw mut __v, 3, 4);
         __v
     }));
-    let _dtor_simple = std::mem::DropGuard::new(&raw mut simple, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_simple = DestroyGuard::new(&raw mut simple);
     let mut lvalues: Option<Box<Point>> = Some(new_object::<Point, _, _>({
         let mut __v: Point = ZeroInitialization::zero_init();
         Point::constructor_1(&raw mut __v, k, k);
         __v
     }));
-    let _dtor_lvalues = std::mem::DropGuard::new(&raw mut lvalues, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_lvalues = DestroyGuard::new(&raw mut lvalues);
     let mut copy: Option<Box<Point>> = Some(new_object::<Point, _, _>(
         (*(simple)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point)),
     ));
-    let _dtor_copy = std::mem::DropGuard::new(&raw mut copy, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_copy = DestroyGuard::new(&raw mut copy);
     assert!(
         ((((*(simple)
             .as_deref()
@@ -494,9 +466,7 @@ pub unsafe fn make_unique_constructors_4() {
         <LvalueRef<i32>>::bind(&mut k),
         <RvalueRef<i32>>::bind(&mut (k.postfix_inc())),
     )));
-    let _dtor_reads_last = std::mem::DropGuard::new(&raw mut reads_last, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_reads_last = DestroyGuard::new(&raw mut reads_last);
     assert!(
         ((((*(reads_last)
             .as_deref()
@@ -511,9 +481,7 @@ pub unsafe fn make_unique_constructors_4() {
         Some(new_object::<SelfPointer, _, _>((<RvalueRef<i32>>::bind(
             &mut (1),
         ),)));
-    let _dtor_self_ = std::mem::DropGuard::new(&raw mut self_, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_self_ = DestroyGuard::new(&raw mut self_);
     assert!(
         (((*(self_)
             .as_deref()
@@ -528,9 +496,7 @@ pub unsafe fn make_unique_constructors_4() {
         Some(new_object::<Incremented, _, _>((<RvalueRef<i32>>::bind(
             &mut (1),
         ),)));
-    let _dtor_body = std::mem::DropGuard::new(&raw mut body, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_body = DestroyGuard::new(&raw mut body);
     assert!(
         (((*(body)
             .as_deref()
@@ -541,9 +507,7 @@ pub unsafe fn make_unique_constructors_4() {
     let mut in_place: Option<Box<MoveCounter>> = Some(new_object::<MoveCounter, _, _>((
         <RvalueRef<i32>>::bind(&mut (0)),
     )));
-    let _dtor_in_place = std::mem::DropGuard::new(&raw mut in_place, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_in_place = DestroyGuard::new(&raw mut in_place);
     let mut moved: Option<Box<MoveCounter>> = {
         temporary!(__tmp_1: MoveCounter = ZeroInitialization::zero_init());
         Some(new_object::<MoveCounter, _, _>((
@@ -553,9 +517,7 @@ pub unsafe fn make_unique_constructors_4() {
             )),
         )))
     };
-    let _dtor_moved = std::mem::DropGuard::new(&raw mut moved, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_moved = DestroyGuard::new(&raw mut moved);
     assert!(
         ((((*(in_place)
             .as_deref()
@@ -605,24 +567,16 @@ pub unsafe fn make_unique_constructors_4() {
         Point::constructor_1(&raw mut __v, (size as i32), (size as i32));
         __v
     }));
-    let _dtor_from_size = std::mem::DropGuard::new(&raw mut from_size, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_from_size = DestroyGuard::new(&raw mut from_size);
     let mut moves: Option<Box<MoveCounter>> =
         Some(new_object::<MoveCounter, _, _>((<LvalueRef<u64>>::bind(
             &mut *(&raw mut size).cast::<u64>(),
         ),)));
-    let _dtor_moves = std::mem::DropGuard::new(&raw mut moves, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_moves = DestroyGuard::new(&raw mut moves);
     let mut scalar: Option<Box<u64>> = Some(new_object::<u64, _, _>((size as u64)));
-    let _dtor_scalar = std::mem::DropGuard::new(&raw mut scalar, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_scalar = DestroyGuard::new(&raw mut scalar);
     let mut array: Option<Box<[i32]>> = Some((0..(size)).map(|_| 0_i32).collect::<Box<[_]>>());
-    let _dtor_array = std::mem::DropGuard::new(&raw mut array, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_array = DestroyGuard::new(&raw mut array);
     assert!(
         (((((*(from_size)
             .as_deref()
@@ -650,9 +604,7 @@ pub unsafe fn make_unique_constructors_4() {
     let mut counter: Option<Box<DestroyCounter>> = Some(new_object::<DestroyCounter, _, _>((
         <RvalueRef<*mut i32>>::bind(&mut (&mut destroyed as *mut i32)),
     )));
-    let _dtor_counter = std::mem::DropGuard::new(&raw mut counter, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_counter = DestroyGuard::new(&raw mut counter);
     assert!(
         (((destroyed) == (0))
             && (((*(counter)
@@ -671,18 +623,14 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut x: Option<Box<i32>> = Some(new_object::<i32, _, _>(0));
-    let _dtor_x = std::mem::DropGuard::new(&raw mut x, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_x = DestroyGuard::new(&raw mut x);
     let mut safe_ptr: Option<Box<SafePointer>> = {
         temporary!(__tmp_4: SafePointer = ZeroInitialization::zero_init());
         Some(new_object::<SafePointer, _, _>((
             <RvalueRef<SafePointer>>::bind(temporary!(__tmp_4 = SafePointer { ptr: (x).take() })),
         )))
     };
-    let _dtor_safe_ptr = std::mem::DropGuard::new(&raw mut safe_ptr, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_safe_ptr = DestroyGuard::new(&raw mut safe_ptr);
     DoStuffWithSafePointer_0(LvalueRef::bind(&mut safe_ptr));
     {
         temporary!(__tmp_5: Option<Box<SafePointer>> = ZeroInitialization::zero_init());
@@ -694,9 +642,7 @@ unsafe fn main_0() -> i32 {
         )
     };
     let mut p: Option<Box<i32>> = Some(Box::from_raw((Box::leak(Box::new(1)) as *mut i32)));
-    let _dtor_p = std::mem::DropGuard::new(&raw mut p, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_p = DestroyGuard::new(&raw mut p);
     {
         let mut __tmp_6 = { (Box::leak(Box::new(2)) as *mut i32) };
         (p) = if (__tmp_6).is_null() {

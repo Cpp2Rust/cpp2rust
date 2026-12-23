@@ -16,9 +16,7 @@ pub fn matalloc_0(
         Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
             (0..(n as usize)).map(|_| None).collect::<Box<[_]>>(),
         )))));
-    let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_m = DestroyGuard::new(&m);
     {
         let mut i: i32 = 0;
         'loop_: while (i < n) {

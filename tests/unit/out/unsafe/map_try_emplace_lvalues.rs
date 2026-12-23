@@ -263,9 +263,7 @@ unsafe fn main_0() -> i32 {
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut global_b_12)) == (1)))
     );
     let mut m: Map<i32, (i32, Item)> = Map::new();
-    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_m = DestroyGuard::new(&raw mut m);
     let mut key: i32 = 0;
     let mut counter: i32 = 0;
     {
@@ -505,9 +503,7 @@ unsafe fn main_0() -> i32 {
         (((counter) == (17)) && ((*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)) == (4)))
     );
     let mut unsigned_map: Map<i32, (i32, u32)> = Map::new();
-    let _dtor_unsigned_map = std::mem::DropGuard::new(&raw mut unsigned_map, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_unsigned_map = DestroyGuard::new(&raw mut unsigned_map);
     let mut n: u32 = !0_u32;
     let mut wrapped: (BidirectionalIterator<(i32, u32)>, bool) = {
         let __args = {
@@ -543,9 +539,7 @@ unsafe fn main_0() -> i32 {
                 == (1_u32)))
     );
     let mut changed: Map<i32, (i32, i32)> = Map::new();
-    let _dtor_changed = std::mem::DropGuard::new(&raw mut changed, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_changed = DestroyGuard::new(&raw mut changed);
     (*(changed).subscript(&(key), || 0_i32)) = 10;
     let mut effects: i32 = 0;
     let mut erased: (BidirectionalIterator<(i32, i32)>, bool) = {
@@ -577,9 +571,7 @@ unsafe fn main_0() -> i32 {
                 == (2)))
     );
     let mut pointers: Map<i32, (i32, *mut i32)> = Map::new();
-    let _dtor_pointers = std::mem::DropGuard::new(&raw mut pointers, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_pointers = DestroyGuard::new(&raw mut pointers);
     let mut p: *mut i32 = array.as_mut_ptr();
     let mut pointer: (BidirectionalIterator<(i32, *mut i32)>, bool) = {
         let __args = {
@@ -600,9 +592,7 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((hit) < (2)) {
             'for_body: {
                 let mut values: Map<i32, (i32, i32)> = Map::new();
-                let _dtor_values = std::mem::DropGuard::new(&raw mut values, |__p| unsafe {
-                    Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-                });
+                let _dtor_values = DestroyGuard::new(&raw mut values);
                 let keys: [i32; 6] = [0, 1, 2, 3, 4, 5];
                 if (hit != 0) {
                     {
@@ -710,10 +700,7 @@ unsafe fn main_0() -> i32 {
                     'loop_: while ((choose) < (2)) {
                         'for_body: {
                             let mut selected: Map<i32, (i32, Item)> = Map::new();
-                            let _dtor_selected =
-                                std::mem::DropGuard::new(&raw mut selected, |__p| unsafe {
-                                    Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-                                });
+                            let _dtor_selected = DestroyGuard::new(&raw mut selected);
                             let keys: [i32; 3] = [0, 1, 2];
                             if (hit != 0) {
                                 {
@@ -911,9 +898,7 @@ unsafe fn main_0() -> i32 {
                     }
                 }
                 let mut values: Map<i32, (i32, i32)> = Map::new();
-                let _dtor_values = std::mem::DropGuard::new(&raw mut values, |__p| unsafe {
-                    Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-                });
+                let _dtor_values = DestroyGuard::new(&raw mut values);
                 let keys: [i32; 3] = [0, 1, 2];
                 if (hit != 0) {
                     {
@@ -975,10 +960,7 @@ unsafe fn main_0() -> i32 {
                     'loop_: while ((choose) < (2)) {
                         'for_body: {
                             let mut references: Map<i32, (i32, Held)> = Map::new();
-                            let _dtor_references =
-                                std::mem::DropGuard::new(&raw mut references, |__p| unsafe {
-                                    Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-                                });
+                            let _dtor_references = DestroyGuard::new(&raw mut references);
                             let mut ordinary: i32 = 9;
                             if (hit != 0) {
                                 {
@@ -1040,10 +1022,7 @@ unsafe fn main_0() -> i32 {
                                     }))
                             );
                             let mut arrays: Map<i32, (i32, Held)> = Map::new();
-                            let _dtor_arrays =
-                                std::mem::DropGuard::new(&raw mut arrays, |__p| unsafe {
-                                    Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-                                });
+                            let _dtor_arrays = DestroyGuard::new(&raw mut arrays);
                             let ordinary_array: [i32; 2] = [9, 10];
                             if (hit != 0) {
                                 {
@@ -1114,9 +1093,7 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((hit) < (2)) {
             'for_body: {
                 let mut values: Map<i32, (i32, i32)> = Map::new();
-                let _dtor_values = std::mem::DropGuard::new(&raw mut values, |__p| unsafe {
-                    Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-                });
+                let _dtor_values = DestroyGuard::new(&raw mut values);
                 let keys: [i32; 6] = [0, 1, 2, 3, 4, 5];
                 if (hit != 0) {
                     {
@@ -1272,10 +1249,7 @@ unsafe fn main_0() -> i32 {
                     'loop_: while ((choose) < (2)) {
                         'for_body: {
                             let mut references: Map<i32, (i32, Held)> = Map::new();
-                            let _dtor_references =
-                                std::mem::DropGuard::new(&raw mut references, |__p| unsafe {
-                                    Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-                                });
+                            let _dtor_references = DestroyGuard::new(&raw mut references);
                             let mut ordinary: i32 = 9;
                             if (hit != 0) {
                                 {
@@ -1350,10 +1324,7 @@ unsafe fn main_0() -> i32 {
                                     }))
                             );
                             let mut owners: Map<i32, (i32, Held)> = Map::new();
-                            let _dtor_owners =
-                                std::mem::DropGuard::new(&raw mut owners, |__p| unsafe {
-                                    Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-                                });
+                            let _dtor_owners = DestroyGuard::new(&raw mut owners);
                             {
                                 temporary!(__tmp_45: Owner = ZeroInitialization::zero_init());
                                 {
@@ -1392,9 +1363,7 @@ unsafe fn main_0() -> i32 {
         }
     }
     let mut move_only: Map<i32, (i32, (Option<Box<Noncopy>>, i32))> = Map::new();
-    let _dtor_move_only = std::mem::DropGuard::new(&raw mut move_only, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_move_only = DestroyGuard::new(&raw mut move_only);
     let mut move_new: (
         BidirectionalIterator<(i32, (Option<Box<Noncopy>>, i32))>,
         bool,
@@ -1456,9 +1425,7 @@ unsafe fn main_0() -> i32 {
                 == (7)))
     );
     let mut strings: Map<i32, (i32, Vec<libc::c_char>)> = Map::new();
-    let _dtor_strings = std::mem::DropGuard::new(&raw mut strings, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_strings = DestroyGuard::new(&raw mut strings);
     let mut text: Vec<libc::c_char> = std::slice::from_raw_parts(
         (c"value".as_ptr()),
         (0..)
@@ -1467,9 +1434,7 @@ unsafe fn main_0() -> i32 {
             + 1,
     )
     .to_vec();
-    let _dtor_text = std::mem::DropGuard::new(&raw mut text, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_text = DestroyGuard::new(&raw mut text);
     {
         let __args =
             ((c"original".as_ptr().cast::<[libc::c_char; 9]>() as *const [libc::c_char; 9]),);

@@ -312,7 +312,8 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
   auto type = bound_type.getNonReferenceType();
   bool outer_borrows = std::exchange(borrows_, false);
   std::optional<std::string> inline_value;
-  if (inline_temporaries_ && !extended && !type.isDestructedType() &&
+  if (inline_temporaries_ && !temporaries_outlive_block_ && !extended &&
+      !type.isDestructedType() &&
       !GetTemporaryPlacementInitializer(ctx_, init, type)) {
     inline_value = TemporaryValue(init, bound_type);
     if (!isRead()) {
@@ -1193,11 +1194,7 @@ void Converter::EmitScopedDestructor(const clang::VarDecl *decl) {
 }
 
 std::string Converter::DestructorGuard(std::string_view name) {
-  return std::format(
-      "std::mem::DropGuard::new(&raw mut {}, "
-      "|__p| unsafe {{ "
-      "Destructible::destroy(ReferenceBinding::bind_lvalue(__p)) }})",
-      name);
+  return std::format("DestroyGuard::new(&raw mut {})", name);
 }
 
 bool Converter::IsPassThroughRule(clang::Expr *expr) {
@@ -2298,6 +2295,7 @@ bool Converter::VisitExprWithCleanups(clang::ExprWithCleanups *expr) {
 
 void Converter::ConvertFullExpression(llvm::function_ref<void()> convert) {
   ScopedValue inline_args(inline_temporaries_, false);
+  ScopedValue outlive(temporaries_outlive_block_, false);
   std::string declarations;
   ScopedValue scope(full_expression_temporaries_, &declarations);
   auto start = rs_code_->size();
@@ -3926,8 +3924,12 @@ void Converter::ConvertBinaryOperator(clang::BinaryOperator *expr) {
     std::string effect;
     {
       PushExprKind push(*this, ExprKind::Void);
+      ScopedValue outlive(temporaries_outlive_block_, true);
       effect = ToString(lhs);
     }
+
+    ScopedValue outlive(temporaries_outlive_block_,
+                        temporaries_outlive_block_ || MayReferToObject(rhs));
 
     // A block evaluates to a value, so the object that the right operand
     // designates is reached through a new pointer to it.
@@ -4272,6 +4274,7 @@ bool Converter::ConvertLValueConditional(clang::ConditionalOperator *expr) {
   }
   // `&(c ? a : b)` -> `c ? &a : &b`
   if (isAddrOf() && expr->isXValue()) {
+    ScopedValue outlive(temporaries_outlive_block_, true);
     auto type = ToString(ctx_.getPointerType(expr->getType()));
     auto branch = [&](clang::Expr *arg) {
       PushBrace brace(*this);
@@ -4311,6 +4314,8 @@ bool Converter::VisitConditionalOperator(clang::ConditionalOperator *expr) {
   if (ConvertLValueConditional(expr)) {
     return false;
   }
+  ScopedValue outlive(temporaries_outlive_block_,
+                      temporaries_outlive_block_ || MayReferToObject(expr));
   auto branch = [&](clang::Expr *branch_expr) {
     PushBrace brace(*this);
     ConvertConditionalBranch(branch_expr, expr->getType());
@@ -5304,6 +5309,8 @@ bool Converter::ForwardsStorage(const clang::Expr *expr,
 void Converter::ConvertConditionalIntoStorage(
     clang::ConditionalOperator *expr) {
   auto receiver = in_place_.receiver;
+  ScopedValue outlive(temporaries_outlive_block_,
+                      temporaries_outlive_block_ || MayReferToObject(expr));
   auto branch = [&](clang::Expr *branch_expr) {
     PushBrace brace(*this);
     BuildOrWriteIntoStorage(branch_expr->getType(), branch_expr, receiver);

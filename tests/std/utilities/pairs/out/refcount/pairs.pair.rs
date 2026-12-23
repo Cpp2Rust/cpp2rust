@@ -11,22 +11,11 @@ pub fn test_0() {
         Rc::new(RefCell::new(((Ptr::alloc(1)).to_owned_opt()))),
         Rc::new(RefCell::new((2))),
     )));
-    let _dtor_source = std::mem::DropGuard::new(source.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_source = DestroyGuard::new(&source);
     object!(
         target,
         ((Value<Option<Value<i32>>>, Value<i32>)),
-        |target| {
-            Constructor::construct(
-                (target.clone()).with(|__p| __p.0.as_pointer()),
-                ((*source.borrow()).0.as_pointer().bind_rvalue(),),
-            );
-            Constructor::construct(
-                (target.clone()).with(|__p| __p.1.as_pointer()),
-                ((*source.borrow()).1.as_pointer().bind_rvalue(),),
-            );
-        }
+        |target| Constructor::construct((target.clone()), ((source.as_pointer()).bind_rvalue(),))
     );
     assert!(((({ (*(*target.borrow()).0.borrow()).as_pointer() }).read()) == 1));
     assert!(({ ((*(*target.borrow()).1.borrow()) == 2) }));
@@ -35,16 +24,12 @@ pub fn test_0() {
 }
 pub fn test_1() {
     let owner: Value<Option<Value<i32>>> = Rc::new(RefCell::new((Ptr::alloc(3)).to_owned_opt()));
-    let _dtor_owner = std::mem::DropGuard::new(owner.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_owner = DestroyGuard::new(&owner);
     let moved: Value<(Value<Option<Value<i32>>>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new((cpp_move!(owner.as_pointer())))),
         Rc::new(RefCell::new((1))),
     )));
-    let _dtor_moved = std::mem::DropGuard::new(moved.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_moved = DestroyGuard::new(&moved);
     assert!((({ (*owner.borrow()).as_pointer() }).is_null()));
     assert!(((({ (*(*moved.borrow()).0.borrow()).as_pointer() }).read()) == 3));
     assert!(({ ((*(*moved.borrow()).1.borrow()) == 1) }));
@@ -53,9 +38,7 @@ pub fn test_1() {
         __bytes.push(0);
         __bytes
     }));
-    let _dtor_text = std::mem::DropGuard::new(text.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_text = DestroyGuard::new(&text);
     let moved_text: Value<(Value<Vec<i8>>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(
             (text
@@ -64,9 +47,7 @@ pub fn test_1() {
         )),
         Rc::new(RefCell::new((2))),
     )));
-    let _dtor_moved_text = std::mem::DropGuard::new(moved_text.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_moved_text = DestroyGuard::new(&moved_text);
     assert!(
         ({
             (Ptr::<i8>::from_string_literal(b"abc")).with_c_str(|__s| {
@@ -87,9 +68,7 @@ pub fn test_1() {
         Rc::new(RefCell::new(({ (*values.borrow()).clone() }))),
         Rc::new(RefCell::new((3))),
     )));
-    let _dtor_copied = std::mem::DropGuard::new(copied.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_copied = DestroyGuard::new(&copied);
     assert!((CxxVector::size((values.as_pointer()).bind_lvalue_const()) == 2_usize));
     assert!(
         ((CxxVector::size(({ (*copied.borrow()).0.as_pointer() }).bind_lvalue_const()) == 2_usize)
@@ -119,23 +98,15 @@ pub fn test_2() {
         Rc::new(RefCell::new((0))),
         Rc::new(RefCell::new(((Ptr::alloc(81)).to_owned_opt()))),
     )));
-    let _dtor_source = std::mem::DropGuard::new(source.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_source = DestroyGuard::new(&source);
     let mut original: Ptr<i32> = ({ (*(*source.borrow()).1.borrow()).as_pointer() });
     object!(
         converted,
         ((Value<i64>, Value<Option<Value<i32>>>)),
-        |converted| {
-            <i64 as Constructor<_>>::construct(
-                (converted.clone()).with(|__p| __p.0.as_pointer()),
-                ((*source.borrow()).0.as_pointer().bind_rvalue(),),
-            );
-            <Option<Value<i32>> as Constructor<_>>::construct(
-                (converted.clone()).with(|__p| __p.1.as_pointer()),
-                ((*source.borrow()).1.as_pointer().bind_rvalue(),),
-            );
-        }
+        |converted| Constructor::construct(
+            (converted.clone()),
+            ((source.as_pointer()).bind_rvalue(),)
+        )
     );
     assert!(({ ((*(*converted.borrow()).0.borrow()) == 0_i64) }));
     assert!(({ ({ (*(*converted.borrow()).1.borrow()).as_pointer() }) } == { (original).clone() }));
@@ -147,27 +118,18 @@ pub fn test_3() {
         Rc::new(RefCell::new((4))),
         Rc::new(RefCell::new(((Ptr::alloc(9)).to_owned_opt()))),
     )));
-    let _dtor_source = std::mem::DropGuard::new(source.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_source = DestroyGuard::new(&source);
     let mut original: Ptr<i32> = ({ (*(*source.borrow()).1.borrow()).as_pointer() });
     let target: Value<(Value<i64>, Value<Option<Value<i32>>>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(0_i64)),
         Rc::new(RefCell::new(None)),
     )));
-    let _dtor_target = std::mem::DropGuard::new(target.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
-    {
-        <i64 as AssignableFrom<_>>::assign_from(
-            (*target.borrow()).0.as_pointer().bind_lvalue(),
-            (*source.borrow()).0.as_pointer().bind_rvalue(),
-        );
-        <Option<Value<i32>> as AssignableFrom<_>>::assign_from(
-            (*target.borrow()).1.as_pointer().bind_lvalue(),
-            (*source.borrow()).1.as_pointer().bind_rvalue(),
-        );
-    };
+    let _dtor_target = DestroyGuard::new(&target);
+    AssignableFrom::assign_from(
+        (target.as_pointer()).bind_lvalue(),
+        (source.as_pointer()).bind_rvalue(),
+    )
+    .as_pointer();
     assert!(({ ((*(*target.borrow()).0.borrow()) == 4_i64) }));
     assert!(({ ({ (*(*target.borrow()).1.borrow()).as_pointer() }) } == { (original).clone() }));
     assert!(((({ (*(*target.borrow()).1.borrow()).as_pointer() }).read()) == 9));
@@ -187,24 +149,16 @@ pub fn test_4() {
         Rc::new(RefCell::new((0))),
     )));
     assert!(
-        (!(Cpp17EqualityComparable::is_equal(
-            (*a.borrow()).0.as_pointer().bind_lvalue_const(),
-            (*b.borrow()).0.as_pointer().bind_lvalue_const(),
-        ) && Cpp17EqualityComparable::is_equal(
-            (*a.borrow()).1.as_pointer().bind_lvalue_const(),
-            (*b.borrow()).1.as_pointer().bind_lvalue_const(),
-        )))
+        (NotEqualComparable::is_not_equal(
+            (a.as_pointer()).bind_lvalue_const(),
+            (b.as_pointer()).bind_lvalue_const()
+        ))
     );
     assert!(
-        ({
-            !(!(Cpp17EqualityComparable::is_equal(
-                (*a.borrow()).0.as_pointer().bind_lvalue_const(),
-                (*a.borrow()).0.as_pointer().bind_lvalue_const(),
-            ) && Cpp17EqualityComparable::is_equal(
-                (*a.borrow()).1.as_pointer().bind_lvalue_const(),
-                (*a.borrow()).1.as_pointer().bind_lvalue_const(),
-            )))
-        })
+        (!(NotEqualComparable::is_not_equal(
+            (a.as_pointer()).bind_lvalue_const(),
+            (a.as_pointer()).bind_lvalue_const()
+        )))
     );
     assert!(
         (LessThanComparable::is_less(
@@ -280,10 +234,11 @@ pub fn test_5() {
         Rc::new(RefCell::new((y.as_pointer()).bind_lvalue())),
         Rc::new(RefCell::new((5))),
     )));
-    {
-        assign!((*to_x.borrow()).0 = (*to_y.borrow()).0);
-        assign!((*to_x.borrow()).1 = (*to_y.borrow()).1);
-    };
+    CopyAssignable::copy_assign(
+        (to_x.as_pointer()).bind_lvalue(),
+        (to_y.as_pointer()).bind_lvalue_const(),
+    )
+    .as_pointer();
     assert!(({ ((*x.borrow()) == 2) }));
     assert!(({ ({ ((*to_x.borrow()).0.borrow().as_pointer()).clone() } == { (x.as_pointer()) }) }));
     assert!(({ ((*(*to_x.borrow()).1.borrow()) == 5) }));
@@ -299,10 +254,11 @@ pub fn test_5() {
         Rc::new(RefCell::new((v.as_pointer()))),
         Rc::new(RefCell::new((5))),
     )));
-    {
-        assign!((*at_u.borrow()).0 = (*at_v.borrow()).0);
-        assign!((*at_u.borrow()).1 = (*at_v.borrow()).1);
-    };
+    CopyAssignable::copy_assign(
+        (at_u.as_pointer()).bind_lvalue(),
+        (at_v.as_pointer()).bind_lvalue_const(),
+    )
+    .as_pointer();
     assert!(({ ((*u.borrow()) == 1) }));
     assert!(({ ({ (*(*at_u.borrow()).0.borrow()).clone() } == { (v.as_pointer()) }) }));
 }
@@ -317,10 +273,11 @@ pub fn test_6() {
         Rc::new(RefCell::new((y.as_pointer()).bind_lvalue())),
         Rc::new(RefCell::new((5))),
     )));
-    {
-        assign!((*to_x.borrow()).0 = RvalueRef((*to_y.borrow()).0));
-        assign!((*to_x.borrow()).1 = RvalueRef((*to_y.borrow()).1));
-    };
+    MoveAssignable::move_assign(
+        (to_x.as_pointer()).bind_lvalue(),
+        (to_y.as_pointer()).bind_rvalue(),
+    )
+    .as_pointer();
     assert!(({ ((*x.borrow()) == 2) }));
     assert!(({ ((*y.borrow()) == 2) }));
     assert!(({ ({ ((*to_x.borrow()).0.borrow().as_pointer()).clone() } == { (x.as_pointer()) }) }));
@@ -337,25 +294,17 @@ pub fn test_7() {
         Rc::new(RefCell::new((0))),
     )));
     assert!(
-        ({
-            Cpp17EqualityComparable::is_equal(
-                (*to_x.borrow()).0.as_pointer().bind_lvalue_const(),
-                (*to_y.borrow()).0.as_pointer().bind_lvalue_const(),
-            ) && Cpp17EqualityComparable::is_equal(
-                (*to_x.borrow()).1.as_pointer().bind_lvalue_const(),
-                (*to_y.borrow()).1.as_pointer().bind_lvalue_const(),
-            )
-        })
+        (Cpp17EqualityComparable::is_equal(
+            (to_x.as_pointer()).bind_lvalue_const(),
+            (to_y.as_pointer()).bind_lvalue_const()
+        ))
     );
     (*y.borrow_mut()) = 5;
     assert!(
-        (!(Cpp17EqualityComparable::is_equal(
-            (*to_x.borrow()).0.as_pointer().bind_lvalue_const(),
-            (*to_y.borrow()).0.as_pointer().bind_lvalue_const(),
-        ) && Cpp17EqualityComparable::is_equal(
-            (*to_x.borrow()).1.as_pointer().bind_lvalue_const(),
-            (*to_y.borrow()).1.as_pointer().bind_lvalue_const(),
-        )))
+        (NotEqualComparable::is_not_equal(
+            (to_x.as_pointer()).bind_lvalue_const(),
+            (to_y.as_pointer()).bind_lvalue_const()
+        ))
     );
 }
 pub fn test_8() {
@@ -404,10 +353,11 @@ pub fn test_10() {
         Rc::new(RefCell::new((b.as_pointer()).bind_rvalue())),
         Rc::new(RefCell::new((0))),
     )));
-    {
-        assign!((*to_a.borrow()).0 = RvalueRef((*to_b.borrow()).0));
-        assign!((*to_a.borrow()).1 = RvalueRef((*to_b.borrow()).1));
-    };
+    MoveAssignable::move_assign(
+        (to_a.as_pointer()).bind_lvalue(),
+        (to_b.as_pointer()).bind_rvalue(),
+    )
+    .as_pointer();
     assert!(({ ((*a.borrow()) == 2) }));
     assert!(({ ({ ((*to_a.borrow()).0.borrow().as_pointer()).clone() } == { (a.as_pointer()) }) }));
 }

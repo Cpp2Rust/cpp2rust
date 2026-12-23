@@ -246,9 +246,7 @@ pub unsafe fn test_14() {
             LifetimeTracked::use_(LvalueRef::bind(&raw const r));
         }
     );
-    let _dtor_f = std::mem::DropGuard::new(&raw mut f, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_f = DestroyGuard::new(&raw mut f);
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (1)));
     f.call();
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_2)) == (1)));

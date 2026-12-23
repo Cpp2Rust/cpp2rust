@@ -126,9 +126,7 @@ fn main_0() -> i32 {
     let g: Value<NonCopyable> = Rc::new(RefCell::new(NonCopyable {
         value: Some(new_object::<i32, _, _>(9)),
     }));
-    let _dtor_g = std::mem::DropGuard::new(g.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_g = DestroyGuard::new(&g);
     ();
     ({ unused_noncopyable_param_5(LvalueRef::bind(g.as_pointer())) });
     assert!(((({ (*g.borrow()).value.clone() }).as_pointer().read()) == 9));

@@ -22,9 +22,7 @@ unsafe fn main_0() -> i32 {
             + 1,
     )
     .to_vec();
-    let _dtor_str = std::mem::DropGuard::new(&raw mut str, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_str = DestroyGuard::new(&raw mut str);
     let file: [libc::c_char; 27] = std::mem::transmute(*b"test_stdcopy_ostream\xc3\xa9.txt\0");
     {
         let mut ofs: ::std::fs::File = {
@@ -34,22 +32,15 @@ unsafe fn main_0() -> i32 {
             ))
             .unwrap()
         };
-        let _dtor_ofs = std::mem::DropGuard::new(&raw mut ofs, |__p| unsafe {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-        });
+        let _dtor_ofs = DestroyGuard::new(&raw mut ofs);
         {
             temporary!(__tmp_1: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
             temporary!(__tmp_3: RandomAccessIterator<libc::c_char> = ZeroInitialization::zero_init());
             match (
+                (temporary!(__tmp_1 = RandomAccessIterator::Vec((str).as_mut_ptr()))
+                    as *mut RandomAccessIterator<libc::c_char>),
                 (temporary!(
-                    __tmp_1,
-                    (&raw mut __tmp_1).write(RandomAccessIterator::Vec((str).as_mut_ptr()))
-                ) as *mut RandomAccessIterator<libc::c_char>),
-                (temporary!(
-                    __tmp_3,
-                    (&raw mut __tmp_3).write(RandomAccessIterator::Vec(
-                        (str).as_mut_ptr().add((str).len() - 1)
-                    ))
+                    __tmp_3 = RandomAccessIterator::Vec((str).as_mut_ptr().add((str).len() - 1))
                 ) as *mut RandomAccessIterator<libc::c_char>),
                 { (&mut ofs).bind_lvalue().as_ptr() },
             ) {

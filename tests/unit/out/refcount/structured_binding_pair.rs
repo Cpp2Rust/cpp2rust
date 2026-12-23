@@ -28,13 +28,9 @@ fn main_0() -> i32 {
     )));
     object!(__decomp_2, ((Value<i32>, Value<i32>)), |__decomp_2| {
         Constructor::construct(
-            (__decomp_2.clone()).with(|__p| __p.0.as_pointer()),
-            ((*p.borrow()).0.as_pointer().bind_lvalue_const(),),
-        );
-        Constructor::construct(
-            (__decomp_2.clone()).with(|__p| __p.1.as_pointer()),
-            ((*p.borrow()).1.as_pointer().bind_lvalue_const(),),
-        );
+            (__decomp_2.clone()),
+            ((p.as_pointer()).bind_lvalue_const(),),
+        )
     });
     let a: Ptr<i32> = ({ (*__decomp_2.borrow()).get_value::<0>().as_pointer() });
     let b: Ptr<i32> = ({ (*__decomp_2.borrow()).get_value::<1>().as_pointer() });

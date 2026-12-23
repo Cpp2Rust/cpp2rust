@@ -86,9 +86,7 @@ pub unsafe fn test_7() {
     {
         let mut selector: p2_condition_variable_lives_for_whole_statement_ConvertsToInt =
             p2_condition_variable_lives_for_whole_statement_ConvertsToInt { value: 2 };
-        let _dtor_selector = std::mem::DropGuard::new(&raw mut selector, |__p| unsafe {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-        });
+        let _dtor_selector = DestroyGuard::new(&raw mut selector);
         'switch: {
             match {
                 p2_condition_variable_lives_for_whole_statement_ConvertsToInt::to_i32(

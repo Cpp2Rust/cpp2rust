@@ -123,14 +123,7 @@ unsafe fn main_0() -> i32 {
     };
     before_copies = (*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0));
     object!(__decomp_7, ((Elem, Elem)), |__decomp_7| {
-        Constructor::construct(
-            &raw mut (*(__decomp_7)).0,
-            ((&raw const (*(&mut p).bind_lvalue_const().as_const_ptr()).0).bind_lvalue_const(),),
-        );
-        Constructor::construct(
-            &raw mut (*(__decomp_7)).1,
-            ((&raw const (*(&mut p).bind_lvalue_const().as_const_ptr()).1).bind_lvalue_const(),),
-        );
+        Constructor::construct((__decomp_7), ((&mut p).bind_lvalue_const(),))
     });
     let x: *mut Elem = &mut *(__decomp_7).get_mut::<0>();
     let y: *mut Elem = &mut *(__decomp_7).get_mut::<1>();

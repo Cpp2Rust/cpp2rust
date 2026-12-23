@@ -141,8 +141,9 @@ pub fn test_8() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(it, (RandomAccessIterator<i32>), |it| (it.clone())
-        .write(CxxVector::begin((v.as_pointer()).bind_lvalue())));
+    let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
+        (v.as_pointer()).bind_lvalue(),
+    )));
     (Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
         .as_pointer()
         .write(5);
@@ -162,19 +163,13 @@ pub fn test_8() {
         )
         .as_pointer()
     };
-    {
-        temporary!(__tmp_0: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            (Cpp17EqualityComparable::is_equal(
-                (it.as_pointer()).bind_lvalue_const(),
-                (temporary!(
-                    __tmp_0,
-                    (__tmp_0.as_pointer()).write(CxxVector::end((v.as_pointer()).bind_lvalue()))
-                ))
+    assert!(
+        (Cpp17EqualityComparable::is_equal(
+            (it.as_pointer()).bind_lvalue_const(),
+            ((Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())))).as_pointer())
                 .bind_lvalue_const()
-            ))
-        )
-    };
+        ))
+    );
 }
 pub fn test_9() {
     object!(v, (CxxVector<i32>), |v| Constructor::construct(
@@ -186,9 +181,9 @@ pub fn test_9() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(it, (RandomAccessIterator<i32>), |it| (it.clone()).write(
-        CxxVector::begin_const((v.as_pointer()).bind_lvalue_const())
-    ));
+    let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin_const(
+        (v.as_pointer()).bind_lvalue_const(),
+    )));
     assert!(
         (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
             .as_pointer()
@@ -210,20 +205,16 @@ pub fn test_9() {
         )
         .as_pointer()
     };
-    {
-        temporary!(__tmp_1: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            (Cpp17EqualityComparable::is_equal(
-                (it.as_pointer()).bind_lvalue_const(),
-                (temporary!(
-                    __tmp_1,
-                    (__tmp_1.as_pointer())
-                        .write(CxxVector::end_const((v.as_pointer()).bind_lvalue_const()))
-                ))
-                .bind_lvalue_const()
-            ))
-        )
-    };
+    assert!(
+        (Cpp17EqualityComparable::is_equal(
+            (it.as_pointer()).bind_lvalue_const(),
+            ((Rc::new(RefCell::new(CxxVector::end_const(
+                (v.as_pointer()).bind_lvalue_const()
+            ))))
+            .as_pointer())
+            .bind_lvalue_const()
+        ))
+    );
 }
 pub fn main() {
     __cpp2rust_init_globals();

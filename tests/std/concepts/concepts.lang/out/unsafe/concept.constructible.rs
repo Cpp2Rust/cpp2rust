@@ -49,16 +49,7 @@ pub unsafe fn test_0() {
     object!(
         converted,
         ((p1_constructible_from_Meters, i32)),
-        |converted| {
-            <p1_constructible_from_Meters as Constructor<_>>::construct(
-                &raw mut (*(converted)).0,
-                ((&raw mut (source).0).bind_lvalue(),),
-            );
-            <i32 as Constructor<_>>::construct(
-                &raw mut (*(converted)).1,
-                ((&raw mut (source).1).bind_lvalue(),),
-            );
-        }
+        |converted| Constructor::construct((converted), ((&mut source).bind_lvalue(),))
     );
     assert!(((((converted).0.value) == (2)) && (((converted).1) == (3))));
 }

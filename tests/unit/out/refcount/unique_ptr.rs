@@ -59,13 +59,9 @@ impl Pair {
 pub fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Value<SafePointer>>>) {
     let safe_ptr = safe_ptr.as_pointer();
     let x1: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(0))));
-    let _dtor_x1 = std::mem::DropGuard::new(x1.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_x1 = DestroyGuard::new(&x1);
     let x2: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(0))));
-    let _dtor_x2 = std::mem::DropGuard::new(x2.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_x2 = DestroyGuard::new(&x2);
     ({ (*x2.borrow()).as_pointer() }).write(1);
     {
         (*x1.borrow_mut()) = (*x2.borrow_mut()).take();
@@ -94,13 +90,9 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Value<SafePointer>>>)
         ))
     });
     let x3: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(10))));
-    let _dtor_x3 = std::mem::DropGuard::new(x3.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_x3 = DestroyGuard::new(&x3);
     let x4: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(20))));
-    let _dtor_x4 = std::mem::DropGuard::new(x4.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_x4 = DestroyGuard::new(&x4);
     ({ (*x3.borrow()).as_pointer() }).write(
         ((({ (*x3.borrow()).as_pointer() }).read()) + (({ (*x4.borrow()).as_pointer() }).read())),
     );
@@ -116,9 +108,7 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Value<SafePointer>>>)
             x: (raw_ptr2.read()),
             y: 5,
         }))));
-    let _dtor_pair = std::mem::DropGuard::new(pair.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_pair = DestroyGuard::new(&pair);
     ({ Pair::inc(LvalueRef::bind(({ (*pair.borrow()).as_pointer() })), 10) });
     (({ (*safe_ptr.upgrade().deref()).as_pointer() }).with(|__s| (__s).ptr.clone()))
         .as_pointer()
@@ -138,14 +128,10 @@ pub fn Consume_1(safe_ptr: ParameterObject<Option<Value<SafePointer>>>) -> i32 {
     let x: Value<Option<Value<SafePointer>>> = Rc::new(RefCell::new(
         safe_ptr.with_mut(|__v: &mut Option<Value<SafePointer>>| __v.take()),
     ));
-    let _dtor_x = std::mem::DropGuard::new(x.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_x = DestroyGuard::new(&x);
     let p: Value<Option<Value<Pair>>> =
         Rc::new(RefCell::new((Ptr::alloc(<Pair>::default())).to_owned_opt()));
-    let _dtor_p = std::mem::DropGuard::new(p.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_p = DestroyGuard::new(&p);
     return (((({ (*x.borrow()).as_pointer() }).with(|__s| (__s).ptr.clone()))
         .as_pointer()
         .read())
@@ -153,15 +139,11 @@ pub fn Consume_1(safe_ptr: ParameterObject<Option<Value<SafePointer>>>) -> i32 {
 }
 pub fn RndStuff_2() {
     let x1: Value<Option<Value<Box<[i32]>>>> = Rc::new(RefCell::new(None));
-    let _dtor_x1 = std::mem::DropGuard::new(x1.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_x1 = DestroyGuard::new(&x1);
     let x2: Value<Option<Value<Box<[i32]>>>> = Rc::new(RefCell::new(
         (Ptr::alloc_array((0..100_usize).map(|_| 0_i32).collect::<Box<[i32]>>())).to_owned_opt(),
     ));
-    let _dtor_x2 = std::mem::DropGuard::new(x2.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_x2 = DestroyGuard::new(&x2);
     {
         let mut i: i32 = 0;
         'loop_: while (i < 100) {
@@ -198,9 +180,7 @@ pub fn RndStuff_2() {
             .map(|_| <Pair>::default())
             .collect::<Box<[_]>>(),
     )))));
-    let _dtor_x3 = std::mem::DropGuard::new(x3.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_x3 = DestroyGuard::new(&x3);
     {
         let mut i: i32 = 0;
         'loop_: while (i < 10) {
@@ -274,9 +254,7 @@ pub fn unique_ptr_that_wraps_container_3() {
     let v: Value<Option<Value<Box<[Vec<i8>]>>>> = Rc::new(RefCell::new(Some(Rc::new(
         RefCell::new((0..(2_usize)).map(|_| vec![0]).collect::<Box<[_]>>()),
     ))));
-    let _dtor_v = std::mem::DropGuard::new(v.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_v = DestroyGuard::new(&v);
     assert!(
         ({
             (((*({ (*v.borrow()).decay().offset((0_usize)) })
@@ -413,25 +391,19 @@ pub fn make_unique_constructors_4() {
             Point::constructor_1(__v.as_pointer(), 3, 4);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }))));
-    let _dtor_simple = std::mem::DropGuard::new(simple.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_simple = DestroyGuard::new(&simple);
     let lvalues: Value<Option<Value<Point>>> =
         Rc::new(RefCell::new(Some(new_object::<Point, _, _>({
             let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Point::constructor_1(__v.as_pointer(), { (*k.borrow()) }, { (*k.borrow()) });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }))));
-    let _dtor_lvalues = std::mem::DropGuard::new(lvalues.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_lvalues = DestroyGuard::new(&lvalues);
     let copy: Value<Option<Value<Point>>> =
         Rc::new(RefCell::new(Some(new_object::<Point, _, _>({
             (*({ (*simple.borrow()).as_pointer() }).upgrade().deref())
         }))));
-    let _dtor_copy = std::mem::DropGuard::new(copy.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_copy = DestroyGuard::new(&copy);
     assert!(
         ((({ (*simple.borrow()).as_pointer() }).with(|__s| __s.x) == 3)
             && (({ (*simple.borrow()).as_pointer() }).with(|__s| __s.y) == 4_i64))
@@ -451,9 +423,7 @@ pub fn make_unique_constructors_4() {
                 ({ Rc::new(RefCell::new((*k.borrow_mut()).postfix_inc())) }).as_pointer(),
             ),
         )))));
-    let _dtor_reads_last = std::mem::DropGuard::new(reads_last.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_reads_last = DestroyGuard::new(&reads_last);
     assert!(
         ((({ (*reads_last.borrow()).as_pointer() }).with(|__s| __s.x) == 6)
             && (({ (*reads_last.borrow()).as_pointer() }).with(|__s| __s.y) == 5_i64))
@@ -462,9 +432,7 @@ pub fn make_unique_constructors_4() {
         Rc::new(RefCell::new(Some(new_object::<SelfPointer, _, _>((
             <RvalueRef<i32>>::bind((Rc::new(RefCell::new(1))).as_pointer()),
         )))));
-    let _dtor_self_ = std::mem::DropGuard::new(self_.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_self_ = DestroyGuard::new(&self_);
     assert!(
         ({ ({ (*self_.borrow()).as_pointer() }).with(|__s| __s.self_.clone()) } == {
             ({ (*self_.borrow()).as_pointer() })
@@ -474,17 +442,13 @@ pub fn make_unique_constructors_4() {
         Rc::new(RefCell::new(Some(new_object::<Incremented, _, _>((
             <RvalueRef<i32>>::bind((Rc::new(RefCell::new(1))).as_pointer()),
         )))));
-    let _dtor_body = std::mem::DropGuard::new(body.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_body = DestroyGuard::new(&body);
     assert!((({ (*body.borrow()).as_pointer() }).with(|__s| __s.n) == 2));
     let in_place: Value<Option<Value<MoveCounter>>> =
         Rc::new(RefCell::new(Some(new_object::<MoveCounter, _, _>((
             <RvalueRef<i32>>::bind((Rc::new(RefCell::new(0))).as_pointer()),
         )))));
-    let _dtor_in_place = std::mem::DropGuard::new(in_place.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_in_place = DestroyGuard::new(&in_place);
     let moved: Value<Option<Value<MoveCounter>>> = Rc::new(RefCell::new({
         temporary!(__tmp_1: Value<MoveCounter > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Some(new_object::<MoveCounter, _, _>((
@@ -494,9 +458,7 @@ pub fn make_unique_constructors_4() {
             )),
         )))
     }));
-    let _dtor_moved = std::mem::DropGuard::new(moved.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_moved = DestroyGuard::new(&moved);
     assert!(
         ((({ (*in_place.borrow()).as_pointer() }).with(|__s| __s.moves) == 0)
             && (({ (*moved.borrow()).as_pointer() }).with(|__s| __s.moves) == 1))
@@ -544,31 +506,23 @@ pub fn make_unique_constructors_4() {
             });
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         }))));
-    let _dtor_from_size = std::mem::DropGuard::new(from_size.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_from_size = DestroyGuard::new(&from_size);
     let moves: Value<Option<Value<MoveCounter>>> =
         Rc::new(RefCell::new(Some(new_object::<MoveCounter, _, _>((
             <LvalueRef<u64>>::bind((size.as_pointer()).reinterpret_cast::<u64>()),
         )))));
-    let _dtor_moves = std::mem::DropGuard::new(moves.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_moves = DestroyGuard::new(&moves);
     let scalar: Value<Option<Value<u64>>> = Rc::new(RefCell::new(Some(new_object::<u64, _, _>({
         ((*size.borrow()) as u64)
     }))));
-    let _dtor_scalar = std::mem::DropGuard::new(scalar.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_scalar = DestroyGuard::new(&scalar);
     let array: Value<Option<Value<Box<[i32]>>>> =
         Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
             (0..({ (*size.borrow()) }))
                 .map(|_| 0_i32)
                 .collect::<Box<[_]>>(),
         )))));
-    let _dtor_array = std::mem::DropGuard::new(array.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_array = DestroyGuard::new(&array);
     assert!(
         (((({ (*from_size.borrow()).as_pointer() }).with(|__s| __s.y) == 6_i64)
             && (({ (*moves.borrow()).as_pointer() }).with(|__s| __s.moves) == 6))
@@ -590,9 +544,7 @@ pub fn make_unique_constructors_4() {
                 (Rc::new(RefCell::new((destroyed.as_pointer())))).as_pointer(),
             ),
         )))));
-    let _dtor_counter = std::mem::DropGuard::new(counter.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_counter = DestroyGuard::new(&counter);
     assert!(
         ({
             ((*destroyed.borrow()) == 0)
@@ -608,9 +560,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let x: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(0))));
-    let _dtor_x = std::mem::DropGuard::new(x.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_x = DestroyGuard::new(&x);
     let safe_ptr: Value<Option<Value<SafePointer>>> = Rc::new(RefCell::new({
         temporary!(__tmp_4: Value<SafePointer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Some(new_object::<SafePointer, _, _>((
@@ -621,9 +571,7 @@ fn main_0() -> i32 {
             )),
         )))
     }));
-    let _dtor_safe_ptr = std::mem::DropGuard::new(safe_ptr.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_safe_ptr = DestroyGuard::new(&safe_ptr);
     ({ DoStuffWithSafePointer_0(LvalueRef::bind(safe_ptr.as_pointer())) });
     {
         temporary!(__tmp_5: Value<Option<Value<SafePointer>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -635,9 +583,7 @@ fn main_0() -> i32 {
         )
     };
     let p: Value<Option<Value<i32>>> = Rc::new(RefCell::new((Ptr::alloc(1)).to_owned_opt()));
-    let _dtor_p = std::mem::DropGuard::new(p.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_p = DestroyGuard::new(&p);
     (p.as_pointer()).write((Ptr::alloc(2)).to_owned_opt());
     assert!(((({ (*p.borrow()).as_pointer() }).read()) == 2));
     (p.as_pointer()).write(None);

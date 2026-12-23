@@ -11,8 +11,9 @@ use crate::{
     AsPointer, BidirectionalIterator, BidirectionalIteratorUnsafe, ByteRepr, Const, Constructor,
     ConstructorUnsafe, CopyAssignable, CopyAssignableUnsafe, CopyConstructible,
     CopyConstructibleUnsafe, LessThanComparable, LessThanComparableUnsafe, LvalueRef,
-    LvalueRefUnsafe, MoveConstructible, MoveConstructibleUnsafe, Ptr, Value, ZeroInitialization,
-    copy_constructed, copy_constructed_unsafe, cpp_cmp, move_constructed, move_constructed_unsafe,
+    LvalueRefUnsafe, MoveConstructible, MoveConstructibleUnsafe, ParameterObject, Ptr, Value,
+    ZeroInitialization, copy_constructed, copy_constructed_unsafe, cpp_cmp, move_constructed,
+    move_constructed_unsafe,
 };
 
 impl<K: 'static, V: 'static> ByteRepr for BTreeMap<K, V> {}
@@ -209,13 +210,15 @@ impl<K: ByteRepr, T> Map<K, T> {
     pub fn is_empty(&self) -> bool {
         self.nodes.is_empty()
     }
+}
 
-    pub fn begin(&self) -> BidirectionalIterator<T> {
-        BidirectionalIterator::Map(MapNode::next(&self.header))
+impl<K: ByteRepr, T: ByteRepr> Map<K, T> {
+    pub fn begin(map: Ptr<Self>) -> BidirectionalIterator<T> {
+        BidirectionalIterator::Map(map.with(|map: &Self| MapNode::next(&map.header)))
     }
 
-    pub fn end(&self) -> BidirectionalIterator<T> {
-        BidirectionalIterator::Map(self.header.clone())
+    pub fn end(map: Ptr<Self>) -> BidirectionalIterator<T> {
+        BidirectionalIterator::Map(map.with(|map: &Self| map.header.clone()))
     }
 }
 
@@ -279,13 +282,6 @@ impl<K: LessThanComparable + ByteRepr, V: ByteRepr> Map<K, Entry<K, V>> {
         })
     }
 
-    pub fn find(&self, key: &Ptr<K>) -> BidirectionalIterator<Entry<K, V>> {
-        match self.nodes.get(&MapKey(key.clone())) {
-            Some(node) => BidirectionalIterator::Map(node.clone()),
-            None => self.end(),
-        }
-    }
-
     fn unlink(node: &Value<MapNode<Entry<K, V>>>) -> Value<MapNode<Entry<K, V>>> {
         let prev = MapNode::prev(node);
         let next = MapNode::next(node);
@@ -339,11 +335,20 @@ impl<K: LessThanComparable + ByteRepr, V: ByteRepr> Map<K, Entry<K, V>> {
         })
     }
 
+    pub fn find(map: Ptr<Self>, key: &Ptr<K>) -> BidirectionalIterator<Entry<K, V>> {
+        BidirectionalIterator::Map(map.with(|map: &Self| {
+            let node = map.nodes.get(&MapKey(key.clone()));
+            node.unwrap_or(&map.header).clone()
+        }))
+    }
+
     pub fn erase(
         map: Ptr<Self>,
-        it: &BidirectionalIterator<Entry<K, V>>,
+        it: ParameterObject<BidirectionalIterator<Entry<K, V>>>,
     ) -> BidirectionalIterator<Entry<K, V>> {
-        let BidirectionalIterator::Map(node) = it;
+        let node = it
+            .as_pointer()
+            .with(|BidirectionalIterator::Map(node)| node.clone());
         let key = node
             .borrow()
             .value
@@ -352,7 +357,7 @@ impl<K: LessThanComparable + ByteRepr, V: ByteRepr> Map<K, Entry<K, V>> {
             .borrow()
             .0
             .as_pointer();
-        let next = Self::unlink(node);
+        let next = Self::unlink(&node);
         map.with_mut(|map| map.nodes.remove(&MapKey(key)));
         BidirectionalIterator::Map(next)
     }

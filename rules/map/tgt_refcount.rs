@@ -25,11 +25,10 @@ fn f2<T1: ByteRepr, T2>(a0: Map<T1, (Value<T1>, Value<T2>)>) -> usize {
 }
 
 fn f3<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
-    ret: Ptr<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
     a1: ParameterObject<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
-) {
-    ret.write(a1.as_pointer().with(|__it| Map::erase(a0, __it)))
+) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
+    Map::erase(a0, a1)
 }
 
 fn f5<T1: ByteRepr, T2>() -> Map<T1, (Value<T1>, Value<T2>)> {
@@ -64,32 +63,28 @@ fn f8<
 }
 
 fn f9<T1: ByteRepr, T2: ByteRepr>(
-    ret: Ptr<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
-) {
-    ret.write(a0.with(|__m: &Map<T1, (Value<T1>, Value<T2>)>| __m.end()))
+) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
+    Map::end(a0)
 }
 
 fn f10<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
-    ret: Ptr<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
     a1: Ptr<T1>,
-) {
-    ret.write(a0.with(|__m: &Map<T1, (Value<T1>, Value<T2>)>| __m.find(&a1)))
+) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
+    Map::find(a0, &a1)
 }
 
 fn f12<T1: ByteRepr, T2: ByteRepr>(
-    ret: Ptr<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
-) {
-    ret.write(a0.with(|__m: &Map<T1, (Value<T1>, Value<T2>)>| __m.begin()))
+) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
+    Map::begin(a0)
 }
 
 fn f14<T1: ByteRepr, T2: ByteRepr>(
-    ret: Ptr<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
-) {
-    ret.write(a0.with(|__m: &Map<T1, (Value<T1>, Value<T2>)>| __m.end()))
+) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
+    Map::end(a0)
 }
 
 fn f15<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
@@ -100,17 +95,16 @@ fn f15<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
 }
 
 fn f17<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
-    ret: Ptr<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
     a1: Ptr<T1>,
-) {
-    ret.write(a0.with(|__m: &Map<T1, (Value<T1>, Value<T2>)>| __m.find(&a1)))
+) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
+    Map::find(a0, &a1)
 }
 
 fn f24<T1: ByteRepr, T2: ByteRepr>(
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
 ) -> Map<T1, (Value<T1>, Value<T2>)> {
-    a0.with_mut(|__m: &mut Map<T1, (Value<T1>, Value<T2>)>| std::mem::take(__m))
+    a0.with_mut(std::mem::take)
 }
 
 fn f25<T1: ByteRepr, T2: ByteRepr>(
@@ -135,11 +129,10 @@ fn f26<
 }
 
 fn f27<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
-    ret: Ptr<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
     a1: ParameterObject<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
-) {
-    ret.write(a1.as_pointer().with(|__it| Map::erase(a0, __it)))
+) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
+    Map::erase(a0, a1)
 }
 
 fn f28<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
@@ -150,10 +143,9 @@ fn f28<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
 }
 
 fn f29<T1: ByteRepr, T2: ByteRepr>(
-    ret: Ptr<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
-) {
-    ret.write(a0.with(|__m: &Map<T1, (Value<T1>, Value<T2>)>| __m.begin()))
+) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
+    Map::begin(a0)
 }
 
 fn f67<

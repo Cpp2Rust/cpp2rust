@@ -43,9 +43,7 @@ unsafe fn main_0() -> i32 {
             __p
         }),
     ));
-    let _dtor_v = std::mem::DropGuard::new(&raw mut v, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_v = DestroyGuard::new(&raw mut v);
     (*CxxVector::element(
         ((v).as_deref().map_or(::std::ptr::null_mut(), |v| {
             v as *const CxxVector<u8> as *mut CxxVector<u8>

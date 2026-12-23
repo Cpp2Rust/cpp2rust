@@ -124,8 +124,7 @@ pub unsafe fn test_8() {
                 .bind_parameter_object(),
         )
     ));
-    object!(it, (RandomAccessIterator<i32>), |it| (it)
-        .write(CxxVector::begin((&mut v).bind_lvalue())));
+    let mut it: RandomAccessIterator<i32> = CxxVector::begin((&mut v).bind_lvalue());
     (*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32)) = 5;
     assert!(((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))) == (5)));
     PrefixIncrement::prefix_increment((&mut it).bind_lvalue()).as_ptr();
@@ -138,19 +137,12 @@ pub unsafe fn test_8() {
         (&(2_isize)).bind_lvalue_const(),
     )
     .as_ptr();
-    {
-        temporary!(__tmp_0: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        assert!(
-            (Cpp17EqualityComparable::is_equal(
-                (&mut it).bind_lvalue_const(),
-                (temporary!(
-                    __tmp_0,
-                    (&raw mut __tmp_0).write(CxxVector::end((&mut v).bind_lvalue()))
-                ))
-                .bind_lvalue_const()
-            ))
-        )
-    };
+    assert!(
+        (Cpp17EqualityComparable::is_equal(
+            (&mut it).bind_lvalue_const(),
+            (&mut (CxxVector::end((&mut v).bind_lvalue()))).bind_lvalue_const()
+        ))
+    );
 }
 pub unsafe fn test_9() {
     object!(v, (CxxVector<i32>), |v| Constructor::construct(
@@ -160,8 +152,7 @@ pub unsafe fn test_9() {
                 .bind_parameter_object(),
         )
     ));
-    object!(it, (RandomAccessIterator<i32>), |it| (it)
-        .write(CxxVector::begin_const((&mut v).bind_lvalue_const())));
+    let mut it: RandomAccessIterator<i32> = CxxVector::begin_const((&mut v).bind_lvalue_const());
     assert!(
         ((*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *const i32))
             == (1))
@@ -176,19 +167,12 @@ pub unsafe fn test_9() {
         (&(2_isize)).bind_lvalue_const(),
     )
     .as_ptr();
-    {
-        temporary!(__tmp_1: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        assert!(
-            (Cpp17EqualityComparable::is_equal(
-                (&mut it).bind_lvalue_const(),
-                (temporary!(
-                    __tmp_1,
-                    (&raw mut __tmp_1).write(CxxVector::end_const((&mut v).bind_lvalue_const()))
-                ))
-                .bind_lvalue_const()
-            ))
-        )
-    };
+    assert!(
+        (Cpp17EqualityComparable::is_equal(
+            (&mut it).bind_lvalue_const(),
+            (&mut (CxxVector::end_const((&mut v).bind_lvalue_const()))).bind_lvalue_const()
+        ))
+    );
 }
 pub fn main() {
     unsafe {

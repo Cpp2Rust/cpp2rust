@@ -32,18 +32,14 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let empty: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
-    let _dtor_empty = std::mem::DropGuard::new(empty.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_empty = DestroyGuard::new(&empty);
     assert!(({ (((*empty.borrow()).len() - 1) == 0_usize) }));
     let s1: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"hello")).to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
-    let _dtor_s1 = std::mem::DropGuard::new(s1.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_s1 = DestroyGuard::new(&s1);
     assert!(({ (((*s1.borrow()).len() - 1) == 5_usize) }));
     assert!(({ (((*s1.borrow()).len() - 1) == ((*s1.borrow()).len() - 1)) }));
     assert!((({ (*s1.borrow())[0_usize] } as i32) == (('h' as i8) as i32)));
@@ -82,9 +78,7 @@ fn main_0() -> i32 {
             .chain(std::iter::once(0))
             .collect(),
     ));
-    let _dtor_s2 = std::mem::DropGuard::new(s2.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_s2 = DestroyGuard::new(&s2);
     let mut p2: Ptr<i8> = (s2.decay());
     {
         let mut i: u32 = 0_u32;
@@ -123,9 +117,7 @@ fn main_0() -> i32 {
         __tmp1.push(0);
         __tmp1
     })));
-    let _dtor_s3 = std::mem::DropGuard::new(s3.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_s3 = DestroyGuard::new(&s3);
     assert!(({ (((*s3.borrow()).len() - 1) == 5_usize) }));
     assert!(({ (((*s3.borrow()).len() - 1) == ((*s3.borrow()).len() - 1)) }));
     let mut p3: Ptr<i8> = (s3.decay());
@@ -160,9 +152,7 @@ fn main_0() -> i32 {
             __tmp1
         })
     }));
-    let _dtor_s4 = std::mem::DropGuard::new(s4.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_s4 = DestroyGuard::new(&s4);
     assert!(({ (((*s4.borrow()).len() - 1) == 3_usize) }));
     assert!(({ (((*s4.borrow()).len() - 1) == ((*s4.borrow()).len() - 1)) }));
     let mut p4: Ptr<i8> = (s4.decay());
@@ -186,9 +176,7 @@ fn main_0() -> i32 {
         r.push(0);
         r
     }));
-    let _dtor_s5 = std::mem::DropGuard::new(s5.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_s5 = DestroyGuard::new(&s5);
     assert!(({ (((*s5.borrow()).len() - 1) == 12_usize) }));
     assert!(({ (((*s5.borrow()).len() - 1) == ((*s5.borrow()).len() - 1)) }));
     let mut p5: Ptr<i8> = (s5.decay());
@@ -220,9 +208,7 @@ fn main_0() -> i32 {
         __v.push(0);
         __v
     }));
-    let _dtor_string = std::mem::DropGuard::new(string.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_string = DestroyGuard::new(&string);
     assert!(({ (((*string.borrow()).len() - 1) == 3_usize) }));
     assert!((({ (*string.borrow())[0_usize] } as i32) == (('b' as i8) as i32)));
     assert!((({ (*string.borrow())[1_usize] } as i32) == (('a' as i8) as i32)));
@@ -284,9 +270,7 @@ fn main_0() -> i32 {
         r.push(0);
         r
     }));
-    let _dtor_result = std::mem::DropGuard::new(result.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_result = DestroyGuard::new(&result);
     assert!(({ (((*result.borrow()).len() - 1) == 8_usize) }));
     assert!((({ (*result.borrow())[0_usize] } as i32) == (('b' as i8) as i32)));
     assert!((({ (*result.borrow())[1_usize] } as i32) == (('a' as i8) as i32)));
@@ -304,9 +288,7 @@ fn main_0() -> i32 {
             __tmp1.push(0);
             __tmp1
         })));
-    let _dtor_substr_0 = std::mem::DropGuard::new(substr_0.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_substr_0 = DestroyGuard::new(&substr_0);
     assert!(({ (((*substr_0.borrow()).len() - 1) == 3_usize) }));
     assert!((({ (*substr_0.borrow())[0_usize] } as i32) == (('f' as i8) as i32)));
     assert!((({ (*substr_0.borrow())[1_usize] } as i32) == (('o' as i8) as i32)));
@@ -319,9 +301,7 @@ fn main_0() -> i32 {
             __tmp1.push(0);
             __tmp1
         })));
-    let _dtor_substr_1 = std::mem::DropGuard::new(substr_1.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_substr_1 = DestroyGuard::new(&substr_1);
     assert!(({ (((*substr_1.borrow()).len() - 1) == 5_usize) }));
     assert!((({ (*substr_1.borrow())[0_usize] } as i32) == (('b' as i8) as i32)));
     assert!((({ (*substr_1.borrow())[1_usize] } as i32) == (('a' as i8) as i32)));
@@ -336,9 +316,7 @@ fn main_0() -> i32 {
             __tmp1.push(0);
             __tmp1
         })));
-    let _dtor_substr_2 = std::mem::DropGuard::new(substr_2.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_substr_2 = DestroyGuard::new(&substr_2);
     assert!(({ (((*substr_2.borrow()).len() - 1) == 8_usize) }));
     assert!((({ (*substr_2.borrow())[0_usize] } as i32) == (('b' as i8) as i32)));
     assert!((({ (*substr_2.borrow())[1_usize] } as i32) == (('a' as i8) as i32)));
@@ -385,9 +363,7 @@ fn main_0() -> i32 {
         __bytes.push(0);
         __bytes
     }));
-    let _dtor_bytes = std::mem::DropGuard::new(bytes.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_bytes = DestroyGuard::new(&bytes);
     assert!(
         ({
             ((Ptr::<i8>::from_string_literal(b"\xe9")).with_c_str(|__lookup| {
@@ -442,9 +418,7 @@ fn main_0() -> i32 {
         __bytes.push(0);
         __bytes
     }));
-    let _dtor_string_to_cast = std::mem::DropGuard::new(string_to_cast.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_string_to_cast = DestroyGuard::new(&string_to_cast);
     let mut output_data: Ptr<u8> =
         (string_to_cast.decay().offset(0_usize)).reinterpret_cast::<u8>();
     assert!((((output_data.read()) as i32) == (('c' as i8) as i32)));
@@ -466,9 +440,7 @@ fn main_0() -> i32 {
             __tmp1
         })
     }));
-    let _dtor_once = std::mem::DropGuard::new(once.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_once = DestroyGuard::new(&once);
     printf!(b"position: %s %zu\n", (once.decay()), substr_pos);
     let mut substr_count: usize = 2_usize;
     {
@@ -517,9 +489,7 @@ fn main_0() -> i32 {
         __bytes.push(0);
         __bytes
     }));
-    let _dtor_target = std::mem::DropGuard::new(target.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_target = DestroyGuard::new(&target);
     match (({
         counted_ref_1(
             LvalueRef::bind(target.as_pointer()),
@@ -574,9 +544,7 @@ fn main_0() -> i32 {
             __bytes
         },
     ])));
-    let _dtor_targets = std::mem::DropGuard::new(targets.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_targets = DestroyGuard::new(&targets);
     let mut target_index: i32 = 0;
     match (targets.decay().offset(target_index.postfix_inc()),) {
         (__tmp_7,) => __tmp_7.with_mut(|__b0| {
@@ -592,9 +560,7 @@ fn main_0() -> i32 {
         target_index
     );
     let chained: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
-    let _dtor_chained = std::mem::DropGuard::new(chained.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_chained = DestroyGuard::new(&chained);
     {
         {
             ({
@@ -647,9 +613,7 @@ fn main_0() -> i32 {
         __bytes.push(0);
         __bytes
     }));
-    let _dtor_self_ = std::mem::DropGuard::new(self_.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_self_ = DestroyGuard::new(&self_);
     let self_ptr: Value<Ptr<Vec<i8>>> = Rc::new(RefCell::new((self_.as_pointer())));
     {
         let mut __tmp_9 = { { (*self_.borrow())[0_usize] } };
@@ -709,9 +673,7 @@ fn main_0() -> i32 {
         __bytes.push(0);
         __bytes
     }));
-    let _dtor_local = std::mem::DropGuard::new(local.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_local = DestroyGuard::new(&local);
     {
         {
             let mut __tmp_11 = { { (*local.borrow())[0_usize] } };
@@ -942,9 +904,7 @@ fn main_0() -> i32 {
             .chain([0])
             .collect::<Vec<_>>(),
     ));
-    let _dtor_label = std::mem::DropGuard::new(label.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_label = DestroyGuard::new(&label);
     assert!(
         ({
             (Ptr::<i8>::from_string_literal(b"5")).with_c_str(|__s| {

@@ -119,9 +119,7 @@ unsafe fn main_0() -> i32 {
     let mut g: NonCopyable = NonCopyable {
         value: Some(new_object::<i32, _, _>(9)),
     };
-    let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_g = DestroyGuard::new(&raw mut g);
     ();
     unused_noncopyable_param_5(LvalueRef::bind(&g));
     assert!(

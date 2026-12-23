@@ -325,9 +325,7 @@ unsafe fn main_0() -> i32 {
     assert!((((a.v) == (2)) && ((b.v) == (1))));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut m1: Map<i32, (i32, Tracked)> = Map::new();
-    let _dtor_m1 = std::mem::DropGuard::new(&raw mut m1, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_m1 = DestroyGuard::new(&raw mut m1);
     {
         temporary!(__tmp_4: Tracked = ZeroInitialization::zero_init());
         ({
@@ -349,9 +347,7 @@ unsafe fn main_0() -> i32 {
         })
     };
     let mut m2: Map<i32, (i32, Tracked)> = Map::new();
-    let _dtor_m2 = std::mem::DropGuard::new(&raw mut m2, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_m2 = DestroyGuard::new(&raw mut m2);
     {
         temporary!(__tmp_6: Tracked = ZeroInitialization::zero_init());
         ({
@@ -530,9 +526,7 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut maps: [Map<i32, (i32, Tracked)>; 2] = std::array::from_fn::<_, 2, _>(|_| Map::new());
-    let _dtor_maps = std::mem::DropGuard::new(&raw mut maps, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_maps = DestroyGuard::new(&raw mut maps);
     {
         temporary!(__tmp_7: Tracked = ZeroInitialization::zero_init());
         ({
@@ -595,9 +589,7 @@ unsafe fn main_0() -> i32 {
         CopyOnly::constructor_1(&raw mut (*&raw mut carr)[0], 5);
         CopyOnly::constructor_1(&raw mut (*&raw mut carr)[1], 6);
     };
-    let _dtor_carr = std::mem::DropGuard::new(&raw mut carr, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_carr = DestroyGuard::new(&raw mut carr);
     swap(
         (&mut carr[(0) as usize]).bind_lvalue(),
         (&mut carr[(1) as usize]).bind_lvalue(),
@@ -624,9 +616,7 @@ unsafe fn main_0() -> i32 {
         Moved::constructor_1(&raw mut (*&raw mut marr)[0], 5);
         Moved::constructor_1(&raw mut (*&raw mut marr)[1], 6);
     };
-    let _dtor_marr = std::mem::DropGuard::new(&raw mut marr, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_marr = DestroyGuard::new(&raw mut marr);
     swap(
         (&mut marr[(0) as usize]).bind_lvalue(),
         (&mut marr[(1) as usize]).bind_lvalue(),
@@ -640,15 +630,11 @@ unsafe fn main_0() -> i32 {
     let mut o1: Owner = Owner {
         p: Some(new_object::<i32, _, _>(1)),
     };
-    let _dtor_o1 = std::mem::DropGuard::new(&raw mut o1, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_o1 = DestroyGuard::new(&raw mut o1);
     let mut o2: Owner = Owner {
         p: Some(new_object::<i32, _, _>(2)),
     };
-    let _dtor_o2 = std::mem::DropGuard::new(&raw mut o2, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_o2 = DestroyGuard::new(&raw mut o2);
     swap((&mut o1).bind_lvalue(), (&mut o2).bind_lvalue());
     assert!(
         (((*(o1.p)

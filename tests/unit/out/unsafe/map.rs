@@ -49,9 +49,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut m: Map<i16, (i16, u32)> = Map::new();
-    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_m = DestroyGuard::new(&raw mut m);
     (*(m).subscript_move((&mut (0_i16)), || 0_u32)) = 1_u32;
     (*(m).subscript_move((&mut (1_i16)), || 0_u32)) = 2_u32;
     (*(m).subscript_move((&mut (2_i16)), || 0_u32)) = 3_u32;
@@ -75,18 +73,12 @@ unsafe fn main_0() -> i32 {
         .subscript_move((&mut (0_i16)), || 0_u32))
     .wrapping_add((*(m).subscript_move((&mut (2_i16)), || 0_u32)));
     assert!(((*(m).subscript_move((&mut (0_i16)), || 0_u32)) == (5_u32)));
-    object!(end, (BidirectionalIterator<(i16, u32)>), |end| (end)
-        .write((m).end()));
-    object!(it, (BidirectionalIterator<(i16, u32)>), |it| (it)
-        .write((m).find(&(1_i16))));
+    let mut end: BidirectionalIterator<(i16, u32)> = (m).end();
+    let mut it: BidirectionalIterator<(i16, u32)> = (m).find(&(1_i16));
     object!(const_it, (BidirectionalIterator<(i16, u32)>), |const_it| {
-        temporary!(__tmp_0: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
         Constructor::construct(
             (const_it),
-            (
-                (temporary!(__tmp_0, (&raw mut __tmp_0).write((m).find(&(10_i16)))))
-                    .bind_lvalue_const(),
-            ),
+            ((&mut ((m).find(&(10_i16)))).bind_lvalue_const(),),
         )
     });
     let mut x1: u32 = if Cpp17EqualityComparable::is_equal(
@@ -99,12 +91,12 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((x1) == (4_u32)));
     let mut x2: u32 = if {
-        temporary!(__tmp_1: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
         Cpp17EqualityComparable::is_equal(
             (&mut const_it).bind_lvalue_const(),
             (temporary!(
-                __tmp_1,
-                Constructor::construct((&raw mut __tmp_1), ((&mut end).bind_lvalue_const(),))
+                __tmp_0,
+                Constructor::construct((&raw mut __tmp_0), ((&mut end).bind_lvalue_const(),))
             ))
             .bind_lvalue_const(),
         )
@@ -114,29 +106,24 @@ unsafe fn main_0() -> i32 {
         (*Indirection::indirection((&mut const_it).bind_lvalue_const()).as_ptr()).1
     };
     assert!(((x2) == (0_u32)));
-    let mut x3: u32 = if {
-        temporary!(__tmp_2: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
-        Cpp17EqualityComparable::is_equal(
-            (&mut it).bind_lvalue_const(),
-            (temporary!(__tmp_2, (&raw mut __tmp_2).write((m).end()))).bind_lvalue_const(),
-        )
-    } {
+    let mut x3: u32 = if Cpp17EqualityComparable::is_equal(
+        (&mut it).bind_lvalue_const(),
+        (&mut ((m).end())).bind_lvalue_const(),
+    ) {
         0_u32
     } else {
         (*Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()).1
     };
     assert!(((x3) == (4_u32)));
     let mut x4: u32 = if {
-        temporary!(__tmp_4: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
-        temporary!(__tmp_3: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
         Cpp17EqualityComparable::is_equal(
             (&mut const_it).bind_lvalue_const(),
             (temporary!(
-                __tmp_3,
+                __tmp_1,
                 Constructor::construct(
-                    (&raw mut __tmp_3),
-                    ((temporary!(__tmp_4, (&raw mut __tmp_4).write((m).end())))
-                        .bind_lvalue_const(),)
+                    (&raw mut __tmp_1),
+                    ((&mut ((m).end())).bind_lvalue_const(),)
                 )
             ))
             .bind_lvalue_const(),
@@ -148,8 +135,7 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((x4) == (0_u32)));
     (*(m).subscript_move((&mut (4_i16)), || 0_u32)) = 5_u32;
-    object!(it4, (BidirectionalIterator<(i16, u32)>), |it4| (it4)
-        .write((m).find(&(4_i16))));
+    let mut it4: BidirectionalIterator<(i16, u32)> = (m).find(&(4_i16));
     let mut p: *mut u32 =
         (&mut (*Indirection::indirection((&mut it4).bind_lvalue_const()).as_ptr()).1 as *mut u32);
     let mut x5: u32 = (*p);
@@ -165,16 +151,10 @@ unsafe fn main_0() -> i32 {
     object!(
         const_it4,
         (BidirectionalIterator<(i16, u32)>),
-        |const_it4| {
-            temporary!(__tmp_5: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
-            Constructor::construct(
-                (const_it4),
-                (
-                    (temporary!(__tmp_5, (&raw mut __tmp_5).write((m).find(&(4_i16)))))
-                        .bind_lvalue_const(),
-                ),
-            )
-        }
+        |const_it4| Constructor::construct(
+            (const_it4),
+            ((&mut ((m).find(&(4_i16)))).bind_lvalue_const(),)
+        )
     );
     assert!(
         (((*((Indirection::indirection((&mut const_it4).bind_lvalue_const())).as_ptr()
@@ -184,48 +164,30 @@ unsafe fn main_0() -> i32 {
     );
     let r: *mut Map<i16, (i16, u32)> = &mut m;
     assert!((((*r).len()) == (4_usize)));
+    assert!(
+        (NotEqualComparable::is_not_equal(
+            (&mut ((m).find(&(4_i16)))).bind_lvalue_const(),
+            (&mut ((m).end())).bind_lvalue_const()
+        ))
+    );
     {
-        temporary!(__tmp_6: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
-        temporary!(__tmp_7: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
-        assert!(
-            (NotEqualComparable::is_not_equal(
-                (temporary!(__tmp_6, (&raw mut __tmp_6).write((m).find(&(4_i16)))))
-                    .bind_lvalue_const(),
-                (temporary!(__tmp_7, (&raw mut __tmp_7).write((m).end()))).bind_lvalue_const()
+        temporary!(__tmp_2: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
+        (*r).erase(
+            &*(temporary!(
+                __tmp_2,
+                Constructor::construct((&raw mut __tmp_2), ((&mut it4).bind_lvalue_const(),))
             ))
+            .bind_parameter_object()
+            .as_ptr(),
         )
-    };
-    {
-        temporary!(__tmp_8: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
-        {
-            let mut __v: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init();
-            (&raw mut __v).write(
-                (*r).erase(
-                    &*(temporary!(
-                        __tmp_8,
-                        Constructor::construct(
-                            (&raw mut __tmp_8),
-                            ((&mut it4).bind_lvalue_const(),)
-                        )
-                    ))
-                    .bind_parameter_object()
-                    .as_ptr(),
-                ),
-            );
-        }
     };
     assert!((((*r).len()) == (3_usize)));
-    {
-        temporary!(__tmp_9: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
-        temporary!(__tmp_10: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
-        assert!(
-            (Cpp17EqualityComparable::is_equal(
-                (temporary!(__tmp_9, (&raw mut __tmp_9).write((m).find(&(4_i16)))))
-                    .bind_lvalue_const(),
-                (temporary!(__tmp_10, (&raw mut __tmp_10).write((m).end()))).bind_lvalue_const()
-            ))
-        )
-    };
+    assert!(
+        (Cpp17EqualityComparable::is_equal(
+            (&mut ((m).find(&(4_i16)))).bind_lvalue_const(),
+            (&mut ((m).end())).bind_lvalue_const()
+        ))
+    );
     (*(m).subscript_move((&mut (7_i16)), || 0_u32)) = 7_u32;
     (*(m).subscript_move((&mut (8_i16)), || 0_u32)) = 8_u32;
     (*(m).subscript_move((&mut (9_i16)), || 0_u32)) = 9_u32;
@@ -235,88 +197,56 @@ unsafe fn main_0() -> i32 {
     assert!((((m).erase_key(&(key9 as i16))) == (1_usize)));
     assert!((((*r).len()) == (5_usize)));
     object!(cit, (BidirectionalIterator<(i16, u32)>), |cit| {
-        temporary!(__tmp_11: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
-        Constructor::construct(
-            (cit),
-            (
-                (temporary!(__tmp_11, (&raw mut __tmp_11).write((m).find(&(7_i16)))))
-                    .bind_lvalue_const(),
-            ),
-        )
+        Constructor::construct((cit), ((&mut ((m).find(&(7_i16)))).bind_lvalue_const(),))
     });
-    object!(next, (BidirectionalIterator<(i16, u32)>), |next| {
-        temporary!(__tmp_12: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
-        (next).write(
-            (m).erase(
+    let mut next: BidirectionalIterator<(i16, u32)> = {
+        temporary!(__tmp_3: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
+        (m).erase(
+            &*(temporary!(
+                __tmp_3,
+                Constructor::construct((&raw mut __tmp_3), ((&mut cit).bind_lvalue_const(),))
+            ))
+            .bind_parameter_object()
+            .as_ptr(),
+        )
+    };
+    assert!(
+        (Cpp17EqualityComparable::is_equal(
+            (&mut next).bind_lvalue_const(),
+            (&mut ((m).find(&(8_i16)))).bind_lvalue_const()
+        ))
+    );
+    {
+        temporary!(__tmp_4: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
+        MoveAssignable::move_assign(
+            (&mut next).bind_lvalue(),
+            (&mut ((m).erase(
                 &*(temporary!(
-                    __tmp_12,
-                    Constructor::construct((&raw mut __tmp_12), ((&mut cit).bind_lvalue_const(),))
+                    __tmp_4,
+                    Constructor::construct((&raw mut __tmp_4), ((&mut next).bind_lvalue_const(),))
                 ))
                 .bind_parameter_object()
                 .as_ptr(),
-            ),
-        )
-    });
-    {
-        temporary!(__tmp_13: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
-        assert!(
-            (Cpp17EqualityComparable::is_equal(
-                (&mut next).bind_lvalue_const(),
-                (temporary!(__tmp_13, (&raw mut __tmp_13).write((m).find(&(8_i16)))))
-                    .bind_lvalue_const()
-            ))
-        )
-    };
-    {
-        temporary!(__tmp_15: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
-        temporary!(__tmp_14: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
-        &mut *MoveAssignable::move_assign(
-            (&mut next).bind_lvalue(),
-            (temporary!(
-                __tmp_14,
-                (&raw mut __tmp_14).write(
-                    (m).erase(
-                        &*(temporary!(
-                            __tmp_15,
-                            Constructor::construct(
-                                (&raw mut __tmp_15),
-                                ((&mut next).bind_lvalue_const(),)
-                            )
-                        ))
-                        .bind_parameter_object()
-                        .as_ptr()
-                    )
-                )
-            ))
-            .bind_rvalue(),
+            )))
+                .bind_rvalue(),
         )
         .as_ptr()
     };
-    {
-        temporary!(__tmp_16: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
-        assert!(
-            (Cpp17EqualityComparable::is_equal(
-                (&mut next).bind_lvalue_const(),
-                (temporary!(__tmp_16, (&raw mut __tmp_16).write((m).end()))).bind_lvalue_const()
-            ))
-        )
-    };
+    assert!(
+        (Cpp17EqualityComparable::is_equal(
+            (&mut next).bind_lvalue_const(),
+            (&mut ((m).end())).bind_lvalue_const()
+        ))
+    );
     assert!((((*r).len()) == (3_usize)));
-    {
-        temporary!(__tmp_17: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
-        temporary!(__tmp_18: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
-        assert!(
-            (Cpp17EqualityComparable::is_equal(
-                (temporary!(__tmp_17, (&raw mut __tmp_17).write((m).find(&(8_i16)))))
-                    .bind_lvalue_const(),
-                (temporary!(__tmp_18, (&raw mut __tmp_18).write((m).end()))).bind_lvalue_const()
-            ))
-        )
-    };
+    assert!(
+        (Cpp17EqualityComparable::is_equal(
+            (&mut ((m).find(&(8_i16)))).bind_lvalue_const(),
+            (&mut ((m).end())).bind_lvalue_const()
+        ))
+    );
     let mut other_map: Map<(i32, i64), ((i32, i64), f64)> = Map::new();
-    let _dtor_other_map = std::mem::DropGuard::new(&raw mut other_map, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_other_map = DestroyGuard::new(&raw mut other_map);
     assert!((((other_map).len()) == (0_usize)));
     let mut key0: (i32, i64) = ((1), (1 as i64));
     let mut value: f64 = 2_f64;
@@ -332,9 +262,7 @@ unsafe fn main_0() -> i32 {
     k.prefix_inc();
     assert!((((*(m).get(&(k as i16)).expect("out of range!")).1) == (4_u32)));
     let mut m2: Map<i32, (i32, bool)> = Map::new();
-    let _dtor_m2 = std::mem::DropGuard::new(&raw mut m2, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_m2 = DestroyGuard::new(&raw mut m2);
     assert!((((m2).len()) == (0_usize)));
     object!(indexes, (CxxVector<i32>), |indexes| Constructor::construct(
         (indexes),
@@ -391,12 +319,8 @@ unsafe fn main_0() -> i32 {
     assert!((((m2).len()) == (CxxVector::size((&mut indexes).bind_lvalue_const()))));
     let mut last: i32 = -1_i32;
     {
-        object!(__begin1, (BidirectionalIterator<(i32, bool)>), |__begin1| {
-            (__begin1).write((m2).begin())
-        });
-        object!(__end1, (BidirectionalIterator<(i32, bool)>), |__end1| {
-            (__end1).write((m2).end())
-        });
+        let mut __begin1: BidirectionalIterator<(i32, bool)> = (m2).begin();
+        let mut __end1: BidirectionalIterator<(i32, bool)> = (m2).end();
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
@@ -410,9 +334,7 @@ unsafe fn main_0() -> i32 {
         }
     }
     let mut m3: Map<i32, (i32, i32)> = Map::new();
-    let _dtor_m3 = std::mem::DropGuard::new(&raw mut m3, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_m3 = DestroyGuard::new(&raw mut m3);
     let mut inserted: (BidirectionalIterator<(i32, i32)>, bool) =
         (m3).emplace(map_emplace_constructed::<
             (i32, i32),
@@ -452,19 +374,15 @@ unsafe fn main_0() -> i32 {
     assert!(((*(m3).subscript_move((&mut (1)), || 0_i32)) == (2)));
     assert!(((*(m3).subscript_move((&mut (4)), || 0_i32)) == (5)));
     object!(hinted, (BidirectionalIterator<(i32, i32)>), |hinted| {
-        temporary!(__tmp_20: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
-        temporary!(__tmp_19: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
-        temporary!(__tmp_21: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_22: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_7: i32 = ZeroInitialization::zero_init());
         {
             let _ = (temporary!(
-                __tmp_19,
+                __tmp_5,
                 Constructor::construct(
-                    (&raw mut __tmp_19),
-                    (
-                        (temporary!(__tmp_20, (&raw mut __tmp_20).write((m3).end())))
-                            .bind_lvalue_const(),
-                    )
+                    (&raw mut __tmp_5),
+                    ((&mut ((m3).end())).bind_lvalue_const(),)
                 )
             ))
             .bind_parameter_object();
@@ -475,8 +393,8 @@ unsafe fn main_0() -> i32 {
                     _,
                     _,
                 >((
-                    <RvalueRef<i32>>::bind(temporary!(__tmp_21 = 6)),
-                    <RvalueRef<i32>>::bind(temporary!(__tmp_22 = 7)),
+                    <RvalueRef<i32>>::bind(temporary!(__tmp_6 = 6)),
+                    <RvalueRef<i32>>::bind(temporary!(__tmp_7 = 7)),
                 )))
                 .0,
             )
@@ -505,9 +423,7 @@ unsafe fn main_0() -> i32 {
     assert!(((*(m3).subscript_move((&mut (8)), || 0_i32)) == (9)));
     assert!((((m3).len()) == (4_usize)));
     let mut points: Map<i32, (i32, Point)> = Map::new();
-    let _dtor_points = std::mem::DropGuard::new(&raw mut points, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_points = DestroyGuard::new(&raw mut points);
     let mut point_new: (BidirectionalIterator<(i32, Point)>, bool) = {
         let __args = {
             let mut __v: Point = ZeroInitialization::zero_init();
@@ -522,7 +438,7 @@ unsafe fn main_0() -> i32 {
     assert!((((*(points).subscript_move((&mut (1)), || <Point>::default_constructed())).x) == (3)));
     assert!((((*(points).subscript_move((&mut (1)), || <Point>::default_constructed())).y) == (4)));
     {
-        temporary!(__tmp_23: Point = ZeroInitialization::zero_init());
+        temporary!(__tmp_8: Point = ZeroInitialization::zero_init());
         (points).emplace(map_emplace_constructed::<
             (i32, Point),
             CxxAllocator<(i32, Point)>,
@@ -531,16 +447,15 @@ unsafe fn main_0() -> i32 {
         >((
             <LvalueRef<i32>>::bind(&mut key8),
             <RvalueRef<Point>>::bind(temporary!(
-                __tmp_23,
-                Point::constructor_2(&raw mut __tmp_23, 5, 6)
+                __tmp_8,
+                Point::constructor_2(&raw mut __tmp_8, 5, 6)
             )),
         )))
     };
     assert!((((*(points).subscript_move((&mut (8)), || <Point>::default_constructed())).x) == (5)));
     assert!((((*(points).subscript_move((&mut (8)), || <Point>::default_constructed())).y) == (6)));
     assert!((((points).len()) == (2_usize)));
-    object!(mi, (BidirectionalIterator<(i32, i32)>), |mi| (mi)
-        .write((m3).begin()));
+    let mut mi: BidirectionalIterator<(i32, i32)> = (m3).begin();
     let mr: *mut BidirectionalIterator<(i32, i32)> =
         &mut (*PrefixIncrement::prefix_increment((&mut mi).bind_lvalue()).as_ptr());
     assert!(
@@ -566,9 +481,7 @@ unsafe fn main_0() -> i32 {
     let mut pk1: i32 = 0;
     let mut pk2: i32 = 0;
     let mut ptr_counts: Map<*mut i32, (*mut i32, i32)> = Map::new();
-    let _dtor_ptr_counts = std::mem::DropGuard::new(&raw mut ptr_counts, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_ptr_counts = DestroyGuard::new(&raw mut ptr_counts);
     let mut ptr_key: *mut i32 = (&mut pk1 as *mut i32);
     (*(ptr_counts).subscript(&(ptr_key), || 0_i32)) = 1;
     ptr_key = (&mut pk2 as *mut i32);
@@ -583,9 +496,7 @@ unsafe fn main_0() -> i32 {
     assert!((((pk1) == (0)) && ((pk2) == (0))));
     {
         let mut t: Map<i64, (i64, i32)> = Map::new();
-        let _dtor_t = std::mem::DropGuard::new(&raw mut t, |__p| unsafe {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-        });
+        let _dtor_t = DestroyGuard::new(&raw mut t);
         (*(t).subscript_move((&mut (1_i64)), || 0_i32)) = 5;
         (*(t).subscript_move((&mut (2_i64)), || 0_i32)) += 3;
         (*(t).subscript_move((&mut (3_i64)), || 0_i32)).postfix_inc();
@@ -647,16 +558,7 @@ impl Cpp17EmplaceConstructible<CxxAllocator<(i32, i32)>, (RvalueRef<(i32, i32)>,
         let args = (args.as_ptr() as *mut (i32, i32));
         &({
             let __p: *mut (i32, i32) = (p as *mut ::libc::c_void).cast();
-            {
-                <i32 as Constructor<_>>::construct(
-                    &raw mut (*(__p)).0,
-                    ((&raw mut (*args).0).bind_rvalue(),),
-                );
-                <i32 as Constructor<_>>::construct(
-                    &raw mut (*(__p)).1,
-                    ((&raw mut (*args).1).bind_rvalue(),),
-                );
-            };
+            Constructor::construct((__p), ((args).bind_rvalue(),));
             __p
         });
     }

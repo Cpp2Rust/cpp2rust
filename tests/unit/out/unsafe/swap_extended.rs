@@ -85,17 +85,13 @@ unsafe fn main_0() -> i32 {
         LvalueRef::bind(&mut (*(Box::leak(Box::new(10)) as *mut i32).offset((0) as isize))),
     );
     let mut j: Option<Box<i32>> = Some(Box::from_raw((Box::leak(Box::new(11)) as *mut i32)));
-    let _dtor_j = std::mem::DropGuard::new(&raw mut j, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_j = DestroyGuard::new(&raw mut j);
     let mut k: *mut i32 = (j)
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
     write!((*libcc2rs::cout_unsafe()), "{:}\n", (*k),);
     let mut l: Option<Box<i32>> = Some(new_object::<i32, _, _>(11));
-    let _dtor_l = std::mem::DropGuard::new(&raw mut l, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_l = DestroyGuard::new(&raw mut l);
     let mut m: *mut i32 = (l)
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);

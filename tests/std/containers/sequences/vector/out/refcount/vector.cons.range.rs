@@ -75,9 +75,7 @@ pub fn test_2() {
 }
 pub fn test_3() {
     let src: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_src = std::mem::DropGuard::new(src.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_src = DestroyGuard::new(&src);
     {
         let k: Value<i32> = Rc::new(RefCell::new(1));
         'loop_: while ((*k.borrow()) <= 5) {
@@ -100,22 +98,10 @@ pub fn test_3() {
             CxxVector::insert_iterators(
                 (v.clone()).bind_lvalue(),
                 ParameterObject::bind(__pos.as_pointer()),
-                (temporary!(
-                    __tmp_2,
-                    (__tmp_2.as_pointer()).write(
-                        (src.as_pointer())
-                            .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.begin())
-                    )
-                ))
-                .bind_parameter_object(),
-                (temporary!(
-                    __tmp_3,
-                    (__tmp_3.as_pointer()).write(
-                        (src.as_pointer())
-                            .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end())
-                    )
-                ))
-                .bind_parameter_object(),
+                (temporary!(__tmp_2 = Rc::new(RefCell::new(Map::begin((src.as_pointer()))))))
+                    .bind_parameter_object(),
+                (temporary!(__tmp_3 = Rc::new(RefCell::new(Map::end((src.as_pointer()))))))
+                    .bind_parameter_object(),
             );
         }
     });

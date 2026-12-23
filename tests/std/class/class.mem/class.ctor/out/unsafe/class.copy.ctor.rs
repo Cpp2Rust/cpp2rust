@@ -66,8 +66,7 @@ pub unsafe fn test_3() {
                 .bind_parameter_object(),
         )
     ));
-    object!(it, (RandomAccessIterator<i32>), |it| (it)
-        .write(CxxVector::begin((&mut values).bind_lvalue())));
+    let mut it: RandomAccessIterator<i32> = CxxVector::begin((&mut values).bind_lvalue());
     {
         temporary!(__tmp_1: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         assert!(

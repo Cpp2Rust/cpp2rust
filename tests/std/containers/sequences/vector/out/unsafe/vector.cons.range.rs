@@ -69,9 +69,7 @@ pub unsafe fn test_2() {
 }
 pub unsafe fn test_3() {
     let mut src: Map<i32, (i32, i32)> = Map::new();
-    let _dtor_src = std::mem::DropGuard::new(&raw mut src, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_src = DestroyGuard::new(&raw mut src);
     {
         let mut k: i32 = 1;
         'loop_: while ((k) <= (5)) {
@@ -92,10 +90,8 @@ pub unsafe fn test_3() {
             CxxVector::<Foo, CxxAllocator<Foo>>::insert_iterators(
                 (v).bind_lvalue(),
                 ParameterObject::bind(&raw mut __pos),
-                (temporary!(__tmp_2, (&raw mut __tmp_2).write((src).begin())))
-                    .bind_parameter_object(),
-                (temporary!(__tmp_3, (&raw mut __tmp_3).write((src).end())))
-                    .bind_parameter_object(),
+                (temporary!(__tmp_2 = (src).begin())).bind_parameter_object(),
+                (temporary!(__tmp_3 = (src).end())).bind_parameter_object(),
             );
         }
     });

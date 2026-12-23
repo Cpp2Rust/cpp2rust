@@ -274,9 +274,7 @@ pub fn AllocMinHeap_1(__return: Ptr<Option<Value<MinHeap>>>, mut capacity: i32) 
             ),
         ),)))
     }));
-    let _dtor_minHeap = std::mem::DropGuard::new(minHeap.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_minHeap = DestroyGuard::new(&minHeap);
     __return.write((*minHeap.borrow_mut()).take());
     return;
 }
@@ -445,15 +443,11 @@ pub fn HuffmanCodes_5(
     let arr: Value<Option<Value<Box<[i32]>>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
         (0..(100_usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
     )))));
-    let _dtor_arr = std::mem::DropGuard::new(arr.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_arr = DestroyGuard::new(&arr);
     let out: Value<Option<Value<Box<[i32]>>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
         (0..(100_usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
     )))));
-    let _dtor_out = std::mem::DropGuard::new(out.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_out = DestroyGuard::new(&out);
     let mut top: i32 = 0;
     let next: Value<i32> = Rc::new(RefCell::new(0));
     ({
@@ -486,15 +480,11 @@ fn main_0() -> i32 {
     let data: Value<Option<Value<Box<[i8]>>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
         (0..(size as usize)).map(|_| 0_i8).collect::<Box<[_]>>(),
     )))));
-    let _dtor_data = std::mem::DropGuard::new(data.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_data = DestroyGuard::new(&data);
     let freq: Value<Option<Value<Box<[i32]>>>> = Rc::new(RefCell::new(Some(Rc::new(
         RefCell::new((0..(size as usize)).map(|_| 0_i32).collect::<Box<[_]>>()),
     ))));
-    let _dtor_freq = std::mem::DropGuard::new(freq.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_freq = DestroyGuard::new(&freq);
     {
         let mut i: i32 = 0;
         'loop_: while (i < size) {

@@ -141,9 +141,7 @@ pub unsafe fn local_array_7() {
                 3,
             );
         };
-        let _dtor_elems = std::mem::DropGuard::new(&raw mut elems, |__p| unsafe {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-        });
+        let _dtor_elems = DestroyGuard::new(&raw mut elems);
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut next_4)) == (0)));
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut next_4)) == (3)));
@@ -180,9 +178,7 @@ pub unsafe fn nested_local_array_8() {
                 );
             };
         };
-        let _dtor_elems = std::mem::DropGuard::new(&raw mut elems, |__p| unsafe {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-        });
+        let _dtor_elems = DestroyGuard::new(&raw mut elems);
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut next_4)) == (0)));
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut next_4)) == (4)));
