@@ -13,8 +13,6 @@ struct WithArray {
   int32_t arr[2];
 };
 
-static int add1(int x) { return x + 1; }
-
 static uint32_t &as_u32(int32_t &x) { return reinterpret_cast<uint32_t &>(x); }
 
 static uint32_t only_read() {
@@ -165,7 +163,7 @@ int main() {
   wa0 = 112;
   assert(wa.arr[0] == 112);
 
-  // C-style, functional, nested, and function-reference casts.
+  // C-style, functional, and nested casts.
   uint32_t &cstyle = (uint32_t &)x;
   cstyle = 200;
   assert(x == 200);
@@ -195,11 +193,6 @@ int main() {
       reinterpret_cast<int32_t &>(reinterpret_cast<uint32_t &>(x));
   roundtrip = 204;
   assert(x == 204);
-
-  void (&fvoid)() = reinterpret_cast<void (&)()>(add1);
-  int (&fback)(int) = reinterpret_cast<int (&)(int)>(fvoid);
-  assert(fback(41) == 42);
-  assert(reinterpret_cast<int (&)(int)>(fvoid)(99) == 100);
 
   // Single evaluation of side effects and discarded cast subscript.
   side_count = 0;

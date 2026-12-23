@@ -3229,7 +3229,7 @@ bool Converter::VisitStringLiteral(clang::StringLiteral *expr) {
   auto init_type = curr_init_type_.empty()
                        ? clang::QualType()
                        : curr_init_type_.back().getNonReferenceType();
-  if (!init_type.isNull() && init_type->isArrayType()) {
+  if (!isAddrOf() && !init_type.isNull() && init_type->isArrayType()) {
     if (auto *arr_ty = ctx_.getAsConstantArrayType(init_type)) {
       uint64_t arr_size = arr_ty->getSize().getZExtValue();
       if (expr->getString().empty()) {
@@ -3521,44 +3521,27 @@ bool Converter::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
   if (type->isReferenceType()) {
     if (auto target = type.getNonReferenceType();
         expr->getCastKind() == clang::CK_LValueBitCast &&
+        !target->isFunctionType() &&
         !ctx_.hasSameUnqualifiedType(target, sub_expr->getType())) {
       auto ptr_type = ctx_.getPointerType(target);
-      if (target->isFunctionType()) {
-        ScopedValue no_autoref(autoref_mut_, std::nullopt);
-        auto sub_ptr_type = ctx_.getPointerType(sub_expr->getType());
-        StrCat("std::mem::transmute::<");
-        Convert(sub_ptr_type);
-        StrCat(',');
-        Convert(ptr_type);
-        StrCat('>');
-        PushParen paren(*this);
-        ConvertAddrOf(sub_expr, sub_ptr_type);
-        return false;
-      }
+      auto sub_ptr_type = ctx_.getPointerType(sub_expr->getType());
       std::string ptr;
       {
         Buffer buf(*this);
         ScopedValue no_autoref(autoref_mut_, std::nullopt);
         {
           PushParen paren(*this);
-          if (auto *str = clang::dyn_cast<clang::StringLiteral>(
-                  sub_expr->IgnoreParens());
-              str && !IsCodeUnitStringLiteral(str)) {
-            ScopedPush no_init(curr_init_type_, ctx_.VoidTy);
-            PushExprKind push(*this, ExprKind::AddrOf);
-            PushParen inner(*this);
-            Convert(sub_expr);
-          } else if (!target.isConstQualified() &&
-                     sub_expr->getType().isConstQualified() &&
-                     sub_expr->isGLValue()) {
+          if (!target.isConstQualified() &&
+              sub_expr->getType().isConstQualified() && sub_expr->isGLValue() &&
+              !IsStringLiteralExpr(sub_expr)) {
             std::string object = ConvertLValue(sub_expr);
             PushParen inner(*this);
             StrCat("&raw const ", object);
           } else {
             PushParen inner(*this);
-            ConvertAddrOf(sub_expr, ctx_.getPointerType(sub_expr->getType()));
+            ConvertAddrOf(sub_expr, sub_ptr_type);
           }
-          ConvertCast(ptr_type, ctx_.getPointerType(sub_expr->getType()));
+          ConvertCast(ptr_type, sub_ptr_type);
         }
         ptr = std::move(buf).str();
       }
@@ -4086,28 +4069,21 @@ void Converter::ConvertGenericBinaryOperator(clang::BinaryOperator *expr) {
 }
 
 bool Converter::IsReferenceType(const clang::Expr *expr) const {
-  for (const auto *e = expr;;) {
-    e = IgnoreTransparentStdCall(ctx_, e->IgnoreParenImpCasts())
-            ->IgnoreParenImpCasts();
-    auto *cast = clang::dyn_cast<clang::ExplicitCastExpr>(e);
-    if (!cast) {
-      break;
-    }
+  const auto *e = IgnoreTransparentStdCall(ctx_, expr->IgnoreParenImpCasts())
+                      ->IgnoreParenImpCasts();
+  if (const auto *cast = clang::dyn_cast<clang::ExplicitCastExpr>(e)) {
+    auto target = cast->getTypeAsWritten().getNonReferenceType();
     if (cast->getCastKind() == clang::CK_LValueBitCast &&
-        !ctx_.hasSameUnqualifiedType(
-            cast->getTypeAsWritten().getNonReferenceType(),
-            cast->getSubExpr()->getType())) {
+        !target->isFunctionType() &&
+        !ctx_.hasSameUnqualifiedType(target, cast->getSubExpr()->getType())) {
       return true;
     }
-    if (cast->getCastKind() != clang::CK_NoOp) {
-      break;
+    if (cast->getTypeAsWritten()->isReferenceType()) {
+      return IsReferenceType(cast->getSubExpr());
     }
-    e = cast->getSubExpr();
+    return false;
   }
-  const auto *e =
-      IgnoreTransparentStdCall(ctx_, expr->IgnoreCasts())->IgnoreCasts();
-  if (const auto *comma =
-          clang::dyn_cast<clang::BinaryOperator>(e->IgnoreParens());
+  if (const auto *comma = clang::dyn_cast<clang::BinaryOperator>(e);
       comma && comma->isCommaOp()) {
     return IsReferenceType(comma->getRHS());
   }
@@ -6663,10 +6639,12 @@ void Converter::ConvertAddrOf(clang::Expr *expr, clang::QualType pointer_type) {
       return;
     }
   }
-  auto *cond =
-      clang::dyn_cast<clang::ConditionalOperator>(expr->IgnoreParens());
+  auto *inner = expr->IgnoreParens();
+  auto *cond = clang::dyn_cast<clang::ConditionalOperator>(inner);
+  auto *str = clang::dyn_cast<clang::StringLiteral>(inner);
   if (IsReferenceType(expr) || pointer_type->isFunctionPointerType() ||
-      (cond && cond->isLValue())) {
+      (cond && cond->isLValue()) || (str && !IsCodeUnitStringLiteral(str)) ||
+      clang::isa<clang::PredefinedExpr>(inner)) {
     PushExprKind push(*this, ExprKind::AddrOf);
     Convert(expr);
   } else {

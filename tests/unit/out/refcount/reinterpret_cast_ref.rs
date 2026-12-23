@@ -36,24 +36,21 @@ pub struct WithArray {
     #[array_len(2)]
     pub arr: Box<[i32]>,
 }
-pub fn add1_0(mut x: i32) -> i32 {
-    return (x + 1);
-}
-pub fn as_u32_1(x: LvalueRef<i32>) -> LvalueRef<u32> {
+pub fn as_u32_0(x: LvalueRef<i32>) -> LvalueRef<u32> {
     let x = x.as_pointer();
     return LvalueRef::bind(x.reinterpret_cast::<u32>());
 }
-pub fn only_read_2() -> u32 {
+pub fn only_read_1() -> u32 {
     let x: Value<i32> = Rc::new(RefCell::new(-1_i32));
     return (x.as_pointer().reinterpret_cast::<u32>().read());
 }
-pub fn take_arr_ref_3(a: Ptr<u32>) -> u32 {
+pub fn take_arr_ref_2(a: Ptr<u32>) -> u32 {
     return (elem!(a, 0).read()).wrapping_add((elem!(a, 1).read()));
 }
-pub fn ret_arr_ref_4(a: Ptr<i32>) -> Ptr<u32> {
+pub fn ret_arr_ref_3(a: Ptr<i32>) -> Ptr<u32> {
     return a.reinterpret_cast::<u32>();
 }
-pub fn subscript_ptr_casts_on_arr_ref_5(a: Ptr<i32>, ca: Ptr<i32>) -> u32 {
+pub fn subscript_ptr_casts_on_arr_ref_4(a: Ptr<i32>, ca: Ptr<i32>) -> u32 {
     let mut u: u32 = (elem!(a.reinterpret_cast::<u32>(), 1).read());
     let mut s: i32 = (elem!(a.reinterpret_cast::<i32>(), 1).read());
     let mut c: i32 = (elem!(ca, 1).read());
@@ -61,15 +58,15 @@ pub fn subscript_ptr_casts_on_arr_ref_5(a: Ptr<i32>, ca: Ptr<i32>) -> u32 {
     return ((u).wrapping_add((s as u32))).wrapping_add((c as u32));
 }
 thread_local!(
-    pub static side_count_6: Value<i32> = Rc::new(RefCell::new(0));
+    pub static side_count_5: Value<i32> = Rc::new(RefCell::new(0));
 );
-pub fn counted_ref_7(x: LvalueRef<i32>) -> LvalueRef<i32> {
+pub fn counted_ref_6(x: LvalueRef<i32>) -> LvalueRef<i32> {
     let x = x.as_pointer();
-    (*side_count_6.with(Value::clone).borrow_mut()).prefix_inc();
+    (*side_count_5.with(Value::clone).borrow_mut()).prefix_inc();
     return LvalueRef::bind((x).clone());
 }
-pub fn counted_arr_8(a: Ptr<i32>) -> Ptr<i32> {
-    (*side_count_6.with(Value::clone).borrow_mut()).prefix_inc();
+pub fn counted_arr_7(a: Ptr<i32>) -> Ptr<i32> {
+    (*side_count_5.with(Value::clone).borrow_mut()).prefix_inc();
     return (a).clone();
 }
 pub fn main() {
@@ -94,8 +91,8 @@ fn main_0() -> i32 {
     assert!(({ ((*x.borrow()) == 11) }));
     let mut up: Ptr<u32> = (x.as_pointer().reinterpret_cast::<u32>());
     assert!(((up.read()) == 11_u32));
-    assert!((({ only_read_2() }) == 4294967295_u32));
-    ({ as_u32_1(LvalueRef::bind(x.as_pointer())) })
+    assert!((({ only_read_1() }) == 4294967295_u32));
+    ({ as_u32_0(LvalueRef::bind(x.as_pointer())) })
         .as_pointer()
         .write(99_u32);
     assert!(({ ((*x.borrow()) == 99) }));
@@ -151,8 +148,8 @@ fn main_0() -> i32 {
     assert!((((elem!(uarr, 0).read()) == 10_u32) && ((elem!(uarr, 1).read()) == 20_u32)));
     elem!(uarr, 1).write(30_u32);
     assert!(({ ((*arr.borrow())[(1) as usize] == 30) }));
-    assert!((({ take_arr_ref_3(arr.decay().reinterpret_cast::<u32>(),) }) == 40_u32));
-    elem!(({ ret_arr_ref_4(arr.decay(),) }), 0).write(15_u32);
+    assert!((({ take_arr_ref_2(arr.decay().reinterpret_cast::<u32>(),) }) == 40_u32));
+    elem!(({ ret_arr_ref_3(arr.decay(),) }), 0).write(15_u32);
     assert!(({ ((*arr.borrow())[(0) as usize] == 15) }));
     elem!(arr.decay().reinterpret_cast::<u32>(), 1).write(35_u32);
     assert!(({ ((*arr.borrow())[(1) as usize] == 35) }));
@@ -161,7 +158,7 @@ fn main_0() -> i32 {
     assert!(((elem!(arr.decay().reinterpret_cast::<u32>(), 1).read()) == 35_u32));
     assert!(
         ({
-            (({ subscript_ptr_casts_on_arr_ref_5(arr.decay(), arr.decay()) }) == 105_u32)
+            (({ subscript_ptr_casts_on_arr_ref_4(arr.decay(), arr.decay()) }) == 105_u32)
                 && ((*arr.borrow())[(0) as usize] == 77)
         })
     );
@@ -258,14 +255,10 @@ fn main_0() -> i32 {
         .reinterpret_cast::<i32>();
     roundtrip.write(204);
     assert!(({ ((*x.borrow()) == 204) }));
-    let fvoid: FnPtr<fn()> = FnPtr::<fn(i32) -> i32>::new(add1_0).cast::<fn()>();
-    let fback: FnPtr<fn(i32) -> i32> = fvoid.cast::<fn(i32) -> i32>();
-    assert!((({ fback.call(41,) }) == 42));
-    assert!((({ fvoid.cast::<fn(i32) -> i32>().call(99,) }) == 100));
-    side_count_6.with(|rc| *rc.borrow_mut() = 0);
+    side_count_5.with(|rc| *rc.borrow_mut() = 0);
     {
         match ({ 1_u32 }, {
-            ({ counted_ref_7(LvalueRef::bind(a.as_pointer())) })
+            ({ counted_ref_6(LvalueRef::bind(a.as_pointer())) })
                 .as_pointer()
                 .reinterpret_cast::<u32>()
         }) {
@@ -274,22 +267,22 @@ fn main_0() -> i32 {
             }),
         }
     };
-    assert!(({ (side_count_6.with(|rc| *rc.borrow()) == 1) && ((*a.borrow()) == 13) }));
-    ({ counted_ref_7(LvalueRef::bind(a.as_pointer())) })
+    assert!(({ (side_count_5.with(|rc| *rc.borrow()) == 1) && ((*a.borrow()) == 13) }));
+    ({ counted_ref_6(LvalueRef::bind(a.as_pointer())) })
         .as_pointer()
         .reinterpret_cast::<u32>()
         .with_mut(|__v| {
             __v.prefix_inc();
         });
-    assert!(({ (side_count_6.with(|rc| *rc.borrow()) == 2) && ((*a.borrow()) == 14) }));
+    assert!(({ (side_count_5.with(|rc| *rc.borrow()) == 2) && ((*a.borrow()) == 14) }));
     &(elem!(
-        ({ counted_arr_8(arr.decay(),) }).reinterpret_cast::<u32>(),
+        ({ counted_arr_7(arr.decay(),) }).reinterpret_cast::<u32>(),
         1
     )
     .read());
-    assert!((side_count_6.with(|rc| *rc.borrow()) == 3));
+    assert!((side_count_5.with(|rc| *rc.borrow()) == 3));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {
-    let _ = side_count_6.with(|_| ());
+    let _ = side_count_5.with(|_| ());
 }

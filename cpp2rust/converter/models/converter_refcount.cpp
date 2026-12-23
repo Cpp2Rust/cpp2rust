@@ -1463,17 +1463,12 @@ bool ConverterRefCount::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
     return Converter::VisitExplicitCastExpr(expr);
   }
 
-  if (expr->getCastKind() == clang::CK_LValueBitCast) {
+  if (expr->getCastKind() == clang::CK_LValueBitCast &&
+      !expr->getType()->isFunctionType()) {
     auto type = expr->getType();
     auto *sub_expr = expr->getSubExpr();
-    if (type->isFunctionType()) {
-      auto *target_proto = type->getAs<clang::FunctionProtoType>();
-      assert(target_proto &&
-             "Function reference reinterpret_cast without a prototype");
-      EmitFresh(std::format("{}.cast::<{}>()", ConvertPointer(sub_expr),
-                            ConvertFunctionPointerType(target_proto)));
-      return false;
-    }
+    // A reference to an array (excluding va_list, which is a 1-element array on
+    // x86-64) is represented as a pointer to its first element.
     auto pointee_type = type;
     if (type->isArrayType() && !IsVaListType(type)) {
       if (isObject()) {
