@@ -593,13 +593,13 @@ std::string ConverterRefCount::ConvertPtrType(clang::QualType type) {
 bool ConverterRefCount::IsPointerSubscript(
     const clang::ArraySubscriptExpr *expr) const {
   auto *base = expr->getBase();
-  if (base->IgnoreCasts()->getType()->isPointerType() ||
+  if (base->IgnoreParenImpCasts()->getType()->isPointerType() ||
       IsUnionArrayMember(base) ||
       (IsArrayFieldPtr(ctx_, base) && !IsUnboxedPlace(base)) ||
       ((IsReferenceType(base) || (full_expression_temporaries_ &&
                                   clang::isa<clang::MaterializeTemporaryExpr>(
                                       base->IgnoreImpCasts()))) &&
-       base->IgnoreCasts()->getType()->isArrayType())) {
+       base->IgnoreParenImpCasts()->getType()->isArrayType())) {
     return true;
   }
   auto *row = clang::dyn_cast<clang::ArraySubscriptExpr>(base->IgnoreCasts());
@@ -1461,6 +1461,40 @@ bool ConverterRefCount::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
 
   if (expr->getCastKind() == clang::CK_ReinterpretMemberPointer) {
     return Converter::VisitExplicitCastExpr(expr);
+  }
+
+  if (expr->getCastKind() == clang::CK_LValueBitCast) {
+    auto type = expr->getType();
+    auto *sub_expr = expr->getSubExpr();
+    if (type->isFunctionType()) {
+      auto *target_proto = type->getAs<clang::FunctionProtoType>();
+      assert(target_proto &&
+             "Function reference reinterpret_cast without a prototype");
+      EmitFresh(std::format("{}.cast::<{}>()", ConvertPointer(sub_expr),
+                            ConvertFunctionPointerType(target_proto)));
+      return false;
+    }
+    auto pointee_type = type;
+    if (type->isArrayType() && !IsVaListType(type)) {
+      if (isObject()) {
+        object_shape_ = ObjectShape::Whole;
+      }
+      pointee_type = type->getAsArrayTypeUnsafe()->getElementType();
+    }
+    auto *sub_arr = ctx_.getAsArrayType(sub_expr->getType());
+    auto sub_ptr = sub_arr && !sub_arr->getElementType()->isArrayType() &&
+                           !IsVaListType(sub_expr->getType())
+                       ? ConvertElementPtr(sub_expr)
+                       : ConvertPointer(sub_expr);
+    auto ptr =
+        std::format("{}.reinterpret_cast::<{}>()", sub_ptr,
+                    ConvertPointeeType(ctx_.getPointerType(pointee_type)));
+    if (isAddrOf()) {
+      EmitFresh(ptr);
+    } else {
+      EmitPointee(std::move(ptr), type, /*fresh=*/true);
+    }
+    return false;
   }
 
   switch (expr->getStmtClass()) {
