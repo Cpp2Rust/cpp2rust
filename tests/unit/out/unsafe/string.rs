@@ -780,6 +780,51 @@ unsafe fn main_0() -> i32 {
             .to_vec()
         })
     );
+    let mut pushed: Vec<libc::c_char> = std::slice::from_raw_parts(
+        (c"a".as_ptr()),
+        (0..).take_while(|&i| *(c"a".as_ptr()).add(i) != 0).count() + 1,
+    )
+    .to_vec();
+    let _dtor_pushed = DestroyGuard::new(&raw mut pushed);
+    {
+        (pushed).pop();
+        (pushed).push(('b' as libc::c_char));
+        (pushed).push(0)
+    };
+    {
+        (pushed).pop();
+        (pushed).push((pushed[(0_usize)]));
+        (pushed).push(0)
+    };
+    let mut pushed_ptr: *mut Vec<libc::c_char> = (&mut pushed as *mut Vec<libc::c_char>);
+    {
+        (*pushed_ptr).pop();
+        (*pushed_ptr).push(('c' as libc::c_char));
+        (*pushed_ptr).push(0)
+    };
+    {
+        (*pushed_ptr).pop();
+        (*pushed_ptr).push(((&mut (*pushed_ptr))[(1_usize)]));
+        (*pushed_ptr).push(0)
+    };
+    let pushed_ref: *mut Vec<libc::c_char> = &mut pushed;
+    {
+        (*pushed_ref).pop();
+        (*pushed_ref).push(('d' as libc::c_char));
+        (*pushed_ref).push(0)
+    };
+    assert!(
+        (((pushed) == {
+            std::slice::from_raw_parts(
+                (c"abacbd".as_ptr()),
+                (0..)
+                    .take_while(|&i| *(c"abacbd".as_ptr()).add(i) != 0)
+                    .count()
+                    + 1,
+            )
+            .to_vec()
+        }) && (((pushed).len() - 1) == (6_usize)))
+    );
     let mut t0: usize = ((s1).len() - 1);
     let mut t1: usize = (t0).wrapping_add(((*p1) as usize));
     let mut t2: usize = (t1).wrapping_add(((s2).len() - 1));

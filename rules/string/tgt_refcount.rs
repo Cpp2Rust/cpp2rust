@@ -172,6 +172,12 @@ fn f24(a0: &mut Vec<i8>) {
     a0.push(0)
 }
 
+fn f41(a0: &mut Vec<i8>, a1: i8) {
+    a0.pop();
+    a0.push(a1);
+    a0.push(0)
+}
+
 fn f25(a0: &mut Vec<i8>) {
     a0.shrink_to_fit()
 }

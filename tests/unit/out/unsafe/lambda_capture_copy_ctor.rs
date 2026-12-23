@@ -45,16 +45,20 @@ pub static mut drops_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 #[derive(TypeTraits)]
 #[is_copy_constructible]
 #[derive(CppRecord)]
-pub struct Dropped {}
+pub struct Dropped {
+    __empty: u8,
+}
 impl Dropped {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<Dropped>>) {
         let _a0 = (_a0.as_ptr() as *const Dropped);
+        (&raw mut (*this).__empty).write(0);
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Dropped>) {
         let _a0 = (_a0.as_ptr() as *mut Dropped);
+        (&raw mut (*this).__empty).write(0);
     }
 }
 impl Destructible for Dropped {
@@ -65,7 +69,7 @@ impl Destructible for Dropped {
 }
 impl Default for Dropped {
     fn default() -> Self {
-        unsafe { Dropped {} }
+        unsafe { Dropped { __empty: 0 } }
     }
 }
 pub fn main() {

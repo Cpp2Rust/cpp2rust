@@ -54,7 +54,9 @@ pub struct Level0_Level1_2 {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct Level0 {}
+pub struct Level0 {
+    __empty: u8,
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

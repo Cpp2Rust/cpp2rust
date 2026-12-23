@@ -112,6 +112,14 @@ impl ElemStorage {
     pub(crate) fn own<T, C: Elems<T> + ?Sized>(elems: &C) -> Self {
         ElemStorage::Own(elems.as_ref().as_ptr() as usize, elems.capacity())
     }
+
+    // The place of the first element of a buffer.
+    pub(crate) fn buffer_place(self) -> Place {
+        match self {
+            ElemStorage::Own(buffer, _) => Place::Value(buffer, 0),
+            ElemStorage::In(..) => unreachable!(),
+        }
+    }
 }
 
 // The array or vector that a Nested pointer points into. It is borrowed from
@@ -122,13 +130,8 @@ pub trait SliceParent<T> {
     fn elem_storage(&self) -> ElemStorage;
     fn borrow_slice<'a>(&self, root: &'a SliceRoot) -> Ref<'a, [T]>;
     fn borrow_slice_mut<'a>(&self, root: &'a SliceRoot) -> RefMut<'a, [T]>;
-    fn address(&self) -> usize;
-
-    // The address of the allocation of the struct that the elements are in,
-    // if they are in its memory, as the elements of an array field are.
-    fn struct_root(&self) -> Option<usize> {
-        None
-    }
+    // The place of the first element.
+    fn place(&self) -> Place;
 
     // Calls `f` with element `idx`.
     fn with_elem(&self, idx: usize, f: &mut dyn FnMut(&T)) {
@@ -166,8 +169,12 @@ where
         RefMut::map(self.borrow_in_mut(root), |c| c.as_mut())
     }
 
-    fn address(&self) -> usize {
-        Ptr::address(self)
+    fn place(&self) -> Place {
+        if C::INLINE {
+            Ptr::place(self)
+        } else {
+            C::elem_storage(self).buffer_place()
+        }
     }
 }
 
@@ -282,14 +289,31 @@ pub(crate) enum PtrKind<T> {
 }
 
 // The place of a pointer in the order of pointers, by which pointers of
-// different forms into the same Value are compared: the Value that it points
-// into, as pointers into different Values are ordered, and its byte offset in
-// the C layout of the Value.
+// different forms are compared: the address of the Value that it points into,
+// or of the buffer of a vector that is not a Value, e.g., a vector field, as
+// pointers into different ones are ordered, and its byte offset in the C
+// layout of the Value or buffer. Null is before the pointers that hold only an
+// address, which are in no object, and which are before those into objects.
 #[doc(hidden)]
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
 pub enum Place {
     Null,
+    Address(usize),
     Value(usize, usize),
+}
+
+impl Place {
+    // The place of byte `offset` of the Value.
+    pub(crate) fn in_value<A: ?Sized>(value: &Weak<A>, offset: usize) -> Self {
+        Place::Value(value.as_ptr() as *const () as usize, offset)
+    }
+
+    pub(crate) fn offset(self, bytes: usize) -> Self {
+        match self {
+            Place::Value(value, offset) => Place::Value(value, offset.wrapping_add(bytes)),
+            Place::Null | Place::Address(_) => unreachable!(),
+        }
+    }
 }
 
 // The byte offset of an array or vector field in its root, as a Field pointer
@@ -395,28 +419,6 @@ impl<T: ByteRepr> StrongPtr<T> {
     }
 }
 
-impl<T> fmt::Debug for PtrKind<T> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            PtrKind::Null => write!(f, "Null"),
-            PtrKind::StackVec(w) => write!(f, "StackVec({:?})", w.as_ptr()),
-            PtrKind::HeapVec(w) => write!(f, "HeapVec({:?})", w.as_ptr()),
-            PtrKind::Nested(parent) => write!(f, "Nested(0x{:x})", parent.address()),
-            PtrKind::StackSingle(w) => write!(f, "StackSingle({:?})", w.as_ptr()),
-            PtrKind::HeapSingle(w) => write!(f, "HeapSingle({:?})", w.as_ptr()),
-            PtrKind::StackArray(w) => write!(f, "StackArray({:?})", w.as_ptr()),
-            PtrKind::HeapArray(w) => write!(f, "HeapArray({:?})", w.as_ptr()),
-            PtrKind::Field(root, field, shape) => {
-                write!(f, "Field({:?}, {field}, {shape:?})", root.as_ptr())
-            }
-            PtrKind::Reinterpreted(data) => {
-                write!(f, "Reinterpreted(0x{:x})", data.alloc.address())
-            }
-            PtrKind::Address(_) => write!(f, "Address"),
-        }
-    }
-}
-
 impl<T> Clone for PtrKind<T> {
     #[inline(always)]
     fn clone(&self) -> Self {
@@ -432,41 +434,6 @@ impl<T> Clone for PtrKind<T> {
             PtrKind::Field(root, field, shape) => PtrKind::Field(root.clone(), *field, *shape),
             PtrKind::Reinterpreted(data) => PtrKind::Reinterpreted(Rc::clone(data)),
             PtrKind::Address(size) => PtrKind::Address(*size),
-        }
-    }
-}
-
-impl<T> PtrKind<T> {
-    fn address(&self) -> usize {
-        match self {
-            // The address of an Address pointer is its offset.
-            PtrKind::Null | PtrKind::Address(_) => 0,
-            PtrKind::StackSingle(w) | PtrKind::HeapSingle(w) => w.as_ptr() as usize,
-            PtrKind::StackVec(w) | PtrKind::HeapVec(w) => w.as_ptr() as usize,
-            PtrKind::Nested(parent) => parent.address(),
-            PtrKind::StackArray(w) | PtrKind::HeapArray(w) => w.as_ptr() as usize,
-            PtrKind::Field(root, field, _) => {
-                (root.as_ptr() as *const () as usize).wrapping_add(*field as usize)
-            }
-            PtrKind::Reinterpreted(data) => data.alloc.address(),
-        }
-    }
-
-    // The address of the Value that a pointer of a simple form points into,
-    // as its place gives, which orders it after pointers into other Values
-    // without computing its place.
-    fn value_address(&self) -> Option<usize> {
-        match self {
-            PtrKind::StackSingle(_)
-            | PtrKind::HeapSingle(_)
-            | PtrKind::StackVec(_)
-            | PtrKind::HeapVec(_)
-            | PtrKind::StackArray(_)
-            | PtrKind::HeapArray(_) => Some(self.address()),
-            PtrKind::Field(root, _, FieldShape::Single | FieldShape::Array) => {
-                Some(root.as_ptr() as *const () as usize)
-            }
-            _ => None,
         }
     }
 }
@@ -516,7 +483,7 @@ impl<T: ByteRepr> Eq for Ptr<T> {}
 impl<T: ByteRepr> Ord for Ptr<T> {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         if self.same_form(other) {
-            return self.byte_offset().cmp(&other.byte_offset());
+            return self.offset.cmp(&other.offset);
         }
         self.cmp_forms(other)
     }
@@ -575,49 +542,6 @@ impl<T> Ptr<T> {
     #[inline]
     pub fn is_null(&self) -> bool {
         matches!(self.kind, PtrKind::Null)
-    }
-
-    #[inline]
-    fn is_address(&self) -> bool {
-        matches!(self.kind, PtrKind::Address(_))
-    }
-
-    // The address of a pointer that holds only one.
-    pub(crate) fn address_only(&self) -> Option<usize> {
-        self.is_address().then_some(self.offset)
-    }
-
-    // The address of the object that the pointer points to, for comparisons.
-    pub(crate) fn address(&self) -> usize {
-        self.kind.address().wrapping_add(self.byte_offset())
-    }
-
-    // The address of the object that the pointer points to in the C++ layout
-    // of its allocation, which reinterpreted views of the allocation share,
-    // e.g., to compare pointers of different types as void*.
-    pub(crate) fn byte_address(&self) -> usize
-    where
-        T: ByteRepr,
-    {
-        let offset = match &self.kind {
-            PtrKind::Null => return 0,
-            PtrKind::Reinterpreted(_)
-            | PtrKind::Field(_, _, FieldShape::Single)
-            | PtrKind::Address(_) => self.offset,
-            _ => self.offset.wrapping_mul(T::byte_size()),
-        };
-        self.kind.address().wrapping_add(offset)
-    }
-
-    // Normalize offset to bytes for cross-variant comparison.
-    #[inline]
-    fn byte_offset(&self) -> usize {
-        match &self.kind {
-            PtrKind::Reinterpreted(_)
-            | PtrKind::Field(_, _, FieldShape::Single)
-            | PtrKind::Address(_) => self.offset,
-            _ => self.offset.wrapping_mul(std::mem::size_of::<T>()),
-        }
     }
 
     // For Reinterpreted, Field and Address, Ptr::offset is in bytes. For all other
@@ -728,41 +652,49 @@ impl<T> Ptr<T> {
         }
     }
 
-    // Whether the pointers have the same form in the same allocation, whose
-    // offsets are in the same units, and so they are compared by them, e.g.,
-    // pointers that hold only addresses. Pointers of different forms are
-    // compared by their places, e.g., an element of an array of pointers and
-    // a view of its bytes.
+    // Whether the pointers point into the same container, or to fields of the
+    // same Value, and have offsets in the same units, and so they are compared
+    // by them, e.g., pointers that hold only addresses. Pointers for which
+    // this is not known without looking at what they point to are compared by
+    // their places, e.g., an element of an array of pointers and a view of its
+    // bytes, or elements reached through different parents.
     #[inline(always)]
     fn same_form(&self, other: &Self) -> bool {
-        std::mem::discriminant(&self.kind) == std::mem::discriminant(&other.kind)
-            && self.kind.address() == other.kind.address()
+        match (&self.kind, &other.kind) {
+            (PtrKind::Null, PtrKind::Null) | (PtrKind::Address(_), PtrKind::Address(_)) => true,
+            (
+                PtrKind::StackSingle(a) | PtrKind::HeapSingle(a),
+                PtrKind::StackSingle(b) | PtrKind::HeapSingle(b),
+            ) => a.ptr_eq(b),
+            (
+                PtrKind::StackArray(a) | PtrKind::HeapArray(a),
+                PtrKind::StackArray(b) | PtrKind::HeapArray(b),
+            ) => a.ptr_eq(b),
+            (
+                PtrKind::StackVec(a) | PtrKind::HeapVec(a),
+                PtrKind::StackVec(b) | PtrKind::HeapVec(b),
+            ) => a.ptr_eq(b),
+            (PtrKind::Nested(a), PtrKind::Nested(b)) => Rc::ptr_eq(a, b),
+            (PtrKind::Field(a, a_field, a_shape), PtrKind::Field(b, b_field, b_shape)) => {
+                a_field == b_field && a_shape == b_shape && a.ptr_eq(b)
+            }
+            (PtrKind::Reinterpreted(a), PtrKind::Reinterpreted(b)) => Rc::ptr_eq(a, b),
+            _ => false,
+        }
     }
 
-    // The order of pointers of different forms.
+    // The order of pointers of different forms. The size of T, which not every
+    // type has, is only needed for those into different parts of a Value.
     #[inline(never)]
     fn cmp_forms(&self, other: &Self) -> std::cmp::Ordering
     where
         T: ByteRepr,
     {
-        if self.rank() != 2 || other.rank() != 2 {
-            return self.rank().cmp(&other.rank());
-        }
-        if let (Some(a), Some(b)) = (self.kind.value_address(), other.kind.value_address())
-            && a != b
-        {
-            return a.cmp(&b);
-        }
-        self.place().cmp(&other.place())
-    }
-
-    // Null is before the pointers that hold only an address, which are in no
-    // object, and which are before the pointers into objects.
-    fn rank(&self) -> u8 {
-        match self.kind {
-            PtrKind::Null => 0,
-            PtrKind::Address(_) => 1,
-            _ => 2,
+        let (a, b) = (self.container_place(), other.container_place());
+        match (a, b) {
+            _ if a == b => self.elem_index().cmp(&other.elem_index()),
+            (Place::Value(x, _), Place::Value(y, _)) if x == y => self.place().cmp(&other.place()),
+            _ => a.cmp(&b),
         }
     }
 
@@ -1308,7 +1240,7 @@ impl<T: ByteRepr> Ptr<T> {
                 rc.borrow_mut().swap(self.offset, other.offset);
             }
             _ => match (self.elem_parent(), other.elem_parent()) {
-                (Some(a), Some(b)) if a.address() == b.address() => {
+                (Some(a), Some(_)) if self.container_place() == other.container_place() => {
                     let root = a.root();
                     a.borrow_slice_mut(&root).swap(self.offset, other.offset);
                 }
@@ -1379,15 +1311,13 @@ impl<T: ByteRepr> Sub for Ptr<T> {
         // Pointers into different arrays, e.g., the rows of a 2D array, are not
         // subtracted, unless one is a view of bytes, which may be in either.
         let view = |p: &Self| matches!(p.kind, PtrKind::Reinterpreted(_));
+        let (Place::Value(a, x), Place::Value(b, y)) = (self.place(), other.place()) else {
+            panic!("ub: invalid subtraction")
+        };
         assert!(
-            self.rank() == 2
-                && other.rank() == 2
-                && (view(&self) || view(&other) || self.kind.address() == other.kind.address()),
+            view(&self) || view(&other) || self.container_place() == other.container_place(),
             "ub: invalid subtraction"
         );
-        let (Place::Value(a, x), Place::Value(b, y)) = (self.place(), other.place()) else {
-            unreachable!()
-        };
         assert_eq!(a, b, "ub: invalid subtraction");
         (x.wrapping_sub(y) as isize) / T::byte_size() as isize
     }
@@ -1650,9 +1580,14 @@ impl<T> ToOwnedOption<T, Box<[T]>> for Ptr<T> {
     }
 }
 
-impl<T> fmt::Debug for Ptr<T> {
+impl<T: ByteRepr> fmt::Debug for Ptr<T> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "0x{:x}", self.address())
+        let address = match self.place() {
+            Place::Null => 0,
+            Place::Address(address) => address,
+            Place::Value(value, offset) => value.wrapping_add(offset),
+        };
+        write!(f, "0x{address:x}")
     }
 }
 
@@ -1702,20 +1637,45 @@ impl<T: ByteRepr> Ptr<T> {
 
     // The place of the pointer in the order of pointers.
     pub(crate) fn place(&self) -> Place {
+        let place = self.container_place();
+        match self.elem_index() {
+            0 => place,
+            _ => place.offset(self.elem_bytes()),
+        }
+    }
+
+    // The index of the element that the pointer points to in the array or
+    // vector that container_place() gives the place of.
+    fn elem_index(&self) -> usize {
+        match &self.kind {
+            PtrKind::Null
+            | PtrKind::Address(_)
+            | PtrKind::Reinterpreted(_)
+            | PtrKind::Field(_, _, FieldShape::Single) => 0,
+            _ => self.offset,
+        }
+    }
+
+    // The place of the first element of the array or vector that the pointer
+    // points into, or that of the pointer if it points into none.
+    fn container_place(&self) -> Place {
         match &self.kind {
             PtrKind::Null => Place::Null,
-            // The elements of an array field are in the memory of the struct,
-            // at the address of the field.
-            PtrKind::Nested(parent) if let Some(root) = parent.struct_root() => {
-                let field = parent.address().wrapping_sub(root);
-                let offset = self.offset.wrapping_mul(T::byte_size());
-                Place::Value(root, field.wrapping_add(offset))
+            PtrKind::Address(_) => Place::Address(self.offset),
+            PtrKind::StackSingle(weak) | PtrKind::HeapSingle(weak) => Place::in_value(weak, 0),
+            PtrKind::StackVec(weak) | PtrKind::HeapVec(weak) => Place::in_value(weak, 0),
+            PtrKind::StackArray(weak) | PtrKind::HeapArray(weak) => Place::in_value(weak, 0),
+            PtrKind::Field(root, _, FieldShape::Single) => Place::in_value(root, self.offset),
+            PtrKind::Field(root, field, FieldShape::Array) => {
+                Place::in_value(root, *field as usize)
             }
-            _ => {
-                let (alloc, offset) = self.position();
-                let (value, offset) = alloc.value_place(offset);
-                Place::Value(value, offset)
+            PtrKind::Field(root, field, FieldShape::Vec) => {
+                let root = upgrade(root);
+                ElemStorage::own(&*Ptr::<Vec<T>>::borrow_field(&*root, *field as usize))
+                    .buffer_place()
             }
+            PtrKind::Nested(parent) => parent.place(),
+            PtrKind::Reinterpreted(data) => data.alloc.place(self.offset),
         }
     }
 
@@ -1724,64 +1684,65 @@ impl<T: ByteRepr> Ptr<T> {
     // field is in the storage of the struct, which keeps the parents of
     // pointers into arrays from being nested in arrays without end.
     pub(crate) fn position(&self) -> (OriginalAlloc, usize) {
-        let idx = self.offset;
         match &self.kind {
             PtrKind::StackSingle(weak) | PtrKind::HeapSingle(weak) => {
-                let value = || upgrade(weak);
-                let offset = bytes_before::<T>(idx, || {
-                    sum_bytes(std::slice::from_ref(&*value().borrow()), idx)
-                });
-                (OriginalAlloc::single(weak), offset)
+                (OriginalAlloc::single(weak), self.elem_bytes())
             }
             PtrKind::StackVec(weak) | PtrKind::HeapVec(weak) => {
-                let value = || upgrade(weak);
-                let offset = bytes_before::<T>(idx, || sum_bytes(&value().borrow(), idx));
-                (OriginalAlloc::slice(weak), offset)
+                (OriginalAlloc::slice(weak), self.elem_bytes())
             }
             PtrKind::StackArray(weak) | PtrKind::HeapArray(weak) => {
-                let value = || upgrade(weak);
-                let offset = bytes_before::<T>(idx, || sum_bytes(&value().borrow(), idx));
-                (OriginalAlloc::slice(weak), offset)
+                (OriginalAlloc::slice(weak), self.elem_bytes())
             }
             PtrKind::Field(root, _, FieldShape::Single) => {
-                (OriginalAlloc::field::<T>(root, idx), 0)
+                (OriginalAlloc::field::<T>(root, self.offset), 0)
             }
             // The elements of an array field are in the memory of the struct.
             PtrKind::Field(root, field, FieldShape::Array) => {
-                let field = *field as usize;
-                let offset = bytes_before::<T>(idx, || {
-                    let root = upgrade(root);
-                    sum_bytes(&Ptr::<Box<[T]>>::borrow_field(&*root, field), idx)
-                });
-                (
-                    OriginalAlloc::field::<T>(root, field.wrapping_add(offset)),
-                    0,
-                )
+                let offset = (*field as usize).wrapping_add(self.elem_bytes());
+                (OriginalAlloc::field::<T>(root, offset), 0)
             }
             // The elements of a vector field are in a buffer of their own.
-            PtrKind::Field(root, field, FieldShape::Vec) => {
-                let parent: Rc<dyn SliceParent<T>> = Rc::new(Ptr::<Vec<T>> {
-                    offset: *field as usize,
-                    kind: PtrKind::Field(root.clone(), 0, FieldShape::Single),
-                });
-                (OriginalAlloc::nested(&parent), self.nested_bytes(&parent))
-            }
+            PtrKind::Field(_, _, FieldShape::Vec) => (
+                OriginalAlloc::nested(&self.field_elem_parent()),
+                self.elem_bytes(),
+            ),
             PtrKind::Nested(parent) => {
-                let offset = self.nested_bytes(parent);
+                let offset = self.elem_bytes();
                 match parent.elem_storage() {
                     ElemStorage::In(alloc, start) => (alloc, start.wrapping_add(offset)),
                     ElemStorage::Own(..) => (OriginalAlloc::nested(parent), offset),
                 }
             }
-            PtrKind::Reinterpreted(data) => (data.alloc.clone(), idx),
+            PtrKind::Reinterpreted(data) => (data.alloc.clone(), self.offset),
             PtrKind::Null | PtrKind::Address(_) => unreachable!(),
         }
     }
 
-    // The bytes of the elements of the parent before the pointer.
-    fn nested_bytes(&self, parent: &Rc<dyn SliceParent<T>>) -> usize {
-        bytes_before::<T>(self.offset, || {
-            sum_bytes(&parent.borrow_slice(&parent.root()), self.offset)
+    // The bytes of the elements before the pointer in the container that it
+    // points into.
+    fn elem_bytes(&self) -> usize {
+        let idx = self.offset;
+        bytes_before::<T>(idx, || match &self.kind {
+            PtrKind::StackSingle(weak) | PtrKind::HeapSingle(weak) => {
+                sum_bytes(std::slice::from_ref(&*upgrade(weak).borrow()), idx)
+            }
+            PtrKind::StackVec(weak) | PtrKind::HeapVec(weak) => {
+                sum_bytes(&upgrade(weak).borrow(), idx)
+            }
+            PtrKind::StackArray(weak) | PtrKind::HeapArray(weak) => {
+                sum_bytes(&upgrade(weak).borrow(), idx)
+            }
+            PtrKind::Field(root, field, FieldShape::Array) => {
+                let root = upgrade(root);
+                sum_bytes(&Ptr::<Box<[T]>>::borrow_field(&*root, *field as usize), idx)
+            }
+            PtrKind::Field(root, field, FieldShape::Vec) => {
+                let root = upgrade(root);
+                sum_bytes(&Ptr::<Vec<T>>::borrow_field(&*root, *field as usize), idx)
+            }
+            PtrKind::Nested(parent) => sum_bytes(&parent.borrow_slice(&parent.root()), idx),
+            _ => unreachable!(),
         })
     }
 

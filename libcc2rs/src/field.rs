@@ -338,30 +338,26 @@ impl<S: Record> Ptr<S> {
             crate::escape::invalid(self.offset)
         }
         let idx = self.offset;
-        // The address of the field, for comparisons.
-        let address = |root: *const ()| {
-            (root as usize)
-                .wrapping_add(idx.wrapping_mul(S::byte_size()))
-                .wrapping_add(offset)
-        };
+        // The byte offset of the field in the Value.
+        let start = || idx.wrapping_mul(S::byte_size()).wrapping_add(offset);
         let parent: Rc<dyn SliceParent<T>> = match &self.kind {
             PtrKind::StackSingle(w) | PtrKind::HeapSingle(w) => Rc::new(InValue::new(
                 w,
                 move |s: &S| get(s),
                 move |s: &mut S| get_mut(s),
-                address(w.as_ptr() as *const ()),
+                start(),
             )),
             PtrKind::StackArray(w) | PtrKind::HeapArray(w) => Rc::new(InValue::new(
                 w,
                 move |a: &Box<[S]>| get(&a[idx]),
                 move |a: &mut Box<[S]>| get_mut(&mut a[idx]),
-                address(w.as_ptr() as *const ()),
+                start(),
             )),
             PtrKind::StackVec(w) | PtrKind::HeapVec(w) => Rc::new(InValue::new(
                 w,
                 move |v: &Vec<S>| get(&v[idx]),
                 move |v: &mut Vec<S>| get_mut(&mut v[idx]),
-                address(w.as_ptr() as *const ()),
+                start(),
             )),
             _ => Rc::new(FieldOf::new(self.clone(), get, get_mut, offset)),
         };
@@ -380,14 +376,14 @@ struct InValue<R, C: ?Sized, G, M> {
     root: Weak<RefCell<R>>,
     get: G,
     get_mut: M,
-    // The address of the field, for comparisons.
-    address: usize,
+    // The byte offset of the sequence in the Value.
+    offset: usize,
     elems: PhantomData<fn(&C)>,
 }
 
 impl<R, C: ?Sized, G, M> InValue<R, C, G, M> {
     #[inline]
-    fn new(root: &Weak<RefCell<R>>, get: G, get_mut: M, address: usize) -> Self
+    fn new(root: &Weak<RefCell<R>>, get: G, get_mut: M, offset: usize) -> Self
     where
         G: Fn(&R) -> &C,
         M: Fn(&mut R) -> &mut C,
@@ -396,7 +392,7 @@ impl<R, C: ?Sized, G, M> InValue<R, C, G, M> {
             root: root.clone(),
             get,
             get_mut,
-            address,
+            offset,
             elems: PhantomData,
         }
     }
@@ -416,7 +412,7 @@ where
 
     fn elem_storage(&self) -> ElemStorage {
         if C::INLINE {
-            return in_value_storage(&self.root, self.address);
+            return in_value_storage(&self.root, self.offset);
         }
         in_value_own(&self.root, &self.get)
     }
@@ -441,24 +437,24 @@ where
         f(&mut (self.get_mut)(&mut root.borrow_mut()).as_mut()[idx])
     }
 
-    fn address(&self) -> usize {
-        self.address
-    }
-
-    fn struct_root(&self) -> Option<usize> {
-        C::INLINE.then_some(self.root.as_ptr() as *const () as usize)
+    fn place(&self) -> crate::rc::Place {
+        if C::INLINE {
+            crate::rc::Place::in_value(&self.root, self.offset)
+        } else {
+            in_value_own(&self.root, &self.get).buffer_place()
+        }
     }
 }
 
-// Where the elements of an array field at `address` in the Value `root` are.
+// Where the elements of an array field at byte `offset` of the Value `root`
+// are.
 #[inline(never)]
-fn in_value_storage<R: 'static>(root: &Weak<RefCell<R>>, address: usize) -> ElemStorage
+fn in_value_storage<R: 'static>(root: &Weak<RefCell<R>>, offset: usize) -> ElemStorage
 where
     RefCell<R>: Root,
 {
     let value = upgrade(root);
-    let start = address.wrapping_sub(root.as_ptr() as usize);
-    ElemStorage::In(value.original_alloc(root.clone()), start)
+    ElemStorage::In(value.original_alloc(root.clone()), offset)
 }
 
 // The buffer of the elements of the vector that `get` gives in the Value
@@ -696,8 +692,12 @@ where
         }
     }
 
-    fn address(&self) -> usize {
-        self.base.address().wrapping_add(self.offset)
+    fn place(&self) -> crate::rc::Place {
+        if C::INLINE {
+            self.base.place().offset(self.offset)
+        } else {
+            field_of_own(&self.base, &self.get).buffer_place()
+        }
     }
 }
 
@@ -1391,6 +1391,104 @@ mod tests {
         fn byte_size() -> usize {
             48
         }
+    }
+
+    #[derive(Default, Record)]
+    struct Vectors {
+        #[offset(0)]
+        v: Vec<i32>,
+        #[offset(24)]
+        b: i32,
+        #[offset(32)]
+        rows: Vec<Vec<i32>>,
+        #[offset(56)]
+        more_rows: Vec<Vec<i32>>,
+        #[offset(80)]
+        items: Vec<Inner>,
+    }
+
+    impl ByteRepr for Vectors {
+        fn byte_size() -> usize {
+            104
+        }
+    }
+
+    #[derive(Default, Record)]
+    struct Holder {
+        #[offset(0)]
+        s: Vectors,
+    }
+
+    impl ByteRepr for Holder {
+        fn byte_size() -> usize {
+            104
+        }
+    }
+
+    fn assert_distinct(a: &Ptr<i32>, b: &Ptr<i32>) {
+        assert_ne!(a, b);
+        assert_ne!(a.cmp(b), std::cmp::Ordering::Equal);
+        assert!(a.to_any() != b.to_any());
+        assert_ne!(a.reinterpret_cast::<u8>(), b.reinterpret_cast::<u8>());
+        let (x, y) = (a.read(), b.read());
+        a.swap_with(b, |a| a.read());
+        assert_eq!((a.read(), b.read()), (y, x));
+    }
+
+    // The elements of a vector are not in the struct that holds it, so they
+    // are not at the place of any field, nor of those of another vector.
+    #[test]
+    fn places_of_vector_elements() {
+        let s: Value<Holder> = Rc::new(RefCell::new(Holder {
+            s: Vectors {
+                v: (0..40).collect(),
+                b: -1,
+                rows: vec![vec![10, 11], vec![12, 13]],
+                more_rows: vec![vec![20, 21], vec![22, 23]],
+                items: vec![inner(1), inner(2)],
+            },
+        }));
+        let p = field_ptr!(s, s);
+        let v: Ptr<i32> = field_ptr!(p, v).decay();
+        for i in 0..40 {
+            assert_distinct(&v.offset(i), &field_ptr!(p, b));
+        }
+        let rows = field_ptr!(p, rows).decay();
+        let more_rows = field_ptr!(p, more_rows).decay();
+        for i in 0..2 {
+            for j in 0..2 {
+                assert_distinct(&rows.offset(i).decay(), &more_rows.offset(j).decay());
+            }
+        }
+        // Pointers to the same element reached through different parents.
+        let row = rows.offset(1).decay();
+        assert_eq!(row.offset(1), rows.offset(1).decay().offset(1));
+        assert!(row < rows.offset(1).decay().offset(1));
+        assert_eq!(rows.offset(1).decay().offset(1) - row, 1);
+        // The fields of a struct are ordered as in C.
+        let items = field_ptr!(p, items).decay();
+        let item = field_ptr!(items.offset(1), a);
+        assert_eq!(item, field_ptr!(items.offset(1), a));
+        assert!(item < field_ptr!(items.offset(1), b));
+        assert!(field_ptr!(items, b) < item);
+    }
+
+    #[derive(Clone, Default, Record)]
+    struct Empty {}
+
+    impl ByteRepr for Empty {
+        fn byte_size() -> usize {
+            1
+        }
+    }
+
+    #[test]
+    fn order_of_empty_structs() {
+        let a: Value<Box<[Empty]>> = Rc::new(RefCell::new(vec![Empty {}; 3].into()));
+        let p: Ptr<Empty> = a.decay();
+        assert!(p < p.offset(1));
+        assert!(p.offset(2) < p.to_end());
+        assert_eq!(p.to_end() - p.clone(), 3);
     }
 
     #[test]

@@ -12,13 +12,17 @@ use std::rc::Rc;
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct A {}
+pub struct A {
+    __empty: u8,
+}
 #[repr(C)]
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct D {}
+pub struct D {
+    __empty: u8,
+}
 impl D {
     pub unsafe fn operator_call(this: LvalueRef<Const<Self>>, mut ptr: *const A) {
         let this = (this.as_ptr() as *const D);

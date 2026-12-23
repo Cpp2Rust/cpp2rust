@@ -14,7 +14,9 @@ pub static mut global_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| 
 #[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-pub struct S {}
+pub struct S {
+    __empty: u8,
+}
 impl Destructible for S {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut S);

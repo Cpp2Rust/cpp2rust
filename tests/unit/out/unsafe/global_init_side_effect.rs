@@ -13,9 +13,12 @@ pub static mut total_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct S {}
+pub struct S {
+    __empty: u8,
+}
 impl S {
     pub unsafe fn constructor_1(this: *mut Self, mut x: i32) {
+        (&raw mut (*this).__empty).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut total_0)) += x;
     }
 }

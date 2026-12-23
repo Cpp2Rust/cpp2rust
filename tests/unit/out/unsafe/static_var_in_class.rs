@@ -13,7 +13,9 @@ static mut inner_const_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(||
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct C {}
+pub struct C {
+    __empty: u8,
+}
 impl C {
     pub unsafe fn get(this: LvalueRef<Self>) -> i32 {
         let this = (this.as_ptr() as *mut C);
@@ -28,7 +30,9 @@ pub const anon_3_kValue: anon_3 = 3;
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct S {}
+pub struct S {
+    __empty: u8,
+}
 impl S {
     pub unsafe fn f() -> i32 {
         return (*std::cell::LazyCell::force_mut(&mut *&raw mut counter_2));

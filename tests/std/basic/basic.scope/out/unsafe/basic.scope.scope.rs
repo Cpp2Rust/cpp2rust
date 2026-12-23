@@ -47,7 +47,9 @@ pub const p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size_large:
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum {}
+pub struct p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum {
+    __empty: u8,
+}
 impl p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum {
     pub unsafe fn scale(this: LvalueRef<Const<Self>>, mut count: i32) -> i32 {
         let this =
@@ -81,7 +83,9 @@ pub static mut count_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct p2_12_class_name_in_own_scope_HasStaticCounter {}
+pub struct p2_12_class_name_in_own_scope_HasStaticCounter {
+    __empty: u8,
+}
 impl p2_12_class_name_in_own_scope_HasStaticCounter {
     pub unsafe fn bump() {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut count_6)).prefix_inc();
@@ -290,7 +294,9 @@ pub static mut rvalue_calls_17: std::cell::LazyCell<i32> =
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads {}
+pub struct p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads {
+    __empty: u8,
+}
 impl p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads {
     pub unsafe fn get_1(this: LvalueRef<Self>) -> i32 {
         let this = (this.as_ptr()
@@ -396,7 +402,9 @@ pub static mut rvalue_calls_21: std::cell::LazyCell<i32> =
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads {}
+pub struct p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads {
+    __empty: u8,
+}
 impl p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads {
     pub unsafe fn get_1_int(this: LvalueRef<Self>, mut value: i32) -> i32 {
         let this = (this.as_ptr() as *mut p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads );
@@ -431,7 +439,9 @@ pub static mut friend_calls_23: std::cell::LazyCell<i32> =
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct p4_friend_definition_defines_earlier_friend_declaration_DeclaresFriend {}
+pub struct p4_friend_definition_defines_earlier_friend_declaration_DeclaresFriend {
+    __empty: u8,
+}
 pub unsafe fn shared_friend_24() -> i32 {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut friend_calls_23)).prefix_inc();
     return 7;
@@ -441,7 +451,9 @@ pub unsafe fn shared_friend_24() -> i32 {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct p4_friend_definition_defines_earlier_friend_declaration_DefinesFriend {}
+pub struct p4_friend_definition_defines_earlier_friend_declaration_DefinesFriend {
+    __empty: u8,
+}
 pub unsafe fn test_25() {
     assert!(((shared_friend_24()) == (7)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut friend_calls_23)) == (1)));

@@ -168,6 +168,12 @@ fn f24(a0: &mut Vec<libc::c_char>) {
     a0.push(0)
 }
 
+fn f41(a0: &mut Vec<libc::c_char>, a1: libc::c_char) {
+    a0.pop();
+    a0.push(a1);
+    a0.push(0)
+}
+
 fn f25(a0: &mut Vec<libc::c_char>) {
     a0.shrink_to_fit()
 }

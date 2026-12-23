@@ -220,6 +220,11 @@ public:
 
   virtual bool EmitsReprCForRecords() const { return true; }
 
+  // Whether the struct has no fields but takes memory, as in C++, so that its
+  // objects have different addresses. It is given a field, since a struct
+  // without any has size 0 in Rust.
+  bool HasEmptyField(const clang::RecordDecl *decl) const;
+
   // CharRustType and CharRustTypeIsSigned should disappear after
   // https://github.com/Cpp2Rust/cpp2rust/issues/246
   virtual const char *CharRustType() const { return "libc::c_char"; }

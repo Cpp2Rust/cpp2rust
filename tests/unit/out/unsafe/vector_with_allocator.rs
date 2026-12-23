@@ -12,7 +12,9 @@ use std::rc::Rc;
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct TestAllocator_int_ {}
+pub struct TestAllocator_int_ {
+    __empty: u8,
+}
 impl TestAllocator_int_ {
     pub unsafe fn allocate(this: LvalueRef<Self>, mut n: usize) -> *mut i32 {
         let this = (this.as_ptr() as *mut TestAllocator_int_);
@@ -37,7 +39,9 @@ impl TestAllocator_int_ {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct TestAllocator_double_ {}
+pub struct TestAllocator_double_ {
+    __empty: u8,
+}
 impl TestAllocator_double_ {
     pub unsafe fn allocate(this: LvalueRef<Self>, mut n: usize) -> *mut f64 {
         let this = (this.as_ptr() as *mut TestAllocator_double_);

@@ -185,9 +185,13 @@ pub unsafe trait p4_1_pure_virtual_without_definition_HasPureVirtual {
     CopyAssignable,
     MoveAssignable,
 )]
-pub struct p4_1_pure_virtual_without_definition_OverridesPureVirtual {}
+pub struct p4_1_pure_virtual_without_definition_OverridesPureVirtual {
+    __empty: u8,
+}
 impl p4_1_pure_virtual_without_definition_OverridesPureVirtual {
-    pub unsafe fn constructor_1(this: *mut Self) {}
+    pub unsafe fn constructor_1(this: *mut Self) {
+        (&raw mut (*this).__empty).write(0);
+    }
 }
 pub unsafe fn test_11() {
     object!(
@@ -539,9 +543,12 @@ pub static mut t_ctors_27: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|
 #[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-pub struct p9_destructor_not_potentially_invoked_HasUndefinedDestructor {}
+pub struct p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
+    __empty: u8,
+}
 impl p9_destructor_not_potentially_invoked_HasUndefinedDestructor {
     pub unsafe fn constructor_1(this: *mut Self) {
+        (&raw mut (*this).__empty).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut t_ctors_27)).prefix_inc();
     }
 }
@@ -592,9 +599,12 @@ pub static mut m_ctors_32: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Destructible, TriviallyDestructible, MoveAssignable)]
-pub struct p9_unused_implicit_assignment_HasUndefinedCopyAssignment {}
+pub struct p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
+    __empty: u8,
+}
 impl p9_unused_implicit_assignment_HasUndefinedCopyAssignment {
     pub unsafe fn constructor_1(this: *mut Self) {
+        (&raw mut (*this).__empty).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut m_ctors_32)).prefix_inc();
     }
 }

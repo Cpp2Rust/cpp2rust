@@ -1356,6 +1356,9 @@ void Converter::EmitRustStructOrUnion(clang::RecordDecl *decl) {
   StrCat(access, keyword::kStruct, GetRecordName(decl));
   {
     PushBrace brace(*this);
+    if (HasEmptyField(decl)) {
+      StrCat("__empty: u8,");
+    }
     for (auto *field : decl->fields()) {
       VisitFieldDecl(field);
     }
@@ -1552,6 +1555,11 @@ void Converter::EmitDerives(const clang::RecordDecl *decl) {
     }
     StrCat(")]");
   }
+}
+
+bool Converter::HasEmptyField(const clang::RecordDecl *decl) const {
+  return EmitsReprCForRecords() && decl->field_empty() &&
+         !ctx_.getTypeSizeInChars(ctx_.getCanonicalTagType(decl)).isZero();
 }
 
 void Converter::EmitReprC(clang::RecordDecl *decl) {
@@ -1811,6 +1819,9 @@ void Converter::EmitConstructorFieldInits(clang::CXXConstructorDecl *decl) {
   assert(definition_or_null);
   auto *definition = clang::cast<clang::CXXConstructorDecl>(definition_or_null);
 
+  if (HasEmptyField(record_decl)) {
+    StrCat(ConvertConstructorFieldWrite("__empty", "0"));
+  }
   for (const auto *field : record_decl->fields()) {
     auto field_name = GetNamedDeclAsString(field);
     auto *init = GetFieldInitializer(definition, field);
@@ -4927,6 +4938,9 @@ void Converter::ConvertRecordInitList(clang::InitListExpr *expr,
   }
   StrCat(GetUnsafeTypeAsString(qual_type));
   PushBrace brace(*this);
+  if (HasEmptyField(record)) {
+    StrCat("__empty: 0,");
+  }
   unsigned i = 0;
   for (const auto *field : record->fields()) {
     StrCat(GetNamedDeclAsString(field), token::kColon);
@@ -6570,6 +6584,9 @@ void Converter::ConvertDefaultValue(const clang::CXXRecordDecl *decl,
       clang::cast<clang::CXXConstructorDecl>(ctor->getDefinition());
   StrCat(GetRecordName(decl));
   PushBrace brace(*this);
+  if (HasEmptyField(decl)) {
+    StrCat("__empty: 0,");
+  }
   for (const auto *field : decl->fields()) {
     StrCat(GetNamedDeclAsString(field), token::kColon);
     ConvertFieldInit(field, GetFieldInitializer(definition, field));

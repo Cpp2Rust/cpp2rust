@@ -700,6 +700,52 @@ fn main_0() -> i32 {
             })
         })
     );
+    let pushed: Value<Vec<i8>> = Rc::new(RefCell::new({
+        let mut __bytes = (Ptr::<i8>::from_string_literal(b"a")).to_c_bytes();
+        __bytes.push(0);
+        __bytes
+    }));
+    let _dtor_pushed = DestroyGuard::new(&pushed);
+    pushed.with_mut(|__b0| {
+        (*__b0).pop();
+        (*__b0).push(('b' as i8));
+        (*__b0).push(0)
+    });
+    {
+        let mut __tmp_13 = { { (*pushed.borrow())[0_usize] } };
+        pushed.with_mut(|__b0| {
+            (*__b0).pop();
+            (*__b0).push((__tmp_13));
+            (*__b0).push(0)
+        })
+    };
+    let mut pushed_ptr: Ptr<Vec<i8>> = (pushed.as_pointer());
+    pushed_ptr.with_mut(|__b0| {
+        (*__b0).pop();
+        (*__b0).push(('c' as i8));
+        (*__b0).push(0)
+    });
+    {
+        let mut __tmp_14 = { (index!(pushed_ptr, 1_usize).read()) };
+        pushed_ptr.with_mut(|__b0| {
+            (*__b0).pop();
+            (*__b0).push((__tmp_14));
+            (*__b0).push(0)
+        })
+    };
+    let pushed_ref: Ptr<Vec<i8>> = pushed.as_pointer();
+    pushed_ref.with_mut(|__b0| {
+        (*__b0).pop();
+        (*__b0).push(('d' as i8));
+        (*__b0).push(0)
+    });
+    assert!(
+        ({
+            ((Ptr::<i8>::from_string_literal(b"abacbd")).with_c_str(|__s| {
+                (*pushed.borrow())[..(*pushed.borrow()).len().saturating_sub(1)] == *__s
+            })) && (((*pushed.borrow()).len() - 1) == 6_usize)
+        })
+    );
     let mut t0: usize = ((*s1.borrow()).len() - 1);
     let mut t1: usize = (t0).wrapping_add(((p1.read()) as usize));
     let mut t2: usize = (t1).wrapping_add(((*s2.borrow()).len() - 1));
@@ -707,10 +753,10 @@ fn main_0() -> i32 {
     let mut t4: usize = (t3).wrapping_add(((*s4.borrow()).len() - 1));
     assert!(({ ((t4).wrapping_add(((*s5.borrow()).len() - 1)) == 139_usize) }));
     {
-        temporary!(__tmp_14: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_16: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (match (temporary!(
-                __tmp_14 = Rc::new(RefCell::new(
+                __tmp_16 = Rc::new(RefCell::new(
                     (-42_i32)
                         .format_into(&mut std::fmt::NumBuffer::new())
                         .bytes()
@@ -720,32 +766,8 @@ fn main_0() -> i32 {
                 ))
             ),)
             {
-                (__tmp_13,) => {
-                    (Ptr::<i8>::from_string_literal(b"-42")).with_c_str(|__s| {
-                        (*__tmp_13.upgrade().deref())
-                            [..(*__tmp_13.upgrade().deref()).len().saturating_sub(1)]
-                            == *__s
-                    })
-                }
-            })
-        )
-    };
-    {
-        temporary!(__tmp_16: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        assert!(
-            (match (temporary!(
-                __tmp_16 = Rc::new(RefCell::new(
-                    (-9223372036854775807_i64 - 1_i64)
-                        .format_into(&mut std::fmt::NumBuffer::new())
-                        .bytes()
-                        .map(|__b| __b as i8)
-                        .chain([0])
-                        .collect::<Vec<_>>()
-                ))
-            ),)
-            {
                 (__tmp_15,) => {
-                    (Ptr::<i8>::from_string_literal(b"-9223372036854775808")).with_c_str(|__s| {
+                    (Ptr::<i8>::from_string_literal(b"-42")).with_c_str(|__s| {
                         (*__tmp_15.upgrade().deref())
                             [..(*__tmp_15.upgrade().deref()).len().saturating_sub(1)]
                             == *__s
@@ -759,7 +781,7 @@ fn main_0() -> i32 {
         assert!(
             (match (temporary!(
                 __tmp_18 = Rc::new(RefCell::new(
-                    (1_i64 << 40)
+                    (-9223372036854775807_i64 - 1_i64)
                         .format_into(&mut std::fmt::NumBuffer::new())
                         .bytes()
                         .map(|__b| __b as i8)
@@ -769,7 +791,7 @@ fn main_0() -> i32 {
             ),)
             {
                 (__tmp_17,) => {
-                    (Ptr::<i8>::from_string_literal(b"1099511627776")).with_c_str(|__s| {
+                    (Ptr::<i8>::from_string_literal(b"-9223372036854775808")).with_c_str(|__s| {
                         (*__tmp_17.upgrade().deref())
                             [..(*__tmp_17.upgrade().deref()).len().saturating_sub(1)]
                             == *__s
@@ -783,7 +805,7 @@ fn main_0() -> i32 {
         assert!(
             (match (temporary!(
                 __tmp_20 = Rc::new(RefCell::new(
-                    (4294967295_u32)
+                    (1_i64 << 40)
                         .format_into(&mut std::fmt::NumBuffer::new())
                         .bytes()
                         .map(|__b| __b as i8)
@@ -793,7 +815,7 @@ fn main_0() -> i32 {
             ),)
             {
                 (__tmp_19,) => {
-                    (Ptr::<i8>::from_string_literal(b"4294967295")).with_c_str(|__s| {
+                    (Ptr::<i8>::from_string_literal(b"1099511627776")).with_c_str(|__s| {
                         (*__tmp_19.upgrade().deref())
                             [..(*__tmp_19.upgrade().deref()).len().saturating_sub(1)]
                             == *__s
@@ -807,7 +829,7 @@ fn main_0() -> i32 {
         assert!(
             (match (temporary!(
                 __tmp_22 = Rc::new(RefCell::new(
-                    (18446744073709551615_u64)
+                    (4294967295_u32)
                         .format_into(&mut std::fmt::NumBuffer::new())
                         .bytes()
                         .map(|__b| __b as i8)
@@ -817,7 +839,7 @@ fn main_0() -> i32 {
             ),)
             {
                 (__tmp_21,) => {
-                    (Ptr::<i8>::from_string_literal(b"18446744073709551615")).with_c_str(|__s| {
+                    (Ptr::<i8>::from_string_literal(b"4294967295")).with_c_str(|__s| {
                         (*__tmp_21.upgrade().deref())
                             [..(*__tmp_21.upgrade().deref()).len().saturating_sub(1)]
                             == *__s
@@ -831,7 +853,7 @@ fn main_0() -> i32 {
         assert!(
             (match (temporary!(
                 __tmp_24 = Rc::new(RefCell::new(
-                    (0_u64)
+                    (18446744073709551615_u64)
                         .format_into(&mut std::fmt::NumBuffer::new())
                         .bytes()
                         .map(|__b| __b as i8)
@@ -841,7 +863,7 @@ fn main_0() -> i32 {
             ),)
             {
                 (__tmp_23,) => {
-                    (Ptr::<i8>::from_string_literal(b"0")).with_c_str(|__s| {
+                    (Ptr::<i8>::from_string_literal(b"18446744073709551615")).with_c_str(|__s| {
                         (*__tmp_23.upgrade().deref())
                             [..(*__tmp_23.upgrade().deref()).len().saturating_sub(1)]
                             == *__s
@@ -855,8 +877,9 @@ fn main_0() -> i32 {
         assert!(
             (match (temporary!(
                 __tmp_26 = Rc::new(RefCell::new(
-                    libcc2rs::format_c(b"%f", &[VaArg::Double((1.5_f32) as f64)])
-                        .into_iter()
+                    (0_u64)
+                        .format_into(&mut std::fmt::NumBuffer::new())
+                        .bytes()
                         .map(|__b| __b as i8)
                         .chain([0])
                         .collect::<Vec<_>>()
@@ -864,7 +887,7 @@ fn main_0() -> i32 {
             ),)
             {
                 (__tmp_25,) => {
-                    (Ptr::<i8>::from_string_literal(b"1.500000")).with_c_str(|__s| {
+                    (Ptr::<i8>::from_string_literal(b"0")).with_c_str(|__s| {
                         (*__tmp_25.upgrade().deref())
                             [..(*__tmp_25.upgrade().deref()).len().saturating_sub(1)]
                             == *__s
@@ -878,7 +901,7 @@ fn main_0() -> i32 {
         assert!(
             (match (temporary!(
                 __tmp_28 = Rc::new(RefCell::new(
-                    libcc2rs::format_c(b"%f", &[VaArg::Double((-0.25_f64) as f64)])
+                    libcc2rs::format_c(b"%f", &[VaArg::Double((1.5_f32) as f64)])
                         .into_iter()
                         .map(|__b| __b as i8)
                         .chain([0])
@@ -887,9 +910,32 @@ fn main_0() -> i32 {
             ),)
             {
                 (__tmp_27,) => {
-                    (Ptr::<i8>::from_string_literal(b"-0.250000")).with_c_str(|__s| {
+                    (Ptr::<i8>::from_string_literal(b"1.500000")).with_c_str(|__s| {
                         (*__tmp_27.upgrade().deref())
                             [..(*__tmp_27.upgrade().deref()).len().saturating_sub(1)]
+                            == *__s
+                    })
+                }
+            })
+        )
+    };
+    {
+        temporary!(__tmp_30: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            (match (temporary!(
+                __tmp_30 = Rc::new(RefCell::new(
+                    libcc2rs::format_c(b"%f", &[VaArg::Double((-0.25_f64) as f64)])
+                        .into_iter()
+                        .map(|__b| __b as i8)
+                        .chain([0])
+                        .collect::<Vec<_>>()
+                ))
+            ),)
+            {
+                (__tmp_29,) => {
+                    (Ptr::<i8>::from_string_literal(b"-0.250000")).with_c_str(|__s| {
+                        (*__tmp_29.upgrade().deref())
+                            [..(*__tmp_29.upgrade().deref()).len().saturating_sub(1)]
                             == *__s
                     })
                 }
@@ -915,11 +961,11 @@ fn main_0() -> i32 {
     let mut five: i32 = (t0 as i32);
     let mut bits: u32 = 4294967280_u32;
     {
-        temporary!(__tmp_30: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_32: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_34: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ((match (temporary!(
-                __tmp_30 = Rc::new(RefCell::new(
+                __tmp_32 = Rc::new(RefCell::new(
                     (-five)
                         .format_into(&mut std::fmt::NumBuffer::new())
                         .bytes()
@@ -929,15 +975,15 @@ fn main_0() -> i32 {
                 ))
             ),)
             {
-                (__tmp_29,) => {
+                (__tmp_31,) => {
                     (Ptr::<i8>::from_string_literal(b"-5")).with_c_str(|__s| {
-                        (*__tmp_29.upgrade().deref())
-                            [..(*__tmp_29.upgrade().deref()).len().saturating_sub(1)]
+                        (*__tmp_31.upgrade().deref())
+                            [..(*__tmp_31.upgrade().deref()).len().saturating_sub(1)]
                             == *__s
                     })
                 }
             }) && (match (temporary!(
-                __tmp_32 = Rc::new(RefCell::new(
+                __tmp_34 = Rc::new(RefCell::new(
                     (!bits)
                         .format_into(&mut std::fmt::NumBuffer::new())
                         .bytes()
@@ -947,10 +993,10 @@ fn main_0() -> i32 {
                 ))
             ),)
             {
-                (__tmp_31,) => {
+                (__tmp_33,) => {
                     (Ptr::<i8>::from_string_literal(b"15")).with_c_str(|__s| {
-                        (*__tmp_31.upgrade().deref())
-                            [..(*__tmp_31.upgrade().deref()).len().saturating_sub(1)]
+                        (*__tmp_33.upgrade().deref())
+                            [..(*__tmp_33.upgrade().deref()).len().saturating_sub(1)]
                             == *__s
                     })
                 }

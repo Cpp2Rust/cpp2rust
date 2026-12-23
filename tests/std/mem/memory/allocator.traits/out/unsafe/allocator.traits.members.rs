@@ -379,7 +379,9 @@ pub struct p6_construct_member_not_constructible_Point {
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p6_construct_member_not_constructible_PointAlloc_p6_construct_member_not_constructible_Point_
-{}
+{
+    __empty: u8,
+}
 impl p6_construct_member_not_constructible_PointAlloc_p6_construct_member_not_constructible_Point_ {
     pub unsafe fn allocate(
         this: LvalueRef<Self>,

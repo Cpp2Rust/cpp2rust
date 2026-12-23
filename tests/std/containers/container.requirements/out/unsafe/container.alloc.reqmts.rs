@@ -281,7 +281,9 @@ pub static mut empty_allocations_12: std::cell::LazyCell<i32> =
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct p91_move_assignment_empty_allocator_EmptyAlloc_int_ {}
+pub struct p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
+    __empty: u8,
+}
 impl p91_move_assignment_empty_allocator_EmptyAlloc_int_ {
     pub unsafe fn allocate(this: LvalueRef<Self>, mut n: usize) -> *mut i32 {
         let this = (this.as_ptr() as *mut p91_move_assignment_empty_allocator_EmptyAlloc_int_);
