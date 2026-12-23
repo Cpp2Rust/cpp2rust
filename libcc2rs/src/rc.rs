@@ -132,6 +132,10 @@ pub trait SliceParent<T> {
     fn borrow_slice_mut<'a>(&self, root: &'a SliceRoot) -> RefMut<'a, [T]>;
     // The place of the first element.
     fn place(&self) -> Place;
+    // The pointer to the container, if it is an array that has one.
+    fn array(&self) -> Option<Ptr<Box<[T]>>> {
+        None
+    }
 
     // Calls `f` with element `idx`.
     fn with_elem(&self, idx: usize, f: &mut dyn FnMut(&T)) {
@@ -149,6 +153,7 @@ pub trait SliceParent<T> {
 // its elements.
 impl<T, C> SliceParent<T> for Ptr<C>
 where
+    T: 'static,
     C: Elems<T> + ByteRepr,
 {
     fn root(&self) -> SliceRoot {
@@ -175,6 +180,10 @@ where
         } else {
             C::elem_storage(self).buffer_place()
         }
+    }
+
+    fn array(&self) -> Option<Ptr<Box<[T]>>> {
+        (self as &dyn Any).downcast_ref().cloned()
     }
 }
 
@@ -367,6 +376,7 @@ pub enum StrongPtr<T> {
     Reinterpreted {
         alloc: OriginalAlloc,
         byte_offset: usize,
+        byte_size: usize,
         // Local buffer for deref(). None until first access.
         // Read-through: refreshed from alloc on every deref() call.
         cell: RefCell<Option<T>>,
@@ -399,8 +409,9 @@ impl<T: ByteRepr> StrongPtr<T> {
             StrongPtr::Reinterpreted {
                 alloc,
                 byte_offset,
+                byte_size,
                 cell,
-            } => Self::deref_reinterpreted(alloc, *byte_offset, cell),
+            } => Self::deref_reinterpreted(alloc, *byte_offset, *byte_size, cell),
         }
     }
 
@@ -408,10 +419,11 @@ impl<T: ByteRepr> StrongPtr<T> {
     fn deref_reinterpreted<'a>(
         alloc: &OriginalAlloc,
         byte_offset: usize,
+        byte_size: usize,
         cell: &'a RefCell<Option<T>>,
     ) -> Ref<'a, T> {
         // Read-through: always re-read from the original allocation.
-        with_scratch(T::byte_size(), |buf| {
+        with_scratch(byte_size, |buf| {
             alloc.read_bytes(byte_offset, buf);
             *cell.borrow_mut() = Some(T::from_bytes(buf));
         });
@@ -646,6 +658,7 @@ impl<T> Ptr<T> {
             PtrKind::Reinterpreted(data) => StrongPtr::Reinterpreted {
                 alloc: data.alloc.clone(),
                 byte_offset: self.offset,
+                byte_size: data.elem_byte_size,
                 cell: RefCell::new(None),
             },
             PtrKind::Address(_) => escape::invalid(self.offset),
@@ -732,32 +745,22 @@ impl<T> Ptr<T> {
     {
         Some(match &self.kind {
             PtrKind::Null => return None,
-            // T may be an array, whose size is that of its value.
-            PtrKind::StackSingle(weak) | PtrKind::HeapSingle(weak) => (
-                OriginalAlloc::single(weak),
-                match self.offset {
-                    0 => 0,
-                    offset => offset.wrapping_mul(T::byte_size()),
-                },
-            ),
-            PtrKind::StackVec(weak) | PtrKind::HeapVec(weak) => (
-                OriginalAlloc::slice(weak),
-                self.offset.wrapping_mul(T::byte_size()),
-            ),
-            PtrKind::Nested(parent) => (
-                OriginalAlloc::nested(parent),
-                self.offset.wrapping_mul(T::byte_size()),
-            ),
-            PtrKind::StackArray(weak) | PtrKind::HeapArray(weak) => (
-                OriginalAlloc::slice(weak),
-                self.offset.wrapping_mul(T::byte_size()),
-            ),
+            PtrKind::StackSingle(weak) | PtrKind::HeapSingle(weak) => {
+                (OriginalAlloc::single(weak), self.elem_bytes())
+            }
+            PtrKind::StackVec(weak) | PtrKind::HeapVec(weak) => {
+                (OriginalAlloc::slice(weak), self.elem_bytes())
+            }
+            PtrKind::Nested(parent) => (OriginalAlloc::nested(parent), self.elem_bytes()),
+            PtrKind::StackArray(weak) | PtrKind::HeapArray(weak) => {
+                (OriginalAlloc::slice(weak), self.elem_bytes())
+            }
             PtrKind::Field(root, _, FieldShape::Single) => {
                 (OriginalAlloc::field::<T>(root, self.offset), 0)
             }
             PtrKind::Field(..) => (
                 OriginalAlloc::nested(&self.field_elem_parent()),
-                self.offset.wrapping_mul(T::byte_size()),
+                self.elem_bytes(),
             ),
             PtrKind::Reinterpreted(data) => (data.alloc.clone(), self.offset),
             PtrKind::Address(_) => escape::invalid(self.offset),
@@ -804,11 +807,15 @@ impl<T> Ptr<T> {
         {
             return ptr;
         }
+        Self::view(alloc, byte_offset, T::byte_size())
+    }
+
+    fn view(alloc: OriginalAlloc, byte_offset: usize, elem_byte_size: usize) -> Self {
         Ptr {
             offset: byte_offset,
             kind: PtrKind::Reinterpreted(Rc::new(ReinterpretedView {
                 alloc,
-                elem_byte_size: T::byte_size(),
+                elem_byte_size,
             })),
         }
     }
@@ -944,7 +951,7 @@ impl<T> Ptr<T> {
     where
         T: ByteRepr,
     {
-        with_scratch(T::byte_size(), |buf| {
+        with_scratch(data.elem_byte_size, |buf| {
             data.alloc.read_bytes(offset, buf);
             let mut val = T::from_bytes(buf);
             let ret = f(&mut val);
@@ -1018,7 +1025,7 @@ impl<T> Ptr<T> {
     where
         T: ByteRepr,
     {
-        with_scratch(T::byte_size(), |buf| {
+        with_scratch(data.elem_byte_size, |buf| {
             data.alloc.read_bytes(offset, buf);
             f(&T::from_bytes(buf))
         })
@@ -1524,9 +1531,40 @@ impl<T: ByteRepr> Ptr<Box<[T]>> {
                 offset: 0,
                 kind: PtrKind::Nested(Rc::new(self.clone())),
             },
+            PtrKind::Reinterpreted(data) => {
+                Ptr::from_original_alloc(data.alloc.clone(), self.offset)
+            }
             PtrKind::Address(_) => Ptr::at_address(self.offset),
-            _ => panic!("ub: invalid decay"),
         }
+    }
+}
+
+impl<T: ByteRepr> Ptr<T> {
+    // The pointer to the array of `len` elements whose first one the pointer
+    // points to, as &r is for a reference r to an array. The inverse of
+    // decay(), or a view of the elements as an array if they are only a part
+    // of one, or of other types.
+    pub fn to_array(&self, len: usize) -> Ptr<Box<[T]>> {
+        let ptr = |offset, kind| Some(Ptr { offset, kind });
+        let array = match &self.kind {
+            PtrKind::Null => return Ptr::null(),
+            _ if self.offset != 0 => None,
+            PtrKind::StackArray(weak) => ptr(0, PtrKind::StackSingle(weak.clone())),
+            PtrKind::HeapArray(weak) => ptr(0, PtrKind::HeapSingle(weak.clone())),
+            PtrKind::Field(root, field, FieldShape::Array) => ptr(
+                *field as usize,
+                PtrKind::Field(root.clone(), 0, FieldShape::Single),
+            ),
+            PtrKind::Nested(parent) => parent.array(),
+            _ => None,
+        };
+        if let Some(array) = array
+            && array.with(|elems| elems.len()) == len
+        {
+            return array;
+        }
+        let (alloc, byte_offset) = self.original_alloc().unwrap();
+        Ptr::view(alloc, byte_offset, len * T::byte_size())
     }
 }
 
@@ -1608,7 +1646,9 @@ impl<T: ByteRepr> ByteRepr for Ptr<T> {
 // The bytes of the first `n` elements of a container, which `sum` adds up if
 // their sizes differ, as those of rows do.
 fn bytes_before<T: ByteRepr>(n: usize, sum: impl FnOnce() -> usize) -> usize {
-    if T::VARIABLE_SIZE {
+    if n == 0 {
+        0
+    } else if T::VARIABLE_SIZE {
         sum()
     } else {
         n.wrapping_mul(T::byte_size())
@@ -1855,6 +1895,55 @@ mod tests {
         let q = p.decay();
         assert_eq!(q.offset(2).read(), 3);
         q.delete();
+    }
+
+    #[test]
+    fn to_array_is_the_inverse_of_decay() {
+        let v: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::from([1, 2, 3])));
+        let p: Ptr<Box<[i32]>> = v.as_pointer();
+        assert!(matches!(
+            p.decay().to_array(3).kind,
+            PtrKind::StackSingle(_)
+        ));
+        assert!(p.decay().to_array(3) == p);
+        assert!(Ptr::<i32>::null().to_array(3).is_null());
+
+        let m: Value<Box<[Box<[i32]>]>> = Rc::new(RefCell::new(Box::from([
+            Box::from([1, 2]) as Box<[i32]>,
+            Box::from([3, 4]),
+        ])));
+        let row = m.decay().offset(1);
+        assert!(matches!(
+            row.decay().to_array(2).kind,
+            PtrKind::StackArray(_)
+        ));
+        assert!(row.decay().to_array(2) == row);
+    }
+
+    #[test]
+    fn to_array_of_other_elements() {
+        let v: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::from([1, 2, 3, 4])));
+        // The rows of an array of 2 arrays of 2 elements.
+        let rows = v.decay().reinterpret_cast::<u32>().to_array(2);
+        assert_eq!(*rows.offset(1).upgrade().deref(), Box::from([3, 4]));
+        rows.offset(1).decay().offset(1).write(9);
+        rows.with_mut(|row| row[0] = 8);
+        assert_eq!(*v.borrow(), Box::from([8, 2, 3, 9]));
+        // A part of an array.
+        let part = v.decay().offset(1).to_array(2);
+        assert_eq!(part.with(|part| part.len()), 2);
+        assert_eq!(part.decay().offset(1).read(), 3);
+    }
+
+    #[test]
+    fn reinterpret_rows() {
+        let m: Value<Box<[Box<[i32]>]>> = Rc::new(RefCell::new(Box::from([
+            Box::from([1, 2]) as Box<[i32]>,
+            Box::from([3, 4]),
+        ])));
+        let flat = m.decay().offset(1).reinterpret_cast::<u32>();
+        assert_eq!(flat.read(), 3);
+        assert_eq!(flat.offset(-1).read(), 2);
     }
 
     #[test]

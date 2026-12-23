@@ -63,6 +63,11 @@ fn main_0() -> i32 {
         (({ (v).clone() } == { (array_field_ptr!(r.as_pointer(), a)).to_any() })
             && ({ (v).clone() } != { (row.decay()).to_any() }))
     );
+    let mut lit: Ptr<Box<[i8]>> = (Ptr::<i8>::from_string_literal(b"abc").to_array(4));
+    assert!((((lit.read())[(1) as usize] as i32) == (('b' as i8) as i32)));
+    let mut lit16: Ptr<Box<[u16]>> =
+        (Ptr::<u16>::from_string_literal(&[97 as u16, 0 as u16]).to_array(2));
+    assert!((((lit16.read())[(0) as usize] as i32) == ((97 as u16) as i32)));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

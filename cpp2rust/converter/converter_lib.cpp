@@ -3226,6 +3226,12 @@ bool IsTemporaryObject(clang::ASTContext &ctx, const clang::Expr *expr) {
   return !expr->isLValue();
 }
 
+bool ReinterpretsObject(clang::ASTContext &ctx, const clang::CastExpr *expr) {
+  return expr->getCastKind() == clang::CK_LValueBitCast &&
+         !ctx.hasSameUnqualifiedType(expr->getType(),
+                                     expr->getSubExpr()->getType());
+}
+
 bool ContainsVAArgExpr(const clang::Stmt *stmt) {
   return AnyStmt(stmt, [](const clang::Stmt *s) {
     return clang::isa<clang::VAArgExpr>(s);

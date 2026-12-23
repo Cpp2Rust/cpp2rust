@@ -659,6 +659,15 @@ public:
 
   virtual bool VisitExplicitCastExpr(clang::ExplicitCastExpr *expr);
 
+  // Converts expr, a pointer or a reference, and casts it with suffix, that of
+  // GetConstCastSuffix, if any.
+  void ConvertConstCast(clang::Expr *expr, const char *suffix);
+
+  // A pointer to the operand of a cast to a reference to another type, cast to
+  // a pointer to that type.
+  virtual std::string
+  ConvertReinterpretedPointer(clang::ExplicitCastExpr *expr);
+
   virtual bool VisitBinaryOperator(clang::BinaryOperator *expr);
   bool VisitCXXRewrittenBinaryOperator(clang::CXXRewrittenBinaryOperator *expr);
 

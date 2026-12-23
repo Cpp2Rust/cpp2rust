@@ -185,6 +185,8 @@ public:
   bool ConvertFunctionPointerCast(clang::ExplicitCastExpr *expr);
 
   bool VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) override;
+  std::string
+  ConvertReinterpretedPointer(clang::ExplicitCastExpr *expr) override;
 
   void ConvertBinaryOperator(clang::BinaryOperator *expr) override;
   void ConvertAssignmentOnce(clang::BinaryOperator *expr) override;

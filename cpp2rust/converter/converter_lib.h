@@ -572,6 +572,9 @@ bool MayReferToObject(const clang::Expr *expr);
 
 bool IsTemporaryObject(clang::ASTContext &ctx, const clang::Expr *expr);
 
+// Whether expr casts an object or function to a reference to another type.
+bool ReinterpretsObject(clang::ASTContext &ctx, const clang::CastExpr *expr);
+
 bool ContainsVAArgExpr(const clang::Stmt *stmt);
 
 clang::Expr *NormalizeToBool(clang::Expr *expr, clang::ASTContext &ctx);

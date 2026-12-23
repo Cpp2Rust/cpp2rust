@@ -80,6 +80,72 @@ pub unsafe fn total_len_13(names: *mut [*const libc::c_char; 2]) -> i32 {
 }
 pub static mut kTable_14: std::cell::LazyCell<[[i32; 3]; 2]> =
     std::cell::LazyCell::new(|| unsafe { [[1, 2, 3], [4, 5, 6]] });
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct Arrays {
+    pub t: i32,
+    pub g: [i32; 2],
+    pub m: [[i32; 2]; 2],
+}
+pub static mut global_15: std::cell::LazyCell<[i32; 2]> =
+    std::cell::LazyCell::new(|| unsafe { [1, 2] });
+pub unsafe fn get_global_16() -> *mut [i32; 2] {
+    return &mut (*std::cell::LazyCell::force_mut(&mut *&raw mut global_15));
+}
+pub unsafe fn address_17(r: *mut [i32; 2]) -> *mut [i32; 2] {
+    return (r);
+}
+pub unsafe fn sum_pointee_18(mut p: *const [i32; 2]) -> i32 {
+    return (((*p)[(0) as usize]) + ((*p)[(1) as usize]));
+}
+pub unsafe fn test_addresses_19() {
+    let mut a: [i32; 2] = [1, 2];
+    let mut pa: *mut [i32; 2] = address_17(&mut a);
+    assert!((((pa) == (&mut a as *mut [i32; 2])) && (((*pa)[(1) as usize]) == (2))));
+    (*pa)[(0) as usize] = 5;
+    assert!(
+        (((a[(0) as usize]) == (5))
+            && ((sum_pointee_18((address_17(&mut a,)).cast_const(),)) == (7)))
+    );
+    let mut pg: *mut [i32; 2] = (get_global_16());
+    (*pg)[(1) as usize] = 9;
+    assert!(
+        ((((*std::cell::LazyCell::force_mut(&mut *&raw mut global_15))[(1) as usize]) == (9))
+            && ((pg)
+                == (&raw mut (*std::cell::LazyCell::force_mut(&mut *&raw mut global_15))
+                    as *mut [i32; 2])))
+    );
+    let mut s: Arrays = Arrays {
+        t: 1,
+        g: [2, 3],
+        m: [[4, 5], [6, 7]],
+    };
+    let rg: *mut [i32; 2] = &mut s.g;
+    let mut pf: *mut [i32; 2] = (rg);
+    (*pf)[(1) as usize] = 8;
+    assert!((((s.g[(1) as usize]) == (8)) && ((pf) == (&mut s.g as *mut [i32; 2]))));
+    let row: *mut [i32; 2] = &mut s.m[(1) as usize];
+    let mut pr: *mut [i32; 2] = (row);
+    assert!(
+        ((((*pr)[(1) as usize]) == (7)) && ((pr) == (&mut s.m[(1) as usize] as *mut [i32; 2])))
+    );
+    pr.prefix_dec();
+    assert!((((*pr)[(0) as usize]) == (4)));
+    let m: *mut [[i32; 2]; 2] = &mut s.m;
+    let mut pm: *mut [[i32; 2]; 2] = (m);
+    (*pm)[(1) as usize][(0) as usize] = 66;
+    assert!(((s.m[(1) as usize][(0) as usize]) == (66)));
+    let mut c: bool = ((a[(0) as usize]) == (5));
+    let rc: *mut [i32; 2] = if c { (rg) } else { (&mut a as *mut [i32; 2]) };
+    assert!((((*rc)[(1) as usize]) == (8)));
+    let mut pc: *mut [i32; 2] = if c { (rg) } else { (&mut a as *mut [i32; 2]) };
+    assert!((((*pc)[(1) as usize]) == (8)));
+    let rp: *mut [i32; 2] = (rg);
+    assert!((((*rp)[(1) as usize]) == (8)));
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -211,8 +277,10 @@ unsafe fn main_0() -> i32 {
                 [(1) as usize])
                 == (2)))
     );
+    test_addresses_19();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const kTable_14);
+    std::cell::LazyCell::force(&*&raw const global_15);
 }

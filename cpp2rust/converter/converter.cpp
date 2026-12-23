@@ -3309,7 +3309,13 @@ std::string Converter::GetCharArrayLiteral(const clang::StringLiteral *expr) {
 
 bool Converter::VisitStringLiteral(clang::StringLiteral *expr) {
   if (IsCodeUnitStringLiteral(expr)) {
-    EmitFresh(GetCodeUnitArrayLiteral(expr));
+    auto literal = GetCodeUnitArrayLiteral(expr);
+    // A pointer to the array.
+    if (isAddrOf()) {
+      literal = std::format("&{} as *const {}", literal,
+                            GetUnsafeTypeAsString(expr->getType()));
+    }
+    EmitFresh(literal);
     return false;
   }
 
@@ -3512,13 +3518,7 @@ bool Converter::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
       ConvertCast(type);
       MarkFresh();
     } else {
-      {
-        PushParen paren(*this, suffix);
-        Convert(sub_expr);
-      }
-      if (suffix) {
-        EmitFresh(suffix);
-      }
+      ConvertConstCast(sub_expr, suffix);
     }
     break;
   }
@@ -3587,6 +3587,16 @@ bool Converter::VisitImplicitCastExpr(clang::ImplicitCastExpr *expr) {
   return false;
 }
 
+void Converter::ConvertConstCast(clang::Expr *expr, const char *suffix) {
+  {
+    PushParen paren(*this, suffix);
+    Convert(expr);
+  }
+  if (suffix) {
+    EmitFresh(suffix);
+  }
+}
+
 bool Converter::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
   auto type = expr->getTypeAsWritten();
   auto *sub_expr = expr->getSubExpr();
@@ -3603,32 +3613,27 @@ bool Converter::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
     return false;
   }
 
-  // A cast to a reference type only rebinds the operand, it converts nothing
   if (type->isReferenceType()) {
-    if (auto to = type.getNonReferenceType();
-        !isAddrOf() && sub_expr->isLValue() && !to.isConstQualified() &&
-        sub_expr->getType().isConstQualified() &&
-        ctx_.hasSameUnqualifiedType(to, sub_expr->getType())) {
-      std::string object;
-      {
-        ScopedValue no_autoref(autoref_mut_, std::nullopt);
-        object = ToString(sub_expr);
+    auto to = expr->getType();
+    auto from = sub_expr->getType();
+    bool casts_away_const = sub_expr->isLValue() && !to.isConstQualified() &&
+                            from.isConstQualified() &&
+                            ctx_.hasSimilarType(to, from);
+    // The object is accessed as another type through a pointer to it.
+    if (casts_away_const || ReinterpretsObject(ctx_, expr)) {
+      auto ptr = ConvertReinterpretedPointer(expr);
+      if (isAddrOf() || to->isFunctionType()) {
+        EmitFresh(ptr);
+      } else {
+        EmitPointee(std::move(ptr), to, /*fresh=*/true);
       }
-      EmitDeref(std::format("(&raw const {}).cast_mut()", object), to);
       return false;
     }
 
-    const char *suffix = isAddrOf()
-                             ? GetConstCastSuffix(type.getNonReferenceType(),
-                                                  sub_expr->getType())
-                             : nullptr;
-    {
-      PushParen paren(*this, suffix);
-      Convert(sub_expr);
-    }
-    if (suffix) {
-      EmitFresh(suffix);
-    }
+    // Any other cast to a reference type only rebinds the operand, it converts
+    // nothing
+    ConvertConstCast(sub_expr,
+                     isAddrOf() ? GetConstCastSuffix(to, from) : nullptr);
     return false;
   }
 
@@ -3653,6 +3658,11 @@ bool Converter::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
   switch (expr->getStmtClass()) {
   case clang::Stmt::CXXFunctionalCastExprClass:
     Convert(sub_expr, type);
+    return false;
+  case clang::Stmt::CXXConstCastExprClass:
+    ConvertConstCast(sub_expr,
+                     GetConstCastSuffix(type->getPointeeType(),
+                                        sub_expr->getType()->getPointeeType()));
     return false;
   case clang::Stmt::CXXReinterpretCastExprClass:
   case clang::Stmt::CXXStaticCastExprClass:
@@ -3692,6 +3702,27 @@ bool Converter::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
     Convert(sub_expr);
     return false;
   }
+}
+
+std::string
+Converter::ConvertReinterpretedPointer(clang::ExplicitCastExpr *expr) {
+  auto *object = expr->getSubExpr();
+  auto from = ctx_.getPointerType(object->getType());
+  auto to = ctx_.getPointerType(expr->getType());
+  if (to->isFunctionPointerType()) {
+    return std::format("std::mem::transmute::<{}, {}>({})", ToString(from),
+                       ToString(to), ConvertPointer(object));
+  }
+  ScopedValue no_autoref(autoref_mut_, std::nullopt);
+  // The object is not the initializer of a variable, but its address is.
+  ScopedPush init_type(curr_init_type_, from);
+  auto ptr =
+      IsStringLiteralExpr(object)
+          ? ConvertPointer(object)
+          : std::format("&raw {} {}",
+                        object->getType().isConstQualified() ? "const" : "mut",
+                        ConvertLValue(object));
+  return std::format("({} as {})", ptr, GetUnsafeTypeAsString(to));
 }
 
 bool Converter::VisitCXXRewrittenBinaryOperator(
@@ -4125,10 +4156,16 @@ void Converter::ConvertGenericBinaryOperator(clang::BinaryOperator *expr) {
 }
 
 bool Converter::IsReferenceType(const clang::Expr *expr) const {
-  const auto *e =
-      IgnoreTransparentStdCall(ctx_, expr->IgnoreCasts())->IgnoreCasts();
-  if (const auto *comma =
-          clang::dyn_cast<clang::BinaryOperator>(e->IgnoreParens());
+  const auto *e = IgnoreTransparentStdCall(ctx_, expr->IgnoreParenImpCasts())
+                      ->IgnoreParenImpCasts();
+  if (const auto *cast = clang::dyn_cast<clang::ExplicitCastExpr>(e)) {
+    // A cast that reinterprets an object makes a pointer to it, and any other
+    // cast to a reference only rebinds its operand.
+    return ReinterpretsObject(ctx_, cast) ||
+           (cast->getTypeAsWritten()->isReferenceType() &&
+            IsReferenceType(cast->getSubExpr()));
+  }
+  if (const auto *comma = clang::dyn_cast<clang::BinaryOperator>(e);
       comma && comma->isCommaOp()) {
     return IsReferenceType(comma->getRHS());
   }
@@ -4283,8 +4320,9 @@ bool Converter::ConvertLValueConditional(clang::ConditionalOperator *expr) {
   if (!expr->isGLValue() || expr->getType()->isFunctionType()) {
     return false;
   }
-  // `&(c ? a : b)` -> `c ? &a : &b`
-  if (isAddrOf() && expr->isXValue()) {
+  // `&(c ? a : b)` -> `c ? &a : &b`. An array decays in each branch.
+  if (isAddrOf() &&
+      (expr->isXValue() || (isObject() && expr->getType()->isArrayType()))) {
     ScopedValue outlive(temporaries_outlive_block_, true);
     auto type = ToString(ctx_.getPointerType(expr->getType()));
     auto branch = [&](clang::Expr *arg) {
@@ -5042,8 +5080,8 @@ bool Converter::VisitCompoundLiteralExpr(clang::CompoundLiteralExpr *expr) {
 
 bool Converter::VisitArraySubscriptExpr(clang::ArraySubscriptExpr *expr) {
   auto *base = expr->getBase();
-  if (base->IgnoreCasts()->getType()->isPointerType() ||
-      clang::isa<clang::StringLiteral>(base->IgnoreCasts())) {
+  if (base->IgnoreParenImpCasts()->getType()->isPointerType() ||
+      clang::isa<clang::StringLiteral>(base->IgnoreParenImpCasts())) {
     ConvertPointerSubscript(expr);
   } else {
     ConvertArraySubscript(base, expr->getIdx(), expr->getType());
@@ -6697,8 +6735,8 @@ void Converter::ConvertAddrOf(clang::Expr *expr, clang::QualType pointer_type) {
   }
   auto *cond =
       clang::dyn_cast<clang::ConditionalOperator>(expr->IgnoreParens());
-  if (IsReferenceType(expr) || pointer_type->isFunctionPointerType() ||
-      (cond && cond->isLValue())) {
+  if (IsReferenceType(expr) || IsStringLiteralExpr(expr) ||
+      pointer_type->isFunctionPointerType() || (cond && cond->isLValue())) {
     PushExprKind push(*this, ExprKind::AddrOf);
     Convert(expr);
   } else {

@@ -444,6 +444,13 @@ where
             in_value_own(&self.root, &self.get).buffer_place()
         }
     }
+
+    fn array(&self) -> Option<Ptr<Box<[T]>>> {
+        C::INLINE.then(|| Ptr {
+            offset: self.offset,
+            kind: PtrKind::Field(self.root.clone(), 0, FieldShape::Single),
+        })
+    }
 }
 
 // Where the elements of an array field at byte `offset` of the Value `root`

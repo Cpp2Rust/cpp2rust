@@ -427,7 +427,7 @@ std::string ConverterRefCount::ConvertPointerReceiver(
     return Converter::ConvertPointerReceiver(arg, "", implicit_convert_to);
   }
   if (arg->getType()->isArrayType()) {
-    auto ptr = ConvertElementPtr(arg);
+    auto ptr = MakeFresh(ConvertElementPtr(arg));
     object_shape_ = ObjectShape::Whole;
     return ptr;
   }
@@ -593,16 +593,17 @@ std::string ConverterRefCount::ConvertPtrType(clang::QualType type) {
 bool ConverterRefCount::IsPointerSubscript(
     const clang::ArraySubscriptExpr *expr) const {
   auto *base = expr->getBase();
-  if (base->IgnoreCasts()->getType()->isPointerType() ||
+  if (base->IgnoreParenImpCasts()->getType()->isPointerType() ||
       IsUnionArrayMember(base) ||
       (IsArrayFieldPtr(ctx_, base) && !IsUnboxedPlace(base)) ||
       ((IsReferenceType(base) || (full_expression_temporaries_ &&
                                   clang::isa<clang::MaterializeTemporaryExpr>(
                                       base->IgnoreImpCasts()))) &&
-       base->IgnoreCasts()->getType()->isArrayType())) {
+       base->IgnoreParenImpCasts()->getType()->isArrayType())) {
     return true;
   }
-  auto *row = clang::dyn_cast<clang::ArraySubscriptExpr>(base->IgnoreCasts());
+  auto *row =
+      clang::dyn_cast<clang::ArraySubscriptExpr>(base->IgnoreParenImpCasts());
   return row && IsPointerSubscript(row);
 }
 
@@ -612,7 +613,7 @@ bool ConverterRefCount::VisitArraySubscriptExpr(
   if (IsPointerSubscript(expr)) {
     ConvertPointerSubscript(expr);
   } else {
-    if (!base->IgnoreCasts()->getType()->isArrayType()) {
+    if (!base->IgnoreParenImpCasts()->getType()->isArrayType()) {
       if (isLValue()) {
         CapturePendingDeref([&] {
           ConvertArraySubscript(base, expr->getIdx(), expr->getType());
@@ -1405,7 +1406,8 @@ bool ConverterRefCount::ConvertFunctionPointerCast(
 }
 
 bool ConverterRefCount::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
-  if (expr->getTypeAsWritten()->isVoidType()) {
+  if (expr->getTypeAsWritten()->isVoidType() ||
+      ReinterpretsObject(ctx_, expr)) {
     return Converter::VisitExplicitCastExpr(expr);
   }
 
@@ -1462,6 +1464,9 @@ bool ConverterRefCount::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
 
   switch (expr->getStmtClass()) {
   case clang::Stmt::CXXReinterpretCastExprClass:
+    if (ConvertFunctionPointerCast(expr)) {
+      return false;
+    }
     assert(expr->getType()->isPointerType() &&
            "Only pointer casts are supported in reinterpret_cast");
     EmitFresh(std::format("{}.reinterpret_cast::<{}>()",
@@ -1519,6 +1524,30 @@ bool ConverterRefCount::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
   default:
     return Convert(expr->getSubExpr());
   }
+}
+
+std::string
+ConverterRefCount::ConvertReinterpretedPointer(clang::ExplicitCastExpr *expr) {
+  auto *object = expr->getSubExpr();
+  auto type = expr->getType();
+  if (auto *proto = type->getAs<clang::FunctionProtoType>()) {
+    return std::format("{}.cast::<{}>()", ConvertPointer(object),
+                       ConvertFunctionPointerType(proto));
+  }
+  PushConversionKind push(*this, ConversionKind::Unboxed);
+  auto ptr = object->getType()->isArrayType() ? ConvertElementPtr(object)
+                                              : ConvertPointer(object);
+  auto element = ctx_.getPointerType(ctx_.getBaseElementType(type));
+  auto str = std::format("{}.reinterpret_cast::<{}>()", ptr,
+                         ConvertPointeeType(element));
+  // A reference to an array is a pointer to its first element, which is itself
+  // an array for an array of arrays.
+  if (auto *array_type = ctx_.getAsArrayType(type)) {
+    if (auto *row = ctx_.getAsConstantArrayType(array_type->getElementType())) {
+      str += std::format(".to_array({})", row->getSize().getZExtValue());
+    }
+  }
+  return str;
 }
 
 bool ConverterRefCount::VisitUnaryExprOrTypeTraitExpr(
@@ -2927,6 +2956,15 @@ void ConverterRefCount::ConvertAddrOf(clang::Expr *expr,
       expr->getType()->isArrayType()) {
     object_shape_ = ObjectShape::Whole;
     StrCat(ConvertObject(expr, ObjectShape::Element));
+    return;
+  }
+  // A string literal and a reference to an array are pointers to the first
+  // element.
+  auto *array_type = ctx_.getAsConstantArrayType(expr->getType());
+  if (array_type && !IsVaListType(expr->getType()) &&
+      (IsStringLiteralExpr(expr) || IsReferenceType(expr))) {
+    EmitFresh(std::format("{}.to_array({})", ConvertElementPtr(expr),
+                          array_type->getSize().getZExtValue()));
     return;
   }
   StrCat(ConvertPointer(expr));
