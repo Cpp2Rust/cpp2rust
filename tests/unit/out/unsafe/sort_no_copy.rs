@@ -702,18 +702,21 @@ unsafe fn main_0() -> i32 {
         (CxxVector<MoveOnly>),
         |moves| Constructor::construct((moves), ())
     );
-    &mut *CxxVector::emplace_back(
-        (&mut moves).bind_lvalue(),
-        (<RvalueRef<i32>>::bind(&mut (3)),),
-    );
-    &mut *CxxVector::emplace_back(
-        (&mut moves).bind_lvalue(),
-        (<RvalueRef<i32>>::bind(&mut (1)),),
-    );
-    &mut *CxxVector::emplace_back(
-        (&mut moves).bind_lvalue(),
-        (<RvalueRef<i32>>::bind(&mut (2)),),
-    );
+    &mut *CxxVector::emplace_back((&mut moves).bind_lvalue(), {
+        let mut __v: MoveOnly = ZeroInitialization::zero_init();
+        MoveOnly::constructor_1(&raw mut __v, 3);
+        __v
+    });
+    &mut *CxxVector::emplace_back((&mut moves).bind_lvalue(), {
+        let mut __v: MoveOnly = ZeroInitialization::zero_init();
+        MoveOnly::constructor_1(&raw mut __v, 1);
+        __v
+    });
+    &mut *CxxVector::emplace_back((&mut moves).bind_lvalue(), {
+        let mut __v: MoveOnly = ZeroInitialization::zero_init();
+        MoveOnly::constructor_1(&raw mut __v, 2);
+        __v
+    });
     {
         temporary!(__tmp_29: RandomAccessIterator<MoveOnly> = ZeroInitialization::zero_init());
         temporary!(__tmp_30: RandomAccessIterator<MoveOnly> = ZeroInitialization::zero_init());
@@ -851,24 +854,6 @@ impl LessThanComparable<Self, LvalueRef<Self>, LvalueRef<Self>> for Bag {
                 operator_lt_4(LvalueRef::bind(_a), LvalueRef::bind(b))
             }),
         );
-    }
-}
-impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<i32>,), OrphanRuleMarker>
-    for MoveOnly
-{
-    unsafe fn emplace_construct(
-        a: LvalueRef<CxxAllocator<Self>>,
-        p: *mut Self,
-        __args: (RvalueRef<i32>,),
-    ) {
-        let (args,) = __args;
-        let a = (a.as_ptr() as *mut CxxAllocator<Self>);
-        let args = (args.as_ptr() as *mut i32);
-        &({
-            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
-            MoveOnly::constructor_1(__p, (*args));
-            __p
-        });
     }
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for MoveOnly {

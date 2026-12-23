@@ -743,24 +743,21 @@ fn main_0() -> i32 {
         (CxxVector<MoveOnly>),
         |moves| Constructor::construct((moves.clone()), ())
     );
-    CxxVector::emplace_back(
-        (moves.as_pointer()).bind_lvalue(),
-        (<RvalueRef<i32>>::bind(
-            (Rc::new(RefCell::new(3))).as_pointer(),
-        ),),
-    );
-    CxxVector::emplace_back(
-        (moves.as_pointer()).bind_lvalue(),
-        (<RvalueRef<i32>>::bind(
-            (Rc::new(RefCell::new(1))).as_pointer(),
-        ),),
-    );
-    CxxVector::emplace_back(
-        (moves.as_pointer()).bind_lvalue(),
-        (<RvalueRef<i32>>::bind(
-            (Rc::new(RefCell::new(2))).as_pointer(),
-        ),),
-    );
+    CxxVector::emplace_back((moves.as_pointer()).bind_lvalue(), {
+        let __v: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        MoveOnly::constructor_1(__v.as_pointer(), 3);
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    });
+    CxxVector::emplace_back((moves.as_pointer()).bind_lvalue(), {
+        let __v: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        MoveOnly::constructor_1(__v.as_pointer(), 1);
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    });
+    CxxVector::emplace_back((moves.as_pointer()).bind_lvalue(), {
+        let __v: Value<MoveOnly> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+        MoveOnly::constructor_1(__v.as_pointer(), 2);
+        Rc::try_unwrap(__v).ok().unwrap().into_inner()
+    });
     {
         temporary!(__tmp_31: Value<RandomAccessIterator<MoveOnly> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_32: Value<RandomAccessIterator<MoveOnly> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -899,24 +896,6 @@ impl LessThanComparable<Self, LvalueRef<Self>, LvalueRef<Self>> for Bag {
         let b = b.as_pointer();
         __return
             .write(({ operator_lt_4(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }));
-    }
-}
-impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<i32>,), OrphanRuleMarker>
-    for MoveOnly
-{
-    fn emplace_construct(
-        a: LvalueRef<CxxAllocator<Self>>,
-        p: Ptr<Self>,
-        __args: (RvalueRef<i32>,),
-    ) {
-        let (args,) = __args;
-        let a = a.as_pointer();
-        let args = args.as_pointer();
-        &({
-            let __p = ((p).to_any()).reinterpret_cast::<Self>();
-            MoveOnly::constructor_1(__p.clone(), (args.read()));
-            __p
-        });
     }
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for MoveOnly {

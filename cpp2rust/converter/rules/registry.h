@@ -34,7 +34,8 @@ struct RequirementImpl {
   const clang::TemplateParameterList *params;
   std::vector<clang::QualType> types;
   std::vector<const clang::FunctionDecl *> methods;
-  bool forwards = false;
+  // The calls that forward their arguments to it.
+  std::vector<const clang::Expr *> calls;
 };
 
 void Load(clang::Sema &sema, Model model);

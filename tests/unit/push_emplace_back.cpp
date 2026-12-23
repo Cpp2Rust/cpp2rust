@@ -1,7 +1,8 @@
-// XFAIL: unsafe
 #include <cassert>
 #include <cstdint>
 #include <deque>
+#include <memory>
+#include <string>
 #include <vector>
 
 struct Chunk {
@@ -72,9 +73,27 @@ void emplace_ctor_args(std::vector<Pair> *pairs) {
   pairs->emplace_back(4, 5);
 }
 
+// The constructor reads k after it is incremented.
+void emplace_reads_last(std::vector<Pair> *pairs) {
+  int k = 5;
+  pairs->emplace_back(k, k++);
+}
+
 void emplace_deque(std::deque<Pair> *queue) {
   queue->emplace_back(6, 7);
   queue->emplace_back();
+}
+
+void emplace_deque_self_read(std::deque<Pair> &queue) {
+  queue.emplace_back(queue.front());
+}
+
+struct Owner {
+  std::unique_ptr<int> value;
+};
+
+void emplace_deque_self_move(std::deque<Owner> &queue) {
+  queue.emplace_back(std::move(queue.front()));
 }
 
 void emplace_scalar(std::vector<long> *values, int x) {
@@ -118,6 +137,30 @@ struct Plain {
 void emplace_plain(std::vector<Plain> *v) {
   Plain p{1, {2, 3}};
   v->emplace_back(p);
+}
+
+struct FromArray {
+  int n;
+  FromArray(const int (&a)[3]) : n(0) {
+    for (int x : a) {
+      n += x;
+    }
+  }
+  FromArray(int (&a)[2]) : n(a[0]) { a[0] = 0; }
+};
+
+void emplace_from_arrays() {
+  const int constant[3] = {4, 5, 6};
+  int array[2] = {7, 8};
+  std::vector<FromArray> v;
+  v.emplace_back(constant);
+  v.emplace_back(array);
+  assert(v[0].n == 15 && v[1].n == 7 && array[0] == 0);
+  assert(std::make_unique<FromArray>(constant)->n == 15);
+
+  std::vector<std::string> strings;
+  strings.emplace_back("abc");
+  assert(strings[0] == "abc");
 }
 
 struct Counted;
@@ -203,10 +246,20 @@ int main() {
   assert(pairs[1].first == 3 && pairs[1].second == 0);
   assert(pairs[2].first == 4 && pairs[2].second == 10);
 
+  emplace_reads_last(&pairs);
+  assert(pairs[3].first == 6 && pairs[3].second == 10);
+
   std::deque<Pair> queue;
   emplace_deque(&queue);
   assert(queue.front().first == 6 && queue.front().second == 14);
   assert(queue.back().first == -1 && queue.back().second == -1);
+  emplace_deque_self_read(queue);
+  assert(queue.back().first == 6 && queue.back().second == 14);
+
+  std::deque<Owner> owners;
+  owners.emplace_back(Owner{std::make_unique<int>(3)});
+  emplace_deque_self_move(owners);
+  assert(owners.front().value == nullptr && *owners.back().value == 3);
 
   std::vector<long> values;
   emplace_scalar(&values, 7);
@@ -250,6 +303,8 @@ int main() {
   std::vector<Plain> plains;
   emplace_plain(&plains);
   assert(plains[0].a == 1 && plains[0].b[1] == 3);
+
+  emplace_from_arrays();
 
   std::vector<Counted> counted;
   all_counted = &counted;

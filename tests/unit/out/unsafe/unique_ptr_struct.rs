@@ -26,19 +26,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut p: Option<Box<Point>> = {
-        temporary!(__tmp_0: Point = ZeroInitialization::zero_init());
-        {
-            let mut __value = Box::new(<Point>::zero_init());
-            <Point as ConstructibleFrom<_, _>>::construct_from(
-                &raw mut *__value,
-                (<RvalueRef<Point>>::bind(temporary!(
-                    __tmp_0 = Point { x: 3, y: 4 }
-                )),),
-            );
-            Some(__value)
-        }
-    };
+    let mut p: Option<Box<Point>> = Some(new_object::<Point, _, _>(Point { x: 3, y: 4 }));
     let _dtor_p = std::mem::DropGuard::new(&raw mut p, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
@@ -63,17 +51,5 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((s) == (30)));
     return 0;
-}
-pub struct OrphanRuleMarker;
-impl ConstructibleFrom<(RvalueRef<Self>,), OrphanRuleMarker> for Point {
-    unsafe fn construct_from(p: *mut Self, __args: (RvalueRef<Self>,)) {
-        let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
-        &({
-            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
-            (__p).write((*args));
-            __p
-        });
-    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

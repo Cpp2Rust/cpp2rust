@@ -440,9 +440,14 @@ public:
   std::string
   GetRequirementTraitPath(const RuleRegistry::RequirementImpl &impl);
 
+  // Tells apart the impls for C++ types that are the same in Rust, if they
+  // select different constructors.
+  std::string GetOverloadTag(const RuleRegistry::RequirementImpl &impl);
+
   void EmitRequirementAliases(const RuleRegistry::RequirementImpl &impl);
 
-  void EmitRequirementMethod(const clang::FunctionDecl *method);
+  void EmitRequirementMethod(const clang::FunctionDecl *method,
+                             const std::string &overload_tag);
 
   virtual const RecordTraitSpelling &
   GetRecordTraitSpelling(const RecordTrait &trait) const;
@@ -1387,6 +1392,8 @@ protected:
     std::string body;
   };
   static std::map<std::string, DeferredBlock> deferred_impls_;
+  // The constructors selected by C++ arguments that are the same in Rust.
+  static std::map<std::string, std::map<std::string, size_t>> overloads_;
 
   static DeferredBlock &DeferredImpl(std::string header);
 
@@ -1528,6 +1535,8 @@ private:
                                 const clang::QualType *type = nullptr);
   const char *keyword_unsafe_;
   const std::vector<RuleRegistry::RequirementImpl> *requirements_ = nullptr;
+  // Those that a call passes a tuple of arguments to.
+  std::unordered_set<const RuleRegistry::RequirementImpl *> forwarded_to_;
   const char *keyword_mut_;
   std::vector<ExprKind> curr_expr_kind_;
   static std::unordered_map<std::string, std::string> inner_structs_;

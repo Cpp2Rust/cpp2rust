@@ -55,9 +55,7 @@ fn f7<T1>(a0: &mut Option<Box<[T1]>>) -> *mut T1 {
 unsafe fn f8<T1: ConstructibleFrom<T2, OrphanRuleMarker> + ZeroInitialization, T2>(
     a0: T2,
 ) -> Option<Box<T1>> {
-    let mut __value = Box::new(T1::zero_init());
-    <T1 as ConstructibleFrom<_, _>>::construct_from(&raw mut *__value, a0);
-    Some(__value)
+    Some(new_object::<T1, _, _>(a0))
 }
 
 fn f9<T1>(a0: &mut Option<Box<[T1]>>) {

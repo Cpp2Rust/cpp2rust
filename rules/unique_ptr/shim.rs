@@ -1,11 +1,38 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use std::cell::RefCell;
+use std::rc::Rc;
+
 use crate::{
-    AssignableFrom, AssignableFromUnsafe, ByteRepr, Constructor, ConstructorUnsafe, LvalueRef,
-    LvalueRefUnsafe, MoveAssignable, MoveAssignableUnsafe, Ptr, RvalueRef, RvalueRefUnsafe,
-    Swappable, SwappableUnsafe, Value,
+    AsPointer, AssignableFrom, AssignableFromUnsafe, ByteRepr, ConstructibleFrom,
+    ConstructibleFromUnsafe, Constructor, ConstructorUnsafe, LvalueRef, LvalueRefUnsafe,
+    MoveAssignable, MoveAssignableUnsafe, Ptr, RvalueRef, RvalueRefUnsafe, Swappable,
+    SwappableUnsafe, Value, ZeroInitialization, ZeroInitializationUnsafe,
 };
+
+// A new object on the heap, constructed in place from args.
+pub fn new_object<T, O, Args>(args: Args) -> Value<T>
+where
+    T: ConstructibleFrom<Args, O> + ZeroInitialization,
+{
+    let object: Value<T> = Rc::new(RefCell::new(T::zero_init()));
+    T::construct_from(object.as_pointer(), args);
+    object
+}
+
+/// # Safety
+/// `args` refer to live objects.
+pub unsafe fn new_object_unsafe<T, O, Args>(args: Args) -> Box<T>
+where
+    T: ConstructibleFromUnsafe<Args, O> + ZeroInitializationUnsafe,
+{
+    unsafe {
+        let mut object = Box::new(T::zero_init());
+        T::construct_from(&raw mut *object, args);
+        object
+    }
+}
 
 pub trait CppArray<T> {}
 

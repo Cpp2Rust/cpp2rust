@@ -842,38 +842,14 @@ fn main_0() -> i32 {
     assert!(({ (*mv1.borrow()).v } == 2));
     assert!(({ swapped_once_6() }));
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    let o1: Value<Owner> = Rc::new(RefCell::new({
-        temporary!(__tmp_28: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Owner {
-            p: {
-                let __value: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                <i32 as ConstructibleFrom<_, _>>::construct_from(
-                    __value.as_pointer(),
-                    (<RvalueRef<i32>>::bind(temporary!(
-                        __tmp_28 = Rc::new(RefCell::new(1))
-                    )),),
-                );
-                Some(__value)
-            },
-        }
+    let o1: Value<Owner> = Rc::new(RefCell::new(Owner {
+        p: Some(new_object::<i32, _, _>(1)),
     }));
     let _dtor_o1 = std::mem::DropGuard::new(o1.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    let o2: Value<Owner> = Rc::new(RefCell::new({
-        temporary!(__tmp_29: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Owner {
-            p: {
-                let __value: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                <i32 as ConstructibleFrom<_, _>>::construct_from(
-                    __value.as_pointer(),
-                    (<RvalueRef<i32>>::bind(temporary!(
-                        __tmp_29 = Rc::new(RefCell::new(2))
-                    )),),
-                );
-                Some(__value)
-            },
-        }
+    let o2: Value<Owner> = Rc::new(RefCell::new(Owner {
+        p: Some(new_object::<i32, _, _>(2)),
     }));
     let _dtor_o2 = std::mem::DropGuard::new(o2.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
@@ -903,17 +879,6 @@ impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<i32>,), OrphanRule
         &({
             let __p = ((p).to_any()).reinterpret_cast::<Self>();
             Tracked::constructor_2(__p.clone(), (args.read()));
-            __p
-        });
-    }
-}
-impl ConstructibleFrom<(RvalueRef<i32>,), OrphanRuleMarker> for i32 {
-    fn construct_from(p: Ptr<i32>, __args: (RvalueRef<i32>,)) {
-        let (args,) = __args;
-        let args = args.as_pointer();
-        &({
-            let __p = ((p).to_any()).reinterpret_cast::<i32>();
-            (__p.clone()).write((args.read()));
             __p
         });
     }

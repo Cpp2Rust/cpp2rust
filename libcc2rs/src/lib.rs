@@ -80,7 +80,7 @@ mod conversion;
 pub use conversion::{
     AssignableFrom, AssignableFromUnsafe, BooleanTestable, BooleanTestableUnsafe,
     ConstructibleFrom, ConstructibleFromUnsafe, Constructor, ConstructorUnsafe, ConversionFunction,
-    ConversionFunctionUnsafe, ConvertibleTo, ConvertibleToUnsafe,
+    ConversionFunctionUnsafe, ConvertibleTo, ConvertibleToUnsafe, OverloadMarker,
 };
 
 mod initialization;
@@ -316,6 +316,7 @@ pub mod unsafe_model {
     pub use crate::map_emplace_constructed_unsafe as map_emplace_constructed;
     pub use crate::move_constructed_unsafe as move_constructed;
     pub use crate::move_if_noexcept_unsafe as move_if_noexcept;
+    pub use crate::new_object_unsafe as new_object;
     pub use crate::object_unsafe as object;
     pub use crate::operators_unsafe as operators;
     pub use crate::stable_sort_unsafe as stable_sort;

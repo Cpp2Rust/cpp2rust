@@ -43,30 +43,14 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let o: Value<Option<Value<Outer>>> = Rc::new(RefCell::new({
-        temporary!(__tmp_1: Value<Inner > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_0: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            let __value: Value<Outer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            <Outer as ConstructibleFrom<_, _>>::construct_from(
-                __value.as_pointer(),
-                (<RvalueRef<Outer>>::bind(temporary!(
-                    __tmp_0 = Rc::new(RefCell::new(Outer {
-                        inner: {
-                            let __value: Value<Inner> =
-                                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                            <Inner as ConstructibleFrom<_, _>>::construct_from(
-                                __value.as_pointer(),
-                                (<RvalueRef<Inner>>::bind(temporary!(
-                                    __tmp_1 = Rc::new(RefCell::new(Inner { x: 10, y: 20 }))
-                                )),),
-                            );
-                            Some(__value)
-                        },
-                    }))
-                )),),
-            );
-            Some(__value)
-        }
+        Some(new_object::<Outer, _, _>((<RvalueRef<Outer>>::bind(
+            temporary!(
+                __tmp_0 = Rc::new(RefCell::new(Outer {
+                    inner: Some(new_object::<Inner, _, _>(Inner { x: 10, y: 20 })),
+                }))
+            ),
+        ),)))
     }));
     let _dtor_o = std::mem::DropGuard::new(o.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
@@ -84,35 +68,11 @@ fn main_0() -> i32 {
         + (({ (*o.borrow()).as_pointer() }).with(|__s| __s.inner.clone()))
             .as_pointer()
             .with(|__s| __s.y));
-    let a: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
-        temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            let __value: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            <i32 as ConstructibleFrom<_, _>>::construct_from(
-                __value.as_pointer(),
-                (<RvalueRef<i32>>::bind(temporary!(
-                    __tmp_2 = Rc::new(RefCell::new(100))
-                )),),
-            );
-            Some(__value)
-        }
-    }));
+    let a: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(100))));
     let _dtor_a = std::mem::DropGuard::new(a.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
-    let b: Value<Option<Value<i32>>> = Rc::new(RefCell::new({
-        temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            let __value: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            <i32 as ConstructibleFrom<_, _>>::construct_from(
-                __value.as_pointer(),
-                (<RvalueRef<i32>>::bind(temporary!(
-                    __tmp_3 = Rc::new(RefCell::new(0))
-                )),),
-            );
-            Some(__value)
-        }
-    }));
+    let b: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(0))));
     let _dtor_b = std::mem::DropGuard::new(b.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
@@ -128,28 +88,6 @@ impl ConstructibleFrom<(RvalueRef<Self>,), OrphanRuleMarker> for Outer {
         &({
             let __p = ((p).to_any()).reinterpret_cast::<Self>();
             Outer::constructor_3(__p.clone(), RvalueRef::bind((args).clone()));
-            __p
-        });
-    }
-}
-impl ConstructibleFrom<(RvalueRef<Self>,), OrphanRuleMarker> for Inner {
-    fn construct_from(p: Ptr<Self>, __args: (RvalueRef<Self>,)) {
-        let (args,) = __args;
-        let args = args.as_pointer();
-        &({
-            let __p = ((p).to_any()).reinterpret_cast::<Self>();
-            (__p.clone()).write(args.read());
-            __p
-        });
-    }
-}
-impl ConstructibleFrom<(RvalueRef<i32>,), OrphanRuleMarker> for i32 {
-    fn construct_from(p: Ptr<i32>, __args: (RvalueRef<i32>,)) {
-        let (args,) = __args;
-        let args = args.as_pointer();
-        &({
-            let __p = ((p).to_any()).reinterpret_cast::<i32>();
-            (__p.clone()).write((args.read()));
             __p
         });
     }

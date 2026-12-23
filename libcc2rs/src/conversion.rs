@@ -38,6 +38,23 @@ pub trait ConstructibleFromUnsafe<Args, O>: DestructibleUnsafe {
     unsafe fn construct_from(p: *mut Self, args: Args);
 }
 
+// The arguments may be the object that they construct.
+impl<T: Destructible + ByteRepr> ConstructibleFrom<T, ()> for T {
+    fn construct_from(p: Ptr<T>, object: T) {
+        p.write(object)
+    }
+}
+
+impl<T: DestructibleUnsafe> ConstructibleFromUnsafe<T, ()> for T {
+    unsafe fn construct_from(p: *mut T, object: T) {
+        unsafe { p.write(object) }
+    }
+}
+
+// Tells apart arguments of C++ types that are the same type in Rust, but that
+// select different constructors.
+pub struct OverloadMarker<const N: usize>;
+
 // [concept.assignable]: `{ lhs = std::forward<Rhs>(rhs) } -> same_as<T &>`.
 // `T::assign_from(this, rhs)` assigns `rhs` to the object that `this` refers
 // to, and returns `this`.

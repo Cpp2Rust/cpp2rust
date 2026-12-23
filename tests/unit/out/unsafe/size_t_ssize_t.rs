@@ -264,10 +264,7 @@ pub unsafe fn size_t_in_rules_3() {
         (&mut v).bind_lvalue(),
         (&mut (k as u64)).bind_lvalue_const(),
     );
-    &mut *CxxVector::emplace_back(
-        (&mut v).bind_lvalue(),
-        (<LvalueRef<u64>>::bind(&mut *(&raw mut k).cast::<u64>()),),
-    );
+    &mut *CxxVector::emplace_back((&mut v).bind_lvalue(), (k as u64));
     {
         temporary!(__tmp_15: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
         temporary!(__tmp_16: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
@@ -705,22 +702,6 @@ unsafe fn main_0() -> i32 {
     return 0;
 }
 pub struct OrphanRuleMarker;
-impl Cpp17EmplaceConstructible<CxxAllocator<u64>, (LvalueRef<u64>,), OrphanRuleMarker> for u64 {
-    unsafe fn emplace_construct(
-        a: LvalueRef<CxxAllocator<u64>>,
-        p: *mut u64,
-        __args: (LvalueRef<u64>,),
-    ) {
-        let (args,) = __args;
-        let a = (a.as_ptr() as *mut CxxAllocator<u64>);
-        let args = (args.as_ptr() as *mut u64);
-        &({
-            let __p: *mut u64 = (p as *mut ::libc::c_void).cast();
-            (__p).write((*args));
-            __p
-        });
-    }
-}
 impl
     Cpp17EmplaceConstructible<
         CxxAllocator<(u64, u64)>,

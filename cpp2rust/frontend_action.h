@@ -42,7 +42,7 @@ public:
         continue;
       }
       auto code = (*buffer)->getBuffer().str() + "\n;\n#pragma " +
-                  RulesLoader::kPragmaName + "\n";
+                  RulesLoader::kPragmaName + '\n';
       CI.getPreprocessorOpts().addRemappedFile(
           path, llvm::MemoryBuffer::getMemBufferCopy(code, path).release());
     }

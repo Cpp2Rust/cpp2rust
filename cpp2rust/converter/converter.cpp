@@ -37,6 +37,7 @@ std::unordered_set<std::string> Converter::globals_;
 std::vector<std::string> Converter::global_inits_;
 Converter::RecordIndex Converter::record_decls_;
 std::map<std::string, Converter::DeferredBlock> Converter::deferred_impls_;
+std::map<std::string, std::map<std::string, size_t>> Converter::overloads_;
 std::map<std::string, std::map<std::string, const RecordTrait *>>
     Converter::declared_record_traits_;
 std::set<std::pair<std::string, std::string>>
@@ -315,6 +316,10 @@ Converter::Temporary Converter::CreateTemporary(clang::Expr *init,
       !GetTemporaryPlacementInitializer(ctx_, init, type)) {
     inline_value = TemporaryValue(init, bound_type);
     if (!isRead()) {
+      // The mutable borrows of the value end with it.
+      if (borrows_ && init->HasSideEffects(ctx_)) {
+        inline_value = std::format("{{ {} }}", *inline_value);
+      }
       Temporary temporary;
       temporary.ref =
           TemporaryPointer(std::format("({})", *inline_value), type, false);
@@ -548,7 +553,10 @@ void Converter::EmitRequirementImpls() {
   for (const auto &impl : *requirements_) {
     auto type = impl.types.front();
     auto *self = type->getAsRecordDecl();
-    if (impl.forwards) {
+    if (!impl.calls.empty()) {
+      if (!forwarded_to_.contains(&impl)) {
+        continue;
+      }
       if (decl_ids_.insert("OrphanRuleMarker").second) {
         StrCat("pub struct OrphanRuleMarker;");
       }
@@ -570,7 +578,7 @@ void Converter::EmitRequirementImpls() {
     PushBrace impl_brace(*this);
     EmitRequirementAliases(impl);
     for (const auto *method : impl.methods) {
-      EmitRequirementMethod(method);
+      EmitRequirementMethod(method, GetOverloadTag(impl));
     }
   }
 }
@@ -601,11 +609,11 @@ Converter::GetRequirementTraitArgs(const RuleRegistry::RequirementImpl &impl) {
   if (pack < types.size() || pack < params->size()) {
     std::string tuple = "(";
     for (size_t i = pack; i < types.size(); ++i) {
-      tuple += GetRequirementArgAsString(types[i]) + ",";
+      tuple += GetRequirementArgAsString(types[i]) + ',';
     }
-    args.push_back(tuple + ")");
+    args.push_back(tuple + GetOverloadTag(impl) + ')');
   }
-  if (impl.forwards) {
+  if (!impl.calls.empty()) {
     args.push_back("OrphanRuleMarker");
   }
   return args;
@@ -615,7 +623,7 @@ std::string
 Converter::GetRequirementTraitPath(const RuleRegistry::RequirementImpl &impl) {
   auto trait = impl.trait->getName().str();
   if (auto args = GetRequirementTraitArgs(impl); !args.empty()) {
-    trait += "<" + llvm::join(args, ", ") + ">";
+    trait += '<' + llvm::join(args, ", ") + '>';
   }
   return trait;
 }
@@ -651,7 +659,74 @@ void Converter::EmitRequirementAliases(
   }
 }
 
-void Converter::EmitRequirementMethod(const clang::FunctionDecl *method) {
+static const clang::CXXNewExpr *
+GetInPlaceConstruction(const RuleRegistry::RequirementImpl &impl) {
+  auto *body =
+      clang::cast<clang::CompoundStmt>(impl.methods.front()->getBody());
+  auto *ret = clang::dyn_cast<clang::ReturnStmt>(body->body_front());
+  return ret ? clang::dyn_cast<clang::CXXNewExpr>(
+                   ret->getRetValue()->IgnoreParenCasts())
+             : nullptr;
+}
+
+// Whether C++ code can't tell if the object that impl constructs is constructed
+// earlier and moved: its constructor only sets fields to values.
+static bool ConstructsValue(clang::ASTContext &ctx,
+                            const RuleRegistry::RequirementImpl &impl) {
+  auto *create = GetInPlaceConstruction(impl);
+  auto *record = impl.types.front()->getAsCXXRecordDecl();
+  if (!create || (record && !record->canPassInRegisters())) {
+    return false;
+  }
+  // The conversions of the arguments are a part of the construction.
+  if (create->getInitializer() &&
+      llvm::any_of(create->getInitializer()->children(), [&](auto *arg) {
+        return clang::cast<clang::Expr>(arg)->HasSideEffects(ctx);
+      })) {
+    return false;
+  }
+  auto *construct = create->getConstructExpr();
+  if (!construct || construct->getConstructor()->isTrivial()) {
+    return true;
+  }
+  const clang::FunctionDecl *ctor;
+  auto *body = clang::dyn_cast_or_null<clang::CompoundStmt>(
+      construct->getConstructor()->getBody(ctor));
+  return body && body->body_empty() &&
+         llvm::all_of(clang::cast<clang::CXXConstructorDecl>(ctor)->inits(),
+                      [&](const clang::CXXCtorInitializer *field) {
+                        auto *ref = clang::dyn_cast<clang::DeclRefExpr>(
+                            field->getInit()->IgnoreParenImpCasts());
+                        return field->getInit()->isEvaluatable(ctx) ||
+                               (ref &&
+                                clang::isa<clang::ParmVarDecl>(ref->getDecl()));
+                      });
+}
+
+std::string
+Converter::GetOverloadTag(const RuleRegistry::RequirementImpl &impl) {
+  auto *create = GetInPlaceConstruction(impl);
+  if (impl.calls.empty() || (create && !create->getConstructExpr())) {
+    return "";
+  }
+  auto *method = const_cast<clang::FunctionDecl *>(impl.methods.front());
+  ScopedValue push_fn(curr_function_, method);
+  auto args = impl.trait->getName().str() + ',' +
+              impl.types.front().getCanonicalType().getAsString();
+  for (auto type : llvm::ArrayRef(impl.types).drop_front()) {
+    args += ',' + GetRequirementArgAsString(type);
+  }
+  auto selected = create
+                      ? create->getConstructExpr()->getConstructor()->getType()
+                      : method->getType();
+  auto &overloads = overloads_[args];
+  auto [it, inserted] = overloads.try_emplace(
+      selected.getCanonicalType().getAsString(), overloads.size());
+  return it->second ? std::format("OverloadMarker::<{}>,", it->second) : "";
+}
+
+void Converter::EmitRequirementMethod(const clang::FunctionDecl *method,
+                                      const std::string &overload_tag) {
   ScopedValue push_fn(curr_function_,
                       const_cast<clang::FunctionDecl *>(method));
   auto *body = clang::cast<clang::CompoundStmt>(method->getBody());
@@ -697,9 +772,9 @@ void Converter::EmitRequirementMethod(const clang::FunctionDecl *method) {
     if (has_pack) {
       std::string tuple = "__args: (";
       for (auto *param : params.drop_front(fixed)) {
-        tuple += spell_param(param) + ",";
+        tuple += spell_param(param) + ',';
       }
-      StrCat(tuple + ")");
+      StrCat(tuple + overload_tag + ')');
     }
   }
   if (!storage && !result->isVoidType()) {
@@ -709,7 +784,10 @@ void Converter::EmitRequirementMethod(const clang::FunctionDecl *method) {
   if (has_pack) {
     std::string names;
     for (auto *param : params.drop_front(fixed)) {
-      names += GetNamedDeclAsString(param) + ",";
+      names += GetNamedDeclAsString(param) + ',';
+    }
+    if (!overload_tag.empty()) {
+      names += "_,";
     }
     StrCat(std::format("let ({}) = __args;", names));
   }
@@ -2139,7 +2217,7 @@ bool Converter::VisitCXXForRangeStmt(clang::CXXForRangeStmt *stmt) {
     return std::format("({}).{}()", ConvertFreshPointer(ref), method);
   };
   StrCat("'loop_:");
-  StrCat(keyword::kFor, "_", keyword::kIn, "Iterator::new(",
+  StrCat(keyword::kFor, '_', keyword::kIn, "Iterator::new(",
          bind(stmt->getBeginStmt(), "bind_lvalue"), token::kComma,
          bind(stmt->getEndStmt(), "bind_lvalue_const"), ')');
   {
@@ -2329,7 +2407,7 @@ bool Converter::GetFmtArg(clang::Expr *arg, std::string &fmt,
   } else if (!arg->getType()->isCharType() && !IsCharPointer(arg) &&
              Mapper::Map(*this, arg->getType()) !=
                  std::format("Vec<{}>", CharRustType())) {
-    fmt += ("{:" + fmt_width + fmt_trait + "}");
+    fmt += ("{:" + fmt_width + fmt_trait + '}');
     fmt_width.clear(); // Reset setw after first usage
     auto arg_str = ToString(arg);
     if (arg->getType()->isBooleanType()) {
@@ -2356,7 +2434,7 @@ bool Converter::GetRawArg(clang::Expr *arg,
   } else if (IsStdFunction(arg, "endl")) {
     raw_args.push_back("b\"\\n\"");
   } else if (clang::isa<clang::StringLiteral>(arg->IgnoreImplicit())) {
-    raw_args.push_back("b" + GetEscapedStringLiteral(arg));
+    raw_args.push_back('b' + GetEscapedStringLiteral(arg));
   } else if (IsCharPointer(arg)) {
     // Not formatted, as the bytes need not be UTF-8.
     PushExprKind push(*this, ExprKind::RValue);
@@ -2718,7 +2796,7 @@ Converter::CallInfo Converter::CollectCallInfo(clang::CallExpr *expr) {
     CallArg ca{
         .param_name =
             function && !function->getParamDecl(i)->getName().empty()
-                ? ("_" + GetNamedDeclAsString(function->getParamDecl(i)))
+                ? ('_' + GetNamedDeclAsString(function->getParamDecl(i)))
                 : ("_arg" + std::to_string(i)),
         .param_type = function ? function->getParamDecl(i)->getType()
                                : proto->getParamType(i),
@@ -2803,7 +2881,7 @@ void Converter::EmitHoistedArgs(CallInfo &info) {
       StrCat(
           std::format("let {}: {} =", ca.param_name, ToString(ca.param_type)));
       ConvertParamTy(ca.param_type, ca.expr);
-      StrCat(";");
+      StrCat(';');
       break;
     case Kind::Materialized: {
       auto temporary = CreateTemporary(ca.expr, ca.param_type);
@@ -7555,17 +7633,45 @@ Converter::ConvertVariadicTail(clang::Expr *expr,
 std::string Converter::ConvertForwardedArgs(
     clang::Expr *expr, llvm::ArrayRef<clang::Expr *> all_args, unsigned first) {
   ScopedValue inline_args(inline_temporaries_, rule_temporaries_in_place_);
+  auto impl = llvm::find_if(*requirements_, [&](const auto &impl) {
+    return llvm::is_contained(impl.calls, expr);
+  });
+  assert(impl != requirements_->end() && "arguments forwarded to no impl");
+  auto forwarded = all_args.drop_front(first);
+  // The constructor reads its arguments after all of them are evaluated.
+  if (ConstructsValue(ctx_, *impl) &&
+      (forwarded.size() <= 1 || llvm::none_of(forwarded, [&](auto *arg) {
+         return arg->HasSideEffects(ctx_);
+       }))) {
+    auto type = impl->types.front().getCanonicalType();
+    auto *object =
+        BuildInitExpr(GetSema(), type, forwarded, expr->getExprLoc());
+    return ConvertArg(expr, [&] {
+      PushExprKind push(*this, ExprKind::RValue);
+      ConvertInit(type, object);
+    });
+  }
+  forwarded_to_.insert(&*impl);
   std::string tuple = "(";
   for (unsigned i = first; i < all_args.size(); ++i) {
     auto type = *GetParamType(expr, i);
-    auto arg = ConvertArg(expr, [&] { ConvertVarInit(type, all_args[i]); });
+    auto arg = ConvertArg(expr, [&] {
+      if (type->isReferenceType() && type->getPointeeType()->isArrayType()) {
+        // A reference doesn't coerce to a pointer in a tuple.
+        PushExprKind push(*this, ExprKind::Object);
+        StrCat(ConvertPointerReceiver(
+            all_args[i], GetRequirementArgAsString(type), std::nullopt));
+      } else {
+        ConvertVarInit(type, all_args[i]);
+      }
+    });
     if (IsReferenceToObject(type)) {
       arg =
           std::format("<{}>::bind({})", GetReferenceMarkerAsString(type), arg);
     }
-    tuple += arg + ",";
+    tuple += arg + ',';
   }
-  return tuple + ")";
+  return tuple + GetOverloadTag(*impl) + ')';
 }
 
 void Converter::ConvertInit(clang::QualType type, clang::Expr *init) {

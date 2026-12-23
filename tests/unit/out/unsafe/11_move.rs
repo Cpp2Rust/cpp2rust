@@ -9,17 +9,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn change_0(n: LvalueRef<Option<Box<i32>>>) {
     let n = (n.as_ptr() as *mut Option<Box<i32>>);
-    let mut m: Option<Box<i32>> = {
-        temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
-        {
-            let mut __value = Box::new(<i32>::zero_init());
-            <i32 as ConstructibleFrom<_, _>>::construct_from(
-                &raw mut *__value,
-                (<RvalueRef<i32>>::bind(temporary!(__tmp_0 = 20)),),
-            );
-            Some(__value)
-        }
-    };
+    let mut m: Option<Box<i32>> = Some(new_object::<i32, _, _>(20));
     let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
@@ -40,17 +30,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut n: Option<Box<i32>> = {
-        temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
-        {
-            let mut __value = Box::new(<i32>::zero_init());
-            <i32 as ConstructibleFrom<_, _>>::construct_from(
-                &raw mut *__value,
-                (<RvalueRef<i32>>::bind(temporary!(__tmp_1 = 10)),),
-            );
-            Some(__value)
-        }
-    };
+    let mut n: Option<Box<i32>> = Some(new_object::<i32, _, _>(10));
     let _dtor_n = std::mem::DropGuard::new(&raw mut n, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
@@ -62,17 +42,5 @@ unsafe fn main_0() -> i32 {
             == (20))
     );
     return 0;
-}
-pub struct OrphanRuleMarker;
-impl ConstructibleFrom<(RvalueRef<i32>,), OrphanRuleMarker> for i32 {
-    unsafe fn construct_from(p: *mut i32, __args: (RvalueRef<i32>,)) {
-        let (args,) = __args;
-        let args = (args.as_ptr() as *mut i32);
-        &({
-            let __p: *mut i32 = (p as *mut ::libc::c_void).cast();
-            (__p).write((*args));
-            __p
-        });
-    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

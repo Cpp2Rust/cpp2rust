@@ -76,6 +76,13 @@ pub trait Cpp17EmplaceConstructible<A: ByteRepr, Args, O>: ByteRepr + Sized {
     fn emplace_construct(a: LvalueRef<A>, p: Ptr<Self>, args: Args);
 }
 
+// The arguments may be the object that they construct.
+impl<T: ByteRepr, A: ByteRepr> Cpp17EmplaceConstructible<A, T, ()> for T {
+    fn emplace_construct(_a: LvalueRef<A>, p: Ptr<T>, object: T) {
+        p.write(object)
+    }
+}
+
 // [container.alloc.reqmts]/2.1
 pub trait Cpp17DefaultInsertable<A: ByteRepr>: ByteRepr + Sized {
     fn default_insert(a: LvalueRef<A>, p: Ptr<Self>);
@@ -242,6 +249,12 @@ pub trait Cpp17EmplaceConstructibleUnsafe<A, Args, O>: Sized {
     /// `a` refers to a live allocator, `p` is storage for an object, and `args` refer to live
     /// objects.
     unsafe fn emplace_construct(a: LvalueRefUnsafe<A>, p: *mut Self, args: Args);
+}
+
+impl<T, A> Cpp17EmplaceConstructibleUnsafe<A, T, ()> for T {
+    unsafe fn emplace_construct(_a: LvalueRefUnsafe<A>, p: *mut T, object: T) {
+        unsafe { p.write(object) }
+    }
 }
 
 // [container.alloc.reqmts]/2.1

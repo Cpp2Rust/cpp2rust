@@ -28,31 +28,22 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let a: Value<Option<Rc<dyn std::any::Any>>> = Rc::new(RefCell::new({
-        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            let __value: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            <Point as ConstructibleFrom<_, _>>::construct_from(
-                __value.as_pointer(),
-                (
-                    <RvalueRef<i32>>::bind(temporary!(__tmp_0 = Rc::new(RefCell::new(3)))),
-                    <RvalueRef<i32>>::bind(temporary!(__tmp_1 = Rc::new(RefCell::new(4)))),
-                ),
-            );
-            Some(__value)
-        }
-    }));
+    let a: Value<Option<Rc<dyn std::any::Any>>> =
+        Rc::new(RefCell::new(Some(new_object::<Point, _, _>({
+            let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Point::constructor_1(__v.as_pointer(), 3, 4);
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        }))));
     let _dtor_a = std::mem::DropGuard::new(a.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     assert!(({ (*a.borrow()).is_some() }));
     let mut p: Ptr<Point> = {
-        let mut __tmp_2 = { (a.as_pointer()) };
-        if (__tmp_2).is_null() {
+        let mut __tmp_0 = { (a.as_pointer()) };
+        if (__tmp_0).is_null() {
             Ptr::null()
         } else {
-            (__tmp_2).with(|__a: &Option<Rc<dyn std::any::Any>>| {
+            (__tmp_0).with(|__a: &Option<Rc<dyn std::any::Any>>| {
                 match __a.clone().map(|__r| __r.downcast::<RefCell<Point>>()) {
                     Some(Ok(__v)) => __v.as_pointer(),
                     _ => Ptr::null(),
@@ -65,11 +56,11 @@ fn main_0() -> i32 {
     assert!((p.with(|__s| __s.y) == 4));
     assert!(
         (({
-            let mut __tmp_3 = { (a.as_pointer()) };
-            if (__tmp_3).is_null() {
+            let mut __tmp_1 = { (a.as_pointer()) };
+            if (__tmp_1).is_null() {
                 Ptr::null()
             } else {
-                (__tmp_3).with(|__a: &Option<Rc<dyn std::any::Any>>| {
+                (__tmp_1).with(|__a: &Option<Rc<dyn std::any::Any>>| {
                     match __a.clone().map(|__r| __r.downcast::<RefCell<i32>>()) {
                         Some(Ok(__v)) => __v.as_pointer(),
                         _ => Ptr::null(),
@@ -80,30 +71,23 @@ fn main_0() -> i32 {
         .is_null())
     );
     let q: Ptr<Point> = {
-        temporary!(__tmp_4: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_5: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            let __value: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            <Point as ConstructibleFrom<_, _>>::construct_from(
-                __value.as_pointer(),
-                (
-                    <RvalueRef<i32>>::bind(temporary!(__tmp_4 = Rc::new(RefCell::new(5)))),
-                    <RvalueRef<i32>>::bind(temporary!(__tmp_5 = Rc::new(RefCell::new(6)))),
-                ),
-            );
-            let __ptr = __value.as_pointer();
-            (*a.borrow_mut()) = Some(__value);
-            __ptr
-        }
+        let __value = new_object::<Point, _, _>({
+            let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Point::constructor_1(__v.as_pointer(), 5, 6);
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
+        let __ptr = __value.as_pointer();
+        (*a.borrow_mut()) = Some(__value);
+        __ptr
     };
     assert!((q.with(|__s| __s.x) == 5));
     assert!(
         ({
-            let mut __tmp_6 = { (a.as_pointer()) };
-            if (__tmp_6).is_null() {
+            let mut __tmp_2 = { (a.as_pointer()) };
+            if (__tmp_2).is_null() {
                 Ptr::null()
             } else {
-                (__tmp_6).with(|__a: &Option<Rc<dyn std::any::Any>>| {
+                (__tmp_2).with(|__a: &Option<Rc<dyn std::any::Any>>| {
                     match __a.clone().map(|__r| __r.downcast::<RefCell<Point>>()) {
                         Some(Ok(__v)) => __v.as_pointer(),
                         _ => Ptr::null(),
@@ -114,29 +98,18 @@ fn main_0() -> i32 {
         .with(|__s| __s.y)
             == 6)
     );
-    let b: Value<Option<Rc<dyn std::any::Any>>> = Rc::new(RefCell::new({
-        temporary!(__tmp_7: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            let __value: Value<i32> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            <i32 as ConstructibleFrom<_, _>>::construct_from(
-                __value.as_pointer(),
-                (<RvalueRef<i32>>::bind(temporary!(
-                    __tmp_7 = Rc::new(RefCell::new(7))
-                )),),
-            );
-            Some(__value)
-        }
-    }));
+    let b: Value<Option<Rc<dyn std::any::Any>>> =
+        Rc::new(RefCell::new(Some(new_object::<i32, _, _>(7))));
     let _dtor_b = std::mem::DropGuard::new(b.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
     });
     assert!(
         (({
-            let mut __tmp_8 = { (b.as_pointer()) };
-            if (__tmp_8).is_null() {
+            let mut __tmp_3 = { (b.as_pointer()) };
+            if (__tmp_3).is_null() {
                 Ptr::null()
             } else {
-                (__tmp_8).with(|__a: &Option<Rc<dyn std::any::Any>>| {
+                (__tmp_3).with(|__a: &Option<Rc<dyn std::any::Any>>| {
                     match __a.clone().map(|__r| __r.downcast::<RefCell<i32>>()) {
                         Some(Ok(__v)) => __v.as_pointer(),
                         _ => Ptr::null(),
@@ -151,11 +124,11 @@ fn main_0() -> i32 {
     assert!(({ !((*b.borrow()).is_some()) }));
     assert!(
         (({
-            let mut __tmp_9 = { (b.as_pointer()) };
-            if (__tmp_9).is_null() {
+            let mut __tmp_4 = { (b.as_pointer()) };
+            if (__tmp_4).is_null() {
                 Ptr::null()
             } else {
-                (__tmp_9).with(|__a: &Option<Rc<dyn std::any::Any>>| {
+                (__tmp_4).with(|__a: &Option<Rc<dyn std::any::Any>>| {
                     match __a.clone().map(|__r| __r.downcast::<RefCell<i32>>()) {
                         Some(Ok(__v)) => __v.as_pointer(),
                         _ => Ptr::null(),
@@ -180,29 +153,5 @@ fn main_0() -> i32 {
         .is_null())
     );
     return 0;
-}
-pub struct OrphanRuleMarker;
-impl ConstructibleFrom<(RvalueRef<i32>, RvalueRef<i32>), OrphanRuleMarker> for Point {
-    fn construct_from(p: Ptr<Self>, __args: (RvalueRef<i32>, RvalueRef<i32>)) {
-        let (args_1, args_2) = __args;
-        let args_1 = args_1.as_pointer();
-        let args_2 = args_2.as_pointer();
-        &({
-            let __p = ((p).to_any()).reinterpret_cast::<Self>();
-            Point::constructor_1(__p.clone(), (args_1.read()), (args_2.read()));
-            __p
-        });
-    }
-}
-impl ConstructibleFrom<(RvalueRef<i32>,), OrphanRuleMarker> for i32 {
-    fn construct_from(p: Ptr<i32>, __args: (RvalueRef<i32>,)) {
-        let (args,) = __args;
-        let args = args.as_pointer();
-        &({
-            let __p = ((p).to_any()).reinterpret_cast::<i32>();
-            (__p.clone()).write((args.read()));
-            __p
-        });
-    }
 }
 pub fn __cpp2rust_init_globals() {}

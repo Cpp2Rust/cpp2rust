@@ -485,13 +485,10 @@ unsafe fn main_0() -> i32 {
     assert!((((*Indirection::indirection((&mut hinted).bind_lvalue_const()).as_ptr()).1) == (7)));
     let mut key1: i32 = 1;
     let mut tried: (BidirectionalIterator<(i32, i32)>, bool) = {
-        temporary!(__tmp_23: i32 = ZeroInitialization::zero_init());
-        {
-            let __args = (<RvalueRef<i32>>::bind(temporary!(__tmp_23 = 9)),);
-            (m3).try_emplace((key1), || {
-                map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, _, _>(__args)
-            })
-        }
+        let __args = 9;
+        (m3).try_emplace((key1), || {
+            map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, _, _>(__args)
+        })
     };
     assert!((!((tried).1)));
     assert!(
@@ -499,13 +496,10 @@ unsafe fn main_0() -> i32 {
     );
     let mut key8: i32 = 8;
     let mut tried_new: (BidirectionalIterator<(i32, i32)>, bool) = {
-        temporary!(__tmp_24: i32 = ZeroInitialization::zero_init());
-        {
-            let __args = (<RvalueRef<i32>>::bind(temporary!(__tmp_24 = 9)),);
-            (m3).try_emplace((key8), || {
-                map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, _, _>(__args)
-            })
-        }
+        let __args = 9;
+        (m3).try_emplace((key8), || {
+            map_emplace_constructed::<i32, CxxAllocator<(i32, i32)>, _, _>(__args)
+        })
     };
     assert!((((tried_new).1) as bool));
     assert!(((*(m3).subscript_move((&mut (8)), || 0_i32)) == (9)));
@@ -515,23 +509,20 @@ unsafe fn main_0() -> i32 {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
     let mut point_new: (BidirectionalIterator<(i32, Point)>, bool) = {
-        temporary!(__tmp_25: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_26: i32 = ZeroInitialization::zero_init());
-        {
-            let __args = (
-                <RvalueRef<i32>>::bind(temporary!(__tmp_25 = 3)),
-                <RvalueRef<i32>>::bind(temporary!(__tmp_26 = 4)),
-            );
-            (points).try_emplace((key1), || {
-                map_emplace_constructed::<Point, CxxAllocator<(i32, Point)>, _, _>(__args)
-            })
-        }
+        let __args = {
+            let mut __v: Point = ZeroInitialization::zero_init();
+            Point::constructor_2(&raw mut __v, 3, 4);
+            __v
+        };
+        (points).try_emplace((key1), || {
+            map_emplace_constructed::<Point, CxxAllocator<(i32, Point)>, _, _>(__args)
+        })
     };
     assert!((((point_new).1) as bool));
     assert!((((*(points).subscript_move((&mut (1)), || <Point>::default_constructed())).x) == (3)));
     assert!((((*(points).subscript_move((&mut (1)), || <Point>::default_constructed())).y) == (4)));
     {
-        temporary!(__tmp_27: Point = ZeroInitialization::zero_init());
+        temporary!(__tmp_23: Point = ZeroInitialization::zero_init());
         (points).emplace(map_emplace_constructed::<
             (i32, Point),
             CxxAllocator<(i32, Point)>,
@@ -540,8 +531,8 @@ unsafe fn main_0() -> i32 {
         >((
             <LvalueRef<i32>>::bind(&mut key8),
             <RvalueRef<Point>>::bind(temporary!(
-                __tmp_27,
-                Point::constructor_2(&raw mut __tmp_27, 5, 6)
+                __tmp_23,
+                Point::constructor_2(&raw mut __tmp_23, 5, 6)
             )),
         )))
     };
@@ -666,47 +657,6 @@ impl Cpp17EmplaceConstructible<CxxAllocator<(i32, i32)>, (RvalueRef<(i32, i32)>,
                     ((&raw mut (*args).1).bind_rvalue(),),
                 );
             };
-            __p
-        });
-    }
-}
-impl Cpp17EmplaceConstructible<CxxAllocator<(i32, i32)>, (RvalueRef<i32>,), OrphanRuleMarker>
-    for i32
-{
-    unsafe fn emplace_construct(
-        a: LvalueRef<CxxAllocator<(i32, i32)>>,
-        p: *mut i32,
-        __args: (RvalueRef<i32>,),
-    ) {
-        let (args,) = __args;
-        let a = (a.as_ptr() as *mut CxxAllocator<(i32, i32)>);
-        let args = (args.as_ptr() as *mut i32);
-        &({
-            let __p: *mut i32 = (p as *mut ::libc::c_void).cast();
-            (__p).write((*args));
-            __p
-        });
-    }
-}
-impl
-    Cpp17EmplaceConstructible<
-        CxxAllocator<(i32, Self)>,
-        (RvalueRef<i32>, RvalueRef<i32>),
-        OrphanRuleMarker,
-    > for Point
-{
-    unsafe fn emplace_construct(
-        a: LvalueRef<CxxAllocator<(i32, Self)>>,
-        p: *mut Self,
-        __args: (RvalueRef<i32>, RvalueRef<i32>),
-    ) {
-        let (args_2, args_3) = __args;
-        let a = (a.as_ptr() as *mut CxxAllocator<(i32, Self)>);
-        let args_2 = (args_2.as_ptr() as *mut i32);
-        let args_3 = (args_3.as_ptr() as *mut i32);
-        &({
-            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
-            Point::constructor_2(__p, (*args_2), (*args_3));
             __p
         });
     }

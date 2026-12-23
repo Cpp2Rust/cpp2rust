@@ -86,6 +86,82 @@ void unique_ptr_that_wraps_container() {
   assert(v[1].size() == 0);
 }
 
+struct Point {
+  int x;
+  long y;
+  Point(int a, int b) : x(a), y(b) {}
+};
+
+struct SelfPointer {
+  SelfPointer *self;
+  SelfPointer(int) : self(this) {}
+};
+
+struct Incremented {
+  int n;
+  Incremented(int a) : n(a) { ++n; }
+};
+
+struct MoveCounter {
+  int moves;
+  MoveCounter(int a) : moves(a) {}
+  MoveCounter(MoveCounter &&o) : moves(o.moves + 1) {}
+};
+
+struct DestroyCounter {
+  int *target;
+  DestroyCounter(int *p) : target(p) {}
+  ~DestroyCounter() { ++*target; }
+};
+
+struct Text {
+  bool constant;
+  Text(char *s) { constant = s == nullptr; }
+  Text(const char *s) { constant = s != nullptr; }
+};
+
+// Only simple constructors may run before the object is allocated.
+void make_unique_constructors() {
+  int k = 5;
+  auto simple = std::make_unique<Point>(3, 4);
+  auto lvalues = std::make_unique<Point>(k, k);
+  auto copy = std::make_unique<Point>(*simple);
+  assert(simple->x == 3 && simple->y == 4);
+  assert(lvalues->x == 5 && lvalues->y == 5);
+  assert(copy->x == 3 && copy->y == 4);
+
+  // The constructor reads k after it is incremented.
+  auto reads_last = std::make_unique<Point>(k, k++);
+  assert(reads_last->x == 6 && reads_last->y == 5);
+
+  auto self = std::make_unique<SelfPointer>(1);
+  assert(self->self == self.get());
+  auto body = std::make_unique<Incremented>(1);
+  assert(body->n == 2);
+  auto in_place = std::make_unique<MoveCounter>(0);
+  auto moved = std::make_unique<MoveCounter>(MoveCounter(0));
+  assert(in_place->moves == 0 && moved->moves == 1);
+
+  char buffer[2] = "a";
+  char *text = buffer;
+  const char *constant_text = buffer;
+  assert(!std::make_unique<Text>(text)->constant);
+  assert(std::make_unique<Text>(constant_text)->constant);
+
+  // An argument of type size_t is not the size of an array.
+  std::size_t size = 6;
+  auto from_size = std::make_unique<Point>(size, size);
+  auto moves = std::make_unique<MoveCounter>(size);
+  auto scalar = std::make_unique<std::size_t>(size);
+  auto array = std::make_unique<int[]>(size);
+  assert(from_size->y == 6 && moves->moves == 6 && *scalar == 6);
+  assert(array[size - 1] == 0);
+
+  int destroyed = 0;
+  auto counter = std::make_unique<DestroyCounter>(&destroyed);
+  assert(destroyed == 0 && counter->target == &destroyed);
+}
+
 int main() {
   std::unique_ptr<int> x = std::make_unique<int>(0);
   std::unique_ptr<SafePointer> safe_ptr =
@@ -100,6 +176,7 @@ int main() {
   assert(p == nullptr);
 
   unique_ptr_that_wraps_container();
+  make_unique_constructors();
 
   return 0;
 }

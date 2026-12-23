@@ -569,17 +569,17 @@ private:
       }
       bool forwards = llvm::any_of(
           bound.types, [&](const auto &arg) { return IsPack(arg, bindings); });
-      InstantiateTrait(bound.trait_name, types, forwards);
+      InstantiateTrait(bound.trait_name, types,
+                       forwards ? std::get<const clang::Expr *>(use_)
+                                : nullptr);
     }
   }
 
   void InstantiateTrait(llvm::StringRef trait,
                         llvm::ArrayRef<clang::QualType> types,
-                        bool forwards = false) {
+                        const clang::Expr *call = nullptr) {
     if (auto *requirement = RuleRegistry::GetRequirement(ctx_, trait)) {
-      auto impl = InstantiateAll(requirement, types);
-      impl.forwards = forwards;
-      AddImpl(std::move(impl));
+      AddImpl(InstantiateAll(requirement, types), call);
     }
     if (auto *concept_ns = RuleRegistry::GetConcept(ctx_, trait)) {
       InstantiateAll(concept_ns, types);
@@ -627,12 +627,16 @@ private:
     return impl;
   }
 
-  void AddImpl(RuleRegistry::RequirementImpl impl) {
+  void AddImpl(RuleRegistry::RequirementImpl impl, const clang::Expr *call) {
     auto key = Key(impl.trait, impl.types);
-    if (impl.params && llvm::none_of(impls_, [&](const auto &other) {
-          return Key(other.trait, other.types) == key;
-        })) {
-      impls_.push_back(std::move(impl));
+    auto it = llvm::find_if(impls_, [&](const auto &other) {
+      return Key(other.trait, other.types) == key;
+    });
+    if (it == impls_.end() && impl.params) {
+      it = impls_.insert(it, std::move(impl));
+    }
+    if (it != impls_.end() && call) {
+      it->calls.push_back(call);
     }
   }
 
@@ -774,7 +778,7 @@ private:
     for (size_t i = 0; i < types.size(); ++i) {
       name += (i ? ", " : "") + types[i].getCanonicalType().getAsString();
     }
-    name += ">";
+    name += '>';
     auto loc = tmpl->getLocation();
     clang::TemplateArgumentListInfo explicit_args(loc, loc);
     for (auto type : types) {

@@ -1141,7 +1141,7 @@ ConverterRefCount::ConvertCallExpr(clang::CallExpr *expr) {
     if (is_fprintf) {
       StrCat(ConvertFreshPointer(expr->getArg(0)), token::kComma);
     }
-    StrCat("b" + GetEscapedStringLiteral(expr->getArg(is_fprintf)));
+    StrCat('b' + GetEscapedStringLiteral(expr->getArg(is_fprintf)));
     for (unsigned i = is_fprintf + 1, e = expr->getNumArgs(); i < e; ++i) {
       StrCat(token::kComma);
       ConvertVariadicArg(expr->getArg(i));

@@ -67,7 +67,7 @@ std::string TranspileDir(std::string_view build_dir, Model model,
         auto basename =
             std::filesystem::path(filename.str()).filename().string();
         result.push_back("-Wno-builtin-macro-redefined");
-        result.push_back("-D__FILE__=\"" + basename + "\"");
+        result.push_back("-D__FILE__=\"" + basename + '"');
         return result;
       });
 

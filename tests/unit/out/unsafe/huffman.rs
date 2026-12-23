@@ -258,30 +258,25 @@ impl MinHeap {
 pub unsafe fn AllocMinHeap_1(__return: *mut Option<Box<MinHeap>>, mut capacity: i32) {
     let mut minHeap: Option<Box<MinHeap>> = {
         temporary!(__tmp_0: MinHeap = ZeroInitialization::zero_init());
-        {
-            let mut __value = Box::new(<MinHeap>::zero_init());
-            <MinHeap as ConstructibleFrom<_, _>>::construct_from(
-                &raw mut *__value,
-                (<RvalueRef<MinHeap>>::bind(temporary!(
-                    __tmp_0 = MinHeap {
-                        size: 0,
-                        capacity: capacity,
-                        arr: Some(
-                            (0..(capacity as usize))
-                                .map(|_| std::ptr::null_mut())
-                                .collect::<Box<[_]>>(),
-                        ),
-                        next: 0,
-                        alloc: Some(
-                            (0..(10000_usize))
-                                .map(|_| <MinHeapNode>::default())
-                                .collect::<Box<[_]>>(),
-                        ),
-                    }
-                )),),
-            );
-            Some(__value)
-        }
+        Some(new_object::<MinHeap, _, _>((<RvalueRef<MinHeap>>::bind(
+            temporary!(
+                __tmp_0 = MinHeap {
+                    size: 0,
+                    capacity: capacity,
+                    arr: Some(
+                        (0..(capacity as usize))
+                            .map(|_| std::ptr::null_mut())
+                            .collect::<Box<[_]>>(),
+                    ),
+                    next: 0,
+                    alloc: Some(
+                        (0..(10000_usize))
+                            .map(|_| <MinHeapNode>::default())
+                            .collect::<Box<[_]>>(),
+                    ),
+                }
+            ),
+        ),)))
     };
     let _dtor_minHeap = std::mem::DropGuard::new(&raw mut minHeap, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))

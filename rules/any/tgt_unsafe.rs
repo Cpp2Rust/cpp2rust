@@ -24,9 +24,7 @@ unsafe fn f14<T1: ConstructibleFrom<T2, OrphanRuleMarker> + ZeroInitialization +
     a0: &mut Option<Box<dyn std::any::Any>>,
     a1: T2,
 ) -> &mut T1 {
-    let mut __value = Box::new(T1::zero_init());
-    <T1 as ConstructibleFrom<_, _>>::construct_from(&raw mut *__value, a1);
-    *a0 = Some(__value);
+    *a0 = Some(new_object::<T1, _, _>(a1));
     a0.as_mut().unwrap().downcast_mut::<T1>().unwrap()
 }
 
@@ -44,7 +42,5 @@ unsafe fn f19<T1: 'static>(a0: *mut Option<Box<dyn std::any::Any>>) -> *mut T1 {
 unsafe fn f27<T1: ConstructibleFrom<T2, OrphanRuleMarker> + ZeroInitialization + 'static, T2>(
     a0: T2,
 ) -> Option<Box<dyn std::any::Any>> {
-    let mut __value = Box::new(T1::zero_init());
-    <T1 as ConstructibleFrom<_, _>>::construct_from(&raw mut *__value, a0);
-    Some(__value)
+    Some(new_object::<T1, _, _>(a0))
 }

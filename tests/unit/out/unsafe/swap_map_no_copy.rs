@@ -637,34 +637,14 @@ unsafe fn main_0() -> i32 {
     assert!(((mv1.v) == (2)));
     assert!((swapped_once_6()));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
-    let mut o1: Owner = {
-        temporary!(__tmp_9: i32 = ZeroInitialization::zero_init());
-        Owner {
-            p: {
-                let mut __value = Box::new(<i32>::zero_init());
-                <i32 as ConstructibleFrom<_, _>>::construct_from(
-                    &raw mut *__value,
-                    (<RvalueRef<i32>>::bind(temporary!(__tmp_9 = 1)),),
-                );
-                Some(__value)
-            },
-        }
+    let mut o1: Owner = Owner {
+        p: Some(new_object::<i32, _, _>(1)),
     };
     let _dtor_o1 = std::mem::DropGuard::new(&raw mut o1, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
     });
-    let mut o2: Owner = {
-        temporary!(__tmp_10: i32 = ZeroInitialization::zero_init());
-        Owner {
-            p: {
-                let mut __value = Box::new(<i32>::zero_init());
-                <i32 as ConstructibleFrom<_, _>>::construct_from(
-                    &raw mut *__value,
-                    (<RvalueRef<i32>>::bind(temporary!(__tmp_10 = 2)),),
-                );
-                Some(__value)
-            },
-        }
+    let mut o2: Owner = Owner {
+        p: Some(new_object::<i32, _, _>(2)),
     };
     let _dtor_o2 = std::mem::DropGuard::new(&raw mut o2, |__p| unsafe {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
@@ -697,17 +677,6 @@ impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<i32>,), OrphanRule
         &({
             let __p: *mut Self = (p as *mut ::libc::c_void).cast();
             Tracked::constructor_2(__p, (*args));
-            __p
-        });
-    }
-}
-impl ConstructibleFrom<(RvalueRef<i32>,), OrphanRuleMarker> for i32 {
-    unsafe fn construct_from(p: *mut i32, __args: (RvalueRef<i32>,)) {
-        let (args,) = __args;
-        let args = (args.as_ptr() as *mut i32);
-        &({
-            let __p: *mut i32 = (p as *mut ::libc::c_void).cast();
-            (__p).write((*args));
             __p
         });
     }

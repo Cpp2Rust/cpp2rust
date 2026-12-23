@@ -254,30 +254,25 @@ impl MinHeap {
 pub fn AllocMinHeap_1(__return: Ptr<Option<Value<MinHeap>>>, mut capacity: i32) {
     let minHeap: Value<Option<Value<MinHeap>>> = Rc::new(RefCell::new({
         temporary!(__tmp_0: Value<MinHeap > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            let __value: Value<MinHeap> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            <MinHeap as ConstructibleFrom<_, _>>::construct_from(
-                __value.as_pointer(),
-                (<RvalueRef<MinHeap>>::bind(temporary!(
-                    __tmp_0 = Rc::new(RefCell::new(MinHeap {
-                        size: 0,
-                        capacity: capacity,
-                        arr: Some(Rc::new(RefCell::new(
-                            (0..(capacity as usize))
-                                .map(|_| Ptr::<MinHeapNode>::null())
-                                .collect::<Box<[_]>>(),
-                        ))),
-                        next: 0,
-                        alloc: Some(Rc::new(RefCell::new(
-                            (0..(10000_usize))
-                                .map(|_| <MinHeapNode>::default())
-                                .collect::<Box<[_]>>(),
-                        ))),
-                    }))
-                )),),
-            );
-            Some(__value)
-        }
+        Some(new_object::<MinHeap, _, _>((<RvalueRef<MinHeap>>::bind(
+            temporary!(
+                __tmp_0 = Rc::new(RefCell::new(MinHeap {
+                    size: 0,
+                    capacity: capacity,
+                    arr: Some(Rc::new(RefCell::new(
+                        (0..(capacity as usize))
+                            .map(|_| Ptr::<MinHeapNode>::null())
+                            .collect::<Box<[_]>>(),
+                    ))),
+                    next: 0,
+                    alloc: Some(Rc::new(RefCell::new(
+                        (0..(10000_usize))
+                            .map(|_| <MinHeapNode>::default())
+                            .collect::<Box<[_]>>(),
+                    ))),
+                }))
+            ),
+        ),)))
     }));
     let _dtor_minHeap = std::mem::DropGuard::new(minHeap.clone(), |__p| {
         Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
