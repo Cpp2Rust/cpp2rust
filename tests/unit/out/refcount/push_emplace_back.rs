@@ -775,17 +775,21 @@ fn main_0() -> i32 {
     };
     ({ emplace_deque_self_move_11(LvalueRef::bind(owners.as_pointer())) });
     assert!(
-        (((owners.decay().with(|__s| __s.value.clone())).is_none())
-            && ((({
-                {
-                    let __n = (*owners.borrow()).len() - 1;
-                    owners.decay().offset((__n) as isize)
-                }
-                .with(|__s| __s.value.clone())
-            })
-            .as_pointer()
-            .read())
-                == 3))
+        ({
+            (((*owners.decay().upgrade().deref()).value).is_none())
+                && ((({
+                    ((*{
+                        let __n = (*owners.borrow()).len() - 1;
+                        owners.decay().offset((__n) as isize)
+                    }
+                    .upgrade()
+                    .deref())
+                    .value)
+                        .as_pointer()
+                })
+                .read())
+                    == 3)
+        })
     );
     object!(values, (CxxVector<i64>), |values| Constructor::construct(
         (values.clone()),

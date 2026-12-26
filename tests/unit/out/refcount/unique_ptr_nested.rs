@@ -55,17 +55,16 @@ fn main_0() -> i32 {
     let _dtor_o = DestroyGuard::new(&o);
     {
         field!(
-            (({ (*o.borrow()).as_pointer() }).with(|__s| __s.inner.clone())).as_pointer(),
+            ({ ((*({ (*o.borrow()).as_pointer() }).upgrade().deref()).inner).as_pointer() }),
             x
         )
         .with_mut(|__v| *__v = *__v + 5)
     };
-    let mut sum: i32 = ((({ (*o.borrow()).as_pointer() }).with(|__s| __s.inner.clone()))
-        .as_pointer()
-        .with(|__s| __s.x)
-        + (({ (*o.borrow()).as_pointer() }).with(|__s| __s.inner.clone()))
-            .as_pointer()
-            .with(|__s| __s.y));
+    let mut sum: i32 =
+        (({ ((*({ (*o.borrow()).as_pointer() }).upgrade().deref()).inner).as_pointer() })
+            .with(|__s| __s.x)
+            + ({ ((*({ (*o.borrow()).as_pointer() }).upgrade().deref()).inner).as_pointer() })
+                .with(|__s| __s.y));
     let a: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(100))));
     let _dtor_a = DestroyGuard::new(&a);
     let b: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(0))));

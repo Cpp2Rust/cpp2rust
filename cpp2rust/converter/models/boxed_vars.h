@@ -17,9 +17,8 @@ namespace cpp2rust {
 // to a function, or captured by a lambda. Any use that doesn't just read or
 // write the value of a variable is taken to make a pointer to it.
 //
-// Only scalars, arrays, user-defined structs, unique_ptrs, vectors and
-// iterators translated to pointers are stored directly; other variables are
-// always boxed.
+// Only scalars, arrays, user-defined structs, vectors and iterators translated
+// to pointers are stored directly; other variables are always boxed.
 class BoxedVars {
 public:
   explicit BoxedVars(clang::ASTContext &ctx);

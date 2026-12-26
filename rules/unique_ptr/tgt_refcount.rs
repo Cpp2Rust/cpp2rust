@@ -110,8 +110,10 @@ fn f18<T1: ByteRepr>(a0: Option<Value<T1>>) -> Ptr<T1> {
     a0.as_pointer()
 }
 
-fn f19<T1: ByteRepr>(a0: Option<Value<Box<[T1]>>>, a1: usize) -> Ptr<T1> {
-    a0.decay().offset(a1)
+fn f19<T1: ByteRepr>(a0: LvalueRef<Const<Option<Value<Box<[T1]>>>>>, a1: usize) -> Ptr<T1> {
+    a0.as_pointer()
+        .with(|__p: &Option<Value<Box<[T1]>>>| __p.decay())
+        .offset(a1)
 }
 
 fn f20<T1>(a0: Option<Value<T1>>) -> bool {
