@@ -7,11 +7,21 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_0() {
-    let source: Value<(Value<Option<Value<i32>>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(((Ptr::alloc(1)).to_owned_opt()))),
-        Rc::new(RefCell::new((2))),
-    )));
-    let _dtor_source = DestroyGuard::new(&source);
+    object!(
+        source,
+        ((Value<Option<Value<i32>>>, Value<i32>)),
+        |source| (source.clone()).write((
+            Rc::new(RefCell::new(
+                ({
+                    let __v: Value<Option<Value<i32>>> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    (__v.as_pointer()).write((Ptr::alloc(1)).to_owned_opt());
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                })
+            )),
+            Rc::new(RefCell::new((2)))
+        ))
+    );
     object!(
         target,
         ((Value<Option<Value<i32>>>, Value<i32>)),
@@ -23,31 +33,32 @@ pub fn test_0() {
     assert!(({ ((*(*source.borrow()).1.borrow()) == 2) }));
 }
 pub fn test_1() {
-    let owner: Value<Option<Value<i32>>> = Rc::new(RefCell::new((Ptr::alloc(3)).to_owned_opt()));
-    let _dtor_owner = DestroyGuard::new(&owner);
-    let moved: Value<(Value<Option<Value<i32>>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new((cpp_move!(owner.as_pointer())))),
-        Rc::new(RefCell::new((1))),
-    )));
-    let _dtor_moved = DestroyGuard::new(&moved);
+    object!(owner, (Option<Value<i32>>), |owner| (owner.clone())
+        .write((Ptr::alloc(3)).to_owned_opt()));
+    object!(moved, ((Value<Option<Value<i32>>>, Value<i32>)), |moved| {
+        (moved.clone()).write((
+            Rc::new(RefCell::new((cpp_move!(owner.as_pointer())))),
+            Rc::new(RefCell::new((1))),
+        ))
+    });
     assert!((({ (*owner.borrow()).as_pointer() }).is_null()));
     assert!(((({ (*(*moved.borrow()).0.borrow()).as_pointer() }).read()) == 3));
     assert!(({ ((*(*moved.borrow()).1.borrow()) == 1) }));
-    let text: Value<Vec<i8>> = Rc::new(RefCell::new({
+    object!(text, (Vec<i8>), |text| {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"abc")).to_c_bytes();
         __bytes.push(0);
-        __bytes
-    }));
-    let _dtor_text = DestroyGuard::new(&text);
-    let moved_text: Value<(Value<Vec<i8>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(
-            (text
-                .as_pointer()
-                .with_mut(|__v| std::mem::replace(__v, vec![0]))),
-        )),
-        Rc::new(RefCell::new((2))),
-    )));
-    let _dtor_moved_text = DestroyGuard::new(&moved_text);
+        (text.clone()).write(__bytes)
+    });
+    object!(moved_text, ((Value<Vec<i8>>, Value<i32>)), |moved_text| {
+        (moved_text.clone()).write((
+            Rc::new(RefCell::new(
+                (text
+                    .as_pointer()
+                    .with_mut(|__v| std::mem::replace(__v, vec![0]))),
+            )),
+            Rc::new(RefCell::new((2))),
+        ))
+    });
     assert!(
         ({
             (Ptr::<i8>::from_string_literal(b"abc")).with_c_str(|__s| {
@@ -64,11 +75,12 @@ pub fn test_1() {
             ((Rc::new(RefCell::new(7))).as_pointer()).bind_lvalue_const()
         )
     ));
-    let copied: Value<(Value<CxxVector<i32>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(({ (*values.borrow()).clone() }))),
-        Rc::new(RefCell::new((3))),
-    )));
-    let _dtor_copied = DestroyGuard::new(&copied);
+    object!(copied, ((Value<CxxVector<i32>>, Value<i32>)), |copied| {
+        (copied.clone()).write((
+            Rc::new(RefCell::new(({ (*values.borrow()).clone() }))),
+            Rc::new(RefCell::new((3))),
+        ))
+    });
     assert!((CxxVector::size((values.as_pointer()).bind_lvalue_const()) == 2_usize));
     assert!(
         ((CxxVector::size(({ (*copied.borrow()).0.as_pointer() }).bind_lvalue_const()) == 2_usize)
@@ -80,10 +92,14 @@ pub fn test_1() {
                 == 7))
     );
     let referent: Value<i32> = Rc::new(RefCell::new(5));
-    let bound: Value<(Value<LvalueRef<Const<i32>>>, Value<i8>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new((referent.as_pointer()).bind_lvalue_const())),
-        Rc::new(RefCell::new(('c' as i8))),
-    )));
+    object!(
+        bound,
+        ((Value<LvalueRef<Const<i32>>>, Value<i8>)),
+        |bound| (bound.clone()).write((
+            Rc::new(RefCell::new((referent.as_pointer()).bind_lvalue_const())),
+            Rc::new(RefCell::new(('c' as i8)))
+        ))
+    );
     (*referent.borrow_mut()) = 6;
     assert!(({ (((*bound.borrow()).0.borrow().as_pointer().read()) == 6) }));
     assert!(
@@ -94,11 +110,21 @@ pub fn test_1() {
     assert!(({ (((*(*bound.borrow()).1.borrow()) as i32) == (('c' as i8) as i32)) }));
 }
 pub fn test_2() {
-    let source: Value<(Value<i32>, Value<Option<Value<i32>>>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new((0))),
-        Rc::new(RefCell::new(((Ptr::alloc(81)).to_owned_opt()))),
-    )));
-    let _dtor_source = DestroyGuard::new(&source);
+    object!(
+        source,
+        ((Value<i32>, Value<Option<Value<i32>>>)),
+        |source| (source.clone()).write((
+            Rc::new(RefCell::new((0))),
+            Rc::new(RefCell::new(
+                ({
+                    let __v: Value<Option<Value<i32>>> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    (__v.as_pointer()).write((Ptr::alloc(81)).to_owned_opt());
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                })
+            ))
+        ))
+    );
     let mut original: Ptr<i32> = ({ (*(*source.borrow()).1.borrow()).as_pointer() });
     object!(
         converted,
@@ -114,17 +140,27 @@ pub fn test_2() {
     assert!((({ (*(*source.borrow()).1.borrow()).as_pointer() }).is_null()));
 }
 pub fn test_3() {
-    let source: Value<(Value<i32>, Value<Option<Value<i32>>>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new((4))),
-        Rc::new(RefCell::new(((Ptr::alloc(9)).to_owned_opt()))),
-    )));
-    let _dtor_source = DestroyGuard::new(&source);
+    object!(
+        source,
+        ((Value<i32>, Value<Option<Value<i32>>>)),
+        |source| (source.clone()).write((
+            Rc::new(RefCell::new((4))),
+            Rc::new(RefCell::new(
+                ({
+                    let __v: Value<Option<Value<i32>>> =
+                        Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+                    (__v.as_pointer()).write((Ptr::alloc(9)).to_owned_opt());
+                    Rc::try_unwrap(__v).ok().unwrap().into_inner()
+                })
+            ))
+        ))
+    );
     let mut original: Ptr<i32> = ({ (*(*source.borrow()).1.borrow()).as_pointer() });
-    let target: Value<(Value<i64>, Value<Option<Value<i32>>>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(0_i64)),
-        Rc::new(RefCell::new(None)),
-    )));
-    let _dtor_target = DestroyGuard::new(&target);
+    object!(
+        target,
+        ((Value<i64>, Value<Option<Value<i32>>>)),
+        |target| Constructor::construct((target.clone()), ())
+    );
     AssignableFrom::assign_from(
         (target.as_pointer()).bind_lvalue(),
         (source.as_pointer()).bind_rvalue(),
@@ -136,18 +172,12 @@ pub fn test_3() {
     assert!((({ (*(*source.borrow()).1.borrow()).as_pointer() }).is_null()));
 }
 pub fn test_4() {
-    let a: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new((1))),
-        Rc::new(RefCell::new((2))),
-    )));
-    let b: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new((1))),
-        Rc::new(RefCell::new((3))),
-    )));
-    let c: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new((2))),
-        Rc::new(RefCell::new((0))),
-    )));
+    object!(a, ((Value<i32>, Value<i32>)), |a| (a.clone())
+        .write((Rc::new(RefCell::new((1))), Rc::new(RefCell::new((2))))));
+    object!(b, ((Value<i32>, Value<i32>)), |b| (b.clone())
+        .write((Rc::new(RefCell::new((1))), Rc::new(RefCell::new((3))))));
+    object!(c, ((Value<i32>, Value<i32>)), |c| (c.clone())
+        .write((Rc::new(RefCell::new((2))), Rc::new(RefCell::new((0))))));
     assert!(
         (NotEqualComparable::is_not_equal(
             (a.as_pointer()).bind_lvalue_const(),
@@ -226,13 +256,17 @@ pub fn test_4() {
 pub fn test_5() {
     let x: Value<i32> = Rc::new(RefCell::new(1));
     let y: Value<i32> = Rc::new(RefCell::new(2));
-    let to_x: Value<(Value<LvalueRef<i32>>, Value<i32>)> = Rc::new(RefCell::new((
+    object!(to_x, ((Value<LvalueRef<i32>>, Value<i32>)), |to_x| (to_x
+        .clone())
+    .write((
         Rc::new(RefCell::new((x.as_pointer()).bind_lvalue())),
-        Rc::new(RefCell::new((0))),
+        Rc::new(RefCell::new((0)))
     )));
-    let to_y: Value<(Value<LvalueRef<i32>>, Value<i32>)> = Rc::new(RefCell::new((
+    object!(to_y, ((Value<LvalueRef<i32>>, Value<i32>)), |to_y| (to_y
+        .clone())
+    .write((
         Rc::new(RefCell::new((y.as_pointer()).bind_lvalue())),
-        Rc::new(RefCell::new((5))),
+        Rc::new(RefCell::new((5)))
     )));
     CopyAssignable::copy_assign(
         (to_x.as_pointer()).bind_lvalue(),
@@ -246,14 +280,16 @@ pub fn test_5() {
     assert!(({ (((*to_x.borrow()).0.borrow().as_pointer().read()) == 2) }));
     let u: Value<i32> = Rc::new(RefCell::new(1));
     let v: Value<i32> = Rc::new(RefCell::new(2));
-    let at_u: Value<(Value<Ptr<i32>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new((u.as_pointer()))),
-        Rc::new(RefCell::new((0))),
-    )));
-    let at_v: Value<(Value<Ptr<i32>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new((v.as_pointer()))),
-        Rc::new(RefCell::new((5))),
-    )));
+    object!(at_u, ((Value<Ptr<i32>>, Value<i32>)), |at_u| (at_u.clone())
+        .write((
+            Rc::new(RefCell::new((u.as_pointer()))),
+            Rc::new(RefCell::new((0)))
+        )));
+    object!(at_v, ((Value<Ptr<i32>>, Value<i32>)), |at_v| (at_v.clone())
+        .write((
+            Rc::new(RefCell::new((v.as_pointer()))),
+            Rc::new(RefCell::new((5)))
+        )));
     CopyAssignable::copy_assign(
         (at_u.as_pointer()).bind_lvalue(),
         (at_v.as_pointer()).bind_lvalue_const(),
@@ -265,13 +301,17 @@ pub fn test_5() {
 pub fn test_6() {
     let x: Value<i32> = Rc::new(RefCell::new(1));
     let y: Value<i32> = Rc::new(RefCell::new(2));
-    let to_x: Value<(Value<LvalueRef<i32>>, Value<i32>)> = Rc::new(RefCell::new((
+    object!(to_x, ((Value<LvalueRef<i32>>, Value<i32>)), |to_x| (to_x
+        .clone())
+    .write((
         Rc::new(RefCell::new((x.as_pointer()).bind_lvalue())),
-        Rc::new(RefCell::new((0))),
+        Rc::new(RefCell::new((0)))
     )));
-    let to_y: Value<(Value<LvalueRef<i32>>, Value<i32>)> = Rc::new(RefCell::new((
+    object!(to_y, ((Value<LvalueRef<i32>>, Value<i32>)), |to_y| (to_y
+        .clone())
+    .write((
         Rc::new(RefCell::new((y.as_pointer()).bind_lvalue())),
-        Rc::new(RefCell::new((5))),
+        Rc::new(RefCell::new((5)))
     )));
     MoveAssignable::move_assign(
         (to_x.as_pointer()).bind_lvalue(),
@@ -285,13 +325,17 @@ pub fn test_6() {
 pub fn test_7() {
     let x: Value<i32> = Rc::new(RefCell::new(4));
     let y: Value<i32> = Rc::new(RefCell::new(4));
-    let to_x: Value<(Value<LvalueRef<i32>>, Value<i32>)> = Rc::new(RefCell::new((
+    object!(to_x, ((Value<LvalueRef<i32>>, Value<i32>)), |to_x| (to_x
+        .clone())
+    .write((
         Rc::new(RefCell::new((x.as_pointer()).bind_lvalue())),
-        Rc::new(RefCell::new((0))),
+        Rc::new(RefCell::new((0)))
     )));
-    let to_y: Value<(Value<LvalueRef<i32>>, Value<i32>)> = Rc::new(RefCell::new((
+    object!(to_y, ((Value<LvalueRef<i32>>, Value<i32>)), |to_y| (to_y
+        .clone())
+    .write((
         Rc::new(RefCell::new((y.as_pointer()).bind_lvalue())),
-        Rc::new(RefCell::new((0))),
+        Rc::new(RefCell::new((0)))
     )));
     assert!(
         (Cpp17EqualityComparable::is_equal(
@@ -309,9 +353,11 @@ pub fn test_7() {
 }
 pub fn test_8() {
     let x: Value<i32> = Rc::new(RefCell::new(1));
-    let to_x: Value<(Value<LvalueRef<i32>>, Value<i32>)> = Rc::new(RefCell::new((
+    object!(to_x, ((Value<LvalueRef<i32>>, Value<i32>)), |to_x| (to_x
+        .clone())
+    .write((
         Rc::new(RefCell::new((x.as_pointer()).bind_lvalue())),
-        Rc::new(RefCell::new((0))),
+        Rc::new(RefCell::new((0)))
     )));
     ({ (*to_x.borrow()).get_value::<0>().as_pointer() })
         .with(|__r| __r.as_pointer())
@@ -322,10 +368,14 @@ pub fn test_8() {
 }
 pub fn test_9() {
     let x: Value<i32> = Rc::new(RefCell::new(1));
-    let read_only: Value<(Value<LvalueRef<Const<i32>>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new((x.as_pointer()).bind_lvalue_const())),
-        Rc::new(RefCell::new((0))),
-    )));
+    object!(
+        read_only,
+        ((Value<LvalueRef<Const<i32>>>, Value<i32>)),
+        |read_only| (read_only.clone()).write((
+            Rc::new(RefCell::new((x.as_pointer()).bind_lvalue_const())),
+            Rc::new(RefCell::new((0)))
+        ))
+    );
     (*x.borrow_mut()) = 5;
     assert!(({ (((*read_only.borrow()).0.borrow().as_pointer().read()) == 5) }));
     assert!(
@@ -334,10 +384,12 @@ pub fn test_9() {
 }
 pub fn test_10() {
     let x: Value<i32> = Rc::new(RefCell::new(2));
-    let owned: Value<(Value<RvalueRef<i32>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new((x.as_pointer()).bind_rvalue())),
-        Rc::new(RefCell::new((0))),
-    )));
+    object!(owned, ((Value<RvalueRef<i32>>, Value<i32>)), |owned| {
+        (owned.clone()).write((
+            Rc::new(RefCell::new((x.as_pointer()).bind_rvalue())),
+            Rc::new(RefCell::new((0))),
+        ))
+    });
     (*owned.borrow()).0.borrow().as_pointer().write(7);
     assert!(({ ((*x.borrow()) == 7) }));
     assert!(
@@ -345,13 +397,17 @@ pub fn test_10() {
     );
     let a: Value<i32> = Rc::new(RefCell::new(1));
     let b: Value<i32> = Rc::new(RefCell::new(2));
-    let to_a: Value<(Value<RvalueRef<i32>>, Value<i32>)> = Rc::new(RefCell::new((
+    object!(to_a, ((Value<RvalueRef<i32>>, Value<i32>)), |to_a| (to_a
+        .clone())
+    .write((
         Rc::new(RefCell::new((a.as_pointer()).bind_rvalue())),
-        Rc::new(RefCell::new((0))),
+        Rc::new(RefCell::new((0)))
     )));
-    let to_b: Value<(Value<RvalueRef<i32>>, Value<i32>)> = Rc::new(RefCell::new((
+    object!(to_b, ((Value<RvalueRef<i32>>, Value<i32>)), |to_b| (to_b
+        .clone())
+    .write((
         Rc::new(RefCell::new((b.as_pointer()).bind_rvalue())),
-        Rc::new(RefCell::new((0))),
+        Rc::new(RefCell::new((0)))
     )));
     MoveAssignable::move_assign(
         (to_a.as_pointer()).bind_lvalue(),

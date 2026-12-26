@@ -44,23 +44,30 @@ pub fn test_1() {
             .bind_parameter_object(),),
         )
     });
-    stable_sort(
-        ((Rc::new(RefCell::new(CxxVector::begin(
-            (v.as_pointer()).bind_lvalue(),
-        ))))
-        .as_pointer())
-        .bind_parameter_object(),
-        ((Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())))).as_pointer())
+    {
+        temporary!(__tmp_0: Value<RandomAccessIterator<p4_function_pointer_Item> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_1: Value<RandomAccessIterator<p4_function_pointer_Item> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        stable_sort(
+            (temporary!(
+                __tmp_0,
+                (__tmp_0.as_pointer()).write(CxxVector::begin((v.as_pointer()).bind_lvalue()))
+            ))
             .bind_parameter_object(),
-        ((Rc::new(RefCell::new(FnPtr::<
-            fn(
-                LvalueRef<Const<p4_function_pointer_Item>>,
-                LvalueRef<Const<p4_function_pointer_Item>>,
-            ) -> bool,
-        >::new(by_key_0))))
-        .as_pointer())
-        .bind_parameter_object(),
-    );
+            (temporary!(
+                __tmp_1,
+                (__tmp_1.as_pointer()).write(CxxVector::end((v.as_pointer()).bind_lvalue()))
+            ))
+            .bind_parameter_object(),
+            ((Rc::new(RefCell::new(FnPtr::<
+                fn(
+                    LvalueRef<Const<p4_function_pointer_Item>>,
+                    LvalueRef<Const<p4_function_pointer_Item>>,
+                ) -> bool,
+            >::new(by_key_0))))
+            .as_pointer())
+            .bind_parameter_object(),
+        )
+    };
     assert!(
         ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.key) == 1)
             && (CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize))
@@ -120,17 +127,24 @@ pub fn test_2() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    stable_sort(
-        ((Rc::new(RefCell::new(CxxVector::begin(
-            (v.as_pointer()).bind_lvalue(),
-        ))))
-        .as_pointer())
-        .bind_parameter_object(),
-        ((Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())))).as_pointer())
+    {
+        temporary!(__tmp_2: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_3: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        stable_sort(
+            (temporary!(
+                __tmp_2,
+                (__tmp_2.as_pointer()).write(CxxVector::begin((v.as_pointer()).bind_lvalue()))
+            ))
             .bind_parameter_object(),
-        ((Rc::new(RefCell::new(<p4_function_object_Descending>::default()))).as_pointer())
+            (temporary!(
+                __tmp_3,
+                (__tmp_3.as_pointer()).write(CxxVector::end((v.as_pointer()).bind_lvalue()))
+            ))
             .bind_parameter_object(),
-    );
+            ((Rc::new(RefCell::new(<p4_function_object_Descending>::default()))).as_pointer())
+                .bind_parameter_object(),
+        )
+    };
     assert!(
         ((((((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).read()) == 5)
             && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).read()) == 4))
@@ -172,17 +186,24 @@ pub fn test_3() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    stable_sort(
-        ((Rc::new(RefCell::new(CxxVector::begin(
-            (v.as_pointer()).bind_lvalue(),
-        ))))
-        .as_pointer())
-        .bind_parameter_object(),
-        ((Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())))).as_pointer())
+    {
+        temporary!(__tmp_4: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_5: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        stable_sort(
+            (temporary!(
+                __tmp_4,
+                (__tmp_4.as_pointer()).write(CxxVector::begin((v.as_pointer()).bind_lvalue()))
+            ))
             .bind_parameter_object(),
-        ((Rc::new(RefCell::new(p4_int_result_ByRemainder { divisor: 3 }))).as_pointer())
+            (temporary!(
+                __tmp_5,
+                (__tmp_5.as_pointer()).write(CxxVector::end((v.as_pointer()).bind_lvalue()))
+            ))
             .bind_parameter_object(),
-    );
+            ((Rc::new(RefCell::new(p4_int_result_ByRemainder { divisor: 3 }))).as_pointer())
+                .bind_parameter_object(),
+        )
+    };
     assert!(
         ((((((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).read()) == 3)
             && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).read()) == 6))

@@ -27,7 +27,7 @@ pub fn hint_1(
         __v.prefix_inc();
     });
     CxxVector::element(((v).clone()).bind_lvalue(), (2_usize)).write(7);
-    __return.write(Map::end(((m).clone())));
+    (__return.clone()).write(Map::end(((m).clone())));
     return;
 }
 pub fn main() {
@@ -39,9 +39,9 @@ fn main_0() -> i32 {
         let mut select_receiver: i32 = 1;
         'loop_: while (select_receiver >= 0) {
             'for_body: {
-                let m: Value<Map<i32, (Value<i32>, Value<CxxVector<i32>>)>> =
-                    Rc::new(RefCell::new(Map::new()));
-                let _dtor_m = DestroyGuard::new(&m);
+                object!(m, (Map<i32, (Value<i32>, Value<CxxVector<i32>>)>), |m| (m
+                    .clone())
+                .write(Map::new()));
                 object!(v, (CxxVector<i32>), |v| Constructor::construct(
                     (v.clone()),
                     (((Rc::new(RefCell::new(CxxInitializerList::new(

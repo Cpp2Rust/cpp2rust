@@ -60,13 +60,13 @@ fn main_0() -> i32 {
         temporary!(__tmp_1: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __first = (temporary!(
-                __tmp_0 = Rc::new(RefCell::new(CxxVector::begin(
-                    (v.as_pointer()).bind_lvalue()
-                )))
+                __tmp_0,
+                (__tmp_0.as_pointer()).write(CxxVector::begin((v.as_pointer()).bind_lvalue()))
             ))
             .bind_parameter_object();
             let __last = (temporary!(
-                __tmp_1 = Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())))
+                __tmp_1,
+                (__tmp_1.as_pointer()).write(CxxVector::end((v.as_pointer()).bind_lvalue()))
             ))
             .bind_parameter_object();
             let __distance: Value<isize> = Rc::new(RefCell::new(0));

@@ -64,8 +64,9 @@ pub fn test_3() {
         (temporary!(__tmp_0 = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay()),
         3,
     )));
-    let moved: Value<CxxInitializerList<i32>> =
-        Rc::new(RefCell::new((*source.borrow_mut()).clone()));
+    object!(moved, (CxxInitializerList<i32>), |moved| {
+        Constructor::construct((moved.clone()), ((source.as_pointer()).bind_rvalue(),))
+    });
     assert!((CxxInitializerList::size((moved.as_pointer()).bind_lvalue_const()) == 3_usize));
     assert!((CxxInitializerList::size((source.as_pointer()).bind_lvalue_const()) == 3_usize));
     object!(values, (CxxVector<i32>), |values| Constructor::construct(
@@ -77,9 +78,8 @@ pub fn test_3() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
-        (values.as_pointer()).bind_lvalue(),
-    )));
+    object!(it, (RandomAccessIterator<i32>), |it| (it.clone())
+        .write(CxxVector::begin((values.as_pointer()).bind_lvalue())));
     {
         temporary!(__tmp_1: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(

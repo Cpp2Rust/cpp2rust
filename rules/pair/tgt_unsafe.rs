@@ -21,14 +21,14 @@ unsafe fn f2<T1: CopyConstructible, T2: CopyConstructible>(
 ) {
     Constructor::construct(ret, (a0,))
 }
-fn f7<T1, T2>(a0: T1, a1: T2) -> (T1, T2) {
-    (a0, a1)
+unsafe fn f7<T1, T2>(ret: *mut (T1, T2), a0: T1, a1: T2) {
+    ret.write((a0, a1))
 }
-fn f9<T1, T2>(a0: T1, a1: T2) -> (T1, T2) {
-    (a0, a1)
+unsafe fn f9<T1, T2>(ret: *mut (T1, T2), a0: T1, a1: T2) {
+    ret.write((a0, a1))
 }
-fn f10<T1, T2>(a0: T1, a1: T2) -> (T1, T2) {
-    (a0, a1)
+unsafe fn f10<T1, T2>(ret: *mut (T1, T2), a0: T1, a1: T2) {
+    ret.write((a0, a1))
 }
 
 unsafe fn f12<T1: MoveConstructible, T2: MoveConstructible>(
@@ -188,4 +188,8 @@ unsafe fn f34<
     a0: LvalueRef<(T3, T4)>,
 ) {
     Constructor::construct(ret, (a0,))
+}
+
+unsafe fn f35<T1: DefaultConstructible, T2: DefaultConstructible>(ret: *mut (T1, T2)) {
+    Constructor::construct(ret, ())
 }

@@ -366,9 +366,10 @@ pub unsafe fn emplace_from_arrays_19() {
         temporary!(__tmp_4: Option<Box<FromArray>> = ZeroInitialization::zero_init());
         assert!(
             (((*(*temporary!(
-                __tmp_4 = Some(new_object::<FromArray, _, _>((
+                __tmp_4,
+                (&raw mut __tmp_4).write(Some(new_object::<FromArray, _, _>((
                     (&constant as *const [i32; 3]),
-                )))
+                ))))
             ))
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const FromArray
@@ -435,8 +436,11 @@ pub unsafe fn push_addresses_23(
 ) {
     let chunks = (chunks.as_ptr() as *mut CxxVector<Chunk>);
     {
-        let mut __begin1: RandomAccessIterator<Chunk> = CxxVector::begin((chunks).bind_lvalue());
-        let mut __end1: RandomAccessIterator<Chunk> = CxxVector::end((chunks).bind_lvalue());
+        object!(__begin1, (RandomAccessIterator<Chunk>), |__begin1| {
+            (__begin1).write(CxxVector::begin((chunks).bind_lvalue()))
+        });
+        object!(__end1, (RandomAccessIterator<Chunk>), |__end1| (__end1)
+            .write(CxxVector::end((chunks).bind_lvalue())));
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
@@ -582,8 +586,7 @@ unsafe fn main_0() -> i32 {
         ((((*CxxVector::element((&mut pairs).bind_lvalue(), (3_usize))).first) == (6))
             && (((*CxxVector::element((&mut pairs).bind_lvalue(), (3_usize))).second) == (10)))
     );
-    let mut queue: Vec<Pair> = Vec::new();
-    let _dtor_queue = DestroyGuard::new(&raw mut queue);
+    object!(queue, (Vec<Pair>), |queue| (queue).write(Vec::new()));
     emplace_deque_9((&mut queue as *mut Vec<Pair>));
     assert!((((((queue)[0]).first) == (6)) && ((((queue)[0]).second) == (14))));
     assert!(
@@ -615,17 +618,14 @@ unsafe fn main_0() -> i32 {
             .second)
                 == (14)))
     );
-    let mut owners: Vec<Owner> = Vec::new();
-    let _dtor_owners = DestroyGuard::new(&raw mut owners);
+    object!(owners, (Vec<Owner>), |owners| (owners).write(Vec::new()));
     {
         temporary!(__tmp_6: Owner = ZeroInitialization::zero_init());
         deque_emplace_back::<Owner, CxxAllocator<Owner>, _, _>(
             (owners).as_mut(),
-            (<RvalueRef<Owner>>::bind(temporary!(
-                __tmp_6 = Owner {
-                    value: Some(new_object::<i32, _, _>(3)),
-                }
-            )),),
+            (<RvalueRef<Owner>>::bind(temporary!(__tmp_6, {
+                (&raw mut (*&raw mut __tmp_6).value).write(Some(new_object::<i32, _, _>(3)));
+            })),),
         )
     };
     emplace_deque_self_move_11(LvalueRef::bind(&mut owners));
@@ -662,8 +662,8 @@ unsafe fn main_0() -> i32 {
             && ((*CxxVector::element((&mut ints).bind_lvalue(), (1_usize))) == (5)))
             && ((*CxxVector::element((&mut ints).bind_lvalue(), (2_usize))) == (10)))
     );
-    let mut ints_queue: Vec<i32> = Vec::new();
-    let _dtor_ints_queue = DestroyGuard::new(&raw mut ints_queue);
+    object!(ints_queue, (Vec<i32>), |ints_queue| (ints_queue)
+        .write(Vec::new()));
     (*deque_emplace_back::<i32, CxxAllocator<i32>, _, _>((ints_queue).as_mut(), 2)) += 3;
     assert!((((ints_queue)[0]) == (5)));
     object!(more_pairs, (CxxVector<Pair>), |more_pairs| {
@@ -993,14 +993,16 @@ impl
         let a = (a.as_ptr() as *mut CxxAllocator<Vec<libc::c_char>>);
         &({
             let __p: *mut Vec<libc::c_char> = (p as *mut ::libc::c_void).cast();
-            (__p).write({
+            {
                 let mut __tmp_12 = { (*args).as_ptr() };
-                std::slice::from_raw_parts(
-                    (__tmp_12),
-                    (0..).take_while(|&i| *(__tmp_12).add(i) != 0).count() + 1,
+                (__p).write(
+                    std::slice::from_raw_parts(
+                        (__tmp_12),
+                        (0..).take_while(|&i| *(__tmp_12).add(i) != 0).count() + 1,
+                    )
+                    .to_vec(),
                 )
-                .to_vec()
-            });
+            };
             __p
         });
     }

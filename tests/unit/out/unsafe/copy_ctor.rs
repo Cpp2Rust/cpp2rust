@@ -352,10 +352,16 @@ unsafe fn main_0() -> i32 {
             CxxVector::<Counted, CxxAllocator<Counted>>::insert_iterators(
                 (range).bind_lvalue(),
                 ParameterObject::bind(&raw mut __pos),
-                (temporary!(__tmp_3 = CxxVector::begin((&mut vec_).bind_lvalue())))
-                    .bind_parameter_object(),
-                (temporary!(__tmp_4 = CxxVector::end((&mut vec_).bind_lvalue())))
-                    .bind_parameter_object(),
+                (temporary!(
+                    __tmp_3,
+                    (&raw mut __tmp_3).write(CxxVector::begin((&mut vec_).bind_lvalue()))
+                ))
+                .bind_parameter_object(),
+                (temporary!(
+                    __tmp_4,
+                    (&raw mut __tmp_4).write(CxxVector::end((&mut vec_).bind_lvalue()))
+                ))
+                .bind_parameter_object(),
             );
         }
     });

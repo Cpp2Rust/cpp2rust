@@ -20,45 +20,107 @@ fn main_0() -> i32 {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    let mut r1: Ptr<bool> = CxxVector::element((v1.as_pointer()).bind_lvalue(), (0_usize));
-    assert!(
-        (((CxxVector::element((v1.as_pointer()).bind_lvalue(), (0_usize))).read())
-            && ((r1).read()))
-    );
+    object!(r1, (Ptr<bool>), |r1| (r1.clone()).write(
+        CxxVector::element((v1.as_pointer()).bind_lvalue(), (0_usize))
+    ));
     {
-        (r1).write((false));
-        ((r1).clone())
+        temporary!(__tmp_0: Value<Ptr<bool> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            (((*temporary!(
+                __tmp_0,
+                (__tmp_0.as_pointer()).write(CxxVector::element(
+                    (v1.as_pointer()).bind_lvalue(),
+                    (0_usize)
+                ))
+            )
+            .upgrade()
+            .deref())
+            .read())
+                && ((*r1.borrow()).read()))
+        )
     };
-    assert!((!((CxxVector::element((v1.as_pointer()).bind_lvalue(), (0_usize))).read())));
-    let it: Value<RandomAccessIterator<bool>> = Rc::new(RefCell::new(CxxVector::begin(
-        (v1.as_pointer()).bind_lvalue(),
-    )));
-    let mut r2: Ptr<bool> = Indirection::indirection((it.as_pointer()).bind_lvalue_const());
-    {
-        (r2).write((true));
-        ((r2).clone())
-    };
-    assert!(((CxxVector::element((v1.as_pointer()).bind_lvalue(), (0_usize))).read()));
+    ({
+        {
+            (*r1.borrow()).write((false));
+            ({ (*r1.borrow()).clone() })
+        }
+    });
     {
         temporary!(__tmp_1: Value<Ptr<bool> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            (!((*temporary!(
+                __tmp_1,
+                (__tmp_1.as_pointer()).write(CxxVector::element(
+                    (v1.as_pointer()).bind_lvalue(),
+                    (0_usize)
+                ))
+            )
+            .upgrade()
+            .deref())
+            .read()))
+        )
+    };
+    object!(it, (RandomAccessIterator<bool>), |it| (it.clone())
+        .write(CxxVector::begin((v1.as_pointer()).bind_lvalue())));
+    object!(r2, (Ptr<bool>), |r2| (r2.clone()).write(
+        Indirection::indirection((it.as_pointer()).bind_lvalue_const()).as_pointer()
+    ));
+    ({
+        {
+            (*r2.borrow()).write((true));
+            ({ (*r2.borrow()).clone() })
+        }
+    });
+    {
+        temporary!(__tmp_2: Value<Ptr<bool> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            ((*temporary!(
+                __tmp_2,
+                (__tmp_2.as_pointer()).write(CxxVector::element(
+                    (v1.as_pointer()).bind_lvalue(),
+                    (0_usize)
+                ))
+            )
+            .upgrade()
+            .deref())
+            .read())
+        )
+    };
+    {
+        temporary!(__tmp_4: Value<Ptr<bool> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(
-            __tmp_1 = Rc::new(RefCell::new(CxxVector::element(
+            __tmp_4,
+            (__tmp_4.as_pointer()).write(CxxVector::element(
                 (v1.as_pointer()).bind_lvalue(),
                 (0_usize)
-            )))
+            ))
         ),)
         {
-            (__tmp_0,) => {
+            (__tmp_3,) => {
                 ({
                     {
-                        (*__tmp_0.upgrade().deref()).write((false));
-                        ({ (*__tmp_0.upgrade().deref()).clone() })
+                        (*__tmp_3.upgrade().deref()).write((false));
+                        ({ (*__tmp_3.upgrade().deref()).clone() })
                     }
                 })
             }
         }
     };
-    assert!((!((CxxVector::element((v1.as_pointer()).bind_lvalue(), (0_usize))).read())));
+    {
+        temporary!(__tmp_5: Value<Ptr<bool> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            (!((*temporary!(
+                __tmp_5,
+                (__tmp_5.as_pointer()).write(CxxVector::element(
+                    (v1.as_pointer()).bind_lvalue(),
+                    (0_usize)
+                ))
+            )
+            .upgrade()
+            .deref())
+            .read()))
+        )
+    };
     {
         object!(v, (CxxVector<bool>), |v| Constructor::construct(
             (v.clone()),
@@ -70,22 +132,27 @@ fn main_0() -> i32 {
             .bind_parameter_object(),)
         ));
         let mut i: i32 = 0;
-        let mut b: bool = (match ((Rc::new(RefCell::new(CxxVector::element(
-            (v.as_pointer()).bind_lvalue(),
-            (i.postfix_inc() as usize),
-        ))))
-        .as_pointer(),)
-        {
-            (__tmp_2,) => {
-                ({
-                    {
-                        (*__tmp_2.upgrade().deref()).write((true));
-                        ({ (*__tmp_2.upgrade().deref()).clone() })
-                    }
-                })
-            }
-        })
-        .read();
+        let mut b: bool = {
+            temporary!(__tmp_7: Value<Ptr<bool> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            (match (temporary!(
+                __tmp_7,
+                (__tmp_7.as_pointer()).write(CxxVector::element(
+                    (v.as_pointer()).bind_lvalue(),
+                    (i.postfix_inc() as usize)
+                ))
+            ),)
+            {
+                (__tmp_6,) => {
+                    ({
+                        {
+                            (*__tmp_6.upgrade().deref()).write((true));
+                            ({ (*__tmp_6.upgrade().deref()).clone() })
+                        }
+                    })
+                }
+            })
+            .read()
+        };
         assert!(((b) && (i == 1)));
     }
     return 0;

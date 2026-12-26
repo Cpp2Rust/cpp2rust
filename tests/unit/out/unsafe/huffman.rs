@@ -256,30 +256,27 @@ impl MinHeap {
     }
 }
 pub unsafe fn AllocMinHeap_1(__return: *mut Option<Box<MinHeap>>, mut capacity: i32) {
-    let mut minHeap: Option<Box<MinHeap>> = {
+    object!(minHeap, (Option<Box<MinHeap>>), |minHeap| {
         temporary!(__tmp_0: MinHeap = ZeroInitialization::zero_init());
-        Some(new_object::<MinHeap, _, _>((<RvalueRef<MinHeap>>::bind(
-            temporary!(
-                __tmp_0 = MinHeap {
-                    size: 0,
-                    capacity: capacity,
-                    arr: Some(
-                        (0..(capacity as usize))
-                            .map(|_| std::ptr::null_mut())
-                            .collect::<Box<[_]>>(),
-                    ),
-                    next: 0,
-                    alloc: Some(
-                        (0..(10000_usize))
-                            .map(|_| <MinHeapNode>::default())
-                            .collect::<Box<[_]>>(),
-                    ),
-                }
-            ),
-        ),)))
-    };
-    let _dtor_minHeap = DestroyGuard::new(&raw mut minHeap);
-    __return.write((minHeap).take());
+        (minHeap).write(Some(new_object::<MinHeap, _, _>((
+            <RvalueRef<MinHeap>>::bind(temporary!(__tmp_0, {
+                (&raw mut (*&raw mut __tmp_0).size).write(0);
+                (&raw mut (*&raw mut __tmp_0).capacity).write(capacity);
+                (&raw mut (*&raw mut __tmp_0).arr).write(Some(
+                    (0..(capacity as usize))
+                        .map(|_| std::ptr::null_mut())
+                        .collect::<Box<[_]>>(),
+                ));
+                (&raw mut (*&raw mut __tmp_0).next).write(0);
+                (&raw mut (*&raw mut __tmp_0).alloc).write(Some(
+                    (0..(10000_usize))
+                        .map(|_| <MinHeapNode>::default())
+                        .collect::<Box<[_]>>(),
+                ));
+            })),
+        ))))
+    });
+    (__return).write((minHeap).take());
     return;
 }
 pub unsafe fn Huffman_2(
@@ -339,7 +336,7 @@ pub unsafe fn Huffman_2(
             top,
         );
     }
-    __return.write((minHeap).take());
+    (__return).write((minHeap).take());
     return;
 }
 pub unsafe fn CollectCode_3(
@@ -448,10 +445,12 @@ pub unsafe fn HuffmanCodes_5(
             v as *const MinHeap as *mut MinHeap
         })),
     ));
-    let mut arr: Option<Box<[i32]>> = Some((0..(100_usize)).map(|_| 0_i32).collect::<Box<[_]>>());
-    let _dtor_arr = DestroyGuard::new(&raw mut arr);
-    let mut out: Option<Box<[i32]>> = Some((0..(100_usize)).map(|_| 0_i32).collect::<Box<[_]>>());
-    let _dtor_out = DestroyGuard::new(&raw mut out);
+    object!(arr, (Option<Box<[i32]>>), |arr| (arr).write(Some(
+        (0..(100_usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
+    )));
+    object!(out, (Option<Box<[i32]>>), |out| (out).write(Some(
+        (0..(100_usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
+    )));
     let mut top: i32 = 0;
     let mut next: i32 = 0;
     CollectCodes_4(
@@ -461,7 +460,7 @@ pub unsafe fn HuffmanCodes_5(
         LvalueRef::bind(&mut out),
         LvalueRef::bind(&mut next),
     );
-    __return.write((out).take());
+    (__return).write((out).take());
     return;
 }
 pub fn main() {
@@ -481,15 +480,16 @@ unsafe fn main_0() -> i32 {
         ('f' as libc::c_char),
     ];
     let mut arr2: [i32; 6] = [5, 9, 12, 13, 16, 45];
-    let mut data: Option<Box<[libc::c_char]>> = Some(
-        (0..(size as usize))
-            .map(|_| (0 as libc::c_char))
-            .collect::<Box<[_]>>(),
-    );
-    let _dtor_data = DestroyGuard::new(&raw mut data);
-    let mut freq: Option<Box<[i32]>> =
-        Some((0..(size as usize)).map(|_| 0_i32).collect::<Box<[_]>>());
-    let _dtor_freq = DestroyGuard::new(&raw mut freq);
+    object!(data, (Option<Box<[libc::c_char]>>), |data| (data).write(
+        Some(
+            (0..(size as usize))
+                .map(|_| (0 as libc::c_char))
+                .collect::<Box<[_]>>(),
+        )
+    ));
+    object!(freq, (Option<Box<[i32]>>), |freq| (freq).write(Some(
+        (0..(size as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
+    )));
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (size)) {

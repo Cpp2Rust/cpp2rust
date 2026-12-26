@@ -8,13 +8,13 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn fn_0(__return: Ptr<Vec<i8>>, v: ParameterObject<Vec<i8>>) {
     let v = v.as_pointer();
-    __return.write({
+    {
         let mut r = ({ (*v.upgrade().deref()).clone() });
         r.pop();
         (Ptr::<i8>::from_string_literal(b" str")).with_c_str(|__s| r.extend_from_slice(__s));
         r.push(0);
-        r
-    });
+        (__return.clone()).write(r)
+    };
     return;
 }
 pub fn fn2_1(v: LvalueRef<Const<Vec<i8>>>) -> LvalueRef<Const<Vec<i8>>> {
@@ -70,12 +70,11 @@ fn main_0() -> i32 {
     assert!((!((in_).is_null())));
     printf!(b"%s\n", Ptr::<i8>::from_string_literal(b"printf"));
     printf!(b"hello world");
-    let s: Value<Vec<i8>> = Rc::new(RefCell::new({
+    object!(s, (Vec<i8>), |s| {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"a string")).to_c_bytes();
         __bytes.push(0);
-        __bytes
-    }));
-    let _dtor_s = DestroyGuard::new(&s);
+        (s.clone()).write(__bytes)
+    });
     printf!(b"%s\n", (s.decay()));
     {
         temporary!(__tmp_2: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -85,13 +84,11 @@ fn main_0() -> i32 {
             (temporary!(
                 __tmp_1,
                 ({
-                    temporary!(
-                        __tmp_2 = Rc::new(RefCell::new({
-                            let mut __bytes = (Ptr::<i8>::from_string_literal(b"foo")).to_c_bytes();
-                            __bytes.push(0);
-                            __bytes
-                        }))
-                    );
+                    temporary!(__tmp_2, {
+                        let mut __bytes = (Ptr::<i8>::from_string_literal(b"foo")).to_c_bytes();
+                        __bytes.push(0);
+                        (__tmp_2.as_pointer()).write(__bytes)
+                    });
                     fn_0(
                         __tmp_1.as_pointer(),
                         ParameterObject::bind(__tmp_2.as_pointer()),

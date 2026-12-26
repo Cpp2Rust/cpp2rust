@@ -8,8 +8,8 @@ fn t1() -> Option<Box<dyn std::any::Any>> {
     None
 }
 
-fn f1() -> Option<Box<dyn std::any::Any>> {
-    None
+unsafe fn f1(ret: *mut Option<Box<dyn std::any::Any>>) {
+    ret.write(None)
 }
 
 fn f6(a0: &mut Option<Box<dyn std::any::Any>>) {
@@ -40,7 +40,8 @@ unsafe fn f19<T1: 'static>(a0: *mut Option<Box<dyn std::any::Any>>) -> *mut T1 {
 }
 
 unsafe fn f27<T1: ConstructibleFrom<T2, OrphanRuleMarker> + ZeroInitialization + 'static, T2>(
+    ret: *mut Option<Box<dyn std::any::Any>>,
     a0: T2,
-) -> Option<Box<dyn std::any::Any>> {
-    Some(new_object::<T1, _, _>(a0))
+) {
+    ret.write(Some(new_object::<T1, _, _>(a0)))
 }

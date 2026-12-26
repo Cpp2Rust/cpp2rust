@@ -74,8 +74,9 @@ pub fn test_2() {
     assert!((moves_1.with(|rc| *rc.borrow()) == 0));
 }
 pub fn test_3() {
-    let src: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_src = DestroyGuard::new(&src);
+    object!(src, (Map<i32, (Value<i32>, Value<i32>)>), |src| (src
+        .clone())
+    .write(Map::new()));
     {
         let k: Value<i32> = Rc::new(RefCell::new(1));
         'loop_: while ((*k.borrow()) <= 5) {
@@ -98,10 +99,16 @@ pub fn test_3() {
             CxxVector::insert_iterators(
                 (v.clone()).bind_lvalue(),
                 ParameterObject::bind(__pos.as_pointer()),
-                (temporary!(__tmp_2 = Rc::new(RefCell::new(Map::begin((src.as_pointer()))))))
-                    .bind_parameter_object(),
-                (temporary!(__tmp_3 = Rc::new(RefCell::new(Map::end((src.as_pointer()))))))
-                    .bind_parameter_object(),
+                (temporary!(
+                    __tmp_2,
+                    (__tmp_2.as_pointer()).write(Map::begin((src.as_pointer())))
+                ))
+                .bind_parameter_object(),
+                (temporary!(
+                    __tmp_3,
+                    (__tmp_3.as_pointer()).write(Map::end((src.as_pointer())))
+                ))
+                .bind_parameter_object(),
             );
         }
     });

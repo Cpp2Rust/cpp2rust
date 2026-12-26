@@ -7,12 +7,12 @@ fn f1(a0: u32) -> bool {
     a0.is_power_of_two()
 }
 
-fn f2(a0: u32) -> u32 {
-    a0.next_power_of_two()
+unsafe fn f2(ret: *mut u32, a0: u32) {
+    ret.write(a0.next_power_of_two())
 }
 
-fn f3(a0: u32) -> u32 {
-    a0.isolate_highest_one()
+unsafe fn f3(ret: *mut u32, a0: u32) {
+    ret.write(a0.isolate_highest_one())
 }
 
 fn f4(a0: u32) -> i32 {
@@ -20,12 +20,12 @@ fn f4(a0: u32) -> i32 {
 }
 
 // A negative count rotates the other way, as a count modulo the width.
-fn f5(a0: u32, a1: i32) -> u32 {
-    a0.rotate_left(a1 as u32)
+unsafe fn f5(ret: *mut u32, a0: u32, a1: i32) {
+    ret.write(a0.rotate_left(a1 as u32))
 }
 
-fn f6(a0: u32, a1: i32) -> u32 {
-    a0.rotate_right(a1 as u32)
+unsafe fn f6(ret: *mut u32, a0: u32, a1: i32) {
+    ret.write(a0.rotate_right(a1 as u32))
 }
 
 fn f7(a0: u32) -> i32 {

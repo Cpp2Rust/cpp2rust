@@ -23,12 +23,18 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_3: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         match ((temporary!(__tmp_1 = 7) as *const i32),) {
             (__tmp_0,) => {
-                let __it = (temporary!(__tmp_2 = CxxVector::begin((&mut v).bind_lvalue())))
-                    .bind_parameter_object()
-                    .as_ptr();
-                let __last = (temporary!(__tmp_3 = CxxVector::end((&mut v).bind_lvalue())))
-                    .bind_parameter_object()
-                    .as_ptr();
+                let __it = (temporary!(
+                    __tmp_2,
+                    (&raw mut __tmp_2).write(CxxVector::begin((&mut v).bind_lvalue()))
+                ))
+                .bind_parameter_object()
+                .as_ptr();
+                let __last = (temporary!(
+                    __tmp_3,
+                    (&raw mut __tmp_3).write(CxxVector::end((&mut v).bind_lvalue()))
+                ))
+                .bind_parameter_object()
+                .as_ptr();
                 while NotEqualComparable::is_not_equal(
                     __it.bind_lvalue_const(),
                     __last.bind_lvalue_const(),
@@ -42,26 +48,39 @@ unsafe fn main_0() -> i32 {
             }
         }
     });
-    assert!(
-        (NotEqualComparable::is_not_equal(
-            (&mut it).bind_lvalue_const(),
-            (&mut (CxxVector::end((&mut v).bind_lvalue()))).bind_lvalue_const()
-        ))
-    );
+    {
+        temporary!(__tmp_4: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        assert!(
+            (NotEqualComparable::is_not_equal(
+                (&mut it).bind_lvalue_const(),
+                (temporary!(
+                    __tmp_4,
+                    (&raw mut __tmp_4).write(CxxVector::end((&mut v).bind_lvalue()))
+                ))
+                .bind_lvalue_const()
+            ))
+        )
+    };
     assert!(
         ((*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32))
             == (7))
     );
     {
-        temporary!(__tmp_4: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_5: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         {
-            let __first = (temporary!(__tmp_4 = CxxVector::begin((&mut v).bind_lvalue())))
-                .bind_parameter_object()
-                .as_ptr();
-            let __last = (temporary!(__tmp_5 = CxxVector::end((&mut v).bind_lvalue())))
-                .bind_parameter_object()
-                .as_ptr();
+            let __first = (temporary!(
+                __tmp_5,
+                (&raw mut __tmp_5).write(CxxVector::begin((&mut v).bind_lvalue()))
+            ))
+            .bind_parameter_object()
+            .as_ptr();
+            let __last = (temporary!(
+                __tmp_6,
+                (&raw mut __tmp_6).write(CxxVector::end((&mut v).bind_lvalue()))
+            ))
+            .bind_parameter_object()
+            .as_ptr();
             let mut __n: isize = 0;
             Subtraction::subtraction(
                 &raw mut __n,
@@ -78,15 +97,21 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_6: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_7: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_8: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         {
-            let __first = (temporary!(__tmp_6 = CxxVector::begin((&mut v).bind_lvalue())))
-                .bind_parameter_object()
-                .as_ptr();
-            let __last = (temporary!(__tmp_7 = CxxVector::end((&mut v).bind_lvalue())))
-                .bind_parameter_object()
-                .as_ptr();
+            let __first = (temporary!(
+                __tmp_7,
+                (&raw mut __tmp_7).write(CxxVector::begin((&mut v).bind_lvalue()))
+            ))
+            .bind_parameter_object()
+            .as_ptr();
+            let __last = (temporary!(
+                __tmp_8,
+                (&raw mut __tmp_8).write(CxxVector::end((&mut v).bind_lvalue()))
+            ))
+            .bind_parameter_object()
+            .as_ptr();
             let mut __n: isize = 0;
             Subtraction::subtraction(
                 &raw mut __n,

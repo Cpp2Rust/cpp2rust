@@ -29,7 +29,7 @@ impl UserDefined {
         Constructor::construct((&raw mut (*this).v), ((&mut (*_a0).v).bind_rvalue(),));
     }
     pub unsafe fn constructor_1(this: *mut Self) {
-        (&raw mut (*this).a).write(std::array::from_fn::<_, 1, _>(|_| 0_i32));
+        Constructor::construct((&raw mut (*this).a), ());
         Constructor::construct((&raw mut (*this).v), ());
     }
 }

@@ -62,10 +62,9 @@ pub fn test_1() {
         p1_implicit_conversion_by_constructor_Meters::constructor_1(5)
     );
     assert!(({ (*m.borrow()).value } == 5));
-    let source: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new((3))),
-        Rc::new(RefCell::new((4))),
-    )));
+    object!(source, ((Value<i32>, Value<i32>)), |source| (source
+        .clone())
+    .write((Rc::new(RefCell::new((3))), Rc::new(RefCell::new((4))))));
     object!(
         copied,
         (
@@ -93,15 +92,18 @@ pub fn test_1() {
                 Value<i64>
             )
         ),
-        |moved| Constructor::construct(
-            (moved.clone()),
-            (((Rc::new(RefCell::new((
-                Rc::new(RefCell::new((6))),
-                Rc::new(RefCell::new((7)))
-            ))))
-            .as_pointer())
-            .bind_rvalue(),)
-        )
+        |moved| {
+            temporary!(__tmp_0: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            Constructor::construct(
+                (moved.clone()),
+                ((temporary!(
+                    __tmp_0,
+                    (__tmp_0.as_pointer())
+                        .write((Rc::new(RefCell::new((6))), Rc::new(RefCell::new((7)))))
+                ))
+                .bind_rvalue(),),
+            )
+        }
     );
     assert!(
         ({
@@ -132,15 +134,18 @@ pub fn test_2() {
     object!(
         converted,
         ((Value<p2_explicit_constructor_Celsius>, Value<i32>)),
-        |converted| Constructor::construct(
-            (converted.clone()),
-            (((Rc::new(RefCell::new((
-                Rc::new(RefCell::new((5))),
-                Rc::new(RefCell::new((6)))
-            ))))
-            .as_pointer())
-            .bind_rvalue(),)
-        )
+        |converted| {
+            temporary!(__tmp_1: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            Constructor::construct(
+                (converted.clone()),
+                ((temporary!(
+                    __tmp_1,
+                    (__tmp_1.as_pointer())
+                        .write((Rc::new(RefCell::new((5))), Rc::new(RefCell::new((6)))))
+                ))
+                .bind_rvalue(),),
+            )
+        }
     );
     assert!(
         ({

@@ -120,7 +120,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_1: (i32, i32) = ZeroInitialization::zero_init());
         assert!(
             (({
-                temporary!(__tmp_1 = ((1), (2)));
+                temporary!(__tmp_1, (&raw mut __tmp_1).write(((1), (2))));
                 (pf).unwrap()(ParameterObject::bind(&mut __tmp_1))
             }) == (3))
         )
@@ -132,14 +132,17 @@ unsafe fn main_0() -> i32 {
         assert!(
             (({
                 temporary!(
-                    __tmp_2 = std::slice::from_raw_parts(
-                        (c"abc".as_ptr()),
-                        (0..)
-                            .take_while(|&i| *(c"abc".as_ptr()).add(i) != 0)
-                            .count()
-                            + 1
+                    __tmp_2,
+                    (&raw mut __tmp_2).write(
+                        std::slice::from_raw_parts(
+                            (c"abc".as_ptr()),
+                            (0..)
+                                .take_while(|&i| *(c"abc".as_ptr()).add(i) != 0)
+                                .count()
+                                + 1
+                        )
+                        .to_vec(),
                     )
-                    .to_vec()
                 );
                 (sf).unwrap()(ParameterObject::bind(&mut __tmp_2))
             }) == (3_usize))

@@ -75,12 +75,12 @@ fn main_0() -> i32 {
             LvalueRef::bind((Ptr::alloc(10)).offset((0) as isize)),
         )
     });
-    let j: Value<Option<Value<i32>>> = Rc::new(RefCell::new((Ptr::alloc(11)).to_owned_opt()));
-    let _dtor_j = DestroyGuard::new(&j);
+    object!(j, (Option<Value<i32>>), |j| (j.clone())
+        .write((Ptr::alloc(11)).to_owned_opt()));
     let mut k: Ptr<i32> = ({ (*j.borrow()).as_pointer() });
     write!(libcc2rs::cout(), "{:}\n", (k.read()),);
-    let l: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(11))));
-    let _dtor_l = DestroyGuard::new(&l);
+    object!(l, (Option<Value<i32>>), |l| (l.clone())
+        .write(Some(new_object::<i32, _, _>(11))));
     let mut m: Ptr<i32> = ({ (*l.borrow()).as_pointer() });
     write!(libcc2rs::cout(), "{:}\n", (m.read()),);
     assert!(({ ((*c.borrow()) == 2) }));

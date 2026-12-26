@@ -30,13 +30,13 @@ fn main_0() -> i32 {
         match (temporary!(__tmp_1 = Rc::new(RefCell::new(7))),) {
             (__tmp_0,) => {
                 let __it = (temporary!(
-                    __tmp_2 = Rc::new(RefCell::new(CxxVector::begin(
-                        (v.as_pointer()).bind_lvalue()
-                    )))
+                    __tmp_2,
+                    (__tmp_2.as_pointer()).write(CxxVector::begin((v.as_pointer()).bind_lvalue()))
                 ))
                 .bind_parameter_object();
                 let __last = (temporary!(
-                    __tmp_3 = Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())))
+                    __tmp_3,
+                    (__tmp_3.as_pointer()).write(CxxVector::end((v.as_pointer()).bind_lvalue()))
                 ))
                 .bind_parameter_object();
                 while NotEqualComparable::is_not_equal(
@@ -52,13 +52,19 @@ fn main_0() -> i32 {
             }
         }
     });
-    assert!(
-        (NotEqualComparable::is_not_equal(
-            (it.as_pointer()).bind_lvalue_const(),
-            ((Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())))).as_pointer())
+    {
+        temporary!(__tmp_4: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        assert!(
+            (NotEqualComparable::is_not_equal(
+                (it.as_pointer()).bind_lvalue_const(),
+                (temporary!(
+                    __tmp_4,
+                    (__tmp_4.as_pointer()).write(CxxVector::end((v.as_pointer()).bind_lvalue()))
+                ))
                 .bind_lvalue_const()
-        ))
-    );
+            ))
+        )
+    };
     assert!(
         (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
             .as_pointer()
@@ -66,17 +72,17 @@ fn main_0() -> i32 {
             == 7)
     );
     {
-        temporary!(__tmp_4: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_5: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_6: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __first = (temporary!(
-                __tmp_4 = Rc::new(RefCell::new(CxxVector::begin(
-                    (v.as_pointer()).bind_lvalue()
-                )))
+                __tmp_5,
+                (__tmp_5.as_pointer()).write(CxxVector::begin((v.as_pointer()).bind_lvalue()))
             ))
             .bind_parameter_object();
             let __last = (temporary!(
-                __tmp_5 = Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())))
+                __tmp_6,
+                (__tmp_6.as_pointer()).write(CxxVector::end((v.as_pointer()).bind_lvalue()))
             ))
             .bind_parameter_object();
             let __distance: Value<isize> = Rc::new(RefCell::new(0));
@@ -102,17 +108,17 @@ fn main_0() -> i32 {
         }
     };
     {
-        temporary!(__tmp_6: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_7: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_8: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __first = (temporary!(
-                __tmp_6 = Rc::new(RefCell::new(CxxVector::begin(
-                    (v.as_pointer()).bind_lvalue()
-                )))
+                __tmp_7,
+                (__tmp_7.as_pointer()).write(CxxVector::begin((v.as_pointer()).bind_lvalue()))
             ))
             .bind_parameter_object();
             let __last = (temporary!(
-                __tmp_7 = Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())))
+                __tmp_8,
+                (__tmp_8.as_pointer()).write(CxxVector::end((v.as_pointer()).bind_lvalue()))
             ))
             .bind_parameter_object();
             let __distance: Value<isize> = Rc::new(RefCell::new(0));

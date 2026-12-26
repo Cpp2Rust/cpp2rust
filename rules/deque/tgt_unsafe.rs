@@ -96,6 +96,6 @@ unsafe fn f15<
     deque_emplace_back::<T1, T2, _, _>(a0.as_mut(), a1);
 }
 
-fn f14<T1>() -> Vec<T1> {
-    Vec::new()
+unsafe fn f14<T1>(ret: *mut Vec<T1>) {
+    ret.write(Vec::new())
 }

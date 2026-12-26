@@ -9,8 +9,11 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn change_0(n: LvalueRef<Option<Box<i32>>>) {
     let n = (n.as_ptr() as *mut Option<Box<i32>>);
-    let mut m: Option<Box<i32>> = Some(new_object::<i32, _, _>(20));
-    let _dtor_m = DestroyGuard::new(&raw mut m);
+    object!(m, (Option<Box<i32>>), |m| (m).write(Some(new_object::<
+        i32,
+        _,
+        _,
+    >(20))));
     {
         (*n) = (m).take();
     };
@@ -22,8 +25,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut n: Option<Box<i32>> = Some(new_object::<i32, _, _>(10));
-    let _dtor_n = DestroyGuard::new(&raw mut n);
+    object!(n, (Option<Box<i32>>), |n| (n).write(Some(new_object::<
+        i32,
+        _,
+        _,
+    >(10))));
     change_0(LvalueRef::bind(&mut n));
     assert!(
         ((*(n)
@@ -31,8 +37,7 @@ unsafe fn main_0() -> i32 {
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
             == (20))
     );
-    let mut empty: Option<Box<i32>> = None;
-    let _dtor_empty = DestroyGuard::new(&raw mut empty);
+    object!(empty, (Option<Box<i32>>), |empty| (empty).write(None));
     assert!(((empty).is_none()));
     assert!(((n).is_some()));
     return 0;

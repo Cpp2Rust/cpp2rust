@@ -11,10 +11,11 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let g: Value<Option<Value<Box<[i32]>>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
-        (0..(2_usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
-    )))));
-    let _dtor_g = DestroyGuard::new(&g);
+    object!(g, (Option<Value<Box<[i32]>>>), |g| (g.clone()).write(Some(
+        Rc::new(RefCell::new(
+            (0..(2_usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
+        ))
+    )));
     ({ (*g.borrow()).decay().offset((0_usize)) }).write(11);
     ({ (*g.borrow()).decay().offset((1_usize)) }).write(12);
     let mut g_ptr: Ptr<i32> = ({ (*g.borrow()).decay() });

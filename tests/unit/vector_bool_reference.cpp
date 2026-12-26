@@ -1,4 +1,3 @@
-// XFAIL: refcount, unsafe
 #include <cassert>
 #include <vector>
 

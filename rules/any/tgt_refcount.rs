@@ -10,8 +10,8 @@ fn t1() -> Option<Rc<dyn std::any::Any>> {
     None
 }
 
-fn f1() -> Option<Rc<dyn std::any::Any>> {
-    None
+fn f1(ret: Ptr<Option<Rc<dyn std::any::Any>>>) {
+    ret.write(None)
 }
 
 fn f6(a0: &mut Option<Rc<dyn std::any::Any>>) {
@@ -46,7 +46,8 @@ fn f19<T1: ByteRepr>(a0: Ptr<Option<Rc<dyn std::any::Any>>>) -> Ptr<T1> {
 }
 
 fn f27<T1: ConstructibleFrom<T2, OrphanRuleMarker> + ZeroInitialization, T2>(
+    ret: Ptr<Option<Rc<dyn std::any::Any>>>,
     a0: T2,
-) -> Option<Rc<dyn std::any::Any>> {
-    Some(new_object::<T1, _, _>(a0))
+) {
+    ret.write(Some(new_object::<T1, _, _>(a0)))
 }

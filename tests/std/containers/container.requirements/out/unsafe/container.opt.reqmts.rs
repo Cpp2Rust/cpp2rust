@@ -32,10 +32,14 @@ pub unsafe fn test_0() {
     assert!(
         ({
             let __a = libcc2rs::PartialOrdering::from(
-                (CxxVector::compare_three_way(
-                    (&mut a).bind_lvalue_const(),
-                    (&mut b).bind_lvalue_const(),
-                )),
+                ({
+                    let mut __v: libcc2rs::StrongOrdering = ZeroInitialization::zero_init();
+                    (&raw mut __v).write(CxxVector::compare_three_way(
+                        (&mut a).bind_lvalue_const(),
+                        (&mut b).bind_lvalue_const(),
+                    ));
+                    __v
+                }),
             );
             let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_LESS));
             libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
@@ -46,10 +50,14 @@ pub unsafe fn test_0() {
     assert!(
         ({
             let __a = libcc2rs::PartialOrdering::from(
-                (CxxVector::compare_three_way(
-                    (&mut b).bind_lvalue_const(),
-                    (&mut a).bind_lvalue_const(),
-                )),
+                ({
+                    let mut __v: libcc2rs::StrongOrdering = ZeroInitialization::zero_init();
+                    (&raw mut __v).write(CxxVector::compare_three_way(
+                        (&mut b).bind_lvalue_const(),
+                        (&mut a).bind_lvalue_const(),
+                    ));
+                    __v
+                }),
             );
             let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_GREATER));
             libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
@@ -60,10 +68,14 @@ pub unsafe fn test_0() {
     assert!(
         ({
             let __a = libcc2rs::PartialOrdering::from(
-                (CxxVector::compare_three_way(
-                    (&mut a).bind_lvalue_const(),
-                    (&mut a).bind_lvalue_const(),
-                )),
+                ({
+                    let mut __v: libcc2rs::StrongOrdering = ZeroInitialization::zero_init();
+                    (&raw mut __v).write(CxxVector::compare_three_way(
+                        (&mut a).bind_lvalue_const(),
+                        (&mut a).bind_lvalue_const(),
+                    ));
+                    __v
+                }),
             );
             let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_EQUAL));
             libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
@@ -74,10 +86,14 @@ pub unsafe fn test_0() {
     assert!(
         ({
             let __a = libcc2rs::PartialOrdering::from(
-                (CxxVector::compare_three_way(
-                    (&mut a).bind_lvalue_const(),
-                    (&mut c).bind_lvalue_const(),
-                )),
+                ({
+                    let mut __v: libcc2rs::StrongOrdering = ZeroInitialization::zero_init();
+                    (&raw mut __v).write(CxxVector::compare_three_way(
+                        (&mut a).bind_lvalue_const(),
+                        (&mut c).bind_lvalue_const(),
+                    ));
+                    __v
+                }),
             );
             let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_LESS));
             libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
@@ -134,10 +150,14 @@ pub unsafe fn test_1() {
     assert!(
         ({
             let __a = libcc2rs::PartialOrdering::from(
-                (CxxVector::compare_three_way(
-                    (&mut a).bind_lvalue_const(),
-                    (&mut b).bind_lvalue_const(),
-                )),
+                ({
+                    let mut __v: libcc2rs::WeakOrdering = ZeroInitialization::zero_init();
+                    (&raw mut __v).write(CxxVector::compare_three_way(
+                        (&mut a).bind_lvalue_const(),
+                        (&mut b).bind_lvalue_const(),
+                    ));
+                    __v
+                }),
             );
             let __b = libcc2rs::PartialOrdering::from((libcc2rs::WEAK_ORDERING_LESS));
             libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
@@ -148,10 +168,14 @@ pub unsafe fn test_1() {
     assert!(
         ({
             let __a = libcc2rs::PartialOrdering::from(
-                (CxxVector::compare_three_way(
-                    (&mut b).bind_lvalue_const(),
-                    (&mut a).bind_lvalue_const(),
-                )),
+                ({
+                    let mut __v: libcc2rs::WeakOrdering = ZeroInitialization::zero_init();
+                    (&raw mut __v).write(CxxVector::compare_three_way(
+                        (&mut b).bind_lvalue_const(),
+                        (&mut a).bind_lvalue_const(),
+                    ));
+                    __v
+                }),
             );
             let __b = libcc2rs::PartialOrdering::from((libcc2rs::WEAK_ORDERING_GREATER));
             libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
@@ -162,10 +186,14 @@ pub unsafe fn test_1() {
     assert!(
         ({
             let __a = libcc2rs::PartialOrdering::from(
-                (CxxVector::compare_three_way(
-                    (&mut a).bind_lvalue_const(),
-                    (&mut a).bind_lvalue_const(),
-                )),
+                ({
+                    let mut __v: libcc2rs::WeakOrdering = ZeroInitialization::zero_init();
+                    (&raw mut __v).write(CxxVector::compare_three_way(
+                        (&mut a).bind_lvalue_const(),
+                        (&mut a).bind_lvalue_const(),
+                    ));
+                    __v
+                }),
             );
             let __b = libcc2rs::PartialOrdering::from((libcc2rs::WEAK_ORDERING_EQUIVALENT));
             libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
@@ -252,10 +280,14 @@ pub unsafe fn test_2() {
     assert!(
         ({
             let __a = libcc2rs::PartialOrdering::from(
-                (CxxVector::compare_three_way(
-                    (&mut a).bind_lvalue_const(),
-                    (&mut b).bind_lvalue_const(),
-                )),
+                ({
+                    let mut __v: libcc2rs::StrongOrdering = ZeroInitialization::zero_init();
+                    (&raw mut __v).write(CxxVector::compare_three_way(
+                        (&mut a).bind_lvalue_const(),
+                        (&mut b).bind_lvalue_const(),
+                    ));
+                    __v
+                }),
             );
             let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_LESS));
             libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
@@ -300,10 +332,14 @@ pub unsafe fn test_3() {
     assert!(
         ({
             let __a = libcc2rs::PartialOrdering::from(
-                (CxxVector::compare_three_way(
-                    (&mut a).bind_lvalue_const(),
-                    (&mut b).bind_lvalue_const(),
-                )),
+                ({
+                    let mut __v: libcc2rs::PartialOrdering = ZeroInitialization::zero_init();
+                    (&raw mut __v).write(CxxVector::compare_three_way(
+                        (&mut a).bind_lvalue_const(),
+                        (&mut b).bind_lvalue_const(),
+                    ));
+                    __v
+                }),
             );
             let __b = libcc2rs::PartialOrdering::from((libcc2rs::PARTIAL_ORDERING_UNORDERED));
             libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
@@ -385,10 +421,14 @@ pub unsafe fn test_4() {
     assert!(
         ({
             let __a = libcc2rs::PartialOrdering::from(
-                (CxxVector::compare_three_way(
-                    (&mut a).bind_lvalue_const(),
-                    (&mut b).bind_lvalue_const(),
-                )),
+                ({
+                    let mut __v: libcc2rs::StrongOrdering = ZeroInitialization::zero_init();
+                    (&raw mut __v).write(CxxVector::compare_three_way(
+                        (&mut a).bind_lvalue_const(),
+                        (&mut b).bind_lvalue_const(),
+                    ));
+                    __v
+                }),
             );
             let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_LESS));
             libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)

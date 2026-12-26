@@ -43,7 +43,11 @@ unsafe fn main_0() -> i32 {
     assert!(((f.call()) == (0)));
     let mut p: FnPtr<fn() -> i32> = lambda!(
         {
-            let u: Option<Box<i32>> = Some(new_object::<i32, _, _>(5));
+            let u: Option<Box<i32>> = {
+                let mut __v: Option<Box<i32>> = ZeroInitialization::zero_init();
+                (&raw mut __v).write(Some(new_object::<i32, _, _>(5)));
+                __v
+            };
         },
         || -> i32 {
             return if !((u)

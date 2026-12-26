@@ -25,14 +25,15 @@ fn f2<T1: ByteRepr, T2>(a0: Map<T1, (Value<T1>, Value<T2>)>) -> usize {
 }
 
 fn f3<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
+    ret: Ptr<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
     a1: ParameterObject<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
-) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
-    Map::erase(a0, a1)
+) {
+    ret.write(Map::erase(a0, a1))
 }
 
-fn f5<T1: ByteRepr, T2>() -> Map<T1, (Value<T1>, Value<T2>)> {
-    Map::new()
+fn f5<T1: ByteRepr, T2: ByteRepr>(ret: Ptr<Map<T1, (Value<T1>, Value<T2>)>>) {
+    ret.write(Map::new())
 }
 
 fn f6<
@@ -63,28 +64,32 @@ fn f8<
 }
 
 fn f9<T1: ByteRepr, T2: ByteRepr>(
+    ret: Ptr<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
-) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
-    Map::end(a0)
+) {
+    ret.write(Map::end(a0))
 }
 
 fn f10<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
+    ret: Ptr<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
     a1: Ptr<T1>,
-) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
-    Map::find(a0, &a1)
+) {
+    ret.write(Map::find(a0, &a1))
 }
 
 fn f12<T1: ByteRepr, T2: ByteRepr>(
+    ret: Ptr<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
-) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
-    Map::begin(a0)
+) {
+    ret.write(Map::begin(a0))
 }
 
 fn f14<T1: ByteRepr, T2: ByteRepr>(
+    ret: Ptr<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
-) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
-    Map::end(a0)
+) {
+    ret.write(Map::end(a0))
 }
 
 fn f15<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
@@ -95,16 +100,18 @@ fn f15<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
 }
 
 fn f17<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
+    ret: Ptr<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
     a1: Ptr<T1>,
-) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
-    Map::find(a0, &a1)
+) {
+    ret.write(Map::find(a0, &a1))
 }
 
 fn f24<T1: ByteRepr, T2: ByteRepr>(
+    ret: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
-) -> Map<T1, (Value<T1>, Value<T2>)> {
-    a0.with_mut(std::mem::take)
+) {
+    ret.write(a0.with_mut(std::mem::take))
 }
 
 fn f25<T1: ByteRepr, T2: ByteRepr>(
@@ -129,10 +136,11 @@ fn f26<
 }
 
 fn f27<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
+    ret: Ptr<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
     a1: ParameterObject<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
-) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
-    Map::erase(a0, a1)
+) {
+    ret.write(Map::erase(a0, a1))
 }
 
 fn f28<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
@@ -143,9 +151,10 @@ fn f28<T1: LessThanComparable + ByteRepr, T2: ByteRepr>(
 }
 
 fn f29<T1: ByteRepr, T2: ByteRepr>(
+    ret: Ptr<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
     a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
-) -> BidirectionalIterator<(Value<T1>, Value<T2>)> {
-    Map::begin(a0)
+) {
+    ret.write(Map::begin(a0))
 }
 
 fn f67<
@@ -155,21 +164,21 @@ fn f67<
     T4: Cpp17Allocator<ValueType = (Value<T1>, Value<T2>)> + ZeroInitialization,
     T5,
 >(
+    ret: Ptr<(
+        Value<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
+        Value<bool>,
+    )>,
     a0: LvalueRef<Map<T1, (Value<T1>, Value<T2>)>>,
     a1: T5,
-) -> (
-    Value<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
-    Value<bool>,
-)
-where
+) where
     <T4 as Cpp17Allocator>::ValueType: Cpp17EmplaceConstructible<T4, T5, OrphanRuleMarker>,
 {
     let __entry = map_emplace_constructed::<(Value<T1>, Value<T2>), T4, _, _>(a1);
     let (__it, __inserted) = Map::emplace(a0.as_pointer(), &__entry.0.as_pointer(), || __entry);
-    (
+    ret.write((
         Rc::new(RefCell::new(__it)),
         Rc::new(RefCell::new(__inserted)),
-    )
+    ))
 }
 
 fn f68<
@@ -198,12 +207,13 @@ fn f73<
     T4: ZeroInitialization + ByteRepr,
     T5,
 >(
+    ret: Ptr<(
+        Value<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
+        Value<bool>,
+    )>,
     a0: LvalueRef<Map<T1, (Value<T1>, Value<T2>)>>,
     a1: Ptr<T1>,
     a2: T5,
-) -> (
-    Value<BidirectionalIterator<(Value<T1>, Value<T2>)>>,
-    Value<bool>,
 ) {
     let __args = a2;
     let (__it, __inserted) = Map::emplace(a0.as_pointer(), &a1, || {
@@ -214,8 +224,8 @@ fn f73<
             ))),
         )
     });
-    (
+    ret.write((
         Rc::new(RefCell::new(__it)),
         Rc::new(RefCell::new(__inserted)),
-    )
+    ))
 }

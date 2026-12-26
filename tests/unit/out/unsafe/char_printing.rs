@@ -10,14 +10,16 @@ use std::rc::Rc;
 pub static mut made_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub unsafe fn make_1(__return: *mut Vec<libc::c_char>, mut s: *const libc::c_char) {
     (*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)).prefix_inc();
-    __return.write({
+    {
         let mut __tmp_0 = { s };
-        std::slice::from_raw_parts(
-            (__tmp_0),
-            (0..).take_while(|&i| *(__tmp_0).add(i) != 0).count() + 1,
+        (__return).write(
+            std::slice::from_raw_parts(
+                (__tmp_0),
+                (0..).take_while(|&i| *(__tmp_0).add(i) != 0).count() + 1,
+            )
+            .to_vec(),
         )
-        .to_vec()
-    });
+    };
     return;
 }
 pub fn main() {
@@ -35,15 +37,16 @@ unsafe fn main_0() -> i32 {
         )
     ));
     let mut i: i32 = 27;
-    let mut str: Vec<libc::c_char> = std::slice::from_raw_parts(
-        (c"foo.".as_ptr()),
-        (0..)
-            .take_while(|&i| *(c"foo.".as_ptr()).add(i) != 0)
-            .count()
-            + 1,
-    )
-    .to_vec();
-    let _dtor_str = DestroyGuard::new(&raw mut str);
+    object!(str, (Vec<libc::c_char>), |str| (str).write(
+        std::slice::from_raw_parts(
+            (c"foo.".as_ptr()),
+            (0..)
+                .take_while(|&i| *(c"foo.".as_ptr()).add(i) != 0)
+                .count()
+                + 1
+        )
+        .to_vec(),
+    ));
     write!((*libcc2rs::cout_unsafe()), "{:} a", i,);
     (*libcc2rs::cout_unsafe()).write_all(
         &([

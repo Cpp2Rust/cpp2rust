@@ -122,11 +122,16 @@ pub fn test_1() {
     );
     assert!((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 4_usize));
     {
-        let __begin1: Value<RandomAccessIterator<p18_copy_insertable_only_Fixed>> = Rc::new(
-            RefCell::new(CxxVector::begin((v.as_pointer()).bind_lvalue())),
+        object!(
+            __begin1,
+            (RandomAccessIterator<p18_copy_insertable_only_Fixed>),
+            |__begin1| (__begin1.clone()).write(CxxVector::begin((v.as_pointer()).bind_lvalue()))
         );
-        let __end1: Value<RandomAccessIterator<p18_copy_insertable_only_Fixed>> =
-            Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())));
+        object!(
+            __end1,
+            (RandomAccessIterator<p18_copy_insertable_only_Fixed>),
+            |__end1| (__end1.clone()).write(CxxVector::end((v.as_pointer()).bind_lvalue()))
+        );
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),

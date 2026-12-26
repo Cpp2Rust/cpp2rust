@@ -52,18 +52,22 @@ pub unsafe fn test_1() {
     let mut value: i32 =
         p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind(&raw const ratio));
     assert!(((value) == (3)));
-    let mut source: (
-        p2_implicit_conversion_function_Ratio,
-        p2_implicit_conversion_function_Ratio,
-    ) = (
-        (p2_implicit_conversion_function_Ratio {
-            numerator: 8,
-            denominator: 2,
-        }),
-        (p2_implicit_conversion_function_Ratio {
-            numerator: 6,
-            denominator: 3,
-        }),
+    object!(
+        source,
+        ((
+            p2_implicit_conversion_function_Ratio,
+            p2_implicit_conversion_function_Ratio
+        )),
+        |source| (source).write((
+            (p2_implicit_conversion_function_Ratio {
+                numerator: 8,
+                denominator: 2,
+            }),
+            (p2_implicit_conversion_function_Ratio {
+                numerator: 6,
+                denominator: 3,
+            })
+        ))
     );
     object!(converted, ((i32, i64)), |converted| Constructor::construct(
         (converted),

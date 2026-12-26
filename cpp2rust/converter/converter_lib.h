@@ -244,13 +244,9 @@ bool IsRValueConvertingConstructor(const clang::CXXConstructorDecl *ctor);
 
 bool UsesReturnSlot(clang::QualType type);
 
+bool IsDependentValue(clang::QualType type);
+
 bool RequirementBuildsInStorage(const clang::FunctionDecl *method);
-
-bool IsReturnSlotCall(const clang::Expr *expr);
-
-// Whether expr is a call to a library function whose rule constructs the
-// result in storage.
-bool IsSlotRuleCall(const clang::Expr *expr);
 
 const clang::InitListExpr *GetSemanticForm(const clang::InitListExpr *list);
 

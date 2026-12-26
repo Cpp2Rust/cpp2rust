@@ -30,11 +30,11 @@ pub struct Outer {
 impl Outer {
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Outer>) {
         let _a0 = _a0.as_pointer();
-        field!(this, inner)
+        (field_ptr!(this, inner))
             .write(field!(_a0, inner).with_mut(|__v: &mut Option<Value<Inner>>| __v.take()));
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, inner).write(None);
+        (field_ptr!(this, inner)).write(None);
     }
 }
 pub fn main() {
@@ -42,17 +42,15 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let o: Value<Option<Value<Outer>>> = Rc::new(RefCell::new({
+    object!(o, (Option<Value<Outer>>), |o| {
         temporary!(__tmp_0: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        Some(new_object::<Outer, _, _>((<RvalueRef<Outer>>::bind(
-            temporary!(
-                __tmp_0 = Rc::new(RefCell::new(Outer {
-                    inner: Some(new_object::<Inner, _, _>(Inner { x: 10, y: 20 })),
-                }))
-            ),
-        ),)))
-    }));
-    let _dtor_o = DestroyGuard::new(&o);
+        (o.clone()).write(Some(new_object::<Outer, _, _>((<RvalueRef<Outer>>::bind(
+            temporary!(__tmp_0, {
+                (field_ptr!(__tmp_0.as_pointer(), inner))
+                    .write(Some(new_object::<Inner, _, _>(Inner { x: 10, y: 20 })));
+            }),
+        ),))))
+    });
     {
         field!(
             (({ (*o.borrow()).as_pointer() }).with(|__s| __s.inner.clone())).as_pointer(),
@@ -66,10 +64,10 @@ fn main_0() -> i32 {
         + (({ (*o.borrow()).as_pointer() }).with(|__s| __s.inner.clone()))
             .as_pointer()
             .with(|__s| __s.y));
-    let a: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(100))));
-    let _dtor_a = DestroyGuard::new(&a);
-    let b: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(0))));
-    let _dtor_b = DestroyGuard::new(&b);
+    object!(a, (Option<Value<i32>>), |a| (a.clone())
+        .write(Some(new_object::<i32, _, _>(100))));
+    object!(b, (Option<Value<i32>>), |b| (b.clone())
+        .write(Some(new_object::<i32, _, _>(0))));
     ({ (*b.borrow()).as_pointer() }).write((({ (*a.borrow()).as_pointer() }).read()));
     assert!(((sum + (({ (*b.borrow()).as_pointer() }).read())) == 135));
     return 0;

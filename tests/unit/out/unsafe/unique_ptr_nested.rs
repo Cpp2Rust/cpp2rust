@@ -40,17 +40,15 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut o: Option<Box<Outer>> = {
+    object!(o, (Option<Box<Outer>>), |o| {
         temporary!(__tmp_0: Outer = ZeroInitialization::zero_init());
-        Some(new_object::<Outer, _, _>((<RvalueRef<Outer>>::bind(
-            temporary!(
-                __tmp_0 = Outer {
-                    inner: Some(new_object::<Inner, _, _>(Inner { x: 10, y: 20 })),
-                }
-            ),
-        ),)))
-    };
-    let _dtor_o = DestroyGuard::new(&raw mut o);
+        (o).write(Some(new_object::<Outer, _, _>((<RvalueRef<Outer>>::bind(
+            temporary!(__tmp_0, {
+                (&raw mut (*&raw mut __tmp_0).inner)
+                    .write(Some(new_object::<Inner, _, _>(Inner { x: 10, y: 20 })));
+            }),
+        ),))))
+    });
     (*((*(o)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const Outer as *mut Outer))
@@ -71,10 +69,16 @@ unsafe fn main_0() -> i32 {
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const Inner as *mut Inner))
     .y));
-    let mut a: Option<Box<i32>> = Some(new_object::<i32, _, _>(100));
-    let _dtor_a = DestroyGuard::new(&raw mut a);
-    let mut b: Option<Box<i32>> = Some(new_object::<i32, _, _>(0));
-    let _dtor_b = DestroyGuard::new(&raw mut b);
+    object!(a, (Option<Box<i32>>), |a| (a).write(Some(new_object::<
+        i32,
+        _,
+        _,
+    >(100))));
+    object!(b, (Option<Box<i32>>), |b| (b).write(Some(new_object::<
+        i32,
+        _,
+        _,
+    >(0))));
     (*(b)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = (*(a)

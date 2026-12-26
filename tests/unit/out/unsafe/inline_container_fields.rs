@@ -71,7 +71,7 @@ impl State {
     pub unsafe fn constructor_1(this: *mut Self) {
         (&raw mut (*this).count).write(0_i32);
         (&raw mut (*this).grid).write([[0_i32; 3]; 2]);
-        (&raw mut (*this).arr).write(std::array::from_fn::<_, 3, _>(|_| 0_i32));
+        Constructor::construct((&raw mut (*this).arr), ());
         Constructor::construct((&raw mut (*this).elems), ());
         Constructor::construct((&raw mut (*this).rows), ());
     }

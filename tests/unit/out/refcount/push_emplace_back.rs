@@ -234,11 +234,11 @@ pub struct Owner {
 impl Owner {
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Owner>) {
         let _a0 = _a0.as_pointer();
-        field!(this, value)
+        (field_ptr!(this, value))
             .write(field!(_a0, value).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, value).write(None);
+        (field_ptr!(this, value)).write(None);
     }
 }
 pub fn emplace_deque_self_move_11(queue: LvalueRef<Vec<Owner>>) {
@@ -430,9 +430,9 @@ pub fn emplace_from_arrays_19() {
         temporary!(__tmp_4: Value<Option<Value<FromArray>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ((*temporary!(
-                __tmp_4 = Rc::new(RefCell::new(Some(new_object::<FromArray, _, _>((
-                    constant.decay(),
-                )))))
+                __tmp_4,
+                (__tmp_4.as_pointer())
+                    .write(Some(new_object::<FromArray, _, _>((constant.decay(),))))
             )
             .upgrade()
             .deref())
@@ -512,12 +512,12 @@ pub fn push_addresses_23(
 ) {
     let chunks = chunks.as_pointer();
     {
-        let __begin1: Value<RandomAccessIterator<Chunk>> = Rc::new(RefCell::new(CxxVector::begin(
-            ((chunks).clone()).bind_lvalue(),
-        )));
-        let __end1: Value<RandomAccessIterator<Chunk>> = Rc::new(RefCell::new(CxxVector::end(
-            ((chunks).clone()).bind_lvalue(),
-        )));
+        object!(__begin1, (RandomAccessIterator<Chunk>), |__begin1| {
+            (__begin1.clone()).write(CxxVector::begin(((chunks).clone()).bind_lvalue()))
+        });
+        object!(__end1, (RandomAccessIterator<Chunk>), |__end1| (__end1
+            .clone())
+        .write(CxxVector::end(((chunks).clone()).bind_lvalue())));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
@@ -720,8 +720,8 @@ fn main_0() -> i32 {
                 .with(|__s| __s.second)
                 == 10))
     );
-    let queue: Value<Vec<Pair>> = Rc::new(RefCell::new(Vec::new()));
-    let _dtor_queue = DestroyGuard::new(&queue);
+    object!(queue, (Vec<Pair>), |queue| (queue.clone())
+        .write(Vec::new()));
     ({ emplace_deque_9((queue.as_pointer())) });
     assert!(
         ((queue.decay().with(|__s| __s.first) == 6)
@@ -760,17 +760,15 @@ fn main_0() -> i32 {
                     == 14)
         })
     );
-    let owners: Value<Vec<Owner>> = Rc::new(RefCell::new(Vec::new()));
-    let _dtor_owners = DestroyGuard::new(&owners);
+    object!(owners, (Vec<Owner>), |owners| (owners.clone())
+        .write(Vec::new()));
     {
         temporary!(__tmp_6: Value<Owner > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         deque_emplace_back::<Owner, CxxAllocator<Owner>, _, _>(
             (owners.as_pointer()).bind_lvalue(),
-            (<RvalueRef<Owner>>::bind(temporary!(
-                __tmp_6 = Rc::new(RefCell::new(Owner {
-                    value: Some(new_object::<i32, _, _>(3)),
-                }))
-            )),),
+            (<RvalueRef<Owner>>::bind(temporary!(__tmp_6, {
+                (field_ptr!(__tmp_6.as_pointer(), value)).write(Some(new_object::<i32, _, _>(3)));
+            })),),
         )
     };
     ({ emplace_deque_self_move_11(LvalueRef::bind(owners.as_pointer())) });
@@ -811,8 +809,8 @@ fn main_0() -> i32 {
             && ((CxxVector::element((ints.as_pointer()).bind_lvalue(), (1_usize)).read()) == 5))
             && ((CxxVector::element((ints.as_pointer()).bind_lvalue(), (2_usize)).read()) == 10))
     );
-    let ints_queue: Value<Vec<i32>> = Rc::new(RefCell::new(Vec::new()));
-    let _dtor_ints_queue = DestroyGuard::new(&ints_queue);
+    object!(ints_queue, (Vec<i32>), |ints_queue| (ints_queue.clone())
+        .write(Vec::new()));
     {
         deque_emplace_back::<i32, CxxAllocator<i32>, _, _>(
             (ints_queue.as_pointer()).bind_lvalue(),
@@ -1172,11 +1170,11 @@ impl Cpp17EmplaceConstructible<CxxAllocator<Vec<i8>>, (Ptr<i8>,), OrphanRuleMark
         let a = a.as_pointer();
         &({
             let __p = ((p).to_any()).reinterpret_cast::<Vec<i8>>();
-            (__p.clone()).write({
+            {
                 let mut __bytes = (args).to_c_bytes();
                 __bytes.push(0);
-                __bytes
-            });
+                (__p.clone()).write(__bytes)
+            };
             __p
         });
     }

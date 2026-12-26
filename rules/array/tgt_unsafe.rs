@@ -88,3 +88,7 @@ fn f11<const T1: usize, T2, const T3: usize>(a0: &mut [T2; T3]) -> &mut T2 {
 fn f12<const T1: usize, T2, const T3: usize>(a0: &[T2; T3]) -> &T2 {
     &a0[T1]
 }
+
+unsafe fn f13<T1: DefaultConstructible, const T2: usize>(ret: *mut [T1; T2]) {
+    Constructor::construct(ret, ())
+}

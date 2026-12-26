@@ -11,13 +11,13 @@ fn t2() -> Vec<i8> {
     vec![0]
 }
 
-fn f1(a0: Ptr<i8>) -> Vec<i8> {
+fn f1(ret: Ptr<Vec<i8>>, a0: Ptr<i8>) {
     let mut __v = Vec::new();
     a0.with_c_str(|__s| __v.extend_from_slice(__s));
     __v.push(0);
-    __v
+    ret.write(__v)
 }
 
-fn f2(a0: Vec<i8>) -> Vec<i8> {
-    a0
+fn f2(ret: Ptr<Vec<i8>>, a0: LvalueRef<Const<Vec<i8>>>) {
+    Constructor::construct(ret, (a0,))
 }

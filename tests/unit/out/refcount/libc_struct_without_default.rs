@@ -37,9 +37,10 @@ impl UserDefined {
         Constructor::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, a).write(Box::<[i32]>::from(std::array::from_fn::<_, 1, _>(|_| {
-            0_i32
-        })));
+        {
+            (field_ptr!(this, a)).write((0..1).map(|_| ZeroInitialization::zero_init()).collect());
+            Constructor::construct((field_ptr!(this, a)), ())
+        };
         Constructor::construct((field_ptr!(this, v)), ());
     }
 }

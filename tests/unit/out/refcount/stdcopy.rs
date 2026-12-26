@@ -82,34 +82,31 @@ fn main_0() -> i32 {
     let output: Value<Box<[i32]>> =
         Rc::new(RefCell::new((0..3).map(|_| 0_i32).collect::<Box<[i32]>>()));
     {
-        temporary!(__tmp_0: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_1: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_2: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            let __v: Value<Ptr<i32>> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            {
-                let __first = (temporary!(__tmp_0 = Rc::new(RefCell::new(input.decay()))))
-                    .bind_parameter_object();
-                let __last = (temporary!(
-                    __tmp_1 = Rc::new(RefCell::new(input.decay().offset((3) as isize)))
-                ))
+        temporary!(__tmp_3: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_0: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_0, {
+            let __first = (temporary!(__tmp_1 = Rc::new(RefCell::new(input.decay()))))
                 .bind_parameter_object();
-                let __out = (temporary!(__tmp_2 = Rc::new(RefCell::new(output.decay()))))
+            let __last =
+                (temporary!(__tmp_2 = Rc::new(RefCell::new(input.decay().offset((3) as isize)))))
                     .bind_parameter_object();
-                while NotEqualComparable::is_not_equal(
-                    __first.as_pointer().bind_lvalue_const(),
-                    __last.as_pointer().bind_lvalue_const(),
-                ) {
-                    <i32 as AssignableFrom<_>>::assign_from(
-                        Indirection::indirection(__out.as_pointer().bind_lvalue_const()),
-                        Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
-                    );
-                    PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
-                    PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
-                }
-                Constructor::construct((__v.as_pointer()), (__out.as_pointer().bind_rvalue(),));
-            };
-        }
+            let __out = (temporary!(__tmp_3 = Rc::new(RefCell::new(output.decay()))))
+                .bind_parameter_object();
+            while NotEqualComparable::is_not_equal(
+                __first.as_pointer().bind_lvalue_const(),
+                __last.as_pointer().bind_lvalue_const(),
+            ) {
+                <i32 as AssignableFrom<_>>::assign_from(
+                    Indirection::indirection(__out.as_pointer().bind_lvalue_const()),
+                    Indirection::indirection(__first.as_pointer().bind_lvalue_const()),
+                );
+                PrefixIncrement::prefix_increment(__first.as_pointer().bind_lvalue());
+                PrefixIncrement::prefix_increment(__out.as_pointer().bind_lvalue());
+            }
+            Constructor::construct((__tmp_0.as_pointer()), (__out.as_pointer().bind_rvalue(),));
+        })
     };
     object!(widened, (CxxVector<i64>), |widened| Constructor::construct(
         (widened.clone()),
@@ -119,23 +116,23 @@ fn main_0() -> i32 {
         )
     ));
     {
-        temporary!(__tmp_3: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_4: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_5: Value<RandomAccessIterator<i64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_5: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_6: Value<RandomAccessIterator<i64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __v: Value<RandomAccessIterator<i64>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             {
-                let __first = (temporary!(__tmp_3 = Rc::new(RefCell::new(input.decay()))))
+                let __first = (temporary!(__tmp_4 = Rc::new(RefCell::new(input.decay()))))
                     .bind_parameter_object();
                 let __last = (temporary!(
-                    __tmp_4 = Rc::new(RefCell::new(input.decay().offset((3) as isize)))
+                    __tmp_5 = Rc::new(RefCell::new(input.decay().offset((3) as isize)))
                 ))
                 .bind_parameter_object();
                 let __out = (temporary!(
-                    __tmp_5 = Rc::new(RefCell::new(CxxVector::begin(
-                        (widened.as_pointer()).bind_lvalue()
-                    )))
+                    __tmp_6,
+                    (__tmp_6.as_pointer())
+                        .write(CxxVector::begin((widened.as_pointer()).bind_lvalue()))
                 ))
                 .bind_parameter_object();
                 while NotEqualComparable::is_not_equal(
@@ -159,34 +156,34 @@ fn main_0() -> i32 {
                 == 3_i64))
     );
     object!(constructed, (CxxVector<Degrees>), |constructed| {
-        temporary!(__tmp_6: Value<Degrees > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_7: Value<Degrees > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Constructor::construct(
             (constructed.clone()),
             (
                 (3_usize),
-                (temporary!(__tmp_6, Degrees::constructor_1(__tmp_6.as_pointer(), 0)))
+                (temporary!(__tmp_7, Degrees::constructor_1(__tmp_7.as_pointer(), 0)))
                     .bind_lvalue_const(),
             ),
         )
     });
     {
-        temporary!(__tmp_7: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_8: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_9: Value<RandomAccessIterator<Degrees> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_9: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_10: Value<RandomAccessIterator<Degrees> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __v: Value<RandomAccessIterator<Degrees>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             {
-                let __first = (temporary!(__tmp_7 = Rc::new(RefCell::new(input.decay()))))
+                let __first = (temporary!(__tmp_8 = Rc::new(RefCell::new(input.decay()))))
                     .bind_parameter_object();
                 let __last = (temporary!(
-                    __tmp_8 = Rc::new(RefCell::new(input.decay().offset((3) as isize)))
+                    __tmp_9 = Rc::new(RefCell::new(input.decay().offset((3) as isize)))
                 ))
                 .bind_parameter_object();
                 let __out = (temporary!(
-                    __tmp_9 = Rc::new(RefCell::new(CxxVector::begin(
-                        (constructed.as_pointer()).bind_lvalue()
-                    )))
+                    __tmp_10,
+                    (__tmp_10.as_pointer())
+                        .write(CxxVector::begin((constructed.as_pointer()).bind_lvalue()))
                 ))
                 .bind_parameter_object();
                 while NotEqualComparable::is_not_equal(
@@ -223,23 +220,23 @@ fn main_0() -> i32 {
         )
     });
     {
-        temporary!(__tmp_10: Value<Ptr< i64 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_11: Value<Ptr< i64 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_12: Value<RandomAccessIterator<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_12: Value<Ptr< i64 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_13: Value<RandomAccessIterator<f64> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __v: Value<RandomAccessIterator<f64>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             {
-                let __first = (temporary!(__tmp_10 = Rc::new(RefCell::new(wide.decay()))))
+                let __first = (temporary!(__tmp_11 = Rc::new(RefCell::new(wide.decay()))))
                     .bind_parameter_object();
                 let __last = (temporary!(
-                    __tmp_11 = Rc::new(RefCell::new(wide.decay().offset((2) as isize)))
+                    __tmp_12 = Rc::new(RefCell::new(wide.decay().offset((2) as isize)))
                 ))
                 .bind_parameter_object();
                 let __out = (temporary!(
-                    __tmp_12 = Rc::new(RefCell::new(CxxVector::begin(
-                        (floating.as_pointer()).bind_lvalue()
-                    )))
+                    __tmp_13,
+                    (__tmp_13.as_pointer())
+                        .write(CxxVector::begin((floating.as_pointer()).bind_lvalue()))
                 ))
                 .bind_parameter_object();
                 while NotEqualComparable::is_not_equal(
@@ -268,23 +265,23 @@ fn main_0() -> i32 {
         Constructor::construct((tallies.clone()), ((2_usize),))
     });
     {
-        temporary!(__tmp_13: Value<Ptr< Counter > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_14: Value<Ptr< Counter > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_15: Value<RandomAccessIterator<Tally> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_15: Value<Ptr< Counter > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_16: Value<RandomAccessIterator<Tally> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __v: Value<RandomAccessIterator<Tally>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             {
-                let __first = (temporary!(__tmp_13 = Rc::new(RefCell::new(counters.decay()))))
+                let __first = (temporary!(__tmp_14 = Rc::new(RefCell::new(counters.decay()))))
                     .bind_parameter_object();
                 let __last = (temporary!(
-                    __tmp_14 = Rc::new(RefCell::new(counters.decay().offset((2) as isize)))
+                    __tmp_15 = Rc::new(RefCell::new(counters.decay().offset((2) as isize)))
                 ))
                 .bind_parameter_object();
                 let __out = (temporary!(
-                    __tmp_15 = Rc::new(RefCell::new(CxxVector::begin(
-                        (tallies.as_pointer()).bind_lvalue()
-                    )))
+                    __tmp_16,
+                    (__tmp_16.as_pointer())
+                        .write(CxxVector::begin((tallies.as_pointer()).bind_lvalue()))
                 ))
                 .bind_parameter_object();
                 while NotEqualComparable::is_not_equal(
@@ -312,24 +309,24 @@ fn main_0() -> i32 {
     );
     let mut const_counters: Ptr<Counter> = counters.decay();
     {
-        temporary!(__tmp_16: Value<Ptr< Counter > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_17: Value<Ptr< Counter > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_18: Value<RandomAccessIterator<Tally> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_18: Value<Ptr< Counter > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_19: Value<RandomAccessIterator<Tally> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __v: Value<RandomAccessIterator<Tally>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             {
                 let __first =
-                    (temporary!(__tmp_16 = Rc::new(RefCell::new((const_counters).clone()))))
+                    (temporary!(__tmp_17 = Rc::new(RefCell::new((const_counters).clone()))))
                         .bind_parameter_object();
                 let __last = (temporary!(
-                    __tmp_17 = Rc::new(RefCell::new(const_counters.offset((2) as isize)))
+                    __tmp_18 = Rc::new(RefCell::new(const_counters.offset((2) as isize)))
                 ))
                 .bind_parameter_object();
                 let __out = (temporary!(
-                    __tmp_18 = Rc::new(RefCell::new(CxxVector::begin(
-                        (tallies.as_pointer()).bind_lvalue()
-                    )))
+                    __tmp_19,
+                    (__tmp_19.as_pointer())
+                        .write(CxxVector::begin((tallies.as_pointer()).bind_lvalue()))
                 ))
                 .bind_parameter_object();
                 while NotEqualComparable::is_not_equal(

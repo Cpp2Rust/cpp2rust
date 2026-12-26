@@ -15,7 +15,8 @@ pub unsafe fn test_0() {
                 .bind_parameter_object(),
         )
     ));
-    let mut it: RandomAccessIterator<i32> = CxxVector::begin((&mut src).bind_lvalue());
+    object!(it, (RandomAccessIterator<i32>), |it| (it)
+        .write(CxxVector::begin((&mut src).bind_lvalue())));
     object!(dst, (CxxVector<i32>), |dst| Constructor::construct(
         (dst),
         ((&mut src).bind_rvalue(),)
@@ -42,7 +43,8 @@ pub unsafe fn test_1() {
         (dst),
         ()
     ));
-    let mut it: RandomAccessIterator<i32> = CxxVector::begin((&mut src).bind_lvalue());
+    object!(it, (RandomAccessIterator<i32>), |it| (it)
+        .write(CxxVector::begin((&mut src).bind_lvalue())));
     MoveAssignable::move_assign((&mut dst).bind_lvalue(), (&mut src).bind_rvalue()).as_ptr();
     assert!(
         ((&mut (*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32))
@@ -70,8 +72,10 @@ pub unsafe fn test_2() {
                 .bind_parameter_object(),
         )
     ));
-    let mut it_a: RandomAccessIterator<i32> = CxxVector::begin((&mut a).bind_lvalue());
-    let mut it_b: RandomAccessIterator<i32> = CxxVector::begin((&mut b).bind_lvalue());
+    object!(it_a, (RandomAccessIterator<i32>), |it_a| (it_a)
+        .write(CxxVector::begin((&mut a).bind_lvalue())));
+    object!(it_b, (RandomAccessIterator<i32>), |it_b| (it_b)
+        .write(CxxVector::begin((&mut b).bind_lvalue())));
     Swappable::swap((&mut a).bind_lvalue(), (&mut b).bind_lvalue());
     assert!(
         ((&mut (*((Indirection::indirection((&mut it_a).bind_lvalue_const())).as_ptr() as *mut i32))

@@ -85,10 +85,10 @@ pub unsafe fn sum_1(values: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
     let values = (values.as_ptr() as *const CxxVector<i32>);
     let mut total: i32 = 0;
     {
-        let mut __begin1: RandomAccessIterator<i32> =
-            CxxVector::begin_const((values).bind_lvalue_const());
-        let mut __end1: RandomAccessIterator<i32> =
-            CxxVector::end_const((values).bind_lvalue_const());
+        object!(__begin1, (RandomAccessIterator<i32>), |__begin1| (__begin1)
+            .write(CxxVector::begin_const((values).bind_lvalue_const())));
+        object!(__end1, (RandomAccessIterator<i32>), |__end1| (__end1)
+            .write(CxxVector::end_const((values).bind_lvalue_const())));
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),

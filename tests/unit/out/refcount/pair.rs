@@ -11,27 +11,30 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let p1: Value<(Value<f64>, Value<i32>)> = Rc::new(RefCell::new((
+    object!(p1, ((Value<f64>, Value<i32>)), |p1| (p1.clone()).write((
         Rc::new(RefCell::new((1 as f64))),
-        Rc::new(RefCell::new((2))),
+        Rc::new(RefCell::new((2)))
     )));
     assert!(({ ((*(*p1.borrow()).0.borrow()) == 1_f64) }));
     assert!(({ ((*(*p1.borrow()).1.borrow()) == 2) }));
-    let p2: Value<(Value<f64>, Value<i32>)> = Rc::new(RefCell::new((
+    object!(p2, ((Value<f64>, Value<i32>)), |p2| (p2.clone()).write((
         Rc::new(RefCell::new((3 as f64))),
-        Rc::new(RefCell::new((4))),
+        Rc::new(RefCell::new((4)))
     )));
     assert!(({ ((*(*p2.borrow()).0.borrow()) == 3_f64) }));
     assert!(({ ((*(*p2.borrow()).1.borrow()) == 4) }));
-    object!(p3, ((Value<f64>, Value<i32>)), |p3| Constructor::construct(
-        (p3.clone()),
-        (((Rc::new(RefCell::new((
-            Rc::new(RefCell::new((5))),
-            Rc::new(RefCell::new((6)))
-        ))))
-        .as_pointer())
-        .bind_rvalue(),)
-    ));
+    object!(p3, ((Value<f64>, Value<i32>)), |p3| {
+        temporary!(__tmp_0: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        Constructor::construct(
+            (p3.clone()),
+            ((temporary!(
+                __tmp_0,
+                (__tmp_0.as_pointer())
+                    .write((Rc::new(RefCell::new((5))), Rc::new(RefCell::new((6)))))
+            ))
+            .bind_rvalue(),),
+        )
+    });
     assert!(({ ((*(*p3.borrow()).0.borrow()) == 5_f64) }));
     assert!(({ ((*(*p3.borrow()).1.borrow()) == 6) }));
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2])));
@@ -42,18 +45,19 @@ fn main_0() -> i32 {
         |const_ptr_pairs| Constructor::construct((const_ptr_pairs.clone()), ((1_usize),))
     );
     {
-        temporary!(__tmp_1: Value<(Value<Ptr< i32 >>, Value<u32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_2: Value<(Value<Ptr< i32 >>, Value<u32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(
-            __tmp_1 = Rc::new(RefCell::new((
+            __tmp_2,
+            (__tmp_2.as_pointer()).write((
                 Rc::new(RefCell::new((arr.decay().offset((1) as isize)))),
                 Rc::new(RefCell::new((n)))
-            )))
+            ))
         ),)
         {
-            (__tmp_0,) => AssignableFrom::assign_from(
+            (__tmp_1,) => AssignableFrom::assign_from(
                 (CxxVector::element((const_ptr_pairs.as_pointer()).bind_lvalue(), (0_usize)))
                     .bind_lvalue(),
-                ((__tmp_0).clone()).bind_rvalue(),
+                ((__tmp_1).clone()).bind_rvalue(),
             )
             .as_pointer(),
         }
@@ -78,14 +82,10 @@ fn main_0() -> i32 {
                     == 2_u64)
         })
     );
-    let p: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new((1))),
-        Rc::new(RefCell::new((2))),
-    )));
-    let q: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new((3))),
-        Rc::new(RefCell::new((4))),
-    )));
+    object!(p, ((Value<i32>, Value<i32>)), |p| (p.clone())
+        .write((Rc::new(RefCell::new((1))), Rc::new(RefCell::new((2))))));
+    object!(q, ((Value<i32>, Value<i32>)), |q| (q.clone())
+        .write((Rc::new(RefCell::new((3))), Rc::new(RefCell::new((4))))));
     let mut f: Ptr<i32> = ((*p.borrow()).0.as_pointer());
     CopyAssignable::copy_assign(
         (p.as_pointer()).bind_lvalue(),
@@ -100,10 +100,8 @@ fn main_0() -> i32 {
     )
     .as_pointer();
     assert!(((f.read()) == 3));
-    let a: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new((1))),
-        Rc::new(RefCell::new((2))),
-    )));
+    object!(a, ((Value<i32>, Value<i32>)), |a| (a.clone())
+        .write((Rc::new(RefCell::new((1))), Rc::new(RefCell::new((2))))));
     let mut pa: Ptr<i32> = ((*a.borrow()).0.as_pointer());
     object!(b, ((Value<i32>, Value<i32>)), |b| Constructor::construct(
         (b.clone()),
@@ -112,14 +110,10 @@ fn main_0() -> i32 {
     pa.write(9);
     assert!(({ ((*(*b.borrow()).0.borrow()) == 1) }));
     assert!(({ ((*(*a.borrow()).0.borrow()) == 9) }));
-    let d: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new((1))),
-        Rc::new(RefCell::new((2))),
-    )));
-    let s: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new((3))),
-        Rc::new(RefCell::new((4))),
-    )));
+    object!(d, ((Value<i32>, Value<i32>)), |d| (d.clone())
+        .write((Rc::new(RefCell::new((1))), Rc::new(RefCell::new((2))))));
+    object!(s, ((Value<i32>, Value<i32>)), |s| (s.clone())
+        .write((Rc::new(RefCell::new((3))), Rc::new(RefCell::new((4))))));
     let mut pd: Ptr<i32> = ((*d.borrow()).0.as_pointer());
     let mut ps: Ptr<i32> = ((*s.borrow()).0.as_pointer());
     MoveAssignable::move_assign(
@@ -131,14 +125,13 @@ fn main_0() -> i32 {
     ps.write(5);
     assert!(({ ((*(*d.borrow()).0.borrow()) == 3) }));
     assert!(({ ((*(*s.borrow()).0.borrow()) == 5) }));
-    let w: Value<(Value<i64>, Value<i64>)> = Rc::new(RefCell::new((
+    object!(w, ((Value<i64>, Value<i64>)), |w| (w.clone()).write((
         Rc::new(RefCell::new((1 as i64))),
-        Rc::new(RefCell::new((2 as i64))),
+        Rc::new(RefCell::new((2 as i64)))
     )));
-    let narrow: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new((3))),
-        Rc::new(RefCell::new((4))),
-    )));
+    object!(narrow, ((Value<i32>, Value<i32>)), |narrow| (narrow
+        .clone())
+    .write((Rc::new(RefCell::new((3))), Rc::new(RefCell::new((4))))));
     let mut pw: Ptr<i64> = ((*w.borrow()).0.as_pointer());
     AssignableFrom::assign_from(
         (w.as_pointer()).bind_lvalue(),
@@ -146,10 +139,8 @@ fn main_0() -> i32 {
     )
     .as_pointer();
     assert!(((pw.read()) == 3_i64));
-    let m: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new((5))),
-        Rc::new(RefCell::new((6))),
-    )));
+    object!(m, ((Value<i32>, Value<i32>)), |m| (m.clone())
+        .write((Rc::new(RefCell::new((5))), Rc::new(RefCell::new((6))))));
     AssignableFrom::assign_from(
         (w.as_pointer()).bind_lvalue(),
         (m.as_pointer()).bind_rvalue(),
@@ -197,13 +188,16 @@ fn main_0() -> i32 {
     .borrow_mut()) = 10_i64;
     assert!(({ ((pw.read()) == 10_i64) && ((*(*w.borrow()).1.borrow()) == 4_i64) }));
     object!(pairs, (CxxVector<(Value<i32>, Value<i32>)>), |pairs| {
+        temporary!(__tmp_3: Value<Box<[ (Value<i32>, Value<i32>) ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
         Constructor::construct(
             (pairs.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
-                ((Rc::new(RefCell::new(Box::<[_]>::from([
-                    (Rc::new(RefCell::new((1))), Rc::new(RefCell::new((2)))),
-                    (Rc::new(RefCell::new((3))), Rc::new(RefCell::new((4)))),
-                ]))))
+                (temporary!(__tmp_3, {
+                    (__tmp_3.as_pointer().decay().offset(0))
+                        .write((Rc::new(RefCell::new((1))), Rc::new(RefCell::new((2)))));
+                    (__tmp_3.as_pointer().decay().offset(1))
+                        .write((Rc::new(RefCell::new((3))), Rc::new(RefCell::new((4)))));
+                })
                 .decay()),
                 2,
             ))))
@@ -218,22 +212,28 @@ fn main_0() -> i32 {
         .0
         .as_pointer());
     {
-        temporary!(__tmp_2: Value<RandomAccessIterator<(Value<i32>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        CxxVector::erase(
-            (pairs.as_pointer()).bind_lvalue(),
-            (temporary!(
-                __tmp_2,
-                Constructor::construct(
-                    (__tmp_2.as_pointer()),
-                    (((Rc::new(RefCell::new(CxxVector::begin(
-                        (pairs.as_pointer()).bind_lvalue()
-                    ))))
-                    .as_pointer())
-                    .bind_lvalue_const(),)
-                )
-            ))
-            .bind_parameter_object(),
-        )
+        temporary!(__tmp_5: Value<RandomAccessIterator<(Value<i32>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_4: Value<RandomAccessIterator<(Value<i32>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __v: Value<RandomAccessIterator<(Value<i32>, Value<i32>)>> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            (__v.as_pointer()).write(CxxVector::erase(
+                (pairs.as_pointer()).bind_lvalue(),
+                (temporary!(
+                    __tmp_4,
+                    Constructor::construct(
+                        (__tmp_4.as_pointer()),
+                        ((temporary!(
+                            __tmp_5,
+                            (__tmp_5.as_pointer())
+                                .write(CxxVector::begin((pairs.as_pointer()).bind_lvalue()))
+                        ))
+                        .bind_lvalue_const(),)
+                    )
+                ))
+                .bind_parameter_object(),
+            ));
+        }
     };
     assert!(
         ({
@@ -257,14 +257,10 @@ fn main_0() -> i32 {
                 == 5)
         })
     );
-    let left: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new((1))),
-        Rc::new(RefCell::new((2))),
-    )));
-    let right: Value<(Value<i32>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new((3))),
-        Rc::new(RefCell::new((4))),
-    )));
+    object!(left, ((Value<i32>, Value<i32>)), |left| (left.clone())
+        .write((Rc::new(RefCell::new((1))), Rc::new(RefCell::new((2))))));
+    object!(right, ((Value<i32>, Value<i32>)), |right| (right.clone())
+        .write((Rc::new(RefCell::new((3))), Rc::new(RefCell::new((4))))));
     let mut pl: Ptr<i32> = ((*left.borrow()).0.as_pointer());
     let mut pr: Ptr<i32> = ((*right.borrow()).0.as_pointer());
     swap(

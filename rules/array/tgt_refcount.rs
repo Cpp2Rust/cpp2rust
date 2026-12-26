@@ -90,3 +90,10 @@ fn f11<const T1: usize, T2>(a0: &mut Box<[T2]>) -> &mut T2 {
 fn f12<const T1: usize, T2>(a0: &Box<[T2]>) -> &T2 {
     &a0[T1]
 }
+
+fn f13<T1: DefaultConstructible + ZeroInitialization + ByteRepr, const T2: usize>(
+    ret: Ptr<Box<[T1]>>,
+) {
+    ret.write((0..T2).map(|_| ZeroInitialization::zero_init()).collect());
+    Constructor::construct(ret, ())
+}

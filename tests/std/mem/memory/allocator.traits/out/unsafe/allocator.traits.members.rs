@@ -337,26 +337,34 @@ pub unsafe fn test_11() {
     CxxVector::reserve((&mut w).bind_lvalue(), (8_usize));
     (*std::cell::LazyCell::force_mut(&mut *&raw mut allocator_constructed_9)) = 0;
     {
+        temporary!(__tmp_2: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_1: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        CxxVector::insert_iterators(
-            (&mut w).bind_lvalue(),
-            (temporary!(
-                __tmp_1,
-                Constructor::construct(
-                    (&raw mut __tmp_1),
-                    ((&mut (CxxVector::end((&mut w).bind_lvalue()))).bind_lvalue_const(),)
-                )
-            ))
-            .bind_parameter_object(),
-            (&mut (p6_construct_member_Input {
-                p: src.as_mut_ptr(),
-            }))
+        {
+            let mut __v: RandomAccessIterator<i32> = ZeroInitialization::zero_init();
+            (&raw mut __v).write(CxxVector::insert_iterators(
+                (&mut w).bind_lvalue(),
+                (temporary!(
+                    __tmp_1,
+                    Constructor::construct(
+                        (&raw mut __tmp_1),
+                        ((temporary!(
+                            __tmp_2,
+                            (&raw mut __tmp_2).write(CxxVector::end((&mut w).bind_lvalue()))
+                        ))
+                        .bind_lvalue_const(),)
+                    )
+                ))
                 .bind_parameter_object(),
-            (&mut (p6_construct_member_Input {
-                p: src.as_mut_ptr().offset((3) as isize),
-            }))
-                .bind_parameter_object(),
-        )
+                (&mut (p6_construct_member_Input {
+                    p: src.as_mut_ptr(),
+                }))
+                    .bind_parameter_object(),
+                (&mut (p6_construct_member_Input {
+                    p: src.as_mut_ptr().offset((3) as isize),
+                }))
+                    .bind_parameter_object(),
+            ));
+        }
     };
     assert!(
         ((((CxxVector::size((&mut w).bind_lvalue_const())) == (3_usize))
@@ -449,12 +457,12 @@ pub unsafe fn test_15() {
         Constructor::construct((u), ((&mut v).bind_lvalue_const(),))
     });
     {
-        temporary!(__tmp_2: FullAlloc_int_ = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: FullAlloc_int_ = ZeroInitialization::zero_init());
         assert!(
             (((*temporary!(
-                __tmp_2,
+                __tmp_3,
                 Constructor::construct(
-                    (&raw mut __tmp_2),
+                    (&raw mut __tmp_3),
                     (CxxVector::get_allocator((&mut u).bind_lvalue_const()),)
                 )
             ))

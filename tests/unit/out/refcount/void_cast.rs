@@ -63,11 +63,11 @@ pub struct NonCopyable {
 impl NonCopyable {
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<NonCopyable>) {
         let _a0 = _a0.as_pointer();
-        field!(this, value)
+        (field_ptr!(this, value))
             .write(field!(_a0, value).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, value).write(None);
+        (field_ptr!(this, value)).write(None);
     }
 }
 pub fn unused_noncopyable_param_5(x: LvalueRef<Const<NonCopyable>>) {
@@ -123,10 +123,9 @@ fn main_0() -> i32 {
     object!(nt, NonTrivial::constructor_1());
     ({ unused_ref_param_1(LvalueRef::bind(nt.as_pointer())) });
     ({ unused_ptr_param_2((nt.as_pointer())) });
-    let g: Value<NonCopyable> = Rc::new(RefCell::new(NonCopyable {
-        value: Some(new_object::<i32, _, _>(9)),
-    }));
-    let _dtor_g = DestroyGuard::new(&g);
+    object!(g, (NonCopyable), |g| {
+        (field_ptr!(g.clone(), value)).write(Some(new_object::<i32, _, _>(9)));
+    });
     ();
     ({ unused_noncopyable_param_5(LvalueRef::bind(g.as_pointer())) });
     assert!(((({ (*g.borrow()).value.clone() }).as_pointer().read()) == 9));

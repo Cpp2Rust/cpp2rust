@@ -24,15 +24,16 @@ pub fn main() {
     }
 }
 unsafe fn main_0(mut argc: i32, mut argv: *mut *mut libc::c_char) -> i32 {
-    let mut s: Vec<libc::c_char> = {
+    object!(s, (Vec<libc::c_char>), |s| {
         let mut __tmp_0 = { (*argv.offset((0) as isize)).cast_const() };
-        std::slice::from_raw_parts(
-            (__tmp_0),
-            (0..).take_while(|&i| *(__tmp_0).add(i) != 0).count() + 1,
+        (s).write(
+            std::slice::from_raw_parts(
+                (__tmp_0),
+                (0..).take_while(|&i| *(__tmp_0).add(i) != 0).count() + 1,
+            )
+            .to_vec(),
         )
-        .to_vec()
-    };
-    let _dtor_s = DestroyGuard::new(&raw mut s);
+    });
     assert!(((argc) == (1)));
     assert!((((s).len() - 1) > (0_usize)));
     assert!((((argc) + ((((s).len() - 1) > (0_usize)) as i32)) == (2)));

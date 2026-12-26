@@ -191,11 +191,11 @@ unsafe fn f12<
 }
 
 unsafe fn f13<T1: CppInputIterator<T2>, T2>(
+    ret: *mut *mut ::std::fs::File,
     a0: ParameterObject<T1>,
     a1: ParameterObject<T1>,
     a2: *mut ::std::fs::File,
-) -> *mut ::std::fs::File
-where
+) where
     <T1 as Indirection>::IndirectionResult: ConvertibleTo<libc::c_char>,
 {
     let __it = a0.as_ptr();
@@ -210,7 +210,7 @@ where
         PrefixIncrement::prefix_increment(__it.bind_lvalue());
     }
     __out.write_all(&__bytes);
-    a2
+    ret.write(a2)
 }
 
 unsafe fn f16<T1: LessThanComparable>(a0: *const T1, a1: *const T1) -> *const T1 {

@@ -212,11 +212,11 @@ fn f12<
 }
 
 fn f13<T1: CppInputIterator<T2>, T2: ByteRepr>(
+    ret: Ptr<Ptr<::std::fs::File>>,
     a0: ParameterObject<T1>,
     a1: ParameterObject<T1>,
     a2: Ptr<::std::fs::File>,
-) -> Ptr<::std::fs::File>
-where
+) where
     <T1 as Indirection>::IndirectionResult: ConvertibleTo<i8>,
 {
     let __it = a0;
@@ -238,7 +238,7 @@ where
         let mut __out: &::std::fs::File = __out;
         __out.write_all(&__bytes)
     });
-    a2
+    ret.write(a2)
 }
 
 fn f16<T1: LessThanComparable>(a0: Ptr<T1>, a1: Ptr<T1>) -> Ptr<T1> {

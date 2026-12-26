@@ -317,20 +317,19 @@ pub unsafe fn MSTKruskal_2(graph: LvalueRef<Graph>) -> f64 {
         let _end: i32 = (((*graph).E) - (1));
         quicksort_1(LvalueRef::bind(_arr), 0, _end)
     });
-    let mut set: DisjointSet = DisjointSet {
-        rank: Some(
+    object!(set, (DisjointSet), |set| {
+        (&raw mut (*set).rank).write(Some(
             (0..((*graph).V as usize))
                 .map(|_| 0_i32)
                 .collect::<Box<[_]>>(),
-        ),
-        parent: Some(
+        ));
+        (&raw mut (*set).parent).write(Some(
             (0..((*graph).V as usize))
                 .map(|_| 0_i32)
                 .collect::<Box<[_]>>(),
-        ),
-        n: (*graph).V,
-    };
-    let _dtor_set = DestroyGuard::new(&raw mut set);
+        ));
+        (&raw mut (*set).n).write((*graph).V);
+    });
     DisjointSet::makeSet(LvalueRef::bind(&raw mut set));
     let mut total_weight: f64 = 0_f64;
     {
@@ -373,16 +372,15 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut V: i32 = 4;
     let mut E: i32 = 5;
-    let mut graph: Graph = Graph {
-        edges: Some(
+    object!(graph, (Graph), |graph| {
+        (&raw mut (*graph).edges).write(Some(
             (0..(E as usize))
                 .map(|_| <Edge>::default())
                 .collect::<Box<[_]>>(),
-        ),
-        V: V,
-        E: E,
-    };
-    let _dtor_graph = DestroyGuard::new(&raw mut graph);
+        ));
+        (&raw mut (*graph).V).write(V);
+        (&raw mut (*graph).E).write(E);
+    });
     (*(graph.edges)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Edge)

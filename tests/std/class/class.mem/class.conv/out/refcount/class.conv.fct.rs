@@ -57,23 +57,29 @@ pub fn test_1() {
     let mut value: i32 =
         ({ p2_implicit_conversion_function_Ratio::to_i32(LvalueRef::bind(ratio.as_pointer())) });
     assert!((value == 3));
-    let source: Value<(
-        Value<p2_implicit_conversion_function_Ratio>,
-        Value<p2_implicit_conversion_function_Ratio>,
-    )> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(
-            (p2_implicit_conversion_function_Ratio {
-                numerator: 8,
-                denominator: 2,
-            }),
-        )),
-        Rc::new(RefCell::new(
-            (p2_implicit_conversion_function_Ratio {
-                numerator: 6,
-                denominator: 3,
-            }),
-        )),
-    )));
+    object!(
+        source,
+        (
+            (
+                Value<p2_implicit_conversion_function_Ratio>,
+                Value<p2_implicit_conversion_function_Ratio>
+            )
+        ),
+        |source| (source.clone()).write((
+            Rc::new(RefCell::new(
+                (p2_implicit_conversion_function_Ratio {
+                    numerator: 8,
+                    denominator: 2,
+                })
+            )),
+            Rc::new(RefCell::new(
+                (p2_implicit_conversion_function_Ratio {
+                    numerator: 6,
+                    denominator: 3,
+                })
+            ))
+        ))
+    );
     object!(converted, ((Value<i32>, Value<i64>)), |converted| {
         Constructor::construct(
             (converted.clone()),

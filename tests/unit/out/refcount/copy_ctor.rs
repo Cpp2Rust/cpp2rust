@@ -396,15 +396,14 @@ fn main_0() -> i32 {
                 (range.clone()).bind_lvalue(),
                 ParameterObject::bind(__pos.as_pointer()),
                 (temporary!(
-                    __tmp_3 = Rc::new(RefCell::new(CxxVector::begin(
-                        (vec_.as_pointer()).bind_lvalue()
-                    )))
+                    __tmp_3,
+                    (__tmp_3.as_pointer())
+                        .write(CxxVector::begin((vec_.as_pointer()).bind_lvalue()))
                 ))
                 .bind_parameter_object(),
                 (temporary!(
-                    __tmp_4 = Rc::new(RefCell::new(CxxVector::end(
-                        (vec_.as_pointer()).bind_lvalue()
-                    )))
+                    __tmp_4,
+                    (__tmp_4.as_pointer()).write(CxxVector::end((vec_.as_pointer()).bind_lvalue()))
                 ))
                 .bind_parameter_object(),
             );

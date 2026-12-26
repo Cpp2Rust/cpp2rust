@@ -11,8 +11,8 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let m: Value<Map<i32, (Value<i32>, Value<f64>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_m = DestroyGuard::new(&m);
+    object!(m, (Map<i32, (Value<i32>, Value<f64>)>), |m| (m.clone())
+        .write(Map::new()));
     {
         let i: Value<i32> = Rc::new(RefCell::new(0));
         let mut k: i32 = 100;
@@ -29,10 +29,16 @@ fn main_0() -> i32 {
     }
     let mut sum: f64 = 0_f64;
     {
-        let __begin1: Value<BidirectionalIterator<(Value<i32>, Value<f64>)>> =
-            Rc::new(RefCell::new(Map::begin((m.as_pointer()))));
-        let __end1: Value<BidirectionalIterator<(Value<i32>, Value<f64>)>> =
-            Rc::new(RefCell::new(Map::end((m.as_pointer()))));
+        object!(
+            __begin1,
+            (BidirectionalIterator<(Value<i32>, Value<f64>)>),
+            |__begin1| (__begin1.clone()).write(Map::begin((m.as_pointer())))
+        );
+        object!(
+            __end1,
+            (BidirectionalIterator<(Value<i32>, Value<f64>)>),
+            |__end1| (__end1.clone()).write(Map::end((m.as_pointer())))
+        );
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
@@ -44,10 +50,16 @@ fn main_0() -> i32 {
         }
     }
     {
-        let __begin1: Value<BidirectionalIterator<(Value<i32>, Value<f64>)>> =
-            Rc::new(RefCell::new(Map::begin((m.as_pointer()))));
-        let __end1: Value<BidirectionalIterator<(Value<i32>, Value<f64>)>> =
-            Rc::new(RefCell::new(Map::end((m.as_pointer()))));
+        object!(
+            __begin1,
+            (BidirectionalIterator<(Value<i32>, Value<f64>)>),
+            |__begin1| (__begin1.clone()).write(Map::begin((m.as_pointer())))
+        );
+        object!(
+            __end1,
+            (BidirectionalIterator<(Value<i32>, Value<f64>)>),
+            |__end1| (__end1.clone()).write(Map::end((m.as_pointer())))
+        );
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
@@ -65,10 +77,16 @@ fn main_0() -> i32 {
     }
     assert!((sum == 7475_f64));
     {
-        let __begin1: Value<BidirectionalIterator<(Value<i32>, Value<f64>)>> =
-            Rc::new(RefCell::new(Map::begin((m.as_pointer()))));
-        let __end1: Value<BidirectionalIterator<(Value<i32>, Value<f64>)>> =
-            Rc::new(RefCell::new(Map::end((m.as_pointer()))));
+        object!(
+            __begin1,
+            (BidirectionalIterator<(Value<i32>, Value<f64>)>),
+            |__begin1| (__begin1.clone()).write(Map::begin((m.as_pointer())))
+        );
+        object!(
+            __end1,
+            (BidirectionalIterator<(Value<i32>, Value<f64>)>),
+            |__end1| (__end1.clone()).write(Map::end((m.as_pointer())))
+        );
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
@@ -86,10 +104,16 @@ fn main_0() -> i32 {
         }
     }
     {
-        let __begin1: Value<BidirectionalIterator<(Value<i32>, Value<f64>)>> =
-            Rc::new(RefCell::new(Map::begin((m.as_pointer()))));
-        let __end1: Value<BidirectionalIterator<(Value<i32>, Value<f64>)>> =
-            Rc::new(RefCell::new(Map::end((m.as_pointer()))));
+        object!(
+            __begin1,
+            (BidirectionalIterator<(Value<i32>, Value<f64>)>),
+            |__begin1| (__begin1.clone()).write(Map::begin((m.as_pointer())))
+        );
+        object!(
+            __end1,
+            (BidirectionalIterator<(Value<i32>, Value<f64>)>),
+            |__end1| (__end1.clone()).write(Map::end((m.as_pointer())))
+        );
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),

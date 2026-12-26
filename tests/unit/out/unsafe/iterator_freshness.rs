@@ -21,7 +21,8 @@ unsafe fn main_0() -> i32 {
         (vec_),
         ((4_usize),)
     ));
-    let mut it: RandomAccessIterator<i32> = CxxVector::begin((&mut vec_).bind_lvalue());
+    object!(it, (RandomAccessIterator<i32>), |it| (it)
+        .write(CxxVector::begin((&mut vec_).bind_lvalue())));
     {
         temporary!(__tmp_0: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         ({

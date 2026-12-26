@@ -25,12 +25,8 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let p: Value<Option<Value<Point>>> =
-        Rc::new(RefCell::new(Some(new_object::<Point, _, _>(Point {
-            x: 3,
-            y: 4,
-        }))));
-    let _dtor_p = DestroyGuard::new(&p);
+    object!(p, (Option<Value<Point>>), |p| (p.clone())
+        .write(Some(new_object::<Point, _, _>(Point { x: 3, y: 4 }))));
     {
         field!(({ (*p.borrow()).as_pointer() }), x).with_mut(|__v| *__v = *__v + 10)
     };

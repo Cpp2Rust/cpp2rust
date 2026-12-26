@@ -34,12 +34,12 @@ impl Holder {
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Holder>) {
         let _a0 = _a0.as_pointer();
-        field!(this, data)
+        (field_ptr!(this, data))
             .write(field!(_a0, data).with_mut(|__v: &mut Option<Value<Data>>| __v.take()));
         field!(this, n).write({ (*_a0.upgrade().deref()).n });
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, data).write(None);
+        (field_ptr!(this, data)).write(None);
         field!(this, n).write(0_i32);
     }
 }

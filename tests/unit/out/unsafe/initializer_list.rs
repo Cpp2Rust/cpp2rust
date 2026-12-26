@@ -11,7 +11,17 @@ pub unsafe fn f_0(bytes: ParameterObject<CxxInitializerList<i32>>) -> usize {
     let bytes = (bytes.as_ptr() as *mut CxxInitializerList<i32>);
     let mut buf: *mut CxxVector<i32> = {
         let __p: *mut CxxVector<i32> = Box::leak(Box::new(<CxxVector<i32>>::zero_init()));
-        Constructor::construct((__p), ((&mut ((*bytes).clone())).bind_parameter_object(),));
+        {
+            temporary!(__tmp_0: CxxInitializerList<i32> = ZeroInitialization::zero_init());
+            Constructor::construct(
+                (__p),
+                ((temporary!(
+                    __tmp_0,
+                    Constructor::construct((&raw mut __tmp_0), ((bytes).bind_lvalue_const(),))
+                ))
+                .bind_parameter_object(),),
+            )
+        };
         __p
     };
     let mut n: usize = CxxInitializerList::size((bytes).bind_lvalue_const());
@@ -32,17 +42,17 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     {
-        temporary!(__tmp_1: [ i32 ; 3] = ZeroInitialization::zero_init());
-        temporary!(__tmp_0: CxxInitializerList<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: [ i32 ; 3] = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: CxxInitializerList<i32> = ZeroInitialization::zero_init());
         assert!(
             (({
                 temporary!(
-                    __tmp_0 = CxxInitializerList::new(
-                        (temporary!(__tmp_1 = [1, 2, 3,]) as *const i32),
+                    __tmp_1 = CxxInitializerList::new(
+                        (temporary!(__tmp_2 = [1, 2, 3,]) as *const i32),
                         3
                     )
                 );
-                f_0(ParameterObject::bind(&mut __tmp_0))
+                f_0(ParameterObject::bind(&mut __tmp_1))
             }) == (3_usize))
         )
     };
@@ -60,9 +70,9 @@ unsafe fn main_0() -> i32 {
             + (*CxxVector::element((&mut v).bind_lvalue(), (2_usize))))
             == (15))
     );
-    temporary!(__tmp_2: [ i32 ; 2] = ZeroInitialization::zero_init());
+    temporary!(__tmp_3: [ i32 ; 2] = ZeroInitialization::zero_init());
     let mut l: CxxInitializerList<i32> =
-        CxxInitializerList::new((temporary!(__tmp_2 = [7, 8,]) as *const i32), 2);
+        CxxInitializerList::new((temporary!(__tmp_3 = [7, 8,]) as *const i32), 2);
     assert!(((CxxInitializerList::size((&mut l).bind_lvalue_const())) == (2_usize)));
     return 0;
 }

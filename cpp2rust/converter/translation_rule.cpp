@@ -330,12 +330,6 @@ void ExprRule::dump() const {
   }
 }
 
-bool ExprRule::usesRet() const {
-  return AnyFragment(body, [](const BodyFragment &frag) {
-    return std::holds_alternative<RetFragment>(frag);
-  });
-}
-
 const std::vector<BodyFragment> *ExprRule::refExprOperand() const {
   if (body.empty()) {
     return nullptr;

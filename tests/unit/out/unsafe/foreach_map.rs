@@ -14,8 +14,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut m: Map<i32, (i32, f64)> = Map::new();
-    let _dtor_m = DestroyGuard::new(&raw mut m);
+    object!(m, (Map<i32, (i32, f64)>), |m| (m).write(Map::new()));
     {
         let mut i: i32 = 0;
         let mut k: i32 = 100;
@@ -31,8 +30,12 @@ unsafe fn main_0() -> i32 {
     }
     let mut sum: f64 = 0_f64;
     {
-        let mut __begin1: BidirectionalIterator<(i32, f64)> = (m).begin();
-        let mut __end1: BidirectionalIterator<(i32, f64)> = (m).end();
+        object!(__begin1, (BidirectionalIterator<(i32, f64)>), |__begin1| {
+            (__begin1).write((m).begin())
+        });
+        object!(__end1, (BidirectionalIterator<(i32, f64)>), |__end1| {
+            (__end1).write((m).end())
+        });
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
@@ -44,8 +47,12 @@ unsafe fn main_0() -> i32 {
         }
     }
     {
-        let mut __begin1: BidirectionalIterator<(i32, f64)> = (m).begin();
-        let mut __end1: BidirectionalIterator<(i32, f64)> = (m).end();
+        object!(__begin1, (BidirectionalIterator<(i32, f64)>), |__begin1| {
+            (__begin1).write((m).begin())
+        });
+        object!(__end1, (BidirectionalIterator<(i32, f64)>), |__end1| {
+            (__end1).write((m).end())
+        });
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
@@ -63,8 +70,12 @@ unsafe fn main_0() -> i32 {
     }
     assert!(((sum) == (7475_f64)));
     {
-        let mut __begin1: BidirectionalIterator<(i32, f64)> = (m).begin();
-        let mut __end1: BidirectionalIterator<(i32, f64)> = (m).end();
+        object!(__begin1, (BidirectionalIterator<(i32, f64)>), |__begin1| {
+            (__begin1).write((m).begin())
+        });
+        object!(__end1, (BidirectionalIterator<(i32, f64)>), |__end1| {
+            (__end1).write((m).end())
+        });
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
@@ -82,8 +93,12 @@ unsafe fn main_0() -> i32 {
         }
     }
     {
-        let mut __begin1: BidirectionalIterator<(i32, f64)> = (m).begin();
-        let mut __end1: BidirectionalIterator<(i32, f64)> = (m).end();
+        object!(__begin1, (BidirectionalIterator<(i32, f64)>), |__begin1| {
+            (__begin1).write((m).begin())
+        });
+        object!(__end1, (BidirectionalIterator<(i32, f64)>), |__end1| {
+            (__end1).write((m).end())
+        });
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),

@@ -127,12 +127,11 @@ pub fn test_4() {
     object!(strings, (CxxVector<Vec<i8>>), |strings| {
         Constructor::construct((strings.clone()), ())
     });
-    let text: Value<Vec<i8>> = Rc::new(RefCell::new({
+    object!(text, (Vec<i8>), |text| {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"text")).to_c_bytes();
         __bytes.push(0);
-        __bytes
-    }));
-    let _dtor_text = DestroyGuard::new(&text);
+        (text.clone()).write(__bytes)
+    });
     CxxVector::push_back_rvalue(
         (strings.as_pointer()).bind_lvalue(),
         (text.as_pointer()).bind_rvalue(),

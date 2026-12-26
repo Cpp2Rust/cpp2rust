@@ -45,36 +45,41 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut tree: Option<Box<node_t>> = Some(new_object::<node_t, _, _>(node_t {
-        left: std::ptr::null_mut(),
-        right: std::ptr::null_mut(),
-        value: 0,
-    }));
-    let _dtor_tree = DestroyGuard::new(&raw mut tree);
-    let mut n1: Option<Box<node_t>> = Some(new_object::<node_t, _, _>(node_t {
-        left: std::ptr::null_mut(),
-        right: std::ptr::null_mut(),
-        value: 1,
-    }));
-    let _dtor_n1 = DestroyGuard::new(&raw mut n1);
-    let mut n2: Option<Box<node_t>> = Some(new_object::<node_t, _, _>(node_t {
-        left: std::ptr::null_mut(),
-        right: std::ptr::null_mut(),
-        value: 2,
-    }));
-    let _dtor_n2 = DestroyGuard::new(&raw mut n2);
-    let mut n3: Option<Box<node_t>> = Some(new_object::<node_t, _, _>(node_t {
-        left: std::ptr::null_mut(),
-        right: std::ptr::null_mut(),
-        value: 3,
-    }));
-    let _dtor_n3 = DestroyGuard::new(&raw mut n3);
-    let mut n4: Option<Box<node_t>> = Some(new_object::<node_t, _, _>(node_t {
-        left: std::ptr::null_mut(),
-        right: std::ptr::null_mut(),
-        value: 4,
-    }));
-    let _dtor_n4 = DestroyGuard::new(&raw mut n4);
+    object!(tree, (Option<Box<node_t>>), |tree| (tree).write(Some(
+        new_object::<node_t, _, _>(node_t {
+            left: std::ptr::null_mut(),
+            right: std::ptr::null_mut(),
+            value: 0,
+        })
+    )));
+    object!(n1, (Option<Box<node_t>>), |n1| (n1).write(Some(
+        new_object::<node_t, _, _>(node_t {
+            left: std::ptr::null_mut(),
+            right: std::ptr::null_mut(),
+            value: 1,
+        })
+    )));
+    object!(n2, (Option<Box<node_t>>), |n2| (n2).write(Some(
+        new_object::<node_t, _, _>(node_t {
+            left: std::ptr::null_mut(),
+            right: std::ptr::null_mut(),
+            value: 2,
+        })
+    )));
+    object!(n3, (Option<Box<node_t>>), |n3| (n3).write(Some(
+        new_object::<node_t, _, _>(node_t {
+            left: std::ptr::null_mut(),
+            right: std::ptr::null_mut(),
+            value: 3,
+        })
+    )));
+    object!(n4, (Option<Box<node_t>>), |n4| (n4).write(Some(
+        new_object::<node_t, _, _>(node_t {
+            left: std::ptr::null_mut(),
+            right: std::ptr::null_mut(),
+            value: 4,
+        })
+    )));
     let mut ptr1: *mut node_t = (&mut (*(tree).as_deref().map_or(::std::ptr::null_mut(), |v| {
         v as *const node_t as *mut node_t
     })) as *mut node_t);

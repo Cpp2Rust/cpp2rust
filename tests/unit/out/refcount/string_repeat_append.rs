@@ -87,14 +87,13 @@ fn main_0() -> i32 {
                                 let mut shrink: i32 = 0;
                                 'loop_: while (shrink < 2) {
                                     'for_body: {
-                                        let s: Value<Vec<i8>> = Rc::new(RefCell::new(
+                                        object!(s, (Vec<i8>), |s| (s.clone()).write(
                                             vec![('x' as i8); (length) as usize]
                                                 .iter()
                                                 .cloned()
                                                 .chain(std::iter::once(0))
                                                 .collect(),
                                         ));
-                                        let _dtor_s = DestroyGuard::new(&s);
                                         {
                                             let mut i: usize = 0_usize;
                                             'loop_: while (i < length) {
@@ -165,12 +164,11 @@ fn main_0() -> i32 {
             }
         }
     }
-    let unboxed: Value<Vec<i8>> = Rc::new(RefCell::new({
+    object!(unboxed, (Vec<i8>), |unboxed| {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"a")).to_c_bytes();
         __bytes.push(0);
-        __bytes
-    }));
-    let _dtor_unboxed = DestroyGuard::new(&unboxed);
+        (unboxed.clone()).write(__bytes)
+    });
     unboxed.with_mut(|__b0| {
         (*__b0).pop();
         (*__b0).resize((*__b0).len() + (2_usize), ('b' as i8));
@@ -183,12 +181,11 @@ fn main_0() -> i32 {
             })
         })
     );
-    let indirect: Value<Vec<i8>> = Rc::new(RefCell::new({
+    object!(indirect, (Vec<i8>), |indirect| {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"c")).to_c_bytes();
         __bytes.push(0);
-        __bytes
-    }));
-    let _dtor_indirect = DestroyGuard::new(&indirect);
+        (indirect.clone()).write(__bytes)
+    });
     ({ append_to_reference_0(LvalueRef::bind(indirect.as_pointer())) });
     assert!(
         ({
@@ -210,12 +207,11 @@ fn main_0() -> i32 {
             })
         })
     );
-    let chained: Value<Vec<i8>> = Rc::new(RefCell::new({
+    object!(chained, (Vec<i8>), |chained| {
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"a")).to_c_bytes();
         __bytes.push(0);
-        __bytes
-    }));
-    let _dtor_chained = DestroyGuard::new(&chained);
+        (chained.clone()).write(__bytes)
+    });
     {
         chained.with_mut(|__b0| {
             (*__b0).pop();

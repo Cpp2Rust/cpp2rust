@@ -30,12 +30,12 @@ pub fn total_2(v: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
     let v = v.as_pointer();
     let mut s: i32 = 0;
     {
-        let __begin1: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(
-            CxxVector::begin_const(((v).clone()).bind_lvalue_const()),
-        ));
-        let __end1: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::end_const(
-            ((v).clone()).bind_lvalue_const(),
-        )));
+        object!(__begin1, (RandomAccessIterator<i32>), |__begin1| (__begin1
+            .clone())
+        .write(CxxVector::begin_const(((v).clone()).bind_lvalue_const())));
+        object!(__end1, (RandomAccessIterator<i32>), |__end1| (__end1
+            .clone())
+        .write(CxxVector::end_const(((v).clone()).bind_lvalue_const())));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),

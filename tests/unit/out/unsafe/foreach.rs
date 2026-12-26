@@ -26,8 +26,10 @@ unsafe fn main_0() -> i32 {
     }
     let mut sum: i32 = 0;
     {
-        let mut __begin1: RandomAccessIterator<i32> = CxxVector::begin((&mut v).bind_lvalue());
-        let mut __end1: RandomAccessIterator<i32> = CxxVector::end((&mut v).bind_lvalue());
+        object!(__begin1, (RandomAccessIterator<i32>), |__begin1| (__begin1)
+            .write(CxxVector::begin((&mut v).bind_lvalue())));
+        object!(__end1, (RandomAccessIterator<i32>), |__end1| (__end1)
+            .write(CxxVector::end((&mut v).bind_lvalue())));
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),

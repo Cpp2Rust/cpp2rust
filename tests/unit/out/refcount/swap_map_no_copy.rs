@@ -340,10 +340,11 @@ pub struct Owner {
 impl Owner {
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Owner>) {
         let _a0 = _a0.as_pointer();
-        field!(this, p).write(field!(_a0, p).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
+        (field_ptr!(this, p))
+            .write(field!(_a0, p).with_mut(|__v: &mut Option<Value<i32>>| __v.take()));
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        field!(this, p).write(None);
+        (field_ptr!(this, p)).write(None);
     }
 }
 pub fn main() {
@@ -359,8 +360,9 @@ fn main_0() -> i32 {
     );
     assert!((({ (*a.borrow()).v } == 2) && ({ (*b.borrow()).v } == 1)));
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    let m1: Value<Map<i32, (Value<i32>, Value<Tracked>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_m1 = DestroyGuard::new(&m1);
+    object!(m1, (Map<i32, (Value<i32>, Value<Tracked>)>), |m1| (m1
+        .clone())
+    .write(Map::new()));
     {
         temporary!(__tmp_4: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_6: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -395,8 +397,9 @@ fn main_0() -> i32 {
             )
         })
     };
-    let m2: Value<Map<i32, (Value<i32>, Value<Tracked>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_m2 = DestroyGuard::new(&m2);
+    object!(m2, (Map<i32, (Value<i32>, Value<Tracked>)>), |m2| (m2
+        .clone())
+    .write(Map::new()));
     {
         temporary!(__tmp_10: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_12: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -676,42 +679,43 @@ fn main_0() -> i32 {
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let maps: Value<Box<[Map<i32, (Value<i32>, Value<Tracked>)>]>> = Rc::new(RefCell::new(
-        (0..2)
-            .map(|_| Map::new())
-            .collect::<Box<[Map<i32, (Value<i32>, Value<Tracked>)>]>>(),
+        (0..2).map(|_| ZeroInitialization::zero_init()).collect(),
     ));
+    for __tmp_20 in 0..2 {
+        (maps.as_pointer().decay().offset(__tmp_20)).write(Map::new());
+    }
     let _dtor_maps = DestroyGuard::new(&maps);
     {
-        temporary!(__tmp_20: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_22: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_21: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_23: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            temporary!(__tmp_20, Tracked::constructor_2(__tmp_20.as_pointer(), 1));
+            temporary!(__tmp_21, Tracked::constructor_2(__tmp_21.as_pointer(), 1));
             assign!(
-                *match (temporary!(__tmp_22 = Rc::new(RefCell::new(1))),) {
-                    (__tmp_21,) => {
+                *match (temporary!(__tmp_23 = Rc::new(RefCell::new(1))),) {
+                    (__tmp_22,) => {
                         ({
                             ((*maps.borrow_mut())[(0) as usize])
-                                .subscript_move((__tmp_21), || <Tracked>::default_constructed())
+                                .subscript_move((__tmp_22), || <Tracked>::default_constructed())
                         })
                     }
-                } = RvalueRef(__tmp_20)
+                } = RvalueRef(__tmp_21)
             )
         })
     };
     {
-        temporary!(__tmp_23: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_25: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_24: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_26: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
-            temporary!(__tmp_23, Tracked::constructor_2(__tmp_23.as_pointer(), 2));
+            temporary!(__tmp_24, Tracked::constructor_2(__tmp_24.as_pointer(), 2));
             assign!(
-                *match (temporary!(__tmp_25 = Rc::new(RefCell::new(2))),) {
-                    (__tmp_24,) => {
+                *match (temporary!(__tmp_26 = Rc::new(RefCell::new(2))),) {
+                    (__tmp_25,) => {
                         ({
                             ((*maps.borrow_mut())[(1) as usize])
-                                .subscript_move((__tmp_24), || <Tracked>::default_constructed())
+                                .subscript_move((__tmp_25), || <Tracked>::default_constructed())
                         })
                     }
-                } = RvalueRef(__tmp_23)
+                } = RvalueRef(__tmp_24)
             )
         })
     };
@@ -722,10 +726,10 @@ fn main_0() -> i32 {
     assert!(
         ((((*maps.borrow())[(0) as usize]).len() == 1_usize)
             && (match ((Rc::new(RefCell::new(2))).as_pointer(),) {
-                (__tmp_26,) => {
+                (__tmp_27,) => {
                     ({
                         ((*maps.borrow_mut())[(0) as usize])
-                            .subscript_move((__tmp_26), || <Tracked>::default_constructed())
+                            .subscript_move((__tmp_27), || <Tracked>::default_constructed())
                     })
                 }
             }
@@ -735,10 +739,10 @@ fn main_0() -> i32 {
     assert!(
         ((((*maps.borrow())[(1) as usize]).len() == 1_usize)
             && (match ((Rc::new(RefCell::new(1))).as_pointer(),) {
-                (__tmp_27,) => {
+                (__tmp_28,) => {
                     ({
                         ((*maps.borrow_mut())[(1) as usize])
-                            .subscript_move((__tmp_27), || <Tracked>::default_constructed())
+                            .subscript_move((__tmp_28), || <Tracked>::default_constructed())
                     })
                 }
             }
@@ -832,14 +836,12 @@ fn main_0() -> i32 {
     assert!(({ (*mv1.borrow()).v } == 2));
     assert!(({ swapped_once_6() }));
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    let o1: Value<Owner> = Rc::new(RefCell::new(Owner {
-        p: Some(new_object::<i32, _, _>(1)),
-    }));
-    let _dtor_o1 = DestroyGuard::new(&o1);
-    let o2: Value<Owner> = Rc::new(RefCell::new(Owner {
-        p: Some(new_object::<i32, _, _>(2)),
-    }));
-    let _dtor_o2 = DestroyGuard::new(&o2);
+    object!(o1, (Owner), |o1| {
+        (field_ptr!(o1.clone(), p)).write(Some(new_object::<i32, _, _>(1)));
+    });
+    object!(o2, (Owner), |o2| {
+        (field_ptr!(o2.clone(), p)).write(Some(new_object::<i32, _, _>(2)));
+    });
     swap(
         (o1.as_pointer()).bind_lvalue(),
         (o2.as_pointer()).bind_lvalue(),

@@ -151,8 +151,6 @@ struct ExprRule {
   bool returns_place = false;
 
   void dump() const;
-  // Whether the body constructs the result in the storage that ret points to.
-  bool usesRet() const;
   // The operand of the reference that the body ends with, if it returns one.
   const std::vector<BodyFragment> *refExprOperand() const;
   // The statements of the body that compute the reference it returns.

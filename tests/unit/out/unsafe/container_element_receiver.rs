@@ -36,11 +36,19 @@ pub unsafe fn sum_1(v: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
     let v = (v.as_ptr() as *const CxxVector<i32>);
     let mut total: i32 = 0;
     {
-        let mut it: RandomAccessIterator<i32> = CxxVector::begin_const((v).bind_lvalue_const());
-        'loop_: while NotEqualComparable::is_not_equal(
-            (&mut it).bind_lvalue_const(),
-            (&mut (CxxVector::end_const((v).bind_lvalue_const()))).bind_lvalue_const(),
-        ) {
+        object!(it, (RandomAccessIterator<i32>), |it| (it)
+            .write(CxxVector::begin_const((v).bind_lvalue_const())));
+        'loop_: while {
+            temporary!(__tmp_0: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+            NotEqualComparable::is_not_equal(
+                (&mut it).bind_lvalue_const(),
+                (temporary!(
+                    __tmp_0,
+                    (&raw mut __tmp_0).write(CxxVector::end_const((v).bind_lvalue_const()))
+                ))
+                .bind_lvalue_const(),
+            )
+        } {
             'for_body: {
                 total += (*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr()
                     as *const i32));
@@ -87,22 +95,23 @@ unsafe fn main_0() -> i32 {
             .bind_lvalue(),
     )) = 7;
     assert!(((*CxxVector::element((&mut h.vec_).bind_lvalue(), (0_usize))) == (7)));
-    let mut m: Map<i32, (i32, CxxVector<i32>)> = Map::new();
-    let _dtor_m = DestroyGuard::new(&raw mut m);
+    object!(m, (Map<i32, (i32, CxxVector<i32>)>), |m| (m)
+        .write(Map::new()));
     CxxVector::push_back_rvalue(
         (&mut (*(m).subscript_move((&mut (1)), || ZeroInitialization::zero_init()))).bind_lvalue(),
         (&mut (8)).bind_rvalue(),
     );
     {
-        temporary!(__tmp_0: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         assert!(
             ((*((Indirection::indirection(
                 (temporary!(
-                    __tmp_0 = CxxVector::begin(
+                    __tmp_1,
+                    (&raw mut __tmp_1).write(CxxVector::begin(
                         (&mut (*(m)
                             .subscript_move((&mut (1)), || ZeroInitialization::zero_init())))
                             .bind_lvalue()
-                    )
+                    ))
                 ))
                 .bind_lvalue_const()
             ))

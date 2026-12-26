@@ -22,26 +22,27 @@ fn t4<T1: ByteRepr>() -> Ptr<T1> {
     Ptr::null()
 }
 
-fn f1<T1: CppArray<T2>, T2: DefaultConstructible + ZeroInitialization>(
+fn f1<T1: CppArray<T2>, T2: DefaultConstructible + ZeroInitialization + ByteRepr>(
+    ret: Ptr<Option<Value<Box<[T2]>>>>,
     a0: usize,
-) -> Option<Value<Box<[T2]>>> {
-    Some(Rc::new(RefCell::new(
+) {
+    ret.write(Some(Rc::new(RefCell::new(
         (0..a0)
             .map(|_| <T2>::default_constructed())
             .collect::<Box<[_]>>(),
-    )))
+    ))))
 }
 
 fn f2<T1: ByteRepr>(a0: Option<Value<T1>>) -> Ptr<T1> {
     a0.as_pointer()
 }
 
-fn f3<T1: ByteRepr>(a0: Ptr<T1>) -> Option<Value<T1>> {
-    a0.to_owned_opt()
+fn f3<T1: ByteRepr>(ret: Ptr<Option<Value<T1>>>, a0: Ptr<T1>) {
+    ret.write(a0.to_owned_opt())
 }
 
-fn f4<T1: ByteRepr>(a0: Ptr<T1>) -> Option<Value<Box<[T1]>>> {
-    a0.to_owned_opt()
+fn f4<T1: ByteRepr>(ret: Ptr<Option<Value<Box<[T1]>>>>, a0: Ptr<T1>) {
+    ret.write(a0.to_owned_opt())
 }
 
 fn f5<T1: ByteRepr>(a0: Ptr<Option<Value<T1>>>, a1: Ptr<T1>) {
@@ -56,10 +57,11 @@ fn f7<T1: ByteRepr>(a0: Option<Value<Box<[T1]>>>) -> Ptr<T1> {
     a0.decay()
 }
 
-fn f8<T1: ConstructibleFrom<T2, OrphanRuleMarker> + ZeroInitialization, T2>(
+fn f8<T1: ConstructibleFrom<T2, OrphanRuleMarker> + ZeroInitialization + ByteRepr, T2>(
+    ret: Ptr<Option<Value<T1>>>,
     a0: T2,
-) -> Option<Value<T1>> {
-    Some(new_object::<T1, _, _>(a0))
+) {
+    ret.write(Some(new_object::<T1, _, _>(a0)))
 }
 
 fn f9<T1: ByteRepr>(a0: Ptr<Option<Value<Box<[T1]>>>>) {
@@ -70,20 +72,20 @@ fn f16<T1: ByteRepr>(a0: Ptr<Option<Value<T1>>>) {
     a0.write(None)
 }
 
-fn f10<T1>() -> Option<Value<T1>> {
-    None
+fn f10<T1: ByteRepr>(ret: Ptr<Option<Value<T1>>>) {
+    ret.write(None)
 }
 
-fn f11<T1>() -> Option<Value<Box<[T1]>>> {
-    None
+fn f11<T1: ByteRepr>(ret: Ptr<Option<Value<Box<[T1]>>>>) {
+    ret.write(None)
 }
 
-fn f12<T1>(a0: &mut Option<Value<T1>>) -> Option<Value<T1>> {
-    a0.take()
+fn f12<T1: ByteRepr>(ret: Ptr<Option<Value<T1>>>, a0: &mut Option<Value<T1>>) {
+    ret.write(a0.take())
 }
 
-fn f13<T1>(a0: &mut Option<Value<Box<[T1]>>>) -> Option<Value<Box<[T1]>>> {
-    a0.take()
+fn f13<T1: ByteRepr>(ret: Ptr<Option<Value<Box<[T1]>>>>, a0: &mut Option<Value<Box<[T1]>>>) {
+    ret.write(a0.take())
 }
 
 fn f14<'a, T1>(

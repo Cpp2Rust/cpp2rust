@@ -11,8 +11,8 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let a: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_a = DestroyGuard::new(&a);
+    object!(a, (Map<i32, (Value<i32>, Value<i32>)>), |a| (a.clone())
+        .write(Map::new()));
     {
         temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(__tmp_1 = Rc::new(RefCell::new(1))),) {
@@ -39,8 +39,8 @@ fn main_0() -> i32 {
         .read())
             == 10)
     );
-    let x: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_x = DestroyGuard::new(&x);
+    object!(x, (Map<i32, (Value<i32>, Value<i32>)>), |x| (x.clone())
+        .write(Map::new()));
     {
         temporary!(__tmp_6: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(__tmp_6 = Rc::new(RefCell::new(2))),) {
