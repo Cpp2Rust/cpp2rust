@@ -196,7 +196,7 @@ fn f29(a0: &mut Vec<i8>, a1: Vec<i8>) -> &mut Vec<i8> {
 }
 
 fn f30<'a>(a0: &'a mut Vec<i8>, a1: Ptr<Vec<i8>>) -> &'a mut Vec<i8> {
-    *a0 = move_constructed(&a1);
+    *a0 = a1.with_mut(|__v| std::mem::replace(__v, vec![0]));
     a0
 }
 
