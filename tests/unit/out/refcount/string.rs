@@ -592,7 +592,7 @@ fn main_0() -> i32 {
     );
     {
         ({
-            (*chained.borrow_mut()) = ({ std::mem::replace(&mut (*once.borrow_mut()), vec![0]) });
+            (*chained.borrow_mut()) = ({ std::mem::take(&mut (*once.borrow_mut())) });
         });
         chained.with_mut(|__b0| {
             (*__b0).pop();

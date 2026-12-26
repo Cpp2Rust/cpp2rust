@@ -106,7 +106,7 @@ fn main_0() -> i32 {
     }));
     let _dtor_assigned = DestroyGuard::new(&assigned);
     {
-        (*assigned.borrow_mut()) = ({ std::mem::replace(&mut (*long_word.borrow_mut()), vec![0]) });
+        (*assigned.borrow_mut()) = ({ std::mem::take(&mut (*long_word.borrow_mut())) });
     };
     ({
         print_moved_from_0(
@@ -124,8 +124,7 @@ fn main_0() -> i32 {
     let assigned_short: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
     let _dtor_assigned_short = DestroyGuard::new(&assigned_short);
     {
-        (*assigned_short.borrow_mut()) =
-            ({ std::mem::replace(&mut (*short_word.borrow_mut()), vec![0]) });
+        (*assigned_short.borrow_mut()) = ({ std::mem::take(&mut (*short_word.borrow_mut())) });
     };
     ({
         print_moved_from_0(

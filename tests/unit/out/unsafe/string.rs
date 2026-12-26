@@ -653,7 +653,7 @@ unsafe fn main_0() -> i32 {
     );
     {
         ({
-            (chained) = (std::mem::replace(&mut once, vec![0]));
+            (chained) = (std::mem::take(&mut once));
         });
         {
             (chained).splice((chained).len().saturating_sub(1)..(chained).len(), {

@@ -53,8 +53,7 @@ pub unsafe fn test_1() {
     )
     .to_vec();
     let _dtor_text = DestroyGuard::new(&raw mut text);
-    let mut moved_text: (Vec<libc::c_char>, i32) =
-        ((std::mem::replace(&mut *&mut text, vec![0])), (2));
+    let mut moved_text: (Vec<libc::c_char>, i32) = ((cpp_move!(&mut text)), (2));
     let _dtor_moved_text = DestroyGuard::new(&raw mut moved_text);
     assert!(
         (((moved_text).0) == {
