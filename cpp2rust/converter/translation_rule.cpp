@@ -33,8 +33,6 @@ TypeInfo ParseTypeInfoJSON(const llvm::json::Object &obj) {
   TypeInfo info;
   if (auto ty = obj.getString("type"))
     info.type = ty->str();
-  if (auto cpp_type = obj.getString("cpp_type"))
-    info.cpp_type = cpp_type->str();
   if (auto v = obj.getBoolean("is_refcount_pointer"))
     info.is_refcount_pointer = *v;
   if (auto v = obj.getBoolean("is_unsafe_pointer"))
@@ -204,9 +202,6 @@ std::vector<BodyFragment> ParseBodyFragmentsJSON(const llvm::json::Array &arr) {
       result.push_back(VaArgsFragment{});
     } else if (frag_obj->get("ret")) {
       result.push_back(RetFragment{});
-    } else if (frag_obj->get("init")) {
-      result.push_back(
-          InitFragment{frag_obj->getBoolean("conditional").value_or(false)});
     }
   }
   return result;
@@ -266,8 +261,6 @@ void TextFragment::dump() const { log() << "  text: \"" << text << "\"\n"; }
 
 void VaArgsFragment::dump() const { log() << "  va_args\n"; }
 
-void InitFragment::dump() const { log() << "  init\n"; }
-
 void RetFragment::dump() const { log() << "  ret\n"; }
 
 void PlaceholderFragment::dump() const {
@@ -321,42 +314,20 @@ void ExprRule::dump() const {
     return_type.dump();
     log() << '\n';
   }
-  i = 0;
-  for (auto &bounds : generics) {
-    log() << "  generic T" << ++i << ':';
-    for (auto &b : bounds) {
-      log() << ' ' << b.trait_name;
-      for (unsigned arg : b.args) {
-        log() << " T" << arg;
-      }
+  for (auto &b : bounds) {
+    log() << "  bound";
+    if (b.self.kind == BoundArg::Kind::kGeneric) {
+      log() << " T" << b.self.generic;
+    }
+    log() << ": " << b.trait_name;
+    for (unsigned arg : b.args) {
+      log() << " T" << arg;
     }
     log() << '\n';
   }
   for (const auto &frag : body) {
     BodyFragmentDump(frag);
   }
-}
-
-bool ExprRule::alwaysConstructsInit() const {
-  return AnyFragment(body, [](const BodyFragment &frag) {
-    auto *init = std::get_if<InitFragment>(&frag);
-    return init && !init->conditional;
-  });
-}
-
-unsigned ExprRule::initCopies() const {
-  unsigned copies = 0;
-  AnyFragment(body, [&](const BodyFragment &frag) {
-    copies += std::holds_alternative<InitFragment>(frag);
-    return false;
-  });
-  return copies;
-}
-
-bool ExprRule::usesInit() const {
-  return AnyFragment(body, [](const BodyFragment &frag) {
-    return std::holds_alternative<InitFragment>(frag);
-  });
 }
 
 const std::vector<BodyFragment> *ExprRule::refExprOperand() const {
@@ -417,7 +388,8 @@ std::vector<bool> ExprRule::argsToBind(clang::ASTContext &ctx,
       copies(args.size());
   unsigned position = 0;
   AnyFragment(body, [&](const BodyFragment &frag) {
-    if (auto *ph = std::get_if<PlaceholderFragment>(&frag)) {
+    if (auto *ph = std::get_if<PlaceholderFragment>(&frag);
+        ph && ph->n < args.size()) {
       if (uses[ph->n]++ == 0) {
         first[ph->n] = position;
       }
@@ -426,18 +398,6 @@ std::vector<bool> ExprRule::argsToBind(clang::ASTContext &ctx,
         ++uses[ph->n];
       }
       ++position;
-    } else if (auto *init = std::get_if<InitFragment>(&frag)) {
-      // init constructs from the trailing arguments at this position, but
-      // their evaluation belongs to the call even when construction is skipped.
-      for (size_t i = params.size(); i < args.size(); ++i) {
-        if (uses[i]++ == 0) {
-          first[i] = position;
-        }
-        if (init->conditional) {
-          ++uses[i];
-        }
-        ++position;
-      }
     }
     return false;
   });
@@ -448,9 +408,7 @@ std::vector<bool> ExprRule::argsToBind(clang::ASTContext &ctx,
   bool bind_rest = false;
   bool bind_before_unused = false;
   unsigned next_first = position;
-  bool init_args = usesInit();
-  auto num_args =
-      init_args ? args.size() : std::min(args.size(), params.size());
+  auto num_args = std::min(args.size(), params.size());
   for (auto k = num_args; k-- > 0;) {
     auto i = right_to_left ? num_args - 1 - k : k;
     auto *arg = args[i];
@@ -481,10 +439,10 @@ std::vector<bool> ExprRule::argsToBind(clang::ASTContext &ctx,
       bind_before_unused |= uses[i] == 0;
       // A temporary that a reference parameter is bound to would be
       // materialized before the call, out of order.
-      bind_rest |= uses[i] != 1 ||
-                   (i < params.size() && !temporaries_in_place &&
-                    takesTemporaryAddress(ctx, expr, i, arg)) ||
-                   (uses[i] == 1 && first[i] > next_first);
+      bind_rest |=
+          uses[i] != 1 ||
+          (!temporaries_in_place && takesTemporaryAddress(ctx, expr, i, arg)) ||
+          (uses[i] == 1 && first[i] > next_first);
       bind[i] = bind_rest;
       if (uses[i] == 1) {
         next_first = std::min(next_first, first[i]);
@@ -519,9 +477,8 @@ bool ExprRule::isFlatExpression() const {
 
 bool ExprRule::takesAddress(clang::ASTContext &ctx, const clang::Expr *expr,
                             unsigned i, const clang::Expr *arg) const {
-  // An init pack forwards references to its arguments, not their values.
   if (i >= params.size()) {
-    return usesInit();
+    return false;
   }
   if (!RuleRegistry::ParamIsPointer(ctx, expr, i)) {
     return false;
@@ -592,39 +549,27 @@ void TypeRule::dump() const {
   }
 }
 
-static std::vector<std::vector<Bound>>
-ParseGenericsJSON(const llvm::json::Object &obj) {
-  std::vector<std::vector<Bound>> all;
-  if (auto *generics = obj.getObject("generics")) {
-    for (auto &[key, val] : *generics) {
-      auto *arr = val.getAsArray();
-      if (!arr) {
-        continue;
-      }
-      std::vector<Bound> bounds;
-      for (auto &b : *arr) {
-        auto *bound = b.getAsObject();
-        if (!bound) {
-          continue;
-        }
-        Bound parsed;
-        parsed.trait_name = bound->getString("trait").value_or("").str();
-        if (auto *args = bound->getArray("args")) {
-          for (auto &arg : *args) {
-            parsed.types.push_back(ParseBoundArgJSON(arg));
-            if (parsed.types.back().kind == BoundArg::Kind::kGeneric) {
-              parsed.args.push_back(parsed.types.back().generic);
-            }
+static std::vector<Bound> ParseBoundsJSON(const llvm::json::Object &obj) {
+  std::vector<Bound> bounds;
+  if (auto *arr = obj.getArray("bounds")) {
+    for (auto &b : *arr) {
+      auto *bound = b.getAsObject();
+      assert(bound);
+      Bound parsed;
+      parsed.self = ParseBoundArgJSON(*bound->get("self"));
+      parsed.trait_name = bound->getString("trait").value_or("").str();
+      if (auto *args = bound->getArray("args")) {
+        for (auto &arg : *args) {
+          parsed.types.push_back(ParseBoundArgJSON(arg));
+          if (parsed.types.back().kind == BoundArg::Kind::kGeneric) {
+            parsed.args.push_back(parsed.types.back().generic);
           }
         }
-        bounds.push_back(std::move(parsed));
       }
-      size_t id = atoi(llvm::StringRef(key).data() + 1) - 1; // starts in T1
-      all.resize(std::max(all.size(), id + 1));
-      all[id] = std::move(bounds);
+      bounds.push_back(std::move(parsed));
     }
   }
-  return all;
+  return bounds;
 }
 
 ExprRule ParseExprRuleJSON(const llvm::json::Object &obj) {
@@ -633,10 +578,6 @@ ExprRule ParseExprRuleJSON(const llvm::json::Object &obj) {
   if (auto *params = obj.getObject("params")) {
     for (auto &[key, val] : *params) {
       if (auto *param_obj = val.getAsObject()) {
-        if (key == "init") {
-          ir.init = ParseTypeInfoJSON(*param_obj);
-          continue;
-        }
         if (key == "ret") {
           ir.ret = ParseTypeInfoJSON(*param_obj);
           continue;
@@ -664,7 +605,7 @@ ExprRule ParseExprRuleJSON(const llvm::json::Object &obj) {
     ir.returns_place = *v;
   }
 
-  ir.generics = ParseGenericsJSON(obj);
+  ir.bounds = ParseBoundsJSON(obj);
 
   if (auto *body = obj.getArray("body")) {
     ir.body = ParseBodyFragmentsJSON(*body);
@@ -679,7 +620,7 @@ TypeRule ParseTypeRuleJSON(const llvm::json::Object &obj) {
     rule.initializer = ParseBodyFragmentsJSON(*init);
   if (auto generic = obj.getInteger("generic"))
     rule.generic = *generic;
-  rule.generics = ParseGenericsJSON(obj);
+  rule.bounds = ParseBoundsJSON(obj);
   rule.type_info = ParseTypeInfoJSON(obj);
   if (auto *defaulted = obj.getArray("defaulted")) {
     for (const auto &elem : *defaulted) {

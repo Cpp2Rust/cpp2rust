@@ -74,7 +74,9 @@ pub static mut member_4: std::cell::LazyCell<LifetimeTracked> =
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct HasStaticMember_int_ {}
+pub struct HasStaticMember_int_ {
+    __empty: u8,
+}
 pub static mut member_5: std::cell::LazyCell<LifetimeTracked> =
     std::cell::LazyCell::new(|| unsafe {
         {
@@ -96,7 +98,9 @@ pub static mut member_5: std::cell::LazyCell<LifetimeTracked> =
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct HasStaticMember_long_ {}
+pub struct HasStaticMember_long_ {
+    __empty: u8,
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();

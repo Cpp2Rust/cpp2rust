@@ -91,7 +91,9 @@ pub unsafe fn test_1() {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct p4_function_object_Descending {}
+pub struct p4_function_object_Descending {
+    __empty: u8,
+}
 impl p4_function_object_Descending {
     pub unsafe fn operator_call(
         this: LvalueRef<Const<Self>>,

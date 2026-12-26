@@ -57,31 +57,14 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            object!(i, ((i32, f64)), |i| match ((((Indirection::indirection(
-                (&mut __begin1).bind_lvalue_const()
-            ))
-            .as_ptr() as *mut (i32, f64))
-                as *const (i32, f64)),)
-            {
-                (__tmp_0,) => {
-                    {
-                        Constructor::construct(
-                            &raw mut (*(i)).0,
-                            (
-                                (&raw const (*(__tmp_0).bind_lvalue_const().as_const_ptr()).0)
-                                    .bind_lvalue_const(),
-                            ),
-                        );
-                        Constructor::construct(
-                            &raw mut (*(i)).1,
-                            (
-                                (&raw const (*(__tmp_0).bind_lvalue_const().as_const_ptr()).1)
-                                    .bind_lvalue_const(),
-                            ),
-                        );
-                    }
-                }
-            });
+            object!(i, ((i32, f64)), |i| Constructor::construct(
+                (i),
+                (
+                    ((Indirection::indirection((&mut __begin1).bind_lvalue_const())).as_ptr()
+                        as *mut (i32, f64))
+                        .bind_lvalue_const(),
+                )
+            ));
             sum += (((i).0) as f64);
         }
     }
@@ -97,31 +80,14 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            object!(i, ((i32, f64)), |i| match ((((Indirection::indirection(
-                (&mut __begin1).bind_lvalue_const()
-            ))
-            .as_ptr() as *mut (i32, f64))
-                as *const (i32, f64)),)
-            {
-                (__tmp_1,) => {
-                    {
-                        Constructor::construct(
-                            &raw mut (*(i)).0,
-                            (
-                                (&raw const (*(__tmp_1).bind_lvalue_const().as_const_ptr()).0)
-                                    .bind_lvalue_const(),
-                            ),
-                        );
-                        Constructor::construct(
-                            &raw mut (*(i)).1,
-                            (
-                                (&raw const (*(__tmp_1).bind_lvalue_const().as_const_ptr()).1)
-                                    .bind_lvalue_const(),
-                            ),
-                        );
-                    }
-                }
-            });
+            object!(i, ((i32, f64)), |i| Constructor::construct(
+                (i),
+                (
+                    ((Indirection::indirection((&mut __begin1).bind_lvalue_const())).as_ptr()
+                        as *mut (i32, f64))
+                        .bind_lvalue_const(),
+                )
+            ));
             (i).1 = (-1_i32 as f64);
             assert!((((i).1) == (-1_i32 as f64)));
         }

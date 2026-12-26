@@ -446,6 +446,12 @@ impl Constructor<(RvalueRef<Self>,)> for p2_push_back_throwing_move_not_copyable
         );
     }
 }
+impl Constructor<()> for p2_push_back_vector_of_vectors_Element {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
+}
 impl Constructor<(RvalueRef<Self>,)> for p5_erase_range_counts_Element {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
@@ -458,12 +464,6 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for p5_erase_range_counts_Element {
         let (args,) = __args;
         let args = (args.as_ptr() as *const Self);
         p5_erase_range_counts_Element::constructor_2(__return, LvalueRef::bind(args));
-    }
-}
-impl Constructor<()> for p2_push_back_vector_of_vectors_Element {
-    unsafe fn construct(__return: *mut Self, __args: ()) {
-        let () = __args;
-        __return.write(<Self>::default());
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for p2_push_back_vector_of_vectors_Element {

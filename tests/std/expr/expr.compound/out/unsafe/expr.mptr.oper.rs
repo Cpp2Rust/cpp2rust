@@ -115,13 +115,16 @@ pub static mut moveCount_10: std::cell::LazyCell<i32> = std::cell::LazyCell::new
 #[derive(TypeTraits)]
 #[is_copy_constructible]
 #[derive(CppRecord, TriviallyDefaultConstructible, Destructible, TriviallyDestructible)]
-pub struct p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {}
+pub struct p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
+    __empty: u8,
+}
 impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
     pub unsafe fn constructor_2(
         this: *mut Self,
         _a0: LvalueRef<Const<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>>,
     ) {
         let _a0 = (_a0.as_ptr() as *const p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves);
+        (&raw mut (*this).__empty).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut copyCount_9)).prefix_inc();
     }
     pub unsafe fn constructor_3(
@@ -129,6 +132,7 @@ impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
         _a0: RvalueRef<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>,
     ) {
         let _a0 = (_a0.as_ptr() as *mut p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves);
+        (&raw mut (*this).__empty).write(0);
         (*std::cell::LazyCell::force_mut(&mut *&raw mut moveCount_10)).prefix_inc();
     }
 }

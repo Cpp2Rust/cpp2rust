@@ -370,24 +370,6 @@ bool IsLibraryOnlySpecialization(const clang::FunctionDecl *decl) {
          HasLibraryInternalArgument(ctx, args->asArray());
 }
 
-bool IsStructLiteral(const clang::Expr *expr) {
-  expr = expr->IgnoreImplicit();
-  if (auto *cast = clang::dyn_cast<clang::CXXFunctionalCastExpr>(expr)) {
-    expr = cast->getSubExpr()->IgnoreImplicit();
-  }
-  auto *list = clang::dyn_cast<clang::InitListExpr>(expr);
-  if (!list) {
-    return false;
-  }
-  auto *syntactic = list->isSyntacticForm() ? list : list->getSyntacticForm();
-  if (auto *form = list->getSemanticForm()) {
-    list = form;
-  }
-  auto *record = list->getType()->getAsRecordDecl();
-  return record && IsUserDefinedDecl(record) && !list->isTransparent() &&
-         syntactic->getNumInits() != 0;
-}
-
 bool IsAbstractUserClass(const clang::RecordDecl *decl) {
   auto cxx = llvm::dyn_cast<clang::CXXRecordDecl>(decl);
   auto definition = cxx ? cxx->getDefinition() : nullptr;
@@ -2895,108 +2877,6 @@ bool EvaluateTypeTrait(clang::Sema &sema, clang::TypeTrait kind,
   return clang::cast<clang::TypeTraitExpr>(result.get())->getBoolValue();
 }
 
-static const clang::TypedefNameDecl *
-GetMemberTypedef(const clang::CXXRecordDecl *decl, llvm::StringRef name) {
-  for (auto *found : decl->lookup(&decl->getASTContext().Idents.get(name))) {
-    if (auto *type = clang::dyn_cast<clang::TypedefNameDecl>(found)) {
-      return type;
-    }
-  }
-  return nullptr;
-}
-
-static bool HasDefinedMemberFunction(const clang::CXXRecordDecl *decl,
-                                     llvm::StringRef name) {
-  for (auto *found : decl->lookup(&decl->getASTContext().Idents.get(name))) {
-    if (auto *function = clang::dyn_cast<clang::FunctionDecl>(found);
-        function && function->isDefined()) {
-      return true;
-    }
-  }
-  return false;
-}
-
-static bool GetAllocatorFact(clang::Sema &sema,
-                             const clang::CXXRecordDecl *decl,
-                             llvm::StringRef name, bool fallback) {
-  auto *member = GetMemberTypedef(decl, name);
-  if (!member) {
-    return fallback;
-  }
-  auto type = member->getUnderlyingType();
-  auto loc = member->getLocation();
-  [[maybe_unused]] bool complete = sema.isCompleteType(loc, type);
-  assert(complete);
-  clang::LookupResult result(sema, &sema.getASTContext().Idents.get("value"),
-                             loc, clang::Sema::LookupMemberName);
-  sema.LookupQualifiedName(result, type->getAsCXXRecordDecl());
-  auto *value = result.getAsSingle<clang::VarDecl>();
-  assert(value);
-  auto *evaluated = value->evaluateValue();
-  assert(evaluated);
-  return evaluated->getInt().getBoolValue();
-}
-
-bool IsCpp17Allocator(const clang::CXXRecordDecl *decl) {
-  return GetMemberTypedef(decl, "value_type") &&
-         HasDefinedMemberFunction(decl, "allocate") &&
-         HasDefinedMemberFunction(decl, "deallocate");
-}
-
-void InstantiateAllocatorMembers(clang::Sema &sema,
-                                 clang::CXXRecordDecl *decl) {
-  auto &idents = sema.getASTContext().Idents;
-  if (!clang::isa<clang::ClassTemplateSpecializationDecl>(decl) ||
-      !GetMemberTypedef(decl, "value_type") ||
-      decl->lookup(&idents.get("allocate")).empty() ||
-      decl->lookup(&idents.get("deallocate")).empty()) {
-    return;
-  }
-  TranslationUnitScope tu_scope(sema);
-  for (auto *name : {"allocate", "deallocate"}) {
-    for (auto *found : decl->lookup(&idents.get(name))) {
-      auto *method = clang::dyn_cast<clang::CXXMethodDecl>(found);
-      if (!method || method->isDefined()) {
-        continue;
-      }
-      auto *pattern = method->getTemplateInstantiationPattern();
-      if (!pattern || !pattern->isDefined()) {
-        continue;
-      }
-      clang::DiagnosticErrorTrap errors(sema.getDiagnostics());
-      clang::Sema::GlobalEagerInstantiationScope instantiations(
-          sema, /*Enabled=*/true, /*AtEndOfTU=*/false);
-      sema.InstantiateFunctionDefinition(decl->getLocation(), method);
-      instantiations.perform();
-      assert(!errors.hasErrorOccurred() && method->isDefined());
-    }
-  }
-}
-
-clang::QualType GetAllocatorMemberType(const clang::CXXRecordDecl *decl,
-                                       llvm::StringRef name) {
-  auto *member = GetMemberTypedef(decl, name);
-  return member ? member->getUnderlyingType() : clang::QualType();
-}
-
-std::vector<const char *>
-GetTrueAllocatorFacts(clang::Sema &sema, const clang::CXXRecordDecl *decl) {
-  auto is_empty =
-      EvaluateTypeTrait(sema, clang::UTT_IsEmpty,
-                        {sema.getASTContext().getCanonicalTagType(decl)});
-  std::vector<const char *> facts;
-  for (auto [name, fallback] :
-       {std::pair{"propagate_on_container_copy_assignment", false},
-        std::pair{"propagate_on_container_move_assignment", false},
-        std::pair{"propagate_on_container_swap", false},
-        std::pair{"is_always_equal", is_empty}}) {
-    if (GetAllocatorFact(sema, decl, name, fallback)) {
-      facts.push_back(name);
-    }
-  }
-  return facts;
-}
-
 clang::Expr *GetCallee(clang::CallExpr *expr) {
   if (auto op_call = clang::dyn_cast<clang::CXXOperatorCallExpr>(expr)) {
     if (op_call->getOperator() == clang::OO_Call) {
@@ -3321,6 +3201,13 @@ const clang::Expr *IgnoreTransparentStdCall(clang::ASTContext &ctx,
   return expr;
 }
 
+bool MayReferToObject(const clang::Expr *expr) {
+  auto type = expr->getType();
+  return expr->isGLValue() ||
+         !(type->isVoidType() || type->isArithmeticType() ||
+           type->isEnumeralType() || type->isNullPtrType());
+}
+
 bool IsTemporaryObject(clang::ASTContext &ctx, const clang::Expr *expr) {
   const auto *operand = IgnoreTransparentStdCall(ctx, expr);
   if (operand != expr) {
@@ -3330,6 +3217,12 @@ bool IsTemporaryObject(clang::ASTContext &ctx, const clang::Expr *expr) {
     return true;
   }
   return !expr->isLValue();
+}
+
+bool ReinterpretsObject(clang::ASTContext &ctx, const clang::CastExpr *expr) {
+  return expr->getCastKind() == clang::CK_LValueBitCast &&
+         !ctx.hasSameUnqualifiedType(expr->getType(),
+                                     expr->getSubExpr()->getType());
 }
 
 bool ContainsVAArgExpr(const clang::Stmt *stmt) {

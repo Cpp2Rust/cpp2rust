@@ -25,5 +25,11 @@ int main() {
   assert((int *)row == m[1] && *(int *)field == 7 && ((int *)&r.a)[2] == 9);
   void *v = &r.a;
   assert(v == (void *)r.a && v != (void *)row);
+
+  // Pointers to string literals.
+  const char (*lit)[4] = &"abc";
+  assert((*lit)[1] == 'b');
+  const char16_t (*lit16)[2] = &u"a";
+  assert((*lit16)[0] == u'a');
   return 0;
 }

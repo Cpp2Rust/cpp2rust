@@ -12,7 +12,9 @@ use std::rc::Rc;
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct Static {}
+pub struct Static {
+    __empty: u8,
+}
 impl Static {
     pub unsafe fn operator_call(mut a: i32, mut b: i32) -> i32 {
         return ((a) * (b));

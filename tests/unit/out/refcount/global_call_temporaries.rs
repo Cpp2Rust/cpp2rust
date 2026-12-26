@@ -222,6 +222,25 @@ thread_local!(
         ))
     };
 );
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(12)]
+pub struct Pair {
+    #[offset(0)]
+    pub first: i32,
+    #[offset(4)]
+    #[byte_size(8)]
+    #[array_len(2)]
+    pub rest: Box<[i32]>,
+}
+pub fn make_15(mut n: i32) -> Pair {
+    return Pair {
+        first: n,
+        rest: Box::<[_]>::from([(n + 1), (n + 2)]),
+    };
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -232,13 +251,47 @@ fn main_0() -> i32 {
     assert!((accumulated_5.with(|rc| *rc.borrow()) == 2));
     assert!((call_assigned_6.with(|rc| *rc.borrow()) == 5));
     assert!((aggregate_selected_9.with(|rc| *rc.borrow()) == 9));
-    assert!((aggregate_static_15.with(|rc| *rc.borrow()) == 17));
+    assert!((aggregate_static_16.with(|rc| *rc.borrow()) == 17));
     assert!((mapped_selected_12.with(|rc| *rc.borrow()) == 3_usize));
     assert!((({ get_13() }) == 7_usize));
+    {
+        let mut choose: i32 = 0;
+        'loop_: while (choose < 2) {
+            'for_body: {
+                object!(v, (CxxVector<i32>), |v| Constructor::construct(
+                    (v.clone()),
+                    ()
+                ));
+                {
+                    temporary!(__tmp_26: Value<Pair > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    temporary!(__tmp_28: Value<Pair > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+                    CxxVector::push_back_rvalue(
+                        (v.as_pointer()).bind_lvalue(),
+                        (if (choose != 0) {
+                            (match temporary!(__tmp_26 = Rc::new(RefCell::new(({ make_15(1,) })))) {
+                                __tmp_25 => field_ptr!(__tmp_25, first),
+                            })
+                        } else {
+                            (match temporary!(__tmp_28 = Rc::new(RefCell::new(({ make_15(2,) })))) {
+                                __tmp_27 => array_field_ptr!(__tmp_27, rest),
+                            })
+                            .offset((1) as isize)
+                        })
+                        .bind_rvalue(),
+                    )
+                };
+                assert!(
+                    ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).read())
+                        == (if (choose != 0) { 1 } else { 4 }))
+                );
+            }
+            choose.prefix_inc();
+        }
+    }
     return 0;
 }
 thread_local!(
-    static aggregate_static_15: Value<i32> = Rc::new(RefCell::new({
+    static aggregate_static_16: Value<i32> = Rc::new(RefCell::new({
         temporary!(__tmp_17: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_19: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_15: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));

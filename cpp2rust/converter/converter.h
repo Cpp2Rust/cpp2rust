@@ -25,6 +25,7 @@
 #include "converter/converter_lib.h"
 #include "converter/factory.h"
 #include "converter/lex.h"
+#include "converter/rules/registry.h"
 #include "converter/translation_rule.h"
 #include "logging.h"
 
@@ -90,7 +91,7 @@ public:
   void SetSema(clang::Sema &sema) { sema_ = &sema; }
 
   void SetRequirements(
-      const std::vector<const clang::FunctionDecl *> &requirements) {
+      const std::vector<RuleRegistry::RequirementImpl> &requirements) {
     requirements_ = &requirements;
   }
 
@@ -218,6 +219,11 @@ public:
   virtual void EmitRustUnion(clang::RecordDecl *decl);
 
   virtual bool EmitsReprCForRecords() const { return true; }
+
+  // Whether the struct has no fields but takes memory, as in C++, so that its
+  // objects have different addresses. It is given a field, since a struct
+  // without any has size 0 in Rust.
+  bool HasEmptyField(const clang::RecordDecl *decl) const;
 
   // CharRustType and CharRustTypeIsSigned should disappear after
   // https://github.com/Cpp2Rust/cpp2rust/issues/246
@@ -434,16 +440,19 @@ public:
   virtual std::string GetStoragePointerAsString(std::string object);
 
   std::vector<std::string>
-  GetRequirementTraitArgs(const clang::FunctionDecl *method);
+  GetRequirementTraitArgs(const RuleRegistry::RequirementImpl &impl);
 
-  std::string GetRequirementTraitPath(const clang::FunctionDecl *method,
-                                      std::vector<std::string> args);
+  std::string
+  GetRequirementTraitPath(const RuleRegistry::RequirementImpl &impl);
 
-  std::string GetRequirementImplHeader(const clang::FunctionDecl *method);
+  // Tells apart the impls for C++ types that are the same in Rust, if they
+  // select different constructors.
+  std::string GetOverloadTag(const RuleRegistry::RequirementImpl &impl);
 
-  void EmitRequirementAliases(const clang::FunctionDecl *method);
+  void EmitRequirementAliases(const RuleRegistry::RequirementImpl &impl);
 
-  void EmitRequirementMethod(const clang::FunctionDecl *method);
+  void EmitRequirementMethod(const clang::FunctionDecl *method,
+                             const std::string &overload_tag);
 
   virtual const RecordTraitSpelling &
   GetRecordTraitSpelling(const RecordTrait &trait) const;
@@ -649,6 +658,15 @@ public:
   virtual bool VisitImplicitCastExpr(clang::ImplicitCastExpr *expr);
 
   virtual bool VisitExplicitCastExpr(clang::ExplicitCastExpr *expr);
+
+  // Converts expr, a pointer or a reference, and casts it with suffix, that of
+  // GetConstCastSuffix, if any.
+  void ConvertConstCast(clang::Expr *expr, const char *suffix);
+
+  // A pointer to the operand of a cast to a reference to another type, cast to
+  // a pointer to that type.
+  virtual std::string
+  ConvertReinterpretedPointer(clang::ExplicitCastExpr *expr);
 
   virtual bool VisitBinaryOperator(clang::BinaryOperator *expr);
   bool VisitCXXRewrittenBinaryOperator(clang::CXXRewrittenBinaryOperator *expr);
@@ -1121,9 +1139,6 @@ protected:
     bool by_value = false;
     // The value, or the pointer, is moved into the body of the rule.
     bool moved = false;
-    // Bound to an argument of the init of the rule, which may need a mapped
-    // move constructor when forwarding the original rvalue from its pointer.
-    bool init_arg = false;
   };
   std::unordered_map<const clang::VarDecl *, BoundVar> bound_vars_;
 
@@ -1136,9 +1151,6 @@ protected:
   // Whether the body of rule evaluates argument n once.
   static bool UsedOnce(const TranslationRule::ExprRule &rule, unsigned n);
 
-  // The variables bound to the objects that the init of rules construct.
-  std::unordered_map<const clang::Expr *, std::string> bound_inits_;
-
   // Updates the pointee using its previous value, borrowing it once.
   virtual std::string
   AssignPtrExpr(std::string_view ptr, clang::QualType type,
@@ -1147,12 +1159,9 @@ protected:
   std::string ConvertVariadicTail(clang::Expr *expr,
                                   llvm::ArrayRef<clang::Expr *> all_args);
 
-  std::string ConvertInitFragment(clang::Expr *expr,
-                                  llvm::ArrayRef<clang::Expr *> all_args);
-
-  clang::Expr *ConvertConstructFromArgs(clang::QualType type,
-                                        llvm::ArrayRef<clang::Expr *> args,
-                                        clang::SourceLocation loc);
+  std::string ConvertForwardedArgs(clang::Expr *expr,
+                                   llvm::ArrayRef<clang::Expr *> all_args,
+                                   unsigned first);
 
   void ConvertInit(clang::QualType type, clang::Expr *init);
 
@@ -1278,6 +1287,9 @@ protected:
            temp->getExtendingDecl() == extending_decl_;
   }
   bool inline_temporaries_ = false;
+  // The expression is translated to a statement or a block that ends before
+  // the full-expression, and its temporaries may be used after it.
+  bool temporaries_outlive_block_ = false;
 
   // Owning temporaries needed by references bound before a rule expansion.
   std::string *full_expression_temporaries_ = nullptr;
@@ -1397,6 +1409,8 @@ protected:
     std::string body;
   };
   static std::map<std::string, DeferredBlock> deferred_impls_;
+  // The constructors selected by C++ arguments that are the same in Rust.
+  static std::map<std::string, std::map<std::string, size_t>> overloads_;
 
   static DeferredBlock &DeferredImpl(std::string header);
 
@@ -1537,7 +1551,9 @@ private:
   std::string getIntegerLiteral(clang::IntegerLiteral *expr, bool incl_type,
                                 const clang::QualType *type = nullptr);
   const char *keyword_unsafe_;
-  const std::vector<const clang::FunctionDecl *> *requirements_ = nullptr;
+  const std::vector<RuleRegistry::RequirementImpl> *requirements_ = nullptr;
+  // Those that a call passes a tuple of arguments to.
+  std::unordered_set<const RuleRegistry::RequirementImpl *> forwarded_to_;
   const char *keyword_mut_;
   std::vector<ExprKind> curr_expr_kind_;
   static std::unordered_map<std::string, std::string> inner_structs_;

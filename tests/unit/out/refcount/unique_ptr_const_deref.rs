@@ -43,7 +43,7 @@ fn main_0() -> i32 {
         {
             ((*h.borrow_mut()).val) = (temporary!(
                 __tmp_0,
-                (__tmp_0.as_pointer()).write(Some(Rc::new(RefCell::new(10))))
+                (__tmp_0.as_pointer()).write(Some(new_object::<i32, _, _>(10)))
             ))
             .with_mut(|__v: &mut Option<Value<i32>>| __v.take());
         }

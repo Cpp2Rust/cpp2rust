@@ -1,11 +1,15 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use crate::OrphanRuleMarker;
 use libcc2rs::*;
 use std::cell::RefCell;
 use std::rc::Rc;
 
-fn t5<T1: ByteRepr, T2: ZeroInitialization>() -> CxxVector<T1, T2> {
+fn t5<
+    T1: Cpp17Erasable<T2> + ByteRepr,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize> + ZeroInitialization,
+>() -> CxxVector<T1, T2> {
     CxxVector::zero_init()
 }
 
@@ -21,12 +25,38 @@ fn t15<T1>() -> Ptr<bool> {
     Ptr::null()
 }
 
+// TODO: LvalueRef<T1>
 fn t13<T1: ByteRepr>() -> Ptr<T1> {
     Ptr::null()
 }
 
+// TODO: LvalueRef<Const<T1>>
 fn t14<T1: ByteRepr>() -> Ptr<T1> {
     Ptr::null()
+}
+
+fn t9() -> usize {
+    0_usize
+}
+
+fn t10<T1: ZeroInitialization>() -> T1 {
+    ZeroInitialization::zero_init()
+}
+
+fn t17<T1: ByteRepr>() -> Ptr<T1> {
+    Ptr::null()
+}
+
+fn t18<T1: ByteRepr>() -> Ptr<T1> {
+    Ptr::null()
+}
+
+fn t19() -> isize {
+    0_isize
+}
+
+fn t20<T1, T2: ZeroInitialization>() -> T2 {
+    ZeroInitialization::zero_init()
 }
 
 fn f38(ret: Ptr<CxxVector<bool, CxxAllocator<bool>>>, a0: usize, a1: LvalueRef<Const<bool>>) {
@@ -82,7 +112,7 @@ fn f66<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<CxxVector<T1, T2>>, a1: usize) 
 }
 
 fn f67<
-    T1: ValueInitialization,
+    T1: Cpp17DefaultInsertable<T2>,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize> + DefaultConstructible,
 >(
     ret: Ptr<CxxVector<T1, T2>>,
@@ -131,7 +161,7 @@ fn f73<
 }
 
 fn f74<
-    T1: Cpp17Erasable<T2> + ValueInitialization + Cpp17MoveInsertable<T2>,
+    T1: Cpp17Erasable<T2> + Cpp17DefaultInsertable<T2> + Cpp17MoveInsertable<T2> + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -169,7 +199,7 @@ fn f77<
 }
 
 fn f78<
-    T1: CopyConstructible + ZeroInitialization,
+    T1: Cpp17CopyInsertable<T2> + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize> + DefaultConstructible,
 >(
     ret: Ptr<CxxVector<T1, T2>>,
@@ -202,7 +232,7 @@ fn f80<
 }
 
 fn f91<
-    T1: CopyConstructible + ZeroInitialization,
+    T1: Cpp17CopyInsertable<T2> + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize> + DefaultConstructible,
 >(
     ret: Ptr<CxxVector<T1, T2>>,
@@ -212,13 +242,10 @@ fn f91<
 }
 
 fn f92<
-    T1: Constructor<(<T3 as Indirection>::IndirectionResult,)>
-        + Cpp17MoveInsertable<T2>
-        + MoveAssignable
-        + Cpp17Erasable<T2>
-        + ZeroInitialization
-        + ByteRepr,
-    T2: AllocatorTraits<ValueType = T1, SizeType = usize> + DefaultConstructible,
+    T1: Cpp17MoveInsertable<T2> + MoveAssignable + Cpp17Erasable<T2> + ZeroInitialization + ByteRepr,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize>
+        + Cpp17AllocatorConstruct<T1, (<T3 as Indirection>::IndirectionResult,)>
+        + DefaultConstructible,
     T3: CppInputIterator<T4> + IteratorTraits,
     T4: ByteRepr,
 >(
@@ -275,13 +302,9 @@ fn f99<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> P
 }
 
 fn f101<
-    T1: Constructor<(<T3 as Indirection>::IndirectionResult,)>
-        + Cpp17MoveInsertable<T2>
-        + MoveAssignable
-        + Cpp17Erasable<T2>
-        + ZeroInitialization
-        + ByteRepr,
-    T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
+    T1: Cpp17MoveInsertable<T2> + MoveAssignable + Cpp17Erasable<T2> + ZeroInitialization + ByteRepr,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize>
+        + Cpp17AllocatorConstruct<T1, (<T3 as Indirection>::IndirectionResult,)>,
     T3: CppInputIterator<T4> + IteratorTraits,
     T4: ByteRepr,
 >(
@@ -328,7 +351,7 @@ fn f104<T1: ByteRepr, T2: ByteRepr>(
 }
 
 fn f105<
-    T1: Cpp17Erasable<T2> + CopyConstructible + ZeroInitialization,
+    T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize> + Cpp17EqualityComparable,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -357,7 +380,7 @@ fn f108<T1: ByteRepr, T2: MoveConstructible>(
 }
 
 fn f110<
-    T1: CopyConstructible + ZeroInitialization,
+    T1: Cpp17CopyInsertable<T2> + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize> + CopyConstructible,
 >(
     ret: Ptr<CxxVector<T1, T2>>,
@@ -367,27 +390,31 @@ fn f110<
 }
 
 fn f114<
-    T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + ZeroInitialization,
+    T1: Cpp17EmplaceConstructible<T2, T3, OrphanRuleMarker>
+        + Cpp17Erasable<T2>
+        + Cpp17MoveInsertable<T2>
+        + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
+    T3,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
-    init: T1,
+    a1: T3,
 ) -> Ptr<T1> {
-    let __init: Value<T1> = Rc::new(RefCell::new(init));
-    object!(@guard __init);
-    CxxVector::emplace_back(a0, (RvalueRef::<T1>::bind(__init.as_pointer()),))
+    CxxVector::emplace_back(a0, a1)
 }
 
 fn f122<
-    T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + ZeroInitialization,
+    T1: Cpp17EmplaceConstructible<T2, T3, OrphanRuleMarker>
+        + Cpp17Erasable<T2>
+        + Cpp17MoveInsertable<T2>
+        + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
+    T3,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
-    init: T1,
+    a1: T3,
 ) {
-    let __init: Value<T1> = Rc::new(RefCell::new(init));
-    object!(@guard __init);
-    CxxVector::push_back_rvalue(a0, RvalueRef::<T1>::bind(__init.as_pointer()))
+    CxxVector::emplace_back(a0, a1);
 }
 
 fn f115<
@@ -558,7 +585,7 @@ fn f138<T1: ByteRepr, T2: CopyConstructible>(
 }
 
 fn f139<
-    T1: ValueInitialization,
+    T1: Cpp17DefaultInsertable<T2>,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize> + CopyConstructible,
 >(
     ret: Ptr<CxxVector<T1, T2>>,
@@ -602,7 +629,7 @@ fn f142<T1: ByteRepr, T2: ByteRepr + Cpp17EqualityComparable>(
 }
 
 fn f143<
-    T1: CopyConstructible,
+    T1: Cpp17CopyInsertable<T2>,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize> + CopyConstructible,
 >(
     ret: Ptr<CxxVector<T1, T2>>,
@@ -613,13 +640,10 @@ fn f143<
 }
 
 fn f144<
-    T1: Constructor<(<T3 as Indirection>::IndirectionResult,)>
-        + Cpp17MoveInsertable<T2>
-        + MoveAssignable
-        + Destructible
-        + ZeroInitialization
-        + ByteRepr,
-    T2: AllocatorTraits<ValueType = T1, SizeType = usize> + CopyConstructible,
+    T1: Cpp17MoveInsertable<T2> + MoveAssignable + Cpp17Erasable<T2> + ZeroInitialization + ByteRepr,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize>
+        + Cpp17AllocatorConstruct<T1, (<T3 as Indirection>::IndirectionResult,)>
+        + CopyConstructible,
     T3: CppInputIterator<T4> + IteratorTraits,
     T4: ByteRepr,
 >(
@@ -731,6 +755,23 @@ fn f154<
 }
 
 fn f155<
+    T1: Cpp17EmplaceConstructible<T2, T3, OrphanRuleMarker>
+        + Cpp17Erasable<T2>
+        + Cpp17MoveInsertable<T2>
+        + MoveAssignable
+        + ZeroInitialization,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
+    T3,
+>(
+    ret: Ptr<RandomAccessIterator<T1>>,
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: ParameterObject<RandomAccessIterator<T1>>,
+    a2: T3,
+) {
+    ret.write(CxxVector::emplace(a0, a1, a2))
+}
+
+fn f156<
     T1: MoveAssignable + Cpp17Erasable<T2> + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
     T3,
@@ -742,4 +783,23 @@ where
     T3: Predicate<LvalueRef<T1>>,
 {
     CxxVector::erase_if(a0, a1)
+}
+
+fn f157<
+    T1: AssignableFrom<<T3 as Indirection>::IndirectionResult>
+        + Cpp17Erasable<T2>
+        + ZeroInitialization
+        + ByteRepr,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize>
+        + Cpp17AllocatorConstruct<T1, (<T3 as Indirection>::IndirectionResult,)>,
+    T3: CppInputIterator<T4> + IteratorTraits,
+    T4: ByteRepr,
+>(
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: ParameterObject<T3>,
+    a2: ParameterObject<T3>,
+) where
+    T3::IteratorCategory: RangeAssignment<T1, T2, T3, T4>,
+{
+    CxxVector::assign_iterators(a0, a1, a2)
 }

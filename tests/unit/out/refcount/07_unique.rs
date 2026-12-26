@@ -18,7 +18,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(f, (Option<Value<i32>>), |f| (f.clone())
-        .write(Some(Rc::new(RefCell::new(8)))));
+        .write(Some(new_object::<i32, _, _>(8))));
     ({ (*f.borrow()).as_pointer() }).write(9);
     let mut f_ptr1: Ptr<i32> = ({ (*f.borrow()).as_pointer() });
     f_ptr1.write(10);
@@ -29,7 +29,7 @@ fn main_0() -> i32 {
         {
             (*f.borrow_mut()) = (temporary!(
                 __tmp_0,
-                (__tmp_0.as_pointer()).write(Some(Rc::new(RefCell::new(9))))
+                (__tmp_0.as_pointer()).write(Some(new_object::<i32, _, _>(9)))
             ))
             .with_mut(|__v: &mut Option<Value<i32>>| __v.take());
         }

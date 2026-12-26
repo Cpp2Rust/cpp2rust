@@ -28,6 +28,7 @@ impl SemanticAnalysis {
 
 fn write_crate_root(ir: &RulesIR, out_dir: &Path) -> PathBuf {
     let mut buf = String::from("#![allow(warnings)]\n");
+    buf.push_str(include_str!("../../rules/src/orphan_rule_marker.rs"));
     for (model, _) in ir {
         let filename = model.src_filename();
         let stem = filename.strip_suffix(".rs").unwrap();
@@ -168,7 +169,7 @@ impl<'tcx> FnDecl<'tcx> {
                     panic!("Argument is not a simple binding");
                 }
             })
-            .filter(|name| name != "init" && name != "ret")
+            .filter(|name| name != "ret")
             .collect()
     }
 

@@ -62,6 +62,48 @@ int total_len(const char *(&names)[2]) {
 
 const int kTable[2][3] = {{1, 2, 3}, {4, 5, 6}};
 
+struct Arrays {
+  int t;
+  int g[2];
+  int m[2][2];
+};
+int global[2] = {1, 2};
+int (&get_global())[2] { return global; }
+int (*address(int (&r)[2]))[2] { return &r; }
+int sum_pointee(const int (*p)[2]) { return (*p)[0] + (*p)[1]; }
+
+static void test_addresses() {
+  int a[2] = {1, 2};
+  int (*pa)[2] = address(a);
+  assert(pa == &a && (*pa)[1] == 2);
+  (*pa)[0] = 5;
+  assert(a[0] == 5 && sum_pointee(address(a)) == 7);
+  int (*pg)[2] = &get_global();
+  (*pg)[1] = 9;
+  assert(global[1] == 9 && pg == &global);
+  Arrays s = {1, {2, 3}, {{4, 5}, {6, 7}}};
+  int (&rg)[2] = s.g;
+  int (*pf)[2] = &rg;
+  (*pf)[1] = 8;
+  assert(s.g[1] == 8 && pf == &s.g);
+  int (&row)[2] = s.m[1];
+  int (*pr)[2] = &row;
+  assert((*pr)[1] == 7 && pr == &s.m[1]);
+  --pr;
+  assert((*pr)[0] == 4);
+  int (&m)[2][2] = s.m;
+  int (*pm)[2][2] = &m;
+  (*pm)[1][0] = 66;
+  assert(s.m[1][0] == 66);
+  bool c = a[0] == 5;
+  int (&rc)[2] = c ? (rg) : a;
+  assert(rc[1] == 8);
+  int (*pc)[2] = c ? &rg : &a;
+  assert((*pc)[1] == 8);
+  int (&rp)[2] = (rg);
+  assert((rp)[1] == 8);
+}
+
 int main() {
   assert(len("beta") == 4);
   char buf[5] = "abcd";
@@ -116,5 +158,6 @@ int main() {
   assert(memcmp(&key[1], kTable[1], sizeof(kTable[1])) == 0);
   assert(memcmp(&key[1], kTable[0], sizeof(kTable[0])) != 0);
   assert(kTable[1][2] == 6 && kTable[0][1] == 2);
+  test_addresses();
   return 0;
 }

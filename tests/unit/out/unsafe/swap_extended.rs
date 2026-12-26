@@ -91,7 +91,11 @@ unsafe fn main_0() -> i32 {
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
     write!((*libcc2rs::cout_unsafe()), "{:}\n", (*k),);
-    object!(l, (Option<Box<i32>>), |l| (l).write(Some(Box::new(11))));
+    object!(l, (Option<Box<i32>>), |l| (l).write(Some(new_object::<
+        i32,
+        _,
+        _,
+    >(11))));
     let mut m: *mut i32 = (l)
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);

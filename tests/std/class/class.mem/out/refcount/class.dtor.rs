@@ -169,9 +169,7 @@ pub fn local_array_7() {
                 3,
             );
         };
-        let _dtor_elems = std::mem::DropGuard::new(elems.clone(), |__p| {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-        });
+        let _dtor_elems = DestroyGuard::new(&elems);
         assert!((next_4.with(|rc| *rc.borrow()) == 0));
     }
     assert!((next_4.with(|rc| *rc.borrow()) == 3));
@@ -221,9 +219,7 @@ pub fn nested_local_array_8() {
                 );
             };
         };
-        let _dtor_elems = std::mem::DropGuard::new(elems.clone(), |__p| {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-        });
+        let _dtor_elems = DestroyGuard::new(&elems);
         assert!((next_4.with(|rc| *rc.borrow()) == 0));
     }
     assert!((next_4.with(|rc| *rc.borrow()) == 4));

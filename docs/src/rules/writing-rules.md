@@ -348,37 +348,44 @@ Bodies read the arguments through the va-args API in `libcc2rs` (`VaArg`,
 
 ## Constructing from forwarded arguments
 
-Functions like `emplace_back` forward their arguments to a constructor. Rust has
-no equivalent, so the rule receives the finished value instead: the Rust side
-takes a trailing parameter named `init`, and the converter builds it at the call
-site from the arguments after the fixed ones, which the C++ side forwards as a
-pack:
+Functions like `emplace_back` forward their arguments to a constructor. The C++
+side forwards a pack, and the Rust side takes it as a single value of a generic
+type, which a trait constructs the object from:
 
 ```cpp
-// rules/vector/src_cxx17.cpp
-template <typename T1, typename T2 = std::allocator<T1>, typename... T3>
-T1 &f114(std::vector<T1, T2> &o, T3 &&...a1) {
-  return o.emplace_back(std::forward<T3>(a1)...);
+// rules/unique_ptr/src_cxx14.cpp
+template <typename T1, typename... T2> std::unique_ptr<T1> f8(T2 &&...a0) {
+  return std::make_unique<T1>(std::forward<T2>(a0)...);
 }
 ```
 
 ```rust
-// rules/vector/tgt_unsafe.rs
-unsafe fn f114<T1>(a0: &mut Vec<T1>, init: T1) -> &mut T1 {
-    a0.push_mut(init)
+// rules/unique_ptr/tgt_unsafe.rs
+unsafe fn f8<T1: ConstructibleFrom<T2, OrphanRuleMarker> + ZeroInitialization, T2>(
+    a0: T2,
+) -> Option<Box<T1>> {
+    Some(new_object::<T1, _, _>(a0))
 }
 ```
 
-At a call like `v.emplace_back(4, 5)` on a `std::vector<Point>`, the converter
-asks Sema which constructor builds a `Point` from `(4, 5)` and substitutes the
-converted construction for `init`. The rule needn't bind `init` before touching
-`a0`: when its arguments, or what pointers among them point to, may be an object
-that the body borrows mutably, e.g., `v.emplace_back(v[0])` or
-`v.emplace_back(p, p + 3)`, or when a user-defined constructor, which may read
-anything, constructs it, the converter constructs `init` before the body, unless
-the body may not construct it (`std::map::try_emplace`). Likewise, when the body
-uses `init` more than once, the converter constructs it once, before the body,
-and the rule uses that value.
+The pack is a tuple of references to the arguments, and the converter implements
+the trait for their types, with the constructor that Sema selects. If C++ code
+can't tell the difference, the pack is the constructed object instead, which
+needs no implementation: `libcc2rs` implements these traits for `T` from `T`.
+For example, `std::make_unique<int>(8)` is `Some(new_object::<i32, _, _>(8))`.
+That is the case when:
+
+- the trait's requirement does nothing but construct the object in place;
+- the constructor does nothing but set fields to its parameters and constants;
+- copying, moving, and destroying the object is trivial;
+- the arguments don't depend on when they are read, unlike those of `f(k, k++)`.
+
+If C++ arguments of different types select different constructors but have the
+same Rust types, like `char *` and `const char *` in the refcount model, the
+tuple of the second one ends with an `OverloadMarker<1>`, and so on.
+
+Rules don't need to do anything for either, but should pass the pack on as it
+is.
 
 ## Passthrough rules
 

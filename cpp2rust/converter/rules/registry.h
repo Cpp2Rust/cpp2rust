@@ -29,6 +29,15 @@ struct TypeRuleDecl {
   TranslationRule::TypeRule rule;
 };
 
+struct RequirementImpl {
+  clang::NamespaceDecl *trait;
+  const clang::TemplateParameterList *params;
+  std::vector<clang::QualType> types;
+  std::vector<const clang::FunctionDecl *> methods;
+  // The calls that forward their arguments to it.
+  std::vector<const clang::Expr *> calls;
+};
+
 void Load(clang::Sema &sema, Model model);
 
 Matcher::Match<TranslationRule::ExprRule> Search(clang::ASTContext &ctx,
@@ -41,12 +50,6 @@ std::vector<unsigned> GetDefaultedGenerics(clang::ASTContext &ctx,
 
 const TranslationRule::ExprRule *GetExprRule(clang::ASTContext &ctx,
                                              const clang::Expr *expr);
-clang::QualType GetInitType(clang::ASTContext &ctx, const clang::Expr *expr);
-
-std::string InitCppType(Model model, const std::string &dir,
-                        const std::string &name);
-
-std::string InitAliasName(Model model, const std::string &name);
 
 std::unordered_set<std::string>
 GetBoundTraits(Model model, const std::string &dir, const std::string &name);
@@ -66,8 +69,6 @@ clang::NamespaceDecl *GetConcept(clang::ASTContext &ctx, llvm::StringRef trait);
 clang::NamespaceDecl *GetEnclosingConcept(const clang::Decl *decl);
 
 clang::NamespaceDecl *GetOptionalClauses(clang::NamespaceDecl *requirement);
-
-bool IsOptionalClause(const clang::Decl *decl);
 
 std::vector<clang::QualType>
 GetRequirementTypes(const clang::FunctionDecl *method);

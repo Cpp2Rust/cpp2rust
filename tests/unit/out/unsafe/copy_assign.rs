@@ -216,7 +216,7 @@ impl CopyAssignable for ExplicitOperatorCall {
     ) -> LvalueRef<ExplicitOperatorCall> {
         let this = (this.as_ptr() as *mut ExplicitOperatorCall);
         let o = (o.as_ptr() as *const ExplicitOperatorCall);
-        &mut *CopyAssignable::copy_assign(
+        CopyAssignable::copy_assign(
             (&mut (*this).w).bind_lvalue(),
             (&(*o).w).bind_lvalue_const(),
         )

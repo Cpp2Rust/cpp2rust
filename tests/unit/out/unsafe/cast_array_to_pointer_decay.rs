@@ -59,6 +59,10 @@ unsafe fn main_0() -> i32 {
         (((v) == (r.a.as_mut_ptr() as *mut ::libc::c_void))
             && ((v) != (row as *mut ::libc::c_void)))
     );
+    let mut lit: *const [libc::c_char; 4] = (c"abc".as_ptr().cast::<[libc::c_char; 4]>());
+    assert!((((*lit)[(1) as usize] as i32) == (('b' as libc::c_char) as i32)));
+    let mut lit16: *const [u16; 2] = (&[97 as u16, 0 as u16] as *const [u16; 2]);
+    assert!((((*lit16)[(0) as usize] as i32) == ((97 as u16) as i32)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

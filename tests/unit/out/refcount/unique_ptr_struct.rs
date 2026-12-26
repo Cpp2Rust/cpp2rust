@@ -26,7 +26,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(p, (Option<Value<Point>>), |p| (p.clone())
-        .write(Some(Rc::new(RefCell::new(Point { x: 3, y: 4 })))));
+        .write(Some(new_object::<Point, _, _>(Point { x: 3, y: 4 }))));
     {
         field!(({ (*p.borrow()).as_pointer() }), x).with_mut(|__v| *__v = *__v + 10)
     };

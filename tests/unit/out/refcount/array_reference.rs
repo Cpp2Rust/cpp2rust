@@ -95,6 +95,91 @@ thread_local!(
         Box::<[_]>::from([4, 5, 6]),
     ])));
 );
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, CppRecord, VaArg, Trivial)]
+#[byte_size(28)]
+pub struct Arrays {
+    #[offset(0)]
+    pub t: i32,
+    #[offset(4)]
+    #[byte_size(8)]
+    #[array_len(2)]
+    pub g: Box<[i32]>,
+    #[offset(12)]
+    #[byte_size(16)]
+    #[array_len(2, 2)]
+    pub m: Box<[Box<[i32]>]>,
+}
+thread_local!(
+    pub static global_15: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2])));
+);
+pub fn get_global_16() -> Ptr<i32> {
+    return global_15.with(|v| v.decay());
+}
+pub fn address_17(r: Ptr<i32>) -> Ptr<Box<[i32]>> {
+    return (r.to_array(2));
+}
+pub fn sum_pointee_18(mut p: Ptr<Box<[i32]>>) -> i32 {
+    return ((p.read())[(0) as usize] + (p.read())[(1) as usize]);
+}
+pub fn test_addresses_19() {
+    let a: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2])));
+    let mut pa: Ptr<Box<[i32]>> = ({ address_17(a.decay()) });
+    assert!((({ (pa).clone() } == { (a.as_pointer()) }) && ((pa.read())[(1) as usize] == 2)));
+    index!(pa, 0).write(5);
+    assert!(
+        ({
+            ((*a.borrow())[(0) as usize] == 5)
+                && (({ sum_pointee_18(({ address_17(a.decay()) })) }) == 7)
+        })
+    );
+    let mut pg: Ptr<Box<[i32]>> = (({ get_global_16() }).to_array(2));
+    index!(pg, 1).write(9);
+    assert!(
+        ((({
+            let __idx0 = (1) as usize;
+            global_15.with(|rc| rc.borrow()[__idx0])
+        }) == 9)
+            && ({ (pg).clone() } == { (global_15.with(|v| v.as_pointer())) }))
+    );
+    let s: Value<Arrays> = Rc::new(RefCell::new(Arrays {
+        t: 1,
+        g: Box::<[_]>::from([2, 3]),
+        m: Box::<[_]>::from([Box::<[_]>::from([4, 5]), Box::<[_]>::from([6, 7])]),
+    }));
+    let rg: Ptr<i32> = array_field_ptr!(s.as_pointer(), g);
+    let mut pf: Ptr<Box<[i32]>> = (rg.to_array(2));
+    index!(pf, 1).write(8);
+    assert!(
+        (((array_elem!(s.as_pointer(), g, 1).read()) == 8)
+            && ({ (pf).clone() } == { (field_ptr!(s.as_pointer(), g)) }))
+    );
+    let row: Ptr<i32> = array_field_ptr!(s.as_pointer(), m).offset(1).decay();
+    let mut pr: Ptr<Box<[i32]>> = (row.to_array(2));
+    assert!(
+        (((pr.read())[(1) as usize] == 7)
+            && ({ (pr).clone() } == { (array_field_ptr!(s.as_pointer(), m).offset(1)) }))
+    );
+    pr.prefix_dec();
+    assert!(((pr.read())[(0) as usize] == 4));
+    let m: Ptr<Box<[i32]>> = array_field_ptr!(s.as_pointer(), m);
+    let mut pm: Ptr<Box<[Box<[i32]>]>> = (m.to_array(2));
+    index!(index!(pm, 1), 0).write(66);
+    assert!(({ ((*s.borrow()).m[(1) as usize][(0) as usize] == 66) }));
+    let mut c: bool = ((*a.borrow())[(0) as usize] == 5);
+    let rc: Ptr<i32> = if c { (rg).clone() } else { a.decay() };
+    assert!(((elem!(rc, 1).read()) == 8));
+    let mut pc: Ptr<Box<[i32]>> = if c {
+        (rg.to_array(2))
+    } else {
+        (a.as_pointer())
+    };
+    assert!(((pc.read())[(1) as usize] == 8));
+    let rp: Ptr<i32> = (rg).clone();
+    assert!(((elem!((rp), 1).read()) == 8));
+}
 pub fn main() {
     __cpp2rust_init_globals();
     libcc2rs::cpp2rust_exit(main_0());
@@ -211,8 +296,10 @@ fn main_0() -> i32 {
                 kTable_14.with(|rc| rc.borrow()[__idx0][__idx1])
             }) == 2))
     );
+    ({ test_addresses_19() });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {
     let _ = kTable_14.with(|_| ());
+    let _ = global_15.with(|_| ());
 }

@@ -140,9 +140,7 @@ fn main_0() -> i32 {
                     (*count_2.with(Value::clone).borrow_mut()).postfix_inc();
                 }),
             }));
-        let _dtor_g = std::mem::DropGuard::new(g.clone(), |__p| {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-        });
+        let _dtor_g = DestroyGuard::new(&g);
         assert!((count_2.with(|rc| *rc.borrow()) == 0));
     }
     assert!((count_2.with(|rc| *rc.borrow()) == 1));
@@ -175,9 +173,7 @@ fn main_0() -> i32 {
                     }
                 ),
             }));
-        let _dtor_g = std::mem::DropGuard::new(g.clone(), |__p| {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-        });
+        let _dtor_g = DestroyGuard::new(&g);
         assert!(({ ((*cleaned.borrow()) == 0) }));
     }
     assert!(({ ((*cleaned.borrow()) == 1) }));

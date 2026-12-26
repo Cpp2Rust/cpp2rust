@@ -538,17 +538,17 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
         );
     }
 }
-impl Constructor<()> for Mapped {
-    unsafe fn construct(__return: *mut Self, __args: ()) {
-        let () = __args;
-        Mapped::constructor_1(__return);
-    }
-}
 impl Constructor<(LvalueRef<Const<Self>>,)> for Key {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *const Self);
         __return.write((*args));
+    }
+}
+impl Constructor<()> for Mapped {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        Mapped::constructor_1(__return);
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Key {

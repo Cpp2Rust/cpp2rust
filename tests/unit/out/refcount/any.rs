@@ -29,11 +29,11 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(a, (Option<Rc<dyn std::any::Any>>), |a| (a.clone()).write(
-        Some(Rc::new(RefCell::new({
+        Some(new_object::<Point, _, _>({
             let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Point::constructor_1(__v.as_pointer(), 3, 4);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        })))
+        }))
     ));
     assert!(({ (*a.borrow()).is_some() }));
     let mut p: Ptr<Point> = {
@@ -69,14 +69,11 @@ fn main_0() -> i32 {
         .is_null())
     );
     let q: Ptr<Point> = {
-        let mut __tmp_2 = {
-            {
-                let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-                Point::constructor_1(__v.as_pointer(), 5, 6);
-                Rc::try_unwrap(__v).ok().unwrap().into_inner()
-            }
-        };
-        let __value: Value<Point> = Rc::new(RefCell::new(__tmp_2));
+        let __value = new_object::<Point, _, _>({
+            let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            Point::constructor_1(__v.as_pointer(), 5, 6);
+            Rc::try_unwrap(__v).ok().unwrap().into_inner()
+        });
         let __ptr = __value.as_pointer();
         (*a.borrow_mut()) = Some(__value);
         __ptr
@@ -84,11 +81,11 @@ fn main_0() -> i32 {
     assert!((q.with(|__s| __s.x) == 5));
     assert!(
         ({
-            let mut __tmp_3 = { (a.as_pointer()) };
-            if (__tmp_3).is_null() {
+            let mut __tmp_2 = { (a.as_pointer()) };
+            if (__tmp_2).is_null() {
                 Ptr::null()
             } else {
-                (__tmp_3).with(|__a: &Option<Rc<dyn std::any::Any>>| {
+                (__tmp_2).with(|__a: &Option<Rc<dyn std::any::Any>>| {
                     match __a.clone().map(|__r| __r.downcast::<RefCell<Point>>()) {
                         Some(Ok(__v)) => __v.as_pointer(),
                         _ => Ptr::null(),
@@ -100,14 +97,14 @@ fn main_0() -> i32 {
             == 6)
     );
     object!(b, (Option<Rc<dyn std::any::Any>>), |b| (b.clone())
-        .write(Some(Rc::new(RefCell::new(7)))));
+        .write(Some(new_object::<i32, _, _>(7))));
     assert!(
         (({
-            let mut __tmp_4 = { (b.as_pointer()) };
-            if (__tmp_4).is_null() {
+            let mut __tmp_3 = { (b.as_pointer()) };
+            if (__tmp_3).is_null() {
                 Ptr::null()
             } else {
-                (__tmp_4).with(|__a: &Option<Rc<dyn std::any::Any>>| {
+                (__tmp_3).with(|__a: &Option<Rc<dyn std::any::Any>>| {
                     match __a.clone().map(|__r| __r.downcast::<RefCell<i32>>()) {
                         Some(Ok(__v)) => __v.as_pointer(),
                         _ => Ptr::null(),
@@ -122,11 +119,11 @@ fn main_0() -> i32 {
     assert!(({ !((*b.borrow()).is_some()) }));
     assert!(
         (({
-            let mut __tmp_5 = { (b.as_pointer()) };
-            if (__tmp_5).is_null() {
+            let mut __tmp_4 = { (b.as_pointer()) };
+            if (__tmp_4).is_null() {
                 Ptr::null()
             } else {
-                (__tmp_5).with(|__a: &Option<Rc<dyn std::any::Any>>| {
+                (__tmp_4).with(|__a: &Option<Rc<dyn std::any::Any>>| {
                     match __a.clone().map(|__r| __r.downcast::<RefCell<i32>>()) {
                         Some(Ok(__v)) => __v.as_pointer(),
                         _ => Ptr::null(),

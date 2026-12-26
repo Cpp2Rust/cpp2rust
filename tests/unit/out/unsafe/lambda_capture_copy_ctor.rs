@@ -45,16 +45,20 @@ pub static mut drops_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 #[derive(TypeTraits)]
 #[is_copy_constructible]
 #[derive(CppRecord)]
-pub struct Dropped {}
+pub struct Dropped {
+    __empty: u8,
+}
 impl Dropped {
     pub unsafe fn constructor_1(this: *mut Self) {
         this.write(<Self as Default>::default());
     }
     pub unsafe fn constructor_2(this: *mut Self, _a0: LvalueRef<Const<Dropped>>) {
         let _a0 = (_a0.as_ptr() as *const Dropped);
+        (&raw mut (*this).__empty).write(0);
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Dropped>) {
         let _a0 = (_a0.as_ptr() as *mut Dropped);
+        (&raw mut (*this).__empty).write(0);
     }
 }
 impl Destructible for Dropped {
@@ -65,7 +69,7 @@ impl Destructible for Dropped {
 }
 impl Default for Dropped {
     fn default() -> Self {
-        unsafe { Dropped {} }
+        unsafe { Dropped { __empty: 0 } }
     }
 }
 pub fn main() {
@@ -154,13 +158,9 @@ unsafe fn main_0() -> i32 {
             },
             || {}
         );
-        let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-        });
+        let _dtor_m = DestroyGuard::new(&raw mut m);
         let mut m2: FnPtr<fn()> = m.move_from();
-        let _dtor_m2 = std::mem::DropGuard::new(&raw mut m2, |__p| unsafe {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-        });
+        let _dtor_m2 = DestroyGuard::new(&raw mut m2);
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut drops_0)) == (2)));
     {
@@ -172,13 +172,9 @@ unsafe fn main_0() -> i32 {
             },
             || {}
         );
-        let _dtor_k = std::mem::DropGuard::new(&raw mut k, |__p| unsafe {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-        });
+        let _dtor_k = DestroyGuard::new(&raw mut k);
         let mut k2: FnPtr<fn()> = k.copy_from();
-        let _dtor_k2 = std::mem::DropGuard::new(&raw mut k2, |__p| unsafe {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-        });
+        let _dtor_k2 = DestroyGuard::new(&raw mut k2);
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut drops_0)) == (4)));
     {
@@ -190,18 +186,14 @@ unsafe fn main_0() -> i32 {
             },
             || {}
         );
-        let _dtor_inner = std::mem::DropGuard::new(&raw mut inner, |__p| unsafe {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-        });
+        let _dtor_inner = DestroyGuard::new(&raw mut inner);
         let mut outer: FnPtr<fn()> = lambda!(
             {
                 let inner: FnPtr<fn()> = inner.copy_from();
             },
             || {}
         );
-        let _dtor_outer = std::mem::DropGuard::new(&raw mut outer, |__p| unsafe {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-        });
+        let _dtor_outer = DestroyGuard::new(&raw mut outer);
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut drops_0)) == (6)));
     return 0;

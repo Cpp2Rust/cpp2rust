@@ -85,11 +85,8 @@ fn main_0() -> i32 {
                         Indirection::indirection(
                             (temporary!(
                                 __tmp_4,
-                                (__tmp_4.as_pointer()).write((m.as_pointer()).with(
-                                    |__m: &Map<Key, (Value<Key>, Value<i32>)>| {
-                                        __m.find(&(a.as_pointer()))
-                                    }
-                                ))
+                                (__tmp_4.as_pointer())
+                                    .write(Map::find((m.as_pointer()), &(a.as_pointer())))
                             ))
                             .bind_lvalue_const()
                         )
@@ -173,10 +170,7 @@ fn main_0() -> i32 {
                     Indirection::indirection(
                         (temporary!(
                             __tmp_13,
-                            (__tmp_13.as_pointer()).write(
-                                (m.as_pointer())
-                                    .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.begin())
-                            )
+                            (__tmp_13.as_pointer()).write(Map::begin((m.as_pointer())))
                         ))
                         .bind_lvalue_const()
                     )
@@ -213,10 +207,7 @@ fn main_0() -> i32 {
                 Indirection::indirection(
                     (temporary!(
                         __tmp_16,
-                        (__tmp_16.as_pointer()).write(
-                            (m.as_pointer())
-                                .with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.begin())
-                        )
+                        (__tmp_16.as_pointer()).write(Map::begin((m.as_pointer())))
                     ))
                     .bind_lvalue_const()
                 )
@@ -253,11 +244,8 @@ fn main_0() -> i32 {
                             Indirection::indirection(
                                 (temporary!(
                                     __tmp_20,
-                                    (__tmp_20.as_pointer()).write((m.as_pointer()).with(
-                                        |__m: &Map<Key, (Value<Key>, Value<i32>)>| {
-                                            __m.find(&(a.as_pointer()))
-                                        }
-                                    ))
+                                    (__tmp_20.as_pointer())
+                                        .write(Map::find((m.as_pointer()), &(a.as_pointer())))
                                 ))
                                 .bind_lvalue_const()
                             )
@@ -292,17 +280,14 @@ fn main_0() -> i32 {
         {
             let __v: Value<BidirectionalIterator<(Value<Key>, Value<i32>)>> =
                 Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            (__v.as_pointer()).write(
+            (__v.as_pointer()).write(Map::erase(
+                (m.as_pointer()),
                 (temporary!(
                     __tmp_22,
-                    (__tmp_22.as_pointer()).write((m.as_pointer()).with(
-                        |__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.find(&(a.as_pointer()))
-                    ))
+                    (__tmp_22.as_pointer()).write(Map::find((m.as_pointer()), &(a.as_pointer())))
                 ))
-                .bind_parameter_object()
-                .as_pointer()
-                .with(|__it| Map::erase((m.as_pointer()), __it)),
-            );
+                .bind_parameter_object(),
+            ));
         }
     };
     ok = {
@@ -326,9 +311,7 @@ fn main_0() -> i32 {
                             Indirection::indirection(
                                 (temporary!(
                                     __tmp_24,
-                                    (__tmp_24.as_pointer()).write((m.as_pointer()).with(
-                                        |__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.begin()
-                                    ))
+                                    (__tmp_24.as_pointer()).write(Map::begin((m.as_pointer())))
                                 ))
                                 .bind_lvalue_const()
                             )
@@ -360,15 +343,12 @@ fn main_0() -> i32 {
         object!(
             __begin1,
             (BidirectionalIterator<(Value<Key>, Value<i32>)>),
-            |__begin1| (__begin1.clone()).write(
-                (m.as_pointer()).with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.begin())
-            )
+            |__begin1| (__begin1.clone()).write(Map::begin((m.as_pointer())))
         );
         object!(
             __end1,
             (BidirectionalIterator<(Value<Key>, Value<i32>)>),
-            |__end1| (__end1.clone())
-                .write((m.as_pointer()).with(|__m: &Map<Key, (Value<Key>, Value<i32>)>| __m.end()))
+            |__end1| (__end1.clone()).write(Map::end((m.as_pointer())))
         );
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),

@@ -19,14 +19,7 @@ pub unsafe fn test_0() {
         )
     ));
     object!(target, ((Option<Box<i32>>, i32)), |target| {
-        Constructor::construct(
-            &raw mut (*(target)).0,
-            ((&raw mut (source).0).bind_rvalue(),),
-        );
-        Constructor::construct(
-            &raw mut (*(target)).1,
-            ((&raw mut (source).1).bind_rvalue(),),
-        );
+        Constructor::construct((target), ((&mut source).bind_rvalue(),))
     });
     assert!(
         ((*((target).0)
@@ -117,14 +110,7 @@ pub unsafe fn test_2() {
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
     object!(converted, ((i64, Option<Box<i32>>)), |converted| {
-        <i64 as Constructor<_>>::construct(
-            &raw mut (*(converted)).0,
-            ((&raw mut (source).0).bind_rvalue(),),
-        );
-        <Option<Box<i32>> as Constructor<_>>::construct(
-            &raw mut (*(converted)).1,
-            ((&raw mut (source).1).bind_rvalue(),),
-        );
+        Constructor::construct((converted), ((&mut source).bind_rvalue(),))
     });
     assert!((((converted).0) == (0_i64)));
     assert!(
@@ -163,16 +149,7 @@ pub unsafe fn test_3() {
     object!(target, ((i64, Option<Box<i32>>)), |target| {
         Constructor::construct((target), ())
     });
-    {
-        <i64 as AssignableFrom<_>>::assign_from(
-            (&raw mut (target).0).bind_lvalue(),
-            (&raw mut (source).0).bind_rvalue(),
-        );
-        <Option<Box<i32>> as AssignableFrom<_>>::assign_from(
-            (&raw mut (target).1).bind_lvalue(),
-            (&raw mut (source).1).bind_rvalue(),
-        );
-    };
+    AssignableFrom::assign_from((&mut target).bind_lvalue(), (&mut source).bind_rvalue()).as_ptr();
     assert!((((target).0) == (4_i64)));
     assert!(
         ((((target).1)
@@ -198,22 +175,16 @@ pub unsafe fn test_4() {
     object!(b, ((i32, i32)), |b| (b).write(((1), (3))));
     object!(c, ((i32, i32)), |c| (c).write(((2), (0))));
     assert!(
-        (!(Cpp17EqualityComparable::is_equal(
-            (&(a).0).bind_lvalue_const(),
-            (&(b).0).bind_lvalue_const()
-        ) && Cpp17EqualityComparable::is_equal(
-            (&(a).1).bind_lvalue_const(),
-            (&(b).1).bind_lvalue_const(),
-        )))
+        (NotEqualComparable::is_not_equal(
+            (&mut a).bind_lvalue_const(),
+            (&mut b).bind_lvalue_const()
+        ))
     );
     assert!(
-        (!(!(Cpp17EqualityComparable::is_equal(
-            (&(a).0).bind_lvalue_const(),
-            (&(a).0).bind_lvalue_const()
-        ) && Cpp17EqualityComparable::is_equal(
-            (&(a).1).bind_lvalue_const(),
-            (&(a).1).bind_lvalue_const(),
-        ))))
+        (!(NotEqualComparable::is_not_equal(
+            (&mut a).bind_lvalue_const(),
+            (&mut a).bind_lvalue_const()
+        )))
     );
     assert!(
         (LessThanComparable::is_less((&mut a).bind_lvalue_const(), (&mut b).bind_lvalue_const()))
@@ -269,10 +240,8 @@ pub unsafe fn test_5() {
         .write(((&mut x).bind_lvalue(), (0))));
     object!(to_y, ((LvalueRef<i32>, i32)), |to_y| (to_y)
         .write(((&mut y).bind_lvalue(), (5))));
-    {
-        assign!((to_x).0 = (*(&mut to_y)).0);
-        assign!((to_x).1 = (*(&mut to_y)).1);
-    };
+    CopyAssignable::copy_assign((&mut to_x).bind_lvalue(), (&mut to_y).bind_lvalue_const())
+        .as_ptr();
     assert!(((x) == (2)));
     assert!((((to_x).0.as_ptr() as *mut i32) == (&mut x as *mut i32)));
     assert!((((to_x).1) == (5)));
@@ -284,10 +253,8 @@ pub unsafe fn test_5() {
         .write(((&mut u as *mut i32), (0))));
     object!(at_v, ((*mut i32, i32)), |at_v| (at_v)
         .write(((&mut v as *mut i32), (5))));
-    {
-        assign!((at_u).0 = (*(&mut at_v)).0);
-        assign!((at_u).1 = (*(&mut at_v)).1);
-    };
+    CopyAssignable::copy_assign((&mut at_u).bind_lvalue(), (&mut at_v).bind_lvalue_const())
+        .as_ptr();
     assert!(((u) == (1)));
     assert!((((at_u).0) == (&mut v as *mut i32)));
 }
@@ -298,10 +265,7 @@ pub unsafe fn test_6() {
         .write(((&mut x).bind_lvalue(), (0))));
     object!(to_y, ((LvalueRef<i32>, i32)), |to_y| (to_y)
         .write(((&mut y).bind_lvalue(), (5))));
-    {
-        assign!((to_x).0 = RvalueRef((to_y).0));
-        assign!((to_x).1 = RvalueRef((to_y).1));
-    };
+    MoveAssignable::move_assign((&mut to_x).bind_lvalue(), (&mut to_y).bind_rvalue()).as_ptr();
     assert!(((x) == (2)));
     assert!(((y) == (2)));
     assert!((((to_x).0.as_ptr() as *mut i32) == (&mut x as *mut i32)));
@@ -315,22 +279,16 @@ pub unsafe fn test_7() {
         .write(((&mut y).bind_lvalue(), (0))));
     assert!(
         (Cpp17EqualityComparable::is_equal(
-            (&(to_x).0).bind_lvalue_const(),
-            (&(to_y).0).bind_lvalue_const()
-        ) && Cpp17EqualityComparable::is_equal(
-            (&(to_x).1).bind_lvalue_const(),
-            (&(to_y).1).bind_lvalue_const(),
+            (&mut to_x).bind_lvalue_const(),
+            (&mut to_y).bind_lvalue_const()
         ))
     );
     y = 5;
     assert!(
-        (!(Cpp17EqualityComparable::is_equal(
-            (&(to_x).0).bind_lvalue_const(),
-            (&(to_y).0).bind_lvalue_const()
-        ) && Cpp17EqualityComparable::is_equal(
-            (&(to_x).1).bind_lvalue_const(),
-            (&(to_y).1).bind_lvalue_const(),
-        )))
+        (NotEqualComparable::is_not_equal(
+            (&mut to_x).bind_lvalue_const(),
+            (&mut to_y).bind_lvalue_const()
+        ))
     );
 }
 pub unsafe fn test_8() {
@@ -364,10 +322,7 @@ pub unsafe fn test_10() {
         .write(((&mut a).bind_rvalue(), (0))));
     object!(to_b, ((RvalueRef<i32>, i32)), |to_b| (to_b)
         .write(((&mut b).bind_rvalue(), (0))));
-    {
-        assign!((to_a).0 = RvalueRef((to_b).0));
-        assign!((to_a).1 = RvalueRef((to_b).1));
-    };
+    MoveAssignable::move_assign((&mut to_a).bind_lvalue(), (&mut to_b).bind_rvalue()).as_ptr();
     assert!(((a) == (2)));
     assert!((((to_a).0.as_ptr() as *mut i32) == (&mut a as *mut i32)));
 }

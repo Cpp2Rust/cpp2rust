@@ -80,7 +80,7 @@ fn main_0() -> i32 {
     let mut k: Ptr<i32> = ({ (*j.borrow()).as_pointer() });
     write!(libcc2rs::cout(), "{:}\n", (k.read()),);
     object!(l, (Option<Value<i32>>), |l| (l.clone())
-        .write(Some(Rc::new(RefCell::new(11)))));
+        .write(Some(new_object::<i32, _, _>(11))));
     let mut m: Ptr<i32> = ({ (*l.borrow()).as_pointer() });
     write!(libcc2rs::cout(), "{:}\n", (m.read()),);
     assert!(({ ((*c.borrow()) == 2) }));

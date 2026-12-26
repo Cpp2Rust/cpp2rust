@@ -69,16 +69,10 @@ pub unsafe fn test_1() {
             })
         ))
     );
-    object!(converted, ((i32, i64)), |converted| {
-        <i32 as Constructor<_>>::construct(
-            &raw mut (*(converted)).0,
-            ((&raw const (source).0).bind_lvalue_const(),),
-        );
-        <i64 as Constructor<_>>::construct(
-            &raw mut (*(converted)).1,
-            ((&raw const (source).1).bind_lvalue_const(),),
-        );
-    });
+    object!(converted, ((i32, i64)), |converted| Constructor::construct(
+        (converted),
+        ((&mut source).bind_lvalue_const(),)
+    ));
     assert!(((((converted).0) == (4)) && (((converted).1) == (2_i64))));
 }
 #[repr(C)]

@@ -207,6 +207,21 @@ static mut value_14: std::cell::LazyCell<usize> = std::cell::LazyCell::new(|| un
         }) as usize)
     }
 });
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+pub struct Pair {
+    pub first: i32,
+    pub rest: [i32; 2],
+}
+pub unsafe fn make_15(mut n: i32) -> Pair {
+    return Pair {
+        first: n,
+        rest: [((n) + (1)), ((n) + (2))],
+    };
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -219,12 +234,39 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut accumulated_5)) == (2)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut call_assigned_6)) == (5)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut aggregate_selected_9)) == (9)));
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut aggregate_static_15)) == (17)));
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut aggregate_static_16)) == (17)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut mapped_selected_12)) == (3_usize)));
     assert!(((get_13()) == (7_usize)));
+    {
+        let mut choose: i32 = 0;
+        'loop_: while ((choose) < (2)) {
+            'for_body: {
+                object!(v, (CxxVector<i32>), |v| Constructor::construct((v), ()));
+                {
+                    temporary!(__tmp_21: Pair = ZeroInitialization::zero_init());
+                    temporary!(__tmp_22: Pair = ZeroInitialization::zero_init());
+                    CxxVector::push_back_rvalue(
+                        (&mut v).bind_lvalue(),
+                        (if (choose != 0) {
+                            (&mut (*temporary!(__tmp_21 = make_15(1,))).first as *mut i32)
+                        } else {
+                            (&mut (*(temporary!(__tmp_22 = make_15(2,)))).rest[(1) as usize]
+                                as *mut i32)
+                        })
+                        .bind_rvalue(),
+                    )
+                };
+                assert!(
+                    ((*CxxVector::element((&mut v).bind_lvalue(), (0_usize)))
+                        == (if (choose != 0) { 1 } else { 4 }))
+                );
+            }
+            choose.prefix_inc();
+        }
+    }
     return 0;
 }
-static mut aggregate_static_15: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
+static mut aggregate_static_16: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
         temporary!(__tmp_16: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_17: i32 = ZeroInitialization::zero_init());

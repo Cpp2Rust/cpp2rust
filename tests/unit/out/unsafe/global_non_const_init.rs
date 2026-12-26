@@ -90,7 +90,9 @@ pub static mut inline_member_11: std::cell::LazyCell<Ctor> = std::cell::LazyCell
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct Holder {}
+pub struct Holder {
+    __empty: u8,
+}
 pub static mut member_10: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { next_0() });
 pub unsafe fn local_static_12() -> i32 {

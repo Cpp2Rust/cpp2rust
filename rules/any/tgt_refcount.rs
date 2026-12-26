@@ -1,6 +1,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use crate::OrphanRuleMarker;
 use libcc2rs::*;
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -21,11 +22,11 @@ fn f8(a0: Option<Rc<dyn std::any::Any>>) -> bool {
     a0.is_some()
 }
 
-fn f14<T1: ByteRepr>(
+fn f14<T1: ConstructibleFrom<T2, OrphanRuleMarker> + ZeroInitialization, T2>(
     a0: &mut Option<Rc<dyn std::any::Any>>,
-    init: cpp_type!("std::decay_t<T1>", T1),
+    a1: T2,
 ) -> Ptr<T1> {
-    let __value: Value<T1> = Rc::new(RefCell::new(init));
+    let __value = new_object::<T1, _, _>(a1);
     let __ptr = __value.as_pointer();
     *a0 = Some(__value);
     __ptr
@@ -44,9 +45,9 @@ fn f19<T1: ByteRepr>(a0: Ptr<Option<Rc<dyn std::any::Any>>>) -> Ptr<T1> {
     }
 }
 
-fn f27<T1: ByteRepr>(
+fn f27<T1: ConstructibleFrom<T2, OrphanRuleMarker> + ZeroInitialization, T2>(
     ret: Ptr<Option<Rc<dyn std::any::Any>>>,
-    init: cpp_type!("std::decay_t<T1>", T1),
+    a0: T2,
 ) {
-    ret.write(Some(Rc::new(RefCell::new(init))))
+    ret.write(Some(new_object::<T1, _, _>(a0)))
 }

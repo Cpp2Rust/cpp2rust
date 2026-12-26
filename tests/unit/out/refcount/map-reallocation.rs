@@ -20,13 +20,7 @@ fn main_0() -> i32 {
     object!(
         it,
         (BidirectionalIterator<(Value<i32>, Value<i32>)>),
-        |it| {
-            (it.clone()).write(
-                (m.as_pointer()).with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| {
-                    __m.find(&(sentinel.as_pointer()))
-                }),
-            )
-        }
+        |it| (it.clone()).write(Map::find((m.as_pointer()), &(sentinel.as_pointer())))
     );
     let mut p: Ptr<i32> = {
         temporary!(__tmp_0: Value<Ptr< (Value<i32>, Value<i32>) > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -176,15 +170,12 @@ fn main_0() -> i32 {
         object!(
             __begin1,
             (BidirectionalIterator<(Value<i32>, Value<i32>)>),
-            |__begin1| (__begin1.clone()).write(
-                (m.as_pointer()).with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.begin())
-            )
+            |__begin1| (__begin1.clone()).write(Map::begin((m.as_pointer())))
         );
         object!(
             __end1,
             (BidirectionalIterator<(Value<i32>, Value<i32>)>),
-            |__end1| (__end1.clone())
-                .write((m.as_pointer()).with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end()))
+            |__end1| (__end1.clone()).write(Map::end((m.as_pointer())))
         );
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),

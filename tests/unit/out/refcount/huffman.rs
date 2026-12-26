@@ -252,27 +252,26 @@ impl MinHeap {
     }
 }
 pub fn AllocMinHeap_1(__return: Ptr<Option<Value<MinHeap>>>, mut capacity: i32) {
-    object!(minHeap, (Option<Value<MinHeap>>), |minHeap| (minHeap
-        .clone())
-    .write(Some(Rc::new(RefCell::new({
-        let __v: Value<MinHeap> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-        {
-            (field_ptr!(__v.as_pointer(), size)).write(0);
-            (field_ptr!(__v.as_pointer(), capacity)).write(capacity);
-            (field_ptr!(__v.as_pointer(), arr)).write(Some(Rc::new(RefCell::new(
-                (0..(capacity as usize))
-                    .map(|_| Ptr::<MinHeapNode>::null())
-                    .collect::<Box<[_]>>(),
-            ))));
-            (field_ptr!(__v.as_pointer(), next)).write(0);
-            (field_ptr!(__v.as_pointer(), alloc)).write(Some(Rc::new(RefCell::new(
-                (0..(10000_usize))
-                    .map(|_| <MinHeapNode>::default())
-                    .collect::<Box<[_]>>(),
-            ))));
-        };
-        Rc::try_unwrap(__v).ok().unwrap().into_inner()
-    })))));
+    object!(minHeap, (Option<Value<MinHeap>>), |minHeap| {
+        temporary!(__tmp_0: Value<MinHeap > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        (minHeap.clone()).write(Some(new_object::<MinHeap, _, _>((
+            <RvalueRef<MinHeap>>::bind(temporary!(__tmp_0, {
+                (field_ptr!(__tmp_0.as_pointer(), size)).write(0);
+                (field_ptr!(__tmp_0.as_pointer(), capacity)).write(capacity);
+                (field_ptr!(__tmp_0.as_pointer(), arr)).write(Some(Rc::new(RefCell::new(
+                    (0..(capacity as usize))
+                        .map(|_| Ptr::<MinHeapNode>::null())
+                        .collect::<Box<[_]>>(),
+                ))));
+                (field_ptr!(__tmp_0.as_pointer(), next)).write(0);
+                (field_ptr!(__tmp_0.as_pointer(), alloc)).write(Some(Rc::new(RefCell::new(
+                    (0..(10000_usize))
+                        .map(|_| <MinHeapNode>::default())
+                        .collect::<Box<[_]>>(),
+                ))));
+            })),
+        ))))
+    });
     (__return.clone()).write((*minHeap.borrow_mut()).take());
     return;
 }
@@ -512,6 +511,18 @@ fn main_0() -> i32 {
             && ((({ (*out.borrow()).decay().offset((5_usize)) }).read()) == 111))
     );
     return 0;
+}
+pub struct OrphanRuleMarker;
+impl ConstructibleFrom<(RvalueRef<Self>,), OrphanRuleMarker> for MinHeap {
+    fn construct_from(p: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<Self>();
+            MinHeap::constructor_3(__p.clone(), RvalueRef::bind((args).clone()));
+            __p
+        });
+    }
 }
 impl Constructor<()> for MinHeapNode {
     fn construct(__return: Ptr<Self>, __args: ()) {

@@ -30,7 +30,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(a, (Option<Box<dyn std::any::Any>>), |a| (a).write(Some(
-        Box::new({
+        new_object::<Point, _, _>({
             let mut __v: Point = ZeroInitialization::zero_init();
             Point::constructor_1(&raw mut __v, 3, 4);
             __v
@@ -60,7 +60,7 @@ unsafe fn main_0() -> i32 {
         .is_null())
     );
     let q: *mut Point = {
-        (a) = Some(Box::new({
+        (a) = Some(new_object::<Point, _, _>({
             let mut __v: Point = ZeroInitialization::zero_init();
             Point::constructor_1(&raw mut __v, 5, 6);
             __v
@@ -80,7 +80,7 @@ unsafe fn main_0() -> i32 {
         .y) == (6))
     );
     object!(b, (Option<Box<dyn std::any::Any>>), |b| (b)
-        .write(Some(Box::new(7))));
+        .write(Some(new_object::<i32, _, _>(7))));
     assert!(
         ((*match (&mut b as *mut Option<Box<dyn std::any::Any>>)
             .as_mut()

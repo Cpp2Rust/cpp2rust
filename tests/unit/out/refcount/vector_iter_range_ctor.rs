@@ -252,17 +252,12 @@ fn main_0() -> i32 {
                 ParameterObject::bind(__pos.as_pointer()),
                 (temporary!(
                     __tmp_16,
-                    (__tmp_16.as_pointer()).write(
-                        (m.as_pointer())
-                            .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.begin())
-                    )
+                    (__tmp_16.as_pointer()).write(Map::begin((m.as_pointer())))
                 ))
                 .bind_parameter_object(),
                 (temporary!(
                     __tmp_17,
-                    (__tmp_17.as_pointer()).write(
-                        (m.as_pointer()).with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end())
-                    )
+                    (__tmp_17.as_pointer()).write(Map::end((m.as_pointer())))
                 ))
                 .bind_parameter_object(),
             );
@@ -335,17 +330,12 @@ fn main_0() -> i32 {
                 .bind_parameter_object(),
                 (temporary!(
                     __tmp_21,
-                    (__tmp_21.as_pointer()).write(
-                        (m.as_pointer())
-                            .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.begin())
-                    )
+                    (__tmp_21.as_pointer()).write(Map::begin((m.as_pointer())))
                 ))
                 .bind_parameter_object(),
                 (temporary!(
                     __tmp_22,
-                    (__tmp_22.as_pointer()).write(
-                        (m.as_pointer()).with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end())
-                    )
+                    (__tmp_22.as_pointer()).write(Map::end((m.as_pointer())))
                 ))
                 .bind_parameter_object(),
             ));
@@ -522,17 +512,12 @@ fn main_0() -> i32 {
                 ParameterObject::bind(__pos.as_pointer()),
                 (temporary!(
                     __tmp_33,
-                    (__tmp_33.as_pointer()).write(
-                        (m.as_pointer())
-                            .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.begin())
-                    )
+                    (__tmp_33.as_pointer()).write(Map::begin((m.as_pointer())))
                 ))
                 .bind_parameter_object(),
                 (temporary!(
                     __tmp_34,
-                    (__tmp_34.as_pointer()).write(
-                        (m.as_pointer()).with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end())
-                    )
+                    (__tmp_34.as_pointer()).write(Map::end((m.as_pointer())))
                 ))
                 .bind_parameter_object(),
             );
@@ -565,14 +550,12 @@ fn main_0() -> i32 {
                 ParameterObject::bind(__pos.as_pointer()),
                 (temporary!(
                     __tmp_36,
-                    (__tmp_36.as_pointer())
-                        .write((cm).with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.begin()))
+                    (__tmp_36.as_pointer()).write(Map::begin(((cm).clone())))
                 ))
                 .bind_parameter_object(),
                 (temporary!(
                     __tmp_37,
-                    (__tmp_37.as_pointer())
-                        .write((cm).with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end()))
+                    (__tmp_37.as_pointer()).write(Map::end(((cm).clone())))
                 ))
                 .bind_parameter_object(),
             );

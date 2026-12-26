@@ -68,7 +68,9 @@ impl Default for Partial {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
-pub struct Declared {}
+pub struct Declared {
+    __empty: u8,
+}
 impl Declared {}
 #[repr(C)]
 #[derive(TypeTraits)]

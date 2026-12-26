@@ -26,8 +26,14 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(p, (Option<Box<Point>>), |p| (p)
-        .write(Some(Box::new(Point { x: 3, y: 4 }))));
+    object!(p, (Option<Box<Point>>), |p| (p).write(Some(new_object::<
+        Point,
+        _,
+        _,
+    >(Point {
+        x: 3,
+        y: 4,
+    }))));
     (*(p)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))

@@ -17,7 +17,9 @@ const _: () = assert!(
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct Sized {}
+pub struct Sized {
+    __empty: u8,
+}
 impl Sized {
     pub unsafe fn size(this: LvalueRef<Self>) -> i32 {
         let this = (this.as_ptr() as *mut Sized);

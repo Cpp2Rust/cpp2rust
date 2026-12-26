@@ -9,9 +9,7 @@ use std::rc::{Rc, Weak};
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Cpp17Allocator)]
-#[value_type(i32)]
-#[is_always_equal]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct TestAllocator_int_ {}
 impl TestAllocator_int_ {
@@ -27,9 +25,7 @@ impl TestAllocator_int_ {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial, Cpp17Allocator)]
-#[value_type(f64)]
-#[is_always_equal]
+#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct TestAllocator_double_ {}
 impl TestAllocator_double_ {
@@ -496,10 +492,84 @@ fn main_0() -> i32 {
     );
     return 0;
 }
+impl Cpp17AllocatorDestroy<i32> for TestAllocator_int_ {}
+impl Cpp17Allocator for TestAllocator_int_ {
+    type ValueType = i32;
+    type DifferenceType = isize;
+    type SizeType = usize;
+    type PropagateOnContainerCopyAssignment = FalseType;
+    type PropagateOnContainerMoveAssignment = FalseType;
+    type PropagateOnContainerSwap = FalseType;
+    type IsAlwaysEqual = TrueType;
+    fn allocate(a: LvalueRef<Self>, n: usize) -> Ptr<i32> {
+        let a = a.as_pointer();
+        ({ Self::allocate(LvalueRef::bind((a).clone()), n) })
+    }
+    fn deallocate(a: LvalueRef<Self>, p: Ptr<i32>, n: usize) {
+        let a = a.as_pointer();
+        &({ Self::deallocate(LvalueRef::bind((a).clone()), (p).clone(), n) });
+    }
+}
+impl Cpp17AllocatorConstruct<i32, (RvalueRef<i32>,)> for TestAllocator_int_ {
+    fn construct_at(__return: Ptr<i32>, a: LvalueRef<Self>, __args: (RvalueRef<i32>,)) {
+        let (args,) = __args;
+        let a = a.as_pointer();
+        let args = args.as_pointer();
+        __return.write((args.read()));
+    }
+}
 impl Constructor<()> for TestAllocator_int_ {
     fn construct(__return: Ptr<Self>, __args: ()) {
         let () = __args;
         __return.write(<Self>::default());
+    }
+}
+impl Cpp17AllocatorConstruct<i32, ()> for TestAllocator_int_ {
+    fn construct_at(__return: Ptr<i32>, a: LvalueRef<Self>, __args: ()) {
+        let () = __args;
+        let a = a.as_pointer();
+        __return.write(0_i32);
+    }
+}
+impl Cpp17AllocatorConstruct<i32, (LvalueRef<Const<i32>>,)> for TestAllocator_int_ {
+    fn construct_at(__return: Ptr<i32>, a: LvalueRef<Self>, __args: (LvalueRef<Const<i32>>,)) {
+        let (args,) = __args;
+        let a = a.as_pointer();
+        let args = args.as_pointer();
+        __return.write((args.read()));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for TestAllocator_int_ {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
+impl Cpp17AllocatorDestroy<f64> for TestAllocator_double_ {}
+impl Cpp17Allocator for TestAllocator_double_ {
+    type ValueType = f64;
+    type DifferenceType = isize;
+    type SizeType = usize;
+    type PropagateOnContainerCopyAssignment = FalseType;
+    type PropagateOnContainerMoveAssignment = FalseType;
+    type PropagateOnContainerSwap = FalseType;
+    type IsAlwaysEqual = TrueType;
+    fn allocate(a: LvalueRef<Self>, n: usize) -> Ptr<f64> {
+        let a = a.as_pointer();
+        ({ Self::allocate(LvalueRef::bind((a).clone()), n) })
+    }
+    fn deallocate(a: LvalueRef<Self>, p: Ptr<f64>, n: usize) {
+        let a = a.as_pointer();
+        &({ Self::deallocate(LvalueRef::bind((a).clone()), (p).clone(), n) });
+    }
+}
+impl Cpp17AllocatorConstruct<f64, (LvalueRef<Const<f64>>,)> for TestAllocator_double_ {
+    fn construct_at(__return: Ptr<f64>, a: LvalueRef<Self>, __args: (LvalueRef<Const<f64>>,)) {
+        let (args,) = __args;
+        let a = a.as_pointer();
+        let args = args.as_pointer();
+        __return.write((args.read()));
     }
 }
 impl Constructor<()> for TestAllocator_double_ {
@@ -508,18 +578,33 @@ impl Constructor<()> for TestAllocator_double_ {
         __return.write(<Self>::default());
     }
 }
-impl Constructor<(LvalueRef<Const<Self>>,)> for TestAllocator_int_ {
-    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
-        let (args,) = __args;
-        let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()));
-    }
-}
 impl Constructor<(RvalueRef<Self>,)> for TestAllocator_int_ {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write((*args.upgrade().deref()));
+        __return.write(args.read());
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for TestAllocator_double_ {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
+impl Cpp17AllocatorConstruct<f64, (RvalueRef<f64>,)> for TestAllocator_double_ {
+    fn construct_at(__return: Ptr<f64>, a: LvalueRef<Self>, __args: (RvalueRef<f64>,)) {
+        let (args,) = __args;
+        let a = a.as_pointer();
+        let args = args.as_pointer();
+        __return.write((args.read()));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for TestAllocator_double_ {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
     }
 }
 pub fn __cpp2rust_init_globals() {}

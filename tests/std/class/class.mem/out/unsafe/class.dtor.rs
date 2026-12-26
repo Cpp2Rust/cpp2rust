@@ -141,9 +141,7 @@ pub unsafe fn local_array_7() {
                 3,
             );
         };
-        let _dtor_elems = std::mem::DropGuard::new(&raw mut elems, |__p| unsafe {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-        });
+        let _dtor_elems = DestroyGuard::new(&raw mut elems);
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut next_4)) == (0)));
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut next_4)) == (3)));
@@ -180,9 +178,7 @@ pub unsafe fn nested_local_array_8() {
                 );
             };
         };
-        let _dtor_elems = std::mem::DropGuard::new(&raw mut elems, |__p| unsafe {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-        });
+        let _dtor_elems = DestroyGuard::new(&raw mut elems);
         assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut next_4)) == (0)));
     }
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut next_4)) == (4)));
@@ -251,7 +247,9 @@ pub static mut next_13: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| u
 #[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
-pub struct p14_1_static_array_Checker {}
+pub struct p14_1_static_array_Checker {
+    __empty: u8,
+}
 impl Destructible for p14_1_static_array_Checker {
     unsafe fn destroy(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut p14_1_static_array_Checker);

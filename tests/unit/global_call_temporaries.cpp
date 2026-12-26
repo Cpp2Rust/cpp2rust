@@ -1,6 +1,7 @@
 #include <algorithm>
 #include <cassert>
 #include <cstddef>
+#include <vector>
 
 int read(const int &value) { return value; }
 
@@ -33,6 +34,12 @@ std::size_t get() {
   return value;
 }
 
+struct Pair {
+  int first;
+  int rest[2];
+};
+Pair make(int n) { return {n, {n + 1, n + 2}}; }
+
 int main() {
   assert(selected == 0);
   assert(assigned == 5);
@@ -44,5 +51,12 @@ int main() {
   assert(aggregate_static == 17);
   assert(mapped_selected == 3);
   assert(get() == 7);
+
+  // The temporary of a branch outlives the branch.
+  for (int choose = 0; choose < 2; ++choose) {
+    std::vector<int> v;
+    v.push_back(choose ? make(1).first : make(2).rest[1]);
+    assert(v[0] == (choose ? 1 : 4));
+  }
   return 0;
 }

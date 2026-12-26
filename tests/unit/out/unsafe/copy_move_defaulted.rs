@@ -470,7 +470,7 @@ impl CopyAssignable for OutOfLineAssign {
             assign!((*this).s = *_arg0)
         });
         (*this).v = (*_a0).v;
-        &mut *CopyAssignable::copy_assign(
+        CopyAssignable::copy_assign(
             (&mut (*this).w).bind_lvalue(),
             (&(*_a0).w).bind_lvalue_const(),
         )
@@ -490,7 +490,7 @@ impl MoveAssignable for OutOfLineAssign {
             assign!((*this).s = RvalueRef(*_arg0))
         });
         (*this).v = (*_a0).v;
-        &mut *MoveAssignable::move_assign(
+        MoveAssignable::move_assign(
             (&mut (*this).w).bind_lvalue(),
             (&mut (*_a0).w).bind_rvalue(),
         )
@@ -507,17 +507,11 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     object!(a, Explicit::constructor_1(1));
     let mut b: Explicit = a.clone();
-    let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_b = DestroyGuard::new(&raw mut b);
     let mut c: Explicit = a.clone();
-    let _dtor_c = std::mem::DropGuard::new(&raw mut c, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_c = DestroyGuard::new(&raw mut c);
     let mut d: Explicit = a.clone();
-    let _dtor_d = std::mem::DropGuard::new(&raw mut d, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_d = DestroyGuard::new(&raw mut d);
     assert!(
         (((same_0(LvalueRef::bind(&b), LvalueRef::bind(&a),))
             && (same_0(LvalueRef::bind(&c), LvalueRef::bind(&a),)))
@@ -620,22 +614,12 @@ unsafe fn main_0() -> i32 {
         ()
     ));
     CxxVector::push_back_rvalue((&mut bufs).bind_lvalue(), (&mut r).bind_rvalue());
-    {
-        let mut __init: Buffer = {
-            let mut __v: Buffer = ZeroInitialization::zero_init();
-            Buffer::constructor_3(
-                &raw mut __v,
-                RvalueRef::bind(&mut (*CxxVector::element((&mut bufs).bind_lvalue(), (0_usize)))),
-            );
-            __v
-        };
-        let __elem = CxxVector::emplace_back(
-            (&mut bufs).bind_lvalue(),
-            (RvalueRef::<Buffer>::bind(&raw mut __init),),
-        );
-        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
-        &mut *__elem
-    };
+    &mut *CxxVector::emplace_back(
+        (&mut bufs).bind_lvalue(),
+        (<RvalueRef<Buffer>>::bind(
+            &mut (*CxxVector::element((&mut bufs).bind_lvalue(), (0_usize))),
+        ),),
+    );
     assert!(
         (((((*CxxVector::element((&mut bufs).bind_lvalue(), (1_usize))).n) == (3))
             && ((CxxVector::size(
@@ -705,9 +689,7 @@ unsafe fn main_0() -> i32 {
         );
     });
     let mut c2: Copyable = c1.clone();
-    let _dtor_c2 = std::mem::DropGuard::new(&raw mut c2, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_c2 = DestroyGuard::new(&raw mut c2);
     object!(c3, Copyable::constructor_3(RvalueRef::bind(&mut c1)));
     assert!(
         (((CxxVector::size((&mut c2.data).bind_lvalue_const())) == (2_usize))
@@ -826,6 +808,25 @@ unsafe fn main_0() -> i32 {
         assert!(((r) == (&mut a1 as *mut OutOfLineAssign)));
     }
     return 0;
+}
+pub struct OrphanRuleMarker;
+impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<Self>,), OrphanRuleMarker>
+    for Buffer
+{
+    unsafe fn emplace_construct(
+        a: LvalueRef<CxxAllocator<Self>>,
+        p: *mut Self,
+        __args: (RvalueRef<Self>,),
+    ) {
+        let (args,) = __args;
+        let a = (a.as_ptr() as *mut CxxAllocator<Self>);
+        let args = (args.as_ptr() as *mut Self);
+        &({
+            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
+            Buffer::constructor_3(__p, RvalueRef::bind(args));
+            __p
+        });
+    }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Explicit {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {

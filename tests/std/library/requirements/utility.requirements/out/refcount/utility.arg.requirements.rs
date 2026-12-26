@@ -854,12 +854,7 @@ pub fn test_3() {
                     Indirection::indirection(
                         (temporary!(
                             __tmp_47,
-                            (__tmp_47.as_pointer()).write((downloads.as_pointer()).with(
-                                |__m: &Map<
-                                    table29_member_operator_Version,
-                                    (Value<table29_member_operator_Version>, Value<i32>),
-                                >| __m.begin()
-                            ))
+                            (__tmp_47.as_pointer()).write(Map::begin((downloads.as_pointer())))
                         ))
                         .bind_lvalue_const()
                     )
@@ -1619,6 +1614,13 @@ impl ConvertibleTo<bool> for table28_result_convertible_to_bool_Truth {
         __return.write(({ Self::to_bool(LvalueRef::bind((from).clone())) }));
     }
 }
+impl Constructor<(LvalueRef<Const<Self>>,)> for table29_member_operator_Version {
+    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        __return.write(args.read());
+    }
+}
 impl ConvertibleTo<bool> for table29_result_convertible_to_bool_Truth {
     fn convert(__return: Ptr<bool>, from: RvalueRef<Self>) {
         let from = from.as_pointer();
@@ -1646,8 +1648,8 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for table28_result_convertible_to_bo
         __return.write(args.read());
     }
 }
-impl Constructor<(LvalueRef<Const<Self>>,)> for table29_member_operator_Version {
-    fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
+impl Constructor<(RvalueRef<Self>,)> for table29_member_operator_Version {
+    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         __return.write(args.read());
@@ -1675,13 +1677,6 @@ impl Constructor<(RvalueRef<Self>,)> for table28_result_convertible_to_bool_Tick
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for table28_result_convertible_to_bool_Badge {
-    fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
-        let (args,) = __args;
-        let args = args.as_pointer();
-        __return.write(args.read());
-    }
-}
-impl Constructor<(RvalueRef<Self>,)> for table29_member_operator_Version {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();

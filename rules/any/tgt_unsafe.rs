@@ -1,6 +1,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use crate::OrphanRuleMarker;
 use libcc2rs::unsafe_model::*;
 
 fn t1() -> Option<Box<dyn std::any::Any>> {
@@ -19,11 +20,11 @@ fn f8(a0: Option<Box<dyn std::any::Any>>) -> bool {
     a0.is_some()
 }
 
-fn f14<T1: 'static>(
+unsafe fn f14<T1: ConstructibleFrom<T2, OrphanRuleMarker> + ZeroInitialization + 'static, T2>(
     a0: &mut Option<Box<dyn std::any::Any>>,
-    init: cpp_type!("std::decay_t<T1>", T1),
+    a1: T2,
 ) -> &mut T1 {
-    *a0 = Some(Box::new(init));
+    *a0 = Some(new_object::<T1, _, _>(a1));
     a0.as_mut().unwrap().downcast_mut::<T1>().unwrap()
 }
 
@@ -38,9 +39,9 @@ unsafe fn f19<T1: 'static>(a0: *mut Option<Box<dyn std::any::Any>>) -> *mut T1 {
     }
 }
 
-unsafe fn f27<T1: 'static>(
+unsafe fn f27<T1: ConstructibleFrom<T2, OrphanRuleMarker> + ZeroInitialization + 'static, T2>(
     ret: *mut Option<Box<dyn std::any::Any>>,
-    init: cpp_type!("std::decay_t<T1>", T1),
+    a0: T2,
 ) {
-    ret.write(Some(Box::new(init)))
+    ret.write(Some(new_object::<T1, _, _>(a0)))
 }

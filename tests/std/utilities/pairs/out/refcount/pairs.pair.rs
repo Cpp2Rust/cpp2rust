@@ -25,16 +25,7 @@ pub fn test_0() {
     object!(
         target,
         ((Value<Option<Value<i32>>>, Value<i32>)),
-        |target| {
-            Constructor::construct(
-                (target.clone()).with(|__p| __p.0.as_pointer()),
-                ((*source.borrow()).0.as_pointer().bind_rvalue(),),
-            );
-            Constructor::construct(
-                (target.clone()).with(|__p| __p.1.as_pointer()),
-                ((*source.borrow()).1.as_pointer().bind_rvalue(),),
-            );
-        }
+        |target| Constructor::construct((target.clone()), ((source.as_pointer()).bind_rvalue(),))
     );
     assert!(((({ (*(*target.borrow()).0.borrow()).as_pointer() }).read()) == 1));
     assert!(({ ((*(*target.borrow()).1.borrow()) == 2) }));
@@ -138,16 +129,10 @@ pub fn test_2() {
     object!(
         converted,
         ((Value<i64>, Value<Option<Value<i32>>>)),
-        |converted| {
-            <i64 as Constructor<_>>::construct(
-                (converted.clone()).with(|__p| __p.0.as_pointer()),
-                ((*source.borrow()).0.as_pointer().bind_rvalue(),),
-            );
-            <Option<Value<i32>> as Constructor<_>>::construct(
-                (converted.clone()).with(|__p| __p.1.as_pointer()),
-                ((*source.borrow()).1.as_pointer().bind_rvalue(),),
-            );
-        }
+        |converted| Constructor::construct(
+            (converted.clone()),
+            ((source.as_pointer()).bind_rvalue(),)
+        )
     );
     assert!(({ ((*(*converted.borrow()).0.borrow()) == 0_i64) }));
     assert!(({ ({ (*(*converted.borrow()).1.borrow()).as_pointer() }) } == { (original).clone() }));
@@ -176,16 +161,11 @@ pub fn test_3() {
         ((Value<i64>, Value<Option<Value<i32>>>)),
         |target| Constructor::construct((target.clone()), ())
     );
-    {
-        <i64 as AssignableFrom<_>>::assign_from(
-            (*target.borrow()).0.as_pointer().bind_lvalue(),
-            (*source.borrow()).0.as_pointer().bind_rvalue(),
-        );
-        <Option<Value<i32>> as AssignableFrom<_>>::assign_from(
-            (*target.borrow()).1.as_pointer().bind_lvalue(),
-            (*source.borrow()).1.as_pointer().bind_rvalue(),
-        );
-    };
+    AssignableFrom::assign_from(
+        (target.as_pointer()).bind_lvalue(),
+        (source.as_pointer()).bind_rvalue(),
+    )
+    .as_pointer();
     assert!(({ ((*(*target.borrow()).0.borrow()) == 4_i64) }));
     assert!(({ ({ (*(*target.borrow()).1.borrow()).as_pointer() }) } == { (original).clone() }));
     assert!(((({ (*(*target.borrow()).1.borrow()).as_pointer() }).read()) == 9));
@@ -199,24 +179,16 @@ pub fn test_4() {
     object!(c, ((Value<i32>, Value<i32>)), |c| (c.clone())
         .write((Rc::new(RefCell::new((2))), Rc::new(RefCell::new((0))))));
     assert!(
-        (!(Cpp17EqualityComparable::is_equal(
-            (*a.borrow()).0.as_pointer().bind_lvalue_const(),
-            (*b.borrow()).0.as_pointer().bind_lvalue_const(),
-        ) && Cpp17EqualityComparable::is_equal(
-            (*a.borrow()).1.as_pointer().bind_lvalue_const(),
-            (*b.borrow()).1.as_pointer().bind_lvalue_const(),
-        )))
+        (NotEqualComparable::is_not_equal(
+            (a.as_pointer()).bind_lvalue_const(),
+            (b.as_pointer()).bind_lvalue_const()
+        ))
     );
     assert!(
-        ({
-            !(!(Cpp17EqualityComparable::is_equal(
-                (*a.borrow()).0.as_pointer().bind_lvalue_const(),
-                (*a.borrow()).0.as_pointer().bind_lvalue_const(),
-            ) && Cpp17EqualityComparable::is_equal(
-                (*a.borrow()).1.as_pointer().bind_lvalue_const(),
-                (*a.borrow()).1.as_pointer().bind_lvalue_const(),
-            )))
-        })
+        (!(NotEqualComparable::is_not_equal(
+            (a.as_pointer()).bind_lvalue_const(),
+            (a.as_pointer()).bind_lvalue_const()
+        )))
     );
     assert!(
         (LessThanComparable::is_less(
@@ -296,10 +268,11 @@ pub fn test_5() {
         Rc::new(RefCell::new((y.as_pointer()).bind_lvalue())),
         Rc::new(RefCell::new((5)))
     )));
-    {
-        assign!((*to_x.borrow()).0 = (*to_y.borrow()).0);
-        assign!((*to_x.borrow()).1 = (*to_y.borrow()).1);
-    };
+    CopyAssignable::copy_assign(
+        (to_x.as_pointer()).bind_lvalue(),
+        (to_y.as_pointer()).bind_lvalue_const(),
+    )
+    .as_pointer();
     assert!(({ ((*x.borrow()) == 2) }));
     assert!(({ ({ ((*to_x.borrow()).0.borrow().as_pointer()).clone() } == { (x.as_pointer()) }) }));
     assert!(({ ((*(*to_x.borrow()).1.borrow()) == 5) }));
@@ -317,10 +290,11 @@ pub fn test_5() {
             Rc::new(RefCell::new((v.as_pointer()))),
             Rc::new(RefCell::new((5)))
         )));
-    {
-        assign!((*at_u.borrow()).0 = (*at_v.borrow()).0);
-        assign!((*at_u.borrow()).1 = (*at_v.borrow()).1);
-    };
+    CopyAssignable::copy_assign(
+        (at_u.as_pointer()).bind_lvalue(),
+        (at_v.as_pointer()).bind_lvalue_const(),
+    )
+    .as_pointer();
     assert!(({ ((*u.borrow()) == 1) }));
     assert!(({ ({ (*(*at_u.borrow()).0.borrow()).clone() } == { (v.as_pointer()) }) }));
 }
@@ -339,10 +313,11 @@ pub fn test_6() {
         Rc::new(RefCell::new((y.as_pointer()).bind_lvalue())),
         Rc::new(RefCell::new((5)))
     )));
-    {
-        assign!((*to_x.borrow()).0 = RvalueRef((*to_y.borrow()).0));
-        assign!((*to_x.borrow()).1 = RvalueRef((*to_y.borrow()).1));
-    };
+    MoveAssignable::move_assign(
+        (to_x.as_pointer()).bind_lvalue(),
+        (to_y.as_pointer()).bind_rvalue(),
+    )
+    .as_pointer();
     assert!(({ ((*x.borrow()) == 2) }));
     assert!(({ ((*y.borrow()) == 2) }));
     assert!(({ ({ ((*to_x.borrow()).0.borrow().as_pointer()).clone() } == { (x.as_pointer()) }) }));
@@ -363,25 +338,17 @@ pub fn test_7() {
         Rc::new(RefCell::new((0)))
     )));
     assert!(
-        ({
-            Cpp17EqualityComparable::is_equal(
-                (*to_x.borrow()).0.as_pointer().bind_lvalue_const(),
-                (*to_y.borrow()).0.as_pointer().bind_lvalue_const(),
-            ) && Cpp17EqualityComparable::is_equal(
-                (*to_x.borrow()).1.as_pointer().bind_lvalue_const(),
-                (*to_y.borrow()).1.as_pointer().bind_lvalue_const(),
-            )
-        })
+        (Cpp17EqualityComparable::is_equal(
+            (to_x.as_pointer()).bind_lvalue_const(),
+            (to_y.as_pointer()).bind_lvalue_const()
+        ))
     );
     (*y.borrow_mut()) = 5;
     assert!(
-        (!(Cpp17EqualityComparable::is_equal(
-            (*to_x.borrow()).0.as_pointer().bind_lvalue_const(),
-            (*to_y.borrow()).0.as_pointer().bind_lvalue_const(),
-        ) && Cpp17EqualityComparable::is_equal(
-            (*to_x.borrow()).1.as_pointer().bind_lvalue_const(),
-            (*to_y.borrow()).1.as_pointer().bind_lvalue_const(),
-        )))
+        (NotEqualComparable::is_not_equal(
+            (to_x.as_pointer()).bind_lvalue_const(),
+            (to_y.as_pointer()).bind_lvalue_const()
+        ))
     );
 }
 pub fn test_8() {
@@ -442,10 +409,11 @@ pub fn test_10() {
         Rc::new(RefCell::new((b.as_pointer()).bind_rvalue())),
         Rc::new(RefCell::new((0)))
     )));
-    {
-        assign!((*to_a.borrow()).0 = RvalueRef((*to_b.borrow()).0));
-        assign!((*to_a.borrow()).1 = RvalueRef((*to_b.borrow()).1));
-    };
+    MoveAssignable::move_assign(
+        (to_a.as_pointer()).bind_lvalue(),
+        (to_b.as_pointer()).bind_rvalue(),
+    )
+    .as_pointer();
     assert!(({ ((*a.borrow()) == 2) }));
     assert!(({ ({ ((*to_a.borrow()).0.borrow().as_pointer()).clone() } == { (a.as_pointer()) }) }));
 }

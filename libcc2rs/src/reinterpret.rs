@@ -10,7 +10,7 @@ use std::{
 
 use crate::escape;
 use crate::field::Root;
-use crate::rc::{ElemStorage, Ptr, SliceParent, SliceRoot, reclaim, upgrade};
+use crate::rc::{ElemStorage, Place, Ptr, SliceParent, SliceRoot, reclaim, upgrade};
 
 pub trait ByteRepr: 'static {
     fn byte_size() -> usize
@@ -234,6 +234,10 @@ pub(crate) trait AllocOps {
     fn own_buffer(&self, _storage: &dyn Any) -> Option<(usize, usize)> {
         None
     }
+    // The place of the first element of nested storage.
+    fn place(&self, _storage: &dyn Any) -> Place {
+        unreachable!()
+    }
     fn root(&self, _storage: &dyn Any) -> Option<Weak<dyn Any>> {
         None
     }
@@ -255,7 +259,7 @@ pub struct OriginalAlloc {
 enum Storage {
     Alloc(Weak<dyn Any>),
     Field(Weak<dyn Root>, usize),
-    Nested(Rc<dyn Any>, usize),
+    Nested(Rc<dyn Any>),
 }
 
 // The storage passed to the AllocOps of a field.
@@ -305,7 +309,7 @@ impl OriginalAlloc {
     // elements.
     pub(crate) fn nested_parent<T: 'static>(&self) -> Option<Rc<dyn SliceParent<T>>> {
         match &self.storage {
-            Storage::Nested(parent, _) => parent.downcast_ref::<Rc<dyn SliceParent<T>>>().cloned(),
+            Storage::Nested(parent) => parent.downcast_ref::<Rc<dyn SliceParent<T>>>().cloned(),
             _ => None,
         }
     }
@@ -328,7 +332,7 @@ impl OriginalAlloc {
     // in one of their own, and its byte capacity.
     pub(crate) fn own_buffer(&self) -> Option<(usize, usize)> {
         match &self.storage {
-            Storage::Nested(parent, _) => self.ops.own_buffer(&**parent),
+            Storage::Nested(parent) => self.ops.own_buffer(&**parent),
             _ => None,
         }
     }
@@ -336,7 +340,7 @@ impl OriginalAlloc {
     // The Value that holds nested storage.
     pub(crate) fn root(&self) -> Option<Weak<dyn Any>> {
         match &self.storage {
-            Storage::Nested(parent, _) => self.ops.root(&**parent),
+            Storage::Nested(parent) => self.ops.root(&**parent),
             _ => None,
         }
     }
@@ -359,7 +363,7 @@ impl OriginalAlloc {
 
     pub(crate) fn nested<T: ByteRepr>(parent: &Rc<dyn SliceParent<T>>) -> Self {
         Self {
-            storage: Storage::Nested(Rc::new(Rc::clone(parent)), parent.address()),
+            storage: Storage::Nested(Rc::new(Rc::clone(parent))),
             ops: &NestedOps::<T>(PhantomData),
         }
     }
@@ -372,7 +376,7 @@ impl OriginalAlloc {
                 root: upgrade(root),
                 field: *field,
             }),
-            Storage::Nested(parent, _) => f(&**parent),
+            Storage::Nested(parent) => f(&**parent),
         }
     }
 
@@ -390,17 +394,6 @@ impl OriginalAlloc {
         self.with_storage(|storage| self.ops.total_byte_len(storage))
     }
 
-    // Stable address used for pointer equality across PtrKind variants.
-    pub(crate) fn address(&self) -> usize {
-        match &self.storage {
-            Storage::Alloc(weak) => weak.as_ptr() as *const () as usize,
-            Storage::Field(root, field) => {
-                (root.as_ptr() as *const () as usize).wrapping_add(*field)
-            }
-            Storage::Nested(_, address) => *address,
-        }
-    }
-
     // The Value that holds byte `offset` of the storage, and the offset of
     // the byte in it, for the integers that pointers are cast to.
     pub(crate) fn in_value(self, offset: usize) -> (Self, usize) {
@@ -411,36 +404,21 @@ impl OriginalAlloc {
                 field.wrapping_add(offset),
             ),
             // The elements of a vector are in an allocation of their own.
-            Storage::Nested(parent, _) => match self.ops.elem_storage(&**parent) {
+            Storage::Nested(parent) => match self.ops.elem_storage(&**parent) {
                 Some(ElemStorage::In(alloc, start)) => alloc.in_value(start.wrapping_add(offset)),
                 _ => (self, offset),
             },
         }
     }
 
-    // The address of the Value that holds byte `offset` of the storage, and
-    // the offset of the byte in it, which order pointers. Unlike in_value,
-    // it doesn't need the Value to be alive.
-    pub(crate) fn value_place(&self, offset: usize) -> (usize, usize) {
+    // The place of byte `offset` of the storage, which orders pointers. Unlike
+    // in_value, it doesn't need the Value to be alive, unless it holds a
+    // vector that the storage is in the buffer of.
+    pub(crate) fn place(&self, offset: usize) -> Place {
         match &self.storage {
-            Storage::Alloc(_) => (self.value_address(), offset),
-            Storage::Field(_, field) => (self.value_address(), field.wrapping_add(offset)),
-            Storage::Nested(parent, address) => match self.ops.elem_storage(&**parent) {
-                Some(ElemStorage::In(alloc, start)) => {
-                    alloc.value_place(start.wrapping_add(offset))
-                }
-                _ => (*address, offset),
-            },
-        }
-    }
-
-    // The address of the Value of the storage, which orders pointers into
-    // different Values.
-    pub(crate) fn value_address(&self) -> usize {
-        match &self.storage {
-            Storage::Alloc(weak) => weak.as_ptr() as *const () as usize,
-            Storage::Field(root, _) => root.as_ptr() as *const () as usize,
-            Storage::Nested(_, address) => *address,
+            Storage::Alloc(weak) => Place::in_value(weak, offset),
+            Storage::Field(root, field) => Place::in_value(root, field.wrapping_add(offset)),
+            Storage::Nested(parent) => self.ops.place(&**parent).offset(offset),
         }
     }
 
@@ -782,6 +760,11 @@ impl<T: ByteRepr> AllocOps for NestedOps<T> {
     fn elem_storage(&self, parent: &dyn Any) -> Option<ElemStorage> {
         let parent = parent.downcast_ref::<Rc<dyn SliceParent<T>>>().unwrap();
         Some(parent.elem_storage())
+    }
+
+    fn place(&self, parent: &dyn Any) -> Place {
+        let parent = parent.downcast_ref::<Rc<dyn SliceParent<T>>>().unwrap();
+        parent.place()
     }
 
     fn own_buffer(&self, parent: &dyn Any) -> Option<(usize, usize)> {

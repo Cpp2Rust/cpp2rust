@@ -332,22 +332,10 @@ unsafe fn main_0() -> i32 {
         }
     }
     object!(pair1, ((i32, i32)), |pair1| (pair1).write(((1), (2))));
-    object!(pair2, ((i32, i32)), |pair2| {
-        Constructor::construct(
-            &raw mut (*(pair2)).0,
-            (
-                (&raw const (*(&mut pair1).bind_lvalue_const().as_const_ptr()).0)
-                    .bind_lvalue_const(),
-            ),
-        );
-        Constructor::construct(
-            &raw mut (*(pair2)).1,
-            (
-                (&raw const (*(&mut pair1).bind_lvalue_const().as_const_ptr()).1)
-                    .bind_lvalue_const(),
-            ),
-        );
-    });
+    object!(pair2, ((i32, i32)), |pair2| Constructor::construct(
+        (pair2),
+        ((&mut pair1).bind_lvalue_const(),)
+    ));
     (pair2).0 = (((pair2).0) * (10));
     (pair2).1 = (((pair2).1) * (10));
     assert!((((pair2).0) == (10)));
@@ -363,20 +351,7 @@ unsafe fn main_0() -> i32 {
         (0)
     )));
     object!(pair4, ((CxxVector<i32>, i32)), |pair4| {
-        Constructor::construct(
-            &raw mut (*(pair4)).0,
-            (
-                (&raw const (*(&mut pair3).bind_lvalue_const().as_const_ptr()).0)
-                    .bind_lvalue_const(),
-            ),
-        );
-        Constructor::construct(
-            &raw mut (*(pair4)).1,
-            (
-                (&raw const (*(&mut pair3).bind_lvalue_const().as_const_ptr()).1)
-                    .bind_lvalue_const(),
-            ),
-        );
+        Constructor::construct((pair4), ((&mut pair3).bind_lvalue_const(),))
     });
     CxxVector::push_back_rvalue((&mut (pair4).0).bind_lvalue(), (&mut (1)).bind_rvalue());
     (pair4).1 = 1;
@@ -411,8 +386,7 @@ unsafe fn main_0() -> i32 {
     assert!(((b1.w) == (1)));
     assert!(((b2.w) == (2)));
     object!(v4, (CxxVector<i32>), |v4| Constructor::construct((v4), ()));
-    &mut *CopyAssignable::copy_assign((&mut v4).bind_lvalue(), (&mut v2).bind_lvalue_const())
-        .as_ptr();
+    CopyAssignable::copy_assign((&mut v4).bind_lvalue(), (&mut v2).bind_lvalue_const()).as_ptr();
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {

@@ -555,6 +555,13 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for 
         );
     }
 }
+impl Constructor<(RvalueRef<Self>,)> for Lt {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        __return.write((*args));
+    }
+}
 impl Constructor<(LvalueRef<Const<Self>>,)> for Lt {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
@@ -580,13 +587,6 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Free {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *const Self);
-        __return.write((*args));
-    }
-}
-impl Constructor<(RvalueRef<Self>,)> for Lt {
-    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
-        let (args,) = __args;
-        let args = (args.as_ptr() as *mut Self);
         __return.write((*args));
     }
 }

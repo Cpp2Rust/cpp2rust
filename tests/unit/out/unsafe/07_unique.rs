@@ -22,7 +22,11 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(f, (Option<Box<i32>>), |f| (f).write(Some(Box::new(8))));
+    object!(f, (Option<Box<i32>>), |f| (f).write(Some(new_object::<
+        i32,
+        _,
+        _,
+    >(8))));
     (*(f)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = 9;
@@ -38,7 +42,11 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_0: Option<Box<i32>> = ZeroInitialization::zero_init());
         {
-            (f) = (*(temporary!(__tmp_0, (&raw mut __tmp_0).write(Some(Box::new(9)))))).take();
+            (f) = (*(temporary!(
+                __tmp_0,
+                (&raw mut __tmp_0).write(Some(new_object::<i32, _, _>(9)))
+            )))
+            .take();
         }
     };
     {

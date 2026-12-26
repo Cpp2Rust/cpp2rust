@@ -1,6 +1,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use crate::OrphanRuleMarker;
 use libcc2rs::unsafe_model::*;
 
 // TODO: it should be VecDeque, but we don't have the neccessary infrastructure in Ptr<> to
@@ -66,19 +67,33 @@ unsafe fn f10<'a, T1: CopyConstructible>(
     a0
 }
 
-unsafe fn f11<'a, T1>(a0: LvalueRef<Vec<T1>>, a1: RvalueRef<Vec<T1>>) -> &'a mut Vec<T1>
+unsafe fn f11<T1>(a0: LvalueRef<Vec<T1>>, a1: RvalueRef<Vec<T1>>) -> *mut Vec<T1>
 where
     Vec<T1>: MoveAssignable,
 {
-    &mut *MoveAssignable::move_assign(a0, a1).as_ptr()
+    MoveAssignable::move_assign(a0, a1).as_ptr()
 }
 
-fn f12<T1>(a0: &mut Vec<T1>, init: T1) -> &mut T1 {
-    a0.push_mut(init)
+unsafe fn f12<
+    T1: Cpp17EmplaceConstructible<T2, T3, OrphanRuleMarker> + ZeroInitialization,
+    T2: ZeroInitialization,
+    T3,
+>(
+    a0: &mut Vec<T1>,
+    a1: T3,
+) -> &mut T1 {
+    deque_emplace_back::<T1, T2, _, _>(a0.as_mut(), a1)
 }
 
-fn f15<T1>(a0: &mut Vec<T1>, init: T1) {
-    a0.push(init)
+unsafe fn f15<
+    T1: Cpp17EmplaceConstructible<T2, T3, OrphanRuleMarker> + ZeroInitialization,
+    T2: ZeroInitialization,
+    T3,
+>(
+    a0: &mut Vec<T1>,
+    a1: T3,
+) {
+    deque_emplace_back::<T1, T2, _, _>(a0.as_mut(), a1);
 }
 
 unsafe fn f14<T1>(ret: *mut Vec<T1>) {

@@ -393,14 +393,7 @@ fn main_0() -> i32 {
     object!(pair1, ((Value<i32>, Value<i32>)), |pair1| (pair1.clone())
         .write((Rc::new(RefCell::new((1))), Rc::new(RefCell::new((2))))));
     object!(pair2, ((Value<i32>, Value<i32>)), |pair2| {
-        Constructor::construct(
-            (pair2.clone()).with(|__p| __p.0.as_pointer()),
-            ((*pair1.borrow()).0.as_pointer().bind_lvalue_const(),),
-        );
-        Constructor::construct(
-            (pair2.clone()).with(|__p| __p.1.as_pointer()),
-            ((*pair1.borrow()).1.as_pointer().bind_lvalue_const(),),
-        );
+        Constructor::construct((pair2.clone()), ((pair1.as_pointer()).bind_lvalue_const(),))
     });
     (*(*pair2.borrow()).0.borrow_mut()) = { ((*(*pair2.borrow()).0.borrow()) * 10) };
     (*(*pair2.borrow()).1.borrow_mut()) = { ((*(*pair2.borrow()).1.borrow()) * 10) };
@@ -422,14 +415,7 @@ fn main_0() -> i32 {
         ))
     });
     object!(pair4, ((Value<CxxVector<i32>>, Value<i32>)), |pair4| {
-        Constructor::construct(
-            (pair4.clone()).with(|__p| __p.0.as_pointer()),
-            ((*pair3.borrow()).0.as_pointer().bind_lvalue_const(),),
-        );
-        Constructor::construct(
-            (pair4.clone()).with(|__p| __p.1.as_pointer()),
-            ((*pair3.borrow()).1.as_pointer().bind_lvalue_const(),),
-        );
+        Constructor::construct((pair4.clone()), ((pair3.as_pointer()).bind_lvalue_const(),))
     });
     CxxVector::push_back_rvalue(
         ({ (*pair4.borrow()).0.as_pointer() }).bind_lvalue(),

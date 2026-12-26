@@ -35,6 +35,18 @@ using t15 = typename std::vector<bool, T1>::iterator::reference;
 template <typename T1>
 using t16 = typename std::vector<bool, T1>::const_iterator::reference;
 
+template <typename T1, typename T2 = std::allocator<T1>>
+using t17 = typename std::vector<T1, T2>::pointer;
+
+template <typename T1, typename T2 = std::allocator<T1>>
+using t18 = typename std::vector<T1, T2>::const_pointer;
+
+template <typename T1, typename T2 = std::allocator<T1>>
+using t19 = typename std::vector<T1, T2>::difference_type;
+
+template <typename T1, typename T2 = std::allocator<T1>>
+using t20 = typename std::vector<T1, T2>::allocator_type;
+
 std::vector<bool> f38(std::size_t n, const bool &value) {
   return std::vector<bool>(n, value);
 }
@@ -387,4 +399,16 @@ std::vector<T1, T2> &f153(std::vector<T1, T2> &a0,
 template <typename T1, typename T2 = std::allocator<T1>>
 void f154(std::vector<T1, T2> &a0) {
   return a0.~vector();
+}
+
+template <typename T1, typename T2 = std::allocator<T1>, typename... T3>
+typename std::vector<T1, T2>::iterator
+f155(std::vector<T1, T2> &o, typename std::vector<T1, T2>::const_iterator it,
+     T3 &&...args) {
+  return o.emplace(it, std::forward<T3>(args)...);
+}
+
+template <typename T1, typename T2 = std::allocator<T1>, typename T3>
+void f157(std::vector<T1, T2> &a0, T3 a1, T3 a2) {
+  return a0.assign(a1, a2);
 }

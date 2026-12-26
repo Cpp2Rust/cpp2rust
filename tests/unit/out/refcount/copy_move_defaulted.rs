@@ -581,17 +581,11 @@ pub fn main() {
 fn main_0() -> i32 {
     object!(a, Explicit::constructor_1(1));
     let b: Value<Explicit> = Rc::new(RefCell::new((*a.borrow()).clone()));
-    let _dtor_b = std::mem::DropGuard::new(b.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_b = DestroyGuard::new(&b);
     let c: Value<Explicit> = Rc::new(RefCell::new((*a.borrow()).clone()));
-    let _dtor_c = std::mem::DropGuard::new(c.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_c = DestroyGuard::new(&c);
     let d: Value<Explicit> = Rc::new(RefCell::new((*a.borrow()).clone()));
-    let _dtor_d = std::mem::DropGuard::new(d.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_d = DestroyGuard::new(&d);
     assert!(
         ((({
             same_0(
@@ -754,24 +748,13 @@ fn main_0() -> i32 {
         (bufs.as_pointer()).bind_lvalue(),
         (r.as_pointer()).bind_rvalue(),
     );
-    {
-        let __init: Value<Buffer> = Rc::new(RefCell::new({
-            let __v: Value<Buffer> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            Buffer::constructor_3(
-                __v.as_pointer(),
-                RvalueRef::bind(CxxVector::element(
-                    (bufs.as_pointer()).bind_lvalue(),
-                    (0_usize),
-                )),
-            );
-            Rc::try_unwrap(__v).ok().unwrap().into_inner()
-        }));
-        object!(@guard __init);
-        CxxVector::emplace_back(
+    CxxVector::emplace_back(
+        (bufs.as_pointer()).bind_lvalue(),
+        (<RvalueRef<Buffer>>::bind(CxxVector::element(
             (bufs.as_pointer()).bind_lvalue(),
-            (RvalueRef::<Buffer>::bind(__init.as_pointer()),),
-        )
-    };
+            (0_usize),
+        )),),
+    );
     assert!(
         (((CxxVector::element((bufs.as_pointer()).bind_lvalue(), (1_usize)).with(|__s| __s.n)
             == 3)
@@ -840,9 +823,7 @@ fn main_0() -> i32 {
         );
     });
     let c2: Value<Copyable> = Rc::new(RefCell::new((*c1.borrow()).clone()));
-    let _dtor_c2 = std::mem::DropGuard::new(c2.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_c2 = DestroyGuard::new(&c2);
     object!(
         c3,
         Copyable::constructor_3(RvalueRef::bind(c1.as_pointer()))
@@ -989,6 +970,25 @@ fn main_0() -> i32 {
         assert!(({ (r).clone() } == { (a1.as_pointer()) }));
     }
     return 0;
+}
+pub struct OrphanRuleMarker;
+impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<Self>,), OrphanRuleMarker>
+    for Buffer
+{
+    fn emplace_construct(
+        a: LvalueRef<CxxAllocator<Self>>,
+        p: Ptr<Self>,
+        __args: (RvalueRef<Self>,),
+    ) {
+        let (args,) = __args;
+        let a = a.as_pointer();
+        let args = args.as_pointer();
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<Self>();
+            Buffer::constructor_3(__p.clone(), RvalueRef::bind((args).clone()));
+            __p
+        });
+    }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Explicit {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {

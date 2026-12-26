@@ -256,27 +256,26 @@ impl MinHeap {
     }
 }
 pub unsafe fn AllocMinHeap_1(__return: *mut Option<Box<MinHeap>>, mut capacity: i32) {
-    object!(minHeap, (Option<Box<MinHeap>>), |minHeap| (minHeap).write(
-        Some(Box::new({
-            let mut __v: MinHeap = ZeroInitialization::zero_init();
-            {
-                (&raw mut (*&raw mut __v).size).write(0);
-                (&raw mut (*&raw mut __v).capacity).write(capacity);
-                (&raw mut (*&raw mut __v).arr).write(Some(
+    object!(minHeap, (Option<Box<MinHeap>>), |minHeap| {
+        temporary!(__tmp_0: MinHeap = ZeroInitialization::zero_init());
+        (minHeap).write(Some(new_object::<MinHeap, _, _>((
+            <RvalueRef<MinHeap>>::bind(temporary!(__tmp_0, {
+                (&raw mut (*&raw mut __tmp_0).size).write(0);
+                (&raw mut (*&raw mut __tmp_0).capacity).write(capacity);
+                (&raw mut (*&raw mut __tmp_0).arr).write(Some(
                     (0..(capacity as usize))
                         .map(|_| std::ptr::null_mut())
                         .collect::<Box<[_]>>(),
                 ));
-                (&raw mut (*&raw mut __v).next).write(0);
-                (&raw mut (*&raw mut __v).alloc).write(Some(
+                (&raw mut (*&raw mut __tmp_0).next).write(0);
+                (&raw mut (*&raw mut __tmp_0).alloc).write(Some(
                     (0..(10000_usize))
                         .map(|_| <MinHeapNode>::default())
                         .collect::<Box<[_]>>(),
                 ));
-            };
-            __v
-        }))
-    ));
+            })),
+        ))))
+    });
     (__return).write((minHeap).take());
     return;
 }
@@ -546,6 +545,18 @@ unsafe fn main_0() -> i32 {
                 == (111)))
     );
     return 0;
+}
+pub struct OrphanRuleMarker;
+impl ConstructibleFrom<(RvalueRef<Self>,), OrphanRuleMarker> for MinHeap {
+    unsafe fn construct_from(p: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        &({
+            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
+            MinHeap::constructor_3(__p, RvalueRef::bind(args));
+            __p
+        });
+    }
 }
 impl Constructor<()> for MinHeapNode {
     unsafe fn construct(__return: *mut Self, __args: ()) {

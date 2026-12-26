@@ -83,8 +83,9 @@ fn main_0() -> i32 {
     object!(
         a_it,
         (BidirectionalIterator<(Value<Key>, Value<Mapped>)>),
-        |a_it| (a_it.clone()).write((distinct.as_pointer()).with(
-            |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.find(&(distinct_a.as_pointer()))
+        |a_it| (a_it.clone()).write(Map::find(
+            (distinct.as_pointer()),
+            &(distinct_a.as_pointer())
         ))
     );
     let mut a_value: Ptr<Mapped> = {
@@ -111,8 +112,9 @@ fn main_0() -> i32 {
     object!(
         b_it,
         (BidirectionalIterator<(Value<Key>, Value<Mapped>)>),
-        |b_it| (b_it.clone()).write((distinct.as_pointer()).with(
-            |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.find(&(distinct_b.as_pointer()))
+        |b_it| (b_it.clone()).write(Map::find(
+            (distinct.as_pointer()),
+            &(distinct_b.as_pointer())
         ))
     );
     ok = { ((ok as i32) & ((default_constructions_0.with(|rc| *rc.borrow()) == 2) as i32)) != 0 };
@@ -131,10 +133,9 @@ fn main_0() -> i32 {
                     (a_it.as_pointer()).bind_lvalue_const(),
                     (temporary!(
                         __tmp_1,
-                        (__tmp_1.as_pointer()).write((distinct.as_pointer()).with(
-                            |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                                __m.find(&(distinct_a.as_pointer()))
-                            }
+                        (__tmp_1.as_pointer()).write(Map::find(
+                            (distinct.as_pointer()),
+                            &(distinct_a.as_pointer())
                         ))
                     ))
                     .bind_lvalue_const(),
@@ -150,10 +151,9 @@ fn main_0() -> i32 {
                     (b_it.as_pointer()).bind_lvalue_const(),
                     (temporary!(
                         __tmp_2,
-                        (__tmp_2.as_pointer()).write((distinct.as_pointer()).with(
-                            |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                                __m.find(&(distinct_b.as_pointer()))
-                            }
+                        (__tmp_2.as_pointer()).write(Map::find(
+                            (distinct.as_pointer()),
+                            &(distinct_b.as_pointer())
                         ))
                     ))
                     .bind_lvalue_const(),
@@ -169,10 +169,7 @@ fn main_0() -> i32 {
                     (b_it.as_pointer()).bind_lvalue_const(),
                     (temporary!(
                         __tmp_3,
-                        (__tmp_3.as_pointer()).write(
-                            (distinct.as_pointer())
-                                .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end())
-                        )
+                        (__tmp_3.as_pointer()).write(Map::end((distinct.as_pointer())))
                     ))
                     .bind_lvalue_const(),
                 )) as i32))
@@ -232,18 +229,12 @@ fn main_0() -> i32 {
         object!(
             __begin1,
             (BidirectionalIterator<(Value<Key>, Value<Mapped>)>),
-            |__begin1| (__begin1.clone()).write(
-                (distinct.as_pointer())
-                    .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.begin())
-            )
+            |__begin1| (__begin1.clone()).write(Map::begin((distinct.as_pointer())))
         );
         object!(
             __end1,
             (BidirectionalIterator<(Value<Key>, Value<Mapped>)>),
-            |__end1| (__end1.clone()).write(
-                (distinct.as_pointer())
-                    .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end())
-            )
+            |__end1| (__end1.clone()).write(Map::end((distinct.as_pointer())))
         );
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
@@ -306,8 +297,9 @@ fn main_0() -> i32 {
     object!(
         first_it,
         (BidirectionalIterator<(Value<Key>, Value<Mapped>)>),
-        |first_it| (first_it.clone()).write((equivalent.as_pointer()).with(
-            |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.find(&(equivalent_a.as_pointer()))
+        |first_it| (first_it.clone()).write(Map::find(
+            (equivalent.as_pointer()),
+            &(equivalent_a.as_pointer())
         ))
     );
     let mut first_value: Ptr<Mapped> = {
@@ -347,10 +339,7 @@ fn main_0() -> i32 {
                         (first_it.as_pointer()).bind_lvalue_const(),
                         (temporary!(
                             __tmp_7,
-                            (__tmp_7.as_pointer()).write(
-                                (equivalent.as_pointer())
-                                    .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end())
-                            )
+                            (__tmp_7.as_pointer()).write(Map::end((equivalent.as_pointer())))
                         ))
                         .bind_lvalue_const(),
                     )) as i32))
@@ -366,10 +355,9 @@ fn main_0() -> i32 {
                         (first_it.as_pointer()).bind_lvalue_const(),
                         (temporary!(
                             __tmp_8,
-                            (__tmp_8.as_pointer()).write((equivalent.as_pointer()).with(
-                                |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                                    __m.find(&(equivalent_a.as_pointer()))
-                                }
+                            (__tmp_8.as_pointer()).write(Map::find(
+                                (equivalent.as_pointer()),
+                                &(equivalent_a.as_pointer())
                             ))
                         ))
                         .bind_lvalue_const(),
@@ -385,10 +373,9 @@ fn main_0() -> i32 {
                         (first_it.as_pointer()).bind_lvalue_const(),
                         (temporary!(
                             __tmp_9,
-                            (__tmp_9.as_pointer()).write((equivalent.as_pointer()).with(
-                                |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                                    __m.find(&(equivalent_b.as_pointer()))
-                                }
+                            (__tmp_9.as_pointer()).write(Map::find(
+                                (equivalent.as_pointer()),
+                                &(equivalent_b.as_pointer())
                             ))
                         ))
                         .bind_lvalue_const(),
@@ -442,18 +429,12 @@ fn main_0() -> i32 {
             object!(
                 __begin2,
                 (BidirectionalIterator<(Value<Key>, Value<Mapped>)>),
-                |__begin2| (__begin2.clone()).write(
-                    (equivalent.as_pointer())
-                        .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.begin())
-                )
+                |__begin2| (__begin2.clone()).write(Map::begin((equivalent.as_pointer())))
             );
             object!(
                 __end2,
                 (BidirectionalIterator<(Value<Key>, Value<Mapped>)>),
-                |__end2| (__end2.clone()).write(
-                    (equivalent.as_pointer())
-                        .with(|__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.end())
-                )
+                |__end2| (__end2.clone()).write(Map::end((equivalent.as_pointer())))
             );
             'loop_: for _ in Iterator::new(
                 (__begin2.as_pointer()).bind_lvalue(),
@@ -508,10 +489,9 @@ fn main_0() -> i32 {
                         (first_it.as_pointer()).bind_lvalue_const(),
                         (temporary!(
                             __tmp_12,
-                            (__tmp_12.as_pointer()).write((equivalent.as_pointer()).with(
-                                |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                                    __m.find(&(equivalent_a.as_pointer()))
-                                }
+                            (__tmp_12.as_pointer()).write(Map::find(
+                                (equivalent.as_pointer()),
+                                &(equivalent_a.as_pointer())
                             ))
                         ))
                         .bind_lvalue_const(),
@@ -587,8 +567,9 @@ fn main_0() -> i32 {
     object!(
         matched_it,
         (BidirectionalIterator<(Value<Key>, Value<Mapped>)>),
-        |matched_it| (matched_it.clone()).write((matching.as_pointer()).with(
-            |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| __m.find(&(matching_a.as_pointer()))
+        |matched_it| (matched_it.clone()).write(Map::find(
+            (matching.as_pointer()),
+            &(matching_a.as_pointer())
         ))
     );
     let mut matched_value: Ptr<Mapped> = {
@@ -631,10 +612,9 @@ fn main_0() -> i32 {
                     (matched_it.as_pointer()).bind_lvalue_const(),
                     (temporary!(
                         __tmp_16,
-                        (__tmp_16.as_pointer()).write((matching.as_pointer()).with(
-                            |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                                __m.find(&(matching_b.as_pointer()))
-                            }
+                        (__tmp_16.as_pointer()).write(Map::find(
+                            (matching.as_pointer()),
+                            &(matching_b.as_pointer())
                         ))
                     ))
                     .bind_lvalue_const(),
@@ -700,10 +680,9 @@ fn main_0() -> i32 {
                     (matched_it.as_pointer()).bind_lvalue_const(),
                     (temporary!(
                         __tmp_19,
-                        (__tmp_19.as_pointer()).write((matching.as_pointer()).with(
-                            |__m: &Map<Key, (Value<Key>, Value<Mapped>)>| {
-                                __m.find(&(matching_a.as_pointer()))
-                            }
+                        (__tmp_19.as_pointer()).write(Map::find(
+                            (matching.as_pointer()),
+                            &(matching_a.as_pointer())
                         ))
                     ))
                     .bind_lvalue_const(),
@@ -760,17 +739,17 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
             .write(({ operator_lt_1(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }));
     }
 }
-impl Constructor<()> for Mapped {
-    fn construct(__return: Ptr<Self>, __args: ()) {
-        let () = __args;
-        Mapped::constructor_1(__return.clone());
-    }
-}
 impl Constructor<(LvalueRef<Const<Self>>,)> for Key {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         __return.write(args.read());
+    }
+}
+impl Constructor<()> for Mapped {
+    fn construct(__return: Ptr<Self>, __args: ()) {
+        let () = __args;
+        Mapped::constructor_1(__return.clone());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for Key {

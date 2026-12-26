@@ -117,7 +117,7 @@ unsafe fn main_0() -> i32 {
     unused_ref_param_1(LvalueRef::bind(&nt));
     unused_ptr_param_2((&mut nt as *mut NonTrivial).cast_const());
     object!(g, (NonCopyable), |g| {
-        (&raw mut (*g).value).write(Some(Box::new(9)));
+        (&raw mut (*g).value).write(Some(new_object::<i32, _, _>(9)));
     });
     ();
     unused_noncopyable_param_5(LvalueRef::bind(&g));

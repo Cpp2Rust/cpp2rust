@@ -24,23 +24,16 @@ fn main_0() -> i32 {
     assert!(({ ((*(*p2.borrow()).0.borrow()) == 3_f64) }));
     assert!(({ ((*(*p2.borrow()).1.borrow()) == 4) }));
     object!(p3, ((Value<f64>, Value<i32>)), |p3| {
-        temporary!(__tmp_1: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match (temporary!(
-            __tmp_1,
-            (__tmp_1.as_pointer()).write((Rc::new(RefCell::new((5))), Rc::new(RefCell::new((6)))))
-        ),)
-        {
-            (__tmp_0,) => {
-                <f64 as Constructor<_>>::construct(
-                    (p3.clone()).with(|__p| __p.0.as_pointer()),
-                    ((*__tmp_0.upgrade().deref()).0.as_pointer().bind_rvalue(),),
-                );
-                <i32 as Constructor<_>>::construct(
-                    (p3.clone()).with(|__p| __p.1.as_pointer()),
-                    ((*__tmp_0.upgrade().deref()).1.as_pointer().bind_rvalue(),),
-                );
-            }
-        }
+        temporary!(__tmp_0: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        Constructor::construct(
+            (p3.clone()),
+            ((temporary!(
+                __tmp_0,
+                (__tmp_0.as_pointer())
+                    .write((Rc::new(RefCell::new((5))), Rc::new(RefCell::new((6)))))
+            ))
+            .bind_rvalue(),),
+        )
     });
     assert!(({ ((*(*p3.borrow()).0.borrow()) == 5_f64) }));
     assert!(({ ((*(*p3.borrow()).1.borrow()) == 6) }));
@@ -52,27 +45,21 @@ fn main_0() -> i32 {
         |const_ptr_pairs| Constructor::construct((const_ptr_pairs.clone()), ((1_usize),))
     );
     {
-        temporary!(__tmp_4: Value<(Value<Ptr< i32 >>, Value<u32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match (
-            CxxVector::element((const_ptr_pairs.as_pointer()).bind_lvalue(), (0_usize)),
-            temporary!(
-                __tmp_4,
-                (__tmp_4.as_pointer()).write((
-                    Rc::new(RefCell::new((arr.decay().offset((1) as isize)))),
-                    Rc::new(RefCell::new((n)))
-                ))
-            ),
-        ) {
-            (__tmp_2, __tmp_3) => {
-                <Ptr<i32> as AssignableFrom<_>>::assign_from(
-                    (*__tmp_2.upgrade().deref()).0.as_pointer().bind_lvalue(),
-                    (*__tmp_3.upgrade().deref()).0.as_pointer().bind_rvalue(),
-                );
-                <u64 as AssignableFrom<_>>::assign_from(
-                    (*__tmp_2.upgrade().deref()).1.as_pointer().bind_lvalue(),
-                    (*__tmp_3.upgrade().deref()).1.as_pointer().bind_rvalue(),
-                );
-            }
+        temporary!(__tmp_2: Value<(Value<Ptr< i32 >>, Value<u32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        match (temporary!(
+            __tmp_2,
+            (__tmp_2.as_pointer()).write((
+                Rc::new(RefCell::new((arr.decay().offset((1) as isize)))),
+                Rc::new(RefCell::new((n)))
+            ))
+        ),)
+        {
+            (__tmp_1,) => AssignableFrom::assign_from(
+                (CxxVector::element((const_ptr_pairs.as_pointer()).bind_lvalue(), (0_usize)))
+                    .bind_lvalue(),
+                ((__tmp_1).clone()).bind_rvalue(),
+            )
+            .as_pointer(),
         }
     };
     assert!(
@@ -100,30 +87,26 @@ fn main_0() -> i32 {
     object!(q, ((Value<i32>, Value<i32>)), |q| (q.clone())
         .write((Rc::new(RefCell::new((3))), Rc::new(RefCell::new((4))))));
     let mut f: Ptr<i32> = ((*p.borrow()).0.as_pointer());
-    {
-        assign!((*p.borrow()).0 = (*q.borrow()).0);
-        assign!((*p.borrow()).1 = (*q.borrow()).1);
-    };
+    CopyAssignable::copy_assign(
+        (p.as_pointer()).bind_lvalue(),
+        (q.as_pointer()).bind_lvalue_const(),
+    )
+    .as_pointer();
     assert!(((f.read()) == 3));
     let alias: Ptr<(Value<i32>, Value<i32>)> = p.as_pointer();
-    {
-        assign!((*p.borrow()).0 = (*alias.upgrade().deref()).0);
-        assign!((*p.borrow()).1 = (*alias.upgrade().deref()).1);
-    };
+    CopyAssignable::copy_assign(
+        (p.as_pointer()).bind_lvalue(),
+        ((alias).clone()).bind_lvalue_const(),
+    )
+    .as_pointer();
     assert!(((f.read()) == 3));
     object!(a, ((Value<i32>, Value<i32>)), |a| (a.clone())
         .write((Rc::new(RefCell::new((1))), Rc::new(RefCell::new((2))))));
     let mut pa: Ptr<i32> = ((*a.borrow()).0.as_pointer());
-    object!(b, ((Value<i32>, Value<i32>)), |b| {
-        Constructor::construct(
-            (b.clone()).with(|__p| __p.0.as_pointer()),
-            ((*a.borrow()).0.as_pointer().bind_rvalue(),),
-        );
-        Constructor::construct(
-            (b.clone()).with(|__p| __p.1.as_pointer()),
-            ((*a.borrow()).1.as_pointer().bind_rvalue(),),
-        );
-    });
+    object!(b, ((Value<i32>, Value<i32>)), |b| Constructor::construct(
+        (b.clone()),
+        ((a.as_pointer()).bind_rvalue(),)
+    ));
     pa.write(9);
     assert!(({ ((*(*b.borrow()).0.borrow()) == 1) }));
     assert!(({ ((*(*a.borrow()).0.borrow()) == 9) }));
@@ -133,10 +116,11 @@ fn main_0() -> i32 {
         .write((Rc::new(RefCell::new((3))), Rc::new(RefCell::new((4))))));
     let mut pd: Ptr<i32> = ((*d.borrow()).0.as_pointer());
     let mut ps: Ptr<i32> = ((*s.borrow()).0.as_pointer());
-    {
-        assign!((*d.borrow()).0 = RvalueRef((*s.borrow()).0));
-        assign!((*d.borrow()).1 = RvalueRef((*s.borrow()).1));
-    };
+    MoveAssignable::move_assign(
+        (d.as_pointer()).bind_lvalue(),
+        (s.as_pointer()).bind_rvalue(),
+    )
+    .as_pointer();
     assert!(((pd.read()) == 3));
     ps.write(5);
     assert!(({ ((*(*d.borrow()).0.borrow()) == 3) }));
@@ -149,82 +133,142 @@ fn main_0() -> i32 {
         .clone())
     .write((Rc::new(RefCell::new((3))), Rc::new(RefCell::new((4))))));
     let mut pw: Ptr<i64> = ((*w.borrow()).0.as_pointer());
-    {
-        <i64 as AssignableFrom<_>>::assign_from(
-            (*w.borrow()).0.as_pointer().bind_lvalue(),
-            (*narrow.borrow()).0.as_pointer().bind_lvalue_const(),
-        );
-        <i64 as AssignableFrom<_>>::assign_from(
-            (*w.borrow()).1.as_pointer().bind_lvalue(),
-            (*narrow.borrow()).1.as_pointer().bind_lvalue_const(),
-        );
-    };
+    AssignableFrom::assign_from(
+        (w.as_pointer()).bind_lvalue(),
+        (narrow.as_pointer()).bind_lvalue_const(),
+    )
+    .as_pointer();
     assert!(((pw.read()) == 3_i64));
     object!(m, ((Value<i32>, Value<i32>)), |m| (m.clone())
         .write((Rc::new(RefCell::new((5))), Rc::new(RefCell::new((6))))));
-    {
-        <i64 as AssignableFrom<_>>::assign_from(
-            (*w.borrow()).0.as_pointer().bind_lvalue(),
-            (*m.borrow()).0.as_pointer().bind_rvalue(),
-        );
-        <i64 as AssignableFrom<_>>::assign_from(
-            (*w.borrow()).1.as_pointer().bind_lvalue(),
-            (*m.borrow()).1.as_pointer().bind_rvalue(),
-        );
-    };
+    AssignableFrom::assign_from(
+        (w.as_pointer()).bind_lvalue(),
+        (m.as_pointer()).bind_rvalue(),
+    )
+    .as_pointer();
     assert!(((pw.read()) == 5_i64));
-    (*(*{
-        assign!((*p.borrow()).0 = (*q.borrow()).0);
-        assign!((*p.borrow()).1 = (*q.borrow()).1);
-        p.as_pointer()
-    }
+    (*(*CopyAssignable::copy_assign(
+        (p.as_pointer()).bind_lvalue(),
+        (q.as_pointer()).bind_lvalue_const(),
+    )
+    .as_pointer()
     .upgrade()
     .deref())
     .1
     .borrow_mut()) = 7;
     assert!(({ ((*(*p.borrow()).1.borrow()) == 7) && ((*(*q.borrow()).1.borrow()) == 4) }));
-    (*(*{
-        assign!((*d.borrow()).0 = RvalueRef((*q.borrow()).0));
-        assign!((*d.borrow()).1 = RvalueRef((*q.borrow()).1));
-        d.as_pointer()
-    }
+    (*(*MoveAssignable::move_assign(
+        (d.as_pointer()).bind_lvalue(),
+        (q.as_pointer()).bind_rvalue(),
+    )
+    .as_pointer()
     .upgrade()
     .deref())
     .0
     .borrow_mut()) = 8;
     assert!(({ ((*(*d.borrow()).0.borrow()) == 8) && ((*(*d.borrow()).1.borrow()) == 4) }));
-    (*(*{
-        <i64 as AssignableFrom<_>>::assign_from(
-            (*w.borrow()).0.as_pointer().bind_lvalue(),
-            (*narrow.borrow()).0.as_pointer().bind_lvalue_const(),
-        );
-        <i64 as AssignableFrom<_>>::assign_from(
-            (*w.borrow()).1.as_pointer().bind_lvalue(),
-            (*narrow.borrow()).1.as_pointer().bind_lvalue_const(),
-        );
-        w.as_pointer()
-    }
+    (*(*AssignableFrom::assign_from(
+        (w.as_pointer()).bind_lvalue(),
+        (narrow.as_pointer()).bind_lvalue_const(),
+    )
+    .as_pointer()
     .upgrade()
     .deref())
     .1
     .borrow_mut()) = 9_i64;
     assert!(({ ((*(*w.borrow()).0.borrow()) == 3_i64) && ((*(*w.borrow()).1.borrow()) == 9_i64) }));
-    (*(*{
-        <i64 as AssignableFrom<_>>::assign_from(
-            (*w.borrow()).0.as_pointer().bind_lvalue(),
-            (*narrow.borrow()).0.as_pointer().bind_rvalue(),
-        );
-        <i64 as AssignableFrom<_>>::assign_from(
-            (*w.borrow()).1.as_pointer().bind_lvalue(),
-            (*narrow.borrow()).1.as_pointer().bind_rvalue(),
-        );
-        w.as_pointer()
-    }
+    (*(*AssignableFrom::assign_from(
+        (w.as_pointer()).bind_lvalue(),
+        (narrow.as_pointer()).bind_rvalue(),
+    )
+    .as_pointer()
     .upgrade()
     .deref())
     .0
     .borrow_mut()) = 10_i64;
     assert!(({ ((pw.read()) == 10_i64) && ((*(*w.borrow()).1.borrow()) == 4_i64) }));
+    object!(pairs, (CxxVector<(Value<i32>, Value<i32>)>), |pairs| {
+        temporary!(__tmp_3: Value<Box<[ (Value<i32>, Value<i32>) ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
+        Constructor::construct(
+            (pairs.clone()),
+            (((Rc::new(RefCell::new(CxxInitializerList::new(
+                (temporary!(__tmp_3, {
+                    (__tmp_3.as_pointer().decay().offset(0))
+                        .write((Rc::new(RefCell::new((1))), Rc::new(RefCell::new((2)))));
+                    (__tmp_3.as_pointer().decay().offset(1))
+                        .write((Rc::new(RefCell::new((3))), Rc::new(RefCell::new((4)))));
+                })
+                .decay()),
+                2,
+            ))))
+            .as_pointer())
+            .bind_parameter_object(),),
+        )
+    });
+    let mut first: Ptr<i32> =
+        ((*CxxVector::element((pairs.as_pointer()).bind_lvalue(), (0_usize))
+            .upgrade()
+            .deref())
+        .0
+        .as_pointer());
+    {
+        temporary!(__tmp_5: Value<RandomAccessIterator<(Value<i32>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_4: Value<RandomAccessIterator<(Value<i32>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        {
+            let __v: Value<RandomAccessIterator<(Value<i32>, Value<i32>)>> =
+                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
+            (__v.as_pointer()).write(CxxVector::erase(
+                (pairs.as_pointer()).bind_lvalue(),
+                (temporary!(
+                    __tmp_4,
+                    Constructor::construct(
+                        (__tmp_4.as_pointer()),
+                        ((temporary!(
+                            __tmp_5,
+                            (__tmp_5.as_pointer())
+                                .write(CxxVector::begin((pairs.as_pointer()).bind_lvalue()))
+                        ))
+                        .bind_lvalue_const(),)
+                    )
+                ))
+                .bind_parameter_object(),
+            ));
+        }
+    };
+    assert!(
+        ({
+            ((first.read()) == 3)
+                && ((*(*CxxVector::element((pairs.as_pointer()).bind_lvalue(), (0_usize))
+                    .upgrade()
+                    .deref())
+                .1
+                .borrow())
+                    == 4)
+        })
+    );
+    first.write(5);
+    assert!(
+        ({
+            ((*(*CxxVector::element((pairs.as_pointer()).bind_lvalue(), (0_usize))
+                .upgrade()
+                .deref())
+            .0
+            .borrow())
+                == 5)
+        })
+    );
+    object!(left, ((Value<i32>, Value<i32>)), |left| (left.clone())
+        .write((Rc::new(RefCell::new((1))), Rc::new(RefCell::new((2))))));
+    object!(right, ((Value<i32>, Value<i32>)), |right| (right.clone())
+        .write((Rc::new(RefCell::new((3))), Rc::new(RefCell::new((4))))));
+    let mut pl: Ptr<i32> = ((*left.borrow()).0.as_pointer());
+    let mut pr: Ptr<i32> = ((*right.borrow()).0.as_pointer());
+    swap(
+        (left.as_pointer()).bind_lvalue(),
+        (right.as_pointer()).bind_lvalue(),
+    );
+    assert!((((pl.read()) == 3) && ((pr.read()) == 1)));
+    assert!(({ ((*(*left.borrow()).1.borrow()) == 4) && ((*(*right.borrow()).1.borrow()) == 2) }));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

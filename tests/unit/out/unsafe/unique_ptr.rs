@@ -49,8 +49,16 @@ impl Pair {
 }
 pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Box<SafePointer>>>) {
     let safe_ptr = (safe_ptr.as_ptr() as *mut Option<Box<SafePointer>>);
-    object!(x1, (Option<Box<i32>>), |x1| (x1).write(Some(Box::new(0))));
-    object!(x2, (Option<Box<i32>>), |x2| (x2).write(Some(Box::new(0))));
+    object!(x1, (Option<Box<i32>>), |x1| (x1).write(Some(new_object::<
+        i32,
+        _,
+        _,
+    >(0))));
+    object!(x2, (Option<Box<i32>>), |x2| (x2).write(Some(new_object::<
+        i32,
+        _,
+        _,
+    >(0))));
     (*(x2)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = 1;
@@ -82,8 +90,16 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Box<SafePointe
             v as *const SafePointer as *mut SafePointer
         })),
     ));
-    object!(x3, (Option<Box<i32>>), |x3| (x3).write(Some(Box::new(10))));
-    object!(x4, (Option<Box<i32>>), |x4| (x4).write(Some(Box::new(20))));
+    object!(x3, (Option<Box<i32>>), |x3| (x3).write(Some(new_object::<
+        i32,
+        _,
+        _,
+    >(10))));
+    object!(x4, (Option<Box<i32>>), |x4| (x4).write(Some(new_object::<
+        i32,
+        _,
+        _,
+    >(20))));
     (*(x3)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = ((*(x3)
@@ -101,7 +117,7 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Box<SafePointe
         as *mut i32);
     (*raw_ptr2) += 1;
     object!(pair, (Option<Box<Pair>>), |pair| (pair).write(Some(
-        Box::new(Pair {
+        new_object::<Pair, _, _>(Pair {
             x: (*raw_ptr2),
             y: 5,
         })
@@ -311,6 +327,313 @@ pub unsafe fn unique_ptr_that_wraps_container_3() {
             == (0_usize))
     );
 }
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct Point {
+    pub x: i32,
+    pub y: i64,
+}
+impl Point {
+    pub unsafe fn constructor_1(this: *mut Self, mut a: i32, mut b: i32) {
+        (&raw mut (*this).x).write(a);
+        (&raw mut (*this).y).write((b as i64));
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct SelfPointer {
+    pub self_: *mut SelfPointer,
+}
+impl SelfPointer {
+    pub unsafe fn constructor_1(this: *mut Self, mut _a0: i32) {
+        (&raw mut (*this).self_).write(this);
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct Incremented {
+    pub n: i32,
+}
+impl Incremented {
+    pub unsafe fn constructor_1(this: *mut Self, mut a: i32) {
+        (&raw mut (*this).n).write(a);
+        (*this).n.prefix_inc();
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
+pub struct MoveCounter {
+    pub moves: i32,
+}
+impl MoveCounter {
+    pub unsafe fn constructor_1(this: *mut Self, mut a: i32) {
+        (&raw mut (*this).moves).write(a);
+    }
+    pub unsafe fn constructor_2(this: *mut Self, o: RvalueRef<MoveCounter>) {
+        let o = (o.as_ptr() as *mut MoveCounter);
+        (&raw mut (*this).moves).write((((*o).moves) + (1)));
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Clone, VaArg, CppRecord, Memberwise, MoveAssignable)]
+#[memberwise(copy_assign)]
+pub struct DestroyCounter {
+    pub target: *mut i32,
+}
+impl DestroyCounter {
+    pub unsafe fn constructor_1(this: *mut Self, mut p: *mut i32) {
+        (&raw mut (*this).target).write(p);
+    }
+}
+impl Destructible for DestroyCounter {
+    unsafe fn destroy(this: LvalueRef<Self>) {
+        let this = (this.as_ptr() as *mut DestroyCounter);
+        (*(*this).target).prefix_inc();
+    }
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_nothrow_move_constructible]
+#[is_copy_constructible]
+#[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
+pub struct Text {
+    pub constant: bool,
+}
+impl Text {
+    pub unsafe fn constructor_1(this: *mut Self, mut s: *mut libc::c_char) {
+        (&raw mut (*this).constant).write(false);
+        (*this).constant = (s).is_null();
+    }
+    pub unsafe fn constructor_2(this: *mut Self, mut s: *const libc::c_char) {
+        (&raw mut (*this).constant).write(false);
+        (*this).constant = !((s).is_null());
+    }
+}
+pub unsafe fn make_unique_constructors_4() {
+    let mut k: i32 = 5;
+    object!(simple, (Option<Box<Point>>), |simple| (simple).write(Some(
+        new_object::<Point, _, _>({
+            let mut __v: Point = ZeroInitialization::zero_init();
+            Point::constructor_1(&raw mut __v, 3, 4);
+            __v
+        })
+    )));
+    object!(lvalues, (Option<Box<Point>>), |lvalues| (lvalues).write(
+        Some(new_object::<Point, _, _>({
+            let mut __v: Point = ZeroInitialization::zero_init();
+            Point::constructor_1(&raw mut __v, k, k);
+            __v
+        }))
+    ));
+    object!(copy, (Option<Box<Point>>), |copy| (copy).write(Some(
+        new_object::<Point, _, _>(
+            (*(simple)
+                .as_deref()
+                .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
+        )
+    )));
+    assert!(
+        ((((*(simple)
+            .as_deref()
+            .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
+        .x) == (3))
+            && (((*(simple)
+                .as_deref()
+                .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
+            .y) == (4_i64)))
+    );
+    assert!(
+        ((((*(lvalues)
+            .as_deref()
+            .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
+        .x) == (5))
+            && (((*(lvalues)
+                .as_deref()
+                .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
+            .y) == (5_i64)))
+    );
+    assert!(
+        ((((*(copy)
+            .as_deref()
+            .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
+        .x) == (3))
+            && (((*(copy)
+                .as_deref()
+                .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
+            .y) == (4_i64)))
+    );
+    object!(reads_last, (Option<Box<Point>>), |reads_last| (reads_last)
+        .write(Some(new_object::<Point, _, _>((
+            <LvalueRef<i32>>::bind(&mut k),
+            <RvalueRef<i32>>::bind(&mut (k.postfix_inc())),
+        )))));
+    assert!(
+        ((((*(reads_last)
+            .as_deref()
+            .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
+        .x) == (6))
+            && (((*(reads_last)
+                .as_deref()
+                .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
+            .y) == (5_i64)))
+    );
+    object!(self_, (Option<Box<SelfPointer>>), |self_| (self_).write(
+        Some(new_object::<SelfPointer, _, _>((<RvalueRef<i32>>::bind(
+            &mut (1)
+        ),)))
+    ));
+    assert!(
+        (((*(self_)
+            .as_deref()
+            .map_or(::std::ptr::null_mut(), |v| v as *const SelfPointer
+                as *mut SelfPointer))
+        .self_)
+            == ((self_)
+                .as_deref_mut()
+                .map_or(::std::ptr::null_mut(), |v| v as *mut SelfPointer)))
+    );
+    object!(body, (Option<Box<Incremented>>), |body| (body).write(Some(
+        new_object::<Incremented, _, _>((<RvalueRef<i32>>::bind(&mut (1)),))
+    )));
+    assert!(
+        (((*(body)
+            .as_deref()
+            .map_or(::std::ptr::null_mut(), |v| v as *const Incremented
+                as *mut Incremented))
+        .n) == (2))
+    );
+    object!(in_place, (Option<Box<MoveCounter>>), |in_place| (in_place)
+        .write(Some(new_object::<MoveCounter, _, _>((
+            <RvalueRef<i32>>::bind(&mut (0)),
+        )))));
+    object!(moved, (Option<Box<MoveCounter>>), |moved| {
+        temporary!(__tmp_1: MoveCounter = ZeroInitialization::zero_init());
+        (moved).write(Some(new_object::<MoveCounter, _, _>((<RvalueRef<
+            MoveCounter,
+        >>::bind(
+            temporary!(
+            __tmp_1,
+            MoveCounter::constructor_1(&raw mut __tmp_1, 0)
+        )
+        ),))))
+    });
+    assert!(
+        ((((*(in_place)
+            .as_deref()
+            .map_or(::std::ptr::null_mut(), |v| v as *const MoveCounter
+                as *mut MoveCounter))
+        .moves)
+            == (0))
+            && (((*(moved)
+                .as_deref()
+                .map_or(::std::ptr::null_mut(), |v| v as *const MoveCounter
+                    as *mut MoveCounter))
+            .moves)
+                == (1)))
+    );
+    let mut buffer: [libc::c_char; 2] = std::mem::transmute(*b"a\0");
+    let mut text: *mut libc::c_char = buffer.as_mut_ptr();
+    let mut constant_text: *const libc::c_char = (buffer.as_mut_ptr()).cast_const();
+    {
+        temporary!(__tmp_2: Option<Box<Text>> = ZeroInitialization::zero_init());
+        assert!(
+            (!((*(*temporary!(
+                __tmp_2,
+                (&raw mut __tmp_2).write(Some(new_object::<Text, _, _>((<LvalueRef<
+                    *mut libc::c_char,
+                >>::bind(
+                    &mut text
+                ),))))
+            ))
+            .as_deref()
+            .map_or(::std::ptr::null_mut(), |v| v as *const Text as *mut Text))
+            .constant))
+        )
+    };
+    {
+        temporary!(__tmp_3: Option<Box<Text>> = ZeroInitialization::zero_init());
+        assert!(
+            ((*(*temporary!(
+                __tmp_3,
+                (&raw mut __tmp_3).write(Some(new_object::<Text, _, _>((<LvalueRef<
+                    *const libc::c_char,
+                >>::bind(
+                    &mut constant_text
+                ),))))
+            ))
+            .as_deref()
+            .map_or(::std::ptr::null_mut(), |v| v as *const Text as *mut Text))
+            .constant)
+        )
+    };
+    let mut size: usize = 6_usize;
+    object!(from_size, (Option<Box<Point>>), |from_size| (from_size)
+        .write(Some(new_object::<Point, _, _>({
+            let mut __v: Point = ZeroInitialization::zero_init();
+            Point::constructor_1(&raw mut __v, (size as i32), (size as i32));
+            __v
+        }))));
+    object!(moves, (Option<Box<MoveCounter>>), |moves| (moves).write(
+        Some(new_object::<MoveCounter, _, _>((<LvalueRef<u64>>::bind(
+            &mut *(&raw mut size).cast::<u64>()
+        ),)))
+    ));
+    object!(scalar, (Option<Box<u64>>), |scalar| (scalar)
+        .write(Some(new_object::<u64, _, _>((size as u64)))));
+    object!(array, (Option<Box<[i32]>>), |array| (array)
+        .write(Some((0..(size)).map(|_| 0_i32).collect::<Box<[_]>>(),)));
+    assert!(
+        (((((*(from_size)
+            .as_deref()
+            .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))
+        .y) == (6_i64))
+            && (((*(moves)
+                .as_deref()
+                .map_or(::std::ptr::null_mut(), |v| v as *const MoveCounter
+                    as *mut MoveCounter))
+            .moves)
+                == (6)))
+            && ((*(scalar)
+                .as_deref()
+                .map_or(::std::ptr::null_mut(), |v| v as *const u64 as *mut u64))
+                == (6_u64)))
+    );
+    assert!(
+        ((*(array)
+            .as_deref()
+            .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
+            .add(((size).wrapping_sub(1_usize))))
+            == (0))
+    );
+    let mut destroyed: i32 = 0;
+    object!(counter, (Option<Box<DestroyCounter>>), |counter| (counter)
+        .write(Some(new_object::<DestroyCounter, _, _>((<RvalueRef<
+            *mut i32,
+        >>::bind(
+            &mut (&mut destroyed as *mut i32)
+        ),)))));
+    assert!(
+        (((destroyed) == (0))
+            && (((*(counter)
+                .as_deref()
+                .map_or(::std::ptr::null_mut(), |v| v as *const DestroyCounter
+                    as *mut DestroyCounter))
+            .target)
+                == (&mut destroyed as *mut i32)))
+    );
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -318,22 +641,31 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    object!(x, (Option<Box<i32>>), |x| (x).write(Some(Box::new(0))));
-    object!(safe_ptr, (Option<Box<SafePointer>>), |safe_ptr| (safe_ptr)
-        .write(Some(Box::new({
-            let mut __v: SafePointer = ZeroInitialization::zero_init();
+    object!(x, (Option<Box<i32>>), |x| (x).write(Some(new_object::<
+        i32,
+        _,
+        _,
+    >(0))));
+    object!(safe_ptr, (Option<Box<SafePointer>>), |safe_ptr| {
+        temporary!(__tmp_4: SafePointer = ZeroInitialization::zero_init());
+        (safe_ptr).write(Some(new_object::<SafePointer, _, _>((<RvalueRef<
+            SafePointer,
+        >>::bind(
+            temporary!(
+            __tmp_4,
             {
-                (&raw mut (*&raw mut __v).ptr).write((x).take());
-            };
-            __v
-        }))));
+                (&raw mut (*&raw mut __tmp_4).ptr).write((x).take());
+            }
+        )
+        ),))))
+    });
     DoStuffWithSafePointer_0(LvalueRef::bind(&mut safe_ptr));
     {
-        temporary!(__tmp_1: Option<Box<SafePointer>> = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: Option<Box<SafePointer>> = ZeroInitialization::zero_init());
         assert!(
             (({
-                temporary!(__tmp_1, (&raw mut __tmp_1).write((safe_ptr).take()));
-                Consume_1(ParameterObject::bind(&mut __tmp_1))
+                temporary!(__tmp_5, (&raw mut __tmp_5).write((safe_ptr).take()));
+                Consume_1(ParameterObject::bind(&mut __tmp_5))
             }) == (60))
         )
     };
@@ -341,11 +673,11 @@ unsafe fn main_0() -> i32 {
         (Box::leak(Box::new(1)) as *mut i32)
     ))));
     {
-        let mut __tmp_2 = { (Box::leak(Box::new(2)) as *mut i32) };
-        (p) = if (__tmp_2).is_null() {
+        let mut __tmp_6 = { (Box::leak(Box::new(2)) as *mut i32) };
+        (p) = if (__tmp_6).is_null() {
             None
         } else {
-            Some(Box::from_raw((__tmp_2)))
+            Some(Box::from_raw((__tmp_6)))
         }
     };
     assert!(
@@ -357,7 +689,120 @@ unsafe fn main_0() -> i32 {
     (p) = None;
     assert!(((p).is_none()));
     unique_ptr_that_wraps_container_3();
+    make_unique_constructors_4();
     return 0;
+}
+pub struct OrphanRuleMarker;
+impl ConstructibleFrom<(LvalueRef<i32>, RvalueRef<i32>), OrphanRuleMarker> for Point {
+    unsafe fn construct_from(p: *mut Self, __args: (LvalueRef<i32>, RvalueRef<i32>)) {
+        let (args_1, args_2) = __args;
+        let args_1 = (args_1.as_ptr() as *mut i32);
+        let args_2 = (args_2.as_ptr() as *mut i32);
+        &({
+            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
+            Point::constructor_1(__p, (*args_1), (*args_2));
+            __p
+        });
+    }
+}
+impl ConstructibleFrom<(RvalueRef<i32>,), OrphanRuleMarker> for SelfPointer {
+    unsafe fn construct_from(p: *mut Self, __args: (RvalueRef<i32>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut i32);
+        &({
+            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
+            SelfPointer::constructor_1(__p, (*args));
+            __p
+        });
+    }
+}
+impl ConstructibleFrom<(RvalueRef<i32>,), OrphanRuleMarker> for Incremented {
+    unsafe fn construct_from(p: *mut Self, __args: (RvalueRef<i32>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut i32);
+        &({
+            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
+            Incremented::constructor_1(__p, (*args));
+            __p
+        });
+    }
+}
+impl ConstructibleFrom<(RvalueRef<i32>,), OrphanRuleMarker> for MoveCounter {
+    unsafe fn construct_from(p: *mut Self, __args: (RvalueRef<i32>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut i32);
+        &({
+            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
+            MoveCounter::constructor_1(__p, (*args));
+            __p
+        });
+    }
+}
+impl ConstructibleFrom<(RvalueRef<Self>,), OrphanRuleMarker> for MoveCounter {
+    unsafe fn construct_from(p: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        &({
+            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
+            MoveCounter::constructor_2(__p, RvalueRef::bind(args));
+            __p
+        });
+    }
+}
+impl ConstructibleFrom<(LvalueRef<*mut libc::c_char>,), OrphanRuleMarker> for Text {
+    unsafe fn construct_from(p: *mut Self, __args: (LvalueRef<*mut libc::c_char>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut *mut libc::c_char);
+        &({
+            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
+            Text::constructor_1(__p, (*args));
+            __p
+        });
+    }
+}
+impl ConstructibleFrom<(LvalueRef<*const libc::c_char>,), OrphanRuleMarker> for Text {
+    unsafe fn construct_from(p: *mut Self, __args: (LvalueRef<*const libc::c_char>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut *const libc::c_char);
+        &({
+            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
+            Text::constructor_2(__p, (*args));
+            __p
+        });
+    }
+}
+impl ConstructibleFrom<(LvalueRef<u64>,), OrphanRuleMarker> for MoveCounter {
+    unsafe fn construct_from(p: *mut Self, __args: (LvalueRef<u64>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut u64);
+        &({
+            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
+            MoveCounter::constructor_1(__p, ((*args) as i32));
+            __p
+        });
+    }
+}
+impl ConstructibleFrom<(RvalueRef<*mut i32>,), OrphanRuleMarker> for DestroyCounter {
+    unsafe fn construct_from(p: *mut Self, __args: (RvalueRef<*mut i32>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut *mut i32);
+        &({
+            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
+            DestroyCounter::constructor_1(__p, (*args));
+            __p
+        });
+    }
+}
+impl ConstructibleFrom<(RvalueRef<Self>,), OrphanRuleMarker> for SafePointer {
+    unsafe fn construct_from(p: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        &({
+            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
+            SafePointer::constructor_3(__p, RvalueRef::bind(args));
+            __p
+        });
+    }
 }
 impl Constructor<()> for Pair {
     unsafe fn construct(__return: *mut Self, __args: ()) {

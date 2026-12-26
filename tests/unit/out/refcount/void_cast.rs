@@ -124,7 +124,7 @@ fn main_0() -> i32 {
     ({ unused_ref_param_1(LvalueRef::bind(nt.as_pointer())) });
     ({ unused_ptr_param_2((nt.as_pointer())) });
     object!(g, (NonCopyable), |g| {
-        (field_ptr!(g.clone(), value)).write(Some(Rc::new(RefCell::new(9))));
+        (field_ptr!(g.clone(), value)).write(Some(new_object::<i32, _, _>(9)));
     });
     ();
     ({ unused_noncopyable_param_5(LvalueRef::bind(g.as_pointer())) });

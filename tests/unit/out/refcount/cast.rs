@@ -244,7 +244,63 @@ pub fn order_physical_2() {
     assert!((({ (kept).clone() } != { (px).to_any() }) && (!((kept).is_null()))));
     assert!((<AnyPtr>::from_int(px.to_int()).reinterpret_cast::<i32>() == px));
 }
-pub fn over_aligned_3() {
+pub fn compare_fields_3() {
+    let grids: Value<Box<[Grid]>> = Rc::new(RefCell::new(Box::<[_]>::from([
+        <Grid>::default(),
+        <Grid>::default(),
+    ])));
+    let mut g: Ptr<Grid> = (grids.decay().offset(1));
+    let mut cells: Ptr<i32> = array_field_ptr!(g, cells).offset(0).decay();
+    assert!(
+        ({ <Ptr<i32>>::from_int(array_field_ptr!(g, row).to_int()).offset((3) as isize) } == {
+            (cells).clone()
+        })
+    );
+    assert!(
+        ({ (cells).clone() } == {
+            <Ptr<i32>>::from_int(array_field_ptr!(g, row).to_int()).offset((3) as isize)
+        })
+    );
+    assert!(
+        ({ <Ptr<i32>>::from_int(array_field_ptr!(g, row).to_int()).offset((2) as isize) } != {
+            (cells).clone()
+        })
+    );
+    assert!(
+        ({ <Ptr<i32>>::from_int(array_field_ptr!(g, row).to_int()).offset((2) as isize) } < {
+            (cells).clone()
+        })
+    );
+    assert!(
+        ({ <Ptr<i32>>::from_int((field_ptr!(g, h)).to_int()).offset((1) as isize) } == {
+            array_field_ptr!(g, row)
+        })
+    );
+    assert!(
+        (<Ptr<i32>>::from_int(array_field_ptr!(g, cells).offset(0).decay().to_int())
+            .offset((3) as isize)
+            == array_field_ptr!(g, cells).offset(1).decay())
+    );
+    assert!(
+        ({
+            <Ptr<i32>>::from_int(
+                ((array_field_ptr!(g, row).to_int() as u64).wrapping_add(
+                    ((6_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64),
+                )) as usize,
+            )
+        } == { array_field_ptr!(g, cells).offset(1).decay() })
+    );
+    assert!(
+        ({
+            <Ptr<i32>>::from_int(
+                ((array_field_ptr!(g, row).to_int() as u64).wrapping_add(
+                    ((5_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64),
+                )) as usize,
+            )
+        } != { array_field_ptr!(g, cells).offset(1).decay() })
+    );
+}
+pub fn over_aligned_4() {
     let c: Value<i8> = Rc::new(RefCell::new(('c' as i8)));
     assert!(((c.as_pointer()).to_int() != 0_usize));
     let w: Value<Box<[Wide]>> = Rc::new(RefCell::new(
@@ -261,7 +317,7 @@ pub fn over_aligned_3() {
     assert!(((h.to_int() as u64).wrapping_rem((64usize as u64)) == 0_u64));
     h.delete();
 }
-pub fn vector_capacity_4() {
+pub fn vector_capacity_5() {
     object!(v, (CxxVector<i32>), |v| Constructor::construct(
         (v.clone()),
         ()
@@ -310,7 +366,7 @@ pub fn vector_capacity_4() {
             == 3)
     );
 }
-pub fn nested_5() {
+pub fn nested_6() {
     let g: Value<Grid> = Rc::new(RefCell::new(<Grid>::default()));
     let mut ig: usize = (g.as_pointer()).to_int();
     assert!(
@@ -467,7 +523,7 @@ pub fn nested_5() {
         )))
     );
 }
-pub fn struct_fields_6() {
+pub fn struct_fields_7() {
     let pr: Value<Pair> = Rc::new(RefCell::new(Pair { x: 1, y: 2 }));
     let mut ip: usize = (pr.as_pointer()).to_int();
     assert!(
@@ -485,7 +541,7 @@ pub fn struct_fields_6() {
     assert!((pp.with(|__s| __s.y) == 20));
     assert!(({ (pp).clone() } == { (pr.as_pointer()) }));
 }
-pub fn heap_7() {
+pub fn heap_8() {
     let mut h: Ptr<i32> = Ptr::alloc_array(Box::<[_]>::from([1, 2, 3]));
     let mut ih: usize = h.to_int();
     elem!((<Ptr<i32>>::from_int(ih)), 2).write(9);
@@ -503,7 +559,7 @@ pub fn heap_7() {
         )),
     );
 }
-pub fn c_strings_8() {
+pub fn c_strings_9() {
     let s: Value<Box<[i8]>> = Rc::new(RefCell::new(i8::array_from_literal(b"hello\0")));
     let mut p: Ptr<i8> = <Ptr<i8>>::from_int(s.decay().to_int());
     assert!(((p).to_c_string_iterator().count() == 5_usize));
@@ -551,15 +607,15 @@ pub fn c_strings_8() {
         } == 0)
     );
 }
-pub fn half_9(mut x: f64) -> f64 {
+pub fn half_10(mut x: f64) -> f64 {
     return (x / 2_f64);
 }
-pub fn bool_to_floating_10() {
+pub fn bool_to_floating_11() {
     let mut b: bool = true;
     let mut d: f64 = (b as u8 as f64);
     let mut f: f32 = (b as u8 as f32);
     assert!(((d == 1_f64) && (f == 1_f32)));
-    assert!((((b as u8 as f64) + ({ half_9((b as u8 as f64),) })) == 1.5_f64));
+    assert!((((b as u8 as f64) + ({ half_10((b as u8 as f64),) })) == 1.5_f64));
     b = (0.5_f64 != 0.0);
     assert!((b));
 }
@@ -582,13 +638,14 @@ fn main_0() -> i32 {
     ({ adjacent_arrays_0() });
     ({ compare_physical_1() });
     ({ order_physical_2() });
-    ({ over_aligned_3() });
-    ({ vector_capacity_4() });
-    ({ nested_5() });
-    ({ struct_fields_6() });
-    ({ heap_7() });
-    ({ c_strings_8() });
-    ({ bool_to_floating_10() });
+    ({ compare_fields_3() });
+    ({ over_aligned_4() });
+    ({ vector_capacity_5() });
+    ({ nested_6() });
+    ({ struct_fields_7() });
+    ({ heap_8() });
+    ({ c_strings_9() });
+    ({ bool_to_floating_11() });
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

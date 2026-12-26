@@ -24,9 +24,13 @@ pub unsafe trait Animal {
     CopyAssignable,
     MoveAssignable,
 )]
-pub struct Dog {}
+pub struct Dog {
+    __empty: u8,
+}
 impl Dog {
-    pub unsafe fn constructor_1(this: *mut Self) {}
+    pub unsafe fn constructor_1(this: *mut Self) {
+        (&raw mut (*this).__empty).write(0);
+    }
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -42,13 +46,17 @@ impl Dog {
     CopyAssignable,
     MoveAssignable,
 )]
-pub struct Cat {}
+pub struct Cat {
+    __empty: u8,
+}
 impl Cat {
     unsafe fn meow(this: LvalueRef<Const<Self>>) -> bool {
         let this = (this.as_ptr() as *const Cat);
         return true;
     }
-    pub unsafe fn constructor_1(this: *mut Self) {}
+    pub unsafe fn constructor_1(this: *mut Self) {
+        (&raw mut (*this).__empty).write(0);
+    }
 }
 pub fn main() {
     unsafe {

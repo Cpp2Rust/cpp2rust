@@ -207,7 +207,9 @@ pub unsafe fn add_18(mut a: i32, mut b: i32) -> i32 {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct p9_not_part_of_the_type_Scale {}
+pub struct p9_not_part_of_the_type_Scale {
+    __empty: u8,
+}
 impl p9_not_part_of_the_type_Scale {
     pub unsafe fn times(mut a: i32, mut b: i32) -> i32 {
         return ((a) * (b));

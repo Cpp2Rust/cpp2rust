@@ -120,14 +120,12 @@ fn main_0() -> i32 {
     object!(
         m_begin,
         (BidirectionalIterator<(Value<i32>, Value<f64>)>),
-        |m_begin| (m_begin.clone())
-            .write((m.as_pointer()).with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.begin()))
+        |m_begin| (m_begin.clone()).write(Map::begin((m.as_pointer())))
     );
     object!(
         m_end,
         (BidirectionalIterator<(Value<i32>, Value<f64>)>),
-        |m_end| (m_end.clone())
-            .write((m.as_pointer()).with(|__m: &Map<i32, (Value<i32>, Value<f64>)>| __m.end()))
+        |m_end| (m_end.clone()).write(Map::end((m.as_pointer())))
     );
     let mut m_result_true: bool = NotEqualComparable::is_not_equal(
         (m_begin.as_pointer()).bind_lvalue_const(),

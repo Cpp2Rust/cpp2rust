@@ -62,20 +62,15 @@ fn main_0() -> i32 {
     object!(
         end,
         (BidirectionalIterator<(Value<i32>, Value<i32>)>),
-        |end| (end.clone())
-            .write((m.as_pointer()).with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end()))
+        |end| (end.clone()).write(Map::end((m.as_pointer())))
     );
     object!(
         it0,
         (BidirectionalIterator<(Value<i32>, Value<i32>)>),
-        |it0| {
-            temporary!(__tmp_5: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            match (temporary!(__tmp_5 = Rc::new(RefCell::new(0))),) {
-                (__tmp_4,) => (it0.clone()).write((m.as_pointer()).with(
-                    |__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.find(&((__tmp_4).clone())),
-                )),
-            }
-        }
+        |it0| (it0.clone()).write(Map::find(
+            (m.as_pointer()),
+            &((Rc::new(RefCell::new(0))).as_pointer())
+        ))
     );
     object!(
         const_it,
@@ -86,13 +81,13 @@ fn main_0() -> i32 {
         )
     );
     let mut r: i32 = if {
-        temporary!(__tmp_6: Value<BidirectionalIterator<(Value<i32>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_4: Value<BidirectionalIterator<(Value<i32>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Cpp17EqualityComparable::is_equal(
             (const_it.as_pointer()).bind_lvalue_const(),
             (temporary!(
-                __tmp_6,
+                __tmp_4,
                 Constructor::construct(
-                    (__tmp_6.as_pointer()),
+                    (__tmp_4.as_pointer()),
                     ((end.as_pointer()).bind_lvalue_const(),)
                 )
             ))
@@ -104,16 +99,16 @@ fn main_0() -> i32 {
         1
     };
     {
-        temporary!(__tmp_7: Value<BidirectionalIterator<(Value<i32>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_5: Value<BidirectionalIterator<(Value<i32>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         r += ({
             temporary!(
-                __tmp_7,
+                __tmp_5,
                 Constructor::construct(
-                    (__tmp_7.as_pointer()),
+                    (__tmp_5.as_pointer()),
                     ((it0.as_pointer()).bind_lvalue_const(),)
                 )
             );
-            sink_0(ParameterObject::bind(__tmp_7.as_pointer()))
+            sink_0(ParameterObject::bind(__tmp_5.as_pointer()))
         })
     };
     r += if Cpp17EqualityComparable::is_equal(
@@ -135,14 +130,14 @@ fn main_0() -> i32 {
         .bind_parameter_object(),)
     ));
     object!(middle, (RandomAccessIterator<u32>), |middle| {
-        temporary!(__tmp_8: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_6: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
             let __n: Value<isize> = Rc::new(RefCell::new((1_isize)));
             Addition::addition(
                 (middle.clone()),
                 (temporary!(
-                    __tmp_8,
-                    (__tmp_8.as_pointer())
+                    __tmp_6,
+                    (__tmp_6.as_pointer())
                         .write(CxxVector::begin((values.as_pointer()).bind_lvalue()))
                 ))
                 .bind_lvalue_const(),
@@ -163,11 +158,11 @@ fn main_0() -> i32 {
             == 8_u32)
     );
     {
-        temporary!(__tmp_9: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_7: Value<bool > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (temporary!(
-                __tmp_9,
-                (__tmp_9.as_pointer()).write(Cpp17EqualityComparable::is_equal(
+                __tmp_7,
+                (__tmp_7.as_pointer()).write(Cpp17EqualityComparable::is_equal(
                     (const_middle.as_pointer()).bind_lvalue_const(),
                     (middle.as_pointer()).bind_lvalue_const()
                 ))

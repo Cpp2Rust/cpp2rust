@@ -153,7 +153,9 @@ pub static mut trivial_9: std::cell::LazyCell<TriviallyDestructible> =
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct p3_reverse_completion_order_WithStaticMember {}
+pub struct p3_reverse_completion_order_WithStaticMember {
+    __empty: u8,
+}
 pub static mut member_10: std::cell::LazyCell<Tracker> = std::cell::LazyCell::new(|| unsafe {
     {
         let __static: Tracker = {

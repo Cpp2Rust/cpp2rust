@@ -57,16 +57,10 @@ pub fn test_0() {
     object!(
         converted,
         ((Value<p1_constructible_from_Meters>, Value<i32>)),
-        |converted| {
-            <p1_constructible_from_Meters as Constructor<_>>::construct(
-                (converted.clone()).with(|__p| __p.0.as_pointer()),
-                ((*source.borrow()).0.as_pointer().bind_lvalue(),),
-            );
-            <i32 as Constructor<_>>::construct(
-                (converted.clone()).with(|__p| __p.1.as_pointer()),
-                ((*source.borrow()).1.as_pointer().bind_lvalue(),),
-            );
-        }
+        |converted| Constructor::construct(
+            (converted.clone()),
+            ((source.as_pointer()).bind_lvalue(),)
+        )
     );
     assert!(
         ({

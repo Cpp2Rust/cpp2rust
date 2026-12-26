@@ -56,7 +56,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_4: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_3: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_2: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        &mut *MoveAssignable::move_assign(
+        MoveAssignable::move_assign(
             (&mut r).bind_lvalue(),
             (temporary!(
                 __tmp_2,

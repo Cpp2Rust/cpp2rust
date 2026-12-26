@@ -65,8 +65,6 @@ bool IsCodeUnitStringLiteral(const clang::StringLiteral *expr);
 
 bool IsUserDefinedDecl(const clang::Decl *decl);
 
-bool IsStructLiteral(const clang::Expr *expr);
-
 bool IsAbstractUserClass(const clang::RecordDecl *decl);
 
 bool IsLibraryOnlySpecialization(
@@ -518,16 +516,6 @@ clang::Expr *BuildInitExpr(clang::Sema &sema, clang::QualType type,
 bool EvaluateTypeTrait(clang::Sema &sema, clang::TypeTrait kind,
                        llvm::ArrayRef<clang::QualType> types);
 
-bool IsCpp17Allocator(const clang::CXXRecordDecl *decl);
-
-void InstantiateAllocatorMembers(clang::Sema &sema, clang::CXXRecordDecl *decl);
-
-clang::QualType GetAllocatorMemberType(const clang::CXXRecordDecl *decl,
-                                       llvm::StringRef name);
-
-std::vector<const char *>
-GetTrueAllocatorFacts(clang::Sema &sema, const clang::CXXRecordDecl *decl);
-
 bool IsVaListType(clang::QualType type);
 
 bool IsAliasOfInit(clang::ASTContext &ctx, const clang::VarDecl *var);
@@ -575,7 +563,13 @@ bool IsTransparentStdCall(clang::ASTContext &ctx, const clang::CallExpr *expr);
 const clang::Expr *IgnoreTransparentStdCall(clang::ASTContext &ctx,
                                             const clang::Expr *expr);
 
+// Whether the value of the expression may be, or hold, a pointer or reference.
+bool MayReferToObject(const clang::Expr *expr);
+
 bool IsTemporaryObject(clang::ASTContext &ctx, const clang::Expr *expr);
+
+// Whether expr casts an object or function to a reference to another type.
+bool ReinterpretsObject(clang::ASTContext &ctx, const clang::CastExpr *expr);
 
 bool ContainsVAArgExpr(const clang::Stmt *stmt);
 

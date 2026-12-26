@@ -18,9 +18,9 @@ pub unsafe fn take_1(r: RvalueRef<i32>) {
 pub unsafe fn test_2() {
     let mut v: i32 = 1;
     let cr: *const i32 = &v;
-    set_0(LvalueRef::bind((cr).cast_mut()));
+    set_0(LvalueRef::bind((&raw const (*cr) as *mut i32)));
     assert!(((v) == (7)));
-    take_1(RvalueRef::bind((cr).cast_mut()));
+    take_1(RvalueRef::bind((&raw const (*cr) as *mut i32)));
     assert!(((v) == (8)));
     object!(vec_, (CxxVector<i32>), |vec_| Constructor::construct(
         (vec_),
@@ -30,7 +30,10 @@ pub unsafe fn test_2() {
         )
     ));
     let cvec: *const CxxVector<i32> = &vec_;
-    CxxVector::push_back_rvalue(((cvec).cast_mut()).bind_lvalue(), (&mut (2)).bind_rvalue());
+    CxxVector::push_back_rvalue(
+        (&raw const (*cvec) as *mut CxxVector<i32>).bind_lvalue(),
+        (&mut (2)).bind_rvalue(),
+    );
     assert!(((CxxVector::size((&mut vec_).bind_lvalue_const())) == (2_usize)));
 }
 pub fn main() {
