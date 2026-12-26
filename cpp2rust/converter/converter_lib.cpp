@@ -1292,11 +1292,6 @@ bool IsStdDecl(const clang::NamedDecl *decl, llvm::StringRef name) {
          decl->getName() == name;
 }
 
-bool IsUniquePtr(clang::QualType type) {
-  return IsStdDecl(type.getNonReferenceType()->getAsCXXRecordDecl(),
-                   "unique_ptr");
-}
-
 bool IsCallToOstream(clang::CallExpr *expr) {
   auto *op = clang::dyn_cast<clang::CXXOperatorCallExpr>(expr);
   return op &&
