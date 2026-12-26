@@ -497,16 +497,25 @@ unsafe fn main_0() -> i32 {
     );
     let mut substr_count: usize = 2_usize;
     {
-        (once) = ({
-            let __range = (1_usize)
-                ..::std::cmp::min(
-                    (1_usize) + (substr_count.postfix_inc()),
-                    (*(&mut s1 as *const Vec<libc::c_char>)).len() - 1,
-                );
-            let mut __tmp1 = (&*(&mut s1 as *const Vec<libc::c_char>))[__range].to_vec();
-            __tmp1.push(0);
-            __tmp1
-        });
+        temporary!(__tmp_1: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        {
+            (once) = std::mem::replace(
+                &mut (*(temporary!(
+                    __tmp_1 = {
+                        let __range = (1_usize)
+                            ..::std::cmp::min(
+                                (1_usize) + (substr_count.postfix_inc()),
+                                (*(&mut s1 as *const Vec<libc::c_char>)).len() - 1,
+                            );
+                        let mut __tmp1 =
+                            (&*(&mut s1 as *const Vec<libc::c_char>))[__range].to_vec();
+                        __tmp1.push(0);
+                        __tmp1
+                    }
+                ))),
+                vec![0],
+            );
+        }
     };
     libc::printf(
         c"count: %s %zu\n".as_ptr() as *const libc::c_char,
@@ -515,24 +524,33 @@ unsafe fn main_0() -> i32 {
     );
     let mut receiver_calls: i32 = 0;
     {
+        temporary!(__tmp_4: Vec<libc::c_char> = ZeroInitialization::zero_init());
         temporary!(__tmp_2: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
-            (once) = (match ((temporary!(
-                __tmp_2,
-                counted_string_0(&raw mut __tmp_2, LvalueRef::bind(&mut receiver_calls),)
-            ) as *const Vec<libc::c_char>),)
-            {
-                (__tmp_1,) => {
-                    let __range = (1_usize)
-                        ..::std::cmp::min(
-                            (1_usize) + (2_usize),
-                            (*(__tmp_1 as *const Vec<libc::c_char>)).len() - 1,
-                        );
-                    let mut __tmp1 = (&*(__tmp_1 as *const Vec<libc::c_char>))[__range].to_vec();
-                    __tmp1.push(0);
-                    __tmp1
-                }
-            });
+            (once) = std::mem::replace(
+                &mut (*(temporary!(
+                    __tmp_2 = match ((temporary!(
+                        __tmp_4,
+                        counted_string_0(&raw mut __tmp_4, LvalueRef::bind(&mut receiver_calls),)
+                    ) as *const Vec<libc::c_char>),)
+                    {
+                        (__tmp_3,) => {
+                            {
+                                let __range = (1_usize)
+                                    ..::std::cmp::min(
+                                        (1_usize) + (2_usize),
+                                        (*(__tmp_3 as *const Vec<libc::c_char>)).len() - 1,
+                                    );
+                                let mut __tmp1 =
+                                    (&*(__tmp_3 as *const Vec<libc::c_char>))[__range].to_vec();
+                                __tmp1.push(0);
+                                __tmp1
+                            }
+                        }
+                    }
+                ))),
+                vec![0],
+            );
         }
     };
     libc::printf(
@@ -553,10 +571,10 @@ unsafe fn main_0() -> i32 {
     ))
     .as_ptr() as *mut Vec<libc::c_char>) as *mut Vec<libc::c_char>),)
     {
-        (__tmp_3,) => {
-            (*__tmp_3).pop();
-            (*__tmp_3).resize((1_usize) as usize, 0);
-            (*__tmp_3).push(0)
+        (__tmp_5,) => {
+            (*__tmp_5).pop();
+            (*__tmp_5).resize((1_usize) as usize, 0);
+            (*__tmp_5).push(0)
         }
     };
     (*match ((((counted_ref_1(
@@ -565,11 +583,11 @@ unsafe fn main_0() -> i32 {
     ))
     .as_ptr() as *mut Vec<libc::c_char>) as *mut Vec<libc::c_char>),)
     {
-        (__tmp_4,) => {
-            if (0_usize) >= (*__tmp_4).len() - 1 {
+        (__tmp_6,) => {
+            if (0_usize) >= (*__tmp_6).len() - 1 {
                 panic!("out of bounds access")
             }
-            &mut (&mut (*__tmp_4))[(0_usize)]
+            &mut (&mut (*__tmp_6))[(0_usize)]
         }
     }) = ('A' as libc::c_char);
     libc::printf(
@@ -578,10 +596,10 @@ unsafe fn main_0() -> i32 {
         (ref_calls),
     );
     {
-        temporary!(__tmp_5: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_7: Vec<libc::c_char> = ZeroInitialization::zero_init());
         libc::printf(
             c"copy: %s\n".as_ptr() as *const libc::c_char,
-            ((*temporary!(__tmp_5 = (target).clone())).as_ptr()),
+            ((*temporary!(__tmp_7 = (target).clone())).as_ptr()),
         )
     };
     let mut targets: [Vec<libc::c_char>; 2] = [
@@ -599,10 +617,10 @@ unsafe fn main_0() -> i32 {
     let _dtor_targets = DestroyGuard::new(&raw mut targets);
     let mut target_index: i32 = 0;
     match ((&mut targets[(target_index.postfix_inc()) as usize] as *mut Vec<libc::c_char>),) {
-        (__tmp_6,) => {
-            (*__tmp_6).pop();
-            (*__tmp_6).resize((1_usize) as usize, 0);
-            (*__tmp_6).push(0)
+        (__tmp_8,) => {
+            (*__tmp_8).pop();
+            (*__tmp_8).resize((1_usize) as usize, 0);
+            (*__tmp_8).push(0)
         }
     };
     libc::printf(
@@ -653,7 +671,7 @@ unsafe fn main_0() -> i32 {
     );
     {
         ({
-            (chained) = (std::mem::replace(&mut once, vec![0]));
+            (chained) = std::mem::replace(&mut (once), vec![0]);
         });
         {
             (chained).splice((chained).len().saturating_sub(1)..(chained).len(), {
@@ -832,10 +850,10 @@ unsafe fn main_0() -> i32 {
     let mut t4: usize = (t3).wrapping_add(((s4).len() - 1));
     assert!((((t4).wrapping_add(((s5).len() - 1))) == (139_usize)));
     {
-        temporary!(__tmp_7: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_9: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!(
             ((*temporary!(
-                __tmp_7 = (-42_i32)
+                __tmp_9 = (-42_i32)
                     .format_into(&mut std::fmt::NumBuffer::new())
                     .bytes()
                     .map(|__b| __b as libc::c_char)
@@ -854,10 +872,10 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_8: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_10: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!(
             ((*temporary!(
-                __tmp_8 = ((-9223372036854775807_i64) - (1_i64))
+                __tmp_10 = ((-9223372036854775807_i64) - (1_i64))
                     .format_into(&mut std::fmt::NumBuffer::new())
                     .bytes()
                     .map(|__b| __b as libc::c_char)
@@ -876,10 +894,10 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_9: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_11: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!(
             ((*temporary!(
-                __tmp_9 = ((1_i64) << (40))
+                __tmp_11 = ((1_i64) << (40))
                     .format_into(&mut std::fmt::NumBuffer::new())
                     .bytes()
                     .map(|__b| __b as libc::c_char)
@@ -898,10 +916,10 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_10: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_12: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!(
             ((*temporary!(
-                __tmp_10 = (4294967295_u32)
+                __tmp_12 = (4294967295_u32)
                     .format_into(&mut std::fmt::NumBuffer::new())
                     .bytes()
                     .map(|__b| __b as libc::c_char)
@@ -920,10 +938,10 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_11: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_13: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!(
             ((*temporary!(
-                __tmp_11 = (18446744073709551615_u64)
+                __tmp_13 = (18446744073709551615_u64)
                     .format_into(&mut std::fmt::NumBuffer::new())
                     .bytes()
                     .map(|__b| __b as libc::c_char)
@@ -942,10 +960,10 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_12: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_14: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!(
             ((*temporary!(
-                __tmp_12 = (0_u64)
+                __tmp_14 = (0_u64)
                     .format_into(&mut std::fmt::NumBuffer::new())
                     .bytes()
                     .map(|__b| __b as libc::c_char)
@@ -961,10 +979,10 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_13: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_15: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!(
             ((*temporary!(
-                __tmp_13 = libcc2rs::format_c(b"%f", &[VaArg::Double((1.5_f32) as f64)])
+                __tmp_15 = libcc2rs::format_c(b"%f", &[VaArg::Double((1.5_f32) as f64)])
                     .into_iter()
                     .map(|__b| __b as libc::c_char)
                     .chain([0])
@@ -982,10 +1000,10 @@ unsafe fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_14: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_16: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!(
             ((*temporary!(
-                __tmp_14 = libcc2rs::format_c(b"%f", &[VaArg::Double((-0.25_f64) as f64)])
+                __tmp_16 = libcc2rs::format_c(b"%f", &[VaArg::Double((-0.25_f64) as f64)])
                     .into_iter()
                     .map(|__b| __b as libc::c_char)
                     .chain([0])
@@ -1021,11 +1039,11 @@ unsafe fn main_0() -> i32 {
     let mut five: i32 = (t0 as i32);
     let mut bits: u32 = 4294967280_u32;
     {
-        temporary!(__tmp_15: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        temporary!(__tmp_16: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_17: Vec<libc::c_char> = ZeroInitialization::zero_init());
+        temporary!(__tmp_18: Vec<libc::c_char> = ZeroInitialization::zero_init());
         assert!(
             (((*temporary!(
-                __tmp_15 = (-five)
+                __tmp_17 = (-five)
                     .format_into(&mut std::fmt::NumBuffer::new())
                     .bytes()
                     .map(|__b| __b as libc::c_char)
@@ -1038,7 +1056,7 @@ unsafe fn main_0() -> i32 {
                 )
                 .to_vec()
             }) && ((*temporary!(
-                __tmp_16 = (!bits)
+                __tmp_18 = (!bits)
                     .format_into(&mut std::fmt::NumBuffer::new())
                     .bytes()
                     .map(|__b| __b as libc::c_char)

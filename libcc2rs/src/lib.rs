@@ -91,11 +91,6 @@ pub use swap::{
     copy_constructed, copy_constructed_unsafe, move_constructed, move_constructed_unsafe, swap,
     swap_unsafe,
 };
-// Used by cpp_move! and cpp_move_unsafe!.
-#[doc(hidden)]
-pub mod __swap {
-    pub use crate::swap::*;
-}
 // Used by lambda! and lambda_unsafe!.
 #[doc(hidden)]
 pub mod __capture {
@@ -311,7 +306,6 @@ pub mod unsafe_model {
     pub use crate::cin_unsafe as cin;
     pub use crate::copy_constructed_unsafe as copy_constructed;
     pub use crate::cout_unsafe as cout;
-    pub use crate::cpp_move_unsafe as cpp_move;
     pub use crate::cpp2rust_errno_unsafe as cpp2rust_errno;
     pub use crate::deque_emplace_back_unsafe as deque_emplace_back;
     pub use crate::lambda_unsafe as lambda;

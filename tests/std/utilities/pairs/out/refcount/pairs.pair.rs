@@ -26,7 +26,7 @@ pub fn test_1() {
     let owner: Value<Option<Value<i32>>> = Rc::new(RefCell::new((Ptr::alloc(3)).to_owned_opt()));
     let _dtor_owner = DestroyGuard::new(&owner);
     let moved: Value<(Value<Option<Value<i32>>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new((cpp_move!(owner.as_pointer())))),
+        Rc::new(RefCell::new(({ (*owner.borrow_mut()).take() }))),
         Rc::new(RefCell::new((1))),
     )));
     let _dtor_moved = DestroyGuard::new(&moved);
@@ -41,9 +41,7 @@ pub fn test_1() {
     let _dtor_text = DestroyGuard::new(&text);
     let moved_text: Value<(Value<Vec<i8>>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(
-            (text
-                .as_pointer()
-                .with_mut(|__v| std::mem::replace(__v, vec![0]))),
+            ((text.as_pointer()).with_mut(|__v| std::mem::replace(__v, vec![0]))),
         )),
         Rc::new(RefCell::new((2))),
     )));

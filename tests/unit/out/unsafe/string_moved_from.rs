@@ -121,7 +121,7 @@ unsafe fn main_0() -> i32 {
     .to_vec();
     let _dtor_assigned = DestroyGuard::new(&raw mut assigned);
     {
-        (assigned) = (std::mem::replace(&mut long_word, vec![0]));
+        (assigned) = std::mem::replace(&mut (long_word), vec![0]);
     };
     print_moved_from_0(
         c"assign long".as_ptr(),
@@ -137,7 +137,7 @@ unsafe fn main_0() -> i32 {
     let mut assigned_short: Vec<libc::c_char> = vec![0];
     let _dtor_assigned_short = DestroyGuard::new(&raw mut assigned_short);
     {
-        (assigned_short) = (std::mem::replace(&mut short_word, vec![0]));
+        (assigned_short) = std::mem::replace(&mut (short_word), vec![0]);
     };
     print_moved_from_0(
         c"assign short".as_ptr(),

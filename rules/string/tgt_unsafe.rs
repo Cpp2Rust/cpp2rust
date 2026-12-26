@@ -198,11 +198,8 @@ fn f29(a0: &mut Vec<libc::c_char>, a1: Vec<libc::c_char>) -> &mut Vec<libc::c_ch
     a0
 }
 
-unsafe fn f30<'a>(
-    a0: &'a mut Vec<libc::c_char>,
-    a1: &mut Vec<libc::c_char>,
-) -> &'a mut Vec<libc::c_char> {
-    *a0 = move_constructed(&mut *a1);
+fn f30<'a>(a0: &'a mut Vec<libc::c_char>, a1: &mut Vec<libc::c_char>) -> &'a mut Vec<libc::c_char> {
+    *a0 = std::mem::replace(&mut *a1, vec![0]);
     a0
 }
 

@@ -17,24 +17,8 @@
 
 namespace cpp2rust {
 namespace {
-// Whether type is translated to a Vec whose elements are not in Values:
-// std::string.
-bool IsFlatVec(clang::QualType type) {
-  auto *record =
-      clang::dyn_cast_or_null<clang::ClassTemplateSpecializationDecl>(
-          type->getAsCXXRecordDecl());
-  if (!record || !record->isInStdNamespace() ||
-      record->getName() != "basic_string") {
-    return false;
-  }
-  auto element = record->getTemplateArgs()[0].getAsType();
-  return element->isScalarType() ||
-         (element->isStructureOrClassType() &&
-          IsUserDefinedDecl(element->getAsRecordDecl()));
-}
-
 // Whether decl may be stored without a Value, if its address is not taken:
-// scalars, arrays of non-arrays, user-defined structs, strings and iterators
+// scalars, arrays of non-arrays, user-defined structs, and iterators
 // translated to pointers, unless they have a destructor, which is called with
 // a pointer to them.
 bool CanUnbox(clang::ASTContext &ctx, const clang::VarDecl *decl) {
@@ -42,9 +26,7 @@ bool CanUnbox(clang::ASTContext &ctx, const clang::VarDecl *decl) {
   if (TypeNeedsDestruction(type)) {
     return false;
   }
-  if (IsFlatVec(type)) {
-    // Strings are flat Vecs.
-  } else if (type->isConstantArrayType()) {
+  if (type->isConstantArrayType()) {
     if (type->getAsArrayTypeUnsafe()->getElementType()->isArrayType()) {
       return false;
     }
@@ -111,11 +93,6 @@ const clang::Expr *GetEnclosingObject(const clang::Expr *expr) {
     return cast && cast->getCastKind() == clang::CK_ArrayToPointerDecay
                ? cast->getSubExpr()
                : nullptr;
-  }
-  if (auto *op = clang::dyn_cast<clang::CXXOperatorCallExpr>(expr);
-      op && op->getOperator() == clang::OO_Subscript) {
-    auto *vec = IgnoreNoOpCasts(op->getArg(0));
-    return IsFlatVec(vec->getType()) ? vec : nullptr;
   }
   return nullptr;
 }

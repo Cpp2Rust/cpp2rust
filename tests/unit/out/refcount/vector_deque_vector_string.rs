@@ -213,7 +213,7 @@ fn main_0() -> i32 {
             ),
         ) {
             (__tmp_12, __tmp_14) => __tmp_12.with_mut(|__b0| {
-                (*__b0) = (__tmp_14.with_mut(|__v| std::mem::replace(__v, vec![0])));
+                (*__b0) = ((__tmp_14).clone()).with_mut(|__v| std::mem::replace(__v, vec![0]));
             }),
         }
     };

@@ -24,7 +24,7 @@ use crate::{
 };
 
 pub trait DefaultConstructible: Constructor<()> + Sized {
-    // TODO: remove default_constructed.
+    // TODO: remove me.
     fn default_constructed() -> Self
     where
         Self: ZeroInitialization,
@@ -217,7 +217,7 @@ impl<
 }
 
 pub trait DefaultConstructibleUnsafe: ConstructorUnsafe<()> + Sized {
-    // TODO: remove default_constructed.
+    // TODO: remove me.
     fn default_constructed() -> Self {
         let mut dst = std::mem::MaybeUninit::<Self>::zeroed();
         unsafe {

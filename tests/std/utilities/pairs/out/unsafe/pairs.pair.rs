@@ -29,7 +29,7 @@ pub unsafe fn test_0() {
 pub unsafe fn test_1() {
     let mut owner: Option<Box<i32>> = Some(Box::from_raw((Box::leak(Box::new(3)) as *mut i32)));
     let _dtor_owner = DestroyGuard::new(&raw mut owner);
-    let mut moved: (Option<Box<i32>>, i32) = ((cpp_move!(&mut owner)), (1));
+    let mut moved: (Option<Box<i32>>, i32) = (((owner).take()), (1));
     let _dtor_moved = DestroyGuard::new(&raw mut moved);
     assert!(
         (((owner)
@@ -53,8 +53,7 @@ pub unsafe fn test_1() {
     )
     .to_vec();
     let _dtor_text = DestroyGuard::new(&raw mut text);
-    let mut moved_text: (Vec<libc::c_char>, i32) =
-        ((std::mem::replace(&mut *&mut text, vec![0])), (2));
+    let mut moved_text: (Vec<libc::c_char>, i32) = ((std::mem::replace(&mut (text), vec![0])), (2));
     let _dtor_moved_text = DestroyGuard::new(&raw mut moved_text);
     assert!(
         (((moved_text).0) == {
