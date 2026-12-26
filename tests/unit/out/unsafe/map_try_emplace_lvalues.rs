@@ -1645,7 +1645,7 @@ impl
         let args_3 = (args_3.as_ptr() as *mut i32);
         &({
             let __p: *mut (Option<Box<Noncopy>>, i32) = (p as *mut ::libc::c_void).cast();
-            (__p).write(((cpp_move!(args_2)), (cpp_move!(args_3))));
+            (__p).write((((*args_2).take()), (*args_3)));
             __p
         });
     }

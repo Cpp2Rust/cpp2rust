@@ -184,7 +184,7 @@ unsafe fn main_0() -> i32 {
             ) as *mut Vec<libc::c_char>),
         ) {
             (__tmp_6, __tmp_7) => {
-                (*__tmp_6) = (std::mem::take(&mut (*__tmp_7)));
+                (*__tmp_6) = std::mem::replace(&mut (*__tmp_7), vec![0]);
             }
         }
     };

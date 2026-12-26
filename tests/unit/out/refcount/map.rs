@@ -1265,8 +1265,8 @@ impl
         &({
             let __p = ((p).to_any()).reinterpret_cast::<(Value<i32>, Value<i32>)>();
             (__p.clone()).write((
-                Rc::new(RefCell::new((cpp_move!(args_2)))),
-                Rc::new(RefCell::new((cpp_move!(args_3)))),
+                Rc::new(RefCell::new((args_2.read()))),
+                Rc::new(RefCell::new((args_3.read()))),
             ));
             __p
         });

@@ -174,7 +174,7 @@ impl
         let args_3 = (args_3.as_ptr() as *mut CxxVector<i32>);
         &({
             let __p: *mut (i32, CxxVector<i32>) = (p as *mut ::libc::c_void).cast();
-            (__p).write(((cpp_move!(args_2)), ((*args_3).clone())));
+            (__p).write(((*args_2), ((*args_3).clone())));
             __p
         });
     }

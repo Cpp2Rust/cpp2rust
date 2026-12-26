@@ -105,8 +105,10 @@ fn main_0() -> i32 {
         __bytes
     }));
     let _dtor_assigned = DestroyGuard::new(&assigned);
-    {
-        (*assigned.borrow_mut()) = ({ std::mem::take(&mut (*long_word.borrow_mut())) });
+    match (long_word.as_pointer(),) {
+        (__tmp_0,) => {
+            (*assigned.borrow_mut()) = (__tmp_0).with_mut(|__v| std::mem::replace(__v, vec![0]));
+        }
     };
     ({
         print_moved_from_0(
@@ -123,8 +125,11 @@ fn main_0() -> i32 {
     let _dtor_short_word = DestroyGuard::new(&short_word);
     let assigned_short: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
     let _dtor_assigned_short = DestroyGuard::new(&assigned_short);
-    {
-        (*assigned_short.borrow_mut()) = ({ std::mem::take(&mut (*short_word.borrow_mut())) });
+    match (short_word.as_pointer(),) {
+        (__tmp_1,) => {
+            (*assigned_short.borrow_mut()) =
+                (__tmp_1).with_mut(|__v| std::mem::replace(__v, vec![0]));
+        }
     };
     ({
         print_moved_from_0(
@@ -148,10 +153,10 @@ fn main_0() -> i32 {
         return_local_1(local.clone())
     }));
     object!(parameter, (Vec<i8>), |parameter| {
-        temporary!(__tmp_0: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_2: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             temporary!(
-                __tmp_0 = Rc::new(RefCell::new({
+                __tmp_2 = Rc::new(RefCell::new({
                     let mut __bytes =
                         (Ptr::<i8>::from_string_literal(b"returned parameter")).to_c_bytes();
                     __bytes.push(0);
@@ -160,7 +165,7 @@ fn main_0() -> i32 {
             );
             return_parameter_2(
                 parameter.clone(),
-                ParameterObject::bind(__tmp_0.as_pointer()),
+                ParameterObject::bind(__tmp_2.as_pointer()),
             )
         })
     });

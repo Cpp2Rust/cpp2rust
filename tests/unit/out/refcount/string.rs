@@ -444,38 +444,56 @@ fn main_0() -> i32 {
     printf!(b"position: %s %zu\n", (once.decay()), substr_pos);
     let mut substr_count: usize = 2_usize;
     {
-        (*once.borrow_mut()) = ({
-            let mut __tmp_2 = { substr_count.postfix_inc() };
-            (s1.as_pointer()).with(|__s: &Vec<i8>| {
-                let mut __tmp1 = __s[(1_usize)
-                    ..::std::cmp::min((1_usize) + (__tmp_2), __s.len().saturating_sub(1))]
-                    .to_vec();
-                __tmp1.push(0);
-                __tmp1
-            })
-        });
+        temporary!(__tmp_3: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        match (temporary!(
+            __tmp_3 = Rc::new(RefCell::new({
+                let mut __tmp_4 = { substr_count.postfix_inc() };
+                (s1.as_pointer()).with(|__s: &Vec<i8>| {
+                    let mut __tmp1 = __s[(1_usize)
+                        ..::std::cmp::min((1_usize) + (__tmp_4), __s.len().saturating_sub(1))]
+                        .to_vec();
+                    __tmp1.push(0);
+                    __tmp1
+                })
+            }))
+        ),)
+        {
+            (__tmp_2,) => {
+                (*once.borrow_mut()) =
+                    ((__tmp_2).clone()).with_mut(|__v| std::mem::replace(__v, vec![0]));
+            }
+        }
     };
     printf!(b"count: %s %zu\n", (once.decay()), substr_count);
     let receiver_calls: Value<i32> = Rc::new(RefCell::new(0));
     {
-        temporary!(__tmp_3: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            (*once.borrow_mut()) = ((temporary!(
-                __tmp_3,
-                ({
-                    counted_string_0(
-                        __tmp_3.as_pointer(),
-                        LvalueRef::bind(receiver_calls.as_pointer()),
-                    )
+        temporary!(__tmp_7: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_6: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        match (temporary!(
+            __tmp_6 = Rc::new(RefCell::new(
+                (temporary!(
+                    __tmp_7,
+                    ({
+                        counted_string_0(
+                            __tmp_7.as_pointer(),
+                            LvalueRef::bind(receiver_calls.as_pointer()),
+                        )
+                    })
+                ))
+                .with(|__s: &Vec<i8>| {
+                    let mut __tmp1 = __s[(1_usize)
+                        ..::std::cmp::min((1_usize) + (2_usize), __s.len().saturating_sub(1))]
+                        .to_vec();
+                    __tmp1.push(0);
+                    __tmp1
                 })
             ))
-            .with(|__s: &Vec<i8>| {
-                let mut __tmp1 = __s[(1_usize)
-                    ..::std::cmp::min((1_usize) + (2_usize), __s.len().saturating_sub(1))]
-                    .to_vec();
-                __tmp1.push(0);
-                __tmp1
-            }));
+        ),)
+        {
+            (__tmp_5,) => {
+                (*once.borrow_mut()) =
+                    ((__tmp_5).clone()).with_mut(|__v| std::mem::replace(__v, vec![0]));
+            }
         }
     };
     printf!(
@@ -498,7 +516,7 @@ fn main_0() -> i32 {
     })
     .as_pointer(),)
     {
-        (__tmp_4,) => __tmp_4.with_mut(|__b0| {
+        (__tmp_8,) => __tmp_8.with_mut(|__b0| {
             (*__b0).pop();
             (*__b0).resize((1_usize) as usize, 0);
             (*__b0).push(0)
@@ -512,11 +530,11 @@ fn main_0() -> i32 {
     })
     .as_pointer(),)
     {
-        (__tmp_5,) => {
-            if (0_usize) >= (*__tmp_5.upgrade().deref()).len() - 1 {
+        (__tmp_9,) => {
+            if (0_usize) >= (*__tmp_9.upgrade().deref()).len() - 1 {
                 panic!("out of bounds access")
             }
-            __tmp_5.decay().offset((0_usize) as isize)
+            __tmp_9.decay().offset((0_usize) as isize)
         }
     }
     .write(('A' as i8));
@@ -526,10 +544,10 @@ fn main_0() -> i32 {
         (*ref_calls.borrow())
     );
     {
-        temporary!(__tmp_6: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_10: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         printf!(
             b"copy: %s\n",
-            (temporary!(__tmp_6 = Rc::new(RefCell::new((*target.borrow()).clone()))).decay())
+            (temporary!(__tmp_10 = Rc::new(RefCell::new((*target.borrow()).clone()))).decay())
         )
     };
     let targets: Value<Box<[Vec<i8>]>> = Rc::new(RefCell::new(Box::<[_]>::from([
@@ -547,7 +565,7 @@ fn main_0() -> i32 {
     let _dtor_targets = DestroyGuard::new(&targets);
     let mut target_index: i32 = 0;
     match (targets.decay().offset(target_index.postfix_inc()),) {
-        (__tmp_7,) => __tmp_7.with_mut(|__b0| {
+        (__tmp_11,) => __tmp_11.with_mut(|__b0| {
             (*__b0).pop();
             (*__b0).resize((1_usize) as usize, 0);
             (*__b0).push(0)
@@ -564,8 +582,8 @@ fn main_0() -> i32 {
     {
         {
             ({
-                let mut __tmp_8 = { (*target.borrow()).clone() };
-                (*chained.borrow_mut()) = (__tmp_8);
+                let mut __tmp_12 = { (*target.borrow()).clone() };
+                (*chained.borrow_mut()) = (__tmp_12);
             });
             chained.with_mut(|__b0| {
                 (*__b0).pop();
@@ -591,8 +609,11 @@ fn main_0() -> i32 {
         })
     );
     {
-        ({
-            (*chained.borrow_mut()) = ({ std::mem::take(&mut (*once.borrow_mut())) });
+        (match (once.as_pointer(),) {
+            (__tmp_13,) => {
+                (*chained.borrow_mut()) =
+                    (__tmp_13).with_mut(|__v| std::mem::replace(__v, vec![0]));
+            }
         });
         chained.with_mut(|__b0| {
             (*__b0).pop();
@@ -616,18 +637,18 @@ fn main_0() -> i32 {
     let _dtor_self_ = DestroyGuard::new(&self_);
     let self_ptr: Value<Ptr<Vec<i8>>> = Rc::new(RefCell::new((self_.as_pointer())));
     {
-        let mut __tmp_9 = { { (*self_.borrow())[0_usize] } };
+        let mut __tmp_14 = { { (*self_.borrow())[0_usize] } };
         self_.with_mut(|__b0| {
             (*__b0).pop();
-            (*__b0).resize((*__b0).len() + (2_usize), (__tmp_9));
+            (*__b0).resize((*__b0).len() + (2_usize), (__tmp_14));
             (*__b0).push(0);
         })
     };
     {
-        let mut __tmp_10 = { (index!((*self_ptr.borrow()), 1_usize).read()) };
+        let mut __tmp_15 = { (index!((*self_ptr.borrow()), 1_usize).read()) };
         (*self_ptr.borrow()).with_mut(|__b0| {
             (*__b0).pop();
-            (*__b0).resize((*__b0).len() + (1_usize), (__tmp_10));
+            (*__b0).resize((*__b0).len() + (1_usize), (__tmp_15));
             (*__b0).push(0);
         })
     };
@@ -676,10 +697,10 @@ fn main_0() -> i32 {
     let _dtor_local = DestroyGuard::new(&local);
     {
         {
-            let mut __tmp_11 = { { (*local.borrow())[0_usize] } };
+            let mut __tmp_16 = { { (*local.borrow())[0_usize] } };
             local.with_mut(|__b0| {
                 (*__b0).pop();
-                (*__b0).resize((*__b0).len() + (1_usize), (__tmp_11));
+                (*__b0).resize((*__b0).len() + (1_usize), (__tmp_16));
                 (*__b0).push(0);
             })
         };
@@ -690,8 +711,8 @@ fn main_0() -> i32 {
         })
     };
     {
-        let mut __tmp_12 = { (*local.borrow()).clone() };
-        (*local.borrow_mut()) = (__tmp_12);
+        let mut __tmp_17 = { (*local.borrow()).clone() };
+        (*local.borrow_mut()) = (__tmp_17);
     };
     assert!(
         ({
@@ -712,10 +733,10 @@ fn main_0() -> i32 {
         (*__b0).push(0)
     });
     {
-        let mut __tmp_13 = { { (*pushed.borrow())[0_usize] } };
+        let mut __tmp_18 = { { (*pushed.borrow())[0_usize] } };
         pushed.with_mut(|__b0| {
             (*__b0).pop();
-            (*__b0).push((__tmp_13));
+            (*__b0).push((__tmp_18));
             (*__b0).push(0)
         })
     };
@@ -726,10 +747,10 @@ fn main_0() -> i32 {
         (*__b0).push(0)
     });
     {
-        let mut __tmp_14 = { (index!(pushed_ptr, 1_usize).read()) };
+        let mut __tmp_19 = { (index!(pushed_ptr, 1_usize).read()) };
         pushed_ptr.with_mut(|__b0| {
             (*__b0).pop();
-            (*__b0).push((__tmp_14));
+            (*__b0).push((__tmp_19));
             (*__b0).push(0)
         })
     };
@@ -753,10 +774,10 @@ fn main_0() -> i32 {
     let mut t4: usize = (t3).wrapping_add(((*s4.borrow()).len() - 1));
     assert!(({ ((t4).wrapping_add(((*s5.borrow()).len() - 1)) == 139_usize) }));
     {
-        temporary!(__tmp_16: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_21: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (match (temporary!(
-                __tmp_16 = Rc::new(RefCell::new(
+                __tmp_21 = Rc::new(RefCell::new(
                     (-42_i32)
                         .format_into(&mut std::fmt::NumBuffer::new())
                         .bytes()
@@ -766,10 +787,10 @@ fn main_0() -> i32 {
                 ))
             ),)
             {
-                (__tmp_15,) => {
+                (__tmp_20,) => {
                     (Ptr::<i8>::from_string_literal(b"-42")).with_c_str(|__s| {
-                        (*__tmp_15.upgrade().deref())
-                            [..(*__tmp_15.upgrade().deref()).len().saturating_sub(1)]
+                        (*__tmp_20.upgrade().deref())
+                            [..(*__tmp_20.upgrade().deref()).len().saturating_sub(1)]
                             == *__s
                     })
                 }
@@ -777,10 +798,10 @@ fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_18: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_23: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (match (temporary!(
-                __tmp_18 = Rc::new(RefCell::new(
+                __tmp_23 = Rc::new(RefCell::new(
                     (-9223372036854775807_i64 - 1_i64)
                         .format_into(&mut std::fmt::NumBuffer::new())
                         .bytes()
@@ -790,10 +811,10 @@ fn main_0() -> i32 {
                 ))
             ),)
             {
-                (__tmp_17,) => {
+                (__tmp_22,) => {
                     (Ptr::<i8>::from_string_literal(b"-9223372036854775808")).with_c_str(|__s| {
-                        (*__tmp_17.upgrade().deref())
-                            [..(*__tmp_17.upgrade().deref()).len().saturating_sub(1)]
+                        (*__tmp_22.upgrade().deref())
+                            [..(*__tmp_22.upgrade().deref()).len().saturating_sub(1)]
                             == *__s
                     })
                 }
@@ -801,10 +822,10 @@ fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_20: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_25: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (match (temporary!(
-                __tmp_20 = Rc::new(RefCell::new(
+                __tmp_25 = Rc::new(RefCell::new(
                     (1_i64 << 40)
                         .format_into(&mut std::fmt::NumBuffer::new())
                         .bytes()
@@ -814,10 +835,10 @@ fn main_0() -> i32 {
                 ))
             ),)
             {
-                (__tmp_19,) => {
+                (__tmp_24,) => {
                     (Ptr::<i8>::from_string_literal(b"1099511627776")).with_c_str(|__s| {
-                        (*__tmp_19.upgrade().deref())
-                            [..(*__tmp_19.upgrade().deref()).len().saturating_sub(1)]
+                        (*__tmp_24.upgrade().deref())
+                            [..(*__tmp_24.upgrade().deref()).len().saturating_sub(1)]
                             == *__s
                     })
                 }
@@ -825,10 +846,10 @@ fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_22: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_27: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (match (temporary!(
-                __tmp_22 = Rc::new(RefCell::new(
+                __tmp_27 = Rc::new(RefCell::new(
                     (4294967295_u32)
                         .format_into(&mut std::fmt::NumBuffer::new())
                         .bytes()
@@ -838,10 +859,10 @@ fn main_0() -> i32 {
                 ))
             ),)
             {
-                (__tmp_21,) => {
+                (__tmp_26,) => {
                     (Ptr::<i8>::from_string_literal(b"4294967295")).with_c_str(|__s| {
-                        (*__tmp_21.upgrade().deref())
-                            [..(*__tmp_21.upgrade().deref()).len().saturating_sub(1)]
+                        (*__tmp_26.upgrade().deref())
+                            [..(*__tmp_26.upgrade().deref()).len().saturating_sub(1)]
                             == *__s
                     })
                 }
@@ -849,10 +870,10 @@ fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_24: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_29: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (match (temporary!(
-                __tmp_24 = Rc::new(RefCell::new(
+                __tmp_29 = Rc::new(RefCell::new(
                     (18446744073709551615_u64)
                         .format_into(&mut std::fmt::NumBuffer::new())
                         .bytes()
@@ -862,10 +883,10 @@ fn main_0() -> i32 {
                 ))
             ),)
             {
-                (__tmp_23,) => {
+                (__tmp_28,) => {
                     (Ptr::<i8>::from_string_literal(b"18446744073709551615")).with_c_str(|__s| {
-                        (*__tmp_23.upgrade().deref())
-                            [..(*__tmp_23.upgrade().deref()).len().saturating_sub(1)]
+                        (*__tmp_28.upgrade().deref())
+                            [..(*__tmp_28.upgrade().deref()).len().saturating_sub(1)]
                             == *__s
                     })
                 }
@@ -873,10 +894,10 @@ fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_26: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_31: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (match (temporary!(
-                __tmp_26 = Rc::new(RefCell::new(
+                __tmp_31 = Rc::new(RefCell::new(
                     (0_u64)
                         .format_into(&mut std::fmt::NumBuffer::new())
                         .bytes()
@@ -886,10 +907,10 @@ fn main_0() -> i32 {
                 ))
             ),)
             {
-                (__tmp_25,) => {
+                (__tmp_30,) => {
                     (Ptr::<i8>::from_string_literal(b"0")).with_c_str(|__s| {
-                        (*__tmp_25.upgrade().deref())
-                            [..(*__tmp_25.upgrade().deref()).len().saturating_sub(1)]
+                        (*__tmp_30.upgrade().deref())
+                            [..(*__tmp_30.upgrade().deref()).len().saturating_sub(1)]
                             == *__s
                     })
                 }
@@ -897,10 +918,10 @@ fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_28: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_33: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (match (temporary!(
-                __tmp_28 = Rc::new(RefCell::new(
+                __tmp_33 = Rc::new(RefCell::new(
                     libcc2rs::format_c(b"%f", &[VaArg::Double((1.5_f32) as f64)])
                         .into_iter()
                         .map(|__b| __b as i8)
@@ -909,10 +930,10 @@ fn main_0() -> i32 {
                 ))
             ),)
             {
-                (__tmp_27,) => {
+                (__tmp_32,) => {
                     (Ptr::<i8>::from_string_literal(b"1.500000")).with_c_str(|__s| {
-                        (*__tmp_27.upgrade().deref())
-                            [..(*__tmp_27.upgrade().deref()).len().saturating_sub(1)]
+                        (*__tmp_32.upgrade().deref())
+                            [..(*__tmp_32.upgrade().deref()).len().saturating_sub(1)]
                             == *__s
                     })
                 }
@@ -920,10 +941,10 @@ fn main_0() -> i32 {
         )
     };
     {
-        temporary!(__tmp_30: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_35: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (match (temporary!(
-                __tmp_30 = Rc::new(RefCell::new(
+                __tmp_35 = Rc::new(RefCell::new(
                     libcc2rs::format_c(b"%f", &[VaArg::Double((-0.25_f64) as f64)])
                         .into_iter()
                         .map(|__b| __b as i8)
@@ -932,10 +953,10 @@ fn main_0() -> i32 {
                 ))
             ),)
             {
-                (__tmp_29,) => {
+                (__tmp_34,) => {
                     (Ptr::<i8>::from_string_literal(b"-0.250000")).with_c_str(|__s| {
-                        (*__tmp_29.upgrade().deref())
-                            [..(*__tmp_29.upgrade().deref()).len().saturating_sub(1)]
+                        (*__tmp_34.upgrade().deref())
+                            [..(*__tmp_34.upgrade().deref()).len().saturating_sub(1)]
                             == *__s
                     })
                 }
@@ -961,11 +982,11 @@ fn main_0() -> i32 {
     let mut five: i32 = (t0 as i32);
     let mut bits: u32 = 4294967280_u32;
     {
-        temporary!(__tmp_32: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_34: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_37: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_39: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ((match (temporary!(
-                __tmp_32 = Rc::new(RefCell::new(
+                __tmp_37 = Rc::new(RefCell::new(
                     (-five)
                         .format_into(&mut std::fmt::NumBuffer::new())
                         .bytes()
@@ -975,15 +996,15 @@ fn main_0() -> i32 {
                 ))
             ),)
             {
-                (__tmp_31,) => {
+                (__tmp_36,) => {
                     (Ptr::<i8>::from_string_literal(b"-5")).with_c_str(|__s| {
-                        (*__tmp_31.upgrade().deref())
-                            [..(*__tmp_31.upgrade().deref()).len().saturating_sub(1)]
+                        (*__tmp_36.upgrade().deref())
+                            [..(*__tmp_36.upgrade().deref()).len().saturating_sub(1)]
                             == *__s
                     })
                 }
             }) && (match (temporary!(
-                __tmp_34 = Rc::new(RefCell::new(
+                __tmp_39 = Rc::new(RefCell::new(
                     (!bits)
                         .format_into(&mut std::fmt::NumBuffer::new())
                         .bytes()
@@ -993,10 +1014,10 @@ fn main_0() -> i32 {
                 ))
             ),)
             {
-                (__tmp_33,) => {
+                (__tmp_38,) => {
                     (Ptr::<i8>::from_string_literal(b"15")).with_c_str(|__s| {
-                        (*__tmp_33.upgrade().deref())
-                            [..(*__tmp_33.upgrade().deref()).len().saturating_sub(1)]
+                        (*__tmp_38.upgrade().deref())
+                            [..(*__tmp_38.upgrade().deref()).len().saturating_sub(1)]
                             == *__s
                     })
                 }

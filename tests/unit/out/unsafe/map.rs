@@ -540,7 +540,7 @@ impl
         let args_3 = (args_3.as_ptr() as *mut i32);
         &({
             let __p: *mut (i32, i32) = (p as *mut ::libc::c_void).cast();
-            (__p).write(((cpp_move!(args_2)), (cpp_move!(args_3))));
+            (__p).write(((*args_2), (*args_3)));
             __p
         });
     }
