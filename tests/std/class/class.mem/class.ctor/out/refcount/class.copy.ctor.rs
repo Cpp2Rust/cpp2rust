@@ -54,9 +54,7 @@ pub fn test_1() {
 }
 pub fn read_by_value_2(it: ParameterObject<RandomAccessIterator<i32>>) -> i32 {
     let it = it.as_pointer();
-    return ((Indirection::indirection(((it).clone()).bind_lvalue_const()))
-        .as_pointer()
-        .read());
+    return (Indirection::indirection(((it).clone()).bind_lvalue_const()).read());
 }
 pub fn test_3() {
     temporary!(__tmp_0: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..3).map(|_| ZeroInitialization::zero_init()).collect())));
@@ -95,27 +93,12 @@ pub fn test_3() {
             }) == 7)
         )
     };
-    assert!(
-        (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
-            .as_pointer()
-            .read())
-            == 7)
-    );
+    assert!(((Indirection::indirection((it.as_pointer()).bind_lvalue_const()).read()) == 7));
     object!(moved_it, (RandomAccessIterator<i32>), |moved_it| {
         Constructor::construct((moved_it.clone()), ((it.as_pointer()).bind_rvalue(),))
     });
-    assert!(
-        (((Indirection::indirection((moved_it.as_pointer()).bind_lvalue_const()))
-            .as_pointer()
-            .read())
-            == 7)
-    );
-    assert!(
-        (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
-            .as_pointer()
-            .read())
-            == 7)
-    );
+    assert!(((Indirection::indirection((moved_it.as_pointer()).bind_lvalue_const()).read()) == 7));
+    assert!(((Indirection::indirection((it.as_pointer()).bind_lvalue_const()).read()) == 7));
 }
 thread_local!(
     pub static copies_4: Value<i32> = Rc::new(RefCell::new(0));

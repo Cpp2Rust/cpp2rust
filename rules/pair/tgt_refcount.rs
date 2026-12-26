@@ -44,53 +44,53 @@ fn f12<T1: MoveConstructible, T2: MoveConstructible>(
 fn f13<T1: CopyAssignable, T2: CopyAssignable>(
     a0: LvalueRef<(Value<T1>, Value<T2>)>,
     a1: LvalueRef<Const<(Value<T1>, Value<T2>)>>,
-) -> Ptr<(Value<T1>, Value<T2>)> {
-    CopyAssignable::copy_assign(a0, a1).as_pointer()
+) -> LvalueRef<(Value<T1>, Value<T2>)> {
+    CopyAssignable::copy_assign(a0, a1)
 }
 
 fn f14<T1: MoveAssignable, T2: MoveAssignable>(
     a0: LvalueRef<(Value<T1>, Value<T2>)>,
     a1: RvalueRef<(Value<T1>, Value<T2>)>,
-) -> Ptr<(Value<T1>, Value<T2>)> {
-    MoveAssignable::move_assign(a0, a1).as_pointer()
+) -> LvalueRef<(Value<T1>, Value<T2>)> {
+    MoveAssignable::move_assign(a0, a1)
 }
 
-fn f15<T1, T2>(a0: (Value<T1>, Value<T2>)) -> Value<T2> {
-    a0.1
+fn f15<T1: ByteRepr, T2: ByteRepr>(a0: (Value<T1>, Value<T2>)) -> LvalueRef<Const<T2>> {
+    a0.1.as_pointer().bind_lvalue_const()
 }
 
-fn f16<T1, T2>(a0: (Value<T1>, Value<T2>)) -> Value<T1> {
-    a0.0
+fn f16<T1: ByteRepr, T2: ByteRepr>(a0: (Value<T1>, Value<T2>)) -> LvalueRef<Const<T1>> {
+    a0.0.as_pointer().bind_lvalue_const()
 }
 
 fn f17<const T1: usize, T2: ByteRepr, T3: ByteRepr>(
     a0: (Value<T2>, Value<T3>),
-) -> Ptr<<(T2, T3) as TupleElement<T1>>::Type>
+) -> LvalueRef<<(T2, T3) as TupleElement<T1>>::Type>
 where
     (T2, T3): TupleElementValue<T1, Values = (Value<T2>, Value<T3>)>,
     <(T2, T3) as TupleElement<T1>>::Type: ByteRepr,
 {
-    a0.get_value::<T1>().as_pointer()
+    a0.get_value::<T1>().as_pointer().bind_lvalue()
 }
 
 fn f19<const T1: usize, T2: ByteRepr, T3: ByteRepr>(
     a0: (Value<T2>, Value<T3>),
-) -> Ptr<<(T2, T3) as TupleElement<T1>>::Type>
+) -> LvalueRef<Const<<(T2, T3) as TupleElement<T1>>::Type>>
 where
     (T2, T3): TupleElementValue<T1, Values = (Value<T2>, Value<T3>)>,
     <(T2, T3) as TupleElement<T1>>::Type: ByteRepr,
 {
-    a0.get_value::<T1>().as_pointer()
+    a0.get_value::<T1>().as_pointer().bind_lvalue_const()
 }
 
 fn f21<const T1: usize, T2: ByteRepr, T3: ByteRepr>(
     a0: (Value<T2>, Value<T3>),
-) -> Ptr<<(T2, T3) as TupleElement<T1>>::Type>
+) -> RvalueRef<<(T2, T3) as TupleElement<T1>>::Type>
 where
     (T2, T3): TupleElementValue<T1, Values = (Value<T2>, Value<T3>)>,
     <(T2, T3) as TupleElement<T1>>::Type: ByteRepr,
 {
-    a0.get_value::<T1>().as_pointer()
+    a0.get_value::<T1>().as_pointer().bind_rvalue()
 }
 
 fn f23<
@@ -118,15 +118,15 @@ fn f24<
 }
 
 fn f25<
-    T1: AssignableFrom<LvalueRef<Const<T3>>>,
-    T2: AssignableFrom<LvalueRef<Const<T4>>>,
+    T1: AssignableFrom<LvalueRef<Const<T3>>> + ByteRepr,
+    T2: AssignableFrom<LvalueRef<Const<T4>>> + ByteRepr,
     T3: ByteRepr,
     T4: ByteRepr,
 >(
     a0: LvalueRef<(Value<T1>, Value<T2>)>,
     a1: LvalueRef<Const<(Value<T3>, Value<T4>)>>,
-) -> Ptr<(Value<T1>, Value<T2>)> {
-    AssignableFrom::assign_from(a0, a1).as_pointer()
+) -> LvalueRef<(Value<T1>, Value<T2>)> {
+    AssignableFrom::assign_from(a0, a1)
 }
 
 fn f26<
@@ -137,18 +137,18 @@ fn f26<
 >(
     a0: LvalueRef<(Value<T1>, Value<T2>)>,
     a1: RvalueRef<(Value<T3>, Value<T4>)>,
-) -> Ptr<(Value<T1>, Value<T2>)> {
-    AssignableFrom::assign_from(a0, a1).as_pointer()
+) -> LvalueRef<(Value<T1>, Value<T2>)> {
+    AssignableFrom::assign_from(a0, a1)
 }
 
 fn f27<const T1: usize, T2: ByteRepr, T3: ByteRepr>(
     a0: (Value<T2>, Value<T3>),
-) -> Ptr<<(T2, T3) as TupleElement<T1>>::Type>
+) -> RvalueRef<Const<<(T2, T3) as TupleElement<T1>>::Type>>
 where
     (T2, T3): TupleElementValue<T1, Values = (Value<T2>, Value<T3>)>,
     <(T2, T3) as TupleElement<T1>>::Type: ByteRepr,
 {
-    a0.get_value::<T1>().as_pointer()
+    a0.get_value::<T1>().as_pointer().bind_rvalue_const()
 }
 
 fn f28<T1: Cpp17EqualityComparable<T1>, T2: Cpp17EqualityComparable<T2>>(

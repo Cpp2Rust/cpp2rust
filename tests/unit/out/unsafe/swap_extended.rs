@@ -30,13 +30,25 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut x: i32 = 0;
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", x,);
+    write!(
+        (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)),
+        "{:}\n",
+        x,
+    );
     let mut a: i32 = 1;
     let mut b: i32 = identity_0(a);
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", b,);
+    write!(
+        (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)),
+        "{:}\n",
+        b,
+    );
     let mut c: i32 = 2;
     let mut p: *mut i32 = (&mut c as *mut i32);
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", (*p),);
+    write!(
+        (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)),
+        "{:}\n",
+        (*p),
+    );
     let mut d: i32 = 3;
     let mut e: i32 = 4;
     swap_by_ptr_1((&mut d as *mut i32), (&mut e as *mut i32));
@@ -44,7 +56,11 @@ unsafe fn main_0() -> i32 {
     let mut g: i32 = 5;
     swap_by_ref_2(LvalueRef::bind(&mut f), LvalueRef::bind(&mut g));
     let mut h: *mut i32 = (Box::leak(Box::new(6)) as *mut i32);
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", (*h),);
+    write!(
+        (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)),
+        "{:}\n",
+        (*h),
+    );
     {
         let __p = h;
         if !__p.is_null() {
@@ -53,7 +69,7 @@ unsafe fn main_0() -> i32 {
     };
     let mut i: *mut i32 = Box::leak(Box::new([7, 8, 0_i32])).as_mut_ptr();
     write!(
-        (*libcc2rs::cout_unsafe()),
+        (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)),
         "{:} {:}\n",
         (*i.offset((0) as isize)),
         (*i.offset((1) as isize)),
@@ -89,13 +105,21 @@ unsafe fn main_0() -> i32 {
     let mut k: *mut i32 = (j)
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", (*k),);
+    write!(
+        (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)),
+        "{:}\n",
+        (*k),
+    );
     let mut l: Option<Box<i32>> = Some(new_object::<i32, _, _>(11));
     let _dtor_l = DestroyGuard::new(&raw mut l);
     let mut m: *mut i32 = (l)
         .as_deref_mut()
         .map_or(::std::ptr::null_mut(), |v| v as *mut i32);
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", (*m),);
+    write!(
+        (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)),
+        "{:}\n",
+        (*m),
+    );
     assert!(((c) == (2)));
     return 0;
 }

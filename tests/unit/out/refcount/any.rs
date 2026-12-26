@@ -29,7 +29,7 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let a: Value<Option<Rc<dyn std::any::Any>>> =
-        Rc::new(RefCell::new(Some(new_object::<Point, _, _>({
+        Rc::new(RefCell::new(Some(new_object::<DecayT<Point>, _, _>({
             let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Point::constructor_1(__v.as_pointer(), 3, 4);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
@@ -68,16 +68,17 @@ fn main_0() -> i32 {
         })
         .is_null())
     );
-    let q: Ptr<Point> = {
-        let __value = new_object::<Point, _, _>({
+    let q: Ptr<Point> = ({
+        let __value = new_object::<DecayT<Point>, _, _>({
             let __v: Value<Point> = Rc::new(RefCell::new(ZeroInitialization::zero_init()));
             Point::constructor_1(__v.as_pointer(), 5, 6);
             Rc::try_unwrap(__v).ok().unwrap().into_inner()
         });
         let __ptr = __value.as_pointer();
         (*a.borrow_mut()) = Some(__value);
-        __ptr
-    };
+        __ptr.bind_lvalue()
+    })
+    .as_pointer();
     assert!((q.with(|__s| __s.x) == 5));
     assert!(
         ({
@@ -97,7 +98,7 @@ fn main_0() -> i32 {
             == 6)
     );
     let b: Value<Option<Rc<dyn std::any::Any>>> =
-        Rc::new(RefCell::new(Some(new_object::<i32, _, _>(7))));
+        Rc::new(RefCell::new(Some(new_object::<DecayT<i32>, _, _>(7))));
     let _dtor_b = DestroyGuard::new(&b);
     assert!(
         (({
@@ -149,5 +150,8 @@ fn main_0() -> i32 {
         .is_null())
     );
     return 0;
+}
+impl Decay for Point {
+    type Type = Point;
 }
 pub fn __cpp2rust_init_globals() {}

@@ -122,10 +122,6 @@ public:
 
   virtual std::string GetParamTypeAsString(const clang::ParmVarDecl *param);
 
-  virtual std::string CollapseReference(std::string_view result,
-                                        clang::QualType referred,
-                                        bool is_place);
-
   bool VisitRecoveryExpr(clang::RecoveryExpr *expr);
   bool VisitExprWithCleanups(clang::ExprWithCleanups *expr);
 
@@ -510,8 +506,6 @@ public:
   // Converts the calls that are converted to something other than a call,
   // and returns whether expr is one.
   bool ConvertSpecialCall(clang::CallExpr *expr);
-
-  bool CallReturnsReferenceMarker(const clang::CallExpr *expr) const;
 
   // Converts the call expr, and returns the temporaries of the arguments of a
   // call translated by a rule.
@@ -1121,9 +1115,6 @@ protected:
   // through, with the names they are borrowed as, e.g., a pointer and the
   // closure parameter of its with_mut.
   std::vector<std::pair<std::string, std::string>> mut_borrows_;
-  // Whether the last rule converted returned a place, rather than a pointer,
-  // for a reference.
-  bool returned_place_ = false;
   // The arguments of the rule being converted that are borrowed for the whole
   // call, with the names they are borrowed as.
   std::unordered_map<const clang::Expr *, std::string> borrowed_args_;
@@ -1176,24 +1167,11 @@ protected:
                       llvm::ArrayRef<clang::Expr *> args,
                       const std::vector<bool> &bind);
 
-  // Whether expr discards the reference that its rule returns, so only the
-  // statements before the reference are emitted.
-  bool DiscardsRef(const clang::Expr *expr,
-                   const TranslationRule::ExprRule &rule) const;
-
   // Borrows the arguments that the body of a rule borrows mutably and uses
   // more than once for the whole call, rather than once for each use.
   virtual void BorrowArgsForCall(clang::Expr *expr,
                                  const TranslationRule::ExprRule &rule,
                                  llvm::ArrayRef<clang::Expr *> args) {}
-
-  // Whether the reference that a rule returns to arg, or to an element of it,
-  // is made a pointer to it, rather than a place.
-  virtual bool ReturnsPointerToArg(clang::Expr *arg);
-
-  // A pointer to arg, or to its element at index, unless that is empty.
-  virtual std::string ConvertPointerToArg(clang::Expr *arg,
-                                          std::string_view index);
 
   virtual std::string ConvertMappedMethodCall(
       clang::Expr *expr, const TranslationRule::MethodCallFragment &mc,
@@ -1205,8 +1183,6 @@ protected:
   virtual void ConvertGenericBinaryOperator(clang::BinaryOperator *expr);
 
   virtual bool IsReferenceType(const clang::Expr *expr) const;
-
-  bool ExprMapsValueToPointer(const clang::CallExpr *expr) const;
 
   bool RecordDerivesCopy(clang::QualType type);
 
@@ -1427,14 +1403,15 @@ protected:
   std::string hoisted_records_;
 
   enum class ExprKind : uint8_t {
-    Callee,
-    LValue,
-    RValue,
-    FreshRValue,
-    XValue,
     AddrOf,
+    Callee,
+    FreshRValue,
+    LValue,
     Object,
+    Reference,
+    RValue,
     Void,
+    XValue,
   };
 
   bool isLValue() const;
@@ -1445,6 +1422,7 @@ protected:
   bool isObject() const;
   bool isVoid() const;
   bool isCallee() const;
+  bool isReference() const;
 
   struct PushExprKind {
     Converter &c;
@@ -1467,6 +1445,7 @@ protected:
     NotFresh,
     Unknown,
     Pending,
+    UnreadReference,
   };
   ComputedExprType computed_expr_type_ = ComputedExprType::Unknown;
 
@@ -1476,10 +1455,16 @@ protected:
   }
 
   bool isRead() const { return computed_expr_type_ == ComputedExprType::Read; }
+  bool isUnreadReference() const {
+    return computed_expr_type_ == ComputedExprType::UnreadReference;
+  }
 
   void MarkFresh() { computed_expr_type_ = ComputedExprType::Fresh; }
   void MarkRead() { computed_expr_type_ = ComputedExprType::Read; }
   void MarkNotFresh() { computed_expr_type_ = ComputedExprType::NotFresh; }
+  void MarkUnreadReference() {
+    computed_expr_type_ = ComputedExprType::UnreadReference;
+  }
   // Emits str, which evaluates to a new value.
   void EmitFresh(std::string_view str);
   // str, cloned unless the expression it was converted from is fresh.

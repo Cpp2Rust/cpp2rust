@@ -25,7 +25,12 @@ pub fn test_0() {
                 (libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(small), &(large)))),
             );
             let __b = libcc2rs::PartialOrdering::from(
-                ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) }),
+                ({
+                    (*(libcc2rs::strong_ordering_less())
+                        .as_pointer()
+                        .upgrade()
+                        .deref())
+                }),
             );
             libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
                 && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
@@ -38,7 +43,12 @@ pub fn test_0() {
                 (libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(large), &(small)))),
             );
             let __b = libcc2rs::PartialOrdering::from(
-                ({ (*libcc2rs::strong_ordering_greater().upgrade().deref()) }),
+                ({
+                    (*(libcc2rs::strong_ordering_greater())
+                        .as_pointer()
+                        .upgrade()
+                        .deref())
+                }),
             );
             libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
                 && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
@@ -51,7 +61,12 @@ pub fn test_0() {
                 (libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(&(small), &(small)))),
             );
             let __b = libcc2rs::PartialOrdering::from(
-                ({ (*libcc2rs::strong_ordering_equal().upgrade().deref()) }),
+                ({
+                    (*(libcc2rs::strong_ordering_equal())
+                        .as_pointer()
+                        .upgrade()
+                        .deref())
+                }),
             );
             libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
                 && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
@@ -106,7 +121,12 @@ pub fn test_1() {
                 ))),
             );
             let __b = libcc2rs::PartialOrdering::from(
-                ({ (*libcc2rs::partial_ordering_less().upgrade().deref()) }),
+                ({
+                    (*(libcc2rs::partial_ordering_less())
+                        .as_pointer()
+                        .upgrade()
+                        .deref())
+                }),
             );
             libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
                 && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
@@ -122,7 +142,12 @@ pub fn test_1() {
         ({
             let __a = libcc2rs::PartialOrdering::from(({ (*unordered.borrow()) }));
             let __b = libcc2rs::PartialOrdering::from(
-                ({ (*libcc2rs::partial_ordering_unordered().upgrade().deref()) }),
+                ({
+                    (*(libcc2rs::partial_ordering_unordered())
+                        .as_pointer()
+                        .upgrade()
+                        .deref())
+                }),
             );
             libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
                 && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
@@ -143,7 +168,12 @@ pub fn test_1() {
                 ))),
             );
             let __b = libcc2rs::PartialOrdering::from(
-                ({ (*libcc2rs::partial_ordering_unordered().upgrade().deref()) }),
+                ({
+                    (*(libcc2rs::partial_ordering_unordered())
+                        .as_pointer()
+                        .upgrade()
+                        .deref())
+                }),
             );
             libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
                 && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
@@ -184,7 +214,12 @@ pub fn test_5() {
         ({
             let __a = libcc2rs::PartialOrdering::from(({ as_partial_4(2, 2) }));
             let __b = libcc2rs::PartialOrdering::from(
-                ({ (*libcc2rs::partial_ordering_equivalent().upgrade().deref()) }),
+                ({
+                    (*(libcc2rs::partial_ordering_equivalent())
+                        .as_pointer()
+                        .upgrade()
+                        .deref())
+                }),
             );
             libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
                 && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)

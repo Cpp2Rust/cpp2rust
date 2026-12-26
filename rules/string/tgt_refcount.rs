@@ -41,11 +41,14 @@ fn f3(a0: Vec<i8>, a1: Ptr<i8>) -> Vec<i8> {
     r
 }
 
-fn f4(a0: &mut Vec<i8>, a1: Ptr<i8>, a2: usize) -> &mut Vec<i8> {
-    a0.pop();
-    a1.with_slice(a2, |__s| a0.extend_from_slice(__s));
-    a0.push(0);
-    a0
+fn f4(a0: Ptr<Vec<i8>>, a1: Ptr<i8>, a2: usize) -> LvalueRef<Vec<i8>> {
+    let __bytes = a1.with_slice(a2, |__s| __s.to_vec());
+    a0.with_mut(|__v| {
+        __v.pop();
+        __v.extend_from_slice(&__bytes);
+        __v.push(0);
+    });
+    a0.bind_lvalue()
 }
 
 fn f5(a0: Ptr<i8>) -> Ptr<i8> {
@@ -77,12 +80,15 @@ fn f12(a0: Ptr<i8>) -> RandomAccessIterator<i8> {
     RandomAccessIterator::Vec(a0)
 }
 
-fn f14(a0: &mut Vec<i8>, a1: usize, a2: usize, a3: Ptr<i8>, a4: usize) -> &mut Vec<i8> {
-    let __end = std::cmp::min(a1 + a2, a0.len().saturating_sub(1));
-    a3.with_slice(a4, |__s| {
-        a0.splice(a1..__end, __s.iter().copied());
+fn f14(a0: Ptr<Vec<i8>>, a1: usize, a2: usize, a3: Ptr<i8>, a4: usize) -> LvalueRef<Vec<i8>> {
+    let __start: usize = a1;
+    let __count: usize = a2;
+    let __bytes = a3.with_slice(a4, |__s| __s.to_vec());
+    a0.with_mut(|__v| {
+        let __end = std::cmp::min(__start + __count, __v.len().saturating_sub(1));
+        __v.splice(__start..__end, __bytes);
     });
-    a0
+    a0.bind_lvalue()
 }
 
 fn f15(a0: Ptr<i8>) -> RandomAccessIterator<i8> {
@@ -111,18 +117,23 @@ fn f18(a0: Vec<i8>, a1: Ptr<i8>) -> bool {
     a1.with_c_str(|__s| a0[..a0.len().saturating_sub(1)] == *__s)
 }
 
-fn f21(a0: &mut Vec<i8>, a1: usize, a2: i8) -> &mut Vec<i8> {
-    a0.pop();
-    a0.resize(a0.len() + a1, a2);
-    a0.push(0);
-    a0
+fn f21(a0: Ptr<Vec<i8>>, a1: usize, a2: i8) -> LvalueRef<Vec<i8>> {
+    let __count: usize = a1;
+    let __c: i8 = a2;
+    a0.with_mut(|__v| {
+        __v.pop();
+        __v.resize(__v.len() + __count, __c);
+        __v.push(0);
+    });
+    a0.bind_lvalue()
 }
 
-fn f26(a0: &mut Vec<i8>, a1: usize) -> &mut i8 {
-    if a1 >= a0.len() - 1 {
+fn f26(a0: Ptr<Vec<i8>>, a1: usize) -> LvalueRef<i8> {
+    let __n: usize = a1;
+    if __n >= a0.with(|__v| __v.len()) - 1 {
         panic!("out of bounds access")
     }
-    &mut a0[a1]
+    a0.decay().offset(__n).bind_lvalue()
 }
 
 fn f2(a0: Vec<i8>) -> usize {
@@ -190,14 +201,15 @@ fn f28(a0: Ptr<Vec<i8>>) -> Vec<i8> {
     a0.with_mut(|__v| std::mem::replace(__v, vec![0]))
 }
 
-fn f29(a0: &mut Vec<i8>, a1: Vec<i8>) -> &mut Vec<i8> {
-    *a0 = a1;
-    a0
+fn f29(a0: Ptr<Vec<i8>>, a1: Vec<i8>) -> LvalueRef<Vec<i8>> {
+    let __value: Vec<i8> = a1;
+    a0.write(__value);
+    a0.bind_lvalue()
 }
 
-fn f30<'a>(a0: &'a mut Vec<i8>, a1: Ptr<Vec<i8>>) -> &'a mut Vec<i8> {
-    *a0 = move_constructed(&a1);
-    a0
+fn f30(a0: Ptr<Vec<i8>>, a1: Ptr<Vec<i8>>) -> LvalueRef<Vec<i8>> {
+    a0.write(move_constructed(&a1));
+    a0.bind_lvalue()
 }
 
 fn f31(a0: Vec<i8>, a1: Ptr<i8>) -> bool {

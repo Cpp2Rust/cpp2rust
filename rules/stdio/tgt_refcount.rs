@@ -47,16 +47,20 @@ fn f7(a0: Ptr<CFile>) -> i32 {
     0
 }
 
-fn f8() -> Ptr<CFile> {
-    libcc2rs::c_stdout()
+fn f8() -> LvalueRef<Ptr<CFile>> {
+    libcc2rs::C_STDOUT
+        .with(|__f| __f.as_pointer())
+        .bind_lvalue()
 }
 
-fn f9() -> Ptr<CFile> {
-    libcc2rs::c_stderr()
+fn f9() -> LvalueRef<Ptr<CFile>> {
+    libcc2rs::C_STDERR
+        .with(|__f| __f.as_pointer())
+        .bind_lvalue()
 }
 
-fn f10() -> Ptr<CFile> {
-    libcc2rs::c_stdin()
+fn f10() -> LvalueRef<Ptr<CFile>> {
+    libcc2rs::C_STDIN.with(|__f| __f.as_pointer()).bind_lvalue()
 }
 
 fn f11(a0: i32, a1: Ptr<CFile>) -> i32 {

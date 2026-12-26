@@ -50,20 +50,26 @@ pub unsafe fn fft_3(
     );
     let _dtor_y = DestroyGuard::new(&raw mut y);
     if ((N) == (1)) {
-        (*(y)
+        (*(((y)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Complex)
-            .add((0_usize))) = Complex {
-            re: (*(*a)
+            .add((0_usize))
+            .bind_lvalue())
+        .as_ptr() as *mut Complex)) = Complex {
+            re: (*(((*a)
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Complex)
-                .add((0_usize)))
-            .re,
-            img: (*(*a)
+                .add((0_usize))
+                .bind_lvalue())
+            .as_ptr() as *mut Complex))
+                .re,
+            img: (*(((*a)
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Complex)
-                .add((0_usize)))
-            .img,
+                .add((0_usize))
+                .bind_lvalue())
+            .as_ptr() as *mut Complex))
+                .img,
         };
         __return.write((y).take());
         return;
@@ -80,10 +86,12 @@ pub unsafe fn fft_3(
             'for_body: {
                 let mut alpha: f64 =
                     ((((-2_i32 as f64) * (3.141592653589793_f64)) * (i as f64)) / (N as f64));
-                (*(w)
+                (*(((w)
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Complex)
-                    .add((i as usize))) = Complex {
+                    .add((i as usize))
+                    .bind_lvalue())
+                .as_ptr() as *mut Complex)) = Complex {
                     re: (alpha).cos(),
                     img: (alpha).sin(),
                 };
@@ -107,35 +115,47 @@ pub unsafe fn fft_3(
         let mut i: i32 = 0;
         'loop_: while ((i) < ((N) / (2))) {
             'for_body: {
-                (*(A0)
+                (*(((A0)
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Complex)
-                    .add((i as usize))) = Complex {
-                    re: (*(*a)
+                    .add((i as usize))
+                    .bind_lvalue())
+                .as_ptr() as *mut Complex)) = Complex {
+                    re: (*(((*a)
                         .as_deref()
                         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Complex)
-                        .add((((i) * (2)) as usize)))
-                    .re,
-                    img: (*(*a)
+                        .add((((i) * (2)) as usize))
+                        .bind_lvalue())
+                    .as_ptr() as *mut Complex))
+                        .re,
+                    img: (*(((*a)
                         .as_deref()
                         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Complex)
-                        .add((((i) * (2)) as usize)))
-                    .img,
+                        .add((((i) * (2)) as usize))
+                        .bind_lvalue())
+                    .as_ptr() as *mut Complex))
+                        .img,
                 };
-                (*(A1)
+                (*(((A1)
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Complex)
-                    .add((i as usize))) = Complex {
-                    re: (*(*a)
+                    .add((i as usize))
+                    .bind_lvalue())
+                .as_ptr() as *mut Complex)) = Complex {
+                    re: (*(((*a)
                         .as_deref()
                         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Complex)
-                        .add(((((i) * (2)) + (1)) as usize)))
-                    .re,
-                    img: (*(*a)
+                        .add(((((i) * (2)) + (1)) as usize))
+                        .bind_lvalue())
+                    .as_ptr() as *mut Complex))
+                        .re,
+                    img: (*(((*a)
                         .as_deref()
                         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Complex)
-                        .add(((((i) * (2)) + (1)) as usize)))
-                    .img,
+                        .add(((((i) * (2)) + (1)) as usize))
+                        .bind_lvalue())
+                    .as_ptr() as *mut Complex))
+                        .img,
                 };
             }
             i.postfix_inc();
@@ -156,54 +176,72 @@ pub unsafe fn fft_3(
         'loop_: while ((k) < ((N) / (2))) {
             'for_body: {
                 let mut yk: Complex = ({
-                    let _z1: Complex = (*(y0)
+                    let _z1: Complex = (*(((y0)
                         .as_deref()
                         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Complex)
-                        .add((k as usize)));
+                        .add((k as usize))
+                        .bind_lvalue())
+                    .as_ptr() as *mut Complex));
                     let _z2: Complex = ({
-                        let _z1: Complex = (*(w)
+                        let _z1: Complex = (*(((w)
                             .as_deref()
                             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Complex)
-                            .add((k as usize)));
-                        let _z2: Complex = (*(y1)
+                            .add((k as usize))
+                            .bind_lvalue())
+                        .as_ptr() as *mut Complex));
+                        let _z2: Complex = (*(((y1)
                             .as_deref()
                             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Complex)
-                            .add((k as usize)));
+                            .add((k as usize))
+                            .bind_lvalue())
+                        .as_ptr() as *mut Complex));
                         Product_0(_z1, _z2)
                     });
                     Sum_1(_z1, _z2)
                 });
-                (*(y)
+                (*(((y)
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Complex)
-                    .add((k as usize))) = Complex {
+                    .add((k as usize))
+                    .bind_lvalue())
+                .as_ptr() as *mut Complex)) = Complex {
                     re: yk.re,
                     img: yk.img,
                 };
                 let mut yk_n2: Complex = ({
-                    let _z1: Complex = (*(y0)
+                    let _z1: Complex = (*(((y0)
                         .as_deref()
                         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Complex)
-                        .add((k as usize)));
+                        .add((k as usize))
+                        .bind_lvalue())
+                    .as_ptr() as *mut Complex));
                     let _z2: Complex = Neg_2(
                         ({
-                            let _z1: Complex = (*(w)
+                            let _z1: Complex = (*(((w)
                                 .as_deref()
                                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Complex)
-                                .add((k as usize)));
-                            let _z2: Complex = (*(y1)
+                                .add((k as usize))
+                                .bind_lvalue())
+                            .as_ptr()
+                                as *mut Complex));
+                            let _z2: Complex = (*(((y1)
                                 .as_deref()
                                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Complex)
-                                .add((k as usize)));
+                                .add((k as usize))
+                                .bind_lvalue())
+                            .as_ptr()
+                                as *mut Complex));
                             Product_0(_z1, _z2)
                         }),
                     );
                     Sum_1(_z1, _z2)
                 });
-                (*(y)
+                (*(((y)
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Complex)
-                    .add((((k) + ((N) / (2))) as usize))) = Complex {
+                    .add((((k) + ((N) / (2))) as usize))
+                    .bind_lvalue())
+                .as_ptr() as *mut Complex)) = Complex {
                     re: yk_n2.re,
                     img: yk_n2.img,
                 };
@@ -235,10 +273,12 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
             'for_body: {
-                (*(a)
+                (*(((a)
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Complex)
-                    .add((i as usize))) = Complex {
+                    .add((i as usize))
+                    .bind_lvalue())
+                .as_ptr() as *mut Complex)) = Complex {
                     re: ((i as f64) + (1_f64)),
                     img: 0_f64,
                 };
@@ -260,68 +300,92 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
             'for_body: {
-                (*(reals)
+                (*(((reals)
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                    .add((i as usize))) = ((((*(b)
+                    .add((i as usize))
+                    .bind_lvalue())
+                .as_ptr() as *mut i32)) = ((((*(((b)
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Complex)
-                    .add((i as usize)))
-                .re)
+                    .add((i as usize))
+                    .bind_lvalue())
+                .as_ptr() as *mut Complex))
+                    .re)
                     .round()) as i32);
-                (*(imgs)
+                (*(((imgs)
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                    .add((i as usize))) = ((((*(b)
+                    .add((i as usize))
+                    .bind_lvalue())
+                .as_ptr() as *mut i32)) = ((((*(((b)
                     .as_deref()
                     .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Complex)
-                    .add((i as usize)))
-                .img)
+                    .add((i as usize))
+                    .bind_lvalue())
+                .as_ptr() as *mut Complex))
+                    .img)
                     .round()) as i32);
             }
             i.prefix_inc();
         }
     }
     assert!(
-        (((((((((*(reals)
+        ((((((((((reals)
             .as_deref()
             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-            .add((0_usize)))
+            .add((0_usize))
+            .bind_lvalue()
+            .read())
             == (10))
-            && ((*(imgs)
+            && (((imgs)
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                .add((0_usize)))
+                .add((0_usize))
+                .bind_lvalue()
+                .read())
                 == (0)))
-            && ((*(reals)
+            && (((reals)
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                .add((1_usize)))
+                .add((1_usize))
+                .bind_lvalue()
+                .read())
                 == (-2_i32)))
-            && ((*(imgs)
+            && (((imgs)
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                .add((1_usize)))
+                .add((1_usize))
+                .bind_lvalue()
+                .read())
                 == (2)))
-            && ((*(reals)
+            && (((reals)
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                .add((2_usize)))
+                .add((2_usize))
+                .bind_lvalue()
+                .read())
                 == (-2_i32)))
-            && ((*(imgs)
+            && (((imgs)
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                .add((2_usize)))
+                .add((2_usize))
+                .bind_lvalue()
+                .read())
                 == (0)))
-            && ((*(reals)
+            && (((reals)
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                .add((3_usize)))
+                .add((3_usize))
+                .bind_lvalue()
+                .read())
                 == (-2_i32)))
-            && ((*(imgs)
+            && (((imgs)
                 .as_deref()
                 .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)
-                .add((3_usize)))
+                .add((3_usize))
+                .bind_lvalue()
+                .read())
                 == (-2_i32)))
     );
     let mut l: i64 = -5000000000_i64;

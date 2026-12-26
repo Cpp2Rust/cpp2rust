@@ -16,23 +16,33 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut p: Option<Box<i32>> = Some(new_object::<i32, _, _>(10));
     let _dtor_p = DestroyGuard::new(&raw mut p);
-    (*(p)
+    (*(((p)
         .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) += 5;
-    (*(p)
+        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
+        .bind_lvalue())
+    .as_ptr() as *mut i32)) += 5;
+    (*(((p)
         .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) -= 3;
-    (*(p)
+        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
+        .bind_lvalue())
+    .as_ptr() as *mut i32)) -= 3;
+    (*(((p)
         .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) *= 2;
+        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
+        .bind_lvalue())
+    .as_ptr() as *mut i32)) *= 2;
     let mut q: Option<Box<i32>> = Some(new_object::<i32, _, _>(1));
     let _dtor_q = DestroyGuard::new(&raw mut q);
-    let mut sum: i32 = ((*(p)
+    let mut sum: i32 = (((p)
         .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
-        + (*(q)
+        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
+        .bind_lvalue()
+        .read())
+        + ((q)
             .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)));
+            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
+            .bind_lvalue()
+            .read()));
     assert!(((sum) == (25)));
     return 0;
 }

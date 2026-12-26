@@ -8,17 +8,28 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn test_0() {
-    let l: *const libcc2rs::StrongOrdering = &(libcc2rs::STRONG_ORDERING_LESS);
-    let e: *const libcc2rs::StrongOrdering = &(libcc2rs::STRONG_ORDERING_EQUAL);
-    let g: *const libcc2rs::StrongOrdering = &(libcc2rs::STRONG_ORDERING_GREATER);
+    let l: *const libcc2rs::StrongOrdering = &(*(((&raw const libcc2rs::STRONG_ORDERING_LESS)
+        .bind_lvalue_const())
+    .as_ptr() as *const libcc2rs::StrongOrdering));
+    let e: *const libcc2rs::StrongOrdering = &(*(((&raw const libcc2rs::STRONG_ORDERING_EQUAL)
+        .bind_lvalue_const())
+    .as_ptr() as *const libcc2rs::StrongOrdering));
+    let g: *const libcc2rs::StrongOrdering = &(*(((&raw const libcc2rs::STRONG_ORDERING_GREATER)
+        .bind_lvalue_const())
+    .as_ptr() as *const libcc2rs::StrongOrdering));
     assert!(
-        ((l) == (&raw const (libcc2rs::STRONG_ORDERING_LESS) as *const libcc2rs::StrongOrdering))
+        ((l) == (&raw const (*(((&raw const libcc2rs::STRONG_ORDERING_LESS).bind_lvalue_const())
+            .as_ptr() as *const libcc2rs::StrongOrdering))
+            as *const libcc2rs::StrongOrdering))
     );
     assert!(
-        ((e) == (&raw const (libcc2rs::STRONG_ORDERING_EQUAL) as *const libcc2rs::StrongOrdering))
+        ((e) == (&raw const (*(((&raw const libcc2rs::STRONG_ORDERING_EQUAL).bind_lvalue_const())
+            .as_ptr() as *const libcc2rs::StrongOrdering))
+            as *const libcc2rs::StrongOrdering))
     );
     assert!(
-        ((g) == (&raw const (libcc2rs::STRONG_ORDERING_GREATER)
+        ((g) == (&raw const (*(((&raw const libcc2rs::STRONG_ORDERING_GREATER).bind_lvalue_const())
+            .as_ptr() as *const libcc2rs::StrongOrdering))
             as *const libcc2rs::StrongOrdering))
     );
     assert!((libcc2rs::is_lt((*l))));

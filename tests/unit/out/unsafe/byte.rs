@@ -24,13 +24,13 @@ unsafe fn main_0() -> i32 {
     let mut ushift3: u32 = 5_u32;
     {
         *(&mut b1) = ((*(&mut b1) as u32) << (ushift3)) as u8;
-        &mut *(&mut b1)
+        ReferenceBinding::bind_lvalue((&mut b1))
     };
     assert!(((b1) == ((32) as u8)));
     let mut ushift4: u32 = 3_u32;
     {
         *(&mut b1) = ((*(&mut b1) as u32) >> (ushift4)) as u8;
-        &mut *(&mut b1)
+        ReferenceBinding::bind_lvalue((&mut b1))
     };
     assert!(((b1) == ((4) as u8)));
     let mut ishift: i32 = 1;
@@ -46,14 +46,14 @@ unsafe fn main_0() -> i32 {
     let mut ushift7: u32 = 9_u32;
     {
         *(&mut b2) = ((*(&mut b2) as u32) << (ushift7)) as u8;
-        &mut *(&mut b2)
+        ReferenceBinding::bind_lvalue((&mut b2))
     };
     assert!(((b2) == ((0) as u8)));
     let mut b3: u8 = 129_u8;
     let mut ushift8: u32 = 8_u32;
     {
         *(&mut b3) = ((*(&mut b3) as u32) >> (ushift8)) as u8;
-        &mut *(&mut b3)
+        ReferenceBinding::bind_lvalue((&mut b3))
     };
     assert!(((b3) == ((0) as u8)));
     let mut b4: u8 = 255_u8;
@@ -64,20 +64,22 @@ unsafe fn main_0() -> i32 {
     let mut shl5: u8 = (((b4) as u32) << (lshift)) as u8;
     assert!(((shl5) == ((0) as u8)));
     let mut b5: u8 = 1_u8;
-    match (((match ((({
+    match ((((match (((({
         *(&mut b5) = ((*(&mut b5) as u32) << (ushift3)) as u8;
-        &mut *(&mut b5)
-    }) as *mut u8),)
+        ReferenceBinding::bind_lvalue((&mut b5))
+    })
+    .as_ptr() as *mut u8) as *mut u8),)
     {
         (__tmp_1,) => {
             *(__tmp_1) = ((*(__tmp_1) as u32) >> (ushift4)) as u8;
-            &mut *(__tmp_1)
+            ReferenceBinding::bind_lvalue((__tmp_1))
         }
-    }) as *mut u8),)
+    })
+    .as_ptr() as *mut u8) as *mut u8),)
     {
         (__tmp_0,) => {
             *(__tmp_0) = ((*(__tmp_0) as u32) << (ushift2)) as u8;
-            &mut *(__tmp_0)
+            ReferenceBinding::bind_lvalue((__tmp_0))
         }
     };
     assert!(((b5) == ((16) as u8)));

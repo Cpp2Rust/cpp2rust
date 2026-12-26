@@ -58,7 +58,7 @@ unsafe fn main_0() -> i32 {
     assert!(((g_1(LvalueRef::bind(&s),) as i32) == (Overload_kConstOverload as i32)));
     (*((S::value_ref_3(LvalueRef::bind(&raw mut s))).as_ptr() as *mut i32)) = 9;
     assert!(((s.v) == (9)));
-    assert!(((*((S::value_ref_4(LvalueRef::bind(&raw const s),)).as_ptr() as *const i32)) == (9)));
+    assert!(((S::value_ref_4(LvalueRef::bind(&raw const s),).read()) == (9)));
     let cs: *const S = &s;
     assert!(
         ((S::f_2(LvalueRef::bind(&raw const (*cs)),) as i32) == (Overload_kConstOverload as i32))

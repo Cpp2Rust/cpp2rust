@@ -24,12 +24,15 @@ impl S {
         let this = (this.as_ptr() as *const S);
         let o = (o.as_ptr() as *const S);
         if (((*this).v) < ((*o).v)) {
-            return (libcc2rs::STRONG_ORDERING_LESS);
+            return (*(((&raw const libcc2rs::STRONG_ORDERING_LESS).bind_lvalue_const()).as_ptr()
+                as *const libcc2rs::StrongOrdering));
         }
         if (((*this).v) > ((*o).v)) {
-            return (libcc2rs::STRONG_ORDERING_GREATER);
+            return (*(((&raw const libcc2rs::STRONG_ORDERING_GREATER).bind_lvalue_const()).as_ptr()
+                as *const libcc2rs::StrongOrdering));
         }
-        return (libcc2rs::STRONG_ORDERING_EQUAL);
+        return (*(((&raw const libcc2rs::STRONG_ORDERING_EQUAL).bind_lvalue_const()).as_ptr()
+            as *const libcc2rs::StrongOrdering));
     }
     pub unsafe fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
         let this = (this.as_ptr() as *const S);
@@ -64,7 +67,10 @@ unsafe fn main_0() -> i32 {
             let __a = libcc2rs::PartialOrdering::from(
                 (S::operator_cmp(LvalueRef::bind(&raw const a), LvalueRef::bind(&b))),
             );
-            let __b = libcc2rs::PartialOrdering::from((libcc2rs::STRONG_ORDERING_LESS));
+            let __b = libcc2rs::PartialOrdering::from(
+                (*(((&raw const libcc2rs::STRONG_ORDERING_LESS).bind_lvalue_const()).as_ptr()
+                    as *const libcc2rs::StrongOrdering)),
+            );
             libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
                 && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
                 && libcc2rs::is_gt(__a) == libcc2rs::is_gt(__b)

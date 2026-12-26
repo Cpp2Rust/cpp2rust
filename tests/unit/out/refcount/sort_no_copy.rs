@@ -252,15 +252,20 @@ fn main_0() -> i32 {
         }
     };
     assert!(
-        ((((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.v)
+        (((((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)))
+            .as_pointer()
+            .with(|__s| __s.v)
             == 1)
-            && (CxxVector::element((vec_.as_pointer()).bind_lvalue(), (1_usize))
+            && ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (1_usize)))
+                .as_pointer()
                 .with(|__s| __s.v)
                 == 2))
-            && (CxxVector::element((vec_.as_pointer()).bind_lvalue(), (2_usize))
+            && ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (2_usize)))
+                .as_pointer()
                 .with(|__s| __s.v)
                 == 7))
-            && (CxxVector::element((vec_.as_pointer()).bind_lvalue(), (3_usize))
+            && ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (3_usize)))
+                .as_pointer()
                 .with(|__s| __s.v)
                 == 8))
     );
@@ -283,8 +288,12 @@ fn main_0() -> i32 {
         .bind_parameter_object(),
     );
     assert!(
-        ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.v) == 8)
-            && (CxxVector::element((vec_.as_pointer()).bind_lvalue(), (3_usize))
+        (((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)))
+            .as_pointer()
+            .with(|__s| __s.v)
+            == 8)
+            && ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (3_usize)))
+                .as_pointer()
                 .with(|__s| __s.v)
                 == 1))
     );
@@ -315,8 +324,12 @@ fn main_0() -> i32 {
         .bind_parameter_object(),
     );
     assert!(
-        ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.v) == 1)
-            && (CxxVector::element((vec_.as_pointer()).bind_lvalue(), (3_usize))
+        (((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)))
+            .as_pointer()
+            .with(|__s| __s.v)
+            == 1)
+            && ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (3_usize)))
+                .as_pointer()
                 .with(|__s| __s.v)
                 == 8))
     );
@@ -352,12 +365,16 @@ fn main_0() -> i32 {
         )
     };
     assert!(
-        (((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.v)
+        ((((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)))
+            .as_pointer()
+            .with(|__s| __s.v)
             == 1)
-            && (CxxVector::element((vec_.as_pointer()).bind_lvalue(), (1_usize))
+            && ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (1_usize)))
+                .as_pointer()
                 .with(|__s| __s.v)
                 == 8))
-            && (CxxVector::element((vec_.as_pointer()).bind_lvalue(), (3_usize))
+            && ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (3_usize)))
+                .as_pointer()
                 .with(|__s| __s.v)
                 == 2))
     );
@@ -430,7 +447,7 @@ fn main_0() -> i32 {
     ));
     CxxVector::emplace_back(
         (field_ptr!(
-            CxxVector::element((bag_vec.as_pointer()).bind_lvalue(), (1_usize)),
+            (CxxVector::element((bag_vec.as_pointer()).bind_lvalue(), (1_usize))).as_pointer(),
             items
         ))
         .bind_lvalue(),
@@ -440,7 +457,7 @@ fn main_0() -> i32 {
     );
     CxxVector::emplace_back(
         (field_ptr!(
-            CxxVector::element((bag_vec.as_pointer()).bind_lvalue(), (1_usize)),
+            (CxxVector::element((bag_vec.as_pointer()).bind_lvalue(), (1_usize))).as_pointer(),
             items
         ))
         .bind_lvalue(),
@@ -450,7 +467,7 @@ fn main_0() -> i32 {
     );
     CxxVector::emplace_back(
         (field_ptr!(
-            CxxVector::element((bag_vec.as_pointer()).bind_lvalue(), (2_usize)),
+            (CxxVector::element((bag_vec.as_pointer()).bind_lvalue(), (2_usize))).as_pointer(),
             items
         ))
         .bind_lvalue(),
@@ -497,25 +514,27 @@ fn main_0() -> i32 {
     assert!(
         (((CxxVector::empty(
             (field_ptr!(
-                CxxVector::element((bag_vec.as_pointer()).bind_lvalue(), (0_usize)),
+                (CxxVector::element((bag_vec.as_pointer()).bind_lvalue(), (0_usize))).as_pointer(),
                 items
             ))
             .bind_lvalue_const()
         )) && (CxxVector::size(
             (field_ptr!(
-                CxxVector::element((bag_vec.as_pointer()).bind_lvalue(), (1_usize)),
+                (CxxVector::element((bag_vec.as_pointer()).bind_lvalue(), (1_usize))).as_pointer(),
                 items
             ))
             .bind_lvalue_const()
         ) == 1_usize))
-            && (CxxVector::element(
+            && ((CxxVector::element(
                 (field_ptr!(
-                    CxxVector::element((bag_vec.as_pointer()).bind_lvalue(), (2_usize)),
+                    (CxxVector::element((bag_vec.as_pointer()).bind_lvalue(), (2_usize)))
+                        .as_pointer(),
                     items
                 ))
                 .bind_lvalue(),
                 (1_usize)
-            )
+            ))
+            .as_pointer()
             .with(|__s| __s.v)
                 == 5))
     );
@@ -642,48 +661,46 @@ fn main_0() -> i32 {
         )
     };
     assert!(
-        ((if LessThanComparable::is_less(
+        (((if LessThanComparable::is_less(
             (bags.decay().offset(2)).clone().bind_lvalue_const(),
             (bags.decay().offset(0)).clone().bind_lvalue_const(),
         ) {
-            (bags.decay().offset(2))
+            (bags.decay().offset(2)).bind_lvalue_const()
         } else {
-            (bags.decay().offset(0))
-        }) == (bags.decay().offset(0)))
+            (bags.decay().offset(0)).bind_lvalue_const()
+        })
+        .as_pointer())
+            == (bags.decay().offset(0)))
     );
     assert!(
-        ((if LessThanComparable::is_less(
+        (((if LessThanComparable::is_less(
             (bags.decay().offset(0)).clone().bind_lvalue_const(),
             (bags.decay().offset(2)).clone().bind_lvalue_const(),
         ) {
-            (bags.decay().offset(2))
+            (bags.decay().offset(2)).bind_lvalue_const()
         } else {
-            (bags.decay().offset(0))
-        }) == (bags.decay().offset(2)))
+            (bags.decay().offset(0)).bind_lvalue_const()
+        })
+        .as_pointer())
+            == (bags.decay().offset(2)))
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let bag_map: Value<Map<Bag, (Value<Bag>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     let _dtor_bag_map = DestroyGuard::new(&bag_map);
-    match (CxxVector::element(
-        (bag_vec.as_pointer()).bind_lvalue(),
-        (2_usize),
-    ),)
-    {
+    (match ((CxxVector::element((bag_vec.as_pointer()).bind_lvalue(), (2_usize))).as_pointer(),) {
         (__tmp_21,) => ({ (*bag_map.borrow_mut()).subscript_move((__tmp_21), || 0_i32) }),
-    }
+    })
+    .as_pointer()
     .write(2);
-    match (CxxVector::element(
-        (bag_vec.as_pointer()).bind_lvalue(),
-        (0_usize),
-    ),)
-    {
+    (match ((CxxVector::element((bag_vec.as_pointer()).bind_lvalue(), (0_usize))).as_pointer(),) {
         (__tmp_22,) => ({ (*bag_map.borrow_mut()).subscript_move((__tmp_22), || 0_i32) }),
-    }
+    })
+    .as_pointer()
     .write(0);
     {
         temporary!(__tmp_23: Value<BidirectionalIterator<(Value<Bag>, Value<i32>)> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            ((*(*Indirection::indirection(
+            ((((*Indirection::indirection(
                 (temporary!(
                     __tmp_23 = Rc::new(RefCell::new(Map::find(
                         (bag_map.as_pointer()),
@@ -696,7 +713,10 @@ fn main_0() -> i32 {
             .upgrade()
             .deref())
             .1
-            .borrow())
+            .as_pointer()
+            .bind_lvalue_const())
+            .as_pointer()
+            .read())
                 == 2)
         )
     };
@@ -770,12 +790,16 @@ fn main_0() -> i32 {
         }
     };
     assert!(
-        (((CxxVector::element((moves.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.v)
+        ((((CxxVector::element((moves.as_pointer()).bind_lvalue(), (0_usize)))
+            .as_pointer()
+            .with(|__s| __s.v)
             == 1)
-            && (CxxVector::element((moves.as_pointer()).bind_lvalue(), (1_usize))
+            && ((CxxVector::element((moves.as_pointer()).bind_lvalue(), (1_usize)))
+                .as_pointer()
                 .with(|__s| __s.v)
                 == 2))
-            && (CxxVector::element((moves.as_pointer()).bind_lvalue(), (2_usize))
+            && ((CxxVector::element((moves.as_pointer()).bind_lvalue(), (2_usize)))
+                .as_pointer()
                 .with(|__s| __s.v)
                 == 3))
     );
@@ -805,12 +829,16 @@ fn main_0() -> i32 {
         .bind_parameter_object(),
     );
     assert!(
-        (((CxxVector::element((moves.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.v)
+        ((((CxxVector::element((moves.as_pointer()).bind_lvalue(), (0_usize)))
+            .as_pointer()
+            .with(|__s| __s.v)
             == 3)
-            && (CxxVector::element((moves.as_pointer()).bind_lvalue(), (1_usize))
+            && ((CxxVector::element((moves.as_pointer()).bind_lvalue(), (1_usize)))
+                .as_pointer()
                 .with(|__s| __s.v)
                 == 2))
-            && (CxxVector::element((moves.as_pointer()).bind_lvalue(), (2_usize))
+            && ((CxxVector::element((moves.as_pointer()).bind_lvalue(), (2_usize)))
+                .as_pointer()
                 .with(|__s| __s.v)
                 == 1))
     );

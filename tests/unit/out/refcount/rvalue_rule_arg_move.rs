@@ -88,8 +88,14 @@ fn main_0() -> i32 {
     };
     let mut ok: bool = (((copies_0.with(|rc| *rc.borrow()) == 1)
         && (moves_1.with(|rc| *rc.borrow()) == 1))
-        && (CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.v) == 1))
-        && (CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).with(|__s| __s.v) == 2);
+        && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)))
+            .as_pointer()
+            .with(|__s| __s.v)
+            == 1))
+        && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)))
+            .as_pointer()
+            .with(|__s| __s.v)
+            == 2);
     let mut pa: Ptr<Elem> = (a.as_pointer());
     printf!(
         b"%d %d %d\n",

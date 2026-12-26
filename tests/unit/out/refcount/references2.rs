@@ -10,9 +10,17 @@ pub fn change_0(p: LvalueRef<Option<Value<i32>>>) {
     let p = p.as_pointer();
     let q: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(7))));
     let _dtor_q = DestroyGuard::new(&q);
-    p.with_mut(|__b0| {
-        (*__b0) = (*q.borrow_mut()).take();
-    });
+    match ((p).clone(),) {
+        (__tmp_0,) => {
+            ({
+                {
+                    let __value = (*q.borrow_mut()).take();
+                    (__tmp_0).write(__value);
+                    ((__tmp_0).clone()).bind_lvalue()
+                }
+            })
+        }
+    };
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -22,7 +30,7 @@ fn main_0() -> i32 {
     let a: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(5))));
     let _dtor_a = DestroyGuard::new(&a);
     ({ change_0(LvalueRef::bind(a.as_pointer())) });
-    assert!(((({ (*a.borrow()).as_pointer() }).read()) == 7));
+    assert!(((({ (*a.borrow()).as_pointer().bind_lvalue() }).read()) == 7));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

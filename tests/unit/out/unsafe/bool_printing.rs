@@ -22,12 +22,36 @@ pub fn main() {
 unsafe fn main_0() -> i32 {
     let mut i1: i32 = 0;
     let mut i2: i32 = 1;
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", (true as u8),);
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", (false as u8),);
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", (((i1) != (i2)) as u8),);
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", (((i1) == (i2)) as u8),);
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", (foo_0() as u8),);
-    write!((*libcc2rs::cout_unsafe()), "{:}\n", (bar_1() as u8),);
+    write!(
+        (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)),
+        "{:}\n",
+        (true as u8),
+    );
+    write!(
+        (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)),
+        "{:}\n",
+        (false as u8),
+    );
+    write!(
+        (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)),
+        "{:}\n",
+        (((i1) != (i2)) as u8),
+    );
+    write!(
+        (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)),
+        "{:}\n",
+        (((i1) == (i2)) as u8),
+    );
+    write!(
+        (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)),
+        "{:}\n",
+        (foo_0() as u8),
+    );
+    write!(
+        (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)),
+        "{:}\n",
+        (bar_1() as u8),
+    );
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

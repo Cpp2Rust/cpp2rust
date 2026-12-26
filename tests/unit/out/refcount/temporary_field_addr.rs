@@ -113,9 +113,7 @@ pub fn sum_1(values: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut value: i32 =
-                ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
-                    .as_pointer()
-                    .read());
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).read());
             total += value;
         }
     }

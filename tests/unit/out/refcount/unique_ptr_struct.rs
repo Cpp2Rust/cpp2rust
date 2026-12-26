@@ -38,7 +38,14 @@ fn main_0() -> i32 {
         (({ (*p.borrow()).as_pointer() }).with(|__s| __s.x)
             + ({ (*p.borrow()).as_pointer() }).with(|__s| __s.y)),
     );
-    let mut s: i32 = ({ sum_0({ (*({ (*p.borrow()).as_pointer() }).upgrade().deref()) }) });
+    let mut s: i32 = ({
+        sum_0({
+            (*({ (*p.borrow()).as_pointer().bind_lvalue() })
+                .as_pointer()
+                .upgrade()
+                .deref())
+        })
+    });
     assert!((s == 30));
     return 0;
 }

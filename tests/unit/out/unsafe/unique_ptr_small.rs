@@ -13,6 +13,7 @@ pub unsafe fn change_0(n: LvalueRef<Option<Box<i32>>>) {
     let _dtor_m = DestroyGuard::new(&raw mut m);
     {
         (*n) = (m).take();
+        (&raw mut (*n)).bind_lvalue()
     };
 }
 pub fn main() {
@@ -26,9 +27,11 @@ unsafe fn main_0() -> i32 {
     let _dtor_n = DestroyGuard::new(&raw mut n);
     change_0(LvalueRef::bind(&mut n));
     assert!(
-        ((*(n)
+        (((n)
             .as_deref()
-            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
+            .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
+            .bind_lvalue()
+            .read())
             == (20))
     );
     let mut empty: Option<Box<i32>> = None;

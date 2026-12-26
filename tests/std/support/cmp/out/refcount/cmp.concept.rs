@@ -43,7 +43,10 @@ impl p1_defaulted_three_way_Version {
                 return (*cmp.borrow_mut());
             }
         }
-        return (*libcc2rs::strong_ordering_equal().upgrade().deref());
+        return (*(libcc2rs::strong_ordering_equal())
+            .as_pointer()
+            .upgrade()
+            .deref());
     }
     pub fn operator_eq(
         this: LvalueRef<Const<Self>>,

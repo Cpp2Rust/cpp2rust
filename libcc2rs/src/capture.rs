@@ -27,7 +27,7 @@ use crate::constructor::{
 };
 use crate::fn_ptr::{FnPtr, FnSig};
 use crate::initialization::ZeroInitialization;
-use crate::rc::{AsPointer, Decay, Ptr, Value};
+use crate::rc::{AsPointer, DecayPointer, Ptr, Value};
 use crate::reinterpret::ByteRepr;
 
 // The C++ destructor of a type, in the refcount model.

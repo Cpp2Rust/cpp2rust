@@ -142,7 +142,7 @@ unsafe fn main_0() -> i32 {
     });
     assert!(
         (((CxxVector::size((&mut o.v).bind_lvalue_const())) == (1_usize))
-            && ((*CxxVector::element((&mut o.v).bind_lvalue(), (0_usize))) == (7)))
+            && ((CxxVector::element((&mut o.v).bind_lvalue(), (0_usize)).read()) == (7)))
     );
     assert!(((Outer::sum(LvalueRef::bind(&raw const o),)) == (7)));
     let mut y: i32 = 0;

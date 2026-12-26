@@ -70,7 +70,9 @@ fn f3<
     a0: ParameterObject<T1>,
     a1: ParameterObject<T1>,
     a2: Ptr<T2>,
-) {
+) where
+    <T1 as Indirection>::IndirectionResult: RemoveCvref<Type = T3>,
+{
     let __it = a0;
     let __last = a1;
     while NotEqualComparable::is_not_equal(
@@ -96,7 +98,7 @@ fn f6<T1: CppRandomAccessIterator<T3>, T2, T3: ByteRepr>(
 }
 
 fn f8<
-    T1: CppInputIterator<T2> + ZeroInitialization,
+    T1: CppForwardIterator<T2> + ZeroInitialization,
     T2: LessThanComparable<
             T2,
             <T1 as Indirection>::IndirectionResult,
@@ -145,7 +147,7 @@ fn f9<T1: MoveConstructible + MoveAssignable + Destructible + ZeroInitialization
 }
 
 fn f10<
-    T1: CppInputIterator<T2> + Indirection<IndirectionResult = LvalueRef<T2>> + ZeroInitialization,
+    T1: CppForwardIterator<T2> + ZeroInitialization,
     T2: Cpp17EqualityComparable<T2, LvalueRef<T2>, LvalueRef<T2>>
         + AssignableFrom<LvalueRef<T2>>
         + ByteRepr,
@@ -189,7 +191,7 @@ fn f10<
 }
 
 fn f12<
-    T1: CppInputIterator<T3> + Indirection<IndirectionResult = LvalueRef<T3>>,
+    T1: CppForwardIterator<T3>,
     T2: ByteRepr,
     T3: AssignableFrom<LvalueRef<Const<T2>>> + ByteRepr,
 >(
@@ -241,25 +243,25 @@ where
     a2
 }
 
-fn f16<T1: LessThanComparable>(a0: Ptr<T1>, a1: Ptr<T1>) -> Ptr<T1> {
+fn f16<T1: LessThanComparable>(a0: Ptr<T1>, a1: Ptr<T1>) -> LvalueRef<Const<T1>> {
     if LessThanComparable::is_less(
         a1.clone().bind_lvalue_const(),
         a0.clone().bind_lvalue_const(),
     ) {
-        a1
+        a1.bind_lvalue_const()
     } else {
-        a0
+        a0.bind_lvalue_const()
     }
 }
 
-fn f17<T1: LessThanComparable>(a0: Ptr<T1>, a1: Ptr<T1>) -> Ptr<T1> {
+fn f17<T1: LessThanComparable>(a0: Ptr<T1>, a1: Ptr<T1>) -> LvalueRef<Const<T1>> {
     if LessThanComparable::is_less(
         a0.clone().bind_lvalue_const(),
         a1.clone().bind_lvalue_const(),
     ) {
-        a1
+        a1.bind_lvalue_const()
     } else {
-        a0
+        a0.bind_lvalue_const()
     }
 }
 

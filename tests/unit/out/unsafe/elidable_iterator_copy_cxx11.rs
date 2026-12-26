@@ -48,10 +48,7 @@ unsafe fn main_0() -> i32 {
             (&mut (CxxVector::end((&mut v).bind_lvalue()))).bind_lvalue_const()
         ))
     );
-    assert!(
-        ((*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32))
-            == (7))
-    );
+    assert!(((Indirection::indirection((&mut it).bind_lvalue_const()).read()) == (7)));
     {
         temporary!(__tmp_4: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_5: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
@@ -122,8 +119,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))) == (4))
-            && ((*CxxVector::element((&mut v).bind_lvalue(), (1_usize))) == (7)))
+        (((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).read()) == (4))
+            && ((CxxVector::element((&mut v).bind_lvalue(), (1_usize)).read()) == (7)))
     );
     return 0;
 }

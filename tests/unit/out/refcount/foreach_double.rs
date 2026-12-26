@@ -39,9 +39,7 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut e1: i32 =
-                ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
-                    .as_pointer()
-                    .read());
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).read());
             {
                 let __begin2: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(
                     CxxVector::begin((v.as_pointer()).bind_lvalue()),
@@ -53,8 +51,7 @@ fn main_0() -> i32 {
                     (__end2.as_pointer()).bind_lvalue_const(),
                 ) {
                     let mut e2: i32 =
-                        ((Indirection::indirection((__begin2.as_pointer()).bind_lvalue_const()))
-                            .as_pointer()
+                        (Indirection::indirection((__begin2.as_pointer()).bind_lvalue_const())
                             .read());
                     square += (e1 * e2);
                 }

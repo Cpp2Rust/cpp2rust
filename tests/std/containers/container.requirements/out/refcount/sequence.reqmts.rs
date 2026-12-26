@@ -128,7 +128,7 @@ pub fn test_2() {
         temporary!(__tmp_2: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (CxxVector::size(
-                ({
+                (({
                     let __this = (v.as_pointer()).bind_lvalue().as_pointer();
                     CxxVector::assign_list(
                         LvalueRef::bind(__this.clone()),
@@ -143,8 +143,9 @@ pub fn test_2() {
                         ))
                         .bind_parameter_object(),
                     );
-                    __this
+                    __this.bind_lvalue()
                 })
+                .as_pointer())
                 .bind_lvalue_const()
             ) == 2_usize)
         )
@@ -171,7 +172,7 @@ pub fn test_2() {
                 ))
                 .bind_parameter_object(),
             );
-            __this
+            __this.bind_lvalue()
         }
     };
     assert!(
@@ -212,18 +213,39 @@ pub fn test_3() {
     };
     assert!(
         ((({
-            (*(*CxxVector::element((pairs.as_pointer()).bind_lvalue(), (0_usize))
-                .upgrade()
-                .deref())
-            .0
-            .borrow())
+            (*({
+                (*(CxxVector::element((pairs.as_pointer()).bind_lvalue(), (0_usize)))
+                    .as_pointer()
+                    .upgrade()
+                    .deref())
+                .0
+                .as_pointer()
+                .bind_lvalue_const()
+            })
             .as_pointer()
+            .upgrade()
+            .deref())
+            .as_pointer()
+            .bind_lvalue()
         })
         .read())
             == 1)
     );
-    assert!(({ (*(*source.borrow()).0.borrow()).is_none() }));
-    assert!(({ ((*(*source.borrow()).1.borrow()) == 2) }));
+    assert!(
+        ({
+            (*({ (*source.borrow()).0.as_pointer().bind_lvalue_const() })
+                .as_pointer()
+                .upgrade()
+                .deref())
+            .is_none()
+        })
+    );
+    assert!(
+        ((({ (*source.borrow()).1.as_pointer().bind_lvalue_const() })
+            .as_pointer()
+            .read())
+            == 2)
+    );
 }
 pub fn test_4() {
     object!(v, (CxxVector<i32>), |v| Constructor::construct(
@@ -308,10 +330,7 @@ pub fn test_4() {
                     )
                 }))
                 .bind_lvalue_const()
-            )) && (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
-                .as_pointer()
-                .read())
-                == 4))
+            )) && ((Indirection::indirection((it.as_pointer()).bind_lvalue_const()).read()) == 4))
         )
     };
     assert!(
@@ -410,7 +429,6 @@ pub fn test_4() {
             .as_pointer())
             .bind_rvalue(),
         )
-        .as_pointer()
     };
     assert!(
         ((Cpp17EqualityComparable::is_equal(
@@ -726,10 +744,12 @@ pub fn test_8() {
     };
     assert!(
         (((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 3_usize)
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize))
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)))
+                .as_pointer()
                 .with(|__s| __s.value)
                 == 7))
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize))
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize)))
+                .as_pointer()
                 .with(|__s| __s.value)
                 == 7))
     );
@@ -747,7 +767,8 @@ pub fn test_8() {
     };
     assert!(
         ((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 1_usize)
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize))
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)))
+                .as_pointer()
                 .with(|__s| __s.value)
                 == 8))
     );
@@ -765,10 +786,12 @@ pub fn test_8() {
     };
     assert!(
         (((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 5_usize)
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize))
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)))
+                .as_pointer()
                 .with(|__s| __s.value)
                 == 9))
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), (4_usize))
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (4_usize)))
+                .as_pointer()
                 .with(|__s| __s.value)
                 == 9))
     );
@@ -783,7 +806,8 @@ pub fn test_9() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    let first: Ptr<i32> = CxxVector::front_const((v.as_pointer()).bind_lvalue_const());
+    let first: Ptr<i32> =
+        (CxxVector::front_const((v.as_pointer()).bind_lvalue_const())).as_pointer();
     assert!(
         (((first.read()) == 4)
             && ((CxxVector::front_const((v.as_pointer()).bind_lvalue_const()).read())
@@ -808,18 +832,39 @@ pub fn test_10() {
     );
     assert!(
         ((({
-            (*(*CxxVector::element((pairs.as_pointer()).bind_lvalue(), (0_usize))
-                .upgrade()
-                .deref())
-            .0
-            .borrow())
+            (*({
+                (*(CxxVector::element((pairs.as_pointer()).bind_lvalue(), (0_usize)))
+                    .as_pointer()
+                    .upgrade()
+                    .deref())
+                .0
+                .as_pointer()
+                .bind_lvalue_const()
+            })
             .as_pointer()
+            .upgrade()
+            .deref())
+            .as_pointer()
+            .bind_lvalue()
         })
         .read())
             == 1)
     );
-    assert!(({ (*(*source.borrow()).0.borrow()).is_none() }));
-    assert!(({ ((*(*source.borrow()).1.borrow()) == 2) }));
+    assert!(
+        ({
+            (*({ (*source.borrow()).0.as_pointer().bind_lvalue_const() })
+                .as_pointer()
+                .upgrade()
+                .deref())
+            .is_none()
+        })
+    );
+    assert!(
+        ((({ (*source.borrow()).1.as_pointer().bind_lvalue_const() })
+            .as_pointer()
+            .read())
+            == 2)
+    );
 }
 pub fn main() {
     __cpp2rust_init_globals();

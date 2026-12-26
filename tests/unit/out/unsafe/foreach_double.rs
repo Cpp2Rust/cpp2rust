@@ -26,8 +26,8 @@ unsafe fn main_0() -> i32 {
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
         ) {
-            let mut e1: i32 = (*((Indirection::indirection((&mut __begin1).bind_lvalue_const()))
-                .as_ptr() as *mut i32));
+            let mut e1: i32 =
+                (Indirection::indirection((&mut __begin1).bind_lvalue_const()).read());
             {
                 let mut __begin2: RandomAccessIterator<i32> =
                     CxxVector::begin((&mut v).bind_lvalue());
@@ -37,8 +37,7 @@ unsafe fn main_0() -> i32 {
                     (&mut __end2).bind_lvalue_const(),
                 ) {
                     let mut e2: i32 =
-                        (*((Indirection::indirection((&mut __begin2).bind_lvalue_const())).as_ptr()
-                            as *mut i32));
+                        (Indirection::indirection((&mut __begin2).bind_lvalue_const()).read());
                     square += ((e1) * (e2));
                 }
             }

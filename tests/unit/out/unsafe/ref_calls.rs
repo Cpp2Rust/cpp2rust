@@ -22,12 +22,11 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut x: i32 = 5;
-    let mut y: i32 = (*((foo_1(LvalueRef::bind(&mut x))).as_ptr() as *mut i32));
+    let mut y: i32 = (foo_1(LvalueRef::bind(&mut x)).read());
     let z: *mut i32 = ((foo_1(LvalueRef::bind(&mut x))).as_ptr() as *mut i32);
     assert!(
-        (((((*((foo_1(LvalueRef::bind(&mut x),)).as_ptr() as *mut i32))
-            + (*((foo_1(LvalueRef::bind(&mut y),)).as_ptr() as *mut i32)))
-            + (*((foo_1(LvalueRef::bind(z),)).as_ptr() as *mut i32)))
+        (((((foo_1(LvalueRef::bind(&mut x),).read()) + (foo_1(LvalueRef::bind(&mut y),).read()))
+            + (foo_1(LvalueRef::bind(z),).read()))
             + (bar_0()))
             == (16))
     );

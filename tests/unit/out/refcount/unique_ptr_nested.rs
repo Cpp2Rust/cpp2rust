@@ -70,8 +70,10 @@ fn main_0() -> i32 {
     let _dtor_a = DestroyGuard::new(&a);
     let b: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(0))));
     let _dtor_b = DestroyGuard::new(&b);
-    ({ (*b.borrow()).as_pointer() }).write((({ (*a.borrow()).as_pointer() }).read()));
-    assert!(((sum + (({ (*b.borrow()).as_pointer() }).read())) == 135));
+    ({ (*b.borrow()).as_pointer().bind_lvalue() })
+        .as_pointer()
+        .write((({ (*a.borrow()).as_pointer().bind_lvalue() }).read()));
+    assert!(((sum + (({ (*b.borrow()).as_pointer().bind_lvalue() }).read())) == 135));
     return 0;
 }
 pub struct OrphanRuleMarker;

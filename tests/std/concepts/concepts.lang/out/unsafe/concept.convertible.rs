@@ -81,7 +81,17 @@ pub unsafe fn test_1() {
                 .bind_rvalue(),),
         )
     });
-    assert!(((((converted).0.value) == (3)) && (((converted).1) == (2))));
+    assert!(
+        ((((*(((&raw const (*(&mut converted as *const (p1_convertible_to_Meters, i32))).0)
+            .bind_lvalue_const())
+        .as_ptr() as *mut p1_convertible_to_Meters))
+            .value)
+            == (3))
+            && ((*(((&raw const (*(&mut converted as *const (p1_convertible_to_Meters, i32))).1)
+                .bind_lvalue_const())
+            .as_ptr() as *mut i32))
+                == (2)))
+    );
 }
 pub unsafe fn test_2() {
     let mut source: (i32, i16) = ((1), (2 as i16));
@@ -89,12 +99,25 @@ pub unsafe fn test_2() {
         (converted),
         ((&mut source).bind_lvalue(),)
     ));
-    assert!(((((converted).0) == (1_i64)) && (((converted).1) == (2))));
+    assert!(
+        (((*(((&raw const (*(&mut converted as *const (i64, i32))).0).bind_lvalue_const()).as_ptr()
+            as *mut i64))
+            == (1_i64))
+            && ((*(((&raw const (*(&mut converted as *const (i64, i32))).1).bind_lvalue_const())
+                .as_ptr() as *mut i32))
+                == (2)))
+    );
     object!(flags, ((bool, f64)), |flags| Constructor::construct(
         (flags),
         ((&mut (((3), (4)))).bind_rvalue(),)
     ));
-    assert!((((flags).0) && (((flags).1) == (4_f64))));
+    assert!(
+        ((*(((&raw const (*(&mut flags as *const (bool, f64))).0).bind_lvalue_const()).as_ptr()
+            as *mut bool))
+            && ((*(((&raw const (*(&mut flags as *const (bool, f64))).1).bind_lvalue_const())
+                .as_ptr() as *mut f64))
+                == (4_f64)))
+    );
 }
 pub fn main() {
     unsafe {

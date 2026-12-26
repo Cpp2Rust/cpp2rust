@@ -8,11 +8,16 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn append_to_reference_0(s: LvalueRef<Vec<i8>>) {
     let s = s.as_pointer();
-    s.with_mut(|__b0| {
-        (*__b0).pop();
-        (*__b0).resize((*__b0).len() + (1_usize), ('r' as i8));
-        (*__b0).push(0);
-    });
+    {
+        let __count: usize = (1_usize);
+        let __c: i8 = ('r' as i8);
+        (s).with_mut(|__v| {
+            __v.pop();
+            __v.resize(__v.len() + __count, __c);
+            __v.push(0);
+        });
+        ((s).clone()).bind_lvalue()
+    };
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -112,11 +117,16 @@ fn main_0() -> i32 {
                                         if (shrink != 0) {
                                             (*s.borrow_mut()).shrink_to_fit();
                                         }
-                                        s.with_mut(|__b0| {
-                                            (*__b0).pop();
-                                            (*__b0).resize((*__b0).len() + (count), (character));
-                                            (*__b0).push(0);
-                                        });
+                                        {
+                                            let __count: usize = (count);
+                                            let __c: i8 = (character);
+                                            (s.as_pointer()).with_mut(|__v| {
+                                                __v.pop();
+                                                __v.resize(__v.len() + __count, __c);
+                                                __v.push(0);
+                                            });
+                                            (s.as_pointer()).bind_lvalue()
+                                        };
                                         assert!(
                                             ({
                                                 (((*s.borrow()).len() - 1)
@@ -171,11 +181,16 @@ fn main_0() -> i32 {
         __bytes
     }));
     let _dtor_unboxed = DestroyGuard::new(&unboxed);
-    unboxed.with_mut(|__b0| {
-        (*__b0).pop();
-        (*__b0).resize((*__b0).len() + (2_usize), ('b' as i8));
-        (*__b0).push(0);
-    });
+    {
+        let __count: usize = (2_usize);
+        let __c: i8 = ('b' as i8);
+        (unboxed.as_pointer()).with_mut(|__v| {
+            __v.pop();
+            __v.resize(__v.len() + __count, __c);
+            __v.push(0);
+        });
+        (unboxed.as_pointer()).bind_lvalue()
+    };
     assert!(
         ({
             (Ptr::<i8>::from_string_literal(b"abb")).with_c_str(|__s| {
@@ -198,11 +213,16 @@ fn main_0() -> i32 {
         })
     );
     let mut pointer: Ptr<Vec<i8>> = (indirect.as_pointer());
-    pointer.with_mut(|__b0| {
-        (*__b0).pop();
-        (*__b0).resize((*__b0).len() + (0_usize), ('\0' as i8));
-        (*__b0).push(0);
-    });
+    {
+        let __count: usize = (0_usize);
+        let __c: i8 = ('\0' as i8);
+        (pointer).with_mut(|__v| {
+            __v.pop();
+            __v.resize(__v.len() + __count, __c);
+            __v.push(0);
+        });
+        ((pointer).clone()).bind_lvalue()
+    };
     assert!(
         ({
             (Ptr::<i8>::from_string_literal(b"cr")).with_c_str(|__s| {
@@ -216,17 +236,28 @@ fn main_0() -> i32 {
         __bytes
     }));
     let _dtor_chained = DestroyGuard::new(&chained);
-    {
-        chained.with_mut(|__b0| {
-            (*__b0).pop();
-            (*__b0).resize((*__b0).len() + (3_usize), ('x' as i8));
-            (*__b0).push(0);
+    match (({
+        let __count: usize = (3_usize);
+        let __c: i8 = ('x' as i8);
+        (chained.as_pointer()).with_mut(|__v| {
+            __v.pop();
+            __v.resize(__v.len() + __count, __c);
+            __v.push(0);
         });
-        chained.with_mut(|__b0| {
-            (*__b0).pop();
-            (*__b0).resize((*__b0).len() + (2_usize), ('y' as i8));
-            (*__b0).push(0);
-        })
+        (chained.as_pointer()).bind_lvalue()
+    })
+    .as_pointer(),)
+    {
+        (__tmp_0,) => {
+            let __count: usize = (2_usize);
+            let __c: i8 = ('y' as i8);
+            (__tmp_0).with_mut(|__v| {
+                __v.pop();
+                __v.resize(__v.len() + __count, __c);
+                __v.push(0);
+            });
+            ((__tmp_0).clone()).bind_lvalue()
+        }
     };
     assert!(
         ({

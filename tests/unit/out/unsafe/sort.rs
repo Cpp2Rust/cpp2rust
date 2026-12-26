@@ -76,11 +76,12 @@ unsafe fn main_0() -> i32 {
         {
             'for_body: {
                 assert!(
-                    ((*CxxVector::element((&mut v).bind_lvalue(), (i as usize)))
-                        < (*CxxVector::element(
+                    ((CxxVector::element((&mut v).bind_lvalue(), (i as usize)).read())
+                        < (CxxVector::element(
                             (&mut v).bind_lvalue(),
                             (((i).wrapping_add(1_u32)) as usize)
-                        )))
+                        )
+                        .read()))
                 );
             }
             i.prefix_inc();

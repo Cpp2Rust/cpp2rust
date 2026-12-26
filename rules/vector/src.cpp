@@ -412,3 +412,42 @@ template <typename T1, typename T2 = std::allocator<T1>, typename T3>
 void f157(std::vector<T1, T2> &a0, T3 a1, T3 a2) {
   return a0.assign(a1, a2);
 }
+
+template <typename T1>
+typename std::vector<bool, T1>::iterator f158(std::vector<bool, T1> &a0) {
+  return a0.begin();
+}
+
+template <typename T1>
+typename std::vector<bool, T1>::const_iterator
+f159(const std::vector<bool, T1> &a0) {
+  return a0.begin();
+}
+
+template <typename T1>
+typename std::vector<bool, T1>::iterator f160(std::vector<bool, T1> &a0) {
+  return a0.end();
+}
+
+template <typename T1>
+typename std::vector<bool, T1>::const_iterator
+f161(const std::vector<bool, T1> &a0) {
+  return a0.end();
+}
+
+template <typename T1>
+typename std::vector<bool, T1>::const_iterator
+f162(const std::vector<bool, T1> &a0) {
+  return a0.cbegin();
+}
+
+template <typename T1>
+typename std::vector<bool, T1>::const_iterator
+f163(const std::vector<bool, T1> &a0) {
+  return a0.cend();
+}
+
+template <typename T1>
+void f164(typename std::vector<bool, T1>::reference &a0) {
+  return a0.flip();
+}

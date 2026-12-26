@@ -134,8 +134,13 @@ pub fn test_5() {
             && (moves_2.with(|rc| *rc.borrow()) == 0))
     );
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.v) == 7)
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).with(|__s| __s.v)
+        (((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)))
+            .as_pointer()
+            .with(|__s| __s.v)
+            == 7)
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)))
+                .as_pointer()
+                .with(|__s| __s.v)
                 == 7))
     );
     CxxVector::reserve((v.as_pointer()).bind_lvalue(), (8_usize));
@@ -157,7 +162,10 @@ pub fn test_5() {
             && (moves_2.with(|rc| *rc.borrow()) == 0))
     );
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (3_usize)).with(|__s| __s.v) == 5)
+        (((CxxVector::element((v.as_pointer()).bind_lvalue(), (3_usize)))
+            .as_pointer()
+            .with(|__s| __s.v)
+            == 5)
             && ({ (*c.borrow()).v } == 5))
     );
     CxxVector::push_back_rvalue(
@@ -169,7 +177,10 @@ pub fn test_5() {
             && (moves_2.with(|rc| *rc.borrow()) == 1))
     );
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (4_usize)).with(|__s| __s.v) == 5)
+        (((CxxVector::element((v.as_pointer()).bind_lvalue(), (4_usize)))
+            .as_pointer()
+            .with(|__s| __s.v)
+            == 5)
             && ({ (*c.borrow()).v } == 0))
     );
 }
@@ -444,7 +455,9 @@ pub fn test_12() {
     );
     assert!(
         ((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 1_usize)
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.x)
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)))
+                .as_pointer()
+                .with(|__s| __s.x)
                 == 4))
     );
 }

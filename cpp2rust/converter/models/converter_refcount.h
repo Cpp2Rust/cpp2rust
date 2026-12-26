@@ -29,10 +29,6 @@ public:
 
   bool VisitReferenceType(clang::ReferenceType *type) override;
 
-  std::string CollapseReference(std::string_view result,
-                                clang::QualType referred,
-                                bool is_place) override;
-
   bool VisitPointerType(clang::PointerType *type) override;
 
   std::string
@@ -416,11 +412,6 @@ public:
   // other than those of vars.
   bool BorrowsNothing(const clang::Expr *arg,
                       llvm::ArrayRef<const clang::VarDecl *> vars) const;
-
-  bool ReturnsPointerToArg(clang::Expr *arg) override;
-
-  std::string ConvertPointerToArg(clang::Expr *arg,
-                                  std::string_view index) override;
 
 private:
   void SetUFCSReceiver(clang::Expr *base, bool is_arrow,

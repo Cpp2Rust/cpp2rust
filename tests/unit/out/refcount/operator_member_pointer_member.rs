@@ -74,28 +74,13 @@ fn main_0() -> i32 {
         data: Box::<[_]>::from([1, 2, 3]),
         inner: Inner { x: 9 },
     }));
-    assert!(
-        ((({ S::operator_index_1(LvalueRef::bind(s.as_pointer()), 1,) })
-            .as_pointer()
-            .read())
-            == 2)
-    );
+    assert!(((({ S::operator_index_1(LvalueRef::bind(s.as_pointer()), 1,) }).read()) == 2));
     ({ S::operator_index_1(LvalueRef::bind(s.as_pointer()), 1) })
         .as_pointer()
         .write(20);
-    assert!(
-        ((({ S::operator_index_1(LvalueRef::bind(s.as_pointer()), 1,) })
-            .as_pointer()
-            .read())
-            == 20)
-    );
+    assert!(((({ S::operator_index_1(LvalueRef::bind(s.as_pointer()), 1,) }).read()) == 20));
     let cs: Ptr<S> = s.as_pointer();
-    assert!(
-        ((({ S::operator_index_2(LvalueRef::bind((cs).clone()), 2,) })
-            .as_pointer()
-            .read())
-            == 3)
-    );
+    assert!(((({ S::operator_index_2(LvalueRef::bind((cs).clone()), 2,) }).read()) == 3));
     assert!(
         (({ S::operator_deref(LvalueRef::bind(s.as_pointer()),) })
             .as_pointer()
@@ -115,7 +100,7 @@ fn main_0() -> i32 {
     p.write(5);
     assert!(((array_elem!(s.as_pointer(), data, 0).read()) == 5));
     let t: Value<Table> = Rc::new(RefCell::new(<Table>::default()));
-    assert!(((({ Table::operator_index(1,) }).as_pointer().read()) == 8));
+    assert!(((({ Table::operator_index(1,) }).read()) == 8));
     ({ Table::operator_index(1) }).as_pointer().write(80);
     assert!(
         (({

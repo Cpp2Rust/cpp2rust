@@ -41,44 +41,50 @@ unsafe fn f12<T1: MoveConstructible, T2: MoveConstructible>(
 unsafe fn f13<T1: CopyAssignable, T2: CopyAssignable>(
     a0: LvalueRef<(T1, T2)>,
     a1: LvalueRef<Const<(T1, T2)>>,
-) -> *mut (T1, T2) {
-    CopyAssignable::copy_assign(a0, a1).as_ptr()
+) -> LvalueRef<(T1, T2)> {
+    CopyAssignable::copy_assign(a0, a1)
 }
 
 unsafe fn f14<T1: MoveAssignable, T2: MoveAssignable>(
     a0: LvalueRef<(T1, T2)>,
     a1: RvalueRef<(T1, T2)>,
-) -> *mut (T1, T2) {
-    MoveAssignable::move_assign(a0, a1).as_ptr()
+) -> LvalueRef<(T1, T2)> {
+    MoveAssignable::move_assign(a0, a1)
 }
 
-fn f15<T1, T2>(a0: (T1, T2)) -> T2 {
-    a0.1
+unsafe fn f15<T1, T2>(a0: *const (T1, T2)) -> LvalueRef<Const<T2>> {
+    (&raw const (*a0).1).bind_lvalue_const()
 }
 
-fn f16<T1, T2>(a0: (T1, T2)) -> T1 {
-    a0.0
+unsafe fn f16<T1, T2>(a0: *const (T1, T2)) -> LvalueRef<Const<T1>> {
+    (&raw const (*a0).0).bind_lvalue_const()
 }
 
-fn f17<const T1: usize, T2, T3>(a0: &mut (T2, T3)) -> *mut <(T2, T3) as TupleElement<T1>>::Type
+fn f17<const T1: usize, T2, T3>(
+    a0: &mut (T2, T3),
+) -> LvalueRef<<(T2, T3) as TupleElement<T1>>::Type>
 where
     (T2, T3): TupleElement<T1>,
 {
-    &mut *a0.get_mut::<T1>()
+    a0.get_mut::<T1>().bind_lvalue()
 }
 
-fn f19<const T1: usize, T2, T3>(a0: &(T2, T3)) -> *const <(T2, T3) as TupleElement<T1>>::Type
+fn f19<const T1: usize, T2, T3>(
+    a0: &(T2, T3),
+) -> LvalueRef<Const<<(T2, T3) as TupleElement<T1>>::Type>>
 where
     (T2, T3): TupleElement<T1>,
 {
-    &*a0.get::<T1>()
+    a0.get::<T1>().bind_lvalue_const()
 }
 
-fn f21<const T1: usize, T2, T3>(a0: &mut (T2, T3)) -> *mut <(T2, T3) as TupleElement<T1>>::Type
+fn f21<const T1: usize, T2, T3>(
+    a0: &mut (T2, T3),
+) -> RvalueRef<<(T2, T3) as TupleElement<T1>>::Type>
 where
     (T2, T3): TupleElement<T1>,
 {
-    &mut *a0.get_mut::<T1>()
+    a0.get_mut::<T1>().bind_rvalue()
 }
 
 unsafe fn f23<
@@ -113,8 +119,8 @@ unsafe fn f25<
 >(
     a0: LvalueRef<(T1, T2)>,
     a1: LvalueRef<Const<(T3, T4)>>,
-) -> *mut (T1, T2) {
-    AssignableFrom::assign_from(a0, a1).as_ptr()
+) -> LvalueRef<(T1, T2)> {
+    AssignableFrom::assign_from(a0, a1)
 }
 
 unsafe fn f26<
@@ -125,15 +131,17 @@ unsafe fn f26<
 >(
     a0: LvalueRef<(T1, T2)>,
     a1: RvalueRef<(T3, T4)>,
-) -> *mut (T1, T2) {
-    AssignableFrom::assign_from(a0, a1).as_ptr()
+) -> LvalueRef<(T1, T2)> {
+    AssignableFrom::assign_from(a0, a1)
 }
 
-fn f27<const T1: usize, T2, T3>(a0: &(T2, T3)) -> *const <(T2, T3) as TupleElement<T1>>::Type
+fn f27<const T1: usize, T2, T3>(
+    a0: &(T2, T3),
+) -> RvalueRef<Const<<(T2, T3) as TupleElement<T1>>::Type>>
 where
     (T2, T3): TupleElement<T1>,
 {
-    &*a0.get::<T1>()
+    a0.get::<T1>().bind_rvalue_const()
 }
 
 unsafe fn f28<T1: Cpp17EqualityComparable<T1>, T2: Cpp17EqualityComparable<T2>>(

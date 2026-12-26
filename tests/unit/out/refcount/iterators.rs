@@ -62,9 +62,7 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut c: i8 =
-                ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
-                    .as_pointer()
-                    .read());
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).read());
             printf!(b"%c\n", (c as i32));
         }
     }
@@ -91,9 +89,7 @@ fn main_0() -> i32 {
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
             let mut p: Ptr<i32> =
-                ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
-                    .as_pointer()
-                    .read());
+                (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()).read());
             printf!(b"%d\n", (p.read()));
         }
     }

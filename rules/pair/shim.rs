@@ -83,6 +83,10 @@ impl_tuple_get!((T0, T1); 0 T0, 1 T1);
 
 impl<A: ByteRepr, B: ByteRepr> ByteRepr for (A, B) {}
 
+impl<A, B> crate::Decay for (A, B) {
+    type Type = Self;
+}
+
 impl<A: crate::IsNothrowMoveConstructible, B: crate::IsNothrowMoveConstructible>
     crate::IsNothrowMoveConstructible for (A, B)
 {

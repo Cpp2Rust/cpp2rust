@@ -98,6 +98,7 @@ unsafe fn main_0() -> i32 {
                     __tmp1
                 }
             });
+            (&raw mut (out)).bind_lvalue()
         }
     };
     libc::printf(
@@ -122,6 +123,7 @@ unsafe fn main_0() -> i32 {
             __tmp1.push(0);
             __tmp1
         });
+        (&raw mut (out)).bind_lvalue()
     };
     libc::printf(
         c"position mutation: %s %s\n".as_ptr() as *const libc::c_char,
@@ -143,6 +145,7 @@ unsafe fn main_0() -> i32 {
             __tmp1.push(0);
             __tmp1
         });
+        (&raw mut (out)).bind_lvalue()
     };
     libc::printf(
         c"count mutation: %s %s\n".as_ptr() as *const libc::c_char,
@@ -168,6 +171,7 @@ unsafe fn main_0() -> i32 {
             __tmp1.push(0);
             __tmp1
         });
+        (&raw mut (out)).bind_lvalue()
     };
     libc::printf(
         c"pointer: %s\n".as_ptr() as *const libc::c_char,
@@ -216,6 +220,7 @@ unsafe fn main_0() -> i32 {
                     __tmp1
                 }
             });
+            (&raw mut (out)).bind_lvalue()
         }
     };
     libc::printf(
@@ -234,6 +239,7 @@ unsafe fn main_0() -> i32 {
             __tmp1.push(0);
             __tmp1
         });
+        (&raw mut (out)).bind_lvalue()
     };
     libc::printf(
         c"empty: %zu\n".as_ptr() as *const libc::c_char,
@@ -260,6 +266,7 @@ unsafe fn main_0() -> i32 {
             __tmp1.push(0);
             __tmp1
         });
+        (&raw mut (out)).bind_lvalue()
     };
     libc::printf(
         c"field: %s %s\n".as_ptr() as *const libc::c_char,
@@ -298,11 +305,10 @@ unsafe fn main_0() -> i32 {
     });
     let mut index: usize = 0_usize;
     {
-        (out) = (match ((&mut *CxxVector::element(
-            (&mut strings).bind_lvalue(),
-            (index.postfix_inc()),
-        ) as *const Vec<libc::c_char>),)
-        {
+        (out) = (match (
+            (((CxxVector::element((&mut strings).bind_lvalue(), (index.postfix_inc()))).as_ptr()
+                as *mut Vec<libc::c_char>) as *const Vec<libc::c_char>),
+        ) {
             (__tmp_11,) => {
                 let __range = (1_usize)
                     ..::std::cmp::min(
@@ -314,6 +320,7 @@ unsafe fn main_0() -> i32 {
                 __tmp1
             }
         });
+        (&raw mut (out)).bind_lvalue()
     };
     libc::printf(
         c"element: %s %zu\n".as_ptr() as *const libc::c_char,

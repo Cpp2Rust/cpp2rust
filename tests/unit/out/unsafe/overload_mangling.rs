@@ -74,12 +74,16 @@ impl S {
     pub unsafe fn pick_8(this: LvalueRef<Const<Self>>, p: ParameterObject<(i32, i32)>) -> i32 {
         let p = (p.as_ptr() as *mut (i32, i32));
         let this = (this.as_ptr() as *const S);
-        return (((*this).base) + ((*p).0));
+        return (((*this).base)
+            + (*(((&raw const (*(p as *const (i32, i32))).0).bind_lvalue_const()).as_ptr()
+                as *mut i32)));
     }
     pub unsafe fn pick_9(this: LvalueRef<Const<Self>>, p: ParameterObject<(i32, i64)>) -> i32 {
         let p = (p.as_ptr() as *mut (i32, i64));
         let this = (this.as_ptr() as *const S);
-        return (((*this).base) + (((*p).1) as i32));
+        return (((*this).base)
+            + ((*(((&raw const (*(p as *const (i32, i64))).1).bind_lvalue_const()).as_ptr()
+                as *mut i64)) as i32));
     }
     pub unsafe fn apply_10(
         this: LvalueRef<Const<Self>>,
@@ -116,7 +120,11 @@ impl S {
     ) -> i32 {
         let this = (this.as_ptr() as *const S);
         let p = (p.as_ptr() as *const (i32, i64));
-        return (((((*this).base) + (((*p).1) as i32)) + ((f).unwrap()((*q)))) + (n as i32));
+        return (((((*this).base)
+            + ((*(((&raw const (*(p as *const (i32, i64))).1).bind_lvalue_const()).as_ptr()
+                as *const i64)) as i32))
+            + ((f).unwrap()((*q))))
+            + (n as i32));
     }
     pub unsafe fn combine_14(
         this: LvalueRef<Const<Self>>,
@@ -128,7 +136,10 @@ impl S {
         let this = (this.as_ptr() as *const S);
         let p = (p.as_ptr() as *const (i32, i32));
         (f).unwrap()(q, (n as i32));
-        return ((((*this).base) + ((*p).0)) + (*q));
+        return ((((*this).base)
+            + (*(((&raw const (*(p as *const (i32, i32))).0).bind_lvalue_const()).as_ptr()
+                as *const i32)))
+            + (*q));
     }
     pub unsafe fn width_1_char(this: LvalueRef<Const<Self>>, mut x: i32) -> i32 {
         let this = (this.as_ptr() as *const S);

@@ -236,8 +236,7 @@ impl CopyAssignable for ExplicitOperatorCall {
         CopyAssignable::copy_assign(
             (field_ptr!(this, w)).bind_lvalue(),
             (field_ptr!(o, w)).bind_lvalue_const(),
-        )
-        .as_pointer();
+        );
         return LvalueRef::bind((this).clone());
     }
 }

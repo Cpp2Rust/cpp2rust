@@ -611,7 +611,6 @@ impl<'a, 'tcx> AstVisitor<'a, 'tcx> {
                             .and_then(|params| params.get_mut(&param))
                     {
                         info.is_refcount_pointer = false;
-                        info.is_reference = true;
                     }
                     return;
                 }

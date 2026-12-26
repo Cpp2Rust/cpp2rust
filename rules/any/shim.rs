@@ -18,10 +18,18 @@ impl crate::IsCopyConstructible for Option<std::rc::Rc<dyn std::any::Any>> {
     type Type = crate::TrueType;
 }
 
+impl crate::Decay for Option<std::rc::Rc<dyn std::any::Any>> {
+    type Type = Self;
+}
+
 impl crate::IsNothrowMoveConstructible for Option<Box<dyn std::any::Any>> {
     type Type = crate::TrueType;
 }
 
 impl crate::IsCopyConstructible for Option<Box<dyn std::any::Any>> {
     type Type = crate::TrueType;
+}
+
+impl crate::Decay for Option<Box<dyn std::any::Any>> {
+    type Type = Self;
 }

@@ -27,12 +27,17 @@ pub fn sink_0(it: ParameterObject<BidirectionalIterator<(Value<i32>, Value<i32>)
             .bind_lvalue_const(),
         )
     } {
-        (*(*Indirection::indirection(((it).clone()).bind_lvalue_const())
+        (({
+            (*Indirection::indirection(((it).clone()).bind_lvalue_const())
+                .as_pointer()
+                .upgrade()
+                .deref())
+            .1
             .as_pointer()
-            .upgrade()
-            .deref())
-        .1
-        .borrow())
+            .bind_lvalue_const()
+        })
+        .as_pointer()
+        .read())
     } else {
         0
     };
@@ -46,9 +51,10 @@ fn main_0() -> i32 {
     let _dtor_m = DestroyGuard::new(&m);
     {
         temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match (temporary!(__tmp_2 = Rc::new(RefCell::new(0))),) {
+        (match (temporary!(__tmp_2 = Rc::new(RefCell::new(0))),) {
             (__tmp_1,) => ({ (*m.borrow_mut()).subscript_move((__tmp_1), || 0_i32) }),
-        }
+        })
+        .as_pointer()
         .write(1)
     };
     let end: Value<BidirectionalIterator<(Value<i32>, Value<i32>)>> =
@@ -136,9 +142,7 @@ fn main_0() -> i32 {
         )
     });
     assert!(
-        (((Indirection::indirection((const_middle.as_pointer()).bind_lvalue_const()))
-            .as_pointer()
-            .read())
+        ((Indirection::indirection((const_middle.as_pointer()).bind_lvalue_const()).read())
             == 8_u32)
     );
     assert!(

@@ -19,11 +19,13 @@ pub struct SafePointer {
 impl SafePointer {
     pub fn inc(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        (this.with(|__s| __s.ptr.clone()))
+        ((this.with(|__s| __s.ptr.clone()))
             .as_pointer()
-            .with_mut(|__v| {
-                __v.prefix_inc();
-            });
+            .bind_lvalue())
+        .as_pointer()
+        .with_mut(|__v| {
+            __v.prefix_inc();
+        });
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<SafePointer>) {
         let _a0 = _a0.as_pointer();
@@ -62,44 +64,71 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Value<SafePointer>>>)
     let _dtor_x1 = DestroyGuard::new(&x1);
     let x2: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(0))));
     let _dtor_x2 = DestroyGuard::new(&x2);
-    ({ (*x2.borrow()).as_pointer() }).write(1);
-    {
-        (*x1.borrow_mut()) = (*x2.borrow_mut()).take();
+    ({ (*x2.borrow()).as_pointer().bind_lvalue() })
+        .as_pointer()
+        .write(1);
+    match (x1.as_pointer(),) {
+        (__tmp_0,) => {
+            ({
+                {
+                    let __value = (*x2.borrow_mut()).take();
+                    (__tmp_0).write(__value);
+                    ((__tmp_0).clone()).bind_lvalue()
+                }
+            })
+        }
     };
-    let mut raw_ptr1: Ptr<i32> = ({ (*x1.borrow()).as_pointer() });
+    let mut raw_ptr1: Ptr<i32> = (({ (*x1.borrow()).as_pointer().bind_lvalue() }).as_pointer());
     raw_ptr1.with_mut(|__v| {
         __v.prefix_inc();
     });
     match (field_ptr!(
-        ({ (*safe_ptr.upgrade().deref()).as_pointer() }),
+        (({ (*safe_ptr.upgrade().deref()).as_pointer().bind_lvalue() }).as_pointer()),
         ptr
     ),)
     {
-        (__tmp_0,) => __tmp_0.with_mut(|__b0| {
-            (*__b0) = (*x1.borrow_mut()).take();
-        }),
+        (__tmp_1,) => {
+            ({
+                {
+                    let __value = (*x1.borrow_mut()).take();
+                    (__tmp_1).write(__value);
+                    ((__tmp_1).clone()).bind_lvalue()
+                }
+            })
+        }
     };
     ({
         SafePointer::inc(LvalueRef::bind(
-            ({ (*safe_ptr.upgrade().deref()).as_pointer() }),
+            (({ (*safe_ptr.upgrade().deref()).as_pointer().bind_lvalue() }).as_pointer()),
         ))
     });
     ({
         SafePointer::inc(LvalueRef::bind(
-            ({ (*safe_ptr.upgrade().deref()).as_pointer() }),
+            (({ (*safe_ptr.upgrade().deref()).as_pointer().bind_lvalue() }).as_pointer()),
         ))
     });
     let x3: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(10))));
     let _dtor_x3 = DestroyGuard::new(&x3);
     let x4: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(20))));
     let _dtor_x4 = DestroyGuard::new(&x4);
-    ({ (*x3.borrow()).as_pointer() }).write(
-        ((({ (*x3.borrow()).as_pointer() }).read()) + (({ (*x4.borrow()).as_pointer() }).read())),
-    );
-    {
-        (*x4.borrow_mut()) = (*x3.borrow_mut()).take();
+    ({ (*x3.borrow()).as_pointer().bind_lvalue() })
+        .as_pointer()
+        .write(
+            ((({ (*x3.borrow()).as_pointer().bind_lvalue() }).read())
+                + (({ (*x4.borrow()).as_pointer().bind_lvalue() }).read())),
+        );
+    match (x4.as_pointer(),) {
+        (__tmp_2,) => {
+            ({
+                {
+                    let __value = (*x3.borrow_mut()).take();
+                    (__tmp_2).write(__value);
+                    ((__tmp_2).clone()).bind_lvalue()
+                }
+            })
+        }
     };
-    let mut raw_ptr2: Ptr<i32> = ({ (*x4.borrow()).as_pointer() });
+    let mut raw_ptr2: Ptr<i32> = (({ (*x4.borrow()).as_pointer().bind_lvalue() }).as_pointer());
     {
         raw_ptr2.with_mut(|__v| *__v = *__v + 1)
     };
@@ -109,19 +138,38 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Value<SafePointer>>>)
             y: 5,
         }))));
     let _dtor_pair = DestroyGuard::new(&pair);
-    ({ Pair::inc(LvalueRef::bind(({ (*pair.borrow()).as_pointer() })), 10) });
-    (({ (*safe_ptr.upgrade().deref()).as_pointer() }).with(|__s| (__s).ptr.clone()))
+    ({
+        Pair::inc(
+            LvalueRef::bind((({ (*pair.borrow()).as_pointer().bind_lvalue() }).as_pointer())),
+            10,
+        )
+    });
+    ((({ (*safe_ptr.upgrade().deref()).as_pointer().bind_lvalue() })
         .as_pointer()
-        .write(
+        .with(|__s| (__s).ptr.clone()))
+    .as_pointer()
+    .bind_lvalue())
+    .as_pointer()
+    .write(
+        ({
             ({
-                ({
-                    ((({ (*safe_ptr.upgrade().deref()).as_pointer() })
-                        .with(|__s| (__s).ptr.clone()))
+                ((({ (*safe_ptr.upgrade().deref()).as_pointer().bind_lvalue() })
                     .as_pointer()
-                    .read())
-                } + { ({ (*pair.borrow()).as_pointer() }).with(|__s| (__s).x) })
-            } + { ({ (*pair.borrow()).as_pointer() }).with(|__s| (__s).y) }),
-        );
+                    .with(|__s| (__s).ptr.clone()))
+                .as_pointer()
+                .bind_lvalue()
+                .read())
+            } + {
+                ({ (*pair.borrow()).as_pointer().bind_lvalue() })
+                    .as_pointer()
+                    .with(|__s| (__s).x)
+            })
+        } + {
+            ({ (*pair.borrow()).as_pointer().bind_lvalue() })
+                .as_pointer()
+                .with(|__s| (__s).y)
+        }),
+    );
 }
 pub fn Consume_1(safe_ptr: ParameterObject<Option<Value<SafePointer>>>) -> i32 {
     let safe_ptr = safe_ptr.as_pointer();
@@ -132,9 +180,12 @@ pub fn Consume_1(safe_ptr: ParameterObject<Option<Value<SafePointer>>>) -> i32 {
     let p: Value<Option<Value<Pair>>> =
         Rc::new(RefCell::new((Ptr::alloc(<Pair>::default())).to_owned_opt()));
     let _dtor_p = DestroyGuard::new(&p);
-    return (((({ (*x.borrow()).as_pointer() }).with(|__s| (__s).ptr.clone()))
+    return (((({ (*x.borrow()).as_pointer().bind_lvalue() })
         .as_pointer()
-        .read())
+        .with(|__s| (__s).ptr.clone()))
+    .as_pointer()
+    .bind_lvalue()
+    .read())
         + ({ (*p.borrow()).as_pointer() }).with(|__s| __s.x));
 }
 pub fn RndStuff_2() {
@@ -148,7 +199,9 @@ pub fn RndStuff_2() {
         let mut i: i32 = 0;
         'loop_: while (i < 100) {
             'for_body: {
-                ({ (*x2.borrow()).decay().offset((i as usize)) }).write(1);
+                ({ (*x2.borrow()).decay().offset((i as usize)).bind_lvalue() })
+                    .as_pointer()
+                    .write(1);
             }
             i.prefix_inc();
         }
@@ -160,7 +213,9 @@ pub fn RndStuff_2() {
         let mut i: i32 = 0;
         'loop_: while (i < 200) {
             'for_body: {
-                ({ (*x2.borrow()).decay().offset((i as usize)) }).write(2);
+                ({ (*x2.borrow()).decay().offset((i as usize)).bind_lvalue() })
+                    .as_pointer()
+                    .write(2);
             }
             i.prefix_inc();
         }
@@ -185,7 +240,9 @@ pub fn RndStuff_2() {
         let mut i: i32 = 0;
         'loop_: while (i < 10) {
             'for_body: {
-                ({ (*x3.borrow()).decay().offset((i as usize)) }).write(Pair { x: 1, y: 2 });
+                ({ (*x3.borrow()).decay().offset((i as usize)).bind_lvalue() })
+                    .as_pointer()
+                    .write(Pair { x: 1, y: 2 });
             }
             i.prefix_inc();
         }
@@ -199,7 +256,10 @@ pub fn RndStuff_2() {
                 assert!((elem!(p3_0, i).with(|__s| __s.y) == 2));
                 ({
                     Pair::inc(
-                        LvalueRef::bind(({ (*x3.borrow()).decay().offset((i as usize)) })),
+                        LvalueRef::bind(
+                            ({ (*x3.borrow()).decay().offset((i as usize)).bind_lvalue() })
+                                .as_pointer(),
+                        ),
                         10,
                     )
                 });
@@ -221,10 +281,12 @@ pub fn RndStuff_2() {
         let mut i: i32 = 0;
         'loop_: while (i < 50) {
             'for_body: {
-                ({ (*x3.borrow()).decay().offset((i as usize)) }).write(Pair {
-                    x: -1_i32,
-                    y: -2_i32,
-                });
+                ({ (*x3.borrow()).decay().offset((i as usize)).bind_lvalue() })
+                    .as_pointer()
+                    .write(Pair {
+                        x: -1_i32,
+                        y: -2_i32,
+                    });
             }
             i.prefix_inc();
         }
@@ -239,7 +301,10 @@ pub fn RndStuff_2() {
                 assert!((elem!(p3_1, i).with(|__s| __s.y) == -2_i32));
                 ({
                     Pair::inc(
-                        LvalueRef::bind(({ (*x3.borrow()).decay().offset((i as usize)) })),
+                        LvalueRef::bind(
+                            ({ (*x3.borrow()).decay().offset((i as usize)).bind_lvalue() })
+                                .as_pointer(),
+                        ),
                         -10_i32,
                     )
                 });
@@ -257,7 +322,8 @@ pub fn unique_ptr_that_wraps_container_3() {
     let _dtor_v = DestroyGuard::new(&v);
     assert!(
         ({
-            (((*({ (*v.borrow()).decay().offset((0_usize)) })
+            (((*({ (*v.borrow()).decay().offset((0_usize)).bind_lvalue() })
+                .as_pointer()
                 .upgrade()
                 .deref())
             .len()
@@ -267,7 +333,8 @@ pub fn unique_ptr_that_wraps_container_3() {
     );
     assert!(
         ({
-            (((*({ (*v.borrow()).decay().offset((1_usize)) })
+            (((*({ (*v.borrow()).decay().offset((1_usize)).bind_lvalue() })
+                .as_pointer()
                 .upgrade()
                 .deref())
             .len()
@@ -401,7 +468,10 @@ pub fn make_unique_constructors_4() {
     let _dtor_lvalues = DestroyGuard::new(&lvalues);
     let copy: Value<Option<Value<Point>>> =
         Rc::new(RefCell::new(Some(new_object::<Point, _, _>({
-            (*({ (*simple.borrow()).as_pointer() }).upgrade().deref())
+            (*({ (*simple.borrow()).as_pointer().bind_lvalue() })
+                .as_pointer()
+                .upgrade()
+                .deref())
         }))));
     let _dtor_copy = DestroyGuard::new(&copy);
     assert!(
@@ -450,11 +520,11 @@ pub fn make_unique_constructors_4() {
         )))));
     let _dtor_in_place = DestroyGuard::new(&in_place);
     let moved: Value<Option<Value<MoveCounter>>> = Rc::new(RefCell::new({
-        temporary!(__tmp_1: Value<MoveCounter > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_3: Value<MoveCounter > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Some(new_object::<MoveCounter, _, _>((
             <RvalueRef<MoveCounter>>::bind(temporary!(
-                __tmp_1,
-                MoveCounter::constructor_1(__tmp_1.as_pointer(), 0)
+                __tmp_3,
+                MoveCounter::constructor_1(__tmp_3.as_pointer(), 0)
             )),
         )))
     }));
@@ -467,10 +537,10 @@ pub fn make_unique_constructors_4() {
     let text: Value<Ptr<i8>> = Rc::new(RefCell::new(buffer.decay()));
     let constant_text: Value<Ptr<i8>> = Rc::new(RefCell::new(buffer.decay()));
     {
-        temporary!(__tmp_2: Value<Option<Value<Text>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_4: Value<Option<Value<Text>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (!((*temporary!(
-                __tmp_2 = Rc::new(RefCell::new(Some(new_object::<Text, _, _>((<LvalueRef<
+                __tmp_4 = Rc::new(RefCell::new(Some(new_object::<Text, _, _>((<LvalueRef<
                     Ptr<i8>,
                 >>::bind(
                     text.as_pointer()
@@ -483,10 +553,10 @@ pub fn make_unique_constructors_4() {
         )
     };
     {
-        temporary!(__tmp_3: Value<Option<Value<Text>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_5: Value<Option<Value<Text>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ((*temporary!(
-                __tmp_3 = Rc::new(RefCell::new(Some(new_object::<Text, _, _>((
+                __tmp_5 = Rc::new(RefCell::new(Some(new_object::<Text, _, _>((
                     <LvalueRef<Ptr<i8>>>::bind(constant_text.as_pointer()),
                     OverloadMarker::<1>,
                 )))))
@@ -526,13 +596,14 @@ pub fn make_unique_constructors_4() {
     assert!(
         (((({ (*from_size.borrow()).as_pointer() }).with(|__s| __s.y) == 6_i64)
             && (({ (*moves.borrow()).as_pointer() }).with(|__s| __s.moves) == 6))
-            && ((({ (*scalar.borrow()).as_pointer() }).read()) == 6_u64))
+            && ((({ (*scalar.borrow()).as_pointer().bind_lvalue() }).read()) == 6_u64))
     );
     assert!(
         ((({
             (*array.borrow())
                 .decay()
                 .offset(({ (*size.borrow()).wrapping_sub(1_usize) }))
+                .bind_lvalue()
         })
         .read())
             == 0)
@@ -562,10 +633,10 @@ fn main_0() -> i32 {
     let x: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(0))));
     let _dtor_x = DestroyGuard::new(&x);
     let safe_ptr: Value<Option<Value<SafePointer>>> = Rc::new(RefCell::new({
-        temporary!(__tmp_4: Value<SafePointer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_6: Value<SafePointer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         Some(new_object::<SafePointer, _, _>((
             <RvalueRef<SafePointer>>::bind(temporary!(
-                __tmp_4 = Rc::new(RefCell::new(SafePointer {
+                __tmp_6 = Rc::new(RefCell::new(SafePointer {
                     ptr: (*x.borrow_mut()).take(),
                 }))
             )),
@@ -574,18 +645,18 @@ fn main_0() -> i32 {
     let _dtor_safe_ptr = DestroyGuard::new(&safe_ptr);
     ({ DoStuffWithSafePointer_0(LvalueRef::bind(safe_ptr.as_pointer())) });
     {
-        temporary!(__tmp_5: Value<Option<Value<SafePointer>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_7: Value<Option<Value<SafePointer>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (({
-                temporary!(__tmp_5 = Rc::new(RefCell::new((*safe_ptr.borrow_mut()).take())));
-                Consume_1(ParameterObject::bind(__tmp_5.as_pointer()))
+                temporary!(__tmp_7 = Rc::new(RefCell::new((*safe_ptr.borrow_mut()).take())));
+                Consume_1(ParameterObject::bind(__tmp_7.as_pointer()))
             }) == 60)
         )
     };
     let p: Value<Option<Value<i32>>> = Rc::new(RefCell::new((Ptr::alloc(1)).to_owned_opt()));
     let _dtor_p = DestroyGuard::new(&p);
     (p.as_pointer()).write((Ptr::alloc(2)).to_owned_opt());
-    assert!(((({ (*p.borrow()).as_pointer() }).read()) == 2));
+    assert!(((({ (*p.borrow()).as_pointer().bind_lvalue() }).read()) == 2));
     (p.as_pointer()).write(None);
     assert!(({ (*p.borrow()).is_none() }));
     ({ unique_ptr_that_wraps_container_3() });

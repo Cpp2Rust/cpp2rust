@@ -51,9 +51,12 @@ pub fn test_1() {
         (element.as_pointer()).bind_rvalue(),
     );
     assert!(
-        ((CxxVector::element((points.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.x)
+        (((CxxVector::element((points.as_pointer()).bind_lvalue(), (0_usize)))
+            .as_pointer()
+            .with(|__s| __s.x)
             == 5)
-            && (CxxVector::element((points.as_pointer()).bind_lvalue(), (0_usize))
+            && ((CxxVector::element((points.as_pointer()).bind_lvalue(), (0_usize)))
+                .as_pointer()
                 .with(|__s| __s.y)
                 == 6))
     );
@@ -92,7 +95,9 @@ pub fn test_2() {
         (element.as_pointer()).bind_rvalue(),
     );
     assert!(
-        (CxxVector::element((values.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.value)
+        ((CxxVector::element((values.as_pointer()).bind_lvalue(), (0_usize)))
+            .as_pointer()
+            .with(|__s| __s.value)
             == 2)
     );
     assert!(({ (*element.borrow()).value } == 0));

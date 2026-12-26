@@ -62,32 +62,52 @@ pub fn test_1() {
         .bind_parameter_object(),
     );
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.key) == 1)
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize))
+        (((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)))
+            .as_pointer()
+            .with(|__s| __s.key)
+            == 1)
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)))
+                .as_pointer()
                 .with(|__s| __s.payload)
                 == 1))
     );
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).with(|__s| __s.key) == 1)
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize))
+        (((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)))
+            .as_pointer()
+            .with(|__s| __s.key)
+            == 1)
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)))
+                .as_pointer()
                 .with(|__s| __s.payload)
                 == 4))
     );
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize)).with(|__s| __s.key) == 2)
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize))
+        (((CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize)))
+            .as_pointer()
+            .with(|__s| __s.key)
+            == 2)
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize)))
+                .as_pointer()
                 .with(|__s| __s.payload)
                 == 3))
     );
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (3_usize)).with(|__s| __s.key) == 3)
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), (3_usize))
+        (((CxxVector::element((v.as_pointer()).bind_lvalue(), (3_usize)))
+            .as_pointer()
+            .with(|__s| __s.key)
+            == 3)
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (3_usize)))
+                .as_pointer()
                 .with(|__s| __s.payload)
                 == 0))
     );
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (4_usize)).with(|__s| __s.key) == 3)
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), (4_usize))
+        (((CxxVector::element((v.as_pointer()).bind_lvalue(), (4_usize)))
+            .as_pointer()
+            .with(|__s| __s.key)
+            == 3)
+            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (4_usize)))
+                .as_pointer()
                 .with(|__s| __s.payload)
                 == 2))
     );

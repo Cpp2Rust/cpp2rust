@@ -23,12 +23,10 @@ pub unsafe fn test_0() {
     assert!(
         ((&mut (*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32))
             as *mut i32)
-            == (&mut (*CxxVector::element((&mut dst).bind_lvalue(), (0_usize))) as *mut i32))
+            == (&mut (*((CxxVector::element((&mut dst).bind_lvalue(), (0_usize))).as_ptr()
+                as *mut i32)) as *mut i32))
     );
-    assert!(
-        ((*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32))
-            == (1))
-    );
+    assert!(((Indirection::indirection((&mut it).bind_lvalue_const()).read()) == (1)));
 }
 pub unsafe fn test_1() {
     object!(src, (CxxVector<i32>), |src| Constructor::construct(
@@ -43,17 +41,15 @@ pub unsafe fn test_1() {
         ()
     ));
     let mut it: RandomAccessIterator<i32> = CxxVector::begin((&mut src).bind_lvalue());
-    MoveAssignable::move_assign((&mut dst).bind_lvalue(), (&mut src).bind_rvalue()).as_ptr();
+    MoveAssignable::move_assign((&mut dst).bind_lvalue(), (&mut src).bind_rvalue());
     assert!(
         ((&mut (*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32))
             as *mut i32)
-            == (&mut (*CxxVector::element((&mut dst).bind_lvalue(), (0_usize))) as *mut i32))
+            == (&mut (*((CxxVector::element((&mut dst).bind_lvalue(), (0_usize))).as_ptr()
+                as *mut i32)) as *mut i32))
     );
-    PrefixIncrement::prefix_increment((&mut it).bind_lvalue()).as_ptr();
-    assert!(
-        ((*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32))
-            == (2))
-    );
+    PrefixIncrement::prefix_increment((&mut it).bind_lvalue());
+    assert!(((Indirection::indirection((&mut it).bind_lvalue_const()).read()) == (2)));
 }
 pub unsafe fn test_2() {
     object!(a, (CxxVector<i32>), |a| Constructor::construct(
@@ -76,15 +72,17 @@ pub unsafe fn test_2() {
     assert!(
         ((&mut (*((Indirection::indirection((&mut it_a).bind_lvalue_const())).as_ptr() as *mut i32))
             as *mut i32)
-            == (&mut (*CxxVector::element((&mut b).bind_lvalue(), (0_usize))) as *mut i32))
+            == (&mut (*((CxxVector::element((&mut b).bind_lvalue(), (0_usize))).as_ptr()
+                as *mut i32)) as *mut i32))
     );
     assert!(
         ((&mut (*((Indirection::indirection((&mut it_b).bind_lvalue_const())).as_ptr() as *mut i32))
             as *mut i32)
-            == (&mut (*CxxVector::element((&mut a).bind_lvalue(), (0_usize))) as *mut i32))
+            == (&mut (*((CxxVector::element((&mut a).bind_lvalue(), (0_usize))).as_ptr()
+                as *mut i32)) as *mut i32))
     );
     (*((Indirection::indirection((&mut it_a).bind_lvalue_const())).as_ptr() as *mut i32)) = 10;
-    assert!(((*CxxVector::element((&mut b).bind_lvalue(), (0_usize))) == (10)));
+    assert!(((CxxVector::element((&mut b).bind_lvalue(), (0_usize)).read()) == (10)));
 }
 pub fn main() {
     unsafe {

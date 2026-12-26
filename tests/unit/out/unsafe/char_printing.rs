@@ -44,11 +44,15 @@ unsafe fn main_0() -> i32 {
     )
     .to_vec();
     let _dtor_str = DestroyGuard::new(&raw mut str);
-    write!((*libcc2rs::cout_unsafe()), "{:} a", i,);
-    (*libcc2rs::cout_unsafe()).write_all(
+    write!(
+        (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)),
+        "{:} a",
+        i,
+    );
+    (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)).write_all(
         &([
-            (&[(*CxxVector::element((&mut vec_).bind_lvalue(), (0_usize))) as u8] as &[u8]),
-            (&[(*CxxVector::element((&mut vec_).bind_lvalue(), (1_usize))) as u8] as &[u8]),
+            (&[(CxxVector::element((&mut vec_).bind_lvalue(), (0_usize)).read()) as u8] as &[u8]),
+            (&[(CxxVector::element((&mut vec_).bind_lvalue(), (1_usize)).read()) as u8] as &[u8]),
             (&[('o' as libc::c_char) as u8] as &[u8]),
             (&(str)
                 .split_last()
@@ -61,8 +65,12 @@ unsafe fn main_0() -> i32 {
         ]
         .concat()),
     );
-    write!((*libcc2rs::cout_unsafe()), "0x{:x}", 27,);
-    (*libcc2rs::cout_unsafe()).write_all(
+    write!(
+        (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)),
+        "0x{:x}",
+        27,
+    );
+    (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)).write_all(
         &([
             (b" a\xc3\xa7ordas?" as &[u8]),
             (&[('\n' as libc::c_char) as u8] as &[u8]),
@@ -70,20 +78,27 @@ unsafe fn main_0() -> i32 {
         ]
         .concat()),
     );
-    write!((*libcc2rs::cout_unsafe()), "{:x}.\n", i,);
-    write!((*libcc2rs::cout_unsafe()), "Hello, World!\n",);
-    (*libcc2rs::cout_unsafe()).write_all(
+    write!(
+        (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)),
+        "{:x}.\n",
+        i,
+    );
+    write!(
+        (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)),
+        "Hello, World!\n",
+    );
+    (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)).write_all(
         &([
-            (&[(*CxxVector::element((&mut vec_).bind_lvalue(), (0_usize))) as u8] as &[u8]),
+            (&[(CxxVector::element((&mut vec_).bind_lvalue(), (0_usize)).read()) as u8] as &[u8]),
             (&[('\n' as libc::c_char) as u8] as &[u8]),
-            (&[(*CxxVector::element((&mut vec_).bind_lvalue(), (1_usize))) as u8] as &[u8]),
+            (&[(CxxVector::element((&mut vec_).bind_lvalue(), (1_usize)).read()) as u8] as &[u8]),
             (&[('\n' as libc::c_char) as u8] as &[u8]),
         ]
         .concat()),
     );
     {
         temporary!(__tmp_1: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        (*libcc2rs::cout_unsafe()).write_all(
+        (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)).write_all(
             &([
                 (&(*temporary!(__tmp_1, make_1(&raw mut __tmp_1, c"once".as_ptr(),)))
                     .split_last()
@@ -99,7 +114,7 @@ unsafe fn main_0() -> i32 {
     };
     {
         temporary!(__tmp_2: Vec<libc::c_char> = ZeroInitialization::zero_init());
-        (*libcc2rs::cout_unsafe()).write_all(
+        (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)).write_all(
             &(*temporary!(__tmp_2, make_1(&raw mut __tmp_2, c"alone".as_ptr(),)))
                 .split_last()
                 .unwrap()
@@ -109,11 +124,14 @@ unsafe fn main_0() -> i32 {
                 .collect::<Vec<u8>>(),
         );
     };
-    write!((*libcc2rs::cout_unsafe()), "\n",);
+    write!(
+        (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)),
+        "\n",
+    );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut made_0)) == (2)));
     let mut bytes: *const libc::c_char = c"\xe9\xc3\xa9".as_ptr();
     let mut ubytes: *const u8 = (bytes as *const u8);
-    (*libcc2rs::cout_unsafe()).write_all(
+    (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)).write_all(
         &([
             (::std::ffi::CStr::from_ptr(bytes as *const libc::c_char).to_bytes() as &[u8]),
             (&[('|' as libc::c_char) as u8] as &[u8]),

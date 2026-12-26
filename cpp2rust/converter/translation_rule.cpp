@@ -37,8 +37,6 @@ TypeInfo ParseTypeInfoJSON(const llvm::json::Object &obj) {
     info.is_refcount_pointer = *v;
   if (auto v = obj.getBoolean("is_unsafe_pointer"))
     info.is_unsafe_pointer = *v;
-  if (auto v = obj.getBoolean("is_reference"))
-    info.is_reference = *v;
   if (auto v = obj.getInteger("generic"))
     info.generic = *v;
   if (auto v = obj.getBoolean("is_parameter_object"))
@@ -126,18 +124,6 @@ ParseGenericCallFragmentJSON(const llvm::json::Object &obj) {
   return call;
 }
 
-RefExprFragment ParseRefExprFragmentJSON(const llvm::json::Object &obj) {
-  RefExprFragment re;
-  re.prefix = obj.getString("prefix").value_or("").str();
-  if (auto *setup = obj.getArray("setup")) {
-    re.setup = ParseBodyFragmentsJSON(*setup);
-  }
-  if (auto *inner = obj.getArray("inner")) {
-    re.inner = ParseBodyFragmentsJSON(*inner);
-  }
-  return re;
-}
-
 BoundArg ParseBoundArgJSON(const llvm::json::Value &value) {
   auto *obj = value.getAsObject();
   assert(obj && obj->size() == 1 && "a bound argument has one kind");
@@ -192,9 +178,6 @@ std::vector<BodyFragment> ParseBodyFragmentsJSON(const llvm::json::Array &arr) {
     } else if (auto *mc = frag_obj->getObject("method_call")) {
       result.push_back(std::make_unique<MethodCallFragment>(
           ParseMethodCallFragmentJSON(*mc)));
-    } else if (auto *re = frag_obj->getObject("ref_expr")) {
-      result.push_back(
-          std::make_unique<RefExprFragment>(ParseRefExprFragmentJSON(*re)));
     } else if (auto *call = frag_obj->getObject("generic_call")) {
       result.push_back(std::make_unique<GenericCallFragment>(
           ParseGenericCallFragmentJSON(*call)));
@@ -244,9 +227,6 @@ bool AnyFragment(llvm::ArrayRef<BodyFragment> body,
     if (auto *mc = std::get_if<std::unique_ptr<MethodCallFragment>>(&frag)) {
       return AnyFragment((*mc)->receiver, pred) ||
              AnyFragment((*mc)->body, pred);
-    }
-    if (auto *re = std::get_if<std::unique_ptr<RefExprFragment>>(&frag)) {
-      return AnyFragment((*re)->setup, pred) || AnyFragment((*re)->inner, pred);
     }
     if (auto *call = std::get_if<std::unique_ptr<GenericCallFragment>>(&frag)) {
       return llvm::any_of((*call)->args, [&](const auto &arg) {
@@ -334,54 +314,6 @@ bool ExprRule::usesRet() const {
   return AnyFragment(body, [](const BodyFragment &frag) {
     return std::holds_alternative<RetFragment>(frag);
   });
-}
-
-const std::vector<BodyFragment> *ExprRule::refExprOperand() const {
-  if (body.empty()) {
-    return nullptr;
-  }
-  auto *re = std::get_if<std::unique_ptr<RefExprFragment>>(&body.back());
-  return re ? &(*re)->inner : nullptr;
-}
-
-llvm::ArrayRef<BodyFragment> ExprRule::refExprEffect() const {
-  if (!refExprOperand()) {
-    return {};
-  }
-  return llvm::ArrayRef(body).drop_back();
-}
-
-llvm::ArrayRef<BodyFragment> ExprRule::refExprSetup() const {
-  if (!refExprOperand()) {
-    return {};
-  }
-  return std::get<std::unique_ptr<RefExprFragment>>(body.back())->setup;
-}
-
-bool ExprRule::refExprDiscardable() const {
-  return refExprBase() && !refExprEffect().empty() &&
-         !AnyFragment(llvm::ArrayRef(*refExprOperand()).drop_front(),
-                      [](const BodyFragment &frag) {
-                        return std::holds_alternative<PlaceholderFragment>(
-                            frag);
-                      });
-}
-
-const PlaceholderFragment *ExprRule::refExprBase() const {
-  auto *operand = refExprOperand();
-  if (!operand || operand->empty()) {
-    return nullptr;
-  }
-  auto *ph = std::get_if<PlaceholderFragment>(&operand->front());
-  if (!ph || operand->size() == 1) {
-    return ph;
-  }
-  auto *open = std::get_if<TextFragment>(&(*operand)[1]);
-  auto *close = std::get_if<TextFragment>(&operand->back());
-  return open && close && open->text.starts_with('[') &&
-                 close->text.ends_with(']')
-             ? ph
-             : nullptr;
 }
 
 std::vector<bool> ExprRule::argsToBind(clang::ASTContext &ctx,
@@ -506,16 +438,6 @@ bool ExprRule::takesTemporaryAddress(clang::ASTContext &ctx,
          GetRefBindingTempType(ctx, call, i - receiver).has_value();
 }
 
-void RefExprFragment::dump() const {
-  log() << "  ref_expr: " << prefix << '\n';
-  for (auto &frag : setup) {
-    BodyFragmentDump(frag);
-  }
-  for (auto &frag : inner) {
-    BodyFragmentDump(frag);
-  }
-}
-
 void GenericCallFragment::dump() const {
   log() << "  generic_call: T" << generic << "::" << method << '\n';
   for (auto &arg : args) {
@@ -605,10 +527,6 @@ ExprRule ParseExprRuleJSON(const llvm::json::Object &obj) {
 
   if (auto v = obj.getBoolean("is_extern")) {
     ir.is_extern = *v;
-  }
-
-  if (auto v = obj.getBoolean("returns_place")) {
-    ir.returns_place = *v;
   }
 
   ir.bounds = ParseBoundsJSON(obj);

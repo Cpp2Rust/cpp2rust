@@ -92,23 +92,26 @@ fn main_0() -> i32 {
     let _dtor_m = DestroyGuard::new(&m);
     {
         temporary!(__tmp_5: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match (temporary!(__tmp_5 = Rc::new(RefCell::new(1))),) {
+        (match (temporary!(__tmp_5 = Rc::new(RefCell::new(1))),) {
             (__tmp_4,) => ({ (*m.borrow_mut()).subscript_move((__tmp_4), || 0_f64) }),
-        }
+        })
+        .as_pointer()
         .write(1_f64)
     };
     {
         temporary!(__tmp_7: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match (temporary!(__tmp_7 = Rc::new(RefCell::new(2))),) {
+        (match (temporary!(__tmp_7 = Rc::new(RefCell::new(2))),) {
             (__tmp_6,) => ({ (*m.borrow_mut()).subscript_move((__tmp_6), || 0_f64) }),
-        }
+        })
+        .as_pointer()
         .write(2_f64)
     };
     {
         temporary!(__tmp_9: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match (temporary!(__tmp_9 = Rc::new(RefCell::new(3))),) {
+        (match (temporary!(__tmp_9 = Rc::new(RefCell::new(3))),) {
             (__tmp_8,) => ({ (*m.borrow_mut()).subscript_move((__tmp_8), || 0_f64) }),
-        }
+        })
+        .as_pointer()
         .write(3_f64)
     };
     let m_begin: Value<BidirectionalIterator<(Value<i32>, Value<f64>)>> =

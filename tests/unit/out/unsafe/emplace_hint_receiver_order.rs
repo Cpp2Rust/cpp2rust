@@ -13,7 +13,7 @@ pub unsafe fn receiver_0(
     mut calls: *mut i32,
 ) -> *mut Map<i32, (i32, CxxVector<i32>)> {
     (*calls).prefix_inc();
-    (*CxxVector::element((v).bind_lvalue(), (2_usize))) = 9;
+    (*((CxxVector::element((v).bind_lvalue(), (2_usize))).as_ptr() as *mut i32)) = 9;
     return m;
 }
 pub unsafe fn hint_1(
@@ -23,7 +23,7 @@ pub unsafe fn hint_1(
     mut calls: *mut i32,
 ) {
     (*calls).prefix_inc();
-    (*CxxVector::element((v).bind_lvalue(), (2_usize))) = 7;
+    (*((CxxVector::element((v).bind_lvalue(), (2_usize))).as_ptr() as *mut i32)) = 7;
     __return.write((*m).end());
     return;
 }
@@ -141,13 +141,14 @@ unsafe fn main_0() -> i32 {
                     };
                 }
                 let inserted: *const CxxVector<i32> =
-                    &raw const (*(m).get(&(1)).expect("out of range!")).1;
+                    (((&raw mut (*(m).get(&(1)).expect("out of range!")).1).bind_lvalue()).as_ptr()
+                        as *mut CxxVector<i32>);
                 libc::printf(
                     c"receiver=%d hint=%d source=%d inserted=%d\n".as_ptr() as *const libc::c_char,
                     (a),
                     (b),
-                    (*CxxVector::element((&mut v).bind_lvalue(), (2_usize))),
-                    (*CxxVector::element_const((inserted).bind_lvalue_const(), (2_usize))),
+                    (CxxVector::element((&mut v).bind_lvalue(), (2_usize)).read()),
+                    (CxxVector::element_const((inserted).bind_lvalue_const(), (2_usize)).read()),
                 );
             }
             select_receiver.prefix_dec();

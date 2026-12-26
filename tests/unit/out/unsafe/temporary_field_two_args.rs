@@ -79,8 +79,8 @@ pub unsafe fn two_1(
 ) -> i32 {
     let a = (a.as_ptr() as *const CxxVector<i32>);
     let b = (b.as_ptr() as *const CxxVector<i32>);
-    return ((*CxxVector::element_const((a).bind_lvalue_const(), (0_usize)))
-        + (*CxxVector::element_const((b).bind_lvalue_const(), (2_usize))));
+    return ((CxxVector::element_const((a).bind_lvalue_const(), (0_usize)).read())
+        + (CxxVector::element_const((b).bind_lvalue_const(), (2_usize)).read()));
 }
 pub fn main() {
     unsafe {

@@ -27,7 +27,9 @@ impl MyContainer_int_ {
     }
     pub unsafe fn back_4(this: LvalueRef<Self>) -> LvalueRef<i32> {
         let this = (this.as_ptr() as *mut MyContainer_int_);
-        return LvalueRef::bind(&mut *CxxVector::back((&mut (*this).vec_).bind_lvalue()));
+        return LvalueRef::bind(
+            ((CxxVector::back((&mut (*this).vec_).bind_lvalue())).as_ptr() as *mut i32),
+        );
     }
     pub unsafe fn pop_back(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut MyContainer_int_);
@@ -70,7 +72,9 @@ impl MyContainer_char_ {
     }
     pub unsafe fn back_4(this: LvalueRef<Self>) -> LvalueRef<libc::c_char> {
         let this = (this.as_ptr() as *mut MyContainer_char_);
-        return LvalueRef::bind(&mut *CxxVector::back((&mut (*this).vec_).bind_lvalue()));
+        return LvalueRef::bind(
+            ((CxxVector::back((&mut (*this).vec_).bind_lvalue())).as_ptr() as *mut libc::c_char),
+        );
     }
     pub unsafe fn pop_back(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut MyContainer_char_);
@@ -113,7 +117,9 @@ impl MyContainer_float_ {
     }
     pub unsafe fn back_4(this: LvalueRef<Self>) -> LvalueRef<f32> {
         let this = (this.as_ptr() as *mut MyContainer_float_);
-        return LvalueRef::bind(&mut *CxxVector::back((&mut (*this).vec_).bind_lvalue()));
+        return LvalueRef::bind(
+            ((CxxVector::back((&mut (*this).vec_).bind_lvalue())).as_ptr() as *mut f32),
+        );
     }
     pub unsafe fn pop_back(this: LvalueRef<Self>) {
         let this = (this.as_ptr() as *mut MyContainer_float_);
@@ -280,7 +286,10 @@ unsafe fn main_0() -> i32 {
         (&mut ev).bind_lvalue(),
         (&mut (Elem { i: 2 })).bind_rvalue(),
     );
-    assert!((((*CxxVector::element((&mut ev).bind_lvalue(), (0_usize))).i) == (2)));
+    assert!(
+        (((*((CxxVector::element((&mut ev).bind_lvalue(), (0_usize))).as_ptr() as *mut Elem)).i)
+            == (2))
+    );
     assert!(((Boxed_short_::twice(2_i16,) as i32) == (4)));
     let mut oi: Outer_int_ = Outer_int_ { v: 3 };
     {
@@ -328,9 +337,7 @@ unsafe fn main_0() -> i32 {
     };
     assert!(
         (((MyContainer_int_::size(LvalueRef::bind(&raw const imc),)) == (1_usize))
-            && ((*((MyContainer_int_::back_4(LvalueRef::bind(&raw mut imc),)).as_ptr()
-                as *mut i32))
-                == (1)))
+            && ((MyContainer_int_::back_4(LvalueRef::bind(&raw mut imc),).read()) == (1)))
     );
     MyContainer_int_::pop_back(LvalueRef::bind(&raw mut imc));
     assert!((MyContainer_int_::empty(LvalueRef::bind(&raw const imc),)));
@@ -348,8 +355,7 @@ unsafe fn main_0() -> i32 {
     };
     assert!(
         (((MyContainer_char_::size(LvalueRef::bind(&raw const cmc),)) == (1_usize))
-            && (((*((MyContainer_char_::back_4(LvalueRef::bind(&raw mut cmc),)).as_ptr()
-                as *mut libc::c_char)) as i32)
+            && (((MyContainer_char_::back_4(LvalueRef::bind(&raw mut cmc),).read()) as i32)
                 == (('a' as libc::c_char) as i32)))
     );
     MyContainer_char_::pop_back(LvalueRef::bind(&raw mut cmc));
@@ -368,8 +374,7 @@ unsafe fn main_0() -> i32 {
     };
     assert!(
         (((MyContainer_float_::size(LvalueRef::bind(&raw const fmc),)) == (1_usize))
-            && (((*((MyContainer_float_::back_4(LvalueRef::bind(&raw mut fmc),)).as_ptr()
-                as *mut f32)) as f64)
+            && (((MyContainer_float_::back_4(LvalueRef::bind(&raw mut fmc),).read()) as f64)
                 == (1_f64)))
     );
     MyContainer_float_::pop_back(LvalueRef::bind(&raw mut fmc));

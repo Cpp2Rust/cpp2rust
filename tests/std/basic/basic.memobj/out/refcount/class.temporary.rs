@@ -160,7 +160,6 @@ pub fn test_14() {
             temporary!(__tmp_0 = Rc::new(RefCell::new(5)));
             same_13(LvalueRef::bind(__tmp_0.as_pointer()))
         })
-        .as_pointer()
         .read())
     };
     assert!((seen == 5));
@@ -170,7 +169,6 @@ pub fn test_14() {
             temporary!(__tmp_1 = Rc::new(RefCell::new((2.5_f64 as i32))));
             same_13(LvalueRef::bind(__tmp_1.as_pointer()))
         })
-        .as_pointer()
         .read())
     };
     assert!((seen == 2));
@@ -1140,7 +1138,7 @@ pub fn test_50() {
     let mut alive: bool = {
         temporary!(__tmp_57: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_59: Value<Tracked > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        (match (
+        ((match (
             temporary!(__tmp_57, Tracked::constructor_1(__tmp_57.as_pointer(), 1)),
             temporary!(__tmp_59, Tracked::constructor_1(__tmp_59.as_pointer(), 2)),
         ) {
@@ -1149,12 +1147,13 @@ pub fn test_50() {
                     ((__tmp_56).clone()).clone().bind_lvalue_const(),
                     ((__tmp_58).clone()).clone().bind_lvalue_const(),
                 ) {
-                    ((__tmp_58).clone())
+                    ((__tmp_58).clone()).bind_lvalue_const()
                 } else {
-                    ((__tmp_56).clone())
+                    ((__tmp_56).clone()).bind_lvalue_const()
                 }
             }
-        }
+        })
+        .as_pointer()
         .with(|__s| __s.id)
             == 2)
             && (({ count_4() }) == 0)
@@ -1177,7 +1176,8 @@ pub fn test_50() {
         };
         assert!(
             ((({ count_4() }) == 1)
-                && (CxxVector::element((values.as_pointer()).bind_lvalue(), (0_usize))
+                && ((CxxVector::element((values.as_pointer()).bind_lvalue(), (0_usize)))
+                    .as_pointer()
                     .with(|__s| __s.id)
                     == 3))
         );

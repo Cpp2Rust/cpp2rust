@@ -14,7 +14,9 @@ pub fn receiver_0(
     calls.with_mut(|__v| {
         __v.prefix_inc();
     });
-    CxxVector::element(((v).clone()).bind_lvalue(), (2_usize)).write(9);
+    (CxxVector::element(((v).clone()).bind_lvalue(), (2_usize)))
+        .as_pointer()
+        .write(9);
     return m;
 }
 pub fn hint_1(
@@ -26,7 +28,9 @@ pub fn hint_1(
     calls.with_mut(|__v| {
         __v.prefix_inc();
     });
-    CxxVector::element(((v).clone()).bind_lvalue(), (2_usize)).write(7);
+    (CxxVector::element(((v).clone()).bind_lvalue(), (2_usize)))
+        .as_pointer()
+        .write(7);
     __return.write(Map::end(((m).clone())));
     return;
 }
@@ -165,12 +169,14 @@ fn main_0() -> i32 {
                         }
                     };
                 }
-                let inserted: Ptr<CxxVector<i32>> = (*m.borrow())
+                let inserted: Ptr<CxxVector<i32>> = ((*m.borrow())
                     .get(&((Rc::new(RefCell::new(1))).as_pointer()))
                     .expect("out of range!")
                     .borrow()
                     .1
-                    .as_pointer();
+                    .as_pointer()
+                    .bind_lvalue())
+                .as_pointer();
                 printf!(
                     b"receiver=%d hint=%d source=%d inserted=%d\n",
                     (*a.borrow()),

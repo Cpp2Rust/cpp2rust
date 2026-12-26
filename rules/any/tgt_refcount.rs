@@ -22,14 +22,14 @@ fn f8(a0: Option<Rc<dyn std::any::Any>>) -> bool {
     a0.is_some()
 }
 
-fn f14<T1: ConstructibleFrom<T2, OrphanRuleMarker> + ZeroInitialization, T2>(
-    a0: &mut Option<Rc<dyn std::any::Any>>,
-    a1: T2,
-) -> Ptr<T1> {
-    let __value = new_object::<T1, _, _>(a1);
+fn f14<T1: Decay, T2>(a0: &mut Option<Rc<dyn std::any::Any>>, a1: T2) -> LvalueRef<DecayT<T1>>
+where
+    <T1 as Decay>::Type: ConstructibleFrom<T2, OrphanRuleMarker> + ZeroInitialization + ByteRepr,
+{
+    let __value = new_object::<DecayT<T1>, _, _>(a1);
     let __ptr = __value.as_pointer();
     *a0 = Some(__value);
-    __ptr
+    __ptr.bind_lvalue()
 }
 
 fn f19<T1: ByteRepr>(a0: Ptr<Option<Rc<dyn std::any::Any>>>) -> Ptr<T1> {
@@ -45,8 +45,9 @@ fn f19<T1: ByteRepr>(a0: Ptr<Option<Rc<dyn std::any::Any>>>) -> Ptr<T1> {
     }
 }
 
-fn f27<T1: ConstructibleFrom<T2, OrphanRuleMarker> + ZeroInitialization, T2>(
-    a0: T2,
-) -> Option<Rc<dyn std::any::Any>> {
-    Some(new_object::<T1, _, _>(a0))
+fn f27<T1: Decay, T2>(a0: T2) -> Option<Rc<dyn std::any::Any>>
+where
+    <T1 as Decay>::Type: ConstructibleFrom<T2, OrphanRuleMarker> + ZeroInitialization + ByteRepr,
+{
+    Some(new_object::<DecayT<T1>, _, _>(a0))
 }

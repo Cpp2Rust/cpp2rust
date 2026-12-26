@@ -75,16 +75,22 @@ unsafe fn main_0() -> i32 {
     let _dtor_a = DestroyGuard::new(&raw mut a);
     let mut b: Option<Box<i32>> = Some(new_object::<i32, _, _>(0));
     let _dtor_b = DestroyGuard::new(&raw mut b);
-    (*(b)
+    (*(((b)
         .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = (*(a)
+        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
+        .bind_lvalue())
+    .as_ptr() as *mut i32)) = ((a)
         .as_deref()
-        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32));
+        .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
+        .bind_lvalue()
+        .read());
     assert!(
         (((sum)
-            + (*(b)
+            + ((b)
                 .as_deref()
-                .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)))
+                .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
+                .bind_lvalue()
+                .read()))
             == (135))
     );
     return 0;

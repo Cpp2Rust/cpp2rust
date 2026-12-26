@@ -54,28 +54,18 @@ struct RetFragment {
 };
 
 struct MethodCallFragment; // forward declaration
-struct RefExprFragment;
 struct GenericCallFragment;
 
-using BodyFragment = std::variant<
-    TextFragment, PlaceholderFragment, GenericFragment, VaArgsFragment,
-    RetFragment, std::unique_ptr<MethodCallFragment>,
-    std::unique_ptr<RefExprFragment>, std::unique_ptr<GenericCallFragment>>;
+using BodyFragment = std::variant<TextFragment, PlaceholderFragment,
+                                  GenericFragment, VaArgsFragment, RetFragment,
+                                  std::unique_ptr<MethodCallFragment>,
+                                  std::unique_ptr<GenericCallFragment>>;
 
 struct MethodCallFragment {
   std::vector<BodyFragment> receiver;
   std::vector<BodyFragment> body;
 
   const PlaceholderFragment *getReceiverPlaceholder() const;
-  void dump() const;
-};
-
-struct RefExprFragment {
-  std::string prefix;
-  // The statements that only compute the reference, e.g., its index.
-  std::vector<BodyFragment> setup;
-  std::vector<BodyFragment> inner;
-
   void dump() const;
 };
 
@@ -129,7 +119,6 @@ struct TypeInfo {
   std::string type;
   bool is_refcount_pointer = false;
   bool is_unsafe_pointer = false;
-  bool is_reference = false;
   std::optional<Elems> elems;
   unsigned generic = 0;
   std::optional<ReferenceMarker> reference_marker;
@@ -148,24 +137,10 @@ struct ExprRule {
   std::vector<BodyFragment> body;
   bool multi_statement = false;
   bool is_extern = false;
-  bool returns_place = false;
 
   void dump() const;
   // Whether the body constructs the result in the storage that ret points to.
   bool usesRet() const;
-  // The operand of the reference that the body ends with, if it returns one.
-  const std::vector<BodyFragment> *refExprOperand() const;
-  // The statements of the body that compute the reference it returns.
-  llvm::ArrayRef<BodyFragment> refExprEffect() const;
-  // The statements, after the effect, that only compute the reference.
-  llvm::ArrayRef<BodyFragment> refExprSetup() const;
-  // Whether the reference may be dropped, leaving the statements before it:
-  // it is to an argument, or to an element at an index of no argument.
-  bool refExprDiscardable() const;
-  // The placeholder of the argument that the reference is to, or to an element
-  // of: a0 or a0[...].
-  const PlaceholderFragment *refExprBase() const;
-
   // The arguments to bind to variables before the body, so that they are
   // evaluated once and in order: those with side effects that the body may
   // evaluate more than once, or after a later one, and those with side effects
@@ -184,16 +159,6 @@ struct ExprRule {
 
   // Whether the body takes a pointer to arg, argument i of expr, rather than
   // its value.
-  bool returnsMarker(const clang::Expr *call) const {
-    return call->isGLValue() && !return_type.is_pointer() &&
-           !return_type.is_reference && !returns_place &&
-           !return_type.type.empty();
-  }
-
-  bool returnsPointer(const clang::Expr *call) const {
-    return return_type.is_pointer() || returnsMarker(call);
-  }
-
   bool takesAddress(clang::ASTContext &ctx, const clang::Expr *expr, unsigned i,
                     const clang::Expr *arg) const;
 

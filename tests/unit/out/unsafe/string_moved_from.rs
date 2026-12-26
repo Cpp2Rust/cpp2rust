@@ -122,6 +122,7 @@ unsafe fn main_0() -> i32 {
     let _dtor_assigned = DestroyGuard::new(&raw mut assigned);
     {
         (assigned) = (std::mem::replace(&mut long_word, vec![0]));
+        (&raw mut (assigned)).bind_lvalue()
     };
     print_moved_from_0(
         c"assign long".as_ptr(),
@@ -138,6 +139,7 @@ unsafe fn main_0() -> i32 {
     let _dtor_assigned_short = DestroyGuard::new(&raw mut assigned_short);
     {
         (assigned_short) = (std::mem::replace(&mut short_word, vec![0]));
+        (&raw mut (assigned_short)).bind_lvalue()
     };
     print_moved_from_0(
         c"assign short".as_ptr(),
@@ -150,6 +152,7 @@ unsafe fn main_0() -> i32 {
             v.push(0);
             v
         });
+        (&raw mut (word)).bind_lvalue()
     };
     libc::printf(
         c"reuse: %zu %s\n".as_ptr() as *const libc::c_char,
@@ -202,6 +205,7 @@ unsafe fn main_0() -> i32 {
             v.push(0);
             v
         });
+        (&raw mut (source)).bind_lvalue()
     };
     object!(rvalue_reference, (Vec<libc::c_char>), |rvalue_reference| {
         return_rvalue_reference_4(rvalue_reference, RvalueRef::bind(&mut source))

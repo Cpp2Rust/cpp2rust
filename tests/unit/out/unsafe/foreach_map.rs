@@ -21,7 +21,7 @@ unsafe fn main_0() -> i32 {
         let mut k: i32 = 100;
         'loop_: while ((i) < (100)) {
             'for_body: {
-                (*(m).subscript(&(i), || 0_f64)) = ((k as f64) / (2_f64));
+                (*(((m).subscript(&(i), || 0_f64)).as_ptr() as *mut f64)) = ((k as f64) / (2_f64));
             }
             {
                 i.prefix_inc();
@@ -40,7 +40,8 @@ unsafe fn main_0() -> i32 {
             let i: *const (i32, f64) =
                 &(*((Indirection::indirection((&mut __begin1).bind_lvalue_const())).as_ptr()
                     as *mut (i32, f64)));
-            sum += (*i).1;
+            sum += (*(((&raw const (*(i as *const (i32, f64))).1).bind_lvalue_const()).as_ptr()
+                as *const f64));
         }
     }
     {
@@ -58,7 +59,8 @@ unsafe fn main_0() -> i32 {
                         .bind_lvalue_const(),
                 )
             ));
-            sum += (((i).0) as f64);
+            sum += ((*(((&raw const (*(&mut i as *const (i32, f64))).0).bind_lvalue_const())
+                .as_ptr() as *const i32)) as f64);
         }
     }
     assert!(((sum) == (7475_f64)));
@@ -77,8 +79,13 @@ unsafe fn main_0() -> i32 {
                         .bind_lvalue_const(),
                 )
             ));
-            (i).1 = (-1_i32 as f64);
-            assert!((((i).1) == (-1_i32 as f64)));
+            (*(((&raw const (*(&mut i as *const (i32, f64))).1).bind_lvalue_const()).as_ptr()
+                as *mut f64)) = (-1_i32 as f64);
+            assert!(
+                ((*(((&raw const (*(&mut i as *const (i32, f64))).1).bind_lvalue_const()).as_ptr()
+                    as *mut f64))
+                    == (-1_i32 as f64))
+            );
         }
     }
     {
@@ -91,7 +98,11 @@ unsafe fn main_0() -> i32 {
             let i: *const (i32, f64) =
                 &(*((Indirection::indirection((&mut __begin1).bind_lvalue_const())).as_ptr()
                     as *mut (i32, f64)));
-            assert!((((*i).1) != (-1_i32 as f64)));
+            assert!(
+                ((*(((&raw const (*(i as *const (i32, f64))).1).bind_lvalue_const()).as_ptr()
+                    as *const f64))
+                    != (-1_i32 as f64))
+            );
         }
     }
     return 0;

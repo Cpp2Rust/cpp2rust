@@ -307,7 +307,12 @@ unsafe fn main_0() -> i32 {
         ()
     ));
     CxxVector::push_back((&mut vec_).bind_lvalue(), (&mut a).bind_lvalue_const());
-    assert!((((*CxxVector::element((&mut vec_).bind_lvalue(), (0_usize))).v) == (1)));
+    assert!(
+        (((*((CxxVector::element((&mut vec_).bind_lvalue(), (0_usize))).as_ptr()
+            as *mut Counted))
+            .v)
+            == (1))
+    );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (10)));
     object!(i1, Ignored::constructor_1(1));
     object!(i2, Ignored::constructor_2(LvalueRef::bind(&i1)));
@@ -360,7 +365,10 @@ unsafe fn main_0() -> i32 {
         }
     });
     assert!(
-        ((((*CxxVector::element((&mut range).bind_lvalue(), (0_usize))).v) == (1))
+        ((((*((CxxVector::element((&mut range).bind_lvalue(), (0_usize))).as_ptr()
+            as *mut Counted))
+            .v)
+            == (1))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((before) + (2))))
     );
     object!(selfs, (CxxVector<SelfPtr>), |selfs| Constructor::construct(
@@ -381,12 +389,16 @@ unsafe fn main_0() -> i32 {
         (&mut self_src).bind_lvalue_const(),
     );
     assert!(
-        ((((*CxxVector::element((&mut selfs).bind_lvalue(), (0_usize))).self_)
-            == (&mut (*CxxVector::element((&mut selfs).bind_lvalue(), (0_usize)))
+        ((((*((CxxVector::element((&mut selfs).bind_lvalue(), (0_usize))).as_ptr()
+            as *mut SelfPtr))
+            .self_)
+            == (&mut (*((CxxVector::element((&mut selfs).bind_lvalue(), (0_usize))).as_ptr()
+                as *mut SelfPtr)) as *mut SelfPtr))
+            && (((*((CxxVector::element((&mut selfs).bind_lvalue(), (1_usize))).as_ptr()
                 as *mut SelfPtr))
-            && (((*CxxVector::element((&mut selfs).bind_lvalue(), (1_usize))).self_)
-                == (&mut (*CxxVector::element((&mut selfs).bind_lvalue(), (1_usize)))
-                    as *mut SelfPtr)))
+                .self_)
+                == (&mut (*((CxxVector::element((&mut selfs).bind_lvalue(), (1_usize))).as_ptr()
+                    as *mut SelfPtr)) as *mut SelfPtr)))
     );
     object!(temps, (CxxVector<Counted>), |temps| Constructor::construct(
         (temps),
@@ -401,7 +413,10 @@ unsafe fn main_0() -> i32 {
         )
     };
     assert!(
-        ((((*CxxVector::element((&mut temps).bind_lvalue(), (0_usize))).v) == (30))
+        ((((*((CxxVector::element((&mut temps).bind_lvalue(), (0_usize))).as_ptr()
+            as *mut Counted))
+            .v)
+            == (30))
             && ((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == ((before) + (3))))
     );
     return 0;

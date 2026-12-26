@@ -32,18 +32,22 @@ pub fn fn_0(v: LvalueRef<CxxVector<i32>>, v3: ParameterObject<CxxVector<i32>>) {
         ((Rc::new(RefCell::new(3))).as_pointer()).bind_rvalue(),
     );
     x = (CxxVector::element(((v).clone()).bind_lvalue(), (2_usize)).read());
-    CxxVector::element((v2.as_pointer()).bind_lvalue(), (0_usize)).write(1);
-    CxxVector::element(
+    (CxxVector::element((v2.as_pointer()).bind_lvalue(), (0_usize)))
+        .as_pointer()
+        .write(1);
+    (CxxVector::element(
         (if true { (v3).clone() } else { (v).clone() }).bind_lvalue(),
         (0_usize),
-    )
+    ))
+    .as_pointer()
     .write(7);
     CopyAssignable::copy_assign(
         (v2.as_pointer()).bind_lvalue(),
         ((v).clone()).bind_lvalue_const(),
-    )
-    .as_pointer();
-    CxxVector::element(((v4).clone()).bind_lvalue(), (1_usize)).write(13);
+    );
+    (CxxVector::element(((v4).clone()).bind_lvalue(), (1_usize)))
+        .as_pointer()
+        .write(13);
     assert!((x == 6));
     assert!(((CxxVector::front(((v).clone()).bind_lvalue()).read()) == 4));
     assert!(((CxxVector::element(((v).clone()).bind_lvalue(), (1_usize)).read()) == 5));

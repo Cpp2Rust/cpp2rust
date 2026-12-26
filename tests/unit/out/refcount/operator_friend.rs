@@ -38,7 +38,10 @@ pub fn operator_cmp_1(
             return (*cmp.borrow_mut());
         }
     }
-    return (*libcc2rs::strong_ordering_equal().upgrade().deref());
+    return (*(libcc2rs::strong_ordering_equal())
+        .as_pointer()
+        .upgrade()
+        .deref());
 }
 pub fn operator_eq_2(
     _a0: LvalueRef<Const<DefaultedOrd>>,
@@ -226,7 +229,12 @@ fn main_0() -> i32 {
                 }),
             );
             let __b = libcc2rs::PartialOrdering::from(
-                ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) }),
+                ({
+                    (*(libcc2rs::strong_ordering_less())
+                        .as_pointer()
+                        .upgrade()
+                        .deref())
+                }),
             );
             libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
                 && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)

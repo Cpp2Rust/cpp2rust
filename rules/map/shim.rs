@@ -121,6 +121,10 @@ impl<K: ByteRepr, T> crate::IsCopyConstructible for Map<K, T> {
     type Type = crate::TrueType;
 }
 
+impl<K: ByteRepr, T> crate::Decay for Map<K, T> {
+    type Type = Self;
+}
+
 // A map is copied by copying its keys and values, each with its copy
 // constructor.
 impl<K, V> Constructor<(LvalueRef<Const<Self>>,)> for Map<K, (Value<K>, Value<V>)>
@@ -258,17 +262,24 @@ impl<K: LessThanComparable + ByteRepr, V: ByteRepr> Map<K, Entry<K, V>> {
         }
     }
 
-    fn mapped(node: &Value<MapNode<Entry<K, V>>>) -> Ptr<V> {
-        node.borrow()
-            .value
-            .as_ref()
-            .expect("map node without a value")
-            .borrow()
-            .1
-            .as_pointer()
+    fn mapped(node: &Value<MapNode<Entry<K, V>>>) -> LvalueRef<V> {
+        LvalueRef::bind(
+            node.borrow()
+                .value
+                .as_ref()
+                .expect("map node without a value")
+                .borrow()
+                .1
+                .as_pointer(),
+        )
     }
 
-    fn insert_after(&mut self, prev: Value<MapNode<Entry<K, V>>>, key: K, value: V) -> Ptr<V> {
+    fn insert_after(
+        &mut self,
+        prev: Value<MapNode<Entry<K, V>>>,
+        key: K,
+        value: V,
+    ) -> LvalueRef<V> {
         let entry = (Rc::new(RefCell::new(key)), Rc::new(RefCell::new(value)));
         Self::mapped(&self.link_after(prev, entry))
     }
@@ -296,7 +307,7 @@ impl<K: LessThanComparable + ByteRepr, V: ByteRepr> Map<K, Entry<K, V>> {
 impl<K: LessThanComparable + ByteRepr, V: ByteRepr> Map<K, Entry<K, V>> {
     // operator[] with a key that is copied, and a value made by new_value, if
     // inserted.
-    pub fn subscript(&mut self, key: Ptr<K>, new_value: impl FnOnce() -> V) -> Ptr<V>
+    pub fn subscript(&mut self, key: Ptr<K>, new_value: impl FnOnce() -> V) -> LvalueRef<V>
     where
         K: ZeroInitialization + CopyConstructible,
     {
@@ -308,7 +319,7 @@ impl<K: LessThanComparable + ByteRepr, V: ByteRepr> Map<K, Entry<K, V>> {
 
     // operator[] with a key that is moved, and a value made by new_value, if
     // inserted.
-    pub fn subscript_move(&mut self, key: Ptr<K>, new_value: impl FnOnce() -> V) -> Ptr<V>
+    pub fn subscript_move(&mut self, key: Ptr<K>, new_value: impl FnOnce() -> V) -> LvalueRef<V>
     where
         K: ZeroInitialization + MoveConstructible,
     {
@@ -478,6 +489,10 @@ impl<K, T> crate::IsCopyConstructible for MapUnsafe<K, T> {
     type Type = crate::TrueType;
 }
 
+impl<K, T> crate::Decay for MapUnsafe<K, T> {
+    type Type = Self;
+}
+
 impl<K: LessThanComparableUnsafe + CopyConstructibleUnsafe, V: CopyConstructibleUnsafe>
     MapUnsafe<K, (K, V)>
 {
@@ -591,13 +606,13 @@ impl<K: LessThanComparableUnsafe, V> MapUnsafe<K, (K, V)> {
         }
     }
 
-    fn mapped(node: *mut MapNodeUnsafe<(K, V)>) -> *mut V {
-        unsafe { &raw mut (*MapNodeUnsafe::value(node)).1 }
+    fn mapped(node: *mut MapNodeUnsafe<(K, V)>) -> LvalueRefUnsafe<V> {
+        unsafe { LvalueRefUnsafe::bind(&raw mut (*MapNodeUnsafe::value(node)).1) }
     }
 
     // operator[] with a key that is copied, and a value made by new_value, if
     // inserted.
-    pub fn subscript(&mut self, key: &K, new_value: impl FnOnce() -> V) -> *mut V
+    pub fn subscript(&mut self, key: &K, new_value: impl FnOnce() -> V) -> LvalueRefUnsafe<V>
     where
         K: CopyConstructibleUnsafe,
     {
@@ -615,7 +630,11 @@ impl<K: LessThanComparableUnsafe, V> MapUnsafe<K, (K, V)> {
     ///
     /// # Safety
     /// `key` must point to a live key.
-    pub unsafe fn subscript_move(&mut self, key: *mut K, new_value: impl FnOnce() -> V) -> *mut V
+    pub unsafe fn subscript_move(
+        &mut self,
+        key: *mut K,
+        new_value: impl FnOnce() -> V,
+    ) -> LvalueRefUnsafe<V>
     where
         K: MoveConstructibleUnsafe,
     {

@@ -29,6 +29,10 @@ impl<T> crate::IsCopyConstructible for CxxAllocator<T> {
     type Type = crate::TrueType;
 }
 
+impl<T> crate::Decay for CxxAllocator<T> {
+    type Type = Self;
+}
+
 impl<T: ByteRepr, C: Constructor<Args>, Args> crate::Cpp17AllocatorConstruct<C, Args>
     for CxxAllocator<T>
 {
@@ -128,6 +132,10 @@ impl<T> crate::IsNothrowMoveConstructible for CxxAllocatorUnsafe<T> {
 
 impl<T> crate::IsCopyConstructible for CxxAllocatorUnsafe<T> {
     type Type = crate::TrueType;
+}
+
+impl<T> crate::Decay for CxxAllocatorUnsafe<T> {
+    type Type = Self;
 }
 
 impl<T, C: ConstructorUnsafe<Args>, Args> crate::Cpp17AllocatorConstructUnsafe<C, Args>

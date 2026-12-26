@@ -16,24 +16,35 @@ fn main_0() -> i32 {
     let m: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     let _dtor_m = DestroyGuard::new(&m);
     let __rhs = (*sentinel.borrow());
-    ({ (*m.borrow_mut()).subscript((sentinel.as_pointer()), || 0_i32) }).write(__rhs);
+    ({ (*m.borrow_mut()).subscript((sentinel.as_pointer()), || 0_i32) })
+        .as_pointer()
+        .write(__rhs);
     let it: Value<BidirectionalIterator<(Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(
         Map::find((m.as_pointer()), &(sentinel.as_pointer())),
     ));
-    let mut p: Ptr<i32> = ((*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+    let mut p: Ptr<i32> = (({
+        (*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+            .as_pointer()
+            .upgrade()
+            .deref())
+        .1
         .as_pointer()
-        .upgrade()
-        .deref())
-    .1
+        .bind_lvalue_const()
+    })
     .as_pointer());
     assert!(
         ({
-            ((*(*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+            ((({
+                (*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+                    .as_pointer()
+                    .upgrade()
+                    .deref())
+                .1
                 .as_pointer()
-                .upgrade()
-                .deref())
-            .1
-            .borrow())
+                .bind_lvalue_const()
+            })
+            .as_pointer()
+            .read())
                 == (*sentinel.borrow()))
                 && (!(Ptr::<i8>::from_string_literal(
                     b"iterator does not have correct value before insert",
@@ -55,7 +66,9 @@ fn main_0() -> i32 {
         'loop_: while ((*i.borrow()) < (*sentinel.borrow())) {
             'for_body: {
                 let __rhs = (*i.borrow());
-                ({ (*m.borrow_mut()).subscript((i.as_pointer()), || 0_i32) }).write(__rhs);
+                ({ (*m.borrow_mut()).subscript((i.as_pointer()), || 0_i32) })
+                    .as_pointer()
+                    .write(__rhs);
             }
             (*i.borrow_mut()).prefix_inc();
         }
@@ -65,34 +78,44 @@ fn main_0() -> i32 {
         'loop_: while ((*i.borrow()) <= N) {
             'for_body: {
                 let __rhs = (*i.borrow());
-                ({ (*m.borrow_mut()).subscript((i.as_pointer()), || 0_i32) }).write(__rhs);
+                ({ (*m.borrow_mut()).subscript((i.as_pointer()), || 0_i32) })
+                    .as_pointer()
+                    .write(__rhs);
             }
             (*i.borrow_mut()).prefix_inc();
         }
     }
     assert!(
-        ({
-            ((*(*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+        (((({
+            (*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
                 .as_pointer()
                 .upgrade()
                 .deref())
             .1
-            .borrow())
-                != 0)
-                && (!(Ptr::<i8>::from_string_literal(
-                    b"in refcount, iterator points to index 0 instead of sentinel",
-                ))
-                .is_null())
+            .as_pointer()
+            .bind_lvalue_const()
         })
+        .as_pointer()
+        .read())
+            != 0)
+            && (!(Ptr::<i8>::from_string_literal(
+                b"in refcount, iterator points to index 0 instead of sentinel"
+            ))
+            .is_null()))
     );
     assert!(
         ({
-            ((*(*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+            ((({
+                (*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+                    .as_pointer()
+                    .upgrade()
+                    .deref())
+                .1
                 .as_pointer()
-                .upgrade()
-                .deref())
-            .1
-            .borrow())
+                .bind_lvalue_const()
+            })
+            .as_pointer()
+            .read())
                 == (*sentinel.borrow()))
                 && (!(Ptr::<i8>::from_string_literal(
                     b"iterator does not have correct value after insert",
@@ -109,12 +132,17 @@ fn main_0() -> i32 {
                 .is_null())
         })
     );
-    (*(*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+    ({
+        (*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
+            .as_pointer()
+            .upgrade()
+            .deref())
+        .1
         .as_pointer()
-        .upgrade()
-        .deref())
-    .1
-    .borrow_mut()) = 57005;
+        .bind_lvalue_const()
+    })
+    .as_pointer()
+    .write(57005);
     assert!(
         ((({ (*m.borrow_mut()).subscript((sentinel.as_pointer()), || 0_i32) }).read()) == 57005)
     );
@@ -133,8 +161,16 @@ fn main_0() -> i32 {
             let pair: Ptr<(Value<i32>, Value<i32>)> =
                 (Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                     .as_pointer();
-            assert!(({ ({ (*(*pair.upgrade().deref()).0.borrow()) } > { prev }) }));
-            prev = (*(*pair.upgrade().deref()).0.borrow());
+            assert!(
+                ({
+                    (({ (*pair.upgrade().deref()).0.as_pointer().bind_lvalue_const() })
+                        .as_pointer()
+                        .read())
+                } > { prev })
+            );
+            prev = (({ (*pair.upgrade().deref()).0.as_pointer().bind_lvalue_const() })
+                .as_pointer()
+                .read());
         }
     }
     return 0;

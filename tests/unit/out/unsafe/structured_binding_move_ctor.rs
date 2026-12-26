@@ -109,8 +109,8 @@ unsafe fn main_0() -> i32 {
     ));
     assert!(((CxxVector::size((&mut __decomp_3.xs).bind_lvalue_const())) == (3_usize)));
     assert!(((CxxVector::size((&mut __decomp_3.ys).bind_lvalue_const())) == (2_usize)));
-    assert!(((*CxxVector::element((&mut __decomp_3.xs).bind_lvalue(), (2_usize))) == (3)));
-    assert!(((*CxxVector::element((&mut __decomp_3.ys).bind_lvalue(), (0_usize))) == (4)));
+    assert!(((CxxVector::element((&mut __decomp_3.xs).bind_lvalue(), (2_usize)).read()) == (3)));
+    assert!(((CxxVector::element((&mut __decomp_3.ys).bind_lvalue(), (0_usize)).read()) == (4)));
     assert!((CxxVector::empty((&mut h.xs).bind_lvalue_const())));
     assert!((CxxVector::empty((&mut h.ys).bind_lvalue_const())));
     return 0;

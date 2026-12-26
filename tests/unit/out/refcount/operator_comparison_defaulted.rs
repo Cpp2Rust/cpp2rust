@@ -62,7 +62,10 @@ impl Cmp {
                 return (*cmp.borrow_mut());
             }
         }
-        return (*libcc2rs::strong_ordering_equal().upgrade().deref());
+        return (*(libcc2rs::strong_ordering_equal())
+            .as_pointer()
+            .upgrade()
+            .deref());
     }
     pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Cmp>>) -> bool {
         let this = this.as_pointer();
@@ -102,7 +105,10 @@ impl Both {
                 return (*cmp.borrow_mut());
             }
         }
-        return (*libcc2rs::strong_ordering_equal().upgrade().deref());
+        return (*(libcc2rs::strong_ordering_equal())
+            .as_pointer()
+            .upgrade()
+            .deref());
     }
 }
 #[derive(TypeTraits)]
@@ -130,7 +136,10 @@ impl OrdOnly {
                 return (*cmp.borrow_mut());
             }
         }
-        return (*libcc2rs::strong_ordering_equal().upgrade().deref());
+        return (*(libcc2rs::strong_ordering_equal())
+            .as_pointer()
+            .upgrade()
+            .deref());
     }
 }
 #[derive(TypeTraits)]
@@ -159,7 +168,10 @@ impl Inner {
                 return (*cmp.borrow_mut());
             }
         }
-        return (*libcc2rs::strong_ordering_equal().upgrade().deref());
+        return (*(libcc2rs::strong_ordering_equal())
+            .as_pointer()
+            .upgrade()
+            .deref());
     }
     pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Inner>>) -> bool {
         let this = this.as_pointer();
@@ -209,7 +221,10 @@ impl Outer {
                 return (*cmp.borrow_mut());
             }
         }
-        return (*libcc2rs::strong_ordering_equal().upgrade().deref());
+        return (*(libcc2rs::strong_ordering_equal())
+            .as_pointer()
+            .upgrade()
+            .deref());
     }
     pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Outer>>) -> bool {
         let this = this.as_pointer();
@@ -263,7 +278,10 @@ impl Secondary {
                 return (*cmp.borrow_mut());
             }
         }
-        return (*libcc2rs::strong_ordering_equal().upgrade().deref());
+        return (*(libcc2rs::strong_ordering_equal())
+            .as_pointer()
+            .upgrade()
+            .deref());
     }
     pub fn operator_lt(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Secondary>>) -> bool {
         let this = this.as_pointer();
@@ -319,7 +337,10 @@ impl PtrMember {
                 return (*cmp.borrow_mut());
             }
         }
-        return (*libcc2rs::strong_ordering_equal().upgrade().deref());
+        return (*(libcc2rs::strong_ordering_equal())
+            .as_pointer()
+            .upgrade()
+            .deref());
     }
     pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<PtrMember>>) -> bool {
         let this = this.as_pointer();
@@ -394,7 +415,12 @@ fn main_0() -> i32 {
                 }),
             );
             let __b = libcc2rs::PartialOrdering::from(
-                ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) }),
+                ({
+                    (*(libcc2rs::strong_ordering_less())
+                        .as_pointer()
+                        .upgrade()
+                        .deref())
+                }),
             );
             libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
                 && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
@@ -444,7 +470,12 @@ fn main_0() -> i32 {
                 }),
             );
             let __b = libcc2rs::PartialOrdering::from(
-                ({ (*libcc2rs::strong_ordering_greater().upgrade().deref()) }),
+                ({
+                    (*(libcc2rs::strong_ordering_greater())
+                        .as_pointer()
+                        .upgrade()
+                        .deref())
+                }),
             );
             libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
                 && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
@@ -492,7 +523,12 @@ fn main_0() -> i32 {
                 }),
             );
             let __b = libcc2rs::PartialOrdering::from(
-                ({ (*libcc2rs::strong_ordering_greater().upgrade().deref()) }),
+                ({
+                    (*(libcc2rs::strong_ordering_greater())
+                        .as_pointer()
+                        .upgrade()
+                        .deref())
+                }),
             );
             libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
                 && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)
@@ -568,7 +604,12 @@ fn main_0() -> i32 {
                 }),
             );
             let __b = libcc2rs::PartialOrdering::from(
-                ({ (*libcc2rs::strong_ordering_greater().upgrade().deref()) }),
+                ({
+                    (*(libcc2rs::strong_ordering_greater())
+                        .as_pointer()
+                        .upgrade()
+                        .deref())
+                }),
             );
             libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
                 && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)

@@ -23,8 +23,8 @@ unsafe fn t11<T1>() -> CxxVector<T1> {
     ZeroInitialization::zero_init()
 }
 
-fn t6<T1>() -> *mut bool {
-    ::std::ptr::null_mut()
+fn t6<T1>() -> VectorBoolReference {
+    VectorBoolReference::default()
 }
 
 // TODO: LvalueRef<T1>
@@ -32,8 +32,8 @@ fn t13<T1>() -> *mut T1 {
     ::std::ptr::null_mut()
 }
 
-fn t15<T1>() -> *mut bool {
-    ::std::ptr::null_mut()
+fn t15<T1>() -> VectorBoolReference {
+    VectorBoolReference::default()
 }
 
 fn t16<T1>() -> bool {
@@ -73,8 +73,8 @@ unsafe fn f40<T1>(a0: Vec<T1>) -> *const T1 {
     a0.as_ptr().add(a0.len())
 }
 
-unsafe fn f47(a0: *mut bool) -> bool {
-    *a0
+unsafe fn f47(a0: LvalueRef<Const<VectorBoolReference>>) -> bool {
+    VectorBoolReference::operator_bool(a0)
 }
 
 unsafe fn f60<
@@ -112,8 +112,8 @@ unsafe fn f65<T1, T2>(a0: LvalueRef<CxxVector<T1, T2>>) -> *mut T1 {
     CxxVector::data(a0)
 }
 
-unsafe fn f66<'a, T1, T2>(a0: LvalueRef<CxxVector<T1, T2>>, a1: usize) -> &'a mut T1 {
-    &mut *CxxVector::at(a0, a1)
+unsafe fn f66<T1, T2>(a0: LvalueRef<CxxVector<T1, T2>>, a1: usize) -> LvalueRef<T1> {
+    CxxVector::at(a0, a1)
 }
 
 unsafe fn f67<
@@ -126,12 +126,12 @@ unsafe fn f67<
     Constructor::construct(ret, (a0,))
 }
 
-unsafe fn f68<'a, T1, T2>(a0: LvalueRef<CxxVector<T1, T2>>) -> &'a mut T1 {
-    &mut *CxxVector::front(a0)
+unsafe fn f68<T1, T2>(a0: LvalueRef<CxxVector<T1, T2>>) -> LvalueRef<T1> {
+    CxxVector::front(a0)
 }
 
-unsafe fn f69<'a, T1, T2>(a0: LvalueRef<CxxVector<T1, T2>>) -> &'a mut T1 {
-    &mut *CxxVector::back(a0)
+unsafe fn f69<T1, T2>(a0: LvalueRef<CxxVector<T1, T2>>) -> LvalueRef<T1> {
+    CxxVector::back(a0)
 }
 
 unsafe fn f70<T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> usize {
@@ -281,12 +281,12 @@ where
     Swappable::swap(a0, a1)
 }
 
-unsafe fn f98<'a, T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>, a1: usize) -> &'a T1 {
-    &*CxxVector::at_const(a0, a1)
+unsafe fn f98<T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>, a1: usize) -> LvalueRef<Const<T1>> {
+    CxxVector::at_const(a0, a1)
 }
 
-unsafe fn f99<'a, T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> &'a T1 {
-    &*CxxVector::back_const(a0)
+unsafe fn f99<T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> LvalueRef<Const<T1>> {
+    CxxVector::back_const(a0)
 }
 
 unsafe fn f101<
@@ -324,11 +324,11 @@ unsafe fn f103<
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: RvalueRef<CxxVector<T1, T2>>,
-) -> *mut CxxVector<T1, T2>
+) -> LvalueRef<CxxVector<T1, T2>>
 where
     CxxVector<T1, T2>: MoveAssignable,
 {
-    MoveAssignable::move_assign(a0, a1).as_ptr()
+    MoveAssignable::move_assign(a0, a1)
 }
 
 unsafe fn f104<T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> RandomAccessIterator<T1> {
@@ -341,11 +341,11 @@ unsafe fn f105<
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: LvalueRef<Const<CxxVector<T1, T2>>>,
-) -> *mut CxxVector<T1, T2>
+) -> LvalueRef<CxxVector<T1, T2>>
 where
     CxxVector<T1, T2>: CopyAssignable,
 {
-    CopyAssignable::copy_assign(a0, a1).as_ptr()
+    CopyAssignable::copy_assign(a0, a1)
 }
 
 unsafe fn f106<
@@ -375,7 +375,6 @@ unsafe fn f110<
 }
 
 unsafe fn f114<
-    'a,
     T1: Cpp17EmplaceConstructible<T2, T3, OrphanRuleMarker>
         + Cpp17Erasable<T2>
         + Cpp17MoveInsertable<T2>
@@ -385,8 +384,8 @@ unsafe fn f114<
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: T3,
-) -> &'a mut T1 {
-    &mut *CxxVector::emplace_back(a0, a1)
+) -> LvalueRef<T1> {
+    CxxVector::emplace_back(a0, a1)
 }
 
 unsafe fn f122<
@@ -426,39 +425,44 @@ unsafe fn f116<
     CxxVector::insert_list(a0, a1, a2)
 }
 
-fn f117(a0: *mut bool) -> *mut bool {
-    a0
+unsafe fn f117(ret: *mut VectorBoolReference, a0: LvalueRef<Const<VectorBoolReference>>) {
+    Constructor::construct(ret, (a0,))
 }
 
-unsafe fn f118<T1>(a0: LvalueRef<CxxVector<bool, T1>>, a1: usize) -> *mut bool {
+unsafe fn f118<T1>(ret: *mut VectorBoolReference, a0: LvalueRef<CxxVector<bool, T1>>, a1: usize) {
+    ret.write(VectorBoolReference::new(
+        CxxVector::element(a0, a1).as_ptr(),
+    ))
+}
+
+unsafe fn f119(a0: LvalueRef<VectorBoolReference>, a1: bool) -> LvalueRef<VectorBoolReference> {
+    VectorBoolReference::assign(a0, a1)
+}
+
+unsafe fn f120(
+    a0: LvalueRef<Const<VectorBoolReference>>,
+    a1: bool,
+) -> LvalueRef<Const<VectorBoolReference>> {
+    VectorBoolReference::assign_const(a0, a1)
+}
+
+unsafe fn f121(
+    a0: LvalueRef<VectorBoolReference>,
+    a1: LvalueRef<Const<VectorBoolReference>>,
+) -> LvalueRef<VectorBoolReference> {
+    CopyAssignable::copy_assign(a0, a1)
+}
+
+unsafe fn f123<T1, T2>(a0: LvalueRef<CxxVector<T1, T2>>, a1: usize) -> LvalueRef<T1> {
     CxxVector::element(a0, a1)
 }
 
-unsafe fn f119(a0: *mut bool, a1: bool) -> *mut bool {
-    *a0 = a1;
-    a0
-}
-
-unsafe fn f120(a0: *mut bool, a1: bool) -> *mut bool {
-    *a0 = a1;
-    a0
-}
-
-unsafe fn f121(a0: *mut bool, a1: *mut bool) -> *mut bool {
-    *a0 = *a1;
-    a0
-}
-
-unsafe fn f123<'a, T1, T2>(a0: LvalueRef<CxxVector<T1, T2>>, a1: usize) -> &'a mut T1 {
-    &mut *CxxVector::element(a0, a1)
-}
-
-unsafe fn f124<'a, T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>, a1: usize) -> &'a T1 {
-    &*CxxVector::element_const(a0, a1)
+unsafe fn f124<T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>, a1: usize) -> LvalueRef<Const<T1>> {
+    CxxVector::element_const(a0, a1)
 }
 
 unsafe fn f125<T1>(a0: LvalueRef<Const<CxxVector<bool, T1>>>, a1: usize) -> bool {
-    *CxxVector::element_const(a0, a1)
+    *CxxVector::element_const(a0, a1).as_const_ptr()
 }
 
 unsafe fn f126<T1: Cpp17EqualityComparable, T2: ZeroInitialization + ByteRepr>(
@@ -648,8 +652,8 @@ unsafe fn f145<T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> RandomAccessI
     CxxVector::begin_const(a0)
 }
 
-unsafe fn f146<'a, T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> &'a T1 {
-    &*CxxVector::front_const(a0)
+unsafe fn f146<T1, T2>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> LvalueRef<Const<T1>> {
+    CxxVector::front_const(a0)
 }
 
 unsafe fn f147<T1, T2: AllocatorTraits<SizeType = usize>>(
@@ -706,16 +710,15 @@ unsafe fn f152<
 }
 
 unsafe fn f153<
-    'a,
     T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + CopyAssignable + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: ParameterObject<CxxInitializerList<T1>>,
-) -> &'a mut CxxVector<T1, T2> {
+) -> LvalueRef<CxxVector<T1, T2>> {
     let __this = a0.as_ptr();
     CxxVector::assign_list(LvalueRef::<CxxVector<T1, T2>>::bind(__this), a1);
-    &mut *__this
+    __this.bind_lvalue()
 }
 
 unsafe fn f154<
@@ -771,4 +774,48 @@ unsafe fn f157<
     T3::IteratorCategory: RangeAssignment<T1, T2, T3, T4>,
 {
     CxxVector::assign_iterators(a0, a1, a2)
+}
+
+unsafe fn f158<T1>(
+    ret: *mut VectorBoolIterator<VectorBoolReference>,
+    a0: LvalueRef<CxxVector<bool, T1>>,
+) {
+    ret.write(VectorBoolIterator::from_vector_iterator(CxxVector::begin(
+        a0,
+    )))
+}
+
+unsafe fn f159<T1>(ret: *mut VectorBoolIterator<bool>, a0: LvalueRef<Const<CxxVector<bool, T1>>>) {
+    ret.write(VectorBoolIterator::from_vector_iterator(
+        CxxVector::begin_const(a0),
+    ))
+}
+
+unsafe fn f160<T1>(
+    ret: *mut VectorBoolIterator<VectorBoolReference>,
+    a0: LvalueRef<CxxVector<bool, T1>>,
+) {
+    ret.write(VectorBoolIterator::from_vector_iterator(CxxVector::end(a0)))
+}
+
+unsafe fn f161<T1>(ret: *mut VectorBoolIterator<bool>, a0: LvalueRef<Const<CxxVector<bool, T1>>>) {
+    ret.write(VectorBoolIterator::from_vector_iterator(
+        CxxVector::end_const(a0),
+    ))
+}
+
+unsafe fn f162<T1>(ret: *mut VectorBoolIterator<bool>, a0: LvalueRef<Const<CxxVector<bool, T1>>>) {
+    ret.write(VectorBoolIterator::from_vector_iterator(
+        CxxVector::begin_const(a0),
+    ))
+}
+
+unsafe fn f163<T1>(ret: *mut VectorBoolIterator<bool>, a0: LvalueRef<Const<CxxVector<bool, T1>>>) {
+    ret.write(VectorBoolIterator::from_vector_iterator(
+        CxxVector::end_const(a0),
+    ))
+}
+
+unsafe fn f164(a0: LvalueRef<VectorBoolReference>) {
+    VectorBoolReference::flip(a0)
 }

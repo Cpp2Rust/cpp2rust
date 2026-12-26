@@ -308,6 +308,8 @@ unsigned GetCtorIndex(clang::CXXConstructorDecl *ctor);
 
 unsigned GetDeclaredCtorIndex(const clang::CXXConstructorDecl *ctor);
 
+bool IsReferredObjectType(clang::QualType type);
+
 bool IsReferenceToObject(clang::QualType type);
 
 std::optional<std::string> GetInitMethod(const clang::FunctionDecl *decl);

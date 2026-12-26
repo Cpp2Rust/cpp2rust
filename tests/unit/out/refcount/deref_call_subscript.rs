@@ -29,7 +29,9 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    CxxVector::element((({ get_1() }).as_pointer()).bind_lvalue(), (1_usize)).write(4_u8);
+    (CxxVector::element((({ get_1() }).as_pointer()).bind_lvalue(), (1_usize)))
+        .as_pointer()
+        .write(4_u8);
     let v: Value<Option<Value<CxxVector<u8>>>> = Rc::new(RefCell::new(
         ({
             let __p = Ptr::alloc(<CxxVector<u8>>::zero_init());
@@ -39,15 +41,23 @@ fn main_0() -> i32 {
         .to_owned_opt(),
     ));
     let _dtor_v = DestroyGuard::new(&v);
-    CxxVector::element(({ (*v.borrow()).as_pointer() }).bind_lvalue(), (2_usize)).write(5_u8);
+    (CxxVector::element(
+        (({ (*v.borrow()).as_pointer().bind_lvalue() }).as_pointer()).bind_lvalue(),
+        (2_usize),
+    ))
+    .as_pointer()
+    .write(5_u8);
     assert!(
         (((CxxVector::element((({ get_1() }).as_pointer()).bind_lvalue(), (1_usize)).read())
             as i32)
             == 4)
     );
     assert!(
-        (((CxxVector::element(({ (*v.borrow()).as_pointer() }).bind_lvalue(), (2_usize)).read())
-            as i32)
+        (((CxxVector::element(
+            (({ (*v.borrow()).as_pointer().bind_lvalue() }).as_pointer()).bind_lvalue(),
+            (2_usize)
+        )
+        .read()) as i32)
             == 5)
     );
     return 0;

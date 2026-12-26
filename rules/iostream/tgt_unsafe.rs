@@ -28,16 +28,16 @@ unsafe fn t6() -> *mut std::fs::File {
     libcc2rs::cin_unsafe()
 }
 
-unsafe fn f1() -> *mut ::std::fs::File {
-    libcc2rs::cout_unsafe()
+unsafe fn f1() -> LvalueRef<::std::fs::File> {
+    libcc2rs::cout_unsafe().bind_lvalue()
 }
 
-unsafe fn f2() -> *mut ::std::fs::File {
-    libcc2rs::cerr_unsafe()
+unsafe fn f2() -> LvalueRef<::std::fs::File> {
+    libcc2rs::cerr_unsafe().bind_lvalue()
 }
 
-unsafe fn f3() -> *mut ::std::fs::File {
-    libcc2rs::cin_unsafe()
+unsafe fn f3() -> LvalueRef<::std::fs::File> {
+    libcc2rs::cin_unsafe().bind_lvalue()
 }
 
 unsafe fn f4(a0: LvalueRef<::std::fs::File>) -> i32 {

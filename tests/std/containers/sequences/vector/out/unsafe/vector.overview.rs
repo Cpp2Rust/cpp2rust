@@ -15,7 +15,7 @@ pub unsafe fn test_0() {
                 .bind_parameter_object(),
         )
     ));
-    let mut x: i32 = (*CxxVector::element((&mut v).bind_lvalue(), (1_usize)));
+    let mut x: i32 = (CxxVector::element((&mut v).bind_lvalue(), (1_usize)).read());
     assert!(((x) == (2)));
 }
 pub unsafe fn test_1() {
@@ -40,7 +40,7 @@ pub unsafe fn test_1() {
     ));
     assert!(
         (((CxxVector::size((&mut w).bind_lvalue_const())) == (2_usize))
-            && ((*CxxVector::element((&mut w).bind_lvalue(), (1_usize))) == (5)))
+            && ((CxxVector::element((&mut w).bind_lvalue(), (1_usize)).read()) == (5)))
     );
 }
 pub unsafe fn test_2() {
@@ -53,7 +53,7 @@ pub unsafe fn test_2() {
     ));
     let mut p: *mut i32 = CxxVector::data((&mut v).bind_lvalue());
     (*p) = 7;
-    assert!(((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))) == (7)));
+    assert!(((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).read()) == (7)));
     p.prefix_inc();
     assert!(((*p) == (2)));
 }
@@ -76,10 +76,11 @@ pub unsafe fn test_4() {
                 .bind_parameter_object(),
         )
     ));
-    let r: *mut i32 = &mut (*CxxVector::element((&mut v).bind_lvalue(), (1_usize)));
+    let r: *mut i32 =
+        &mut (*((CxxVector::element((&mut v).bind_lvalue(), (1_usize))).as_ptr() as *mut i32));
     (*r) = 8;
-    assert!(((*CxxVector::element((&mut v).bind_lvalue(), (1_usize))) == (8)));
-    (*CxxVector::element((&mut v).bind_lvalue(), (1_usize))) = 9;
+    assert!(((CxxVector::element((&mut v).bind_lvalue(), (1_usize)).read()) == (8)));
+    (*((CxxVector::element((&mut v).bind_lvalue(), (1_usize))).as_ptr() as *mut i32)) = 9;
     assert!(((*r) == (9)));
 }
 pub unsafe fn test_5() {
@@ -90,9 +91,10 @@ pub unsafe fn test_5() {
                 .bind_parameter_object(),
         )
     ));
-    let r: *const i32 = &(*CxxVector::element((&mut v).bind_lvalue(), (2_usize)));
+    let r: *const i32 =
+        &(*((CxxVector::element((&mut v).bind_lvalue(), (2_usize))).as_ptr() as *mut i32));
     assert!(((*r) == (3)));
-    (*CxxVector::element((&mut v).bind_lvalue(), (2_usize))) = 6;
+    (*((CxxVector::element((&mut v).bind_lvalue(), (2_usize))).as_ptr() as *mut i32)) = 6;
     assert!(((*r) == (6)));
 }
 pub unsafe fn test_6() {
@@ -126,17 +128,13 @@ pub unsafe fn test_8() {
     ));
     let mut it: RandomAccessIterator<i32> = CxxVector::begin((&mut v).bind_lvalue());
     (*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32)) = 5;
-    assert!(((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))) == (5)));
-    PrefixIncrement::prefix_increment((&mut it).bind_lvalue()).as_ptr();
-    assert!(
-        ((*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32))
-            == (2))
-    );
+    assert!(((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).read()) == (5)));
+    PrefixIncrement::prefix_increment((&mut it).bind_lvalue());
+    assert!(((Indirection::indirection((&mut it).bind_lvalue_const()).read()) == (2)));
     AdditionAssignment::addition_assignment(
         (&mut it).bind_lvalue(),
         (&(2_isize)).bind_lvalue_const(),
-    )
-    .as_ptr();
+    );
     assert!(
         (Cpp17EqualityComparable::is_equal(
             (&mut it).bind_lvalue_const(),
@@ -153,20 +151,13 @@ pub unsafe fn test_9() {
         )
     ));
     let mut it: RandomAccessIterator<i32> = CxxVector::begin_const((&mut v).bind_lvalue_const());
-    assert!(
-        ((*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *const i32))
-            == (1))
-    );
-    PrefixIncrement::prefix_increment((&mut it).bind_lvalue()).as_ptr();
-    assert!(
-        ((*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *const i32))
-            == (2))
-    );
+    assert!(((Indirection::indirection((&mut it).bind_lvalue_const()).read()) == (1)));
+    PrefixIncrement::prefix_increment((&mut it).bind_lvalue());
+    assert!(((Indirection::indirection((&mut it).bind_lvalue_const()).read()) == (2)));
     AdditionAssignment::addition_assignment(
         (&mut it).bind_lvalue(),
         (&(2_isize)).bind_lvalue_const(),
-    )
-    .as_ptr();
+    );
     assert!(
         (Cpp17EqualityComparable::is_equal(
             (&mut it).bind_lvalue_const(),

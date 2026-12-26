@@ -87,10 +87,12 @@ pub fn test_4() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    let r: Ptr<i32> = CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize));
+    let r: Ptr<i32> = (CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize))).as_pointer();
     r.write(8);
     assert!(((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).read()) == 8));
-    CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).write(9);
+    (CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)))
+        .as_pointer()
+        .write(9);
     assert!(((r.read()) == 9));
 }
 pub fn test_5() {
@@ -103,9 +105,11 @@ pub fn test_5() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    let r: Ptr<i32> = CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize));
+    let r: Ptr<i32> = (CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize))).as_pointer();
     assert!(((r.read()) == 3));
-    CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize)).write(6);
+    (CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize)))
+        .as_pointer()
+        .write(6);
     assert!(((r.read()) == 6));
 }
 pub fn test_6() {
@@ -148,20 +152,14 @@ pub fn test_8() {
         .as_pointer()
         .write(5);
     assert!(((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).read()) == 5));
-    PrefixIncrement::prefix_increment((it.as_pointer()).bind_lvalue()).as_pointer();
-    assert!(
-        (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
-            .as_pointer()
-            .read())
-            == 2)
-    );
+    PrefixIncrement::prefix_increment((it.as_pointer()).bind_lvalue());
+    assert!(((Indirection::indirection((it.as_pointer()).bind_lvalue_const()).read()) == 2));
     {
         let __n: Value<isize> = Rc::new(RefCell::new((2_isize)));
         AdditionAssignment::addition_assignment(
             (it.as_pointer()).bind_lvalue(),
             __n.as_pointer().bind_lvalue_const(),
         )
-        .as_pointer()
     };
     assert!(
         (Cpp17EqualityComparable::is_equal(
@@ -184,26 +182,15 @@ pub fn test_9() {
     let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin_const(
         (v.as_pointer()).bind_lvalue_const(),
     )));
-    assert!(
-        (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
-            .as_pointer()
-            .read())
-            == 1)
-    );
-    PrefixIncrement::prefix_increment((it.as_pointer()).bind_lvalue()).as_pointer();
-    assert!(
-        (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
-            .as_pointer()
-            .read())
-            == 2)
-    );
+    assert!(((Indirection::indirection((it.as_pointer()).bind_lvalue_const()).read()) == 1));
+    PrefixIncrement::prefix_increment((it.as_pointer()).bind_lvalue());
+    assert!(((Indirection::indirection((it.as_pointer()).bind_lvalue_const()).read()) == 2));
     {
         let __n: Value<isize> = Rc::new(RefCell::new((2_isize)));
         AdditionAssignment::addition_assignment(
             (it.as_pointer()).bind_lvalue(),
             __n.as_pointer().bind_lvalue_const(),
         )
-        .as_pointer()
     };
     assert!(
         (Cpp17EqualityComparable::is_equal(

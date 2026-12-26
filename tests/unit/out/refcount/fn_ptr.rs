@@ -53,7 +53,12 @@ pub fn add_to_total_8(mut x: i32) {
 }
 pub fn pair_sum_9(p: ParameterObject<(Value<i32>, Value<i32>)>) -> i32 {
     let p = p.as_pointer();
-    return ((*(*p.upgrade().deref()).0.borrow()) + (*(*p.upgrade().deref()).1.borrow()));
+    return ((({ (*p.upgrade().deref()).0.as_pointer().bind_lvalue_const() })
+        .as_pointer()
+        .read())
+        + (({ (*p.upgrade().deref()).1.as_pointer().bind_lvalue_const() })
+            .as_pointer()
+            .read()));
 }
 pub fn string_size_10(s: ParameterObject<Vec<i8>>) -> usize {
     let s = s.as_pointer();
@@ -191,7 +196,12 @@ fn main_0() -> i32 {
         ({
             let __a = libcc2rs::PartialOrdering::from(({ (*op.upgrade().deref()) }));
             let __b = libcc2rs::PartialOrdering::from(
-                ({ (*libcc2rs::strong_ordering_less().upgrade().deref()) }),
+                ({
+                    (*(libcc2rs::strong_ordering_less())
+                        .as_pointer()
+                        .upgrade()
+                        .deref())
+                }),
             );
             libcc2rs::is_lt(__a) == libcc2rs::is_lt(__b)
                 && libcc2rs::is_eq(__a) == libcc2rs::is_eq(__b)

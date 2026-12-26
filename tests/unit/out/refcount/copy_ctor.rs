@@ -340,7 +340,10 @@ fn main_0() -> i32 {
         (a.as_pointer()).bind_lvalue_const(),
     );
     assert!(
-        (CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.v) == 1)
+        ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)))
+            .as_pointer()
+            .with(|__s| __s.v)
+            == 1)
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 10));
     object!(i1, Ignored::constructor_1(1));
@@ -411,7 +414,9 @@ fn main_0() -> i32 {
         }
     });
     assert!(
-        ((CxxVector::element((range.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.v)
+        (((CxxVector::element((range.as_pointer()).bind_lvalue(), (0_usize)))
+            .as_pointer()
+            .with(|__s| __s.v)
             == 1)
             && (copies_0.with(|rc| *rc.borrow()) == (before + 2)))
     );
@@ -434,13 +439,18 @@ fn main_0() -> i32 {
     );
     assert!(
         (({
-            CxxVector::element((selfs.as_pointer()).bind_lvalue(), (0_usize))
+            (CxxVector::element((selfs.as_pointer()).bind_lvalue(), (0_usize)))
+                .as_pointer()
                 .with(|__s| __s.self_.clone())
-        } == { (CxxVector::element((selfs.as_pointer()).bind_lvalue(), (0_usize))) })
-            && ({
-                CxxVector::element((selfs.as_pointer()).bind_lvalue(), (1_usize))
-                    .with(|__s| __s.self_.clone())
-            } == { (CxxVector::element((selfs.as_pointer()).bind_lvalue(), (1_usize))) }))
+        } == {
+            ((CxxVector::element((selfs.as_pointer()).bind_lvalue(), (0_usize))).as_pointer())
+        }) && ({
+            (CxxVector::element((selfs.as_pointer()).bind_lvalue(), (1_usize)))
+                .as_pointer()
+                .with(|__s| __s.self_.clone())
+        } == {
+            ((CxxVector::element((selfs.as_pointer()).bind_lvalue(), (1_usize))).as_pointer())
+        }))
     );
     object!(temps, (CxxVector<Counted>), |temps| Constructor::construct(
         (temps.clone()),
@@ -455,7 +465,9 @@ fn main_0() -> i32 {
         )
     };
     assert!(
-        ((CxxVector::element((temps.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.v)
+        (((CxxVector::element((temps.as_pointer()).bind_lvalue(), (0_usize)))
+            .as_pointer()
+            .with(|__s| __s.v)
             == 30)
             && (copies_0.with(|rc| *rc.borrow()) == (before + 3)))
     );

@@ -20,12 +20,19 @@ fn f8(a0: Option<Box<dyn std::any::Any>>) -> bool {
     a0.is_some()
 }
 
-unsafe fn f14<T1: ConstructibleFrom<T2, OrphanRuleMarker> + ZeroInitialization + 'static, T2>(
+unsafe fn f14<T1: Decay + 'static, T2>(
     a0: &mut Option<Box<dyn std::any::Any>>,
     a1: T2,
-) -> &mut T1 {
-    *a0 = Some(new_object::<T1, _, _>(a1));
-    a0.as_mut().unwrap().downcast_mut::<T1>().unwrap()
+) -> LvalueRef<DecayT<T1>>
+where
+    <T1 as Decay>::Type: ConstructibleFrom<T2, OrphanRuleMarker> + ZeroInitialization,
+{
+    *a0 = Some(new_object::<DecayT<T1>, _, _>(a1));
+    a0.as_mut()
+        .unwrap()
+        .downcast_mut::<DecayT<T1>>()
+        .unwrap()
+        .bind_lvalue()
 }
 
 unsafe fn f19<T1: 'static>(a0: *mut Option<Box<dyn std::any::Any>>) -> *mut T1 {
@@ -39,8 +46,9 @@ unsafe fn f19<T1: 'static>(a0: *mut Option<Box<dyn std::any::Any>>) -> *mut T1 {
     }
 }
 
-unsafe fn f27<T1: ConstructibleFrom<T2, OrphanRuleMarker> + ZeroInitialization + 'static, T2>(
-    a0: T2,
-) -> Option<Box<dyn std::any::Any>> {
-    Some(new_object::<T1, _, _>(a0))
+unsafe fn f27<T1: Decay + 'static, T2>(a0: T2) -> Option<Box<dyn std::any::Any>>
+where
+    <T1 as Decay>::Type: ConstructibleFrom<T2, OrphanRuleMarker> + ZeroInitialization,
+{
+    Some(new_object::<DecayT<T1>, _, _>(a0))
 }

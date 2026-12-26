@@ -76,7 +76,9 @@ unsafe fn f3<
     a0: ParameterObject<T1>,
     a1: ParameterObject<T1>,
     a2: T2,
-) {
+) where
+    <T1 as Indirection>::IndirectionResult: RemoveCvref<Type = T3>,
+{
     let __it = a0.as_ptr();
     let __last = a1.as_ptr();
     while NotEqualComparable::is_not_equal(__it.bind_lvalue_const(), __last.bind_lvalue_const())
@@ -101,7 +103,7 @@ unsafe fn f6<T1: CppRandomAccessIterator<T3>, T2, T3>(
 }
 
 unsafe fn f8<
-    T1: CppInputIterator<T2>,
+    T1: CppForwardIterator<T2>,
     T2: LessThanComparable<
             T2,
             <T1 as Indirection>::IndirectionResult,
@@ -138,7 +140,7 @@ unsafe fn f9<T1: MoveConstructible + MoveAssignable + Destructible>(
 }
 
 unsafe fn f10<
-    T1: CppInputIterator<T2> + Indirection<IndirectionResult = LvalueRef<T2>>,
+    T1: CppForwardIterator<T2>,
     T2: Cpp17EqualityComparable<T2, LvalueRef<T2>, LvalueRef<T2>> + AssignableFrom<LvalueRef<T2>>,
 >(
     ret: *mut T1,
@@ -171,7 +173,7 @@ unsafe fn f10<
 }
 
 unsafe fn f12<
-    T1: CppInputIterator<T3> + Indirection<IndirectionResult = LvalueRef<T3>>,
+    T1: CppForwardIterator<T3>,
     T2: ZeroInitialization,
     T3: AssignableFrom<LvalueRef<Const<T2>>>,
 >(
@@ -213,23 +215,23 @@ where
     a2
 }
 
-unsafe fn f16<T1: LessThanComparable>(a0: *const T1, a1: *const T1) -> *const T1 {
+unsafe fn f16<T1: LessThanComparable>(a0: *const T1, a1: *const T1) -> LvalueRef<Const<T1>> {
     let __a: *const _ = a0;
     let __b: *const _ = a1;
     if LessThanComparable::is_less(__b.bind_lvalue_const(), __a.bind_lvalue_const()) {
-        __b
+        __b.bind_lvalue_const()
     } else {
-        __a
+        __a.bind_lvalue_const()
     }
 }
 
-unsafe fn f17<T1: LessThanComparable>(a0: *const T1, a1: *const T1) -> *const T1 {
+unsafe fn f17<T1: LessThanComparable>(a0: *const T1, a1: *const T1) -> LvalueRef<Const<T1>> {
     let __a: *const _ = a0;
     let __b: *const _ = a1;
     if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
-        __b
+        __b.bind_lvalue_const()
     } else {
-        __a
+        __a.bind_lvalue_const()
     }
 }
 

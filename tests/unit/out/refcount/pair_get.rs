@@ -8,11 +8,23 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn second_of_0(p: LvalueRef<Const<(Value<f64>, Value<i32>)>>) -> i32 {
     let p = p.as_pointer();
-    return (({ (*p.upgrade().deref()).get_value::<1>().as_pointer() }).read());
+    return (({
+        (*p.upgrade().deref())
+            .get_value::<1>()
+            .as_pointer()
+            .bind_lvalue_const()
+    })
+    .read());
 }
 pub fn first_of_1(p: LvalueRef<Const<(Value<f64>, Value<i32>)>>) -> f64 {
     let p = p.as_pointer();
-    return (({ (*p.upgrade().deref()).get_value::<0>().as_pointer() }).read());
+    return (({
+        (*p.upgrade().deref())
+            .get_value::<0>()
+            .as_pointer()
+            .bind_lvalue_const()
+    })
+    .read());
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -23,8 +35,8 @@ fn main_0() -> i32 {
         Rc::new(RefCell::new((1.5_f64))),
         Rc::new(RefCell::new((2))),
     )));
-    assert!(((({ (*p.borrow()).get_value::<0>().as_pointer() }).read()) == 1.5_f64));
-    assert!(((({ (*p.borrow()).get_value::<1>().as_pointer() }).read()) == 2));
+    assert!(((({ (*p.borrow()).get_value::<0>().as_pointer().bind_lvalue() }).read()) == 1.5_f64));
+    assert!(((({ (*p.borrow()).get_value::<1>().as_pointer().bind_lvalue() }).read()) == 2));
     assert!((({ first_of_1(LvalueRef::bind(p.as_pointer()),) }) == 1.5_f64));
     assert!((({ second_of_0(LvalueRef::bind(p.as_pointer()),) }) == 2));
     return 0;

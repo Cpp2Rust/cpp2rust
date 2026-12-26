@@ -75,9 +75,9 @@ unsafe fn main_0() -> i32 {
     );
     let mut m: Map<i32, (i32, f64)> = Map::new();
     let _dtor_m = DestroyGuard::new(&raw mut m);
-    (*(m).subscript_move((&mut (1)), || 0_f64)) = 1_f64;
-    (*(m).subscript_move((&mut (2)), || 0_f64)) = 2_f64;
-    (*(m).subscript_move((&mut (3)), || 0_f64)) = 3_f64;
+    (*(((m).subscript_move((&mut (1)), || 0_f64)).as_ptr() as *mut f64)) = 1_f64;
+    (*(((m).subscript_move((&mut (2)), || 0_f64)).as_ptr() as *mut f64)) = 2_f64;
+    (*(((m).subscript_move((&mut (3)), || 0_f64)).as_ptr() as *mut f64)) = 3_f64;
     let mut m_begin: BidirectionalIterator<(i32, f64)> = (m).begin();
     let mut m_end: BidirectionalIterator<(i32, f64)> = (m).end();
     let mut m_result_true: bool = NotEqualComparable::is_not_equal(

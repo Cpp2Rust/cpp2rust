@@ -159,9 +159,11 @@ fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
             'for_body: {
-                CxxVector::element((v2.as_pointer()).bind_lvalue(), (i as usize)).with_mut(|__v| {
-                    __v.prefix_inc();
-                });
+                (CxxVector::element((v2.as_pointer()).bind_lvalue(), (i as usize)))
+                    .as_pointer()
+                    .with_mut(|__v| {
+                        __v.prefix_inc();
+                    });
             }
             i.prefix_inc();
         }
@@ -217,14 +219,16 @@ fn main_0() -> i32 {
             'for_body: {
                 assert!(
                     (CxxVector::size(
-                        (CxxVector::element((m1.as_pointer()).bind_lvalue(), (i as usize)))
-                            .bind_lvalue_const()
+                        ((CxxVector::element((m1.as_pointer()).bind_lvalue(), (i as usize)))
+                            .as_pointer())
+                        .bind_lvalue_const()
                     ) == 10_usize)
                 );
                 assert!(
                     (CxxVector::size(
-                        (CxxVector::element((m2.as_pointer()).bind_lvalue(), (i as usize)))
-                            .bind_lvalue_const()
+                        ((CxxVector::element((m2.as_pointer()).bind_lvalue(), (i as usize)))
+                            .as_pointer())
+                        .bind_lvalue_const()
                     ) == 10_usize)
                 );
                 {
@@ -233,10 +237,11 @@ fn main_0() -> i32 {
                         'for_body: {
                             assert!(
                                 ((CxxVector::element(
-                                    (CxxVector::element(
+                                    ((CxxVector::element(
                                         (m1.as_pointer()).bind_lvalue(),
                                         (i as usize)
                                     ))
+                                    .as_pointer())
                                     .bind_lvalue(),
                                     (j as usize)
                                 )
@@ -245,10 +250,11 @@ fn main_0() -> i32 {
                             );
                             assert!(
                                 ((CxxVector::element(
-                                    (CxxVector::element(
+                                    ((CxxVector::element(
                                         (m2.as_pointer()).bind_lvalue(),
                                         (i as usize)
                                     ))
+                                    .as_pointer())
                                     .bind_lvalue(),
                                     (j as usize)
                                 )
@@ -271,11 +277,16 @@ fn main_0() -> i32 {
                     let mut j: i32 = 0;
                     'loop_: while (j < 10) {
                         'for_body: {
-                            CxxVector::element(
-                                (CxxVector::element((m2.as_pointer()).bind_lvalue(), (i as usize)))
-                                    .bind_lvalue(),
+                            (CxxVector::element(
+                                ((CxxVector::element(
+                                    (m2.as_pointer()).bind_lvalue(),
+                                    (i as usize),
+                                ))
+                                .as_pointer())
+                                .bind_lvalue(),
                                 (j as usize),
-                            )
+                            ))
+                            .as_pointer()
                             .with_mut(|__v| __v.postfix_inc());
                         }
                         j.prefix_inc();
@@ -291,14 +302,16 @@ fn main_0() -> i32 {
             'for_body: {
                 assert!(
                     (CxxVector::size(
-                        (CxxVector::element((m1.as_pointer()).bind_lvalue(), (i as usize)))
-                            .bind_lvalue_const()
+                        ((CxxVector::element((m1.as_pointer()).bind_lvalue(), (i as usize)))
+                            .as_pointer())
+                        .bind_lvalue_const()
                     ) == 10_usize)
                 );
                 assert!(
                     (CxxVector::size(
-                        (CxxVector::element((m2.as_pointer()).bind_lvalue(), (i as usize)))
-                            .bind_lvalue_const()
+                        ((CxxVector::element((m2.as_pointer()).bind_lvalue(), (i as usize)))
+                            .as_pointer())
+                        .bind_lvalue_const()
                     ) == 10_usize)
                 );
                 {
@@ -307,10 +320,11 @@ fn main_0() -> i32 {
                         'for_body: {
                             assert!(
                                 ((CxxVector::element(
-                                    (CxxVector::element(
+                                    ((CxxVector::element(
                                         (m1.as_pointer()).bind_lvalue(),
                                         (i as usize)
                                     ))
+                                    .as_pointer())
                                     .bind_lvalue(),
                                     (j as usize)
                                 )
@@ -319,10 +333,11 @@ fn main_0() -> i32 {
                             );
                             assert!(
                                 ((CxxVector::element(
-                                    (CxxVector::element(
+                                    ((CxxVector::element(
                                         (m2.as_pointer()).bind_lvalue(),
                                         (i as usize)
                                     ))
+                                    .as_pointer())
                                     .bind_lvalue(),
                                     (j as usize)
                                 )
@@ -344,7 +359,9 @@ fn main_0() -> i32 {
         'loop_: while ((*i.borrow()) < N) {
             'for_body: {
                 let __rhs = (*i.borrow());
-                ({ (*map1.borrow_mut()).subscript((i.as_pointer()), || 0_i32) }).write(__rhs);
+                ({ (*map1.borrow_mut()).subscript((i.as_pointer()), || 0_i32) })
+                    .as_pointer()
+                    .write(__rhs);
             }
             (*i.borrow_mut()).prefix_inc();
         }
@@ -362,9 +379,11 @@ fn main_0() -> i32 {
                             == (*i.borrow()))
                     })
                 );
-                ({ (*map2.borrow_mut()).subscript((i.as_pointer()), || 0_i32) }).with_mut(|__v| {
-                    __v.prefix_inc();
-                });
+                ({ (*map2.borrow_mut()).subscript((i.as_pointer()), || 0_i32) })
+                    .as_pointer()
+                    .with_mut(|__v| {
+                        __v.prefix_inc();
+                    });
             }
             (*i.borrow_mut()).prefix_inc();
         }
@@ -396,12 +415,46 @@ fn main_0() -> i32 {
     object!(pair2, ((Value<i32>, Value<i32>)), |pair2| {
         Constructor::construct((pair2.clone()), ((pair1.as_pointer()).bind_lvalue_const(),))
     });
-    (*(*pair2.borrow()).0.borrow_mut()) = { ((*(*pair2.borrow()).0.borrow()) * 10) };
-    (*(*pair2.borrow()).1.borrow_mut()) = { ((*(*pair2.borrow()).1.borrow()) * 10) };
-    assert!(({ ((*(*pair2.borrow()).0.borrow()) == 10) }));
-    assert!(({ ((*(*pair2.borrow()).1.borrow()) == 20) }));
-    assert!(({ ((*(*pair1.borrow()).0.borrow()) == 1) }));
-    assert!(({ ((*(*pair1.borrow()).1.borrow()) == 2) }));
+    ({ (*pair2.borrow()).0.as_pointer().bind_lvalue_const() })
+        .as_pointer()
+        .write(
+            ((({ (*pair2.borrow()).0.as_pointer().bind_lvalue_const() })
+                .as_pointer()
+                .read())
+                * 10),
+        );
+    ({ (*pair2.borrow()).1.as_pointer().bind_lvalue_const() })
+        .as_pointer()
+        .write(
+            ((({ (*pair2.borrow()).1.as_pointer().bind_lvalue_const() })
+                .as_pointer()
+                .read())
+                * 10),
+        );
+    assert!(
+        ((({ (*pair2.borrow()).0.as_pointer().bind_lvalue_const() })
+            .as_pointer()
+            .read())
+            == 10)
+    );
+    assert!(
+        ((({ (*pair2.borrow()).1.as_pointer().bind_lvalue_const() })
+            .as_pointer()
+            .read())
+            == 20)
+    );
+    assert!(
+        ((({ (*pair1.borrow()).0.as_pointer().bind_lvalue_const() })
+            .as_pointer()
+            .read())
+            == 1)
+    );
+    assert!(
+        ((({ (*pair1.borrow()).1.as_pointer().bind_lvalue_const() })
+            .as_pointer()
+            .read())
+            == 2)
+    );
     let pair3: Value<(Value<CxxVector<i32>>, Value<i32>)> = Rc::new(RefCell::new((
         Rc::new(RefCell::new(
             ({
@@ -418,18 +471,36 @@ fn main_0() -> i32 {
         Constructor::construct((pair4.clone()), ((pair3.as_pointer()).bind_lvalue_const(),))
     });
     CxxVector::push_back_rvalue(
-        ({ (*pair4.borrow()).0.as_pointer() }).bind_lvalue(),
+        (({ (*pair4.borrow()).0.as_pointer().bind_lvalue_const() }).as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
     );
-    (*(*pair4.borrow()).1.borrow_mut()) = 1;
+    ({ (*pair4.borrow()).1.as_pointer().bind_lvalue_const() })
+        .as_pointer()
+        .write(1);
     assert!(
-        (CxxVector::size(({ (*pair4.borrow()).0.as_pointer() }).bind_lvalue_const()) == 1_usize)
+        (CxxVector::size(
+            (({ (*pair4.borrow()).0.as_pointer().bind_lvalue_const() }).as_pointer())
+                .bind_lvalue_const()
+        ) == 1_usize)
     );
-    assert!(({ ((*(*pair4.borrow()).1.borrow()) == 1) }));
     assert!(
-        (CxxVector::size(({ (*pair3.borrow()).0.as_pointer() }).bind_lvalue_const()) == 0_usize)
+        ((({ (*pair4.borrow()).1.as_pointer().bind_lvalue_const() })
+            .as_pointer()
+            .read())
+            == 1)
     );
-    assert!(({ ((*(*pair3.borrow()).1.borrow()) == 0) }));
+    assert!(
+        (CxxVector::size(
+            (({ (*pair3.borrow()).0.as_pointer().bind_lvalue_const() }).as_pointer())
+                .bind_lvalue_const()
+        ) == 0_usize)
+    );
+    assert!(
+        ((({ (*pair3.borrow()).1.as_pointer().bind_lvalue_const() })
+            .as_pointer()
+            .read())
+            == 0)
+    );
     let s1: Value<Vec<i8>> = Rc::new(RefCell::new(
         vec![('a' as i8); (3_usize) as usize]
             .iter()
@@ -462,8 +533,7 @@ fn main_0() -> i32 {
     CopyAssignable::copy_assign(
         (v4.as_pointer()).bind_lvalue(),
         (v2.as_pointer()).bind_lvalue_const(),
-    )
-    .as_pointer();
+    );
     {
         let mut i: i32 = 0;
         'loop_: while (i < N) {
@@ -472,9 +542,11 @@ fn main_0() -> i32 {
                     ((CxxVector::element((v4.as_pointer()).bind_lvalue(), (i as usize)).read())
                         == (i + 1))
                 );
-                CxxVector::element((v4.as_pointer()).bind_lvalue(), (i as usize)).with_mut(|__v| {
-                    __v.prefix_inc();
-                });
+                (CxxVector::element((v4.as_pointer()).bind_lvalue(), (i as usize)))
+                    .as_pointer()
+                    .with_mut(|__v| {
+                        __v.prefix_inc();
+                    });
             }
             i.prefix_inc();
         }
