@@ -1098,10 +1098,6 @@ protected:
   // Moves the value out of `arg`, leaving a default value behind.
   virtual std::string ConvertTake(clang::Expr *arg);
 
-  bool IsImplicitReturnMove(clang::Expr *arg) const;
-
-  std::string GetMovedFromValue(clang::QualType type);
-
   virtual std::string ConvertMoveThroughPointer(clang::QualType type,
                                                 const std::string &ptr);
 

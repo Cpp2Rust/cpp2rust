@@ -7106,43 +7106,13 @@ std::string Converter::ConvertBorrowMut(clang::Expr *arg) {
 }
 
 std::string Converter::ConvertTake(clang::Expr *arg) {
-  auto moved_from =
-      IsImplicitReturnMove(arg) ? "" : GetMovedFromValue(arg->getType());
   auto lvalue = ConvertLValue(arg);
   MarkFresh();
-  if (!moved_from.empty()) {
-    return std::format("std::mem::replace(&mut {}, {})", std::move(lvalue),
-                       std::move(moved_from));
-  }
   return std::format("std::mem::take(&mut {})", std::move(lvalue));
-}
-
-bool Converter::IsImplicitReturnMove(clang::Expr *arg) const {
-  auto *returned = return_value_ ? return_value_->IgnoreImplicit() : nullptr;
-  auto *ctor = clang::dyn_cast_or_null<clang::CXXConstructExpr>(returned);
-  if (!ctor || !ctor->getConstructor()->isMoveConstructor() ||
-      ctor->getArg(0)->IgnoreParenImpCasts() != arg->IgnoreParenImpCasts()) {
-    return false;
-  }
-  auto *ref = clang::dyn_cast<clang::DeclRefExpr>(arg->IgnoreParenImpCasts());
-  auto *var = ref ? clang::dyn_cast<clang::VarDecl>(ref->getDecl()) : nullptr;
-  return var && var->hasLocalStorage() && !var->getType()->isReferenceType();
-}
-
-std::string Converter::GetMovedFromValue(clang::QualType type) {
-  if (!IsStdDecl(type->getAsCXXRecordDecl(), "basic_string")) {
-    return {};
-  }
-  // A string is translated as a vector that ends with a null terminator, so an
-  // empty vector is not a valid empty string.
-  return Mapper::MapInitializer(*this, type);
 }
 
 std::string Converter::ConvertMoveThroughPointer(clang::QualType type,
                                                  const std::string &ptr) {
-  if (auto moved_from = GetMovedFromValue(type); !moved_from.empty()) {
-    return std::format("std::mem::replace(&mut *{}, {})", ptr, moved_from);
-  }
   return std::format("cpp_move!({})", ptr);
 }
 
