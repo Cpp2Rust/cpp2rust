@@ -122,7 +122,7 @@ impl Owner {
     pub fn value(this: LvalueRef<Self>) -> LvalueRef<Const<i32>> {
         let this = this.as_pointer();
         return LvalueRef::bind(field_ptr!(
-            (this.with(|__s| __s.ptr.clone())).as_pointer(),
+            ({ ((*this.upgrade().deref()).ptr).as_pointer() }),
             n
         ));
     }

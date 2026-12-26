@@ -285,8 +285,6 @@ bool IsConvertibleFunctionDecl(const clang::FunctionDecl *decl);
 
 bool IsStdDecl(const clang::NamedDecl *decl, llvm::StringRef name);
 
-bool IsUniquePtr(clang::QualType type);
-
 bool IsCallToOstream(clang::CallExpr *expr);
 
 bool IsCDecl(const clang::NamedDecl *decl, llvm::StringRef name);

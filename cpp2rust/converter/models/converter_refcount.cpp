@@ -1895,11 +1895,9 @@ void ConverterRefCount::ConvertInlineField(clang::MemberExpr *expr) {
     return;
   }
 
-  // Pointers, and unique_ptr, which holds a Value, are copied out too, as is
-  // any field that is copied.
+  // Pointers are copied out too, as is any field that is copied.
   if (isRValue() && !record_ptr_ &&
-      (TypeIsCopyable(type) || type->isPointerType() || IsUniquePtr(type) ||
-       expr == copied_expr_)) {
+      (TypeIsCopyable(type) || type->isPointerType() || expr == copied_expr_)) {
     // A pointer in an unboxed struct is used in place, like a pointer
     // variable, and only copied when needed.
     if (type->isPointerType() && IsUnboxedPlace(expr)) {

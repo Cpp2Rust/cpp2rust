@@ -845,8 +845,8 @@ fn main_0() -> i32 {
         (o2.as_pointer()).bind_lvalue(),
     );
     assert!(
-        (((({ (*o1.borrow()).p.clone() }).as_pointer().read()) == 2)
-            && ((({ (*o2.borrow()).p.clone() }).as_pointer().read()) == 1))
+        (((({ ((*o1.borrow()).p).as_pointer() }).read()) == 2)
+            && ((({ ((*o2.borrow()).p).as_pointer() }).read()) == 1))
     );
     return copies_0.with(|rc| *rc.borrow());
 }

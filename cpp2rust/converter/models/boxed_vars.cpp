@@ -18,9 +18,9 @@
 namespace cpp2rust {
 namespace {
 // Whether decl may be stored without a Value, if its address is not taken:
-// scalars, arrays of non-arrays, user-defined structs, unique_ptrs and
-// iterators translated to pointers, unless they have a destructor, which is
-// called with a pointer to them.
+// scalars, arrays of non-arrays, user-defined structs, and iterators
+// translated to pointers, unless they have a destructor, which is called with
+// a pointer to them.
 bool CanUnbox(clang::ASTContext &ctx, const clang::VarDecl *decl) {
   auto type = GetConvertedVarType(decl);
   if (TypeNeedsDestruction(type)) {
@@ -31,7 +31,7 @@ bool CanUnbox(clang::ASTContext &ctx, const clang::VarDecl *decl) {
       return false;
     }
   } else if (type->isStructureOrClassType()) {
-    if (!IsUserDefinedDecl(type->getAsRecordDecl()) && !IsUniquePtr(type) &&
+    if (!IsUserDefinedDecl(type->getAsRecordDecl()) &&
         !RuleRegistry::MapsToRefcountPointer(ctx, type)) {
       return false;
     }
