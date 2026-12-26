@@ -7051,9 +7051,9 @@ std::string Converter::ConvertPlaceholder(clang::Expr *expr, clang::Expr *arg,
 
   if (ph_ctx.access == TranslationRule::Access::kMove) {
     if (MovesFromArg(expr, ph_ctx.arg_idx, arg)) {
-      auto ptr = ConvertPointer(arg);
-      MarkFresh();
-      return ConvertMoveThroughPointer(arg->getType(), ptr);
+      if (auto moved = ConvertMoveConstruction(arg)) {
+        return *moved;
+      }
     }
     return ConvertFreshRValue(arg, ph_ctx.implicit_convert_to);
   }
@@ -7109,11 +7109,6 @@ std::string Converter::ConvertTake(clang::Expr *arg) {
   auto lvalue = ConvertLValue(arg);
   MarkFresh();
   return std::format("std::mem::take(&mut {})", std::move(lvalue));
-}
-
-std::string Converter::ConvertMoveThroughPointer(clang::QualType type,
-                                                 const std::string &ptr) {
-  return std::format("cpp_move!({})", ptr);
 }
 
 std::string Converter::ConvertCopyThroughPointer(const std::string &ptr) {

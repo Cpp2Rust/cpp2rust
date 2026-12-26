@@ -1098,9 +1098,6 @@ protected:
   // Moves the value out of `arg`, leaving a default value behind.
   virtual std::string ConvertTake(clang::Expr *arg);
 
-  virtual std::string ConvertMoveThroughPointer(clang::QualType type,
-                                                const std::string &ptr);
-
   // A copy of the object that ptr points to, by its copy constructor.
   virtual std::string ConvertCopyThroughPointer(const std::string &ptr);
 

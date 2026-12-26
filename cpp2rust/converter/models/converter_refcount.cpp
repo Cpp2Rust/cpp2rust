@@ -3141,12 +3141,6 @@ std::string ConverterRefCount::ConvertBorrowMut(clang::Expr *arg) {
 }
 
 std::string
-ConverterRefCount::ConvertMoveThroughPointer(clang::QualType type,
-                                             const std::string &ptr) {
-  return std::format("cpp_move!({})", ptr);
-}
-
-std::string
 ConverterRefCount::ConvertCopyThroughPointer(const std::string &ptr) {
   return std::format("copy_constructed({})", ptr);
 }

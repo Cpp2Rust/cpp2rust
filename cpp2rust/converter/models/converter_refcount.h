@@ -384,9 +384,6 @@ public:
 
   std::string ConvertTake(clang::Expr *arg) override;
 
-  std::string ConvertMoveThroughPointer(clang::QualType type,
-                                        const std::string &ptr) override;
-
   std::string ConvertCopyThroughPointer(const std::string &ptr) override;
 
   std::string ConvertCloneThroughPointer(const std::string &ptr) override;
