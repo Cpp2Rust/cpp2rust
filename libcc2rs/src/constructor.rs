@@ -18,6 +18,10 @@ use crate::type_traits::{
     IsCopyConstructible, IsNothrowMoveConstructible, MoveIfNoexceptType, MoveIfNoexceptTypeUnsafe,
 };
 use crate::void::AnyPtr;
+use crate::{
+    AllocatorTraits, AllocatorTraitsUnsafe, Cpp17AllocatorConstruct, Cpp17AllocatorConstructUnsafe,
+    Cpp17AllocatorDestroy, Cpp17AllocatorDestroyUnsafe,
+};
 
 pub trait DefaultConstructible: Constructor<()> + Sized {
     // TODO: remove default_constructed.
@@ -67,35 +71,86 @@ pub trait CopyConstructible: MoveConstructible + Constructor<(LvalueRef<Const<Se
 
 impl<T: MoveConstructible + Constructor<(LvalueRef<Const<T>>,)>> CopyConstructible for T {}
 
-// [container.alloc.reqmts]/2.3
-// TODO: require allocator_traits<A>::construct(m, p, rv) through A, not T alone.
-pub trait Cpp17MoveInsertable<A>:
-    MoveConstructible
-    + IsNothrowMoveConstructible
-    + IsCopyConstructible
-    + Constructor<(MoveIfNoexceptType<Self>,)>
-{
+// [container.alloc.reqmts]/2.5
+pub trait Cpp17EmplaceConstructible<A: ByteRepr, Args, O>: ByteRepr + Sized {
+    fn emplace_construct(a: LvalueRef<A>, p: Ptr<Self>, args: Args);
 }
 
-impl<T, A> Cpp17MoveInsertable<A> for T where
-    T: MoveConstructible
-        + IsNothrowMoveConstructible
-        + IsCopyConstructible
-        + Constructor<(MoveIfNoexceptType<T>,)>
+// The arguments may be the object that they construct.
+impl<T: ByteRepr, A: ByteRepr> Cpp17EmplaceConstructible<A, T, ()> for T {
+    fn emplace_construct(_a: LvalueRef<A>, p: Ptr<T>, object: T) {
+        p.write(object)
+    }
+}
+
+// [container.alloc.reqmts]/2.1
+pub trait Cpp17DefaultInsertable<A: ByteRepr>: ByteRepr + Sized {
+    fn default_insert(a: LvalueRef<A>, p: Ptr<Self>);
+}
+
+impl<T: ByteRepr, A> Cpp17DefaultInsertable<A> for T
+where
+    A: AllocatorTraits + Cpp17AllocatorConstruct<T, ()>,
 {
+    fn default_insert(a: LvalueRef<A>, p: Ptr<T>) {
+        <A as AllocatorTraits>::construct(a, p, ())
+    }
+}
+
+// [container.alloc.reqmts]/2.3
+pub trait Cpp17MoveInsertable<A: ByteRepr>:
+    IsNothrowMoveConstructible + IsCopyConstructible + ByteRepr + Sized
+{
+    fn move_insert(a: LvalueRef<A>, p: Ptr<Self>, rv: RvalueRef<Self>);
+
+    fn move_if_noexcept_insert(a: LvalueRef<A>, p: Ptr<Self>, rv: MoveIfNoexceptType<Self>);
+}
+
+impl<T, A> Cpp17MoveInsertable<A> for T
+where
+    T: IsNothrowMoveConstructible + IsCopyConstructible + ByteRepr,
+    A: AllocatorTraits
+        + Cpp17AllocatorConstruct<T, (RvalueRef<T>,)>
+        + Cpp17AllocatorConstruct<T, (MoveIfNoexceptType<T>,)>,
+{
+    fn move_insert(a: LvalueRef<A>, p: Ptr<T>, rv: RvalueRef<T>) {
+        <A as AllocatorTraits>::construct(a, p, (rv,))
+    }
+
+    fn move_if_noexcept_insert(a: LvalueRef<A>, p: Ptr<T>, rv: MoveIfNoexceptType<T>) {
+        <A as AllocatorTraits>::construct(a, p, (rv,))
+    }
 }
 
 // [container.alloc.reqmts]/2.4
-// TODO: require allocator_traits<A>::construct(m, p, v) through A, not T alone.
-pub trait Cpp17CopyInsertable<A>: Cpp17MoveInsertable<A> + CopyConstructible {}
+pub trait Cpp17CopyInsertable<A: ByteRepr>: Cpp17MoveInsertable<A> {
+    fn copy_insert(a: LvalueRef<A>, p: Ptr<Self>, v: LvalueRef<Const<Self>>);
+}
 
-impl<T, A> Cpp17CopyInsertable<A> for T where T: Cpp17MoveInsertable<A> + CopyConstructible {}
+impl<T, A> Cpp17CopyInsertable<A> for T
+where
+    T: Cpp17MoveInsertable<A>,
+    A: AllocatorTraits + Cpp17AllocatorConstruct<T, (LvalueRef<Const<T>>,)>,
+{
+    fn copy_insert(a: LvalueRef<A>, p: Ptr<T>, v: LvalueRef<Const<T>>) {
+        <A as AllocatorTraits>::construct(a, p, (v,))
+    }
+}
 
 // [container.alloc.reqmts]/2.6
-// TODO: require allocator_traits<A>::destroy(m, p) through A, not T alone.
-pub trait Cpp17Erasable<A>: Destructible {}
+pub trait Cpp17Erasable<A: ByteRepr>: ByteRepr + Sized {
+    fn erase(a: LvalueRef<A>, p: Ptr<Self>);
+}
 
-impl<T: Destructible, A> Cpp17Erasable<A> for T {}
+impl<T: ByteRepr, A> Cpp17Erasable<A> for T
+where
+    T: Destructible,
+    A: AllocatorTraits + Cpp17AllocatorDestroy<T>,
+{
+    fn erase(a: LvalueRef<A>, p: Ptr<T>) {
+        <A as AllocatorTraits>::destroy(a, p)
+    }
+}
 
 pub trait TriviallyCopyConstructible: ByteRepr + Sized {
     fn trivial_copy(src: &Self) -> Self;
@@ -188,41 +243,109 @@ impl<T: MoveConstructibleUnsafe + ConstructorUnsafe<(LvalueRefUnsafe<Const<T>>,)
 {
 }
 
-// [container.alloc.reqmts]/2.3
-// TODO: require allocator_traits<A>::construct(m, p, rv) through A, not T alone.
-pub trait Cpp17MoveInsertableUnsafe<A>:
-    MoveConstructibleUnsafe
-    + IsNothrowMoveConstructible
-    + IsCopyConstructible
-    + ConstructorUnsafe<(MoveIfNoexceptTypeUnsafe<Self>,)>
-{
+// [container.alloc.reqmts]/2.5
+pub trait Cpp17EmplaceConstructibleUnsafe<A, Args, O>: Sized {
+    /// # Safety
+    /// `a` refers to a live allocator, `p` is storage for an object, and `args` refer to live
+    /// objects.
+    unsafe fn emplace_construct(a: LvalueRefUnsafe<A>, p: *mut Self, args: Args);
 }
 
-impl<T, A> Cpp17MoveInsertableUnsafe<A> for T where
-    T: MoveConstructibleUnsafe
-        + IsNothrowMoveConstructible
-        + IsCopyConstructible
-        + ConstructorUnsafe<(MoveIfNoexceptTypeUnsafe<T>,)>
+impl<T, A> Cpp17EmplaceConstructibleUnsafe<A, T, ()> for T {
+    unsafe fn emplace_construct(_a: LvalueRefUnsafe<A>, p: *mut T, object: T) {
+        unsafe { p.write(object) }
+    }
+}
+
+// [container.alloc.reqmts]/2.1
+pub trait Cpp17DefaultInsertableUnsafe<A>: Sized {
+    /// # Safety
+    /// `a` refers to a live allocator, and `p` is storage for an object.
+    unsafe fn default_insert(a: LvalueRefUnsafe<A>, p: *mut Self);
+}
+
+impl<T, A> Cpp17DefaultInsertableUnsafe<A> for T
+where
+    A: AllocatorTraitsUnsafe + Cpp17AllocatorConstructUnsafe<T, ()>,
 {
+    unsafe fn default_insert(a: LvalueRefUnsafe<A>, p: *mut T) {
+        unsafe { <A as AllocatorTraitsUnsafe>::construct(a, p, ()) }
+    }
+}
+
+// [container.alloc.reqmts]/2.3
+pub trait Cpp17MoveInsertableUnsafe<A>:
+    IsNothrowMoveConstructible + IsCopyConstructible + Sized
+{
+    /// # Safety
+    /// `a` refers to a live allocator, `p` is storage for an object, and `rv` refers to a live
+    /// object.
+    unsafe fn move_insert(a: LvalueRefUnsafe<A>, p: *mut Self, rv: RvalueRefUnsafe<Self>);
+
+    /// # Safety
+    /// `a` refers to a live allocator, `p` is storage for an object, and `rv` refers to a live
+    /// object.
+    unsafe fn move_if_noexcept_insert(
+        a: LvalueRefUnsafe<A>,
+        p: *mut Self,
+        rv: MoveIfNoexceptTypeUnsafe<Self>,
+    );
+}
+
+impl<T, A> Cpp17MoveInsertableUnsafe<A> for T
+where
+    T: IsNothrowMoveConstructible + IsCopyConstructible,
+    A: AllocatorTraitsUnsafe
+        + Cpp17AllocatorConstructUnsafe<T, (RvalueRefUnsafe<T>,)>
+        + Cpp17AllocatorConstructUnsafe<T, (MoveIfNoexceptTypeUnsafe<T>,)>,
+{
+    unsafe fn move_insert(a: LvalueRefUnsafe<A>, p: *mut T, rv: RvalueRefUnsafe<T>) {
+        unsafe { <A as AllocatorTraitsUnsafe>::construct(a, p, (rv,)) }
+    }
+
+    unsafe fn move_if_noexcept_insert(
+        a: LvalueRefUnsafe<A>,
+        p: *mut T,
+        rv: MoveIfNoexceptTypeUnsafe<T>,
+    ) {
+        unsafe { <A as AllocatorTraitsUnsafe>::construct(a, p, (rv,)) }
+    }
 }
 
 // [container.alloc.reqmts]/2.4
-// TODO: require allocator_traits<A>::construct(m, p, v) through A, not T alone.
-pub trait Cpp17CopyInsertableUnsafe<A>:
-    Cpp17MoveInsertableUnsafe<A> + CopyConstructibleUnsafe
-{
+pub trait Cpp17CopyInsertableUnsafe<A>: Cpp17MoveInsertableUnsafe<A> {
+    /// # Safety
+    /// `a` refers to a live allocator, `p` is storage for an object, and `v` refers to a live
+    /// object.
+    unsafe fn copy_insert(a: LvalueRefUnsafe<A>, p: *mut Self, v: LvalueRefUnsafe<Const<Self>>);
 }
 
-impl<T, A> Cpp17CopyInsertableUnsafe<A> for T where
-    T: Cpp17MoveInsertableUnsafe<A> + CopyConstructibleUnsafe
+impl<T, A> Cpp17CopyInsertableUnsafe<A> for T
+where
+    T: Cpp17MoveInsertableUnsafe<A>,
+    A: AllocatorTraitsUnsafe + Cpp17AllocatorConstructUnsafe<T, (LvalueRefUnsafe<Const<T>>,)>,
 {
+    unsafe fn copy_insert(a: LvalueRefUnsafe<A>, p: *mut T, v: LvalueRefUnsafe<Const<T>>) {
+        unsafe { <A as AllocatorTraitsUnsafe>::construct(a, p, (v,)) }
+    }
 }
 
 // [container.alloc.reqmts]/2.6
-// TODO: require allocator_traits<A>::destroy(m, p) through A, not T alone.
-pub trait Cpp17ErasableUnsafe<A>: DestructibleUnsafe {}
+pub trait Cpp17ErasableUnsafe<A>: Sized {
+    /// # Safety
+    /// `a` refers to a live allocator, and `p` points to a live object.
+    unsafe fn erase(a: LvalueRefUnsafe<A>, p: *mut Self);
+}
 
-impl<T: DestructibleUnsafe, A> Cpp17ErasableUnsafe<A> for T {}
+impl<T, A> Cpp17ErasableUnsafe<A> for T
+where
+    T: DestructibleUnsafe,
+    A: AllocatorTraitsUnsafe + Cpp17AllocatorDestroyUnsafe<T>,
+{
+    unsafe fn erase(a: LvalueRefUnsafe<A>, p: *mut T) {
+        unsafe { <A as AllocatorTraitsUnsafe>::destroy(a, p) }
+    }
+}
 
 pub trait TriviallyMoveConstructibleUnsafe: Sized {
     /// # Safety
@@ -820,10 +943,89 @@ impl_trivial_copy_move!(
     std::rc::Rc<dyn std::any::Any>,
 );
 
-// TODO: assign a pair memberwise, with the assignment members of A and B, and
-// then remove Clone from LvalueRef and RvalueRef.
-impl_copy_by_clone!(<A, B> (A, B));
-impl_move_by_clone!(<A, B> (A, B));
+// TODO: remove Clone from LvalueRef and RvalueRef.
+impl<A: CopyAssignable + ByteRepr, B: CopyAssignable + ByteRepr> CopyAssignable
+    for (Value<A>, Value<B>)
+{
+    fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
+        let (a, b) = pair_members(&this.as_pointer());
+        let (src_a, src_b) = pair_members(&src.as_pointer());
+        A::copy_assign(LvalueRef::bind(a), LvalueRef::bind(src_a));
+        B::copy_assign(LvalueRef::bind(b), LvalueRef::bind(src_b));
+        this
+    }
+}
+
+impl<A: MoveAssignable + ByteRepr, B: MoveAssignable + ByteRepr> MoveAssignable
+    for (Value<A>, Value<B>)
+{
+    fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> LvalueRef<Self> {
+        let (a, b) = pair_members(&this.as_pointer());
+        let (src_a, src_b) = pair_members(&src.as_pointer());
+        A::move_assign(LvalueRef::bind(a), RvalueRef::bind(src_a));
+        B::move_assign(LvalueRef::bind(b), RvalueRef::bind(src_b));
+        this
+    }
+}
+
+impl<A: Swappable, B: Swappable> Swappable for (Value<A>, Value<B>) {
+    fn swap(this: LvalueRef<Self>, other: LvalueRef<Self>) {
+        let (a, b) = pair_members(&this.as_pointer());
+        let (other_a, other_b) = pair_members(&other.as_pointer());
+        A::swap(LvalueRef::bind(a), LvalueRef::bind(other_a));
+        B::swap(LvalueRef::bind(b), LvalueRef::bind(other_b));
+    }
+}
+
+fn pair_members<A: ByteRepr, B: ByteRepr>(pair: &Ptr<(Value<A>, Value<B>)>) -> (Ptr<A>, Ptr<B>) {
+    pair.with(|p| (p.0.as_pointer(), p.1.as_pointer()))
+}
+
+impl<A: CopyAssignableUnsafe, B: CopyAssignableUnsafe> CopyAssignableUnsafe for (A, B) {
+    unsafe fn copy_assign(
+        this: LvalueRefUnsafe<Self>,
+        src: LvalueRefUnsafe<Const<Self>>,
+    ) -> LvalueRefUnsafe<Self> {
+        let (dst, src) = (this.as_ptr(), src.as_const_ptr());
+        unsafe {
+            A::copy_assign(
+                LvalueRefUnsafe::bind(&raw mut (*dst).0),
+                LvalueRefUnsafe::bind(&raw const (*src).0),
+            );
+            B::copy_assign(
+                LvalueRefUnsafe::bind(&raw mut (*dst).1),
+                LvalueRefUnsafe::bind(&raw const (*src).1),
+            );
+        }
+        this
+    }
+}
+
+impl<A: MoveAssignableUnsafe, B: MoveAssignableUnsafe> MoveAssignableUnsafe for (A, B) {
+    unsafe fn move_assign(
+        this: LvalueRefUnsafe<Self>,
+        src: RvalueRefUnsafe<Self>,
+    ) -> LvalueRefUnsafe<Self> {
+        let (dst, src) = (this.as_ptr(), src.as_ptr());
+        unsafe {
+            A::move_assign(
+                LvalueRefUnsafe::bind(&raw mut (*dst).0),
+                RvalueRefUnsafe::bind(&raw mut (*src).0),
+            );
+            B::move_assign(
+                LvalueRefUnsafe::bind(&raw mut (*dst).1),
+                RvalueRefUnsafe::bind(&raw mut (*src).1),
+            );
+        }
+        this
+    }
+}
+
+impl<A, B> SwappableUnsafe for (A, B) {
+    unsafe fn swap(this: LvalueRefUnsafe<Self>, other: LvalueRefUnsafe<Self>) {
+        unsafe { std::ptr::swap(this.as_ptr(), other.as_ptr()) }
+    }
+}
 
 impl<A: TriviallyCopyConstructible, B: TriviallyCopyConstructible> TriviallyCopyConstructible
     for (Value<A>, Value<B>)
@@ -877,27 +1079,23 @@ where
     }
 }
 
-impl<A: TriviallyCopyAssignable, B: TriviallyCopyAssignable> TriviallyCopyAssignable for (A, B) where
-    Self: Clone + ByteRepr
+impl<A: TriviallyCopyAssignable + ByteRepr, B: TriviallyCopyAssignable + ByteRepr>
+    TriviallyCopyAssignable for (Value<A>, Value<B>)
 {
 }
 
-impl<A: TriviallyMoveAssignable, B: TriviallyMoveAssignable> TriviallyMoveAssignable for (A, B) where
-    Self: Clone + ByteRepr
+impl<A: TriviallyMoveAssignable + ByteRepr, B: TriviallyMoveAssignable + ByteRepr>
+    TriviallyMoveAssignable for (Value<A>, Value<B>)
 {
 }
 
 impl<A: TriviallyCopyAssignableUnsafe, B: TriviallyCopyAssignableUnsafe>
     TriviallyCopyAssignableUnsafe for (A, B)
-where
-    Self: Clone,
 {
 }
 
 impl<A: TriviallyMoveAssignableUnsafe, B: TriviallyMoveAssignableUnsafe>
     TriviallyMoveAssignableUnsafe for (A, B)
-where
-    Self: Clone,
 {
 }
 

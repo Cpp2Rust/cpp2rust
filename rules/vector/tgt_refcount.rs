@@ -1,11 +1,15 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use crate::OrphanRuleMarker;
 use libcc2rs::*;
 use std::cell::RefCell;
 use std::rc::Rc;
 
-fn t5<T1: ByteRepr, T2: ZeroInitialization>() -> CxxVector<T1, T2> {
+fn t5<
+    T1: Cpp17Erasable<T2> + ByteRepr,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize> + ZeroInitialization,
+>() -> CxxVector<T1, T2> {
     CxxVector::zero_init()
 }
 
@@ -21,12 +25,38 @@ fn t15<T1>() -> VectorBoolReference {
     VectorBoolReference::default()
 }
 
+// TODO: LvalueRef<T1>
 fn t13<T1: ByteRepr>() -> Ptr<T1> {
     Ptr::null()
 }
 
+// TODO: LvalueRef<Const<T1>>
 fn t14<T1: ByteRepr>() -> Ptr<T1> {
     Ptr::null()
+}
+
+fn t9() -> usize {
+    0_usize
+}
+
+fn t10<T1: ZeroInitialization>() -> T1 {
+    ZeroInitialization::zero_init()
+}
+
+fn t17<T1: ByteRepr>() -> Ptr<T1> {
+    Ptr::null()
+}
+
+fn t18<T1: ByteRepr>() -> Ptr<T1> {
+    Ptr::null()
+}
+
+fn t19() -> isize {
+    0_isize
+}
+
+fn t20<T1, T2: ZeroInitialization>() -> T2 {
+    ZeroInitialization::zero_init()
 }
 
 fn f38(ret: Ptr<CxxVector<bool, CxxAllocator<bool>>>, a0: usize, a1: LvalueRef<Const<bool>>) {
@@ -45,11 +75,10 @@ fn f60<
     T1: MoveAssignable + Cpp17Erasable<T2> + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
 >(
-    ret: Ptr<RandomAccessIterator<T1>>,
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: ParameterObject<RandomAccessIterator<T1>>,
-) {
-    ret.write(CxxVector::erase(a0, a1))
+) -> RandomAccessIterator<T1> {
+    CxxVector::erase(a0, a1)
 }
 
 fn f61<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> usize {
@@ -82,7 +111,7 @@ fn f66<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<CxxVector<T1, T2>>, a1: usize) 
 }
 
 fn f67<
-    T1: ValueInitialization,
+    T1: Cpp17DefaultInsertable<T2>,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize> + DefaultConstructible,
 >(
     ret: Ptr<CxxVector<T1, T2>>,
@@ -113,11 +142,8 @@ fn f71<
     CxxVector::reserve(a0, a1)
 }
 
-fn f72<T1: ByteRepr, T2: ByteRepr>(
-    ret: Ptr<RandomAccessIterator<T1>>,
-    a0: LvalueRef<CxxVector<T1, T2>>,
-) {
-    ret.write(CxxVector::begin(a0))
+fn f72<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<CxxVector<T1, T2>>) -> RandomAccessIterator<T1> {
+    CxxVector::begin(a0)
 }
 
 fn f73<
@@ -131,7 +157,7 @@ fn f73<
 }
 
 fn f74<
-    T1: Cpp17Erasable<T2> + ValueInitialization + Cpp17MoveInsertable<T2>,
+    T1: Cpp17Erasable<T2> + Cpp17DefaultInsertable<T2> + Cpp17MoveInsertable<T2> + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -149,27 +175,23 @@ fn f75<
     CxxVector::clear(a0)
 }
 
-fn f76<T1: ByteRepr, T2: ByteRepr>(
-    ret: Ptr<RandomAccessIterator<T1>>,
-    a0: LvalueRef<CxxVector<T1, T2>>,
-) {
-    ret.write(CxxVector::end(a0))
+fn f76<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<CxxVector<T1, T2>>) -> RandomAccessIterator<T1> {
+    CxxVector::end(a0)
 }
 
 fn f77<
     T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + MoveAssignable + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
 >(
-    ret: Ptr<RandomAccessIterator<T1>>,
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: ParameterObject<RandomAccessIterator<T1>>,
     a2: RvalueRef<T1>,
-) {
-    ret.write(CxxVector::insert_rvalue(a0, a1, a2))
+) -> RandomAccessIterator<T1> {
+    CxxVector::insert_rvalue(a0, a1, a2)
 }
 
 fn f78<
-    T1: CopyConstructible + ZeroInitialization,
+    T1: Cpp17CopyInsertable<T2> + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize> + DefaultConstructible,
 >(
     ret: Ptr<CxxVector<T1, T2>>,
@@ -183,12 +205,11 @@ fn f79<
     T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
 >(
-    ret: Ptr<RandomAccessIterator<T1>>,
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: ParameterObject<RandomAccessIterator<T1>>,
     a2: LvalueRef<Const<T1>>,
-) {
-    ret.write(CxxVector::insert(a0, a1, a2))
+) -> RandomAccessIterator<T1> {
+    CxxVector::insert(a0, a1, a2)
 }
 
 fn f80<
@@ -202,7 +223,7 @@ fn f80<
 }
 
 fn f91<
-    T1: CopyConstructible + ZeroInitialization,
+    T1: Cpp17CopyInsertable<T2> + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize> + DefaultConstructible,
 >(
     ret: Ptr<CxxVector<T1, T2>>,
@@ -212,13 +233,10 @@ fn f91<
 }
 
 fn f92<
-    T1: Constructor<(<T3 as Indirection>::IndirectionResult,)>
-        + Cpp17MoveInsertable<T2>
-        + MoveAssignable
-        + Cpp17Erasable<T2>
-        + ZeroInitialization
-        + ByteRepr,
-    T2: AllocatorTraits<ValueType = T1, SizeType = usize> + DefaultConstructible,
+    T1: Cpp17MoveInsertable<T2> + MoveAssignable + Cpp17Erasable<T2> + ZeroInitialization + ByteRepr,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize>
+        + Cpp17AllocatorConstruct<T1, (<T3 as Indirection>::IndirectionResult,)>
+        + DefaultConstructible,
     T3: CppInputIterator<T4> + IteratorTraits,
     T4: ByteRepr,
 >(
@@ -244,17 +262,15 @@ fn f93<T1: ByteRepr, T2: ByteRepr>(a0: LvalueRef<Const<CxxVector<T1, T2>>>) -> P
 }
 
 fn f95<T1: ByteRepr, T2: ByteRepr>(
-    ret: Ptr<RandomAccessIterator<T1>>,
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
-) {
-    ret.write(CxxVector::begin_const(a0))
+) -> RandomAccessIterator<T1> {
+    CxxVector::begin_const(a0)
 }
 
 fn f96<T1: ByteRepr, T2: ByteRepr>(
-    ret: Ptr<RandomAccessIterator<T1>>,
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
-) {
-    ret.write(CxxVector::end_const(a0))
+) -> RandomAccessIterator<T1> {
+    CxxVector::end_const(a0)
 }
 
 fn f97<T1: ByteRepr, T2: ByteRepr>(
@@ -280,25 +296,21 @@ fn f99<T1: ByteRepr, T2: ByteRepr>(
 }
 
 fn f101<
-    T1: Constructor<(<T3 as Indirection>::IndirectionResult,)>
-        + Cpp17MoveInsertable<T2>
-        + MoveAssignable
-        + Cpp17Erasable<T2>
-        + ZeroInitialization
-        + ByteRepr,
-    T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
+    T1: Cpp17MoveInsertable<T2> + MoveAssignable + Cpp17Erasable<T2> + ZeroInitialization + ByteRepr,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize>
+        + Cpp17AllocatorConstruct<T1, (<T3 as Indirection>::IndirectionResult,)>,
     T3: CppInputIterator<T4> + IteratorTraits,
     T4: ByteRepr,
 >(
-    ret: Ptr<RandomAccessIterator<T1>>,
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: ParameterObject<RandomAccessIterator<T1>>,
     a2: ParameterObject<T3>,
     a3: ParameterObject<T3>,
-) where
+) -> RandomAccessIterator<T1>
+where
     T3::IteratorCategory: RangeInsertion<T1, T2, T3, T4>,
 {
-    ret.write(CxxVector::insert_iterators(a0, a1, a2, a3))
+    CxxVector::insert_iterators(a0, a1, a2, a3)
 }
 
 fn f102<
@@ -326,14 +338,13 @@ where
 }
 
 fn f104<T1: ByteRepr, T2: ByteRepr>(
-    ret: Ptr<RandomAccessIterator<T1>>,
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
-) {
-    ret.write(CxxVector::end_const(a0))
+) -> RandomAccessIterator<T1> {
+    CxxVector::end_const(a0)
 }
 
 fn f105<
-    T1: Cpp17Erasable<T2> + CopyConstructible + ZeroInitialization,
+    T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize> + Cpp17EqualityComparable,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
@@ -362,7 +373,7 @@ fn f108<T1: ByteRepr, T2: MoveConstructible>(
 }
 
 fn f110<
-    T1: CopyConstructible + ZeroInitialization,
+    T1: Cpp17CopyInsertable<T2> + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize> + CopyConstructible,
 >(
     ret: Ptr<CxxVector<T1, T2>>,
@@ -372,52 +383,54 @@ fn f110<
 }
 
 fn f114<
-    T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + ZeroInitialization,
+    T1: Cpp17EmplaceConstructible<T2, T3, OrphanRuleMarker>
+        + Cpp17Erasable<T2>
+        + Cpp17MoveInsertable<T2>
+        + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
+    T3,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
-    init: T1,
+    a1: T3,
 ) -> LvalueRef<T1> {
-    let __init: Value<T1> = Rc::new(RefCell::new(init));
-    object!(@guard __init);
-    CxxVector::emplace_back(a0, (RvalueRef::<T1>::bind(__init.as_pointer()),))
+    CxxVector::emplace_back(a0, a1)
 }
 
 fn f122<
-    T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + ZeroInitialization,
+    T1: Cpp17EmplaceConstructible<T2, T3, OrphanRuleMarker>
+        + Cpp17Erasable<T2>
+        + Cpp17MoveInsertable<T2>
+        + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
+    T3,
 >(
     a0: LvalueRef<CxxVector<T1, T2>>,
-    init: T1,
+    a1: T3,
 ) {
-    let __init: Value<T1> = Rc::new(RefCell::new(init));
-    object!(@guard __init);
-    CxxVector::push_back_rvalue(a0, RvalueRef::<T1>::bind(__init.as_pointer()))
+    CxxVector::emplace_back(a0, a1);
 }
 
 fn f115<
     T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
 >(
-    ret: Ptr<RandomAccessIterator<T1>>,
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: ParameterObject<RandomAccessIterator<T1>>,
     a2: usize,
     a3: LvalueRef<Const<T1>>,
-) {
-    ret.write(CxxVector::insert_fill(a0, a1, a2, a3))
+) -> RandomAccessIterator<T1> {
+    CxxVector::insert_fill(a0, a1, a2, a3)
 }
 
 fn f116<
     T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
 >(
-    ret: Ptr<RandomAccessIterator<T1>>,
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: ParameterObject<RandomAccessIterator<T1>>,
     a2: ParameterObject<CxxInitializerList<T1>>,
-) {
-    ret.write(CxxVector::insert_list(a0, a1, a2))
+) -> RandomAccessIterator<T1> {
+    CxxVector::insert_list(a0, a1, a2)
 }
 
 fn f117(ret: Ptr<VectorBoolReference>, a0: LvalueRef<Const<VectorBoolReference>>) {
@@ -574,7 +587,7 @@ fn f138<T1: ByteRepr, T2: CopyConstructible>(
 }
 
 fn f139<
-    T1: ValueInitialization,
+    T1: Cpp17DefaultInsertable<T2>,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize> + CopyConstructible,
 >(
     ret: Ptr<CxxVector<T1, T2>>,
@@ -618,7 +631,7 @@ fn f142<T1: ByteRepr, T2: ByteRepr + Cpp17EqualityComparable>(
 }
 
 fn f143<
-    T1: CopyConstructible,
+    T1: Cpp17CopyInsertable<T2>,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize> + CopyConstructible,
 >(
     ret: Ptr<CxxVector<T1, T2>>,
@@ -629,13 +642,10 @@ fn f143<
 }
 
 fn f144<
-    T1: Constructor<(<T3 as Indirection>::IndirectionResult,)>
-        + Cpp17MoveInsertable<T2>
-        + MoveAssignable
-        + Destructible
-        + ZeroInitialization
-        + ByteRepr,
-    T2: AllocatorTraits<ValueType = T1, SizeType = usize> + CopyConstructible,
+    T1: Cpp17MoveInsertable<T2> + MoveAssignable + Cpp17Erasable<T2> + ZeroInitialization + ByteRepr,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize>
+        + Cpp17AllocatorConstruct<T1, (<T3 as Indirection>::IndirectionResult,)>
+        + CopyConstructible,
     T3: CppInputIterator<T4> + IteratorTraits,
     T4: ByteRepr,
 >(
@@ -658,10 +668,9 @@ fn f144<
 }
 
 fn f145<T1: ByteRepr, T2: ByteRepr>(
-    ret: Ptr<RandomAccessIterator<T1>>,
     a0: LvalueRef<Const<CxxVector<T1, T2>>>,
-) {
-    ret.write(CxxVector::begin_const(a0))
+) -> RandomAccessIterator<T1> {
+    CxxVector::begin_const(a0)
 }
 
 fn f146<T1: ByteRepr, T2: ByteRepr>(
@@ -687,12 +696,11 @@ fn f149<
     T1: MoveAssignable + Cpp17Erasable<T2> + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
 >(
-    ret: Ptr<RandomAccessIterator<T1>>,
     a0: LvalueRef<CxxVector<T1, T2>>,
     a1: ParameterObject<RandomAccessIterator<T1>>,
     a2: ParameterObject<RandomAccessIterator<T1>>,
-) {
-    ret.write(CxxVector::erase_range(a0, a1, a2))
+) -> RandomAccessIterator<T1> {
+    CxxVector::erase_range(a0, a1, a2)
 }
 
 fn f150<
@@ -748,38 +756,62 @@ fn f154<
     Destructible::destroy(a0)
 }
 
-fn f155<T1: ByteRepr>(
+fn f155<
+    T1: Cpp17EmplaceConstructible<T2, T3, OrphanRuleMarker>
+        + Cpp17Erasable<T2>
+        + Cpp17MoveInsertable<T2>
+        + MoveAssignable
+        + ZeroInitialization,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
+    T3,
+>(
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: ParameterObject<RandomAccessIterator<T1>>,
+    a2: T3,
+) -> RandomAccessIterator<T1> {
+    CxxVector::emplace(a0, a1, a2)
+}
+
+fn f156<
+    T1: MoveAssignable + Cpp17Erasable<T2> + ZeroInitialization,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
+    T3,
+>(
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: ParameterObject<T3>,
+) -> usize
+where
+    T3: Predicate<LvalueRef<T1>>,
+{
+    CxxVector::erase_if(a0, a1)
+}
+
+fn f157<
+    T1: AssignableFrom<<T3 as Indirection>::IndirectionResult>
+        + Cpp17Erasable<T2>
+        + ZeroInitialization
+        + ByteRepr,
+    T2: AllocatorTraits<ValueType = T1, SizeType = usize>
+        + Cpp17AllocatorConstruct<T1, (<T3 as Indirection>::IndirectionResult,)>,
+    T3: CppInputIterator<T4> + IteratorTraits,
+    T4: ByteRepr,
+>(
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: ParameterObject<T3>,
+    a2: ParameterObject<T3>,
+) where
+    T3::IteratorCategory: RangeAssignment<T1, T2, T3, T4>,
+{
+    CxxVector::assign_iterators(a0, a1, a2)
+}
+
+fn f158<T1: ByteRepr>(
     ret: Ptr<VectorBoolIterator<VectorBoolReference>>,
     a0: LvalueRef<CxxVector<bool, T1>>,
 ) {
     ret.write(VectorBoolIterator::from_vector_iterator(CxxVector::begin(
         a0,
     )))
-}
-
-fn f156<T1: ByteRepr>(
-    ret: Ptr<VectorBoolIterator<bool>>,
-    a0: LvalueRef<Const<CxxVector<bool, T1>>>,
-) {
-    ret.write(VectorBoolIterator::from_vector_iterator(
-        CxxVector::begin_const(a0),
-    ))
-}
-
-fn f157<T1: ByteRepr>(
-    ret: Ptr<VectorBoolIterator<VectorBoolReference>>,
-    a0: LvalueRef<CxxVector<bool, T1>>,
-) {
-    ret.write(VectorBoolIterator::from_vector_iterator(CxxVector::end(a0)))
-}
-
-fn f158<T1: ByteRepr>(
-    ret: Ptr<VectorBoolIterator<bool>>,
-    a0: LvalueRef<Const<CxxVector<bool, T1>>>,
-) {
-    ret.write(VectorBoolIterator::from_vector_iterator(
-        CxxVector::end_const(a0),
-    ))
 }
 
 fn f159<T1: ByteRepr>(
@@ -792,6 +824,13 @@ fn f159<T1: ByteRepr>(
 }
 
 fn f160<T1: ByteRepr>(
+    ret: Ptr<VectorBoolIterator<VectorBoolReference>>,
+    a0: LvalueRef<CxxVector<bool, T1>>,
+) {
+    ret.write(VectorBoolIterator::from_vector_iterator(CxxVector::end(a0)))
+}
+
+fn f161<T1: ByteRepr>(
     ret: Ptr<VectorBoolIterator<bool>>,
     a0: LvalueRef<Const<CxxVector<bool, T1>>>,
 ) {
@@ -800,20 +839,24 @@ fn f160<T1: ByteRepr>(
     ))
 }
 
-fn f161(a0: LvalueRef<VectorBoolReference>) {
-    VectorBoolReference::flip(a0)
+fn f162<T1: ByteRepr>(
+    ret: Ptr<VectorBoolIterator<bool>>,
+    a0: LvalueRef<Const<CxxVector<bool, T1>>>,
+) {
+    ret.write(VectorBoolIterator::from_vector_iterator(
+        CxxVector::begin_const(a0),
+    ))
 }
 
-fn f162<
-    T1: MoveAssignable + Cpp17Erasable<T2> + ZeroInitialization,
-    T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
-    T3,
->(
-    a0: LvalueRef<CxxVector<T1, T2>>,
-    a1: ParameterObject<T3>,
-) -> usize
-where
-    T3: Predicate<LvalueRef<T1>>,
-{
-    CxxVector::erase_if(a0, a1)
+fn f163<T1: ByteRepr>(
+    ret: Ptr<VectorBoolIterator<bool>>,
+    a0: LvalueRef<Const<CxxVector<bool, T1>>>,
+) {
+    ret.write(VectorBoolIterator::from_vector_iterator(
+        CxxVector::end_const(a0),
+    ))
+}
+
+fn f164(a0: LvalueRef<VectorBoolReference>) {
+    VectorBoolReference::flip(a0)
 }

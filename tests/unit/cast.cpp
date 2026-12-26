@@ -122,6 +122,22 @@ static void order_physical() {
   assert((int *)(void *)(uintptr_t)px == px);
 }
 
+// Pointers cast from integers, moved up to one past the end of an array, are
+// compared with pointers to other fields of the struct.
+static void compare_fields() {
+  Grid grids[2] = {};
+  Grid *g = &grids[1];
+  int *cells = g->cells[0];
+  assert((int *)(uintptr_t)g->row + 3 == cells);
+  assert(cells == (int *)(uintptr_t)g->row + 3);
+  assert((int *)(uintptr_t)g->row + 2 != cells);
+  assert((int *)(uintptr_t)g->row + 2 < cells);
+  assert((int *)(uintptr_t)&g->h + 1 == g->row);
+  assert((int *)(uintptr_t)g->cells[0] + 3 == g->cells[1]);
+  assert((int *)((uintptr_t)g->row + 6 * sizeof(int)) == g->cells[1]);
+  assert((int *)((uintptr_t)g->row + 5 * sizeof(int)) != g->cells[1]);
+}
+
 // The integers of pointers have the alignment of their pointees.
 static void over_aligned() {
   char c = 'c';
@@ -270,6 +286,7 @@ int main() {
   adjacent_arrays();
   compare_physical();
   order_physical();
+  compare_fields();
   over_aligned();
   vector_capacity();
   nested();

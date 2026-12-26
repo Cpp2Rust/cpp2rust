@@ -29,7 +29,9 @@ pub unsafe fn bar_4(x: LvalueRef<i32>) -> i32 {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct Foo {}
+pub struct Foo {
+    __empty: u8,
+}
 impl Foo {
     pub unsafe fn foo_1(this: LvalueRef<Const<Self>>) {
         let this = (this.as_ptr() as *const Foo);

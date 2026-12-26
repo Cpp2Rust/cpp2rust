@@ -1,6 +1,26 @@
 #include <cassert>
 #include <cstdint>
 
+struct Rows {
+  int m[4][2];
+  int a[2][2];
+};
+
+struct Outer {
+  Rows rows;
+};
+
+struct Empty {};
+
+struct EmptyWithCtor {
+  EmptyWithCtor() {}
+};
+
+struct EmptyMember {
+  Empty e;
+  int x;
+};
+
 int main() {
   // Same variable, same pointer.
   int x = 5;
@@ -32,6 +52,39 @@ int main() {
   int *arr_back = reinterpret_cast<int *>(arr_bytes);
   assert(arr_back == arr);
   assert(arr_back + 1 == &arr[1]);
+
+  // Rows of different arrays of a struct.
+  Outer o = {};
+  Rows *r = &o.rows;
+  int *m2 = r->m[2];
+  int *a0 = r->a[0];
+  assert(m2 != a0);
+  assert(m2 < a0);
+  void *vm2 = m2;
+  void *va0 = a0;
+  assert(vm2 != va0);
+  assert(m2 == &r->m[2][0]);
+  assert(m2 + 1 == &r->m[2][1]);
+  assert(r->m[3] + 2 == a0);
+
+  // Objects of empty structs have different addresses.
+  Empty empties[3];
+  int count = 0;
+  for (Empty *e = empties; e < empties + 3; ++e) {
+    ++count;
+  }
+  assert(count == 3);
+  assert(empties + 1 != empties);
+  assert(&empties[2] - empties == 2);
+  EmptyWithCtor with_ctor[2];
+  assert(&with_ctor[0] != &with_ctor[1]);
+  Empty *allocated = new Empty[2]{};
+  assert(allocated + 1 > allocated);
+  delete[] allocated;
+  assert(sizeof(Empty) == 1 && sizeof(EmptyMember) == 8);
+  EmptyMember member = {{}, 5};
+  EmptyMember copy = member;
+  assert(copy.x == 5);
 
   return 0;
 }

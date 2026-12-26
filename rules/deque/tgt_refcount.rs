@@ -1,6 +1,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use crate::OrphanRuleMarker;
 use libcc2rs::*;
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -44,11 +45,26 @@ where
     MoveAssignable::move_assign(a0, a1)
 }
 
-fn f12<T1: ByteRepr>(a0: Ptr<Vec<T1>>, init: T1) -> LvalueRef<T1> {
-    let __init: T1 = init;
-    a0.with_mut(|__v| __v.push(__init));
-    let __n = a0.with(|__v| __v.len()) - 1;
-    a0.decay().offset(__n).bind_lvalue()
+fn f12<
+    T1: Cpp17EmplaceConstructible<T2, T3, OrphanRuleMarker> + ZeroInitialization,
+    T2: ZeroInitialization + ByteRepr,
+    T3,
+>(
+    a0: LvalueRef<Vec<T1>>,
+    a1: T3,
+) -> LvalueRef<T1> {
+    deque_emplace_back::<T1, T2, _, _>(a0, a1).bind_lvalue()
+}
+
+fn f15<
+    T1: Cpp17EmplaceConstructible<T2, T3, OrphanRuleMarker> + ZeroInitialization,
+    T2: ZeroInitialization + ByteRepr,
+    T3,
+>(
+    a0: LvalueRef<Vec<T1>>,
+    a1: T3,
+) {
+    deque_emplace_back::<T1, T2, _, _>(a0, a1);
 }
 
 fn f4<T1: MoveConstructible + ZeroInitialization>(a0: &mut Vec<T1>, a1: Ptr<T1>) {

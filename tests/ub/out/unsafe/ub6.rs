@@ -74,9 +74,7 @@ unsafe fn main_0() -> i32 {
             .map(|_| std::ptr::null_mut())
             .collect::<Box<[_]>>(),
     );
-    let _dtor_arr = std::mem::DropGuard::new(&raw mut arr, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_arr = DestroyGuard::new(&raw mut arr);
     fill_1(LvalueRef::bind(&mut arr), LvalueRef::bind(&mut n));
     return (any_2(LvalueRef::bind(&mut arr), LvalueRef::bind(&mut n)) as i32);
 }

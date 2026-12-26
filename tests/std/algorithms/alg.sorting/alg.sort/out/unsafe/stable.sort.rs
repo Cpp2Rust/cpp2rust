@@ -41,30 +41,18 @@ pub unsafe fn test_1() {
                 .bind_parameter_object(),),
         )
     });
-    {
-        temporary!(__tmp_0: RandomAccessIterator<p4_function_pointer_Item> = ZeroInitialization::zero_init());
-        temporary!(__tmp_1: RandomAccessIterator<p4_function_pointer_Item> = ZeroInitialization::zero_init());
-        stable_sort(
-            (temporary!(
-                __tmp_0,
-                (&raw mut __tmp_0).write(CxxVector::begin((&mut v).bind_lvalue()))
-            ))
+    stable_sort(
+        (&mut (CxxVector::begin((&mut v).bind_lvalue()))).bind_parameter_object(),
+        (&mut (CxxVector::end((&mut v).bind_lvalue()))).bind_parameter_object(),
+        (&mut (Some(
+            by_key_0
+                as unsafe fn(
+                    LvalueRef<Const<p4_function_pointer_Item>>,
+                    LvalueRef<Const<p4_function_pointer_Item>>,
+                ) -> bool,
+        )))
             .bind_parameter_object(),
-            (temporary!(
-                __tmp_1,
-                (&raw mut __tmp_1).write(CxxVector::end((&mut v).bind_lvalue()))
-            ))
-            .bind_parameter_object(),
-            (&mut (Some(
-                by_key_0
-                    as unsafe fn(
-                        LvalueRef<Const<p4_function_pointer_Item>>,
-                        LvalueRef<Const<p4_function_pointer_Item>>,
-                    ) -> bool,
-            )))
-                .bind_parameter_object(),
-        )
-    };
+    );
     assert!(
         ((((*((CxxVector::element((&mut v).bind_lvalue(), (0_usize))).as_ptr()
             as *mut p4_function_pointer_Item))
@@ -121,7 +109,9 @@ pub unsafe fn test_1() {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct p4_function_object_Descending {}
+pub struct p4_function_object_Descending {
+    __empty: u8,
+}
 impl p4_function_object_Descending {
     pub unsafe fn operator_call(
         this: LvalueRef<Const<Self>>,
@@ -142,23 +132,11 @@ pub unsafe fn test_2() {
                 .bind_parameter_object(),
         )
     ));
-    {
-        temporary!(__tmp_2: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_3: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        stable_sort(
-            (temporary!(
-                __tmp_2,
-                (&raw mut __tmp_2).write(CxxVector::begin((&mut v).bind_lvalue()))
-            ))
-            .bind_parameter_object(),
-            (temporary!(
-                __tmp_3,
-                (&raw mut __tmp_3).write(CxxVector::end((&mut v).bind_lvalue()))
-            ))
-            .bind_parameter_object(),
-            (&mut (<p4_function_object_Descending>::default())).bind_parameter_object(),
-        )
-    };
+    stable_sort(
+        (&mut (CxxVector::begin((&mut v).bind_lvalue()))).bind_parameter_object(),
+        (&mut (CxxVector::end((&mut v).bind_lvalue()))).bind_parameter_object(),
+        (&mut (<p4_function_object_Descending>::default())).bind_parameter_object(),
+    );
     assert!(
         ((((((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).read()) == (5))
             && ((CxxVector::element((&mut v).bind_lvalue(), (1_usize)).read()) == (4)))
@@ -195,23 +173,11 @@ pub unsafe fn test_3() {
                 .bind_parameter_object(),
         )
     ));
-    {
-        temporary!(__tmp_4: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_5: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        stable_sort(
-            (temporary!(
-                __tmp_4,
-                (&raw mut __tmp_4).write(CxxVector::begin((&mut v).bind_lvalue()))
-            ))
-            .bind_parameter_object(),
-            (temporary!(
-                __tmp_5,
-                (&raw mut __tmp_5).write(CxxVector::end((&mut v).bind_lvalue()))
-            ))
-            .bind_parameter_object(),
-            (&mut (p4_int_result_ByRemainder { divisor: 3 })).bind_parameter_object(),
-        )
-    };
+    stable_sort(
+        (&mut (CxxVector::begin((&mut v).bind_lvalue()))).bind_parameter_object(),
+        (&mut (CxxVector::end((&mut v).bind_lvalue()))).bind_parameter_object(),
+        (&mut (p4_int_result_ByRemainder { divisor: 3 })).bind_parameter_object(),
+    );
     assert!(
         ((((((CxxVector::element((&mut v).bind_lvalue(), (0_usize)).read()) == (3))
             && ((CxxVector::element((&mut v).bind_lvalue(), (1_usize)).read()) == (6)))

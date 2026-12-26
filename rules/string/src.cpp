@@ -70,6 +70,8 @@ std::string f23() { return std::string(); }
 
 void f24(std::string &o) { return o.clear(); }
 
+void f41(std::string &o, char c) { return o.push_back(c); }
+
 void f25(std::string &o) { return o.shrink_to_fit(); }
 
 char &f26(std::string &o, std::size_t idx) { return o.at(idx); }

@@ -133,9 +133,9 @@ fn main_0() -> i32 {
                 ))
                 .bind_parameter_object();
                 let __out = (temporary!(
-                    __tmp_5,
-                    (__tmp_5.as_pointer())
-                        .write(CxxVector::begin((widened.as_pointer()).bind_lvalue()))
+                    __tmp_5 = Rc::new(RefCell::new(CxxVector::begin(
+                        (widened.as_pointer()).bind_lvalue()
+                    )))
                 ))
                 .bind_parameter_object();
                 while NotEqualComparable::is_not_equal(
@@ -184,9 +184,9 @@ fn main_0() -> i32 {
                 ))
                 .bind_parameter_object();
                 let __out = (temporary!(
-                    __tmp_9,
-                    (__tmp_9.as_pointer())
-                        .write(CxxVector::begin((constructed.as_pointer()).bind_lvalue()))
+                    __tmp_9 = Rc::new(RefCell::new(CxxVector::begin(
+                        (constructed.as_pointer()).bind_lvalue()
+                    )))
                 ))
                 .bind_parameter_object();
                 while NotEqualComparable::is_not_equal(
@@ -239,9 +239,9 @@ fn main_0() -> i32 {
                 ))
                 .bind_parameter_object();
                 let __out = (temporary!(
-                    __tmp_12,
-                    (__tmp_12.as_pointer())
-                        .write(CxxVector::begin((floating.as_pointer()).bind_lvalue()))
+                    __tmp_12 = Rc::new(RefCell::new(CxxVector::begin(
+                        (floating.as_pointer()).bind_lvalue()
+                    )))
                 ))
                 .bind_parameter_object();
                 while NotEqualComparable::is_not_equal(
@@ -284,9 +284,9 @@ fn main_0() -> i32 {
                 ))
                 .bind_parameter_object();
                 let __out = (temporary!(
-                    __tmp_15,
-                    (__tmp_15.as_pointer())
-                        .write(CxxVector::begin((tallies.as_pointer()).bind_lvalue()))
+                    __tmp_15 = Rc::new(RefCell::new(CxxVector::begin(
+                        (tallies.as_pointer()).bind_lvalue()
+                    )))
                 ))
                 .bind_parameter_object();
                 while NotEqualComparable::is_not_equal(
@@ -331,9 +331,9 @@ fn main_0() -> i32 {
                 ))
                 .bind_parameter_object();
                 let __out = (temporary!(
-                    __tmp_18,
-                    (__tmp_18.as_pointer())
-                        .write(CxxVector::begin((tallies.as_pointer()).bind_lvalue()))
+                    __tmp_18 = Rc::new(RefCell::new(CxxVector::begin(
+                        (tallies.as_pointer()).bind_lvalue()
+                    )))
                 ))
                 .bind_parameter_object();
                 while NotEqualComparable::is_not_equal(

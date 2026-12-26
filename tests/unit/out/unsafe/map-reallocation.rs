@@ -17,12 +17,9 @@ unsafe fn main_0() -> i32 {
     let N: i32 = 10000;
     let sentinel: i32 = ((N) / (2));
     let mut m: Map<i32, (i32, i32)> = Map::new();
-    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_m = DestroyGuard::new(&raw mut m);
     (*(((m).subscript(&(sentinel), || 0_i32)).as_ptr() as *mut i32)) = sentinel;
-    object!(it, (BidirectionalIterator<(i32, i32)>), |it| (it)
-        .write((m).find(&(sentinel))));
+    let mut it: BidirectionalIterator<(i32, i32)> = (m).find(&(sentinel));
     let mut p: *mut i32 =
         (&mut (*(((&raw const (*(Indirection::indirection((&mut it).bind_lvalue_const()).as_ptr()
             as *const (i32, i32)))
@@ -93,12 +90,8 @@ unsafe fn main_0() -> i32 {
     assert!((((m).len()) == ((((N) + (1)) as u32) as usize)));
     let mut prev: i32 = -1_i32;
     {
-        object!(__begin1, (BidirectionalIterator<(i32, i32)>), |__begin1| {
-            (__begin1).write((m).begin())
-        });
-        object!(__end1, (BidirectionalIterator<(i32, i32)>), |__end1| {
-            (__end1).write((m).end())
-        });
+        let mut __begin1: BidirectionalIterator<(i32, i32)> = (m).begin();
+        let mut __end1: BidirectionalIterator<(i32, i32)> = (m).end();
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),

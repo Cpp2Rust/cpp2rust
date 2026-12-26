@@ -1,4 +1,6 @@
 #include <cassert>
+#include <cstddef>
+#include <iterator>
 #include <memory>
 #include <utility>
 #include <vector>
@@ -71,9 +73,71 @@ void test() {
   assert(it == v.begin() + 1 && *it == 4);
   assert(v.size() == 3 && v[0] == 1 && v[1] == 4 && v[2] == 5);
   assert(v.erase(v.begin(), v.begin()) == v.begin() && v.size() == 3);
-  assert(v.erase(v.begin() + 1, v.end()) == v.end() && v.size() == 1);
+  it = v.erase(v.begin() + 1, v.end());
+  assert(it == v.end() && v.size() == 1);
 }
 } // namespace p52_erase_range
+
+// N4950 [sequence.reqmts]/60-63: a.assign(i, j) replaces the elements of a with
+// a copy of [i, j).
+namespace p63_assign_forward_iterators {
+void test() {
+  int src[] = {1, 2, 3, 4, 5};
+  std::vector<int> v = {7, 8};
+  v.assign(src, src + 5);
+  assert(v.size() == 5 && v[0] == 1 && v[4] == 5);
+  v.assign(src + 1, src + 3);
+  assert(v.size() == 2 && v[0] == 2 && v[1] == 3);
+  assert(v.capacity() >= 5);
+  v.assign(src, src + 4);
+  assert(v.size() == 4 && v[0] == 1 && v[3] == 4);
+  std::vector<int> other = {9, 10, 11};
+  v.assign(other.begin(), other.end());
+  assert(v.size() == 3 && v[0] == 9 && v[2] == 11);
+  v.assign(src, src);
+  assert(v.empty());
+}
+} // namespace p63_assign_forward_iterators
+
+namespace p63_assign_input_iterators {
+struct Input {
+  using iterator_category = std::input_iterator_tag;
+  using value_type = int;
+  using difference_type = std::ptrdiff_t;
+  using pointer = int *;
+  using reference = int &;
+
+  int *p;
+
+  int &operator*() const { return *p; }
+
+  Input &operator++() {
+    ++p;
+    return *this;
+  }
+
+  Input operator++(int) {
+    Input old = *this;
+    ++p;
+    return old;
+  }
+
+  bool operator==(const Input &other) const { return p == other.p; }
+
+  bool operator!=(const Input &other) const { return p != other.p; }
+};
+
+void test() {
+  int src[] = {1, 2, 3, 4, 5};
+  std::vector<int> v = {7, 8};
+  v.assign(Input{src}, Input{src + 5});
+  assert(v.size() == 5 && v[0] == 1 && v[4] == 5);
+  v.assign(Input{src + 1}, Input{src + 3});
+  assert(v.size() == 2 && v[0] == 2 && v[1] == 3);
+  v.assign(Input{src}, Input{src});
+  assert(v.empty());
+}
+} // namespace p63_assign_input_iterators
 
 // N4950 [sequence.reqmts]/64: a.assign(il) is a.assign(il.begin(), il.end()).
 namespace p64_assign_initializer_list {
@@ -143,6 +207,8 @@ int main() {
   p18_assign_initializer_list::test();
   p30_insert_moves_pair::test();
   p52_erase_range::test();
+  p63_assign_forward_iterators::test();
+  p63_assign_input_iterators::test();
   p64_assign_initializer_list::test();
   p67_assign_fill::test();
   p71_front_const::test();

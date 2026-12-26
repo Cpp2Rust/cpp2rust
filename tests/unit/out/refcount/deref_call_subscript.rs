@@ -40,9 +40,7 @@ fn main_0() -> i32 {
         })
         .to_owned_opt(),
     ));
-    let _dtor_v = std::mem::DropGuard::new(v.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_v = DestroyGuard::new(&v);
     (CxxVector::element(
         (({ (*v.borrow()).as_pointer().bind_lvalue() }).as_pointer()).bind_lvalue(),
         (2_usize),

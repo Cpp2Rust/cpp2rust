@@ -20,7 +20,9 @@ pub struct Inner {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct Table {}
+pub struct Table {
+    __empty: u8,
+}
 impl Table {
     pub unsafe fn operator_index(mut i: i32) -> LvalueRef<i32> {
         return LvalueRef::bind(

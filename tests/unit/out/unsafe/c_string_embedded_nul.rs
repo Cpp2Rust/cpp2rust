@@ -39,9 +39,7 @@ unsafe fn main_0() -> i32 {
         )
         .to_vec()
     };
-    let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_s = DestroyGuard::new(&raw mut s);
     libc::printf(c"%zu\n".as_ptr() as *const libc::c_char, ((s).len() - 1));
     libc::printf(
         c"%zu %zu\n".as_ptr() as *const libc::c_char,
@@ -70,9 +68,7 @@ unsafe fn main_0() -> i32 {
     let mut t: Vec<libc::c_char> =
         std::slice::from_raw_parts((lit), (0..).take_while(|&i| *(lit).add(i) != 0).count() + 1)
             .to_vec();
-    let _dtor_t = std::mem::DropGuard::new(&raw mut t, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_t = DestroyGuard::new(&raw mut t);
     libc::printf(c"%zu\n".as_ptr() as *const libc::c_char, ((t).len() - 1));
     return 0;
 }

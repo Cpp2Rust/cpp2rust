@@ -22,9 +22,7 @@ unsafe fn main_0() -> i32 {
             + 1,
     )
     .to_vec();
-    let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_s = DestroyGuard::new(&raw mut s);
     let mut bytes: *const u8 = (((s).as_ptr()) as *const u8);
     assert!((((*bytes.offset((0) as isize)) as i32) == (('A' as libc::c_char) as i32)));
     assert!((((*bytes.offset((1) as isize)) as i32) == (('B' as libc::c_char) as i32)));

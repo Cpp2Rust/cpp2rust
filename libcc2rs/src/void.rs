@@ -3,20 +3,18 @@
 
 use std::rc::Rc;
 
-use crate::rc::Ptr;
+use crate::rc::{Place, Ptr};
 use crate::reinterpret::ByteRepr;
 
 pub trait ErasedPtr: std::any::Any {
     fn as_bytes(&self) -> Ptr<u8>;
-    // The address of the byte that the pointer points to, which is the same
-    // for pointers of any type to the same object.
-    fn byte_address(&self) -> usize;
+    // The place of the byte that the pointer points to, which is the same for
+    // pointers of any type to the same object.
+    fn place(&self) -> Place;
     fn as_any(&self) -> &dyn std::any::Any;
     fn equals(&self, other: &dyn ErasedPtr) -> bool;
     fn is_null(&self) -> bool;
     fn to_int(&self) -> usize;
-    // The address of a pointer that holds only one, which it is compared by.
-    fn address_only(&self) -> Option<usize>;
     // Copies len bytes from src as whole values, if it points to the same
     // type, whose values have different sizes, e.g., the rows of a 2D array.
     fn memcpy_values(&self, _src: &dyn ErasedPtr, _len: usize) -> bool {
@@ -39,8 +37,8 @@ where
         self.reinterpret_cast::<u8>()
     }
 
-    fn byte_address(&self) -> usize {
-        Ptr::byte_address(self)
+    fn place(&self) -> Place {
+        Ptr::place(self)
     }
 
     fn as_any(&self) -> &dyn std::any::Any {
@@ -48,10 +46,7 @@ where
     }
 
     fn equals(&self, other: &dyn ErasedPtr) -> bool {
-        if self.address_only().is_some() || other.address_only().is_some() {
-            return self.address_only() == other.address_only();
-        }
-        other.byte_address() == self.byte_address()
+        other.place() == Ptr::place(self)
     }
 
     fn is_null(&self) -> bool {
@@ -60,10 +55,6 @@ where
 
     fn to_int(&self) -> usize {
         Ptr::<T>::to_int(self)
-    }
-
-    fn address_only(&self) -> Option<usize> {
-        Ptr::address_only(self)
     }
 
     fn memcpy_values(&self, src: &dyn ErasedPtr, len: usize) -> bool {
@@ -148,23 +139,14 @@ impl PartialEq for AnyPtr {
     }
 }
 
-impl AnyPtr {
-    fn order_key(&self) -> (Option<usize>, usize) {
-        match self.ptr.address_only() {
-            Some(address) => (Some(address), 0),
-            None => (None, self.ptr.byte_address()),
-        }
-    }
-}
-
 crate::operators!(
     AnyPtr,
-    is_less = |a, b| a.with(|a| b.with(|b| a.order_key() < b.order_key())),
-    is_greater = |a, b| a.with(|a| b.with(|b| a.order_key() > b.order_key())),
-    is_less_equal = |a, b| a.with(|a| b.with(|b| a.order_key() <= b.order_key())),
-    is_greater_equal = |a, b| a.with(|a| b.with(|b| a.order_key() >= b.order_key())),
+    is_less = |a, b| a.with(|a| b.with(|b| a.ptr.place() < b.ptr.place())),
+    is_greater = |a, b| a.with(|a| b.with(|b| a.ptr.place() > b.ptr.place())),
+    is_less_equal = |a, b| a.with(|a| b.with(|b| a.ptr.place() <= b.ptr.place())),
+    is_greater_equal = |a, b| a.with(|a| b.with(|b| a.ptr.place() >= b.ptr.place())),
     three_way = |a, b| -> crate::StrongOrdering {
-        a.with(|a| b.with(|b| crate::StrongOrdering::from(a.order_key().cmp(&b.order_key()))))
+        a.with(|a| b.with(|b| crate::StrongOrdering::from(a.ptr.place().cmp(&b.ptr.place()))))
     },
     logical_not = |a| -> bool { a.with(AnyPtr::is_null) },
 );

@@ -181,6 +181,8 @@ public:
   bool ConvertFunctionPointerCast(clang::ExplicitCastExpr *expr);
 
   bool VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) override;
+  std::string
+  ConvertReinterpretedPointer(clang::ExplicitCastExpr *expr) override;
 
   void ConvertBinaryOperator(clang::BinaryOperator *expr) override;
   void ConvertAssignmentOnce(clang::BinaryOperator *expr) override;
@@ -407,12 +409,9 @@ public:
 
   // Whether evaluating arg borrows no value that another expression may
   // borrow mutably: constants, and the values of local scalars and pointers,
-  // other than those of vars. If reads_pointees, also whether what the
-  // pointers it evaluates to point to is such a value: a local array of
-  // non-pointer scalars, or such a scalar.
+  // other than those of vars.
   bool BorrowsNothing(const clang::Expr *arg,
-                      llvm::ArrayRef<const clang::VarDecl *> vars,
-                      bool reads_pointees = false) const;
+                      llvm::ArrayRef<const clang::VarDecl *> vars) const;
 
 private:
   void SetUFCSReceiver(clang::Expr *base, bool is_arrow,

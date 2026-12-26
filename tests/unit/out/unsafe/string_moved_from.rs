@@ -24,9 +24,7 @@ pub unsafe fn print_moved_from_0(
         __tmp1.push(0);
         __tmp1
     };
-    let _dtor_sub = std::mem::DropGuard::new(&raw mut sub, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_sub = DestroyGuard::new(&raw mut sub);
     libc::printf(
         c"%s: %zu %zu %d %zu %d [%s]\n".as_ptr() as *const libc::c_char,
         (label),
@@ -47,10 +45,8 @@ pub unsafe fn return_local_1(__return: *mut Vec<libc::c_char>) {
             + 1,
     )
     .to_vec();
-    let _dtor_word = std::mem::DropGuard::new(&raw mut word, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
-    (__return).write(std::mem::replace(&mut (word), vec![0]));
+    let _dtor_word = DestroyGuard::new(&raw mut word);
+    __return.write(std::mem::replace(&mut (word), vec![0]));
     return;
 }
 pub unsafe fn return_parameter_2(
@@ -58,7 +54,7 @@ pub unsafe fn return_parameter_2(
     word: ParameterObject<Vec<libc::c_char>>,
 ) {
     let word = (word.as_ptr() as *mut Vec<libc::c_char>);
-    (__return).write(std::mem::replace(&mut (*word), vec![0]));
+    __return.write(std::mem::replace(&mut (*word), vec![0]));
     return;
 }
 pub unsafe fn return_reference_3(
@@ -66,7 +62,7 @@ pub unsafe fn return_reference_3(
     word: LvalueRef<Vec<libc::c_char>>,
 ) {
     let word = (word.as_ptr() as *mut Vec<libc::c_char>);
-    (__return).write(std::mem::replace(&mut (*word), vec![0]));
+    __return.write(std::mem::replace(&mut (*word), vec![0]));
     return;
 }
 pub unsafe fn return_rvalue_reference_4(
@@ -74,7 +70,7 @@ pub unsafe fn return_rvalue_reference_4(
     word: RvalueRef<Vec<libc::c_char>>,
 ) {
     let word = (word.as_ptr() as *mut Vec<libc::c_char>);
-    (__return).write(std::mem::replace(&mut (*word), vec![0]));
+    __return.write(std::mem::replace(&mut (*word), vec![0]));
     return;
 }
 pub fn main() {
@@ -85,11 +81,9 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut empty: Vec<libc::c_char> = vec![0];
-    let _dtor_empty = std::mem::DropGuard::new(&raw mut empty, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
-    object!(from_empty, (Vec<libc::c_char>), |from_empty| (from_empty)
-        .write(std::mem::replace(&mut (empty), vec![0])));
+    let _dtor_empty = DestroyGuard::new(&raw mut empty);
+    let mut from_empty: Vec<libc::c_char> = std::mem::replace(&mut (empty), vec![0]);
+    let _dtor_from_empty = DestroyGuard::new(&raw mut from_empty);
     print_moved_from_0(
         c"construct empty".as_ptr(),
         LvalueRef::bind(&empty),
@@ -103,11 +97,9 @@ unsafe fn main_0() -> i32 {
             + 1,
     )
     .to_vec();
-    let _dtor_word = std::mem::DropGuard::new(&raw mut word, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
-    object!(from_word, (Vec<libc::c_char>), |from_word| (from_word)
-        .write(std::mem::replace(&mut (word), vec![0])));
+    let _dtor_word = DestroyGuard::new(&raw mut word);
+    let mut from_word: Vec<libc::c_char> = std::mem::replace(&mut (word), vec![0]);
+    let _dtor_from_word = DestroyGuard::new(&raw mut from_word);
     print_moved_from_0(
         c"construct word".as_ptr(),
         LvalueRef::bind(&word),
@@ -121,17 +113,13 @@ unsafe fn main_0() -> i32 {
             + 1,
     )
     .to_vec();
-    let _dtor_long_word = std::mem::DropGuard::new(&raw mut long_word, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_long_word = DestroyGuard::new(&raw mut long_word);
     let mut assigned: Vec<libc::c_char> = std::slice::from_raw_parts(
         (c"x".as_ptr()),
         (0..).take_while(|&i| *(c"x".as_ptr()).add(i) != 0).count() + 1,
     )
     .to_vec();
-    let _dtor_assigned = std::mem::DropGuard::new(&raw mut assigned, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_assigned = DestroyGuard::new(&raw mut assigned);
     {
         (assigned) = (std::mem::replace(&mut long_word, vec![0]));
         (&raw mut (assigned)).bind_lvalue()
@@ -146,13 +134,9 @@ unsafe fn main_0() -> i32 {
         (0..).take_while(|&i| *(c"ab".as_ptr()).add(i) != 0).count() + 1,
     )
     .to_vec();
-    let _dtor_short_word = std::mem::DropGuard::new(&raw mut short_word, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_short_word = DestroyGuard::new(&raw mut short_word);
     let mut assigned_short: Vec<libc::c_char> = vec![0];
-    let _dtor_assigned_short = std::mem::DropGuard::new(&raw mut assigned_short, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_assigned_short = DestroyGuard::new(&raw mut assigned_short);
     {
         (assigned_short) = (std::mem::replace(&mut short_word, vec![0]));
         (&raw mut (assigned_short)).bind_lvalue()
@@ -205,9 +189,7 @@ unsafe fn main_0() -> i32 {
             + 1,
     )
     .to_vec();
-    let _dtor_source = std::mem::DropGuard::new(&raw mut source, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_source = DestroyGuard::new(&raw mut source);
     object!(reference, (Vec<libc::c_char>), |reference| {
         return_reference_3(reference, LvalueRef::bind(&mut source))
     });

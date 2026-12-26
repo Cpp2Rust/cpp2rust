@@ -292,24 +292,29 @@ impl MinHeap {
     }
 }
 pub unsafe fn AllocMinHeap_1(__return: *mut Option<Box<MinHeap>>, mut capacity: i32) {
-    let mut minHeap: Option<Box<MinHeap>> = Some(Box::new(MinHeap {
-        size: 0,
-        capacity: capacity,
-        arr: Some(
-            (0..(capacity as usize))
-                .map(|_| std::ptr::null_mut())
-                .collect::<Box<[_]>>(),
-        ),
-        next: 0,
-        alloc: Some(
-            (0..(10000_usize))
-                .map(|_| <MinHeapNode>::default())
-                .collect::<Box<[_]>>(),
-        ),
-    }));
-    let _dtor_minHeap = std::mem::DropGuard::new(&raw mut minHeap, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let mut minHeap: Option<Box<MinHeap>> = {
+        temporary!(__tmp_0: MinHeap = ZeroInitialization::zero_init());
+        Some(new_object::<MinHeap, _, _>((<RvalueRef<MinHeap>>::bind(
+            temporary!(
+                __tmp_0 = MinHeap {
+                    size: 0,
+                    capacity: capacity,
+                    arr: Some(
+                        (0..(capacity as usize))
+                            .map(|_| std::ptr::null_mut())
+                            .collect::<Box<[_]>>(),
+                    ),
+                    next: 0,
+                    alloc: Some(
+                        (0..(10000_usize))
+                            .map(|_| <MinHeapNode>::default())
+                            .collect::<Box<[_]>>(),
+                    ),
+                }
+            ),
+        ),)))
+    };
+    let _dtor_minHeap = DestroyGuard::new(&raw mut minHeap);
     __return.write((minHeap).take());
     return;
 }
@@ -524,13 +529,9 @@ pub unsafe fn HuffmanCodes_5(
         .as_ptr() as *mut MinHeap)),
     ));
     let mut arr: Option<Box<[i32]>> = Some((0..(100_usize)).map(|_| 0_i32).collect::<Box<[_]>>());
-    let _dtor_arr = std::mem::DropGuard::new(&raw mut arr, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_arr = DestroyGuard::new(&raw mut arr);
     let mut out: Option<Box<[i32]>> = Some((0..(100_usize)).map(|_| 0_i32).collect::<Box<[_]>>());
-    let _dtor_out = std::mem::DropGuard::new(&raw mut out, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_out = DestroyGuard::new(&raw mut out);
     let mut top: i32 = 0;
     let mut next: i32 = 0;
     CollectCodes_4(
@@ -565,14 +566,10 @@ unsafe fn main_0() -> i32 {
             .map(|_| (0 as libc::c_char))
             .collect::<Box<[_]>>(),
     );
-    let _dtor_data = std::mem::DropGuard::new(&raw mut data, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_data = DestroyGuard::new(&raw mut data);
     let mut freq: Option<Box<[i32]>> =
         Some((0..(size as usize)).map(|_| 0_i32).collect::<Box<[_]>>());
-    let _dtor_freq = std::mem::DropGuard::new(&raw mut freq, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_freq = DestroyGuard::new(&raw mut freq);
     {
         let mut i: i32 = 0;
         'loop_: while ((i) < (size)) {
@@ -644,6 +641,18 @@ unsafe fn main_0() -> i32 {
                 == (111)))
     );
     return 0;
+}
+pub struct OrphanRuleMarker;
+impl ConstructibleFrom<(RvalueRef<Self>,), OrphanRuleMarker> for MinHeap {
+    unsafe fn construct_from(p: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        &({
+            let __p: *mut Self = (p as *mut ::libc::c_void).cast();
+            MinHeap::constructor_3(__p, RvalueRef::bind(args));
+            __p
+        });
+    }
 }
 impl Constructor<()> for MinHeapNode {
     unsafe fn construct(__return: *mut Self, __args: ()) {

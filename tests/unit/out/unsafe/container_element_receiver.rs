@@ -36,19 +36,11 @@ pub unsafe fn sum_1(v: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
     let v = (v.as_ptr() as *const CxxVector<i32>);
     let mut total: i32 = 0;
     {
-        object!(it, (RandomAccessIterator<i32>), |it| (it)
-            .write(CxxVector::begin_const((v).bind_lvalue_const())));
-        'loop_: while {
-            temporary!(__tmp_0: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-            NotEqualComparable::is_not_equal(
-                (&mut it).bind_lvalue_const(),
-                (temporary!(
-                    __tmp_0,
-                    (&raw mut __tmp_0).write(CxxVector::end_const((v).bind_lvalue_const()))
-                ))
-                .bind_lvalue_const(),
-            )
-        } {
+        let mut it: RandomAccessIterator<i32> = CxxVector::begin_const((v).bind_lvalue_const());
+        'loop_: while NotEqualComparable::is_not_equal(
+            (&mut it).bind_lvalue_const(),
+            (&mut (CxxVector::end_const((v).bind_lvalue_const()))).bind_lvalue_const(),
+        ) {
             'for_body: {
                 total += (Indirection::indirection((&mut it).bind_lvalue_const()).read());
             }
@@ -96,9 +88,7 @@ unsafe fn main_0() -> i32 {
     .as_ptr() as *mut i32)) = 7;
     assert!(((CxxVector::element((&mut h.vec_).bind_lvalue(), (0_usize)).read()) == (7)));
     let mut m: Map<i32, (i32, CxxVector<i32>)> = Map::new();
-    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_m = DestroyGuard::new(&raw mut m);
     CxxVector::push_back_rvalue(
         (((m).subscript_move((&mut (1)), || ZeroInitialization::zero_init())).as_ptr()
             as *mut CxxVector<i32>)
@@ -106,16 +96,15 @@ unsafe fn main_0() -> i32 {
         (&mut (8)).bind_rvalue(),
     );
     {
-        temporary!(__tmp_1: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         assert!(
             ((Indirection::indirection(
                 (temporary!(
-                    __tmp_1,
-                    (&raw mut __tmp_1).write(CxxVector::begin(
+                    __tmp_0 = CxxVector::begin(
                         (((m).subscript_move((&mut (1)), || ZeroInitialization::zero_init()))
                             .as_ptr() as *mut CxxVector<i32>)
                             .bind_lvalue()
-                    ))
+                    )
                 ))
                 .bind_lvalue_const()
             )

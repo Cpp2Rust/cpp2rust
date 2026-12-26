@@ -84,19 +84,15 @@ fn main_0() -> i32 {
         )
     });
     let j: Value<Option<Value<i32>>> = Rc::new(RefCell::new((Ptr::alloc(11)).to_owned_opt()));
-    let _dtor_j = std::mem::DropGuard::new(j.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_j = DestroyGuard::new(&j);
     let mut k: Ptr<i32> = ({ (*j.borrow()).as_pointer() });
     write!(
         (libcc2rs::cout().bind_lvalue()).as_pointer(),
         "{:}\n",
         (k.read()),
     );
-    let l: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(11)))));
-    let _dtor_l = std::mem::DropGuard::new(l.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let l: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(11))));
+    let _dtor_l = DestroyGuard::new(&l);
     let mut m: Ptr<i32> = ({ (*l.borrow()).as_pointer() });
     write!(
         (libcc2rs::cout().bind_lvalue()).as_pointer(),

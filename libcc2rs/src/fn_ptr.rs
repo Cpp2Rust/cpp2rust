@@ -707,7 +707,7 @@ impl<T: FnSig> ErasedPtr for FnPtr<T> {
     fn as_bytes(&self) -> Ptr<u8> {
         panic!("byte view not supported on fn pointer");
     }
-    fn byte_address(&self) -> usize {
+    fn place(&self) -> crate::rc::Place {
         panic!("byte view not supported on fn pointer");
     }
     fn as_any(&self) -> &dyn Any {
@@ -721,9 +721,6 @@ impl<T: FnSig> ErasedPtr for FnPtr<T> {
     }
     fn to_int(&self) -> usize {
         panic!("function pointer to integer cast is not supported");
-    }
-    fn address_only(&self) -> Option<usize> {
-        None
     }
 }
 

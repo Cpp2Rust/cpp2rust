@@ -2155,9 +2155,7 @@ pub fn test_stable_containers_58() {
         __bytes.push(0);
         __bytes
     }));
-    let _dtor_s = std::mem::DropGuard::new(s.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_s = DestroyGuard::new(&s);
     (*s.borrow_mut())[((*k.borrow()) as usize)] =
         { (({ (*s.borrow())[((*k.borrow()) as usize)] } as i32) + 1) as i8 };
     object!(owner, (Counts_59), |owner| {
@@ -2356,8 +2354,9 @@ pub fn test_stable_containers_58() {
         nested,
         indirect
     );
-    object!(it, (RandomAccessIterator<i32>), |it| (it.clone())
-        .write(CxxVector::begin((v.as_pointer()).bind_lvalue())));
+    let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
+        (v.as_pointer()).bind_lvalue(),
+    )));
     let mut iterator_value: u32 = (({
         match ({ 1_u32 }, {
             (Indirection::indirection((it.as_pointer()).bind_lvalue_const())).as_pointer()
@@ -2369,9 +2368,7 @@ pub fn test_stable_containers_58() {
         }
     }) as u32);
     let m: Value<Map<i32, (Value<i32>, Value<u32>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_m = std::mem::DropGuard::new(m.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_m = DestroyGuard::new(&m);
     ({ (*m.borrow_mut()).subscript((k.as_pointer()), || 0_u32) })
         .as_pointer()
         .write(10_u32);

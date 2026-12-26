@@ -48,6 +48,9 @@ impl CFile {
     }
 
     pub fn read(&mut self, buf: &mut [u8]) -> usize {
+        if self.eof {
+            return 0;
+        }
         let mut n = 0;
         while n < buf.len() {
             match FdRegistry::with_fd(self.fd, |b| nix::unistd::read(b, &mut buf[n..])) {

@@ -164,7 +164,9 @@ unsafe fn main_0() -> i32 {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct S_14 {}
+pub struct S_14 {
+    __empty: u8,
+}
 pub unsafe fn count_18() -> i32 {
     return (*(*std::cell::LazyCell::force_mut(&mut *&raw mut n_20)).prefix_inc());
 }
@@ -198,7 +200,9 @@ pub unsafe fn b_count_local_15() -> i32 {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct S_21 {}
+pub struct S_21 {
+    __empty: u8,
+}
 pub unsafe fn __cpp2rust_init_globals() {
     std::cell::LazyCell::force(&*&raw const ctorCount_0);
     std::cell::LazyCell::force(&*&raw const copyCount_1);

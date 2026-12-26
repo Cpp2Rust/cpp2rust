@@ -1,4 +1,3 @@
-// no-compile: refcount, unsafe
 #include <cassert>
 #include <cstddef>
 #include <cstdint>

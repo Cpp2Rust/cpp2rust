@@ -21,7 +21,9 @@ pub unsafe fn twice_2(mut n: i32) -> i32 {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct Access_S_ {}
+pub struct Access_S_ {
+    __empty: u8,
+}
 impl Access_S_ {
     pub unsafe fn get_1(this: LvalueRef<Self>, mut p: *mut S) -> i32 {
         let this = (this.as_ptr() as *mut Access_S_);

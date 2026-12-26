@@ -26,13 +26,11 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let p: Value<Option<Value<Point>>> =
-        Rc::new(RefCell::new(Some(Rc::new(RefCell::new(Point {
+        Rc::new(RefCell::new(Some(new_object::<Point, _, _>(Point {
             x: 3,
             y: 4,
-        })))));
-    let _dtor_p = std::mem::DropGuard::new(p.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+        }))));
+    let _dtor_p = DestroyGuard::new(&p);
     {
         field!(({ (*p.borrow()).as_pointer() }), x).with_mut(|__v| *__v = *__v + 10)
     };

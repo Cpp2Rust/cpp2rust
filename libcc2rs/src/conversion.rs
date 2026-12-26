@@ -28,13 +28,32 @@ pub trait ConstructorUnsafe<Args>: Sized {
 }
 
 // [concept.constructible]: destructible<T> && is_constructible_v<T, Args...>.
-pub trait ConstructibleFrom<Args>: Destructible + Constructor<Args> {}
+pub trait ConstructibleFrom<Args, O>: Destructible {
+    fn construct_from(p: Ptr<Self>, args: Args);
+}
 
-impl<T: Destructible + Constructor<Args>, Args> ConstructibleFrom<Args> for T {}
+pub trait ConstructibleFromUnsafe<Args, O>: DestructibleUnsafe {
+    /// # Safety
+    /// `p` is storage for an object, and `args` refer to live objects.
+    unsafe fn construct_from(p: *mut Self, args: Args);
+}
 
-pub trait ConstructibleFromUnsafe<Args>: DestructibleUnsafe + ConstructorUnsafe<Args> {}
+// The arguments may be the object that they construct.
+impl<T: Destructible + ByteRepr> ConstructibleFrom<T, ()> for T {
+    fn construct_from(p: Ptr<T>, object: T) {
+        p.write(object)
+    }
+}
 
-impl<T: DestructibleUnsafe + ConstructorUnsafe<Args>, Args> ConstructibleFromUnsafe<Args> for T {}
+impl<T: DestructibleUnsafe> ConstructibleFromUnsafe<T, ()> for T {
+    unsafe fn construct_from(p: *mut T, object: T) {
+        unsafe { p.write(object) }
+    }
+}
+
+// Tells apart arguments of C++ types that are the same type in Rust, but that
+// select different constructors.
+pub struct OverloadMarker<const N: usize>;
 
 // [concept.assignable]: `{ lhs = std::forward<Rhs>(rhs) } -> same_as<T &>`.
 // `T::assign_from(this, rhs)` assigns `rhs` to the object that `this` refers
@@ -429,11 +448,4 @@ pub(crate) unsafe fn copy_initialize_unsafe<A: ConvertibleToUnsafe<P>, P>(mut ar
         A::convert(object.as_mut_ptr(), RvalueRefUnsafe::bind(&raw mut arg));
         object.assume_init()
     }
-}
-
-#[macro_export]
-macro_rules! cpp_type {
-    ($cpp:literal, $rust:ty) => {
-        $rust
-    };
 }

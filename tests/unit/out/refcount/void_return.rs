@@ -104,12 +104,12 @@ fn main_0() -> i32 {
         temporary!(__tmp_5: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             temporary!(
-                __tmp_4,
-                (__tmp_4.as_pointer()).write(CxxVector::begin((v.as_pointer()).bind_lvalue()))
+                __tmp_4 = Rc::new(RefCell::new(CxxVector::begin(
+                    (v.as_pointer()).bind_lvalue()
+                )))
             );
             temporary!(
-                __tmp_5,
-                (__tmp_5.as_pointer()).write(CxxVector::end((v.as_pointer()).bind_lvalue()))
+                __tmp_5 = Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())))
             );
             f1_0(
                 ParameterObject::bind(__tmp_4.as_pointer()),

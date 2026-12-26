@@ -40,14 +40,10 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut m: Map<i32, (i32, i32)> = Map::new();
-    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_m = DestroyGuard::new(&raw mut m);
     (*(((m).subscript_move((&mut (0)), || 0_i32)).as_ptr() as *mut i32)) = 1;
-    object!(end, (BidirectionalIterator<(i32, i32)>), |end| (end)
-        .write((m).end()));
-    object!(it0, (BidirectionalIterator<(i32, i32)>), |it0| (it0)
-        .write((m).find(&(0))));
+    let mut end: BidirectionalIterator<(i32, i32)> = (m).end();
+    let mut it0: BidirectionalIterator<(i32, i32)> = (m).find(&(0));
     object!(const_it, (BidirectionalIterator<(i32, i32)>), |const_it| {
         Constructor::construct((const_it), ((&mut it0).bind_lvalue_const(),))
     });
@@ -93,14 +89,9 @@ unsafe fn main_0() -> i32 {
         )
     ));
     object!(middle, (RandomAccessIterator<u32>), |middle| {
-        temporary!(__tmp_3: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
         Addition::addition(
             (middle),
-            (temporary!(
-                __tmp_3,
-                (&raw mut __tmp_3).write(CxxVector::begin((&mut values).bind_lvalue()))
-            ))
-            .bind_lvalue_const(),
+            (&mut (CxxVector::begin((&mut values).bind_lvalue()))).bind_lvalue_const(),
             (&(1_isize)).bind_lvalue_const(),
         )
     });

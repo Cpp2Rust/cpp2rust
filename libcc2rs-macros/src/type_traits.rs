@@ -46,10 +46,6 @@ pub fn expand(input: TokenStream) -> TokenStream {
         impl #impl_generics ::libcc2rs::IsThreeWayComparable for #name #ty_generics #where_clause {
             type Type = #three_way;
         }
-
-        impl #impl_generics ::libcc2rs::Decay for #name #ty_generics #where_clause {
-            type Type = Self;
-        }
     }
     .into()
 }

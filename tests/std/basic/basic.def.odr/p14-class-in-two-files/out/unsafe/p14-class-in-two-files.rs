@@ -103,7 +103,9 @@ pub static mut shared_5: std::cell::LazyCell<LifetimeTracked> =
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct HasInlineMembers {}
+pub struct HasInlineMembers {
+    __empty: u8,
+}
 impl HasInlineMembers {
     pub unsafe fn instance() -> LvalueRef<LifetimeTracked> {
         return LvalueRef::bind(&mut (*std::cell::LazyCell::force_mut(&mut *&raw mut local_6)));

@@ -56,9 +56,45 @@ pub unsafe fn test_0() {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
+#[derive(
+    Copy,
+    Clone,
+    VaArg,
+    CppRecord,
+    TriviallyDefaultConstructible,
+    Destructible,
+    TriviallyDestructible,
+)]
 pub struct p18_copy_insertable_only_Fixed {
     pub v: i32,
+}
+impl p18_copy_insertable_only_Fixed {
+    pub unsafe fn copy_assign(
+        this: LvalueRef<Self>,
+        _a0: LvalueRef<Const<p18_copy_insertable_only_Fixed>>,
+    ) {
+        let this = (this.as_ptr() as *mut p18_copy_insertable_only_Fixed);
+        let _a0 = (_a0.as_ptr() as *const p18_copy_insertable_only_Fixed);
+        assert!((false));
+    }
+}
+impl CopyAssignable for p18_copy_insertable_only_Fixed {
+    unsafe fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
+        p18_copy_insertable_only_Fixed::copy_assign(
+            this,
+            LvalueRef::bind((src.as_ptr() as *const p18_copy_insertable_only_Fixed)),
+        );
+        this
+    }
+}
+impl MoveAssignable for p18_copy_insertable_only_Fixed {
+    unsafe fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> LvalueRef<Self> {
+        p18_copy_insertable_only_Fixed::copy_assign(
+            this,
+            LvalueRef::bind((src.as_ptr() as *mut p18_copy_insertable_only_Fixed)),
+        );
+        this
+    }
 }
 pub unsafe fn test_1() {
     object!(v, (CxxVector<p18_copy_insertable_only_Fixed>), |v| {
@@ -81,16 +117,10 @@ pub unsafe fn test_1() {
     );
     assert!(((CxxVector::size((&mut v).bind_lvalue_const())) == (4_usize)));
     {
-        object!(
-            __begin1,
-            (RandomAccessIterator<p18_copy_insertable_only_Fixed>),
-            |__begin1| (__begin1).write(CxxVector::begin((&mut v).bind_lvalue()))
-        );
-        object!(
-            __end1,
-            (RandomAccessIterator<p18_copy_insertable_only_Fixed>),
-            |__end1| (__end1).write(CxxVector::end((&mut v).bind_lvalue()))
-        );
+        let mut __begin1: RandomAccessIterator<p18_copy_insertable_only_Fixed> =
+            CxxVector::begin((&mut v).bind_lvalue());
+        let mut __end1: RandomAccessIterator<p18_copy_insertable_only_Fixed> =
+            CxxVector::end((&mut v).bind_lvalue());
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
@@ -125,6 +155,12 @@ unsafe fn main_0() -> i32 {
     test_1();
     return 0;
 }
+impl Constructor<()> for Foo {
+    unsafe fn construct(__return: *mut Self, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
+}
 impl Constructor<(RvalueRef<Self>,)> for Foo {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
@@ -137,12 +173,6 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for p18_copy_insertable_only_Fixed {
         let (args,) = __args;
         let args = (args.as_ptr() as *const Self);
         __return.write((*args));
-    }
-}
-impl Constructor<()> for Foo {
-    unsafe fn construct(__return: *mut Self, __args: ()) {
-        let () = __args;
-        __return.write(<Self>::default());
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for p18_copy_insertable_only_Fixed {

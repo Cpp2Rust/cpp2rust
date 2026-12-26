@@ -142,13 +142,9 @@ fn main_0() -> i32 {
     before_copies = copies_0.with(|rc| *rc.borrow());
     object!(__decomp_7, ((Value<Elem>, Value<Elem>)), |__decomp_7| {
         Constructor::construct(
-            (__decomp_7.clone()).with(|__p| __p.0.as_pointer()),
-            ((*p.borrow()).0.as_pointer().bind_lvalue_const(),),
-        );
-        Constructor::construct(
-            (__decomp_7.clone()).with(|__p| __p.1.as_pointer()),
-            ((*p.borrow()).1.as_pointer().bind_lvalue_const(),),
-        );
+            (__decomp_7.clone()),
+            ((p.as_pointer()).bind_lvalue_const(),),
+        )
     });
     let x: Ptr<Elem> = ({
         (*__decomp_7.borrow())

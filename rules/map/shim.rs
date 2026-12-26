@@ -11,8 +11,9 @@ use crate::{
     AsPointer, BidirectionalIterator, BidirectionalIteratorUnsafe, ByteRepr, Const, Constructor,
     ConstructorUnsafe, CopyAssignable, CopyAssignableUnsafe, CopyConstructible,
     CopyConstructibleUnsafe, LessThanComparable, LessThanComparableUnsafe, LvalueRef,
-    LvalueRefUnsafe, MoveConstructible, MoveConstructibleUnsafe, Ptr, Value, ZeroInitialization,
-    copy_constructed, copy_constructed_unsafe, cpp_cmp, move_constructed, move_constructed_unsafe,
+    LvalueRefUnsafe, MoveConstructible, MoveConstructibleUnsafe, ParameterObject, Ptr, Value,
+    ZeroInitialization, copy_constructed, copy_constructed_unsafe, cpp_cmp, move_constructed,
+    move_constructed_unsafe,
 };
 
 impl<K: 'static, V: 'static> ByteRepr for BTreeMap<K, V> {}
@@ -213,13 +214,15 @@ impl<K: ByteRepr, T> Map<K, T> {
     pub fn is_empty(&self) -> bool {
         self.nodes.is_empty()
     }
+}
 
-    pub fn begin(&self) -> BidirectionalIterator<T> {
-        BidirectionalIterator::Map(MapNode::next(&self.header))
+impl<K: ByteRepr, T: ByteRepr> Map<K, T> {
+    pub fn begin(map: Ptr<Self>) -> BidirectionalIterator<T> {
+        BidirectionalIterator::Map(map.with(|map: &Self| MapNode::next(&map.header)))
     }
 
-    pub fn end(&self) -> BidirectionalIterator<T> {
-        BidirectionalIterator::Map(self.header.clone())
+    pub fn end(map: Ptr<Self>) -> BidirectionalIterator<T> {
+        BidirectionalIterator::Map(map.with(|map: &Self| map.header.clone()))
     }
 }
 
@@ -290,13 +293,6 @@ impl<K: LessThanComparable + ByteRepr, V: ByteRepr> Map<K, Entry<K, V>> {
         })
     }
 
-    pub fn find(&self, key: &Ptr<K>) -> BidirectionalIterator<Entry<K, V>> {
-        match self.nodes.get(&MapKey(key.clone())) {
-            Some(node) => BidirectionalIterator::Map(node.clone()),
-            None => self.end(),
-        }
-    }
-
     fn unlink(node: &Value<MapNode<Entry<K, V>>>) -> Value<MapNode<Entry<K, V>>> {
         let prev = MapNode::prev(node);
         let next = MapNode::next(node);
@@ -350,11 +346,20 @@ impl<K: LessThanComparable + ByteRepr, V: ByteRepr> Map<K, Entry<K, V>> {
         })
     }
 
+    pub fn find(map: Ptr<Self>, key: &Ptr<K>) -> BidirectionalIterator<Entry<K, V>> {
+        BidirectionalIterator::Map(map.with(|map: &Self| {
+            let node = map.nodes.get(&MapKey(key.clone()));
+            node.unwrap_or(&map.header).clone()
+        }))
+    }
+
     pub fn erase(
         map: Ptr<Self>,
-        it: &BidirectionalIterator<Entry<K, V>>,
+        it: ParameterObject<BidirectionalIterator<Entry<K, V>>>,
     ) -> BidirectionalIterator<Entry<K, V>> {
-        let BidirectionalIterator::Map(node) = it;
+        let node = it
+            .as_pointer()
+            .with(|BidirectionalIterator::Map(node)| node.clone());
         let key = node
             .borrow()
             .value
@@ -363,7 +368,7 @@ impl<K: LessThanComparable + ByteRepr, V: ByteRepr> Map<K, Entry<K, V>> {
             .borrow()
             .0
             .as_pointer();
-        let next = Self::unlink(node);
+        let next = Self::unlink(&node);
         map.with_mut(|map| map.nodes.remove(&MapKey(key)));
         BidirectionalIterator::Map(next)
     }
@@ -757,4 +762,40 @@ where
 // TODO: destroy the elements; this destructor does nothing.
 impl<K, T> crate::DestructibleUnsafe for MapUnsafe<K, T> {
     unsafe fn destroy(_this: LvalueRefUnsafe<Self>) {}
+}
+
+// TODO: remove me.
+pub fn map_emplace_constructed<T, A, O, Args>(args: Args) -> T
+where
+    T: crate::Cpp17EmplaceConstructible<A, Args, O> + ZeroInitialization,
+    A: ByteRepr + ZeroInitialization,
+{
+    let alloc: Value<A> = Rc::new(RefCell::new(A::zero_init()));
+    let dst: Value<T> = Rc::new(RefCell::new(T::zero_init()));
+    <T as crate::Cpp17EmplaceConstructible<A, Args, O>>::emplace_construct(
+        LvalueRef::bind(alloc.as_pointer()),
+        dst.as_pointer(),
+        args,
+    );
+    Rc::try_unwrap(dst).ok().unwrap().into_inner()
+}
+
+// TODO: remove me.
+/// # Safety
+/// `args` refer to live objects.
+pub unsafe fn map_emplace_constructed_unsafe<T, A, O, Args>(args: Args) -> T
+where
+    T: crate::Cpp17EmplaceConstructibleUnsafe<A, Args, O> + crate::ZeroInitializationUnsafe,
+    A: crate::ZeroInitializationUnsafe,
+{
+    unsafe {
+        let mut alloc = A::zero_init();
+        let mut dst = T::zero_init();
+        <T as crate::Cpp17EmplaceConstructibleUnsafe<A, Args, O>>::emplace_construct(
+            LvalueRefUnsafe::bind(&raw mut alloc),
+            &raw mut dst,
+            args,
+        );
+        dst
+    }
 }

@@ -134,9 +134,7 @@ pub unsafe fn test_4() {
             + 1,
     )
     .to_vec();
-    let _dtor_text = std::mem::DropGuard::new(&raw mut text, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_text = DestroyGuard::new(&raw mut text);
     CxxVector::push_back_rvalue((&mut strings).bind_lvalue(), (&mut text).bind_rvalue());
     assert!(
         ((*((CxxVector::element((&mut strings).bind_lvalue(), (0_usize))).as_ptr()

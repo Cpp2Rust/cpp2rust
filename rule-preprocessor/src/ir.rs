@@ -71,8 +71,6 @@ pub struct TypeInfo {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub derives: Vec<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub cpp_type: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub elems: Option<Elems>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub generic: Option<i32>,
@@ -108,8 +106,10 @@ pub enum ElemsKind {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FnIr {
     pub body: Vec<BodyFragment>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub generics: Option<BTreeMap<String, Vec<Bound>>>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub generics: Vec<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub bounds: Vec<Bound>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub multi_statement: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -158,17 +158,13 @@ impl FnIr {
                 .map(|p| p.keys())
                 .into_iter()
                 .flatten()
-                .filter(|key| *key != "init" && *key != "ret"),
+                .filter(|key| *key != "ret"),
             'a',
             0,
             &format!("Rule {name} params"),
         );
         validate_consecutive_keys(
-            self.generics
-                .as_ref()
-                .map(|g| g.keys())
-                .into_iter()
-                .flatten(),
+            self.generics.iter(),
             'T',
             1,
             &format!("Rule {name} generics"),
@@ -188,8 +184,10 @@ impl FnIr {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct TypeIr {
     pub init: Vec<BodyFragment>,
-    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
-    pub generics: BTreeMap<String, Vec<Bound>>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub generics: Vec<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub bounds: Vec<Bound>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub generic: Option<i32>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -225,11 +223,6 @@ pub enum BodyFragment {
     },
     Ret {
         ret: std::marker::PhantomData<()>,
-    },
-    Init {
-        init: std::marker::PhantomData<()>,
-        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-        conditional: bool,
     },
     GenericCall {
         generic_call: GenericCallInner,
@@ -273,6 +266,8 @@ pub struct GenericCallInner {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Bound {
+    #[serde(rename = "self")]
+    pub self_type: BoundArg,
     #[serde(rename = "trait")]
     pub trait_name: String,
     pub args: Vec<BoundArg>,

@@ -1,6 +1,7 @@
 // Copyright (c) 2022-present INESC-ID.
 // Distributed under the MIT license that can be found in the LICENSE file.
 
+use crate::OrphanRuleMarker;
 use libcc2rs::*;
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -21,14 +22,11 @@ fn f8(a0: Option<Rc<dyn std::any::Any>>) -> bool {
     a0.is_some()
 }
 
-fn f14<T1: Decay>(
-    a0: &mut Option<Rc<dyn std::any::Any>>,
-    init: cpp_type!("std::decay_t<T1>", DecayT<T1>),
-) -> LvalueRef<DecayT<T1>>
+fn f14<T1: Decay, T2>(a0: &mut Option<Rc<dyn std::any::Any>>, a1: T2) -> LvalueRef<DecayT<T1>>
 where
-    DecayT<T1>: ByteRepr,
+    <T1 as Decay>::Type: ConstructibleFrom<T2, OrphanRuleMarker> + ZeroInitialization + ByteRepr,
 {
-    let __value: Value<DecayT<T1>> = Rc::new(RefCell::new(init));
+    let __value = new_object::<DecayT<T1>, _, _>(a1);
     let __ptr = __value.as_pointer();
     *a0 = Some(__value);
     __ptr.bind_lvalue()
@@ -47,9 +45,9 @@ fn f19<T1: ByteRepr>(a0: Ptr<Option<Rc<dyn std::any::Any>>>) -> Ptr<T1> {
     }
 }
 
-fn f27<T1: Decay>(init: cpp_type!("std::decay_t<T1>", DecayT<T1>)) -> Option<Rc<dyn std::any::Any>>
+fn f27<T1: Decay, T2>(a0: T2) -> Option<Rc<dyn std::any::Any>>
 where
-    DecayT<T1>: ByteRepr,
+    <T1 as Decay>::Type: ConstructibleFrom<T2, OrphanRuleMarker> + ZeroInitialization + ByteRepr,
 {
-    Some(Rc::new(RefCell::new(init)))
+    Some(new_object::<DecayT<T1>, _, _>(a0))
 }

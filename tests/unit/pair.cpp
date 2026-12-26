@@ -61,5 +61,20 @@ int main() {
   assert(w.first == 3 && w.second == 9);
   (w = std::move(narrow)).first = 10;
   assert(*pw == 10 && w.second == 4);
+
+  std::vector<std::pair<int, int>> pairs{{1, 2}, {3, 4}};
+  int *first = &pairs[0].first;
+  pairs.erase(pairs.begin());
+  assert(*first == 3 && pairs[0].second == 4);
+  *first = 5;
+  assert(pairs[0].first == 5);
+
+  std::pair<int, int> left{1, 2};
+  std::pair<int, int> right{3, 4};
+  int *pl = &left.first;
+  int *pr = &right.first;
+  std::swap(left, right);
+  assert(*pl == 3 && *pr == 1);
+  assert(left.second == 4 && right.second == 2);
   return 0;
 }

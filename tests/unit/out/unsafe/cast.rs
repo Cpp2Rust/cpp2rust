@@ -223,7 +223,36 @@ pub unsafe fn order_physical_2() {
     assert!((((kept) != (px as *mut ::libc::c_void)) && (!((kept).is_null()))));
     assert!(((((px as usize) as *mut ::libc::c_void) as *mut i32) == (px)));
 }
-pub unsafe fn over_aligned_3() {
+pub unsafe fn compare_fields_3() {
+    let mut grids: [Grid; 2] = [<Grid>::default(); 2];
+    let mut g: *mut Grid = (&mut grids[(1) as usize] as *mut Grid);
+    let mut cells: *mut i32 = (*g).cells[(0) as usize].as_mut_ptr();
+    assert!((((((*g).row.as_mut_ptr() as usize) as *mut i32).offset((3) as isize)) == (cells)));
+    assert!(((cells) == ((((*g).row.as_mut_ptr() as usize) as *mut i32).offset((3) as isize))));
+    assert!((((((*g).row.as_mut_ptr() as usize) as *mut i32).offset((2) as isize)) != (cells)));
+    assert!((((((*g).row.as_mut_ptr() as usize) as *mut i32).offset((2) as isize)) < (cells)));
+    assert!(
+        (((((&mut (*g).h as *mut i32) as usize) as *mut i32).offset((1) as isize))
+            == ((*g).row.as_mut_ptr()))
+    );
+    assert!(
+        (((((*g).cells[(0) as usize].as_mut_ptr() as usize) as *mut i32).offset((3) as isize))
+            == ((*g).cells[(1) as usize].as_mut_ptr()))
+    );
+    assert!(
+        ((((((*g).row.as_mut_ptr() as usize) as u64)
+            .wrapping_add(((6_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64)))
+            as *mut i32)
+            == ((*g).cells[(1) as usize].as_mut_ptr()))
+    );
+    assert!(
+        ((((((*g).row.as_mut_ptr() as usize) as u64)
+            .wrapping_add(((5_usize).wrapping_mul((::std::mem::size_of::<i32>() as usize)) as u64)))
+            as *mut i32)
+            != ((*g).cells[(1) as usize].as_mut_ptr()))
+    );
+}
+pub unsafe fn over_aligned_4() {
     let mut c: libc::c_char = ('c' as libc::c_char);
     assert!((((&mut c as *mut libc::c_char) as usize) != (0_usize)));
     let mut w: [Wide; 3] = [<Wide>::default(); 3];
@@ -253,7 +282,7 @@ pub unsafe fn over_aligned_3() {
         }
     };
 }
-pub unsafe fn vector_capacity_4() {
+pub unsafe fn vector_capacity_5() {
     object!(v, (CxxVector<i32>), |v| Constructor::construct((v), ()));
     CxxVector::reserve((&mut v).bind_lvalue(), (4_usize));
     CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (1)).bind_rvalue());
@@ -287,7 +316,7 @@ pub unsafe fn vector_capacity_4() {
             == (3))
     );
 }
-pub unsafe fn nested_5() {
+pub unsafe fn nested_6() {
     let mut g: Grid = <Grid>::default();
     let mut ig: usize = ((&mut g as *mut Grid) as usize);
     assert!(
@@ -421,7 +450,7 @@ pub unsafe fn nested_5() {
             .as_ptr() as *mut i32)) as *mut i32))
     );
 }
-pub unsafe fn struct_fields_6() {
+pub unsafe fn struct_fields_7() {
     let mut pr: Pair = Pair { x: 1, y: 2 };
     let mut ip: usize = ((&mut pr as *mut Pair) as usize);
     assert!(
@@ -439,7 +468,7 @@ pub unsafe fn struct_fields_6() {
     assert!((((*pp).y) == (20)));
     assert!(((pp) == (&mut pr as *mut Pair)));
 }
-pub unsafe fn heap_7() {
+pub unsafe fn heap_8() {
     let mut h: *mut i32 = Box::leak(Box::new([1, 2, 3])).as_mut_ptr();
     let mut ih: usize = (h as usize);
     (*(ih as *mut i32).offset((2) as isize)) = 9;
@@ -464,7 +493,7 @@ pub unsafe fn heap_7() {
             as *mut ::libc::c_void),
     );
 }
-pub unsafe fn c_strings_8() {
+pub unsafe fn c_strings_9() {
     let mut s: [libc::c_char; 6] = std::mem::transmute(*b"hello\0");
     let mut p: *mut libc::c_char = ((s.as_mut_ptr() as usize) as *mut libc::c_char);
     assert!(((libc::strlen(((p).cast_const()))) == (5_usize)));
@@ -506,15 +535,15 @@ pub unsafe fn c_strings_8() {
     );
     assert!(((libc::strcmp(((d.as_mut_ptr()).cast_const()), (c"hello".as_ptr()))) == (0)));
 }
-pub unsafe fn half_9(mut x: f64) -> f64 {
+pub unsafe fn half_10(mut x: f64) -> f64 {
     return ((x) / (2_f64));
 }
-pub unsafe fn bool_to_floating_10() {
+pub unsafe fn bool_to_floating_11() {
     let mut b: bool = true;
     let mut d: f64 = (b as u8 as f64);
     let mut f: f32 = (b as u8 as f32);
     assert!((((d) == (1_f64)) && ((f) == (1_f32))));
-    assert!((((b as u8 as f64) + (half_9((b as u8 as f64),))) == (1.5_f64)));
+    assert!((((b as u8 as f64) + (half_10((b as u8 as f64),))) == (1.5_f64)));
     b = (0.5_f64 != 0.0);
     assert!((b));
 }
@@ -539,13 +568,14 @@ unsafe fn main_0() -> i32 {
     adjacent_arrays_0();
     compare_physical_1();
     order_physical_2();
-    over_aligned_3();
-    vector_capacity_4();
-    nested_5();
-    struct_fields_6();
-    heap_7();
-    c_strings_8();
-    bool_to_floating_10();
+    compare_fields_3();
+    over_aligned_4();
+    vector_capacity_5();
+    nested_6();
+    struct_fields_7();
+    heap_8();
+    c_strings_9();
+    bool_to_floating_11();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

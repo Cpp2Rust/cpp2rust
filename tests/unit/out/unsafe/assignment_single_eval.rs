@@ -1233,7 +1233,9 @@ pub static mut selected_values_34: std::cell::LazyCell<[u32; 3]> =
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct IndexedBinding {}
+pub struct IndexedBinding {
+    __empty: u8,
+}
 impl IndexedBinding {
     pub unsafe fn get_1_0(this: LvalueRef<Self>) -> LvalueRef<u32> {
         let this = (this.as_ptr() as *mut IndexedBinding);
@@ -1762,9 +1764,7 @@ pub unsafe fn test_stable_containers_58() {
         (0..).take_while(|&i| *(c"ab".as_ptr()).add(i) != 0).count() + 1,
     )
     .to_vec();
-    let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_s = DestroyGuard::new(&raw mut s);
     s[(k as usize)] = ((s[(k as usize)] as i32) + 1) as libc::c_char;
     object!(owner, (Counts_59), |owner| {
         Constructor::construct(
@@ -1905,8 +1905,7 @@ pub unsafe fn test_stable_containers_58() {
         (nested),
         (indirect),
     );
-    object!(it, (RandomAccessIterator<i32>), |it| (it)
-        .write(CxxVector::begin((&mut v).bind_lvalue())));
+    let mut it: RandomAccessIterator<i32> = CxxVector::begin((&mut v).bind_lvalue());
     let mut iterator_value: u32 = ((match (
         { 1_u32 },
         &mut (*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32)),
@@ -1917,9 +1916,7 @@ pub unsafe fn test_stable_containers_58() {
         }
     }) as u32);
     let mut m: Map<i32, (i32, u32)> = Map::new();
-    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_m = DestroyGuard::new(&raw mut m);
     (*(((m).subscript(&(k), || 0_u32)).as_ptr() as *mut u32)) = 10_u32;
     let mut mapped_value: u32 = (match (
         { 1_u32 },

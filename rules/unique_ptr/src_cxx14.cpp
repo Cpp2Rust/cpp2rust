@@ -3,9 +3,12 @@
 
 #include <cstddef>
 #include <memory>
+#include <type_traits>
 #include <utility>
 
-template <typename T1> auto f1(std::size_t a0) {
+template <typename T1>
+typename std::enable_if<std::is_array<T1>::value, std::unique_ptr<T1>>::type
+f1(std::size_t a0) {
   return std::make_unique<T1>(a0);
 }
 

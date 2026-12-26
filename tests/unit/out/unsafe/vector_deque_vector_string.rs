@@ -17,28 +17,8 @@ unsafe fn main_0() -> i32 {
     object!(v, (CxxVector<Vec<CxxVector<Vec<libc::c_char>>>>), |v| {
         Constructor::construct((v), ())
     });
-    {
-        let mut __init: Vec<CxxVector<Vec<libc::c_char>>> = Vec::new();
-        let __elem = CxxVector::emplace_back(
-            (&mut v).bind_lvalue(),
-            (RvalueRef::<Vec<CxxVector<Vec<libc::c_char>>>>::bind(
-                &raw mut __init,
-            ),),
-        );
-        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
-        __elem
-    };
-    {
-        let mut __init: Vec<CxxVector<Vec<libc::c_char>>> = Vec::new();
-        let __elem = CxxVector::emplace_back(
-            (&mut v).bind_lvalue(),
-            (RvalueRef::<Vec<CxxVector<Vec<libc::c_char>>>>::bind(
-                &raw mut __init,
-            ),),
-        );
-        Destructible::destroy(ReferenceBinding::bind_lvalue(&raw mut __init));
-        __elem
-    };
+    CxxVector::emplace_back((&mut v).bind_lvalue(), ());
+    CxxVector::emplace_back((&mut v).bind_lvalue(), ());
     object!(row, (CxxVector<Vec<libc::c_char>>), |row| {
         Constructor::construct((row), ())
     });
@@ -93,14 +73,18 @@ unsafe fn main_0() -> i32 {
     (*((CxxVector::element((&mut v).bind_lvalue(), (1_usize))).as_ptr()
         as *mut Vec<CxxVector<Vec<libc::c_char>>>))
         .push(((row).clone()));
-    (*((CxxVector::element((&mut v).bind_lvalue(), (1_usize))).as_ptr()
-        as *mut Vec<CxxVector<Vec<libc::c_char>>>))
-        .push_mut({
-            let mut __v: CxxVector<Vec<libc::c_char>> = ZeroInitialization::zero_init();
-            Constructor::construct((&raw mut __v), ());
-            __v
-        })
-        .bind_lvalue();
+    deque_emplace_back::<
+        CxxVector<Vec<libc::c_char>>,
+        CxxAllocator<CxxVector<Vec<libc::c_char>>>,
+        _,
+        _,
+    >(
+        (*((CxxVector::element((&mut v).bind_lvalue(), (1_usize))).as_ptr()
+            as *mut Vec<CxxVector<Vec<libc::c_char>>>))
+            .as_mut(),
+        (),
+    )
+    .bind_lvalue();
     {
         temporary!(__tmp_4: Vec<libc::c_char> = ZeroInitialization::zero_init());
         CxxVector::push_back_rvalue(
@@ -272,9 +256,7 @@ unsafe fn main_0() -> i32 {
     );
     assert!(((CxxVector::size((&mut row).bind_lvalue_const())) == (3_usize)));
     let mut d: Vec<i32> = Vec::new();
-    let _dtor_d = std::mem::DropGuard::new(&raw mut d, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_d = DestroyGuard::new(&raw mut d);
     let mut first: i32 = 1;
     let mut last: i32 = 2;
     (d).push((first));
@@ -288,5 +270,41 @@ unsafe fn main_0() -> i32 {
     .as_ptr() as *mut i32);
     assert!(((((&mut (d)[0]).bind_lvalue().read()) == (5)) && ((*c) == (2))));
     return 0;
+}
+pub struct OrphanRuleMarker;
+impl
+    Cpp17EmplaceConstructible<CxxAllocator<Vec<CxxVector<Vec<libc::c_char>>>>, (), OrphanRuleMarker>
+    for Vec<CxxVector<Vec<libc::c_char>>>
+{
+    unsafe fn emplace_construct(
+        a: LvalueRef<CxxAllocator<Vec<CxxVector<Vec<libc::c_char>>>>>,
+        p: *mut Vec<CxxVector<Vec<libc::c_char>>>,
+        __args: (),
+    ) {
+        let () = __args;
+        let a = (a.as_ptr() as *mut CxxAllocator<Vec<CxxVector<Vec<libc::c_char>>>>);
+        &({
+            let __p: *mut Vec<CxxVector<Vec<libc::c_char>>> = (p as *mut ::libc::c_void).cast();
+            (__p).write(Vec::new());
+            __p
+        });
+    }
+}
+impl Cpp17EmplaceConstructible<CxxAllocator<CxxVector<Vec<libc::c_char>>>, (), OrphanRuleMarker>
+    for CxxVector<Vec<libc::c_char>>
+{
+    unsafe fn emplace_construct(
+        a: LvalueRef<CxxAllocator<CxxVector<Vec<libc::c_char>>>>,
+        p: *mut CxxVector<Vec<libc::c_char>>,
+        __args: (),
+    ) {
+        let () = __args;
+        let a = (a.as_ptr() as *mut CxxAllocator<CxxVector<Vec<libc::c_char>>>);
+        &({
+            let __p: *mut CxxVector<Vec<libc::c_char>> = (p as *mut ::libc::c_void).cast();
+            Constructor::construct((__p), ());
+            __p
+        });
+    }
 }
 pub unsafe fn __cpp2rust_init_globals() {}

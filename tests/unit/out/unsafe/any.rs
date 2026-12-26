@@ -29,14 +29,12 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut a: Option<Box<dyn std::any::Any>> = Some(Box::new({
+    let mut a: Option<Box<dyn std::any::Any>> = Some(new_object::<DecayT<Point>, _, _>({
         let mut __v: Point = ZeroInitialization::zero_init();
         Point::constructor_1(&raw mut __v, 3, 4);
         __v
     }));
-    let _dtor_a = std::mem::DropGuard::new(&raw mut a, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_a = DestroyGuard::new(&raw mut a);
     assert!(((a).is_some()));
     let mut p: *mut Point = match (&mut a as *mut Option<Box<dyn std::any::Any>>)
         .as_mut()
@@ -61,7 +59,7 @@ unsafe fn main_0() -> i32 {
         .is_null())
     );
     let q: *mut Point = (({
-        (a) = Some(Box::new({
+        (a) = Some(new_object::<DecayT<Point>, _, _>({
             let mut __v: Point = ZeroInitialization::zero_init();
             Point::constructor_1(&raw mut __v, 5, 6);
             __v
@@ -85,10 +83,8 @@ unsafe fn main_0() -> i32 {
         })
         .y) == (6))
     );
-    let mut b: Option<Box<dyn std::any::Any>> = Some(Box::new(7));
-    let _dtor_b = std::mem::DropGuard::new(&raw mut b, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let mut b: Option<Box<dyn std::any::Any>> = Some(new_object::<DecayT<i32>, _, _>(7));
+    let _dtor_b = DestroyGuard::new(&raw mut b);
     assert!(
         ((*match (&mut b as *mut Option<Box<dyn std::any::Any>>)
             .as_mut()
@@ -125,5 +121,8 @@ unsafe fn main_0() -> i32 {
         .is_null())
     );
     return 0;
+}
+impl Decay for Point {
+    type Type = Point;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

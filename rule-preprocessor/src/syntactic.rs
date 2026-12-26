@@ -5,9 +5,8 @@ use cfg_expr::Expression;
 use cfg_expr::expr::{Predicate, TargetPredicate};
 use ra_ap_syntax::ast::{
     HasArgList, HasAttrs, HasGenericArgs, HasGenericParams, HasLoopBody, HasName, HasTypeBounds,
-    IsString,
 };
-use ra_ap_syntax::{AstNode, AstToken, SyntaxKind, ast, match_ast};
+use ra_ap_syntax::{AstNode, SyntaxKind, ast, match_ast};
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
@@ -147,6 +146,34 @@ fn generic_args(segment: &ast::PathSegment) -> Vec<BoundArg> {
         .collect()
 }
 
+fn extract_bounds(self_type: &BoundArg, tbl: Option<ast::TypeBoundList>) -> Vec<Bound> {
+    tbl.into_iter()
+        .flat_map(|tbl| tbl.bounds())
+        .filter(|b| b.lifetime().is_none())
+        .map(|b| {
+            let segment = match b.ty() {
+                Some(ast::Type::PathType(path)) => path.path().and_then(|p| p.segment()),
+                _ => None,
+            };
+            let Some(segment) = segment else {
+                return Bound {
+                    self_type: self_type.clone(),
+                    trait_name: b.syntax().text().to_string(),
+                    args: Vec::new(),
+                };
+            };
+            Bound {
+                self_type: self_type.clone(),
+                trait_name: segment
+                    .name_ref()
+                    .map(|name| name.text().to_string())
+                    .unwrap_or_default(),
+                args: generic_args(&segment),
+            }
+        })
+        .collect()
+}
+
 fn bound_arg(ty: &ast::Type) -> BoundArg {
     let other = || BoundArg::Other(type_text(ty));
     match ty {
@@ -248,30 +275,6 @@ fn elems(ty: &ast::Type) -> Option<Elems> {
         }
         _ => None,
     }
-}
-
-fn cpp_type_of(ty: &ast::Type) -> Option<String> {
-    let ast::Type::MacroType(macro_type) = ty else {
-        return None;
-    };
-    let call = macro_type.macro_call()?;
-    if call.path()?.segment()?.name_ref()?.text() != "cpp_type" {
-        return None;
-    }
-    let token = call
-        .token_tree()?
-        .syntax()
-        .descendants_with_tokens()
-        .filter_map(|element| element.into_token())
-        .find(|token| token.kind() == SyntaxKind::STRING)
-        .expect("cpp_type! must start with a string literal");
-    let string = ast::String::cast(token).expect("cpp_type! literal is not a string");
-    let text = string.text_without_quotes();
-    assert!(
-        !text.contains('\\'),
-        "cpp_type! literal must not contain escapes"
-    );
-    Some(text.to_string())
 }
 
 fn is_va_args_type(ty: &ast::Type) -> bool {
@@ -473,14 +476,6 @@ impl<'a> FragmentCtx<'a> {
                     });
                     return;
                 }
-                if param.is_init {
-                    self.flush_text();
-                    self.fragments.push(BodyFragment::Init {
-                        init: std::marker::PhantomData,
-                        conditional: Self::is_conditional(token),
-                    });
-                    return;
-                }
                 let mut access = self.builder.classify_access(token);
                 if param.is_mut_ref && self.text_buf.ends_with('*') {
                     self.text_buf.pop();
@@ -650,9 +645,7 @@ struct ParamInfo {
     reference_marker: Option<ReferenceMarker>,
     is_parameter_object: bool,
     is_va_args: bool,
-    is_init: bool,
     is_ret: bool,
-    cpp_type: Option<String>,
 }
 
 struct FnIrBuilder<'a> {
@@ -687,16 +680,10 @@ impl<'a> FnIrBuilder<'a> {
                 !is_va_args || name == "va",
                 "variadic argument parameter must be named `va`, found `{name}`"
             );
-            let is_init = name == "init";
             let is_ret = name == "ret";
             assert!(
                 !is_ret || is_refcount_pointer || is_unsafe_pointer,
                 "`ret` must be a pointer to the result"
-            );
-            let cpp_type = cpp_type_of(&ty);
-            assert!(
-                cpp_type.is_none() || is_init,
-                "cpp_type! is only allowed as the type of `init`, found on `{name}`"
             );
             params.push(ParamInfo {
                 name,
@@ -707,19 +694,9 @@ impl<'a> FnIrBuilder<'a> {
                 reference_marker: reference_marker(&ty),
                 is_parameter_object: is_parameter_object(&ty),
                 is_va_args,
-                is_init,
                 is_ret,
-                cpp_type,
             });
         }
-        assert!(
-            params.iter().rev().skip(1).all(|p| !p.is_init),
-            "`init` must be the last parameter"
-        );
-        assert!(
-            !(params.iter().any(|p| p.is_init) && params.iter().any(|p| p.is_va_args)),
-            "`init` and `va` cannot be used together"
-        );
         assert!(
             params.iter().skip(1).all(|p| !p.is_ret),
             "`ret` must be the first parameter"
@@ -739,7 +716,6 @@ impl<'a> FnIrBuilder<'a> {
                 is_refcount_pointer,
                 is_unsafe_pointer,
                 derives: Vec::new(),
-                cpp_type: None,
                 elems: None,
                 generic: None,
                 reference_marker: None,
@@ -748,45 +724,24 @@ impl<'a> FnIrBuilder<'a> {
         }
     }
 
-    fn generics(&self) -> BTreeMap<String, Vec<Bound>> {
-        let mut generics = BTreeMap::new();
-
-        let extract_bounds = |tbl: Option<ast::TypeBoundList>| -> Vec<Bound> {
-            tbl.into_iter()
-                .flat_map(|tbl| tbl.bounds())
-                .filter(|b| b.lifetime().is_none())
-                .map(|b| {
-                    let segment = match b.ty() {
-                        Some(ast::Type::PathType(path)) => path.path().and_then(|p| p.segment()),
-                        _ => None,
-                    };
-                    let Some(segment) = segment else {
-                        return Bound {
-                            trait_name: b.syntax().text().to_string(),
-                            args: Vec::new(),
-                        };
-                    };
-                    Bound {
-                        trait_name: segment
-                            .name_ref()
-                            .map(|name| name.text().to_string())
-                            .unwrap_or_default(),
-                        args: generic_args(&segment),
-                    }
-                })
-                .collect()
-        };
+    fn generics(&self) -> (Vec<String>, Vec<Bound>) {
+        let mut names = Vec::new();
+        let mut bounds = Vec::new();
 
         if let Some(gpl) = self.fn_item.generic_param_list() {
             for param in gpl.generic_params() {
                 match param {
                     ast::GenericParam::TypeParam(tp) => {
                         let name = tp.name().map(|n| n.text().to_string()).unwrap_or_default();
-                        generics.insert(name, extract_bounds(tp.type_bound_list()));
+                        let self_type = name
+                            .strip_prefix('T')
+                            .and_then(|n| n.parse().ok())
+                            .map_or_else(|| BoundArg::Other(name.clone()), BoundArg::Generic);
+                        bounds.extend(extract_bounds(&self_type, tp.type_bound_list()));
+                        names.push(name);
                     }
                     ast::GenericParam::ConstParam(cp) => {
-                        let name = cp.name().map(|n| n.text().to_string()).unwrap_or_default();
-                        generics.insert(name, Vec::new());
+                        names.push(cp.name().map(|n| n.text().to_string()).unwrap_or_default());
                     }
                     _ => {}
                 }
@@ -796,15 +751,12 @@ impl<'a> FnIrBuilder<'a> {
         if let Some(wc) = self.fn_item.where_clause() {
             for pred in wc.predicates() {
                 let Some(ty) = pred.ty() else { continue };
-                let name = ty.syntax().text().to_string();
-                let Some(existing) = generics.get_mut(&name) else {
-                    continue;
-                };
-                existing.extend(extract_bounds(pred.type_bound_list()));
+                bounds.extend(extract_bounds(&bound_arg(&ty), pred.type_bound_list()));
             }
         }
 
-        generics
+        names.sort();
+        (names, bounds)
     }
 
     fn classify_rw_from_name_ref(&self, name_ref: &ast::NameRef) -> Access {
@@ -924,8 +876,7 @@ impl<'a> FnIrBuilder<'a> {
             .map(|n| n.text().to_string())
             .unwrap_or_default();
         let params = self.params();
-        let generics = self.generics();
-        let generic_names: Vec<String> = generics.keys().cloned().collect();
+        let (generic_names, bounds) = self.generics();
 
         let params_map: BTreeMap<String, TypeInfo> = params
             .iter()
@@ -938,7 +889,6 @@ impl<'a> FnIrBuilder<'a> {
                         is_refcount_pointer: p.is_refcount_pointer,
                         is_unsafe_pointer: p.is_unsafe_pointer,
                         derives: Vec::new(),
-                        cpp_type: p.cpp_type.clone(),
                         elems: None,
                         generic: generic_names
                             .contains(&p.ty)
@@ -970,11 +920,8 @@ impl<'a> FnIrBuilder<'a> {
                 Some(params_map)
             },
             return_type: self.return_type(),
-            generics: if generics.is_empty() {
-                None
-            } else {
-                Some(generics)
-            },
+            generics: generic_names,
+            bounds,
             multi_statement,
             body,
             is_extern: self.is_extern().then_some(true),
@@ -1044,9 +991,11 @@ impl<'a> TypeIrBuilder<'a> {
         let mut init_ctx = FragmentCtx::new(&builder, &[], &generic_names);
         init_ctx.visit(ra_ap_syntax::NodeOrToken::Node(init.syntax().clone()));
 
+        let (generics, bounds) = builder.generics();
         TypeIr {
             init: init_ctx.finish(),
-            generics: builder.generics(),
+            generics,
+            bounds,
             generic,
             defaulted: defaulted_types(&ty, &generic_names),
             type_info: TypeInfo {
@@ -1054,7 +1003,6 @@ impl<'a> TypeIrBuilder<'a> {
                 is_refcount_pointer,
                 is_unsafe_pointer,
                 derives: Vec::new(),
-                cpp_type: None,
                 elems: elems(&ty),
                 generic: None,
                 reference_marker: None,

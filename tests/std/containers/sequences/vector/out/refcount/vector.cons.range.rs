@@ -83,9 +83,7 @@ pub fn test_2() {
 }
 pub fn test_3() {
     let src: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
-    let _dtor_src = std::mem::DropGuard::new(src.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_src = DestroyGuard::new(&src);
     {
         let k: Value<i32> = Rc::new(RefCell::new(1));
         'loop_: while ((*k.borrow()) <= 5) {
@@ -110,22 +108,10 @@ pub fn test_3() {
             CxxVector::insert_iterators(
                 (v.clone()).bind_lvalue(),
                 ParameterObject::bind(__pos.as_pointer()),
-                (temporary!(
-                    __tmp_2,
-                    (__tmp_2.as_pointer()).write(
-                        (src.as_pointer())
-                            .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.begin())
-                    )
-                ))
-                .bind_parameter_object(),
-                (temporary!(
-                    __tmp_3,
-                    (__tmp_3.as_pointer()).write(
-                        (src.as_pointer())
-                            .with(|__m: &Map<i32, (Value<i32>, Value<i32>)>| __m.end())
-                    )
-                ))
-                .bind_parameter_object(),
+                (temporary!(__tmp_2 = Rc::new(RefCell::new(Map::begin((src.as_pointer()))))))
+                    .bind_parameter_object(),
+                (temporary!(__tmp_3 = Rc::new(RefCell::new(Map::end((src.as_pointer()))))))
+                    .bind_parameter_object(),
             );
         }
     });
@@ -194,7 +180,7 @@ impl IteratorTraits for p10_input_iterators_Input {
     type DifferenceType = isize;
     type ValueType = i32;
     type Pointer = Ptr<i32>;
-    type Reference = Ptr<i32>;
+    type Reference = LvalueRef<i32>;
     type IteratorCategory = InputIteratorTag;
 }
 pub fn test_4() {
@@ -321,7 +307,7 @@ impl IteratorTraits for p10_non_trivial_input_iterators_Input {
     type DifferenceType = isize;
     type ValueType = i32;
     type Pointer = Ptr<i32>;
-    type Reference = Ptr<i32>;
+    type Reference = LvalueRef<i32>;
     type IteratorCategory = InputIteratorTag;
 }
 pub fn test_6() {
@@ -416,7 +402,7 @@ impl Swappable for p10_input_iterators_Input {
     fn swap(t: LvalueRef<Self>, u: LvalueRef<Self>) {
         let t = t.as_pointer();
         let u = u.as_pointer();
-        swap(((t).clone()).bind_lvalue(), ((u).clone()).bind_lvalue())
+        swap(((t).clone()).bind_lvalue(), ((u).clone()).bind_lvalue());
     }
 }
 impl Indirection<LvalueRef<Const<Self>>> for p10_input_iterators_Input {
@@ -444,7 +430,7 @@ impl Swappable for p10_non_trivial_input_iterators_Input {
     fn swap(t: LvalueRef<Self>, u: LvalueRef<Self>) {
         let t = t.as_pointer();
         let u = u.as_pointer();
-        swap(((t).clone()).bind_lvalue(), ((u).clone()).bind_lvalue())
+        swap(((t).clone()).bind_lvalue(), ((u).clone()).bind_lvalue());
     }
 }
 impl Indirection<LvalueRef<Const<Self>>> for p10_non_trivial_input_iterators_Input {
@@ -468,59 +454,35 @@ impl PostfixIncrement<LvalueRef<Self>> for p10_non_trivial_input_iterators_Input
         Self::operator_post_inc_7(LvalueRef::bind((a).clone()), __return.clone(), 0);
     }
 }
-impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
-    for p10_input_iterators_Input
-{
-    type EqualResult = bool;
-    fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
-        let a = a.as_pointer();
-        let b = b.as_pointer();
-        __return.write(
-            ({ Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
-        );
-    }
-}
-impl NotEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
-    for p10_input_iterators_Input
-{
-    type NotEqualResult = bool;
-    fn not_equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
-        let a = a.as_pointer();
-        let b = b.as_pointer();
-        __return.write(
-            ({ Self::operator_ne(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
-        );
-    }
-}
-impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
-    for p10_non_trivial_input_iterators_Input
-{
-    type EqualResult = bool;
-    fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
-        let a = a.as_pointer();
-        let b = b.as_pointer();
-        __return.write(
-            ({ Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
-        );
-    }
-}
-impl NotEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
-    for p10_non_trivial_input_iterators_Input
-{
-    type NotEqualResult = bool;
-    fn not_equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
-        let a = a.as_pointer();
-        let b = b.as_pointer();
-        __return.write(
-            ({ Self::operator_ne(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
-        );
-    }
-}
 impl Constructor<(LvalueRef<Const<Self>>,)> for p10_input_iterators_Input {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         __return.write(args.read());
+    }
+}
+impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p10_input_iterators_Input
+{
+    type EqualResult = bool;
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(
+            ({ Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
+        );
+    }
+}
+impl NotEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p10_input_iterators_Input
+{
+    type NotEqualResult = bool;
+    fn not_equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(
+            ({ Self::operator_ne(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
+        );
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for p10_non_trivial_input_iterators_Input {
@@ -530,6 +492,30 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for p10_non_trivial_input_iterators_
         p10_non_trivial_input_iterators_Input::constructor_2(
             __return.clone(),
             LvalueRef::bind((args).clone()),
+        );
+    }
+}
+impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p10_non_trivial_input_iterators_Input
+{
+    type EqualResult = bool;
+    fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(
+            ({ Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
+        );
+    }
+}
+impl NotEqualComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
+    for p10_non_trivial_input_iterators_Input
+{
+    type NotEqualResult = bool;
+    fn not_equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
+        let a = a.as_pointer();
+        let b = b.as_pointer();
+        __return.write(
+            ({ Self::operator_ne(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
         );
     }
 }

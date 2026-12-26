@@ -32,17 +32,7 @@ strings.
 ### Parameter packs
 
 A function parameter pack prints as `&&...`, so the key of a rule for
-`emplace_back(Args &&...args)` matches calls with any number of arguments. A
-rule that takes an
-[`init`](./writing-rules.md#constructing-from-forwarded-arguments) value also
-records which template argument of the callee `init` builds:
-
-```json
-"f112": {
-  "key": "T1 & std::vector<T1>::emplace_back(&&...)",
-  "init_type": { "depth": 0, "index": 0 }
-}
-```
+`emplace_back(Args &&...args)` matches calls with any number of arguments.
 
 ## Target IR (`ir_unsafe.json` / `ir_refcount.json`)
 
@@ -89,10 +79,6 @@ The fragment kinds are:
   [Returning references](./writing-rules.md#returning-references) for how a
   reference to a parameter, or to an element of one, is translated.
 - `va_args`: the expansion point for a variadic tail.
-- `init`: the value built from the call's trailing arguments. Its optional
-  `conditional` flag marks construction in a branch, loop, or closure. The
-  converter binds side-effectful arguments before entering such a rule body,
-  without making the construction unconditional.
 
 Every type in the Rules IR (in `params`, `return_type`, and type rules) is a
 `TypeInfo` object, the type text plus a set of flags:
@@ -112,8 +98,8 @@ An `ExprRule` carries two flags of its own:
   expression.
 - `is_extern`: the rule is an extern passthrough declaration and has no body.
 
-Fields that are false, empty, or unset are omitted from the Rules IR. A `va` or
-`init` parameter is never listed in `params`, and a `()` return type is omitted.
+Fields that are false, empty, or unset are omitted from the Rules IR. A `va`
+parameter is never listed in `params`, and a `()` return type is omitted.
 
 A type rule serializes as a `TypeRule` object: its `TypeInfo` plus the `init`
 initializer expression, merged into one object:

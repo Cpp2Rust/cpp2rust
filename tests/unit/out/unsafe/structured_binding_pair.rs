@@ -27,14 +27,7 @@ unsafe fn main_0() -> i32 {
     assert!(((*positive) as bool));
     let mut p: (i32, i32) = ((1), (2));
     object!(__decomp_2, ((i32, i32)), |__decomp_2| {
-        Constructor::construct(
-            &raw mut (*(__decomp_2)).0,
-            ((&raw const (*(&mut p).bind_lvalue_const().as_const_ptr()).0).bind_lvalue_const(),),
-        );
-        Constructor::construct(
-            &raw mut (*(__decomp_2)).1,
-            ((&raw const (*(&mut p).bind_lvalue_const().as_const_ptr()).1).bind_lvalue_const(),),
-        );
+        Constructor::construct((__decomp_2), ((&mut p).bind_lvalue_const(),))
     });
     let a: *mut i32 = (((__decomp_2).get_mut::<0>().bind_rvalue()).as_ptr() as *mut i32);
     let b: *mut i32 = (((__decomp_2).get_mut::<1>().bind_rvalue()).as_ptr() as *mut i32);

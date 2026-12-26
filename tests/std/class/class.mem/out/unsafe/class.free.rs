@@ -13,7 +13,9 @@ pub static mut allocations_0: std::cell::LazyCell<i32> = std::cell::LazyCell::ne
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct p1_allocation_function_is_static_Allocates {}
+pub struct p1_allocation_function_is_static_Allocates {
+    __empty: u8,
+}
 impl p1_allocation_function_is_static_Allocates {
     pub unsafe fn operator_new(mut size: usize) -> *mut ::libc::c_void {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut allocations_0)).prefix_inc();
@@ -48,7 +50,9 @@ pub static mut deallocations_2: std::cell::LazyCell<i32> =
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct p3_deallocation_function_is_static_Deallocates {}
+pub struct p3_deallocation_function_is_static_Deallocates {
+    __empty: u8,
+}
 impl p3_deallocation_function_is_static_Deallocates {
     pub unsafe fn operator_delete(mut ptr: *mut ::libc::c_void) {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut deallocations_2)).prefix_inc();

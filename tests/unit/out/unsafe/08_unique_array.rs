@@ -15,9 +15,7 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     let mut g: Option<Box<[i32]>> = Some((0..(2_usize)).map(|_| 0_i32).collect::<Box<[_]>>());
-    let _dtor_g = std::mem::DropGuard::new(&raw mut g, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_g = DestroyGuard::new(&raw mut g);
     (*(((g)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut i32)

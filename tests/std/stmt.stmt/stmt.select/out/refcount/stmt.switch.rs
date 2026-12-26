@@ -107,9 +107,7 @@ pub fn test_7() {
             Rc::new(RefCell::new(
                 p2_condition_variable_lives_for_whole_statement_ConvertsToInt { value: 2 },
             ));
-        let _dtor_selector = std::mem::DropGuard::new(selector.clone(), |__p| {
-            Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-        });
+        let _dtor_selector = DestroyGuard::new(&selector);
         'switch: {
             match {
                 ({

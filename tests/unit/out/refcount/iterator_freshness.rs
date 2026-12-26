@@ -18,8 +18,9 @@ fn main_0() -> i32 {
         (vec_.clone()),
         ((4_usize),)
     ));
-    object!(it, (RandomAccessIterator<i32>), |it| (it.clone())
-        .write(CxxVector::begin((vec_.as_pointer()).bind_lvalue())));
+    let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
+        (vec_.as_pointer()).bind_lvalue(),
+    )));
     {
         temporary!(__tmp_0: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({

@@ -413,55 +413,51 @@ pub fn test_6() {
         temporary!(__tmp_12: Value<RandomAccessIterator<p5_erase_range_counts_Element> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_11: Value<RandomAccessIterator<p5_erase_range_counts_Element> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_10: Value<RandomAccessIterator<p5_erase_range_counts_Element> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            let __v: Value<RandomAccessIterator<p5_erase_range_counts_Element>> =
-                Rc::new(RefCell::new(ZeroInitialization::zero_init()));
-            (__v.as_pointer()).write(CxxVector::erase_range(
-                (v.as_pointer()).bind_lvalue(),
-                (temporary!(
-                    __tmp_7,
-                    Constructor::construct(
-                        (__tmp_7.as_pointer()),
-                        ((temporary!(__tmp_8, {
-                            let __n: Value<isize> = Rc::new(RefCell::new((1_isize)));
-                            Addition::addition(
-                                (__tmp_8.as_pointer()),
-                                (temporary!(
-                                    __tmp_9,
-                                    (__tmp_9.as_pointer())
-                                        .write(CxxVector::begin((v.as_pointer()).bind_lvalue()))
-                                ))
-                                .bind_lvalue_const(),
-                                __n.as_pointer().bind_lvalue_const(),
-                            )
-                        }))
-                        .bind_lvalue_const(),)
-                    )
-                ))
-                .bind_parameter_object(),
-                (temporary!(
-                    __tmp_10,
-                    Constructor::construct(
-                        (__tmp_10.as_pointer()),
-                        ((temporary!(__tmp_11, {
-                            let __n: Value<isize> = Rc::new(RefCell::new((3_isize)));
-                            Addition::addition(
-                                (__tmp_11.as_pointer()),
-                                (temporary!(
-                                    __tmp_12,
-                                    (__tmp_12.as_pointer())
-                                        .write(CxxVector::begin((v.as_pointer()).bind_lvalue()))
-                                ))
-                                .bind_lvalue_const(),
-                                __n.as_pointer().bind_lvalue_const(),
-                            )
-                        }))
-                        .bind_lvalue_const(),)
-                    )
-                ))
-                .bind_parameter_object(),
-            ));
-        }
+        CxxVector::erase_range(
+            (v.as_pointer()).bind_lvalue(),
+            (temporary!(
+                __tmp_7,
+                Constructor::construct(
+                    (__tmp_7.as_pointer()),
+                    ((temporary!(__tmp_8, {
+                        let __n: Value<isize> = Rc::new(RefCell::new((1_isize)));
+                        Addition::addition(
+                            (__tmp_8.as_pointer()),
+                            (temporary!(
+                                __tmp_9 = Rc::new(RefCell::new(CxxVector::begin(
+                                    (v.as_pointer()).bind_lvalue()
+                                )))
+                            ))
+                            .bind_lvalue_const(),
+                            __n.as_pointer().bind_lvalue_const(),
+                        )
+                    }))
+                    .bind_lvalue_const(),)
+                )
+            ))
+            .bind_parameter_object(),
+            (temporary!(
+                __tmp_10,
+                Constructor::construct(
+                    (__tmp_10.as_pointer()),
+                    ((temporary!(__tmp_11, {
+                        let __n: Value<isize> = Rc::new(RefCell::new((3_isize)));
+                        Addition::addition(
+                            (__tmp_11.as_pointer()),
+                            (temporary!(
+                                __tmp_12 = Rc::new(RefCell::new(CxxVector::begin(
+                                    (v.as_pointer()).bind_lvalue()
+                                )))
+                            ))
+                            .bind_lvalue_const(),
+                            __n.as_pointer().bind_lvalue_const(),
+                        )
+                    }))
+                    .bind_lvalue_const(),)
+                )
+            ))
+            .bind_parameter_object(),
+        )
     };
     assert!((destructions_4.with(|rc| *rc.borrow()) == 2));
     assert!((assignments_5.with(|rc| *rc.borrow()) == 2));
@@ -533,6 +529,12 @@ impl Constructor<(RvalueRef<Self>,)> for p2_push_back_throwing_move_not_copyable
         );
     }
 }
+impl Constructor<()> for p2_push_back_vector_of_vectors_Element {
+    fn construct(__return: Ptr<Self>, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
+}
 impl Constructor<(RvalueRef<Self>,)> for p5_erase_range_counts_Element {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
@@ -551,12 +553,6 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for p5_erase_range_counts_Element {
             __return.clone(),
             LvalueRef::bind((args).clone()),
         );
-    }
-}
-impl Constructor<()> for p2_push_back_vector_of_vectors_Element {
-    fn construct(__return: Ptr<Self>, __args: ()) {
-        let () = __args;
-        __return.write(<Self>::default());
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for p2_push_back_vector_of_vectors_Element {

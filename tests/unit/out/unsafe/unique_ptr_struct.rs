@@ -26,10 +26,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut p: Option<Box<Point>> = Some(Box::new(Point { x: 3, y: 4 }));
-    let _dtor_p = std::mem::DropGuard::new(&raw mut p, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let mut p: Option<Box<Point>> = Some(new_object::<Point, _, _>(Point { x: 3, y: 4 }));
+    let _dtor_p = DestroyGuard::new(&raw mut p);
     (*(p)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const Point as *mut Point))

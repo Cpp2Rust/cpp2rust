@@ -9,9 +9,7 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn test_0() {
     let mut m: Map<i32, (i32, Vec<libc::c_char>)> = Map::new();
-    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_m = DestroyGuard::new(&raw mut m);
     let mut key: i32 = 1;
     assert!(
         (((*(((m).subscript(&(key), || vec![0])).as_ptr() as *mut Vec<libc::c_char>)).len() - 1)
@@ -26,9 +24,7 @@ pub unsafe fn test_0() {
 }
 pub unsafe fn test_1() {
     let mut m: Map<i32, (i32, Vec<libc::c_char>)> = Map::new();
-    let _dtor_m = std::mem::DropGuard::new(&raw mut m, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_m = DestroyGuard::new(&raw mut m);
     assert!(
         (((*(((m).subscript_move((&mut (1)), || vec![0])).as_ptr() as *mut Vec<libc::c_char>))
             .len()

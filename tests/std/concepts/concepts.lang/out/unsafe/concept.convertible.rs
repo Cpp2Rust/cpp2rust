@@ -69,28 +69,17 @@ pub unsafe fn test_1() {
     let mut value: i32 = p1_convertible_to_Ratio::to_i32(LvalueRef::bind(&raw const ratio));
     assert!(((value) == (2)));
     object!(converted, ((p1_convertible_to_Meters, i32)), |converted| {
-        temporary!(__tmp_1: (i32, p1_convertible_to_Ratio) = ZeroInitialization::zero_init());
-        match ((temporary!(
-            __tmp_1 = (
+        Constructor::construct(
+            (converted),
+            ((&mut ((
                 (3),
                 (p1_convertible_to_Ratio {
                     numerator: 10,
                     denominator: 5,
-                })
-            )
-        ) as *mut (i32, p1_convertible_to_Ratio)),)
-        {
-            (__tmp_0,) => {
-                <p1_convertible_to_Meters as Constructor<_>>::construct(
-                    &raw mut (*(converted)).0,
-                    ((&raw mut (*__tmp_0).0).bind_rvalue(),),
-                );
-                <i32 as Constructor<_>>::construct(
-                    &raw mut (*(converted)).1,
-                    ((&raw mut (*__tmp_0).1).bind_rvalue(),),
-                );
-            }
-        }
+                }),
+            )))
+                .bind_rvalue(),),
+        )
     });
     assert!(
         ((((*(((&raw const (*(&mut converted as *const (p1_convertible_to_Meters, i32))).0)
@@ -106,16 +95,10 @@ pub unsafe fn test_1() {
 }
 pub unsafe fn test_2() {
     let mut source: (i32, i16) = ((1), (2 as i16));
-    object!(converted, ((i64, i32)), |converted| {
-        <i64 as Constructor<_>>::construct(
-            &raw mut (*(converted)).0,
-            ((&raw mut (source).0).bind_lvalue(),),
-        );
-        <i32 as Constructor<_>>::construct(
-            &raw mut (*(converted)).1,
-            ((&raw mut (source).1).bind_lvalue(),),
-        );
-    });
+    object!(converted, ((i64, i32)), |converted| Constructor::construct(
+        (converted),
+        ((&mut source).bind_lvalue(),)
+    ));
     assert!(
         (((*(((&raw const (*(&mut converted as *const (i64, i32))).0).bind_lvalue_const()).as_ptr()
             as *mut i64))
@@ -124,21 +107,10 @@ pub unsafe fn test_2() {
                 .as_ptr() as *mut i32))
                 == (2)))
     );
-    object!(flags, ((bool, f64)), |flags| {
-        temporary!(__tmp_3: (i32, i32) = ZeroInitialization::zero_init());
-        match ((temporary!(__tmp_3 = ((3), (4))) as *mut (i32, i32)),) {
-            (__tmp_2,) => {
-                <bool as Constructor<_>>::construct(
-                    &raw mut (*(flags)).0,
-                    ((&raw mut (*__tmp_2).0).bind_rvalue(),),
-                );
-                <f64 as Constructor<_>>::construct(
-                    &raw mut (*(flags)).1,
-                    ((&raw mut (*__tmp_2).1).bind_rvalue(),),
-                );
-            }
-        }
-    });
+    object!(flags, ((bool, f64)), |flags| Constructor::construct(
+        (flags),
+        ((&mut (((3), (4)))).bind_rvalue(),)
+    ));
     assert!(
         ((*(((&raw const (*(&mut flags as *const (bool, f64))).0).bind_lvalue_const()).as_ptr()
             as *mut bool))

@@ -49,7 +49,7 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_0: Option<Box<i32>> = ZeroInitialization::zero_init());
         {
-            (h.val) = (*(temporary!(__tmp_0 = Some(Box::new(10))))).take();
+            (h.val) = (*(temporary!(__tmp_0 = Some(new_object::<i32, _, _>(10))))).take();
             (&raw mut (h.val)).bind_lvalue()
         }
     };

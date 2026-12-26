@@ -318,7 +318,51 @@ pub fn test_fgets_getc_2() {
         })
         .is_null())
     );
+    let mut writer: Ptr<CFile> = match CFile::open(
+        &(path).to_c_u8_bytes(),
+        &(Ptr::<i8>::from_string_literal(b"ab")).to_c_u8_bytes(),
+    ) {
+        Some(__f) => Ptr::alloc(__f),
+        None => Ptr::null(),
+    };
+    assert!((!((writer).is_null())));
+    assert!(
+        ({
+            let __c = (255) as u8;
+            match (writer).with_mut(|__f| __f.write(&[__c])) {
+                1 => __c as i32,
+                _ => -1,
+            }
+        } == 255)
+    );
+    assert!(
+        ({
+            let __r = (writer).with(|__f| __f.close());
+            (writer).delete();
+            __r
+        } == 0)
+    );
     assert!(((fp).with_mut(|__f| __f.getc()) == (-1_i32)));
+    (*buf.borrow_mut())[(0) as usize] = (('x' as i32) as i8);
+    assert!(
+        (libcc2rs::c_fread(
+            ((buf.decay()).to_any()),
+            (1_usize),
+            (1_usize),
+            ((fp).clone())
+        ) == 0_usize)
+    );
+    assert!(({ (((*buf.borrow())[(0) as usize] as i32) == ('x' as i32)) }));
+    assert!((((fp).with(|__f| __f.eof) as i32 != 0) && (!((fp).with(|__f| __f.err) as i32 != 0))));
+    assert!(((fp).with(|__f| __f.tell()) == 12_i64));
+    assert!(
+        (match fp.with_mut(|__v: &mut CFile| __v.seek((0_i64), (::libc::SEEK_CUR))) {
+            -1 => -1,
+            _ => 0,
+        } == 0)
+    );
+    assert!((!((fp).with(|__f| __f.eof) as i32 != 0)));
+    assert!(((fp).with_mut(|__f| __f.getc()) == 255));
     assert!(
         ({
             let __r = (fp).with(|__f| __f.close());

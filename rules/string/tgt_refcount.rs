@@ -76,8 +76,8 @@ fn f11(a0: Ptr<i8>) -> Ptr<i8> {
     a0
 }
 
-fn f12(ret: Ptr<RandomAccessIterator<i8>>, a0: Ptr<i8>) {
-    ret.write(RandomAccessIterator::Vec(a0))
+fn f12(a0: Ptr<i8>) -> RandomAccessIterator<i8> {
+    RandomAccessIterator::Vec(a0)
 }
 
 fn f14(a0: Ptr<Vec<i8>>, a1: usize, a2: usize, a3: Ptr<i8>, a4: usize) -> LvalueRef<Vec<i8>> {
@@ -91,8 +91,8 @@ fn f14(a0: Ptr<Vec<i8>>, a1: usize, a2: usize, a3: Ptr<i8>, a4: usize) -> Lvalue
     a0.bind_lvalue()
 }
 
-fn f15(ret: Ptr<RandomAccessIterator<i8>>, a0: Ptr<i8>) {
-    ret.write(RandomAccessIterator::Vec(a0.to_last()))
+fn f15(a0: Ptr<i8>) -> RandomAccessIterator<i8> {
+    RandomAccessIterator::Vec(a0.to_last())
 }
 
 fn f16(a0: Vec<i8>, a1: Ptr<i8>) -> usize {
@@ -183,6 +183,12 @@ fn f24(a0: &mut Vec<i8>) {
     a0.push(0)
 }
 
+fn f41(a0: &mut Vec<i8>, a1: i8) {
+    a0.pop();
+    a0.push(a1);
+    a0.push(0)
+}
+
 fn f25(a0: &mut Vec<i8>) {
     a0.shrink_to_fit()
 }
@@ -191,8 +197,8 @@ fn f27(a0: Vec<i8>) -> Vec<i8> {
     a0
 }
 
-fn f28(ret: Ptr<Vec<i8>>, a0: Ptr<Vec<i8>>) {
-    ret.write(a0.with_mut(|__v| std::mem::replace(__v, vec![0])))
+fn f28(a0: Ptr<Vec<i8>>) -> Vec<i8> {
+    a0.with_mut(|__v| std::mem::replace(__v, vec![0]))
 }
 
 fn f29(a0: Ptr<Vec<i8>>, a1: Vec<i8>) -> LvalueRef<Vec<i8>> {

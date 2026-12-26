@@ -207,7 +207,9 @@ pub unsafe fn add_18(mut a: i32, mut b: i32) -> i32 {
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
-pub struct p9_not_part_of_the_type_Scale {}
+pub struct p9_not_part_of_the_type_Scale {
+    __empty: u8,
+}
 impl p9_not_part_of_the_type_Scale {
     pub unsafe fn times(mut a: i32, mut b: i32) -> i32 {
         return ((a) * (b));
@@ -236,50 +238,38 @@ pub unsafe fn test_20() {
                 .bind_parameter_object(),
         )
     ));
-    {
-        temporary!(__tmp_0: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        temporary!(__tmp_1: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
-        stable_sort(
-            (temporary!(
-                __tmp_0,
-                (&raw mut __tmp_0).write(CxxVector::begin((&mut values).bind_lvalue()))
-            ))
+    stable_sort(
+        (&mut (CxxVector::begin((&mut values).bind_lvalue()))).bind_parameter_object(),
+        (&mut (CxxVector::end((&mut values).bind_lvalue()))).bind_parameter_object(),
+        (&mut (Some(
+            descending_19 as unsafe fn(LvalueRef<Const<i32>>, LvalueRef<Const<i32>>) -> bool,
+        )))
             .bind_parameter_object(),
-            (temporary!(
-                __tmp_1,
-                (&raw mut __tmp_1).write(CxxVector::end((&mut values).bind_lvalue()))
-            ))
-            .bind_parameter_object(),
-            (&mut (Some(
-                descending_19 as unsafe fn(LvalueRef<Const<i32>>, LvalueRef<Const<i32>>) -> bool,
-            )))
-                .bind_parameter_object(),
-        )
-    };
+    );
     assert!(((CxxVector::element((&mut values).bind_lvalue(), (0_usize)).read()) == (5)));
     assert!(((CxxVector::element((&mut values).bind_lvalue(), (1_usize)).read()) == (4)));
     assert!(((CxxVector::element((&mut values).bind_lvalue(), (2_usize)).read()) == (3)));
     assert!(((CxxVector::element((&mut values).bind_lvalue(), (3_usize)).read()) == (1)));
     assert!(((CxxVector::element((&mut values).bind_lvalue(), (4_usize)).read()) == (-1_i32)));
     {
-        temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
         assert!(
             ({
-                temporary!(__tmp_2 = 1);
-                temporary!(__tmp_3 = 0);
-                descending_19(LvalueRef::bind(&mut __tmp_2), LvalueRef::bind(&mut __tmp_3))
+                temporary!(__tmp_0 = 1);
+                temporary!(__tmp_1 = 0);
+                descending_19(LvalueRef::bind(&mut __tmp_0), LvalueRef::bind(&mut __tmp_1))
             })
         )
     };
     {
-        temporary!(__tmp_4: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_5: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: i32 = ZeroInitialization::zero_init());
         assert!(
             (!({
-                temporary!(__tmp_4 = -1_i32);
-                temporary!(__tmp_5 = 0);
-                descending_19(LvalueRef::bind(&mut __tmp_4), LvalueRef::bind(&mut __tmp_5))
+                temporary!(__tmp_2 = -1_i32);
+                temporary!(__tmp_3 = 0);
+                descending_19(LvalueRef::bind(&mut __tmp_2), LvalueRef::bind(&mut __tmp_3))
             }))
         )
     };

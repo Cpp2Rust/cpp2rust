@@ -17,16 +17,9 @@ fn t1<
 
 fn f2<T1: CopyConstructible, T2: CopyConstructible>(
     ret: Ptr<(Value<T1>, Value<T2>)>,
-    a0: (Value<T1>, Value<T2>),
+    a0: LvalueRef<Const<(Value<T1>, Value<T2>)>>,
 ) {
-    Constructor::construct(
-        ret.with(|__p| __p.0.as_pointer()),
-        (a0.0.as_pointer().bind_lvalue_const(),),
-    );
-    Constructor::construct(
-        ret.with(|__p| __p.1.as_pointer()),
-        (a0.1.as_pointer().bind_lvalue_const(),),
-    );
+    Constructor::construct(ret, (a0,))
 }
 
 fn f7<T1, T2>(a0: T1, a1: T2) -> (Value<T1>, Value<T2>) {
@@ -43,36 +36,23 @@ fn f10<T1, T2>(a0: T1, a1: T2) -> (Value<T1>, Value<T2>) {
 
 fn f12<T1: MoveConstructible, T2: MoveConstructible>(
     ret: Ptr<(Value<T1>, Value<T2>)>,
-    a0: &mut (Value<T1>, Value<T2>),
+    a0: RvalueRef<(Value<T1>, Value<T2>)>,
 ) {
-    Constructor::construct(
-        ret.with(|__p| __p.0.as_pointer()),
-        (a0.0.as_pointer().bind_rvalue(),),
-    );
-    Constructor::construct(
-        ret.with(|__p| __p.1.as_pointer()),
-        (a0.1.as_pointer().bind_rvalue(),),
-    );
+    Constructor::construct(ret, (a0,))
 }
 
-fn f13<T1: CopyAssignable + ByteRepr, T2: CopyAssignable + ByteRepr>(
-    a0: Ptr<(Value<T1>, Value<T2>)>,
-    a1: (Value<T1>, Value<T2>),
+fn f13<T1: CopyAssignable, T2: CopyAssignable>(
+    a0: LvalueRef<(Value<T1>, Value<T2>)>,
+    a1: LvalueRef<Const<(Value<T1>, Value<T2>)>>,
 ) -> LvalueRef<(Value<T1>, Value<T2>)> {
-    let (__first, __second) = a0.with(|__p| (__p.0.as_pointer(), __p.1.as_pointer()));
-    assign!(*__first = a1.0);
-    assign!(*__second = a1.1);
-    a0.bind_lvalue()
+    CopyAssignable::copy_assign(a0, a1)
 }
 
-fn f14<T1: MoveAssignable + ByteRepr, T2: MoveAssignable + ByteRepr>(
-    a0: Ptr<(Value<T1>, Value<T2>)>,
-    a1: &mut (Value<T1>, Value<T2>),
+fn f14<T1: MoveAssignable, T2: MoveAssignable>(
+    a0: LvalueRef<(Value<T1>, Value<T2>)>,
+    a1: RvalueRef<(Value<T1>, Value<T2>)>,
 ) -> LvalueRef<(Value<T1>, Value<T2>)> {
-    let (__first, __second) = a0.with(|__p| (__p.0.as_pointer(), __p.1.as_pointer()));
-    assign!(*__first = RvalueRef(a1.0));
-    assign!(*__second = RvalueRef(a1.1));
-    a0.bind_lvalue()
+    MoveAssignable::move_assign(a0, a1)
 }
 
 fn f15<T1: ByteRepr, T2: ByteRepr>(a0: (Value<T1>, Value<T2>)) -> LvalueRef<Const<T2>> {
@@ -120,16 +100,9 @@ fn f23<
     T4: ByteRepr,
 >(
     ret: Ptr<(Value<T1>, Value<T2>)>,
-    a0: &mut (Value<T3>, Value<T4>),
+    a0: RvalueRef<(Value<T3>, Value<T4>)>,
 ) {
-    T1::construct(
-        ret.with(|__p| __p.0.as_pointer()),
-        (a0.0.as_pointer().bind_rvalue(),),
-    );
-    T2::construct(
-        ret.with(|__p| __p.1.as_pointer()),
-        (a0.1.as_pointer().bind_rvalue(),),
-    );
+    Constructor::construct(ret, (a0,))
 }
 
 fn f24<
@@ -139,16 +112,9 @@ fn f24<
     T4: ByteRepr,
 >(
     ret: Ptr<(Value<T1>, Value<T2>)>,
-    a0: (Value<T3>, Value<T4>),
+    a0: LvalueRef<Const<(Value<T3>, Value<T4>)>>,
 ) {
-    T1::construct(
-        ret.with(|__p| __p.0.as_pointer()),
-        (a0.0.as_pointer().bind_lvalue_const(),),
-    );
-    T2::construct(
-        ret.with(|__p| __p.1.as_pointer()),
-        (a0.1.as_pointer().bind_lvalue_const(),),
-    );
+    Constructor::construct(ret, (a0,))
 }
 
 fn f25<
@@ -157,31 +123,22 @@ fn f25<
     T3: ByteRepr,
     T4: ByteRepr,
 >(
-    a0: Ptr<(Value<T1>, Value<T2>)>,
-    a1: (Value<T3>, Value<T4>),
+    a0: LvalueRef<(Value<T1>, Value<T2>)>,
+    a1: LvalueRef<Const<(Value<T3>, Value<T4>)>>,
 ) -> LvalueRef<(Value<T1>, Value<T2>)> {
-    let (__first, __second) = a0.with(|__p| (__p.0.as_pointer(), __p.1.as_pointer()));
-    T1::assign_from(__first.bind_lvalue(), a1.0.as_pointer().bind_lvalue_const());
-    T2::assign_from(
-        __second.bind_lvalue(),
-        a1.1.as_pointer().bind_lvalue_const(),
-    );
-    a0.bind_lvalue()
+    AssignableFrom::assign_from(a0, a1)
 }
 
 fn f26<
-    T1: AssignableFrom<RvalueRef<T3>> + ByteRepr,
-    T2: AssignableFrom<RvalueRef<T4>> + ByteRepr,
+    T1: AssignableFrom<RvalueRef<T3>>,
+    T2: AssignableFrom<RvalueRef<T4>>,
     T3: ByteRepr,
     T4: ByteRepr,
 >(
-    a0: Ptr<(Value<T1>, Value<T2>)>,
-    a1: &mut (Value<T3>, Value<T4>),
+    a0: LvalueRef<(Value<T1>, Value<T2>)>,
+    a1: RvalueRef<(Value<T3>, Value<T4>)>,
 ) -> LvalueRef<(Value<T1>, Value<T2>)> {
-    let (__first, __second) = a0.with(|__p| (__p.0.as_pointer(), __p.1.as_pointer()));
-    T1::assign_from(__first.bind_lvalue(), a1.0.as_pointer().bind_rvalue());
-    T2::assign_from(__second.bind_lvalue(), a1.1.as_pointer().bind_rvalue());
-    a0.bind_lvalue()
+    AssignableFrom::assign_from(a0, a1)
 }
 
 fn f27<const T1: usize, T2: ByteRepr, T3: ByteRepr>(
@@ -195,16 +152,10 @@ where
 }
 
 fn f28<T1: Cpp17EqualityComparable<T1>, T2: Cpp17EqualityComparable<T2>>(
-    a0: (Value<T1>, Value<T2>),
-    a1: (Value<T1>, Value<T2>),
+    a0: LvalueRef<Const<(Value<T1>, Value<T2>)>>,
+    a1: LvalueRef<Const<(Value<T1>, Value<T2>)>>,
 ) -> bool {
-    !(Cpp17EqualityComparable::is_equal(
-        a0.0.as_pointer().bind_lvalue_const(),
-        a1.0.as_pointer().bind_lvalue_const(),
-    ) && Cpp17EqualityComparable::is_equal(
-        a0.1.as_pointer().bind_lvalue_const(),
-        a1.1.as_pointer().bind_lvalue_const(),
-    ))
+    NotEqualComparable::is_not_equal(a0, a1)
 }
 
 fn f34<
@@ -214,16 +165,9 @@ fn f34<
     T4: ByteRepr,
 >(
     ret: Ptr<(Value<T1>, Value<T2>)>,
-    a0: &mut (Value<T3>, Value<T4>),
+    a0: LvalueRef<(Value<T3>, Value<T4>)>,
 ) {
-    T1::construct(
-        ret.with(|__p| __p.0.as_pointer()),
-        (a0.0.as_pointer().bind_lvalue(),),
-    );
-    T2::construct(
-        ret.with(|__p| __p.1.as_pointer()),
-        (a0.1.as_pointer().bind_lvalue(),),
-    );
+    Constructor::construct(ret, (a0,))
 }
 
 fn f29<T1: LessThanComparable + ByteRepr, T2: LessThanComparable + ByteRepr>(
@@ -255,14 +199,8 @@ fn f32<T1: LessThanComparable + ByteRepr, T2: LessThanComparable + ByteRepr>(
 }
 
 fn f33<T1: Cpp17EqualityComparable<T1>, T2: Cpp17EqualityComparable<T2>>(
-    a0: (Value<T1>, Value<T2>),
-    a1: (Value<T1>, Value<T2>),
+    a0: LvalueRef<Const<(Value<T1>, Value<T2>)>>,
+    a1: LvalueRef<Const<(Value<T1>, Value<T2>)>>,
 ) -> bool {
-    Cpp17EqualityComparable::is_equal(
-        a0.0.as_pointer().bind_lvalue_const(),
-        a1.0.as_pointer().bind_lvalue_const(),
-    ) && Cpp17EqualityComparable::is_equal(
-        a0.1.as_pointer().bind_lvalue_const(),
-        a1.1.as_pointer().bind_lvalue_const(),
-    )
+    Cpp17EqualityComparable::is_equal(a0, a1)
 }

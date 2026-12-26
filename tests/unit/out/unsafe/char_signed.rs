@@ -66,9 +66,7 @@ unsafe fn main_0() -> i32 {
             + 1,
     )
     .to_vec();
-    let _dtor_s = std::mem::DropGuard::new(&raw mut s, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_s = DestroyGuard::new(&raw mut s);
     libc::printf(
         c"%d %d\n".as_ptr() as *const libc::c_char,
         (s[(0_usize)] as i32),

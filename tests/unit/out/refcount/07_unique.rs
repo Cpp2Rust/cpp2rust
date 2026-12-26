@@ -19,10 +19,8 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let f: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(8)))));
-    let _dtor_f = std::mem::DropGuard::new(f.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let f: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(8))));
+    let _dtor_f = DestroyGuard::new(&f);
     ({ (*f.borrow()).as_pointer().bind_lvalue() })
         .as_pointer()
         .write(9);
@@ -35,7 +33,7 @@ fn main_0() -> i32 {
         match (f.as_pointer(),) {
             (__tmp_0,) => {
                 let __value =
-                    (temporary!(__tmp_1 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(9)))))))
+                    (temporary!(__tmp_1 = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(9))))))
                         .with_mut(|__v: &mut Option<Value<i32>>| __v.take());
                 (__tmp_0).write(__value);
                 ((__tmp_0).clone()).bind_lvalue()

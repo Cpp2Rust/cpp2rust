@@ -43,9 +43,7 @@ unsafe fn main_0() -> i32 {
             + 1,
     )
     .to_vec();
-    let _dtor_str = std::mem::DropGuard::new(&raw mut str, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_str = DestroyGuard::new(&raw mut str);
     write!(
         (*((libcc2rs::cout_unsafe().bind_lvalue()).as_ptr() as *mut std::fs::File)),
         "{:} a",

@@ -63,16 +63,7 @@ pub unsafe fn test_1() {
     object!(
         copied,
         ((p1_implicit_conversion_by_constructor_Meters, i64)),
-        |copied| {
-            <p1_implicit_conversion_by_constructor_Meters as Constructor<_>>::construct(
-                &raw mut (*(copied)).0,
-                ((&raw const (source).0).bind_lvalue_const(),),
-            );
-            <i64 as Constructor<_>>::construct(
-                &raw mut (*(copied)).1,
-                ((&raw const (source).1).bind_lvalue_const(),),
-            );
-        }
+        |copied| Constructor::construct((copied), ((&mut source).bind_lvalue_const(),))
     );
     assert!(
         ((((*(((&raw const (*(&mut copied
@@ -92,21 +83,7 @@ pub unsafe fn test_1() {
     object!(
         moved,
         ((p1_implicit_conversion_by_constructor_Meters, i64)),
-        |moved| {
-            temporary!(__tmp_1: (i32, i32) = ZeroInitialization::zero_init());
-            match ((temporary!(__tmp_1 = ((6), (7))) as *mut (i32, i32)),) {
-                (__tmp_0,) => {
-                    <p1_implicit_conversion_by_constructor_Meters as Constructor<_>>::construct(
-                        &raw mut (*(moved)).0,
-                        ((&raw mut (*__tmp_0).0).bind_rvalue(),),
-                    );
-                    <i64 as Constructor<_>>::construct(
-                        &raw mut (*(moved)).1,
-                        ((&raw mut (*__tmp_0).1).bind_rvalue(),),
-                    );
-                }
-            }
-        }
+        |moved| Constructor::construct((moved), ((&mut (((6), (7)))).bind_rvalue(),))
     );
     assert!(
         ((((*(((&raw const (*(&mut moved
@@ -145,21 +122,7 @@ pub unsafe fn test_2() {
     object!(
         converted,
         ((p2_explicit_constructor_Celsius, i32)),
-        |converted| {
-            temporary!(__tmp_3: (i32, i32) = ZeroInitialization::zero_init());
-            match ((temporary!(__tmp_3 = ((5), (6))) as *mut (i32, i32)),) {
-                (__tmp_2,) => {
-                    <p2_explicit_constructor_Celsius as Constructor<_>>::construct(
-                        &raw mut (*(converted)).0,
-                        ((&raw mut (*__tmp_2).0).bind_rvalue(),),
-                    );
-                    <i32 as Constructor<_>>::construct(
-                        &raw mut (*(converted)).1,
-                        ((&raw mut (*__tmp_2).1).bind_rvalue(),),
-                    );
-                }
-            }
-        }
+        |converted| Constructor::construct((converted), ((&mut (((5), (6)))).bind_rvalue(),))
     );
     assert!(
         ((((*(((&raw const (*(&mut converted as *const (p2_explicit_constructor_Celsius, i32))).0)

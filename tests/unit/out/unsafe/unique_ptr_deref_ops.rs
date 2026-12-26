@@ -14,10 +14,8 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    let mut p: Option<Box<i32>> = Some(Box::new(10));
-    let _dtor_p = std::mem::DropGuard::new(&raw mut p, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let mut p: Option<Box<i32>> = Some(new_object::<i32, _, _>(10));
+    let _dtor_p = DestroyGuard::new(&raw mut p);
     (*(((p)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
@@ -33,10 +31,8 @@ unsafe fn main_0() -> i32 {
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)
         .bind_lvalue())
     .as_ptr() as *mut i32)) *= 2;
-    let mut q: Option<Box<i32>> = Some(Box::new(1));
-    let _dtor_q = std::mem::DropGuard::new(&raw mut q, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let mut q: Option<Box<i32>> = Some(new_object::<i32, _, _>(1));
+    let _dtor_q = DestroyGuard::new(&raw mut q);
     let mut sum: i32 = (((p)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)

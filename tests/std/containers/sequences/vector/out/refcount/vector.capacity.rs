@@ -68,11 +68,47 @@ pub fn test_0() {
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
 #[is_copy_constructible]
-#[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
+#[derive(
+    Copy,
+    Clone,
+    CppRecord,
+    VaArg,
+    TriviallyDefaultConstructible,
+    Destructible,
+    TriviallyDestructible,
+)]
 #[byte_size(4)]
 pub struct p18_copy_insertable_only_Fixed {
     #[offset(0)]
     pub v: i32,
+}
+impl p18_copy_insertable_only_Fixed {
+    pub fn copy_assign(
+        this: LvalueRef<Self>,
+        _a0: LvalueRef<Const<p18_copy_insertable_only_Fixed>>,
+    ) {
+        let this = this.as_pointer();
+        let _a0 = _a0.as_pointer();
+        assert!((false));
+    }
+}
+impl CopyAssignable for p18_copy_insertable_only_Fixed {
+    fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
+        p18_copy_insertable_only_Fixed::copy_assign(
+            this.clone(),
+            LvalueRef::bind(src.as_pointer()),
+        );
+        this
+    }
+}
+impl MoveAssignable for p18_copy_insertable_only_Fixed {
+    fn move_assign(this: LvalueRef<Self>, src: RvalueRef<Self>) -> LvalueRef<Self> {
+        p18_copy_insertable_only_Fixed::copy_assign(
+            this.clone(),
+            LvalueRef::bind(src.as_pointer()),
+        );
+        this
+    }
 }
 pub fn test_1() {
     object!(v, (CxxVector<p18_copy_insertable_only_Fixed>), |v| {
@@ -97,16 +133,11 @@ pub fn test_1() {
     );
     assert!((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 4_usize));
     {
-        object!(
-            __begin1,
-            (RandomAccessIterator<p18_copy_insertable_only_Fixed>),
-            |__begin1| (__begin1.clone()).write(CxxVector::begin((v.as_pointer()).bind_lvalue()))
+        let __begin1: Value<RandomAccessIterator<p18_copy_insertable_only_Fixed>> = Rc::new(
+            RefCell::new(CxxVector::begin((v.as_pointer()).bind_lvalue())),
         );
-        object!(
-            __end1,
-            (RandomAccessIterator<p18_copy_insertable_only_Fixed>),
-            |__end1| (__end1.clone()).write(CxxVector::end((v.as_pointer()).bind_lvalue()))
-        );
+        let __end1: Value<RandomAccessIterator<p18_copy_insertable_only_Fixed>> =
+            Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
@@ -140,6 +171,12 @@ fn main_0() -> i32 {
     ({ test_1() });
     return 0;
 }
+impl Constructor<()> for Foo {
+    fn construct(__return: Ptr<Self>, __args: ()) {
+        let () = __args;
+        __return.write(<Self>::default());
+    }
+}
 impl Constructor<(RvalueRef<Self>,)> for Foo {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
@@ -151,20 +188,14 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for p18_copy_insertable_only_Fixed {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write(args.read());
-    }
-}
-impl Constructor<()> for Foo {
-    fn construct(__return: Ptr<Self>, __args: ()) {
-        let () = __args;
-        __return.write(<Self>::default());
+        __return.write((*args.upgrade().deref()));
     }
 }
 impl Constructor<(RvalueRef<Self>,)> for p18_copy_insertable_only_Fixed {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
-        __return.write(args.read());
+        __return.write((*args.upgrade().deref()));
     }
 }
 pub fn __cpp2rust_init_globals() {}

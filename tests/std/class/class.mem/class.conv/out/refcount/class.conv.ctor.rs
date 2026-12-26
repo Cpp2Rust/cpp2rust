@@ -74,16 +74,10 @@ pub fn test_1() {
                 Value<i64>
             )
         ),
-        |copied| {
-            <p1_implicit_conversion_by_constructor_Meters as Constructor<_>>::construct(
-                (copied.clone()).with(|__p| __p.0.as_pointer()),
-                ((*source.borrow()).0.as_pointer().bind_lvalue_const(),),
-            );
-            <i64 as Constructor<_>>::construct(
-                (copied.clone()).with(|__p| __p.1.as_pointer()),
-                ((*source.borrow()).1.as_pointer().bind_lvalue_const(),),
-            );
-        }
+        |copied| Constructor::construct(
+            (copied.clone()),
+            ((source.as_pointer()).bind_lvalue_const(),)
+        )
     );
     assert!(
         ((({ (*copied.borrow()).0.as_pointer().bind_lvalue_const() })
@@ -103,27 +97,15 @@ pub fn test_1() {
                 Value<i64>
             )
         ),
-        |moved| {
-            temporary!(__tmp_1: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            match (temporary!(
-                __tmp_1 = Rc::new(RefCell::new((
-                    Rc::new(RefCell::new((6))),
-                    Rc::new(RefCell::new((7)))
-                )))
-            ),)
-            {
-                (__tmp_0,) => {
-                    <p1_implicit_conversion_by_constructor_Meters as Constructor<_>>::construct(
-                        (moved.clone()).with(|__p| __p.0.as_pointer()),
-                        ((*__tmp_0.upgrade().deref()).0.as_pointer().bind_rvalue(),),
-                    );
-                    <i64 as Constructor<_>>::construct(
-                        (moved.clone()).with(|__p| __p.1.as_pointer()),
-                        ((*__tmp_0.upgrade().deref()).1.as_pointer().bind_rvalue(),),
-                    );
-                }
-            }
-        }
+        |moved| Constructor::construct(
+            (moved.clone()),
+            (((Rc::new(RefCell::new((
+                Rc::new(RefCell::new((6))),
+                Rc::new(RefCell::new((7)))
+            ))))
+            .as_pointer())
+            .bind_rvalue(),)
+        )
     );
     assert!(
         ((({ (*moved.borrow()).0.as_pointer().bind_lvalue_const() })
@@ -158,27 +140,15 @@ pub fn test_2() {
     object!(
         converted,
         ((Value<p2_explicit_constructor_Celsius>, Value<i32>)),
-        |converted| {
-            temporary!(__tmp_3: Value<(Value<i32>, Value<i32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            match (temporary!(
-                __tmp_3 = Rc::new(RefCell::new((
-                    Rc::new(RefCell::new((5))),
-                    Rc::new(RefCell::new((6)))
-                )))
-            ),)
-            {
-                (__tmp_2,) => {
-                    <p2_explicit_constructor_Celsius as Constructor<_>>::construct(
-                        (converted.clone()).with(|__p| __p.0.as_pointer()),
-                        ((*__tmp_2.upgrade().deref()).0.as_pointer().bind_rvalue(),),
-                    );
-                    <i32 as Constructor<_>>::construct(
-                        (converted.clone()).with(|__p| __p.1.as_pointer()),
-                        ((*__tmp_2.upgrade().deref()).1.as_pointer().bind_rvalue(),),
-                    );
-                }
-            }
-        }
+        |converted| Constructor::construct(
+            (converted.clone()),
+            (((Rc::new(RefCell::new((
+                Rc::new(RefCell::new((5))),
+                Rc::new(RefCell::new((6)))
+            ))))
+            .as_pointer())
+            .bind_rvalue(),)
+        )
     );
     assert!(
         ((({ (*converted.borrow()).0.as_pointer().bind_lvalue_const() })

@@ -42,13 +42,17 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    let o: Value<Option<Value<Outer>>> =
-        Rc::new(RefCell::new(Some(Rc::new(RefCell::new(Outer {
-            inner: Some(Rc::new(RefCell::new(Inner { x: 10, y: 20 }))),
-        })))));
-    let _dtor_o = std::mem::DropGuard::new(o.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let o: Value<Option<Value<Outer>>> = Rc::new(RefCell::new({
+        temporary!(__tmp_0: Value<Outer > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        Some(new_object::<Outer, _, _>((<RvalueRef<Outer>>::bind(
+            temporary!(
+                __tmp_0 = Rc::new(RefCell::new(Outer {
+                    inner: Some(new_object::<Inner, _, _>(Inner { x: 10, y: 20 })),
+                }))
+            ),
+        ),)))
+    }));
+    let _dtor_o = DestroyGuard::new(&o);
     {
         field!(
             (({ (*o.borrow()).as_pointer() }).with(|__s| __s.inner.clone())).as_pointer(),
@@ -62,18 +66,26 @@ fn main_0() -> i32 {
         + (({ (*o.borrow()).as_pointer() }).with(|__s| __s.inner.clone()))
             .as_pointer()
             .with(|__s| __s.y));
-    let a: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(100)))));
-    let _dtor_a = std::mem::DropGuard::new(a.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
-    let b: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(0)))));
-    let _dtor_b = std::mem::DropGuard::new(b.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let a: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(100))));
+    let _dtor_a = DestroyGuard::new(&a);
+    let b: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(0))));
+    let _dtor_b = DestroyGuard::new(&b);
     ({ (*b.borrow()).as_pointer().bind_lvalue() })
         .as_pointer()
         .write((({ (*a.borrow()).as_pointer().bind_lvalue() }).read()));
     assert!(((sum + (({ (*b.borrow()).as_pointer().bind_lvalue() }).read())) == 135));
     return 0;
+}
+pub struct OrphanRuleMarker;
+impl ConstructibleFrom<(RvalueRef<Self>,), OrphanRuleMarker> for Outer {
+    fn construct_from(p: Ptr<Self>, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = args.as_pointer();
+        &({
+            let __p = ((p).to_any()).reinterpret_cast::<Self>();
+            Outer::constructor_3(__p.clone(), RvalueRef::bind((args).clone()));
+            __p
+        });
+    }
 }
 pub fn __cpp2rust_init_globals() {}

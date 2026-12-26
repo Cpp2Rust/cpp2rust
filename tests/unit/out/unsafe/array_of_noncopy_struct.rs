@@ -39,9 +39,7 @@ unsafe fn main_0() -> i32 {
     for __tmp_0 in 0..3 {
         NonCopy::constructor_1(&raw mut (*&raw mut arr)[__tmp_0]);
     }
-    let _dtor_arr = std::mem::DropGuard::new(&raw mut arr, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_arr = DestroyGuard::new(&raw mut arr);
     arr[(0) as usize].tag = 7;
     CxxVector::push_back_rvalue(
         (&mut arr[(1) as usize].data).bind_lvalue(),

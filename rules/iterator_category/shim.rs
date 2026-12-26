@@ -179,7 +179,7 @@ iterator_traits!(<T> *mut T, *mut T, LvalueRefUnsafe<T>, RandomAccessIteratorTag
 iterator_traits!(
     <T> *const T,
     *const T,
-    LvalueRefUnsafe<T>,
+    LvalueRefUnsafe<Const<T>>,
     RandomAccessIteratorTag
 );
 

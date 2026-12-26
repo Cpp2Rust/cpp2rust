@@ -400,9 +400,7 @@ pub unsafe fn MSTKruskal_2(graph: LvalueRef<Graph>) -> f64 {
         ),
         n: (*graph).V,
     };
-    let _dtor_set = std::mem::DropGuard::new(&raw mut set, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_set = DestroyGuard::new(&raw mut set);
     DisjointSet::makeSet(LvalueRef::bind(&raw mut set));
     let mut total_weight: f64 = 0_f64;
     {
@@ -460,9 +458,7 @@ unsafe fn main_0() -> i32 {
         V: V,
         E: E,
     };
-    let _dtor_graph = std::mem::DropGuard::new(&raw mut graph, |__p| unsafe {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p))
-    });
+    let _dtor_graph = DestroyGuard::new(&raw mut graph);
     (*(((graph.edges)
         .as_deref()
         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut Edge)

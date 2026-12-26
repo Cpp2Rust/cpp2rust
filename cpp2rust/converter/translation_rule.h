@@ -49,12 +49,6 @@ struct VaArgsFragment {
   void dump() const;
 };
 
-struct InitFragment {
-  bool conditional = false;
-
-  void dump() const;
-};
-
 struct RetFragment {
   void dump() const;
 };
@@ -62,11 +56,10 @@ struct RetFragment {
 struct MethodCallFragment; // forward declaration
 struct GenericCallFragment;
 
-using BodyFragment =
-    std::variant<TextFragment, PlaceholderFragment, GenericFragment,
-                 VaArgsFragment, InitFragment, RetFragment,
-                 std::unique_ptr<MethodCallFragment>,
-                 std::unique_ptr<GenericCallFragment>>;
+using BodyFragment = std::variant<TextFragment, PlaceholderFragment,
+                                  GenericFragment, VaArgsFragment, RetFragment,
+                                  std::unique_ptr<MethodCallFragment>,
+                                  std::unique_ptr<GenericCallFragment>>;
 
 struct MethodCallFragment {
   std::vector<BodyFragment> receiver;
@@ -95,6 +88,7 @@ struct BoundArg {
 };
 
 struct Bound {
+  BoundArg self;
   std::string trait_name;
   std::vector<unsigned> args;
   std::vector<BoundArg> types;
@@ -123,7 +117,6 @@ struct Elems {
 struct TypeInfo {
   std::vector<std::string> derives;
   std::string type;
-  std::string cpp_type;
   bool is_refcount_pointer = false;
   bool is_unsafe_pointer = false;
   std::optional<Elems> elems;
@@ -138,29 +131,21 @@ struct TypeInfo {
 
 struct ExprRule {
   std::vector<TypeInfo> params;
-  TypeInfo init;
   TypeInfo ret;
   TypeInfo return_type;
-  std::vector<std::vector<Bound>> generics; // "T1" -> [Ord, Clone]
+  std::vector<Bound> bounds;
   std::vector<BodyFragment> body;
   bool multi_statement = false;
   bool is_extern = false;
 
   void dump() const;
-  bool usesInit() const;
   // Whether the body constructs the result in the storage that ret points to.
   bool usesRet() const;
-  // Whether the body constructs init whenever it is evaluated, as it uses init
-  // unconditionally.
-  bool alwaysConstructsInit() const;
-  // The number of uses of init in the body.
-  unsigned initCopies() const;
   // The arguments to bind to variables before the body, so that they are
   // evaluated once and in order: those with side effects that the body may
   // evaluate more than once, or after a later one, and those with side effects
   // evaluated before them. Values computed from others, which the body may
-  // evaluate more than once, are bound too. Arguments a conditional init would
-  // skip are bound without constructing init. args are those of expr.
+  // evaluate more than once, are bound too. args are those of expr.
   // With temporaries_in_place, the temporaries that the body takes the address
   // of are constructed where the body uses them, instead of being bound.
   std::vector<bool> argsToBind(clang::ASTContext &ctx, const clang::Expr *expr,
@@ -191,7 +176,7 @@ struct DefaultedType {
 struct TypeRule {
   std::vector<BodyFragment> initializer; // Rust initializer expression
   unsigned generic = 0;
-  std::vector<std::vector<Bound>> generics;
+  std::vector<Bound> bounds;
   TypeInfo type_info;
   std::vector<DefaultedType> defaulted;
 

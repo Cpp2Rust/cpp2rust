@@ -47,9 +47,10 @@ fn main_0() -> i32 {
         temporary!(__tmp_1: Value<Option<Value<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (field_ptr!(h.as_pointer(), val),) {
             (__tmp_0,) => {
-                let __value =
-                    (temporary!(__tmp_1 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(10)))))))
-                        .with_mut(|__v: &mut Option<Value<i32>>| __v.take());
+                let __value = (temporary!(
+                    __tmp_1 = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(10))))
+                ))
+                .with_mut(|__v: &mut Option<Value<i32>>| __v.take());
                 (__tmp_0).write(__value);
                 ((__tmp_0).clone()).bind_lvalue()
             }

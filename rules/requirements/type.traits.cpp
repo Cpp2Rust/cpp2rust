@@ -34,6 +34,11 @@ auto from_class(Arg &&arg) -> typename std::enable_if<
 } // namespace optional_clauses
 } // namespace Constructor
 
+// [meta.trans.other]
+namespace Decay {
+template <class Self> using Type = typename std::decay<Self>::type;
+} // namespace Decay
+
 } // namespace cpp2rust_requirements
 
 namespace cpp2rust_concepts {

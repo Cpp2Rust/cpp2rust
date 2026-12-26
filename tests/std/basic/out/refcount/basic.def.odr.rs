@@ -290,9 +290,7 @@ pub fn test_14() {
             ({ LifetimeTracked::use_(LvalueRef::bind(r.as_pointer())) });
         }
     )));
-    let _dtor_f = std::mem::DropGuard::new(f.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_f = DestroyGuard::new(&f);
     assert!((copyCount_2.with(|rc| *rc.borrow()) == 1));
     ({ (*f.borrow()).call() });
     assert!((copyCount_2.with(|rc| *rc.borrow()) == 1));

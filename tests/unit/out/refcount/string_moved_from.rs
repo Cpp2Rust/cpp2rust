@@ -20,9 +20,7 @@ pub fn print_moved_from_0(
         __tmp1.push(0);
         __tmp1
     })));
-    let _dtor_sub = std::mem::DropGuard::new(sub.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_sub = DestroyGuard::new(&sub);
     printf!(
         b"%s: %zu %zu %d %zu %d [%s]\n",
         (label).clone(),
@@ -40,25 +38,23 @@ pub fn return_local_1(__return: Ptr<Vec<i8>>) {
         __bytes.push(0);
         __bytes
     }));
-    let _dtor_word = std::mem::DropGuard::new(word.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
-    (__return.clone()).write((word.as_pointer()).with_mut(|__v| std::mem::replace(__v, vec![0])));
+    let _dtor_word = DestroyGuard::new(&word);
+    __return.write((word.as_pointer()).with_mut(|__v| std::mem::replace(__v, vec![0])));
     return;
 }
 pub fn return_parameter_2(__return: Ptr<Vec<i8>>, word: ParameterObject<Vec<i8>>) {
     let word = word.as_pointer();
-    (__return.clone()).write(((word).clone()).with_mut(|__v| std::mem::replace(__v, vec![0])));
+    __return.write(((word).clone()).with_mut(|__v| std::mem::replace(__v, vec![0])));
     return;
 }
 pub fn return_reference_3(__return: Ptr<Vec<i8>>, word: LvalueRef<Vec<i8>>) {
     let word = word.as_pointer();
-    (__return.clone()).write(((word).clone()).with_mut(|__v| std::mem::replace(__v, vec![0])));
+    __return.write(((word).clone()).with_mut(|__v| std::mem::replace(__v, vec![0])));
     return;
 }
 pub fn return_rvalue_reference_4(__return: Ptr<Vec<i8>>, word: RvalueRef<Vec<i8>>) {
     let word = word.as_pointer();
-    (__return.clone()).write(((word).clone()).with_mut(|__v| std::mem::replace(__v, vec![0])));
+    __return.write(((word).clone()).with_mut(|__v| std::mem::replace(__v, vec![0])));
     return;
 }
 pub fn main() {
@@ -67,13 +63,11 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let empty: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
-    let _dtor_empty = std::mem::DropGuard::new(empty.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
-    object!(from_empty, (Vec<i8>), |from_empty| (from_empty.clone())
-        .write(
-            (empty.as_pointer()).with_mut(|__v| std::mem::replace(__v, vec![0]))
-        ));
+    let _dtor_empty = DestroyGuard::new(&empty);
+    let from_empty: Value<Vec<i8>> = Rc::new(RefCell::new(
+        (empty.as_pointer()).with_mut(|__v| std::mem::replace(__v, vec![0])),
+    ));
+    let _dtor_from_empty = DestroyGuard::new(&from_empty);
     ({
         print_moved_from_0(
             Ptr::<i8>::from_string_literal(b"construct empty"),
@@ -86,12 +80,11 @@ fn main_0() -> i32 {
         __bytes.push(0);
         __bytes
     }));
-    let _dtor_word = std::mem::DropGuard::new(word.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
-    object!(from_word, (Vec<i8>), |from_word| (from_word.clone()).write(
-        (word.as_pointer()).with_mut(|__v| std::mem::replace(__v, vec![0]))
+    let _dtor_word = DestroyGuard::new(&word);
+    let from_word: Value<Vec<i8>> = Rc::new(RefCell::new(
+        (word.as_pointer()).with_mut(|__v| std::mem::replace(__v, vec![0])),
     ));
+    let _dtor_from_word = DestroyGuard::new(&from_word);
     ({
         print_moved_from_0(
             Ptr::<i8>::from_string_literal(b"construct word"),
@@ -105,17 +98,13 @@ fn main_0() -> i32 {
         __bytes.push(0);
         __bytes
     }));
-    let _dtor_long_word = std::mem::DropGuard::new(long_word.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_long_word = DestroyGuard::new(&long_word);
     let assigned: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"x")).to_c_bytes();
         __bytes.push(0);
         __bytes
     }));
-    let _dtor_assigned = std::mem::DropGuard::new(assigned.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_assigned = DestroyGuard::new(&assigned);
     {
         (assigned.as_pointer())
             .write(({ std::mem::replace(&mut (*long_word.borrow_mut()), vec![0]) }));
@@ -133,13 +122,9 @@ fn main_0() -> i32 {
         __bytes.push(0);
         __bytes
     }));
-    let _dtor_short_word = std::mem::DropGuard::new(short_word.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_short_word = DestroyGuard::new(&short_word);
     let assigned_short: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
-    let _dtor_assigned_short = std::mem::DropGuard::new(assigned_short.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_assigned_short = DestroyGuard::new(&assigned_short);
     {
         (assigned_short.as_pointer())
             .write(({ std::mem::replace(&mut (*short_word.borrow_mut()), vec![0]) }));
@@ -193,9 +178,7 @@ fn main_0() -> i32 {
         __bytes.push(0);
         __bytes
     }));
-    let _dtor_source = std::mem::DropGuard::new(source.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_source = DestroyGuard::new(&source);
     object!(reference, (Vec<i8>), |reference| ({
         return_reference_3(reference.clone(), LvalueRef::bind(source.as_pointer()))
     }));

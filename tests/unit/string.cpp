@@ -195,6 +195,15 @@ int main() {
   local.append(1, local[0]).append(1, 'y');
   local = local;
   assert(local == "xxy");
+  std::string pushed = "a";
+  pushed.push_back('b');
+  pushed.push_back(pushed[0]);
+  std::string *pushed_ptr = &pushed;
+  pushed_ptr->push_back('c');
+  pushed_ptr->push_back((*pushed_ptr)[1]);
+  std::string &pushed_ref = pushed;
+  pushed_ref.push_back('d');
+  assert(pushed == "abacbd" && pushed.size() == 6);
 
   // FIXME
   auto t0 = s1.length();

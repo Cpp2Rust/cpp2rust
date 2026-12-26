@@ -422,7 +422,7 @@ std::string ConverterRefCount::ConvertPointerReceiver(
     return Converter::ConvertPointerReceiver(arg, "", implicit_convert_to);
   }
   if (arg->getType()->isArrayType()) {
-    auto ptr = ConvertElementPtr(arg);
+    auto ptr = MakeFresh(ConvertElementPtr(arg));
     object_shape_ = ObjectShape::Whole;
     return ptr;
   }
@@ -588,16 +588,17 @@ std::string ConverterRefCount::ConvertPtrType(clang::QualType type) {
 bool ConverterRefCount::IsPointerSubscript(
     const clang::ArraySubscriptExpr *expr) const {
   auto *base = expr->getBase();
-  if (base->IgnoreCasts()->getType()->isPointerType() ||
+  if (base->IgnoreParenImpCasts()->getType()->isPointerType() ||
       IsUnionArrayMember(base) ||
       (IsArrayFieldPtr(ctx_, base) && !IsUnboxedPlace(base)) ||
       ((IsReferenceType(base) || (full_expression_temporaries_ &&
                                   clang::isa<clang::MaterializeTemporaryExpr>(
                                       base->IgnoreImpCasts()))) &&
-       base->IgnoreCasts()->getType()->isArrayType())) {
+       base->IgnoreParenImpCasts()->getType()->isArrayType())) {
     return true;
   }
-  auto *row = clang::dyn_cast<clang::ArraySubscriptExpr>(base->IgnoreCasts());
+  auto *row =
+      clang::dyn_cast<clang::ArraySubscriptExpr>(base->IgnoreParenImpCasts());
   return row && IsPointerSubscript(row);
 }
 
@@ -607,7 +608,7 @@ bool ConverterRefCount::VisitArraySubscriptExpr(
   if (IsPointerSubscript(expr)) {
     ConvertPointerSubscript(expr);
   } else {
-    if (!base->IgnoreCasts()->getType()->isArrayType()) {
+    if (!base->IgnoreParenImpCasts()->getType()->isArrayType()) {
       if (isLValue()) {
         CapturePendingDeref([&] {
           ConvertArraySubscript(base, expr->getIdx(), expr->getType());
@@ -890,10 +891,7 @@ bool ConverterRefCount::VisitVarDecl(clang::VarDecl *decl) {
 }
 
 std::string ConverterRefCount::DestructorGuard(std::string_view name) {
-  return std::format("std::mem::DropGuard::new({}.clone(), "
-                     "|__p| Destructible::destroy("
-                     "ReferenceBinding::bind_lvalue(__p.as_pointer())))",
-                     name);
+  return std::format("DestroyGuard::new(&{})", name);
 }
 
 std::string ConverterRefCount::StaticDestructorCall(std::string_view name) {
@@ -1136,7 +1134,7 @@ ConverterRefCount::ConvertCallExpr(clang::CallExpr *expr) {
     if (is_fprintf) {
       StrCat(ConvertFreshPointer(expr->getArg(0)), token::kComma);
     }
-    StrCat("b" + GetEscapedStringLiteral(expr->getArg(is_fprintf)));
+    StrCat('b' + GetEscapedStringLiteral(expr->getArg(is_fprintf)));
     for (unsigned i = is_fprintf + 1, e = expr->getNumArgs(); i < e; ++i) {
       StrCat(token::kComma);
       ConvertVariadicArg(expr->getArg(i));
@@ -1398,7 +1396,8 @@ bool ConverterRefCount::ConvertFunctionPointerCast(
 }
 
 bool ConverterRefCount::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
-  if (expr->getTypeAsWritten()->isVoidType()) {
+  if (expr->getTypeAsWritten()->isVoidType() ||
+      ReinterpretsObject(ctx_, expr)) {
     return Converter::VisitExplicitCastExpr(expr);
   }
 
@@ -1455,6 +1454,9 @@ bool ConverterRefCount::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
 
   switch (expr->getStmtClass()) {
   case clang::Stmt::CXXReinterpretCastExprClass:
+    if (ConvertFunctionPointerCast(expr)) {
+      return false;
+    }
     assert(expr->getType()->isPointerType() &&
            "Only pointer casts are supported in reinterpret_cast");
     EmitFresh(std::format("{}.reinterpret_cast::<{}>()",
@@ -1512,6 +1514,30 @@ bool ConverterRefCount::VisitExplicitCastExpr(clang::ExplicitCastExpr *expr) {
   default:
     return Convert(expr->getSubExpr());
   }
+}
+
+std::string
+ConverterRefCount::ConvertReinterpretedPointer(clang::ExplicitCastExpr *expr) {
+  auto *object = expr->getSubExpr();
+  auto type = expr->getType();
+  if (auto *proto = type->getAs<clang::FunctionProtoType>()) {
+    return std::format("{}.cast::<{}>()", ConvertPointer(object),
+                       ConvertFunctionPointerType(proto));
+  }
+  PushConversionKind push(*this, ConversionKind::Unboxed);
+  auto ptr = object->getType()->isArrayType() ? ConvertElementPtr(object)
+                                              : ConvertPointer(object);
+  auto element = ctx_.getPointerType(ctx_.getBaseElementType(type));
+  auto str = std::format("{}.reinterpret_cast::<{}>()", ptr,
+                         ConvertPointeeType(element));
+  // A reference to an array is a pointer to its first element, which is itself
+  // an array for an array of arrays.
+  if (auto *array_type = ctx_.getAsArrayType(type)) {
+    if (auto *row = ctx_.getAsConstantArrayType(array_type->getElementType())) {
+      str += std::format(".to_array({})", row->getSize().getZExtValue());
+    }
+  }
+  return str;
 }
 
 bool ConverterRefCount::VisitUnaryExprOrTypeTraitExpr(
@@ -2916,6 +2942,15 @@ void ConverterRefCount::ConvertAddrOf(clang::Expr *expr,
     StrCat(ConvertObject(expr, ObjectShape::Element));
     return;
   }
+  // A string literal and a reference to an array are pointers to the first
+  // element.
+  auto *array_type = ctx_.getAsConstantArrayType(expr->getType());
+  if (array_type && !IsVaListType(expr->getType()) &&
+      (IsStringLiteralExpr(expr) || IsReferenceType(expr))) {
+    EmitFresh(std::format("{}.to_array({})", ConvertElementPtr(expr),
+                          array_type->getSize().getZExtValue()));
+    return;
+  }
   StrCat(ConvertPointer(expr));
 }
 
@@ -3209,62 +3244,16 @@ const clang::VarDecl *GetReferencedVar(const clang::Expr *expr) {
 } // namespace
 
 namespace {
-// Whether type involves no user-defined record, whose constructors may run
-// user code.
-bool HasNoUserRecord(clang::QualType type) {
-  type = type->getPointeeOrArrayElementType()->getCanonicalTypeUnqualified();
-  if (type->isPointerType() || type->isArrayType()) {
-    return HasNoUserRecord(type);
-  }
-  auto *record = type->getAsCXXRecordDecl();
-  if (!record) {
-    return true;
-  }
-  if (IsUserDefinedDecl(record)) {
-    return false;
-  }
-  auto *spec = clang::dyn_cast<clang::ClassTemplateSpecializationDecl>(record);
-  return !spec ||
-         llvm::all_of(spec->getTemplateArgs().asArray(),
-                      [](const clang::TemplateArgument &arg) {
-                        return arg.getKind() != clang::TemplateArgument::Type ||
-                               HasNoUserRecord(arg.getAsType());
-                      });
-}
-
-// Whether an object of type holds nothing but numbers, so that it neither
-// points to nor holds a library object.
-bool HoldsOnlyNumbers(clang::QualType type) {
-  type = type->getBaseElementTypeUnsafe()->getCanonicalTypeUnqualified();
-  if (type->isArithmeticType() || type->isEnumeralType()) {
-    return true;
-  }
-  auto *record = type->getAsCXXRecordDecl();
-  return record && IsUserDefinedDecl(record) && !record->isUnion() &&
-         llvm::all_of(record->bases(),
-                      [](const clang::CXXBaseSpecifier &base) {
-                        return HoldsOnlyNumbers(base.getType());
-                      }) &&
-         llvm::all_of(record->fields(), [](const clang::FieldDecl *field) {
-           return HoldsOnlyNumbers(field->getType());
-         });
-}
-
 // Whether evaluating an expression borrows no value that another expression
 // may borrow mutably: constants, and the values of the variables that are
-// values of their own, as is_own_value tells. If reads_pointees, the pointers
-// it evaluates to are read through too, so this, whose object is unknown, is
-// not one, and so are the objects a library constructor reads them from. A
-// constructor of a user-defined record may run code that reads anything,
-// unless it is trivial.
+// values of their own, as is_own_value tells.
 class BorrowsNothingVisitor
     : public clang::ConstStmtVisitor<BorrowsNothingVisitor, bool> {
 public:
   BorrowsNothingVisitor(
-      clang::ASTContext &ctx, bool reads_pointees,
+      clang::ASTContext &ctx,
       llvm::function_ref<bool(const clang::DeclRefExpr *)> is_own_value)
-      : ctx_(ctx), reads_pointees_(reads_pointees),
-        is_own_value_(is_own_value) {}
+      : ctx_(ctx), is_own_value_(is_own_value) {}
 
   bool Traverse(const clang::Expr *expr) {
     return expr->isEvaluatable(ctx_) || Visit(expr);
@@ -3274,7 +3263,7 @@ public:
 
   bool VisitStringLiteral(const clang::StringLiteral *) { return true; }
 
-  bool VisitCXXThisExpr(const clang::CXXThisExpr *) { return !reads_pointees_; }
+  bool VisitCXXThisExpr(const clang::CXXThisExpr *) { return true; }
 
   bool VisitParenExpr(const clang::ParenExpr *expr) {
     return Traverse(expr->getSubExpr());
@@ -3314,14 +3303,6 @@ public:
     return is_own_value_(expr);
   }
 
-  bool VisitCXXConstructExpr(const clang::CXXConstructExpr *expr) {
-    return reads_pointees_ &&
-           (expr->getConstructor()->isTrivial() ||
-            HasNoUserRecord(expr->getType())) &&
-           llvm::all_of(expr->arguments(),
-                        [&](const clang::Expr *arg) { return Traverse(arg); });
-  }
-
   bool VisitCXXBindTemporaryExpr(const clang::CXXBindTemporaryExpr *expr) {
     return Traverse(expr->getSubExpr());
   }
@@ -3336,19 +3317,16 @@ public:
 
 private:
   clang::ASTContext &ctx_;
-  bool reads_pointees_;
   llvm::function_ref<bool(const clang::DeclRefExpr *)> is_own_value_;
 };
 } // namespace
 
 bool ConverterRefCount::BorrowsNothing(
-    const clang::Expr *arg, llvm::ArrayRef<const clang::VarDecl *> vars,
-    bool reads_pointees) const {
+    const clang::Expr *arg, llvm::ArrayRef<const clang::VarDecl *> vars) const {
   // A scalar is a value of its own, unless it is accessed through a
-  // reference, as is an unboxed variable. Of those, only the objects that hold
-  // nothing but numbers are known to have no pointees but themselves.
+  // reference, as is an unboxed variable.
   return BorrowsNothingVisitor(
-             ctx_, reads_pointees,
+             ctx_,
              [&](const clang::DeclRefExpr *ref) {
                auto *var = clang::dyn_cast<clang::VarDecl>(ref->getDecl());
                if (!var || !var->hasLocalStorage() ||
@@ -3356,9 +3334,6 @@ bool ConverterRefCount::BorrowsNothing(
                    GetDeclRefType(curr_function_, ref, var)
                        ->isReferenceType()) {
                  return false;
-               }
-               if (reads_pointees) {
-                 return HoldsOnlyNumbers(var->getType());
                }
                return var->getType()->isScalarType() || IsUnboxedVar(var);
              })
@@ -3376,16 +3351,11 @@ std::vector<bool> ConverterRefCount::ArgsToEvaluateFirst(
   auto first = Converter::ArgsToEvaluateFirst(expr, rule, args, bind);
   auto uses = GetArgUses(rule, args.size());
   std::vector<const clang::VarDecl *> borrowed;
-  bool borrows_library_objects = true;
   for (unsigned i = 0; i < args.size(); ++i) {
     // The receiver of a call through a pointer is reached through it.
     if (uses[i].borrow_mut && !RuleRegistry::ParamIsPointer(ctx_, expr, i) &&
         (args[i]->getType()->isPointerType() || !IsUnboxedPlace(args[i]))) {
       borrowed.push_back(GetReferencedVar(args[i]));
-      auto type = args[i]->getType();
-      auto *record = (type->isPointerType() ? type->getPointeeType() : type)
-                         ->getAsRecordDecl();
-      borrows_library_objects &= record && !IsUserDefinedDecl(record);
     }
   }
   if (borrowed.empty()) {
@@ -3411,19 +3381,6 @@ std::vector<bool> ConverterRefCount::ArgsToEvaluateFirst(
     if (!first[i] && arg->HasSideEffects(ctx_)) {
       return first;
     }
-  }
-  // The object that init constructs from the remaining arguments, unless it
-  // may not be constructed, is constructed first if its construction, which
-  // reads them and what pointers among them point to, may read a borrowed
-  // value. Only a library object is known not to be among the pointees that
-  // BorrowsNothing allows.
-  if (rule.alwaysConstructsInit() &&
-      (!borrows_library_objects ||
-       !BorrowsNothing(
-           BuildInitExpr(GetSema(), RuleRegistry::GetInitType(ctx_, expr),
-                         args.drop_front(num_args), expr->getExprLoc()),
-           borrowed, /*reads_pointees=*/true))) {
-    std::fill(first.begin() + num_args, first.end(), true);
   }
   return first;
 }

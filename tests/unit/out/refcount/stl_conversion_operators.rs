@@ -21,13 +21,9 @@ fn main_0() -> i32 {
         __v.push(0);
         __v
     }));
-    let _dtor_p = std::mem::DropGuard::new(p.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_p = DestroyGuard::new(&p);
     let s: Value<Vec<i8>> = Rc::new(RefCell::new((*p.borrow()).clone()));
-    let _dtor_s = std::mem::DropGuard::new(s.clone(), |__p| {
-        Destructible::destroy(ReferenceBinding::bind_lvalue(__p.as_pointer()))
-    });
+    let _dtor_s = DestroyGuard::new(&s);
     assert!(({ (((*s.borrow()).len() - 1) == 12_usize) }));
     assert!(
         ({
