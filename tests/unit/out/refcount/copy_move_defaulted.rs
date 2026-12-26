@@ -786,11 +786,11 @@ fn main_0() -> i32 {
             && (CxxVector::size((field_ptr!(o2.as_pointer(), data)).bind_lvalue_const())
                 == 1_usize))
             && ((array_elem!(o2.as_pointer(), arr, 1).read()) == 6))
-            && ((({ (*o2.borrow()).p.clone() }).as_pointer().read()) == 7))
+            && ((({ ((*o2.borrow()).p).as_pointer() }).read()) == 7))
     );
     assert!(
         ((CxxVector::empty((field_ptr!(o1.as_pointer(), data)).bind_lvalue_const()))
-            && ((({ (*o1.borrow()).p.clone() }).as_pointer()).is_null()))
+            && (({ ((*o1.borrow()).p).as_pointer() }).is_null()))
     );
     object!(o3, Owner::constructor_1());
     assign!(o3 = RvalueRef(o2));
@@ -803,11 +803,11 @@ fn main_0() -> i32 {
             .read())
                 == 5))
             && ((array_elem!(o3.as_pointer(), arr, 0).read()) == 5))
-            && ((({ (*o3.borrow()).p.clone() }).as_pointer().read()) == 7))
+            && ((({ ((*o3.borrow()).p).as_pointer() }).read()) == 7))
     );
     assert!(
         ((CxxVector::empty((field_ptr!(o2.as_pointer(), data)).bind_lvalue_const()))
-            && ((({ (*o2.borrow()).p.clone() }).as_pointer()).is_null()))
+            && (({ ((*o2.borrow()).p).as_pointer() }).is_null()))
     );
     object!(c1, (Copyable), |c1| {
         Constructor::construct(
@@ -845,16 +845,16 @@ fn main_0() -> i32 {
     object!(h2, Holder::constructor_4(RvalueRef::bind(h1.as_pointer())));
     assert!(
         (((({ (*h2.borrow()).inner.x } == 4) && ({ (*h2.borrow()).e.v } == 4))
-            && ((({ (*h2.borrow()).p.clone() }).as_pointer().read()) == 9))
-            && ((({ (*h1.borrow()).p.clone() }).as_pointer()).is_null()))
+            && ((({ ((*h2.borrow()).p).as_pointer() }).read()) == 9))
+            && (({ ((*h1.borrow()).p).as_pointer() }).is_null()))
     );
     object!(h3, Holder::constructor_1(1));
     assign!(h3 = RvalueRef(h2));
     assert!(
         (((({ (*h3.borrow()).inner.x } == 4)
             && ((array_elem!(field_ptr!(h3.as_pointer(), e), arr, 1).read()) == 5))
-            && ((({ (*h3.borrow()).p.clone() }).as_pointer().read()) == 9))
-            && ((({ (*h2.borrow()).p.clone() }).as_pointer()).is_null()))
+            && ((({ ((*h3.borrow()).p).as_pointer() }).read()) == 9))
+            && (({ ((*h2.borrow()).p).as_pointer() }).is_null()))
     );
     object!(t1, HasSeesThis::constructor_1());
     object!(t2, HasSeesThis::constructor_1());

@@ -130,14 +130,18 @@ impl DisjointSet {
             let mut i: i32 = 0;
             'loop_: while (i < this.with(|__s| __s.n)) {
                 'for_body: {
-                    (this.with(|__s| __s.parent.clone()))
-                        .decay()
-                        .offset((i as usize))
-                        .write(i);
-                    (this.with(|__s| __s.rank.clone()))
-                        .decay()
-                        .offset((i as usize))
-                        .write(1);
+                    ({
+                        ((*this.upgrade().deref()).parent)
+                            .decay()
+                            .offset((i as usize))
+                    })
+                    .write(i);
+                    ({
+                        ((*this.upgrade().deref()).rank)
+                            .decay()
+                            .offset((i as usize))
+                    })
+                    .write(1);
                 }
                 i.postfix_inc();
             }
@@ -145,30 +149,38 @@ impl DisjointSet {
     }
     pub fn find(this: LvalueRef<Self>, mut x: i32) -> i32 {
         let this = this.as_pointer();
-        if (((this.with(|__s| __s.parent.clone()))
-            .decay()
-            .offset((x as usize))
-            .read())
+        if ((({
+            ((*this.upgrade().deref()).parent)
+                .decay()
+                .offset((x as usize))
+        })
+        .read())
             != x)
         {
             let __rhs = ({
                 DisjointSet::find(
                     LvalueRef::bind(this.clone()),
-                    ((this.with(|__s| __s.parent.clone()))
-                        .decay()
-                        .offset((x as usize))
-                        .read()),
+                    (({
+                        ((*this.upgrade().deref()).parent)
+                            .decay()
+                            .offset((x as usize))
+                    })
+                    .read()),
                 )
             });
-            (this.with(|__s| __s.parent.clone()))
+            ({
+                ((*this.upgrade().deref()).parent)
+                    .decay()
+                    .offset((x as usize))
+            })
+            .write(__rhs);
+        }
+        return (({
+            ((*this.upgrade().deref()).parent)
                 .decay()
                 .offset((x as usize))
-                .write(__rhs);
-        }
-        return ((this.with(|__s| __s.parent.clone()))
-            .decay()
-            .offset((x as usize))
-            .read());
+        })
+        .read());
     }
     pub fn merge(this: LvalueRef<Self>, mut x: i32, mut y: i32) {
         let this = this.as_pointer();
@@ -177,47 +189,65 @@ impl DisjointSet {
         if (xset == yset) {
             return;
         }
-        if (((this.with(|__s| __s.rank.clone()))
-            .decay()
-            .offset((xset as usize))
-            .read())
-            < ((this.with(|__s| __s.rank.clone()))
-                .decay()
-                .offset((yset as usize))
-                .read()))
-        {
-            (this.with(|__s| __s.parent.clone()))
+        if ((({
+            ((*this.upgrade().deref()).rank)
                 .decay()
                 .offset((xset as usize))
-                .write(yset);
-        } else if (((this.with(|__s| __s.rank.clone()))
-            .decay()
-            .offset((xset as usize))
-            .read())
-            > ((this.with(|__s| __s.rank.clone()))
-                .decay()
-                .offset((yset as usize))
-                .read()))
+        })
+        .read())
+            < (({
+                ((*this.upgrade().deref()).rank)
+                    .decay()
+                    .offset((yset as usize))
+            })
+            .read()))
         {
-            (this.with(|__s| __s.parent.clone()))
+            ({
+                ((*this.upgrade().deref()).parent)
+                    .decay()
+                    .offset((xset as usize))
+            })
+            .write(yset);
+        } else if ((({
+            ((*this.upgrade().deref()).rank)
                 .decay()
-                .offset((yset as usize))
-                .write(xset);
+                .offset((xset as usize))
+        })
+        .read())
+            > (({
+                ((*this.upgrade().deref()).rank)
+                    .decay()
+                    .offset((yset as usize))
+            })
+            .read()))
+        {
+            ({
+                ((*this.upgrade().deref()).parent)
+                    .decay()
+                    .offset((yset as usize))
+            })
+            .write(xset);
         } else {
-            (this.with(|__s| __s.parent.clone()))
-                .decay()
-                .offset((yset as usize))
-                .write(xset);
-            (this.with(|__s| __s.rank.clone()))
-                .decay()
-                .offset((xset as usize))
-                .write(
-                    (((this.with(|__s| __s.rank.clone()))
+            ({
+                ((*this.upgrade().deref()).parent)
+                    .decay()
+                    .offset((yset as usize))
+            })
+            .write(xset);
+            ({
+                ((*this.upgrade().deref()).rank)
+                    .decay()
+                    .offset((xset as usize))
+            })
+            .write(
+                ((({
+                    ((*this.upgrade().deref()).rank)
                         .decay()
                         .offset((xset as usize))
-                        .read())
-                        + 1),
-                );
+                })
+                .read())
+                    + 1),
+            );
         }
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<DisjointSet>) {
@@ -291,18 +321,24 @@ pub fn MSTKruskal_2(graph: LvalueRef<Graph>) -> f64 {
         let mut i: i32 = 0;
         'loop_: while ({ i } < { graph.with(|__s| __s.E) }) {
             'for_body: {
-                let mut x: i32 = (graph.with(|__s| __s.edges.clone()))
-                    .decay()
-                    .offset((i as usize))
-                    .with(|__s| __s.u);
-                let mut y: i32 = (graph.with(|__s| __s.edges.clone()))
-                    .decay()
-                    .offset((i as usize))
-                    .with(|__s| __s.v);
-                let mut w: f64 = (graph.with(|__s| __s.edges.clone()))
-                    .decay()
-                    .offset((i as usize))
-                    .with(|__s| __s.weight);
+                let mut x: i32 = ({
+                    ((*graph.upgrade().deref()).edges)
+                        .decay()
+                        .offset((i as usize))
+                })
+                .with(|__s| __s.u);
+                let mut y: i32 = ({
+                    ((*graph.upgrade().deref()).edges)
+                        .decay()
+                        .offset((i as usize))
+                })
+                .with(|__s| __s.v);
+                let mut w: f64 = ({
+                    ((*graph.upgrade().deref()).edges)
+                        .decay()
+                        .offset((i as usize))
+                })
+                .with(|__s| __s.weight);
                 if (({ DisjointSet::find(LvalueRef::bind(set.as_pointer()), x) })
                     != ({ DisjointSet::find(LvalueRef::bind(set.as_pointer()), y) }))
                 {
@@ -332,46 +368,31 @@ fn main_0() -> i32 {
         E: E,
     }));
     let _dtor_graph = DestroyGuard::new(&graph);
-    ({ (*graph.borrow()).edges.clone() })
-        .decay()
-        .offset((0_usize))
-        .write(Edge {
-            u: 0,
-            v: 1,
-            weight: 10_f64,
-        });
-    ({ (*graph.borrow()).edges.clone() })
-        .decay()
-        .offset((1_usize))
-        .write(Edge {
-            u: 1,
-            v: 3,
-            weight: 15_f64,
-        });
-    ({ (*graph.borrow()).edges.clone() })
-        .decay()
-        .offset((2_usize))
-        .write(Edge {
-            u: 2,
-            v: 3,
-            weight: 4_f64,
-        });
-    ({ (*graph.borrow()).edges.clone() })
-        .decay()
-        .offset((3_usize))
-        .write(Edge {
-            u: 2,
-            v: 0,
-            weight: 6_f64,
-        });
-    ({ (*graph.borrow()).edges.clone() })
-        .decay()
-        .offset((4_usize))
-        .write(Edge {
-            u: 0,
-            v: 3,
-            weight: 5_f64,
-        });
+    ({ ((*graph.borrow()).edges).decay().offset((0_usize)) }).write(Edge {
+        u: 0,
+        v: 1,
+        weight: 10_f64,
+    });
+    ({ ((*graph.borrow()).edges).decay().offset((1_usize)) }).write(Edge {
+        u: 1,
+        v: 3,
+        weight: 15_f64,
+    });
+    ({ ((*graph.borrow()).edges).decay().offset((2_usize)) }).write(Edge {
+        u: 2,
+        v: 3,
+        weight: 4_f64,
+    });
+    ({ ((*graph.borrow()).edges).decay().offset((3_usize)) }).write(Edge {
+        u: 2,
+        v: 0,
+        weight: 6_f64,
+    });
+    ({ ((*graph.borrow()).edges).decay().offset((4_usize)) }).write(Edge {
+        u: 0,
+        v: 3,
+        weight: 5_f64,
+    });
     let mut total_weight: f64 = ({ MSTKruskal_2(LvalueRef::bind(graph.as_pointer())) });
     assert!((total_weight == 19_f64));
     return 0;

@@ -19,11 +19,9 @@ pub struct SafePointer {
 impl SafePointer {
     pub fn inc(this: LvalueRef<Self>) {
         let this = this.as_pointer();
-        (this.with(|__s| __s.ptr.clone()))
-            .as_pointer()
-            .with_mut(|__v| {
-                __v.prefix_inc();
-            });
+        ({ ((*this.upgrade().deref()).ptr).as_pointer() }).with_mut(|__v| {
+            __v.prefix_inc();
+        });
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<SafePointer>) {
         let _a0 = _a0.as_pointer();
@@ -110,18 +108,27 @@ pub fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Value<SafePointer>>>)
         }))));
     let _dtor_pair = DestroyGuard::new(&pair);
     ({ Pair::inc(LvalueRef::bind(({ (*pair.borrow()).as_pointer() })), 10) });
-    (({ (*safe_ptr.upgrade().deref()).as_pointer() }).with(|__s| (__s).ptr.clone()))
-        .as_pointer()
-        .write(
+    ({
+        ((*({ (*safe_ptr.upgrade().deref()).as_pointer() })
+            .upgrade()
+            .deref())
+        .ptr)
+            .as_pointer()
+    })
+    .write(
+        ({
             ({
-                ({
-                    ((({ (*safe_ptr.upgrade().deref()).as_pointer() })
-                        .with(|__s| (__s).ptr.clone()))
-                    .as_pointer()
-                    .read())
-                } + { ({ (*pair.borrow()).as_pointer() }).with(|__s| (__s).x) })
-            } + { ({ (*pair.borrow()).as_pointer() }).with(|__s| (__s).y) }),
-        );
+                (({
+                    ((*({ (*safe_ptr.upgrade().deref()).as_pointer() })
+                        .upgrade()
+                        .deref())
+                    .ptr)
+                        .as_pointer()
+                })
+                .read())
+            } + { ({ (*pair.borrow()).as_pointer() }).with(|__s| (__s).x) })
+        } + { ({ (*pair.borrow()).as_pointer() }).with(|__s| (__s).y) }),
+    );
 }
 pub fn Consume_1(safe_ptr: ParameterObject<Option<Value<SafePointer>>>) -> i32 {
     let safe_ptr = safe_ptr.as_pointer();
@@ -132,8 +139,7 @@ pub fn Consume_1(safe_ptr: ParameterObject<Option<Value<SafePointer>>>) -> i32 {
     let p: Value<Option<Value<Pair>>> =
         Rc::new(RefCell::new((Ptr::alloc(<Pair>::default())).to_owned_opt()));
     let _dtor_p = DestroyGuard::new(&p);
-    return (((({ (*x.borrow()).as_pointer() }).with(|__s| (__s).ptr.clone()))
-        .as_pointer()
+    return ((({ ((*({ (*x.borrow()).as_pointer() }).upgrade().deref()).ptr).as_pointer() })
         .read())
         + ({ (*p.borrow()).as_pointer() }).with(|__s| __s.x));
 }

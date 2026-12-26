@@ -74,18 +74,22 @@ pub struct MinHeap {
 impl MinHeap {
     pub fn Alloc(this: LvalueRef<Self>, mut data: i8, mut freq: i32) -> Ptr<MinHeapNode> {
         let this = this.as_pointer();
-        (this.with(|__s| __s.alloc.clone()))
-            .decay()
-            .offset((this.with(|__s| __s.next) as usize))
-            .write(MinHeapNode {
-                data: data,
-                freq: freq,
-                left: Ptr::<MinHeapNode>::null(),
-                right: Ptr::<MinHeapNode>::null(),
-            });
-        return ((this.with(|__s| __s.alloc.clone()))
-            .decay()
-            .offset((field!(this, next).with_mut(|__v| __v.postfix_inc()) as usize)));
+        ({
+            ((*this.upgrade().deref()).alloc)
+                .decay()
+                .offset((this.with(|__s| __s.next) as usize))
+        })
+        .write(MinHeapNode {
+            data: data,
+            freq: freq,
+            left: Ptr::<MinHeapNode>::null(),
+            right: Ptr::<MinHeapNode>::null(),
+        });
+        return ({
+            ((*this.upgrade().deref()).alloc)
+                .decay()
+                .offset((field!(this, next).with_mut(|__v| __v.postfix_inc()) as usize))
+        });
     }
     pub fn Heapify(this: LvalueRef<Self>, mut idx: i32) {
         let this = this.as_pointer();
@@ -93,29 +97,37 @@ impl MinHeap {
         let mut left: i32 = ((2 * idx) + 1);
         let mut right: i32 = ((2 * idx) + 2);
         if (left < this.with(|__s| __s.size))
-            && (((this.with(|__s| __s.arr.clone()))
-                .decay()
-                .offset((left as usize))
-                .read())
-            .with(|__s| __s.freq)
-                < ((this.with(|__s| __s.arr.clone()))
+            && ((({
+                ((*this.upgrade().deref()).arr)
                     .decay()
-                    .offset((smallest as usize))
-                    .read())
+                    .offset((left as usize))
+            })
+            .read())
+            .with(|__s| __s.freq)
+                < (({
+                    ((*this.upgrade().deref()).arr)
+                        .decay()
+                        .offset((smallest as usize))
+                })
+                .read())
                 .with(|__s| __s.freq))
         {
             smallest = left;
         }
         if (right < this.with(|__s| __s.size))
-            && (((this.with(|__s| __s.arr.clone()))
-                .decay()
-                .offset((right as usize))
-                .read())
-            .with(|__s| __s.freq)
-                < ((this.with(|__s| __s.arr.clone()))
+            && ((({
+                ((*this.upgrade().deref()).arr)
                     .decay()
-                    .offset((smallest as usize))
-                    .read())
+                    .offset((right as usize))
+            })
+            .read())
+            .with(|__s| __s.freq)
+                < (({
+                    ((*this.upgrade().deref()).arr)
+                        .decay()
+                        .offset((smallest as usize))
+                })
+                .read())
                 .with(|__s| __s.freq))
         {
             smallest = right;
@@ -124,16 +136,20 @@ impl MinHeap {
             ({
                 Swap_0(
                     LvalueRef::bind(
-                        ((this.with(|__s| __s.arr.clone()))
-                            .decay()
-                            .offset((smallest as usize))
-                            .read()),
+                        (({
+                            ((*this.upgrade().deref()).arr)
+                                .decay()
+                                .offset((smallest as usize))
+                        })
+                        .read()),
                     ),
                     LvalueRef::bind(
-                        ((this.with(|__s| __s.arr.clone()))
-                            .decay()
-                            .offset((idx as usize))
-                            .read()),
+                        (({
+                            ((*this.upgrade().deref()).arr)
+                                .decay()
+                                .offset((idx as usize))
+                        })
+                        .read()),
                     ),
                 )
             });
@@ -142,22 +158,19 @@ impl MinHeap {
     }
     pub fn ExtractMin(this: LvalueRef<Self>) -> Ptr<MinHeapNode> {
         let this = this.as_pointer();
-        let mut out: Ptr<MinHeapNode> = ((this.with(|__s| __s.arr.clone()))
-            .decay()
-            .offset((0_usize))
-            .read());
+        let mut out: Ptr<MinHeapNode> =
+            (({ ((*this.upgrade().deref()).arr).decay().offset((0_usize)) }).read());
         field!(this, size).with_mut(|__v| {
             __v.prefix_dec();
         });
-        (this.with(|__s| __s.arr.clone()))
-            .decay()
-            .offset((0_usize))
-            .write(
-                ((this.with(|__s| __s.arr.clone()))
+        ({ ((*this.upgrade().deref()).arr).decay().offset((0_usize)) }).write(
+            (({
+                ((*this.upgrade().deref()).arr)
                     .decay()
                     .offset((this.with(|__s| __s.size) as usize))
-                    .read()),
-            );
+            })
+            .read()),
+        );
         ({ MinHeap::Heapify(LvalueRef::bind(this.clone()), 0) });
         return out;
     }
@@ -169,28 +182,26 @@ impl MinHeap {
         let mut i: i32 = (this.with(|__s| __s.size) - 1);
         'loop_: while (i != 0)
             && ({ node.with(|__s| __s.freq) } < {
-                ((this.with(|__s| __s.arr.clone()))
-                    .decay()
-                    .offset((((i - 1) / 2) as usize))
-                    .read())
+                (({
+                    ((*this.upgrade().deref()).arr)
+                        .decay()
+                        .offset((((i - 1) / 2) as usize))
+                })
+                .read())
                 .with(|__s| __s.freq)
             })
         {
-            (this.with(|__s| __s.arr.clone()))
-                .decay()
-                .offset((i as usize))
-                .write(
-                    ((this.with(|__s| __s.arr.clone()))
+            ({ ((*this.upgrade().deref()).arr).decay().offset((i as usize)) }).write(
+                (({
+                    ((*this.upgrade().deref()).arr)
                         .decay()
                         .offset((((i - 1) / 2) as usize))
-                        .read()),
-                );
+                })
+                .read()),
+            );
             i = ((i - 1) / 2);
         }
-        (this.with(|__s| __s.arr.clone()))
-            .decay()
-            .offset((i as usize))
-            .write((node).clone());
+        ({ ((*this.upgrade().deref()).arr).decay().offset((i as usize)) }).write((node).clone());
     }
     pub fn Build(
         this: LvalueRef<Self>,
@@ -212,10 +223,12 @@ impl MinHeap {
                             (({ (*freq.upgrade().deref()).decay().offset((i as usize)) }).read()),
                         )
                     });
-                    (this.with(|__s| __s.arr.clone()))
-                        .decay()
-                        .offset((field!(this, size).with_mut(|__v| __v.postfix_inc()) as usize))
-                        .write(__rhs);
+                    ({
+                        ((*this.upgrade().deref()).arr)
+                            .decay()
+                            .offset((field!(this, size).with_mut(|__v| __v.postfix_inc()) as usize))
+                    })
+                    .write(__rhs);
                 }
                 i.prefix_inc();
             }
