@@ -189,8 +189,21 @@ pub fn size_t_in_rules_3() {
         (0..(3_usize)).map(|_| 0_u64).collect::<Box<[_]>>(),
     )))));
     let _dtor_ua = DestroyGuard::new(&ua);
-    ({ (*ua.borrow()).decay().offset((1_usize)) }).write(4_u64);
-    assert!(((({ (*ua.borrow()).decay().offset((1_usize)) }).read()) == 4_u64));
+    (ua.as_pointer())
+        .bind_lvalue_const()
+        .as_pointer()
+        .with(|__p: &Option<Value<Box<[u64]>>>| __p.decay())
+        .offset((1_usize))
+        .write(4_u64);
+    assert!(
+        (((ua.as_pointer())
+            .bind_lvalue_const()
+            .as_pointer()
+            .with(|__p: &Option<Value<Box<[u64]>>>| __p.decay())
+            .offset((1_usize))
+            .read())
+            == 4_u64)
+    );
     let u: Value<Option<Value<u64>>> = Rc::new(RefCell::new(None));
     let _dtor_u = DestroyGuard::new(&u);
     (u.as_pointer()).write((Ptr::alloc((3_usize as u64))).to_owned_opt());
@@ -371,7 +384,12 @@ pub fn size_t_in_rules_3() {
     )));
     (*(*pk.borrow()).0.borrow_mut()) = ((*k.borrow()) as u64);
     ({ (*u.borrow()).as_pointer() }).write({ ((*k.borrow()) as u64) });
-    ({ (*ua.borrow()).decay().offset((0_usize)) }).write({ ((*k.borrow()) as u64) });
+    (ua.as_pointer())
+        .bind_lvalue_const()
+        .as_pointer()
+        .with(|__p: &Option<Value<Box<[u64]>>>| __p.decay())
+        .offset((0_usize))
+        .write({ ((*k.borrow()) as u64) });
     object!(v3, (CxxVector<u64>), |v3| Constructor::construct(
         (v3.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
