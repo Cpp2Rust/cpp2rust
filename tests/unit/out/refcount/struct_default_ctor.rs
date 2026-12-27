@@ -6,9 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct S {
@@ -27,9 +24,6 @@ impl Default for S {
         { S { a: 11, b: true } }
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct Declared {
@@ -37,9 +31,6 @@ pub struct Declared {
     pub v: i32,
 }
 impl Declared {}
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
 pub struct Holder {
@@ -65,9 +56,6 @@ impl Default for Holder {
 thread_local!(
     pub static kInit_0: Value<i32> = Rc::new(RefCell::new(3));
 );
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct FromStatic {

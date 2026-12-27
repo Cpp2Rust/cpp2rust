@@ -9,9 +9,6 @@ use std::rc::{Rc, Weak};
 pub fn pick_0(mut x: i32) -> i32 {
     return x;
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct S {

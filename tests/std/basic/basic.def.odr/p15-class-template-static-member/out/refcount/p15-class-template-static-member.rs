@@ -18,8 +18,6 @@ thread_local!(
 thread_local!(
     pub static useCount_3: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits)]
-#[is_copy_constructible]
 #[derive(CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
@@ -85,9 +83,6 @@ thread_local!(
         __static
     };
 );
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct HasStaticMember_int_ {}
@@ -107,9 +102,6 @@ thread_local!(
         __static
     };
 );
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct HasStaticMember_long_ {}

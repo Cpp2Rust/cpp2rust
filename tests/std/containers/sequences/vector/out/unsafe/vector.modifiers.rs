@@ -8,9 +8,6 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct p2_push_back_nothrow_move_Element {
     pub value: i32,
@@ -80,8 +77,6 @@ pub unsafe fn test_0() {
     );
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct p2_push_back_throwing_move_copyable_Element {
     pub value: i32,
@@ -153,7 +148,7 @@ pub unsafe fn test_1() {
     );
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct p2_push_back_throwing_move_not_copyable_Element {
     pub value: i32,
     pub moves: i32,
@@ -210,8 +205,6 @@ pub unsafe fn test_2() {
     );
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct p2_push_back_vector_of_vectors_Element {
     pub copies: i32,
@@ -273,8 +266,6 @@ pub unsafe fn test_3() {
 pub static mut destructions_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut assignments_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_copy_constructible]
 #[derive(CppRecord, MoveAssignable)]
 pub struct p5_erase_range_counts_Element {
     pub value: i32,

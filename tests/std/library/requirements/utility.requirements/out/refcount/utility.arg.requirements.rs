@@ -6,9 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct table28_equal_operator_Ticket {
@@ -244,10 +241,6 @@ pub fn test_0() {
         ))
     );
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[is_three_way_comparable]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct table28_result_convertible_to_bool_Truth {
@@ -260,9 +253,6 @@ impl table28_result_convertible_to_bool_Truth {
         return this.with(|__s| __s.value);
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct table28_result_convertible_to_bool_Ticket {
@@ -281,9 +271,6 @@ impl table28_result_convertible_to_bool_Ticket {
         };
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct table28_result_convertible_to_bool_Badge {
@@ -556,9 +543,6 @@ pub fn test_1() {
 thread_local!(
     pub static less_calls_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct table29_member_operator_Version {
@@ -800,9 +784,6 @@ pub fn test_3() {
             == 8)
     );
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct table29_other_operator_shapes_Weight {
@@ -818,9 +799,6 @@ impl table29_other_operator_shapes_Weight {
         return (this.with(|__s| __s.grams) < other.grams);
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct table29_other_operator_shapes_Height {
@@ -835,9 +813,6 @@ pub fn operator_lt_4(
     let rhs = rhs.as_pointer();
     return ({ lhs.with(|__s| __s.millimeters) } < { rhs.with(|__s| __s.millimeters) });
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct table29_other_operator_shapes_Depth {
@@ -857,10 +832,6 @@ impl table29_other_operator_shapes_Depth {
         ));
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[is_three_way_comparable]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct table29_other_operator_shapes_Length {
@@ -998,10 +969,6 @@ pub fn test_5() {
             == 2)
     );
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[is_three_way_comparable]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct table29_result_convertible_to_bool_Truth {
@@ -1014,9 +981,6 @@ impl table29_result_convertible_to_bool_Truth {
         return this.with(|__s| __s.value);
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct table29_result_convertible_to_bool_Priority {
@@ -1216,9 +1180,6 @@ pub fn test_6() {
         )
     };
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct pairs_spec_p3_members_order_pairs_Rank {

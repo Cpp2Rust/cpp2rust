@@ -11,9 +11,6 @@ pub static mut log_0: std::cell::LazyCell<[i32; 4]> =
     std::cell::LazyCell::new(|| unsafe { [0_i32; 4] });
 pub static mut next_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct p5_cv_semantics_not_applied_under_destruction_Recorder {
@@ -69,9 +66,6 @@ pub static mut order_3: std::cell::LazyCell<[i32; 8]> =
     std::cell::LazyCell::new(|| unsafe { [0_i32; 8] });
 pub static mut next_4: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct p13_array_elements_in_reverse_order_Tracked {
@@ -97,9 +91,6 @@ pub unsafe fn id_of_5(
     return (*elems)[(i) as usize].id;
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
 #[memberwise(move_assign, copy_assign)]
 pub struct p13_array_elements_in_reverse_order_Holder {
@@ -242,9 +233,6 @@ pub static mut order_12: std::cell::LazyCell<[i32; 3]> =
     std::cell::LazyCell::new(|| unsafe { [0_i32; 3] });
 pub static mut next_13: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct p14_1_static_array_Checker {
@@ -264,9 +252,6 @@ impl Destructible for p14_1_static_array_Checker {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct p14_1_static_array_Tracked {

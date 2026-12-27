@@ -12,8 +12,6 @@ thread_local!(
 thread_local!(
     pub static moves_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits)]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct Elem {
@@ -36,8 +34,6 @@ impl Elem {
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-#[derive(TypeTraits)]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(8)]
 pub struct Two {

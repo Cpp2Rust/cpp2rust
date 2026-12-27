@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct MoveOnly {
     #[offset(0)]
@@ -34,7 +34,7 @@ impl MoveAssignable for MoveOnly {
         return LvalueRef::bind((this).clone());
     }
 }
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct ConstMoveAssign {
     #[offset(0)]

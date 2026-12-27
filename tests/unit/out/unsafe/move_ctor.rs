@@ -8,7 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct MoveOnly {
     pub v: i32,
 }
@@ -23,7 +23,7 @@ impl MoveOnly {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct ConstMove {
     pub mark: i32,
 }
@@ -46,8 +46,6 @@ impl Default for ConstMove {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct ThrowingMove {
     pub v: i32,
@@ -75,9 +73,6 @@ impl ThrowingMove {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct NoexceptMove {
     pub v: i32,

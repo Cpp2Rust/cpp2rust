@@ -20,8 +20,6 @@ pub unsafe fn pick_3(mut i: i32) -> LvalueRef<i32> {
     );
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct Bag {

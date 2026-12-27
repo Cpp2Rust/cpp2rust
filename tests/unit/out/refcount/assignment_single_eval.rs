@@ -810,9 +810,6 @@ pub fn test_reference_members_9() {
         (*other.borrow())
     );
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Slot_6 {
@@ -820,9 +817,6 @@ pub struct Slot_6 {
     #[byte_size(8)]
     pub value: Ptr<u32>,
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Slot_8 {
@@ -830,9 +824,6 @@ pub struct Slot_8 {
     #[byte_size(8)]
     pub value: Ptr<i16>,
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Slot_10 {
@@ -898,9 +889,6 @@ pub fn test_pointer_elements_11() {
     };
     printf!(b"pointer increments %d %d\n", (*index.borrow()), value);
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Holder_12 {
@@ -935,9 +923,6 @@ pub fn test_reference_pointer_13() {
         (({ (result).clone() } == { (second.as_pointer()) }) as i32)
     );
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Node_14 {
@@ -1035,18 +1020,12 @@ pub fn test_reference_subfields_18() {
         ({ (*other.borrow()).value } as i32)
     );
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Index_16 {
     #[offset(0)]
     pub value: u32,
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Slot_17 {
@@ -1054,18 +1033,12 @@ pub struct Slot_17 {
     #[byte_size(8)]
     pub ref_: Ptr<Index_16>,
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(2)]
 pub struct Index_19 {
     #[offset(0)]
     pub value: i16,
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Slot_20 {
@@ -1108,18 +1081,12 @@ pub fn observe_global_23(mut assigned: i32) -> i32 {
 pub fn observe_24(mut assigned: i32, mut stored: Ptr<i32>) -> i32 {
     return ({ assigned } + { (stored.read()) });
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct GlobalRecord_Inner {
     #[offset(0)]
     pub value: i32,
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct GlobalRecord {
@@ -1375,18 +1342,12 @@ thread_local!(
 thread_local!(
     static flag_31: Value<bool> = Rc::new(RefCell::new(false));
 );
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Record_32 {
     #[offset(0)]
     pub value: i32,
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Link_33 {
@@ -1398,9 +1359,6 @@ thread_local!(
     pub static selected_values_34: Value<Box<[u32]>> =
         Rc::new(RefCell::new(Box::<[_]>::from([0_u32, 20_u32, 30_u32])));
 );
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct IndexedBinding {}
@@ -1651,9 +1609,6 @@ thread_local!(
             Box::<[_]>::from([20_u32, 30_u32]),
         ])));
 );
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(12)]
 pub struct IndexedMember {
@@ -2017,9 +1972,6 @@ thread_local!(
             scoped_values_52.with(|v| v.decay())
         ])));
 );
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct PointerSelector {
@@ -2365,9 +2317,6 @@ pub fn test_stable_containers_58() {
     });
     printf!(b"nonflat values %u %u\n", iterator_value, mapped_value);
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(24)]
@@ -2388,9 +2337,6 @@ impl Counts_59 {
         Constructor::construct((field_ptr!(this, counts)), ());
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Pair_60 {
@@ -2704,18 +2650,12 @@ fn main_0() -> i32 {
     );
     return 0;
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Index_62 {
     #[offset(0)]
     pub value: i32,
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(12)]
 pub struct Owner_63 {

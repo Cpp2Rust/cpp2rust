@@ -9,9 +9,6 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static copies_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct Tracked {
@@ -67,8 +64,6 @@ pub fn greater_2(a: LvalueRef<Const<Tracked>>, b: LvalueRef<Const<Tracked>>) -> 
     let b = b.as_pointer();
     return ({ a.with(|__s| __s.v) } > { b.with(|__s| __s.v) });
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
 #[memberwise(move_assign)]
 #[byte_size(4)]
@@ -90,9 +85,6 @@ pub fn operator_lt_3(a: LvalueRef<Const<MoveOnly>>, b: LvalueRef<Const<MoveOnly>
     let b = b.as_pointer();
     return ({ a.with(|__s| __s.v) } < { b.with(|__s| __s.v) });
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(24)]

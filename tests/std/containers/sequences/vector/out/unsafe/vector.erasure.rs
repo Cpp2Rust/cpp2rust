@@ -31,9 +31,6 @@ pub unsafe fn test_0() {
     assert!(((CxxVector::size((&mut v).bind_lvalue_const())) == (2_usize)));
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p1_erase_records_Item {
     pub key: i32,
@@ -129,18 +126,12 @@ pub unsafe fn test_4() {
     assert!(((CxxVector::size((&mut v).bind_lvalue_const())) == (2_usize)));
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p2_erase_if_function_object_Item {
     pub key: i32,
     pub payload: i32,
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p2_erase_if_function_object_KeyIs {
     pub key: i32,
@@ -200,9 +191,6 @@ pub unsafe fn test_5() {
     );
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p2_erase_if_int_result_Remainder {
     pub divisor: i32,

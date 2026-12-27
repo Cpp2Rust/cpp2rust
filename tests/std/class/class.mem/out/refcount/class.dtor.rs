@@ -13,9 +13,6 @@ thread_local!(
 thread_local!(
     pub static next_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
@@ -94,9 +91,6 @@ thread_local!(
 thread_local!(
     pub static next_4: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
@@ -120,9 +114,6 @@ impl Destructible for p13_array_elements_in_reverse_order_Tracked {
 pub fn id_of_5(elems: Ptr<p13_array_elements_in_reverse_order_Tracked>, mut i: i32) -> i32 {
     return elem!(elems, i).with(|__s| __s.id);
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
 #[memberwise(move_assign, copy_assign)]
 #[byte_size(8)]
@@ -309,9 +300,6 @@ thread_local!(
 thread_local!(
     pub static next_13: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(1)]
@@ -336,9 +324,6 @@ impl Destructible for p14_1_static_array_Checker {
         );
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(4)]

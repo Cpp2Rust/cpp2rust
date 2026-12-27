@@ -21,9 +21,6 @@ pub unsafe fn count_4() -> i32 {
     return (*std::cell::LazyCell::force_mut(&mut *&raw mut destructions_1));
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct Tracked {
@@ -52,9 +49,6 @@ impl Destructible for Tracked {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct Source {
@@ -76,9 +70,6 @@ impl Destructible for Source {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct Plain {
@@ -93,9 +84,6 @@ impl Destructible for Plain {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Destructible, Memberwise)]
 #[memberwise(move_assign, copy_assign)]
 pub struct Nested {
@@ -415,9 +403,6 @@ pub unsafe fn test_22() {
     assert!((((id) == (3)) && ((count_4()) == (1))));
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct p4_pointer_into_argument_temporary_Text {
@@ -507,9 +492,6 @@ pub unsafe fn test_26() {
     assert!((((sum) == (5)) && ((count_4()) == (3))));
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct p4_pointer_into_conditional_temporary_Text {
@@ -745,9 +727,6 @@ pub unsafe fn test_40() {
     assert!(((count_4()) == (1)));
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct p4_mem_initializer_Wrapper {
     pub id: i32,
@@ -881,9 +860,6 @@ pub unsafe fn test_44() {
     );
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct p4_default_member_initializer_of_constructor_Defaults {
     pub id: i32,
@@ -917,9 +893,6 @@ pub unsafe fn test_45() {
     assert!(((((defaults.id) == (1)) && ((defaults.seen) == (1))) && ((count_4()) == (1))));
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct p4_array_initializer_default_arguments_Element {
     pub seen: i32,
@@ -960,9 +933,6 @@ pub unsafe fn test_46() {
     );
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct p4_constructor_argument_Wrapper {
     pub id: i32,
@@ -1170,9 +1140,6 @@ pub unsafe fn test_52(mut flag: bool) {
     );
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p4_member_function_and_pointer_arguments_Receiver {
     __empty: u8,
@@ -1213,9 +1180,6 @@ pub unsafe fn test_53() {
     assert!(((alive) && ((count_4()) == (2))));
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct p4_new_expression_argument_Wrapper {
     pub seen: i32,
@@ -1356,9 +1320,6 @@ pub unsafe fn test_62() {
     );
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct p4_return_order_Snapshot {
     pub seen: i32,
@@ -1397,9 +1358,6 @@ pub unsafe fn test_64() {
     );
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
 #[memberwise(move_assign, copy_assign)]
 pub struct p4_contextual_conversion_Truthy {
@@ -1473,9 +1431,6 @@ pub unsafe fn test_66() {
     );
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct p5_default_argument_of_array_element_Element {
     pub seen: i32,
@@ -1508,9 +1463,6 @@ pub unsafe fn test_67() {
     );
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct p5_default_argument_of_new_array_Element {
     pub seen: i32,
@@ -1700,9 +1652,6 @@ pub unsafe fn test_75() {
     assert!(((count_4()) == (1)));
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p6_1_converted_initializer_Bits {
     pub field: i32,
@@ -1854,9 +1803,6 @@ pub unsafe fn test_81(mut flag: bool) {
     assert!((((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_0))[(6) as usize]) == (1)));
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p6_recursive_extension_Holder {
     pub tracked: *const Tracked,
@@ -1920,9 +1866,6 @@ pub unsafe fn test_85() {
     assert!(((alive) && ((count_4()) == (2))));
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p6_10_parenthesized_aggregate_Holder {
     pub tracked: *const Tracked,
@@ -1944,9 +1887,6 @@ pub unsafe fn test_86() {
     assert!(((count_4()) == (1)));
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p6_12_new_initializer_Holder {
     pub id: i32,
@@ -1970,9 +1910,6 @@ pub unsafe fn test_87() {
     };
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
 #[memberwise(move_assign, copy_assign)]
 pub struct p7_range_initializer_Holder {
@@ -2019,9 +1956,6 @@ pub unsafe fn test_88() {
     );
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
 #[memberwise(move_assign, copy_assign)]
 pub struct p7_reference_argument_extended_Holder {
@@ -2089,9 +2023,6 @@ pub unsafe fn test_91() {
     assert!((((sum) == (3)) && ((count_4()) == (2))));
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
 #[memberwise(move_assign, copy_assign)]
 pub struct p7_parameter_object_not_extended_Holder {
@@ -2205,9 +2136,6 @@ pub static mut order_98: std::cell::LazyCell<[i32; 4]> =
     std::cell::LazyCell::new(|| unsafe { [0_i32; 4] });
 pub static mut next_99: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0_i32 });
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct p8_extended_order_with_statics_Static {

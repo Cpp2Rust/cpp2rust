@@ -16,18 +16,12 @@ pub fn bar_2(x: LvalueRef<i32>) -> LvalueRef<i32> {
     let x = x.as_pointer();
     return LvalueRef::bind((x).clone());
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct X1 {
     #[offset(0)]
     pub v: i32,
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct X2 {
@@ -41,9 +35,6 @@ impl X2 {
         return LvalueRef::bind((this.with(|__s| __s.v.clone())).clone());
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct X3 {
@@ -57,9 +48,6 @@ impl X3 {
         return this.with(|__s| __s.v.clone());
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct X4 {

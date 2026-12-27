@@ -9,9 +9,6 @@ use std::rc::{Rc, Weak};
 pub trait Animal {
     fn bark(&self) -> bool;
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(
     Copy,
     Clone,
@@ -27,9 +24,6 @@ pub struct Dog {}
 impl Dog {
     pub fn constructor_1(this: Ptr<Self>) {}
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(
     Copy,
     Clone,

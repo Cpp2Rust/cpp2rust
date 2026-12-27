@@ -20,8 +20,6 @@ pub fn pick_3(mut i: i32) -> LvalueRef<i32> {
     (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     return LvalueRef::bind(xs_1.with(|v| v.decay()).offset(i));
 }
-#[derive(TypeTraits)]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(4)]

@@ -12,8 +12,6 @@ thread_local!(
 thread_local!(
     pub static copies_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits)]
-#[is_copy_constructible]
 #[derive(CppRecord, MoveAssignable)]
 #[byte_size(20)]
 pub struct Buffer {

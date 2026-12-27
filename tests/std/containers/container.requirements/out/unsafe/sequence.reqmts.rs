@@ -8,9 +8,6 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p38_insert_range_by_conversion_function_Ratio {
     pub num: i32,
@@ -52,9 +49,6 @@ pub unsafe fn test_0() {
     );
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p38_insert_range_best_conversion_function_Level {
     pub raw_: i32,
@@ -410,9 +404,6 @@ pub unsafe fn test_5() {
     assert!((CxxVector::empty((&mut v).bind_lvalue_const())));
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p63_assign_input_iterators_Input {
     pub p: *mut i32,
@@ -454,13 +445,6 @@ impl p63_assign_input_iterators_Input {
         let other = (other.as_ptr() as *const p63_assign_input_iterators_Input);
         return (((*this).p) != ((*other).p));
     }
-}
-impl IteratorTraits for p63_assign_input_iterators_Input {
-    type DifferenceType = isize;
-    type ValueType = i32;
-    type Pointer = *mut i32;
-    type Reference = LvalueRef<i32>;
-    type IteratorCategory = InputIteratorTag;
 }
 pub unsafe fn test_6() {
     let mut src: [i32; 5] = [1, 2, 3, 4, 5];
@@ -545,8 +529,6 @@ pub unsafe fn test_7() {
     );
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible, MoveAssignable)]
 pub struct p67_assign_fill_Element {
     pub value: i32,
@@ -701,6 +683,13 @@ unsafe fn main_0() -> i32 {
     test_9();
     test_10();
     return 0;
+}
+impl IteratorTraits for p63_assign_input_iterators_Input {
+    type DifferenceType = isize;
+    type ValueType = i32;
+    type Pointer = *mut i32;
+    type Reference = LvalueRef<i32>;
+    type IteratorCategory = InputIteratorTag;
 }
 impl ConversionFunction<i64> for p38_insert_range_by_conversion_function_Ratio {
     unsafe fn convert(__return: *mut i64, from: RvalueRef<Self>) {

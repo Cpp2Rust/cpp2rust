@@ -6,9 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p38_insert_range_by_conversion_function_Ratio {
@@ -58,9 +55,6 @@ pub fn test_0() {
                 == 2_i64))
     );
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p38_insert_range_best_conversion_function_Level {
@@ -500,9 +494,6 @@ pub fn test_5() {
     );
     assert!((CxxVector::empty((v.as_pointer()).bind_lvalue_const())));
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p63_assign_input_iterators_Input {
@@ -549,13 +540,6 @@ impl p63_assign_input_iterators_Input {
         let other = other.as_pointer();
         return ({ this.with(|__s| __s.p.clone()) } != { other.with(|__s| __s.p.clone()) });
     }
-}
-impl IteratorTraits for p63_assign_input_iterators_Input {
-    type DifferenceType = isize;
-    type ValueType = i32;
-    type Pointer = Ptr<i32>;
-    type Reference = LvalueRef<i32>;
-    type IteratorCategory = InputIteratorTag;
 }
 pub fn test_6() {
     let src: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4, 5])));
@@ -658,8 +642,6 @@ pub fn test_7() {
             && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (3_usize)).read()) == 9))
     );
 }
-#[derive(TypeTraits)]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible, MoveAssignable)]
 #[byte_size(4)]
 pub struct p67_assign_fill_Element {
@@ -838,6 +820,13 @@ fn main_0() -> i32 {
     ({ test_9() });
     ({ test_10() });
     return 0;
+}
+impl IteratorTraits for p63_assign_input_iterators_Input {
+    type DifferenceType = isize;
+    type ValueType = i32;
+    type Pointer = Ptr<i32>;
+    type Reference = LvalueRef<i32>;
+    type IteratorCategory = InputIteratorTag;
 }
 impl ConversionFunction<i64> for p38_insert_range_by_conversion_function_Ratio {
     fn convert(__return: Ptr<i64>, from: RvalueRef<Self>) {

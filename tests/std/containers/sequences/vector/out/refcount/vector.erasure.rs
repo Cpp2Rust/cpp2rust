@@ -35,9 +35,6 @@ pub fn test_0() {
     );
     assert!((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 2_usize));
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p1_erase_records_Item {
@@ -148,9 +145,6 @@ pub fn test_4() {
     );
     assert!((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 2_usize));
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p2_erase_if_function_object_Item {
@@ -159,9 +153,6 @@ pub struct p2_erase_if_function_object_Item {
     #[offset(4)]
     pub payload: i32,
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p2_erase_if_function_object_KeyIs {
@@ -229,9 +220,6 @@ pub fn test_5() {
                 == 40))
     );
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p2_erase_if_int_result_Remainder {
