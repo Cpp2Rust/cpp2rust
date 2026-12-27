@@ -997,6 +997,36 @@ impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<i32>,), OrphanRule
         });
     }
 }
+impl IsNothrowMoveConstructible for Chunk {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Chunk {
+    type Type = TrueType;
+}
+impl IsNothrowMoveConstructible for Pair {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Pair {
+    type Type = TrueType;
+}
+impl IsNothrowMoveConstructible for Plain {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Plain {
+    type Type = TrueType;
+}
+impl IsNothrowMoveConstructible for FromArray {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for FromArray {
+    type Type = TrueType;
+}
+impl IsNothrowMoveConstructible for Counted {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Counted {
+    type Type = TrueType;
+}
 impl Constructor<(RvalueRef<Self>,)> for Chunk {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;

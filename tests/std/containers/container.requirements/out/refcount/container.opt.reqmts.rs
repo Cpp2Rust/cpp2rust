@@ -500,12 +500,24 @@ impl ThreeWayComparable for p4_user_three_way_elements_Version {
         ({ Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) })
     }
 }
+impl IsNothrowMoveConstructible for p4_less_than_comparable_elements_Key {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p4_less_than_comparable_elements_Key {
+    type Type = TrueType;
+}
 impl Constructor<(LvalueRef<Const<Self>>,)> for p4_less_than_comparable_elements_Key {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         __return.write(args.read());
     }
+}
+impl IsNothrowMoveConstructible for p4_user_three_way_elements_Version {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p4_user_three_way_elements_Version {
+    type Type = TrueType;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for p4_user_three_way_elements_Version {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {

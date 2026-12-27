@@ -48,6 +48,12 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
+impl IsNothrowMoveConstructible for Outer_RunInfo {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Outer_RunInfo {
+    type Type = TrueType;
+}
 impl Constructor<(LvalueRef<Const<Self>>,)> for Outer_RunInfo {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;

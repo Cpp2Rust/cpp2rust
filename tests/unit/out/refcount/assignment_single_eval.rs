@@ -2666,6 +2666,12 @@ pub struct Owner_63 {
     #[offset(8)]
     pub index: i32,
 }
+impl IsNothrowMoveConstructible for Pair_60 {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Pair_60 {
+    type Type = TrueType;
+}
 impl Constructor<(LvalueRef<Const<Self>>,)> for Pair_60 {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;

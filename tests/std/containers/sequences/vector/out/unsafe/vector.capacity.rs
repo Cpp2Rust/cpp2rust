@@ -136,6 +136,12 @@ unsafe fn main_0() -> i32 {
     test_1();
     return 0;
 }
+impl IsNothrowMoveConstructible for Foo {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Foo {
+    type Type = TrueType;
+}
 impl Constructor<()> for Foo {
     unsafe fn construct(__return: *mut Self, __args: ()) {
         let () = __args;
@@ -148,6 +154,12 @@ impl Constructor<(RvalueRef<Self>,)> for Foo {
         let args = (args.as_ptr() as *mut Self);
         __return.write((*args));
     }
+}
+impl IsNothrowMoveConstructible for p18_copy_insertable_only_Fixed {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p18_copy_insertable_only_Fixed {
+    type Type = TrueType;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for p18_copy_insertable_only_Fixed {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {

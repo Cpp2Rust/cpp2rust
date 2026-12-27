@@ -2546,6 +2546,12 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
             .write(({ operator_lt_5(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }));
     }
 }
+impl IsNothrowMoveConstructible for Tracked {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Tracked {
+    type Type = TrueType;
+}
 impl Constructor<(RvalueRef<Self>,)> for Tracked {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;

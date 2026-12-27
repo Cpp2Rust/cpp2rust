@@ -273,12 +273,24 @@ impl Invocable<(LvalueRef<i32>,)> for p2_erase_if_int_result_Remainder {
         Self::operator_call(LvalueRef::bind(&raw const (*f)), LvalueRef::bind(args))
     }
 }
+impl IsNothrowMoveConstructible for p1_erase_records_Item {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_erase_records_Item {
+    type Type = TrueType;
+}
 impl Constructor<(LvalueRef<Const<Self>>,)> for p1_erase_records_Item {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *const Self);
         __return.write((*args));
     }
+}
+impl IsNothrowMoveConstructible for p2_erase_if_function_object_Item {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_erase_if_function_object_Item {
+    type Type = TrueType;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for p2_erase_if_function_object_Item {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {

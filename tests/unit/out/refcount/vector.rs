@@ -1024,6 +1024,12 @@ fn main_0() -> i32 {
     }
     return 0;
 }
+impl IsNothrowMoveConstructible for Wrapped {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Wrapped {
+    type Type = TrueType;
+}
 impl Constructor<(LvalueRef<i32>,)> for Wrapped {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<i32>,)) {
         let (args,) = __args;

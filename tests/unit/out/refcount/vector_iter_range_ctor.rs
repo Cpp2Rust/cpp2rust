@@ -523,12 +523,24 @@ fn main_0() -> i32 {
     );
     return 0;
 }
+impl IsNothrowMoveConstructible for Degrees {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Degrees {
+    type Type = TrueType;
+}
 impl Constructor<(LvalueRef<i32>,)> for Degrees {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<i32>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         Degrees::constructor_1(__return.clone(), (args.read()));
     }
+}
+impl IsNothrowMoveConstructible for Observer {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Observer {
+    type Type = TrueType;
 }
 impl Constructor<(LvalueRef<Counter>,)> for Observer {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Counter>,)) {
@@ -543,6 +555,12 @@ impl Constructor<(LvalueRef<Const<Counter>>,)> for Observer {
         let args = args.as_pointer();
         Observer::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
     }
+}
+impl IsNothrowMoveConstructible for Entry {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Entry {
+    type Type = TrueType;
 }
 impl Constructor<(LvalueRef<(Value<i32>, Value<i32>)>,)> for Entry {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<(Value<i32>, Value<i32>)>,)) {

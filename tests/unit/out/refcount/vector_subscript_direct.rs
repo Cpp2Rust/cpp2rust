@@ -307,6 +307,12 @@ fn main_0() -> i32 {
     assert!(({ (*a.borrow())[1_usize] } == 10));
     return 0;
 }
+impl IsNothrowMoveConstructible for Point {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Point {
+    type Type = TrueType;
+}
 impl Constructor<(LvalueRef<Const<Self>>,)> for Point {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;

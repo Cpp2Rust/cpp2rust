@@ -347,6 +347,12 @@ impl IteratorTraits for p10_non_trivial_input_iterators_Input {
     type Reference = LvalueRef<i32>;
     type IteratorCategory = InputIteratorTag;
 }
+impl IsNothrowMoveConstructible for Foo {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Foo {
+    type Type = TrueType;
+}
 impl Constructor<(LvalueRef<i32>,)> for Foo {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<i32>,)) {
         let (args,) = __args;

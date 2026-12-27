@@ -691,6 +691,12 @@ impl IteratorTraits for p63_assign_input_iterators_Input {
     type Reference = LvalueRef<i32>;
     type IteratorCategory = InputIteratorTag;
 }
+impl IsNothrowMoveConstructible for p67_assign_fill_Element {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for p67_assign_fill_Element {
+    type Type = TrueType;
+}
 impl ConversionFunction<i64> for p38_insert_range_by_conversion_function_Ratio {
     unsafe fn convert(__return: *mut i64, from: RvalueRef<Self>) {
         let from = (from.as_ptr() as *mut Self);

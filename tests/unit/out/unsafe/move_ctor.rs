@@ -207,6 +207,18 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
+impl IsNothrowMoveConstructible for MoveOnly {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for MoveOnly {
+    type Type = FalseType;
+}
+impl IsNothrowMoveConstructible for NoexceptMove {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for NoexceptMove {
+    type Type = TrueType;
+}
 impl Constructor<(RvalueRef<Self>,)> for MoveOnly {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;

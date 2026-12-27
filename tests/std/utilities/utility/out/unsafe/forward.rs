@@ -89,6 +89,18 @@ unsafe fn main_0() -> i32 {
     test_2();
     return 0;
 }
+impl IsNothrowMoveConstructible for p9_move_trivially_copyable_Point {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p9_move_trivially_copyable_Point {
+    type Type = TrueType;
+}
+impl IsNothrowMoveConstructible for p10_move_constructor_A {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for p10_move_constructor_A {
+    type Type = FalseType;
+}
 impl Constructor<(RvalueRef<Self>,)> for p9_move_trivially_copyable_Point {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;

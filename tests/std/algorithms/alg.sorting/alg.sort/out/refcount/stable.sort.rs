@@ -224,6 +224,12 @@ impl Invocable<(LvalueRef<i32>, LvalueRef<i32>)> for p4_int_result_ByRemainder {
         })
     }
 }
+impl IsNothrowMoveConstructible for p4_function_pointer_Item {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p4_function_pointer_Item {
+    type Type = TrueType;
+}
 impl Constructor<(LvalueRef<Const<Self>>,)> for p4_function_pointer_Item {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;

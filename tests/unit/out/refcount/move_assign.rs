@@ -146,6 +146,12 @@ fn main_0() -> i32 {
     assert!(({ (*m2.borrow()).mark } == 10));
     return 0;
 }
+impl IsNothrowMoveConstructible for MoveOnly {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for MoveOnly {
+    type Type = FalseType;
+}
 impl Constructor<(RvalueRef<Self>,)> for MoveOnly {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;

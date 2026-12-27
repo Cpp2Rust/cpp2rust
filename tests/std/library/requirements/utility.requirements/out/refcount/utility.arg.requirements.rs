@@ -1486,12 +1486,24 @@ impl ConvertibleTo<bool> for table29_result_convertible_to_bool_Truth {
         __return.write(({ Self::to_bool(LvalueRef::bind((from).clone())) }));
     }
 }
+impl IsNothrowMoveConstructible for table28_equal_operator_Ticket {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for table28_equal_operator_Ticket {
+    type Type = TrueType;
+}
 impl Constructor<(LvalueRef<Const<Self>>,)> for table28_equal_operator_Ticket {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         __return.write(args.read());
     }
+}
+impl IsNothrowMoveConstructible for table28_result_convertible_to_bool_Ticket {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for table28_result_convertible_to_bool_Ticket {
+    type Type = TrueType;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for table28_result_convertible_to_bool_Ticket {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
@@ -1500,6 +1512,12 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for table28_result_convertible_to_bo
         __return.write(args.read());
     }
 }
+impl IsNothrowMoveConstructible for table28_result_convertible_to_bool_Badge {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for table28_result_convertible_to_bool_Badge {
+    type Type = TrueType;
+}
 impl Constructor<(LvalueRef<Const<Self>>,)> for table28_result_convertible_to_bool_Badge {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
@@ -1507,12 +1525,24 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for table28_result_convertible_to_bo
         __return.write(args.read());
     }
 }
+impl IsNothrowMoveConstructible for table29_member_operator_Version {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for table29_member_operator_Version {
+    type Type = TrueType;
+}
 impl Constructor<(RvalueRef<Self>,)> for table29_member_operator_Version {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         __return.write(args.read());
     }
+}
+impl IsNothrowMoveConstructible for table29_result_convertible_to_bool_Priority {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for table29_result_convertible_to_bool_Priority {
+    type Type = TrueType;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for table29_result_convertible_to_bool_Priority {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {

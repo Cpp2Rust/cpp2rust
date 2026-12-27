@@ -659,6 +659,12 @@ impl Constructor<()> for Tracked {
         __return.write(<Self>::default());
     }
 }
+impl IsNothrowMoveConstructible for Tracked {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Tracked {
+    type Type = TrueType;
+}
 impl Constructor<(RvalueRef<Self>,)> for Pair {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;

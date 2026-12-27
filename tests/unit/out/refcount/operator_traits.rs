@@ -539,12 +539,24 @@ impl Constructor<(RvalueRef<Self>,)> for Lt {
         __return.write(args.read());
     }
 }
+impl IsNothrowMoveConstructible for Lt {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Lt {
+    type Type = TrueType;
+}
 impl Constructor<(LvalueRef<Const<Self>>,)> for Lt {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         __return.write(args.read());
     }
+}
+impl IsNothrowMoveConstructible for Eq {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Eq {
+    type Type = TrueType;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Eq {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
@@ -553,12 +565,24 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Eq {
         __return.write(args.read());
     }
 }
+impl IsNothrowMoveConstructible for Cmp {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Cmp {
+    type Type = TrueType;
+}
 impl Constructor<(LvalueRef<Const<Self>>,)> for Cmp {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         __return.write(args.read());
     }
+}
+impl IsNothrowMoveConstructible for Free {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Free {
+    type Type = TrueType;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Free {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {

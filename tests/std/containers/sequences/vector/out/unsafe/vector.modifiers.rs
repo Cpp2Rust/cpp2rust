@@ -390,6 +390,30 @@ unsafe fn main_0() -> i32 {
     test_6();
     return 0;
 }
+impl IsNothrowMoveConstructible for p2_push_back_nothrow_move_Element {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_push_back_nothrow_move_Element {
+    type Type = TrueType;
+}
+impl IsNothrowMoveConstructible for p2_push_back_throwing_move_copyable_Element {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for p2_push_back_throwing_move_copyable_Element {
+    type Type = TrueType;
+}
+impl IsNothrowMoveConstructible for p2_push_back_throwing_move_not_copyable_Element {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for p2_push_back_throwing_move_not_copyable_Element {
+    type Type = FalseType;
+}
+impl IsNothrowMoveConstructible for p5_erase_range_counts_Element {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for p5_erase_range_counts_Element {
+    type Type = TrueType;
+}
 impl Constructor<(RvalueRef<Self>,)> for p2_push_back_nothrow_move_Element {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
@@ -440,6 +464,12 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for p5_erase_range_counts_Element {
         let args = (args.as_ptr() as *const Self);
         p5_erase_range_counts_Element::constructor_2(__return, LvalueRef::bind(args));
     }
+}
+impl IsNothrowMoveConstructible for p2_push_back_vector_of_vectors_Element {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for p2_push_back_vector_of_vectors_Element {
+    type Type = TrueType;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for p2_push_back_vector_of_vectors_Element {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {

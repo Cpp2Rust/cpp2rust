@@ -109,6 +109,12 @@ fn main_0() -> i32 {
     );
     return 0;
 }
+impl IsNothrowMoveConstructible for Item {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Item {
+    type Type = TrueType;
+}
 impl Constructor<(RvalueRef<Self>,)> for Item {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;

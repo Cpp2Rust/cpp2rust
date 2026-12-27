@@ -327,6 +327,12 @@ impl Cpp17EqualityComparable<i32, LvalueRef<Self>, LvalueRef<Const<i32>>>
         );
     }
 }
+impl IsNothrowMoveConstructible for p1_different_types_Meters {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_different_types_Meters {
+    type Type = TrueType;
+}
 impl Constructor<(LvalueRef<Const<Self>>,)> for p1_different_types_Meters {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;

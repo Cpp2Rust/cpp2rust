@@ -957,6 +957,18 @@ impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<Self>,), OrphanRul
         });
     }
 }
+impl IsNothrowMoveConstructible for Explicit {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Explicit {
+    type Type = TrueType;
+}
+impl IsNothrowMoveConstructible for Buffer {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Buffer {
+    type Type = FalseType;
+}
 impl Constructor<(LvalueRef<Const<Self>>,)> for Explicit {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;

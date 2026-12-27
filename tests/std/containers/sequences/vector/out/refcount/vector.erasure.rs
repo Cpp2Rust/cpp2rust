@@ -314,12 +314,24 @@ impl Invocable<(LvalueRef<i32>,)> for p2_erase_if_int_result_Remainder {
         })
     }
 }
+impl IsNothrowMoveConstructible for p1_erase_records_Item {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p1_erase_records_Item {
+    type Type = TrueType;
+}
 impl Constructor<(LvalueRef<Const<Self>>,)> for p1_erase_records_Item {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         __return.write(args.read());
     }
+}
+impl IsNothrowMoveConstructible for p2_erase_if_function_object_Item {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p2_erase_if_function_object_Item {
+    type Type = TrueType;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for p2_erase_if_function_object_Item {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {

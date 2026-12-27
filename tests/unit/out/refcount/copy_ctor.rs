@@ -436,12 +436,24 @@ fn main_0() -> i32 {
     );
     return 0;
 }
+impl IsNothrowMoveConstructible for Counted {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Counted {
+    type Type = TrueType;
+}
 impl Constructor<(LvalueRef<Self>,)> for Counted {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Self>,)) {
         let (args,) = __args;
         let args = args.as_pointer();
         Counted::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
     }
+}
+impl IsNothrowMoveConstructible for SelfPtr {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for SelfPtr {
+    type Type = TrueType;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Counted {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {

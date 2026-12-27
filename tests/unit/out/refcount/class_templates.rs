@@ -386,6 +386,12 @@ fn main_0() -> i32 {
     assert!(({ MyContainer_float_::empty(LvalueRef::bind(fmc.as_pointer()),) }));
     return 0;
 }
+impl IsNothrowMoveConstructible for Elem {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Elem {
+    type Type = TrueType;
+}
 impl Constructor<(RvalueRef<Self>,)> for Elem {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;

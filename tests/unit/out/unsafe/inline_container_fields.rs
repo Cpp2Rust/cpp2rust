@@ -435,6 +435,12 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
+impl IsNothrowMoveConstructible for Elem {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Elem {
+    type Type = TrueType;
+}
 impl Constructor<()> for Counted {
     unsafe fn construct(__return: *mut Self, __args: ()) {
         let () = __args;

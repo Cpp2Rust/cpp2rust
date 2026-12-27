@@ -389,12 +389,24 @@ unsafe fn main_0() -> i32 {
     );
     return 0;
 }
+impl IsNothrowMoveConstructible for Degrees {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Degrees {
+    type Type = TrueType;
+}
 impl Constructor<(LvalueRef<i32>,)> for Degrees {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<i32>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut i32);
         Degrees::constructor_1(__return, (*args));
     }
+}
+impl IsNothrowMoveConstructible for Observer {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Observer {
+    type Type = TrueType;
 }
 impl Constructor<(LvalueRef<Counter>,)> for Observer {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Counter>,)) {
@@ -409,6 +421,12 @@ impl Constructor<(LvalueRef<Const<Counter>>,)> for Observer {
         let args = (args.as_ptr() as *const Counter);
         Observer::constructor_2(__return, LvalueRef::bind(args));
     }
+}
+impl IsNothrowMoveConstructible for Entry {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Entry {
+    type Type = TrueType;
 }
 impl Constructor<(LvalueRef<(i32, i32)>,)> for Entry {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<(i32, i32)>,)) {

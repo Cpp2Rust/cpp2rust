@@ -537,6 +537,12 @@ impl Constructor<()> for Alloc_Counted_ {
         __return.write(<Self>::default());
     }
 }
+impl IsNothrowMoveConstructible for Counted {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Counted {
+    type Type = TrueType;
+}
 impl Cpp17AllocatorConstruct<Counted, (RvalueRef<Counted>,)> for Alloc_Counted_ {
     fn construct_at(__return: Ptr<Counted>, a: LvalueRef<Self>, __args: (RvalueRef<Counted>,)) {
         let (args,) = __args;
@@ -754,6 +760,12 @@ impl PostfixIncrement<LvalueRef<Self>> for p6_construct_member_Input {
 }
 impl Constructor<(LvalueRef<Const<Self >>,)> for p6_construct_member_not_constructible_PointAlloc_p6_construct_member_not_constructible_Point_ { fn construct ( __return: Ptr< Self > , __args: (LvalueRef<Const<Self >>,) ) { let (args,) = __args; let args = args.as_pointer(); __return .write ( args.read() ) ;
 } }
+impl IsNothrowMoveConstructible for p6_construct_member_not_constructible_Point {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p6_construct_member_not_constructible_Point {
+    type Type = TrueType;
+}
 impl Cpp17AllocatorConstruct<p6_construct_member_not_constructible_Point , (RvalueRef<p6_construct_member_not_constructible_Point >,)> for p6_construct_member_not_constructible_PointAlloc_p6_construct_member_not_constructible_Point_ { fn construct_at ( __return: Ptr< p6_construct_member_not_constructible_Point > , a: LvalueRef<Self >, __args: (RvalueRef<p6_construct_member_not_constructible_Point >,) ) { let (args,) = __args; let a = a.as_pointer(); let args = args.as_pointer(); __return .write ( args.read() ) ;
 } }
 impl Constructor<(LvalueRef<Const<Self>>,)> for p6_construct_member_not_constructible_Point {

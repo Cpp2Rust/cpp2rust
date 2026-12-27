@@ -198,6 +198,12 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
         ));
     }
 }
+impl IsNothrowMoveConstructible for ordering_Key {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for ordering_Key {
+    type Type = TrueType;
+}
 impl Constructor<(LvalueRef<Const<Self>>,)> for ordering_Key {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;

@@ -632,6 +632,12 @@ fn main_0() -> i32 {
     );
     return 0;
 }
+impl IsNothrowMoveConstructible for Elem {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Elem {
+    type Type = TrueType;
+}
 impl Constructor<()> for Counted {
     fn construct(__return: Ptr<Self>, __args: ()) {
         let () = __args;
