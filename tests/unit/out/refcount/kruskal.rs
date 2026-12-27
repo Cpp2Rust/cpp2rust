@@ -25,22 +25,14 @@ pub fn partition_0(
     mut end: i32,
 ) -> i32 {
     let arr = arr.as_pointer();
-    let pivot: Ptr<Edge> = ((arr).clone())
-        .bind_lvalue_const()
-        .as_pointer()
-        .with(|__p: &Option<Value<Box<[Edge]>>>| __p.decay())
-        .offset((start as usize));
+    let pivot: Ptr<Edge> = ({ (*arr.upgrade().deref()).decay().offset((start as usize)) });
     let mut count: i32 = 0;
     {
         let mut i: i32 = (start + 1);
         'loop_: while (i <= end) {
             'for_body: {
                 if ({
-                    ((arr).clone())
-                        .bind_lvalue_const()
-                        .as_pointer()
-                        .with(|__p: &Option<Value<Box<[Edge]>>>| __p.decay())
-                        .offset((i as usize))
+                    ({ (*arr.upgrade().deref()).decay().offset((i as usize)) })
                         .with(|__s| __s.weight)
                 } <= { pivot.with(|__s| __s.weight) })
                 {
@@ -52,141 +44,55 @@ pub fn partition_0(
     }
     let mut pidx: i32 = (start + count);
     let mut tmp: Edge = Edge {
-        u: ((arr).clone())
-            .bind_lvalue_const()
-            .as_pointer()
-            .with(|__p: &Option<Value<Box<[Edge]>>>| __p.decay())
-            .offset((pidx as usize))
-            .with(|__s| __s.u),
-        v: ((arr).clone())
-            .bind_lvalue_const()
-            .as_pointer()
-            .with(|__p: &Option<Value<Box<[Edge]>>>| __p.decay())
-            .offset((pidx as usize))
-            .with(|__s| __s.v),
-        weight: ((arr).clone())
-            .bind_lvalue_const()
-            .as_pointer()
-            .with(|__p: &Option<Value<Box<[Edge]>>>| __p.decay())
-            .offset((pidx as usize))
+        u: ({ (*arr.upgrade().deref()).decay().offset((pidx as usize)) }).with(|__s| __s.u),
+        v: ({ (*arr.upgrade().deref()).decay().offset((pidx as usize)) }).with(|__s| __s.v),
+        weight: ({ (*arr.upgrade().deref()).decay().offset((pidx as usize)) })
             .with(|__s| __s.weight),
     };
-    ((arr).clone())
-        .bind_lvalue_const()
-        .as_pointer()
-        .with(|__p: &Option<Value<Box<[Edge]>>>| __p.decay())
-        .offset((pidx as usize))
-        .write(Edge {
-            u: ((arr).clone())
-                .bind_lvalue_const()
-                .as_pointer()
-                .with(|__p: &Option<Value<Box<[Edge]>>>| __p.decay())
-                .offset((start as usize))
-                .with(|__s| __s.u),
-            v: ((arr).clone())
-                .bind_lvalue_const()
-                .as_pointer()
-                .with(|__p: &Option<Value<Box<[Edge]>>>| __p.decay())
-                .offset((start as usize))
-                .with(|__s| __s.v),
-            weight: ((arr).clone())
-                .bind_lvalue_const()
-                .as_pointer()
-                .with(|__p: &Option<Value<Box<[Edge]>>>| __p.decay())
-                .offset((start as usize))
-                .with(|__s| __s.weight),
-        });
-    ((arr).clone())
-        .bind_lvalue_const()
-        .as_pointer()
-        .with(|__p: &Option<Value<Box<[Edge]>>>| __p.decay())
-        .offset((start as usize))
-        .write(Edge {
-            u: tmp.u,
-            v: tmp.v,
-            weight: tmp.weight,
-        });
+    ({ (*arr.upgrade().deref()).decay().offset((pidx as usize)) }).write(Edge {
+        u: ({ (*arr.upgrade().deref()).decay().offset((start as usize)) }).with(|__s| __s.u),
+        v: ({ (*arr.upgrade().deref()).decay().offset((start as usize)) }).with(|__s| __s.v),
+        weight: ({ (*arr.upgrade().deref()).decay().offset((start as usize)) })
+            .with(|__s| __s.weight),
+    });
+    ({ (*arr.upgrade().deref()).decay().offset((start as usize)) }).write(Edge {
+        u: tmp.u,
+        v: tmp.v,
+        weight: tmp.weight,
+    });
     let mut i: i32 = start;
     let mut j: i32 = end;
     'loop_: while (i < pidx) && (j > pidx) {
         'loop_: while ({
-            ((arr).clone())
-                .bind_lvalue_const()
-                .as_pointer()
-                .with(|__p: &Option<Value<Box<[Edge]>>>| __p.decay())
-                .offset((i as usize))
-                .with(|__s| __s.weight)
+            ({ (*arr.upgrade().deref()).decay().offset((i as usize)) }).with(|__s| __s.weight)
         } <= { pivot.with(|__s| __s.weight) })
         {
             i.prefix_inc();
         }
         'loop_: while ({
-            ((arr).clone())
-                .bind_lvalue_const()
-                .as_pointer()
-                .with(|__p: &Option<Value<Box<[Edge]>>>| __p.decay())
-                .offset((j as usize))
-                .with(|__s| __s.weight)
+            ({ (*arr.upgrade().deref()).decay().offset((j as usize)) }).with(|__s| __s.weight)
         } > { pivot.with(|__s| __s.weight) })
         {
             j.prefix_dec();
         }
         if (i < pidx) && (j > pidx) {
             tmp = Edge {
-                u: ((arr).clone())
-                    .bind_lvalue_const()
-                    .as_pointer()
-                    .with(|__p: &Option<Value<Box<[Edge]>>>| __p.decay())
-                    .offset((i as usize))
-                    .with(|__s| __s.u),
-                v: ((arr).clone())
-                    .bind_lvalue_const()
-                    .as_pointer()
-                    .with(|__p: &Option<Value<Box<[Edge]>>>| __p.decay())
-                    .offset((i as usize))
-                    .with(|__s| __s.v),
-                weight: ((arr).clone())
-                    .bind_lvalue_const()
-                    .as_pointer()
-                    .with(|__p: &Option<Value<Box<[Edge]>>>| __p.decay())
-                    .offset((i as usize))
+                u: ({ (*arr.upgrade().deref()).decay().offset((i as usize)) }).with(|__s| __s.u),
+                v: ({ (*arr.upgrade().deref()).decay().offset((i as usize)) }).with(|__s| __s.v),
+                weight: ({ (*arr.upgrade().deref()).decay().offset((i as usize)) })
                     .with(|__s| __s.weight),
             };
-            ((arr).clone())
-                .bind_lvalue_const()
-                .as_pointer()
-                .with(|__p: &Option<Value<Box<[Edge]>>>| __p.decay())
-                .offset((i as usize))
-                .write(Edge {
-                    u: ((arr).clone())
-                        .bind_lvalue_const()
-                        .as_pointer()
-                        .with(|__p: &Option<Value<Box<[Edge]>>>| __p.decay())
-                        .offset((j as usize))
-                        .with(|__s| __s.u),
-                    v: ((arr).clone())
-                        .bind_lvalue_const()
-                        .as_pointer()
-                        .with(|__p: &Option<Value<Box<[Edge]>>>| __p.decay())
-                        .offset((j as usize))
-                        .with(|__s| __s.v),
-                    weight: ((arr).clone())
-                        .bind_lvalue_const()
-                        .as_pointer()
-                        .with(|__p: &Option<Value<Box<[Edge]>>>| __p.decay())
-                        .offset((j as usize))
-                        .with(|__s| __s.weight),
-                });
-            ((arr).clone())
-                .bind_lvalue_const()
-                .as_pointer()
-                .with(|__p: &Option<Value<Box<[Edge]>>>| __p.decay())
-                .offset((j as usize))
-                .write(Edge {
-                    u: tmp.u,
-                    v: tmp.v,
-                    weight: tmp.weight,
-                });
+            ({ (*arr.upgrade().deref()).decay().offset((i as usize)) }).write(Edge {
+                u: ({ (*arr.upgrade().deref()).decay().offset((j as usize)) }).with(|__s| __s.u),
+                v: ({ (*arr.upgrade().deref()).decay().offset((j as usize)) }).with(|__s| __s.v),
+                weight: ({ (*arr.upgrade().deref()).decay().offset((j as usize)) })
+                    .with(|__s| __s.weight),
+            });
+            ({ (*arr.upgrade().deref()).decay().offset((j as usize)) }).write(Edge {
+                u: tmp.u,
+                v: tmp.v,
+                weight: tmp.weight,
+            });
             i.postfix_inc();
             j.postfix_dec();
         }
@@ -224,18 +130,18 @@ impl DisjointSet {
             let mut i: i32 = 0;
             'loop_: while (i < this.with(|__s| __s.n)) {
                 'for_body: {
-                    (field_ptr!(this, parent))
-                        .bind_lvalue_const()
-                        .as_pointer()
-                        .with(|__p: &Option<Value<Box<[i32]>>>| __p.decay())
-                        .offset((i as usize))
-                        .write(i);
-                    (field_ptr!(this, rank))
-                        .bind_lvalue_const()
-                        .as_pointer()
-                        .with(|__p: &Option<Value<Box<[i32]>>>| __p.decay())
-                        .offset((i as usize))
-                        .write(1);
+                    ({
+                        ((*this.upgrade().deref()).parent)
+                            .decay()
+                            .offset((i as usize))
+                    })
+                    .write(i);
+                    ({
+                        ((*this.upgrade().deref()).rank)
+                            .decay()
+                            .offset((i as usize))
+                    })
+                    .write(1);
                 }
                 i.postfix_inc();
             }
@@ -243,38 +149,38 @@ impl DisjointSet {
     }
     pub fn find(this: LvalueRef<Self>, mut x: i32) -> i32 {
         let this = this.as_pointer();
-        if (((field_ptr!(this, parent))
-            .bind_lvalue_const()
-            .as_pointer()
-            .with(|__p: &Option<Value<Box<[i32]>>>| __p.decay())
-            .offset((x as usize))
-            .read())
+        if ((({
+            ((*this.upgrade().deref()).parent)
+                .decay()
+                .offset((x as usize))
+        })
+        .read())
             != x)
         {
             let __rhs = ({
                 DisjointSet::find(
                     LvalueRef::bind(this.clone()),
-                    ((field_ptr!(this, parent))
-                        .bind_lvalue_const()
-                        .as_pointer()
-                        .with(|__p: &Option<Value<Box<[i32]>>>| __p.decay())
-                        .offset((x as usize))
-                        .read()),
+                    (({
+                        ((*this.upgrade().deref()).parent)
+                            .decay()
+                            .offset((x as usize))
+                    })
+                    .read()),
                 )
             });
-            (field_ptr!(this, parent))
-                .bind_lvalue_const()
-                .as_pointer()
-                .with(|__p: &Option<Value<Box<[i32]>>>| __p.decay())
-                .offset((x as usize))
-                .write(__rhs);
+            ({
+                ((*this.upgrade().deref()).parent)
+                    .decay()
+                    .offset((x as usize))
+            })
+            .write(__rhs);
         }
-        return ((field_ptr!(this, parent))
-            .bind_lvalue_const()
-            .as_pointer()
-            .with(|__p: &Option<Value<Box<[i32]>>>| __p.decay())
-            .offset((x as usize))
-            .read());
+        return (({
+            ((*this.upgrade().deref()).parent)
+                .decay()
+                .offset((x as usize))
+        })
+        .read());
     }
     pub fn merge(this: LvalueRef<Self>, mut x: i32, mut y: i32) {
         let this = this.as_pointer();
@@ -283,65 +189,65 @@ impl DisjointSet {
         if (xset == yset) {
             return;
         }
-        if (((field_ptr!(this, rank))
-            .bind_lvalue_const()
-            .as_pointer()
-            .with(|__p: &Option<Value<Box<[i32]>>>| __p.decay())
-            .offset((xset as usize))
-            .read())
-            < ((field_ptr!(this, rank))
-                .bind_lvalue_const()
-                .as_pointer()
-                .with(|__p: &Option<Value<Box<[i32]>>>| __p.decay())
-                .offset((yset as usize))
-                .read()))
-        {
-            (field_ptr!(this, parent))
-                .bind_lvalue_const()
-                .as_pointer()
-                .with(|__p: &Option<Value<Box<[i32]>>>| __p.decay())
+        if ((({
+            ((*this.upgrade().deref()).rank)
+                .decay()
                 .offset((xset as usize))
-                .write(yset);
-        } else if (((field_ptr!(this, rank))
-            .bind_lvalue_const()
-            .as_pointer()
-            .with(|__p: &Option<Value<Box<[i32]>>>| __p.decay())
-            .offset((xset as usize))
-            .read())
-            > ((field_ptr!(this, rank))
-                .bind_lvalue_const()
-                .as_pointer()
-                .with(|__p: &Option<Value<Box<[i32]>>>| __p.decay())
-                .offset((yset as usize))
-                .read()))
+        })
+        .read())
+            < (({
+                ((*this.upgrade().deref()).rank)
+                    .decay()
+                    .offset((yset as usize))
+            })
+            .read()))
         {
-            (field_ptr!(this, parent))
-                .bind_lvalue_const()
-                .as_pointer()
-                .with(|__p: &Option<Value<Box<[i32]>>>| __p.decay())
-                .offset((yset as usize))
-                .write(xset);
+            ({
+                ((*this.upgrade().deref()).parent)
+                    .decay()
+                    .offset((xset as usize))
+            })
+            .write(yset);
+        } else if ((({
+            ((*this.upgrade().deref()).rank)
+                .decay()
+                .offset((xset as usize))
+        })
+        .read())
+            > (({
+                ((*this.upgrade().deref()).rank)
+                    .decay()
+                    .offset((yset as usize))
+            })
+            .read()))
+        {
+            ({
+                ((*this.upgrade().deref()).parent)
+                    .decay()
+                    .offset((yset as usize))
+            })
+            .write(xset);
         } else {
-            (field_ptr!(this, parent))
-                .bind_lvalue_const()
-                .as_pointer()
-                .with(|__p: &Option<Value<Box<[i32]>>>| __p.decay())
-                .offset((yset as usize))
-                .write(xset);
-            (field_ptr!(this, rank))
-                .bind_lvalue_const()
-                .as_pointer()
-                .with(|__p: &Option<Value<Box<[i32]>>>| __p.decay())
-                .offset((xset as usize))
-                .write(
-                    (((field_ptr!(this, rank))
-                        .bind_lvalue_const()
-                        .as_pointer()
-                        .with(|__p: &Option<Value<Box<[i32]>>>| __p.decay())
+            ({
+                ((*this.upgrade().deref()).parent)
+                    .decay()
+                    .offset((yset as usize))
+            })
+            .write(xset);
+            ({
+                ((*this.upgrade().deref()).rank)
+                    .decay()
+                    .offset((xset as usize))
+            })
+            .write(
+                ((({
+                    ((*this.upgrade().deref()).rank)
+                        .decay()
                         .offset((xset as usize))
-                        .read())
-                        + 1),
-                );
+                })
+                .read())
+                    + 1),
+            );
         }
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<DisjointSet>) {
@@ -415,24 +321,24 @@ pub fn MSTKruskal_2(graph: LvalueRef<Graph>) -> f64 {
         let mut i: i32 = 0;
         'loop_: while ({ i } < { graph.with(|__s| __s.E) }) {
             'for_body: {
-                let mut x: i32 = (field_ptr!(graph, edges))
-                    .bind_lvalue_const()
-                    .as_pointer()
-                    .with(|__p: &Option<Value<Box<[Edge]>>>| __p.decay())
-                    .offset((i as usize))
-                    .with(|__s| __s.u);
-                let mut y: i32 = (field_ptr!(graph, edges))
-                    .bind_lvalue_const()
-                    .as_pointer()
-                    .with(|__p: &Option<Value<Box<[Edge]>>>| __p.decay())
-                    .offset((i as usize))
-                    .with(|__s| __s.v);
-                let mut w: f64 = (field_ptr!(graph, edges))
-                    .bind_lvalue_const()
-                    .as_pointer()
-                    .with(|__p: &Option<Value<Box<[Edge]>>>| __p.decay())
-                    .offset((i as usize))
-                    .with(|__s| __s.weight);
+                let mut x: i32 = ({
+                    ((*graph.upgrade().deref()).edges)
+                        .decay()
+                        .offset((i as usize))
+                })
+                .with(|__s| __s.u);
+                let mut y: i32 = ({
+                    ((*graph.upgrade().deref()).edges)
+                        .decay()
+                        .offset((i as usize))
+                })
+                .with(|__s| __s.v);
+                let mut w: f64 = ({
+                    ((*graph.upgrade().deref()).edges)
+                        .decay()
+                        .offset((i as usize))
+                })
+                .with(|__s| __s.weight);
                 if (({ DisjointSet::find(LvalueRef::bind(set.as_pointer()), x) })
                     != ({ DisjointSet::find(LvalueRef::bind(set.as_pointer()), y) }))
                 {
@@ -462,56 +368,31 @@ fn main_0() -> i32 {
         E: E,
     }));
     let _dtor_graph = DestroyGuard::new(&graph);
-    (field_ptr!(graph.as_pointer(), edges))
-        .bind_lvalue_const()
-        .as_pointer()
-        .with(|__p: &Option<Value<Box<[Edge]>>>| __p.decay())
-        .offset((0_usize))
-        .write(Edge {
-            u: 0,
-            v: 1,
-            weight: 10_f64,
-        });
-    (field_ptr!(graph.as_pointer(), edges))
-        .bind_lvalue_const()
-        .as_pointer()
-        .with(|__p: &Option<Value<Box<[Edge]>>>| __p.decay())
-        .offset((1_usize))
-        .write(Edge {
-            u: 1,
-            v: 3,
-            weight: 15_f64,
-        });
-    (field_ptr!(graph.as_pointer(), edges))
-        .bind_lvalue_const()
-        .as_pointer()
-        .with(|__p: &Option<Value<Box<[Edge]>>>| __p.decay())
-        .offset((2_usize))
-        .write(Edge {
-            u: 2,
-            v: 3,
-            weight: 4_f64,
-        });
-    (field_ptr!(graph.as_pointer(), edges))
-        .bind_lvalue_const()
-        .as_pointer()
-        .with(|__p: &Option<Value<Box<[Edge]>>>| __p.decay())
-        .offset((3_usize))
-        .write(Edge {
-            u: 2,
-            v: 0,
-            weight: 6_f64,
-        });
-    (field_ptr!(graph.as_pointer(), edges))
-        .bind_lvalue_const()
-        .as_pointer()
-        .with(|__p: &Option<Value<Box<[Edge]>>>| __p.decay())
-        .offset((4_usize))
-        .write(Edge {
-            u: 0,
-            v: 3,
-            weight: 5_f64,
-        });
+    ({ ((*graph.borrow()).edges).decay().offset((0_usize)) }).write(Edge {
+        u: 0,
+        v: 1,
+        weight: 10_f64,
+    });
+    ({ ((*graph.borrow()).edges).decay().offset((1_usize)) }).write(Edge {
+        u: 1,
+        v: 3,
+        weight: 15_f64,
+    });
+    ({ ((*graph.borrow()).edges).decay().offset((2_usize)) }).write(Edge {
+        u: 2,
+        v: 3,
+        weight: 4_f64,
+    });
+    ({ ((*graph.borrow()).edges).decay().offset((3_usize)) }).write(Edge {
+        u: 2,
+        v: 0,
+        weight: 6_f64,
+    });
+    ({ ((*graph.borrow()).edges).decay().offset((4_usize)) }).write(Edge {
+        u: 0,
+        v: 3,
+        weight: 5_f64,
+    });
     let mut total_weight: f64 = ({ MSTKruskal_2(LvalueRef::bind(graph.as_pointer())) });
     assert!((total_weight == 19_f64));
     return 0;

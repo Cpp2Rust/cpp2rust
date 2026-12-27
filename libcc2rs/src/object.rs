@@ -34,6 +34,7 @@ use std::rc::Rc;
 use crate::capture::{Destructible, DestructibleUnsafe};
 use crate::initialization::ZeroInitialization;
 use crate::rc::{AsPointer, Ptr, Value};
+use crate::reference::LvalueRefUnsafe;
 use crate::reinterpret::ByteRepr;
 
 // The pointer to an object of the assign! macro: a variable (Value) or a
@@ -69,6 +70,11 @@ pub trait ObjectAccess<T> {
     fn with_mut<R>(&mut self, f: impl FnOnce(&mut T) -> R) -> R;
 }
 
+// As ObjectAccess, in the unsafe model.
+pub trait ObjectAccessUnsafe<T> {
+    fn into_ptr(self) -> *mut T;
+}
+
 impl<T: LocalObject> ObjectAccess<T> for &mut Local<T> {
     #[inline]
     fn with<R>(&self, f: impl FnOnce(&T) -> R) -> R {
@@ -90,6 +96,20 @@ impl<T: ByteRepr> ObjectAccess<T> for Ptr<T> {
     #[inline]
     fn with_mut<R>(&mut self, f: impl FnOnce(&mut T) -> R) -> R {
         Ptr::with_mut(self, f)
+    }
+}
+
+impl<T> ObjectAccessUnsafe<T> for &mut T {
+    #[inline]
+    fn into_ptr(self) -> *mut T {
+        self
+    }
+}
+
+impl<T> ObjectAccessUnsafe<T> for LvalueRefUnsafe<T> {
+    #[inline]
+    fn into_ptr(self) -> *mut T {
+        self.as_ptr()
     }
 }
 

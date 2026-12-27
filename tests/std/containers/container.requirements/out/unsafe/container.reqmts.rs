@@ -261,15 +261,13 @@ pub unsafe fn test_13() {
                 .bind_parameter_object(),
         )
     ));
-    assert!(((CxxVector::max_size((&mut v).bind_lvalue_const())) >= ((v).size())));
+    assert!((((v).max_size()) >= ((v).size())));
     {
         temporary!(__tmp_2: CxxVector<i32> = ZeroInitialization::zero_init());
         assert!(
-            ((CxxVector::max_size((&mut v).bind_lvalue_const()))
-                == (CxxVector::max_size(
-                    (temporary!(__tmp_2, Constructor::construct((&raw mut __tmp_2), ())))
-                        .bind_lvalue_const()
-                )))
+            (((v).max_size())
+                == ((*temporary!(__tmp_2, Constructor::construct((&raw mut __tmp_2), ())))
+                    .max_size()))
         )
     };
 }

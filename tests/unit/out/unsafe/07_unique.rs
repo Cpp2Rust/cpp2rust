@@ -39,14 +39,14 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_0: Option<Box<i32>> = ZeroInitialization::zero_init());
         {
-            (f) = (*(temporary!(__tmp_0 = Some(new_object::<i32, _, _>(9))))).take();
+            f = (*(temporary!(__tmp_0 = Some(new_object::<i32, _, _>(9))))).take();
         }
     };
     {
         temporary!(__tmp_2: Option<Box<i32>> = ZeroInitialization::zero_init());
         temporary!(__tmp_1: Option<Box<i32>> = ZeroInitialization::zero_init());
         {
-            (f) = (*(temporary!(
+            f = (*(temporary!(
                 __tmp_1,
                 ({
                     temporary!(__tmp_2 = (f).take());

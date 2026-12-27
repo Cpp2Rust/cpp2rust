@@ -247,7 +247,7 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
             'for_body: {
-                (*(map1).subscript(&(i), || 0_i32)) = i;
+                (*(map1).subscript((&i), || 0_i32)) = i;
             }
             i.prefix_inc();
         }
@@ -260,8 +260,8 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
             'for_body: {
-                assert!(((*(map2).subscript(&(i), || 0_i32)) == (i)));
-                (*(map2).subscript(&(i), || 0_i32)).prefix_inc();
+                assert!(((*(map2).subscript((&i), || 0_i32)) == (i)));
+                (*(map2).subscript((&i), || 0_i32)).prefix_inc();
             }
             i.prefix_inc();
         }
@@ -270,8 +270,8 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
             'for_body: {
-                assert!(((*(map1).subscript(&(i), || 0_i32)) == (i)));
-                assert!(((*(map2).subscript(&(i), || 0_i32)) == ((i) + (1))));
+                assert!(((*(map1).subscript((&i), || 0_i32)) == (i)));
+                assert!(((*(map2).subscript((&i), || 0_i32)) == ((i) + (1))));
             }
             i.prefix_inc();
         }

@@ -207,12 +207,7 @@ pub fn test_8() {
         assert!(
             (temporary!(
                 __tmp_0,
-                Constructor::construct(
-                    (__tmp_0.as_pointer()),
-                    (CxxVector::get_allocator(
-                        (u.as_pointer()).bind_lvalue_const()
-                    ),)
-                )
+                Constructor::construct((__tmp_0.as_pointer()), ((*u.borrow()).get_allocator(),))
             )
             .with(|__s| __s.id)
                 == 3)
@@ -439,10 +434,10 @@ pub fn test_13() {
     assert!((allocator_destroyed_10.with(|rc| *rc.borrow()) == 1));
 }
 pub fn test_14() {
-    object!(v, (CxxVector<i32, FullAlloc_int_>), |v| {
-        CxxVector::construct((v.clone()), ())
+    object!(mut v, (CxxVector<i32, FullAlloc_int_>), |v| {
+        CxxVector::construct((v), ())
     });
-    assert!((CxxVector::max_size((v.as_pointer()).bind_lvalue_const()) == 100_usize));
+    assert!(((v).max_size() == 100_usize));
 }
 pub fn test_15() {
     object!(v, (CxxVector<i32, FullAlloc_int_>), |v| {
@@ -456,12 +451,7 @@ pub fn test_15() {
         assert!(
             (temporary!(
                 __tmp_2,
-                Constructor::construct(
-                    (__tmp_2.as_pointer()),
-                    (CxxVector::get_allocator(
-                        (u.as_pointer()).bind_lvalue_const()
-                    ),)
-                )
+                Constructor::construct((__tmp_2.as_pointer()), ((*u.borrow()).get_allocator(),))
             )
             .with(|__s| __s.id)
                 == 1)

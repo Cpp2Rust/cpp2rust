@@ -2658,7 +2658,7 @@ impl
         let args = args.as_pointer();
         &({
             let __p = ((p).to_any()).reinterpret_cast::<Vec<i8>>();
-            (__p.clone()).write(((args).clone()).with_mut(|__v| std::mem::replace(__v, vec![0])));
+            (__p.clone()).write(args.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
             __p
         });
     }

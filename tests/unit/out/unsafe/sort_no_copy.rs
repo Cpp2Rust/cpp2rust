@@ -473,7 +473,7 @@ unsafe fn main_0() -> i32 {
                         __last.bind_lvalue_const(),
                     ) && !Cpp17EqualityComparable::is_equal(
                         Indirection::indirection(__it.bind_lvalue_const()),
-                        (&(bags[(1) as usize])).bind_lvalue_const(),
+                        (&bags[(1) as usize]).bind_lvalue_const(),
                     ) {
                         PrefixIncrement::prefix_increment(__it.bind_lvalue());
                     }
@@ -573,7 +573,7 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_18: BidirectionalIterator<(Bag, i32)> = ZeroInitialization::zero_init());
         assert!(
             (((*Indirection::indirection(
-                (temporary!(__tmp_18 = (bag_map).find(&(bags[(2) as usize])))).bind_lvalue_const()
+                (temporary!(__tmp_18 = (bag_map).find((&bags[(2) as usize])))).bind_lvalue_const()
             )
             .as_ptr())
             .1) == (2))
@@ -581,7 +581,7 @@ unsafe fn main_0() -> i32 {
     };
     assert!(
         (Cpp17EqualityComparable::is_equal(
-            (&mut ((bag_map).find(&(bags[(1) as usize])))).bind_lvalue_const(),
+            (&mut ((bag_map).find((&bags[(1) as usize])))).bind_lvalue_const(),
             (&mut ((bag_map).end())).bind_lvalue_const()
         ))
     );

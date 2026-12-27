@@ -752,7 +752,7 @@ fn main_0() -> i32 {
     (*o1.borrow_mut()).n = 5;
     array_elem!(o1.as_pointer(), arr, 0).write(5);
     array_elem!(o1.as_pointer(), arr, 1).write(6);
-    (field_ptr!(o1.as_pointer(), p)).write((Ptr::alloc(7)).to_owned_opt());
+    (*o1.borrow_mut()).p = (Ptr::alloc(7)).to_owned_opt();
     object!(o2, Owner::constructor_3(RvalueRef::bind(o1.as_pointer())));
     assert!(
         ({
@@ -807,7 +807,7 @@ fn main_0() -> i32 {
         })
     );
     object!(h1, Holder::constructor_1(4));
-    (field_ptr!(h1.as_pointer(), p)).write((Ptr::alloc(9)).to_owned_opt());
+    (*h1.borrow_mut()).p = (Ptr::alloc(9)).to_owned_opt();
     object!(h2, Holder::constructor_4(RvalueRef::bind(h1.as_pointer())));
     assert!(
         (((({ (*h2.borrow()).inner.x } == 4) && ({ (*h2.borrow()).e.v } == 4))

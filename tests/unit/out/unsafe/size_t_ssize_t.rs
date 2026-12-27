@@ -95,7 +95,7 @@ pub unsafe fn size_t_in_rules_3() {
     (*(m).subscript_move(((&mut key as *mut usize).cast::<u64>()), || 0_u64)) = 4_u64;
     assert!(
         (NotEqualComparable::is_not_equal(
-            (&mut ((m).find(&(1_u64)))).bind_lvalue_const(),
+            (&mut ((m).find((&1_u64)))).bind_lvalue_const(),
             (&mut ((m).end())).bind_lvalue_const()
         ))
     );
@@ -145,7 +145,7 @@ pub unsafe fn size_t_in_rules_3() {
     let _dtor_u = DestroyGuard::new(&raw mut u);
     {
         let mut __tmp_4 = { (Box::leak(Box::new((3_usize as u64))) as *mut u64) };
-        (u) = if (__tmp_4).is_null() {
+        u = if (__tmp_4).is_null() {
             None
         } else {
             Some(Box::from_raw((__tmp_4)))
@@ -257,15 +257,16 @@ pub unsafe fn size_t_in_rules_3() {
         temporary!(__tmp_11: BidirectionalIterator<(u64, u64)> = ZeroInitialization::zero_init());
         assert!(
             ((((*Indirection::indirection(
-                (temporary!(__tmp_11 = (m2).find(&(k as u64)))).bind_lvalue_const()
+                (temporary!(__tmp_11 = (m2).find((&(k as u64))))).bind_lvalue_const()
             )
             .as_ptr())
             .1) as usize)
                 == (k))
         )
     };
-    (*(m2).subscript(&(k as u64), || 0_u64)) = (big as u64);
-    let mv: *mut usize = &mut *(&raw mut (*(m2).subscript(&(k as u64), || 0_u64))).cast::<usize>();
+    (*(m2).subscript((&(k as u64)), || 0_u64)) = (big as u64);
+    let mv: *mut usize =
+        &mut *(&raw mut (*(m2).subscript((&(k as u64)), || 0_u64))).cast::<usize>();
     (*mv) = 1_usize;
     ar3[(0_usize)] = (k as u64);
     k = (ar3[(1_usize)] as usize);

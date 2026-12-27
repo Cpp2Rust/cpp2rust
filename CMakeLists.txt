@@ -277,8 +277,8 @@ foreach(_rule_dir IN LISTS rule_subdirs)
             RUSTUP_TOOLCHAIN=${RUST_NIGHTLY_VERSION}
             LD_LIBRARY_PATH=${NIGHTLY_SYSROOT}/lib
             DYLD_LIBRARY_PATH=${NIGHTLY_SYSROOT}/lib
-            ${PREPROCESSOR_BIN} ${_out_dir} ${_rule_dir}
-    DEPENDS ${_rust_srcs} ${PREPROCESSOR_BIN} ${PREPROCESSOR_ARTIFACTS} ${RULES_LIB}
+            ${PREPROCESSOR_BIN} ${_out_dir} ${_rule_dir} ${_part}
+    DEPENDS ${_rust_srcs} ${_part} ${PREPROCESSOR_BIN} ${PREPROCESSOR_ARTIFACTS} ${RULES_LIB}
     VERBATIM
   )
   list(APPEND rust_rules_ir_outputs ${_rust_out})

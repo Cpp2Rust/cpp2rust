@@ -484,7 +484,7 @@ private:
   void EmitPointee(std::string ptr, clang::QualType pointee_type,
                    bool fresh) override;
 
-  void EmitSetOrAssign(clang::Expr *lhs, std::string_view rhs);
+  void EmitSetOrAssign(clang::Expr *lhs, std::string_view rhs) override;
 
   // Converts lhs, an lvalue that is written, like ConvertLValue. The borrows
   // made to find the object last until the end of the statement. Sets bind if

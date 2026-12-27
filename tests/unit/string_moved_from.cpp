@@ -22,6 +22,10 @@ static std::string return_reference(std::string &word) {
 
 static std::string return_rvalue_reference(std::string &&word) { return word; }
 
+static void assign_moved(std::string &to, std::string &from) {
+  to = std::move(from);
+}
+
 int main() {
   std::string empty;
   std::string from_empty(std::move(empty));
@@ -54,5 +58,10 @@ int main() {
   source.append("rvalue reference", 16);
   std::string rvalue_reference = return_rvalue_reference(std::move(source));
   print_moved_from("return rvalue reference", source, rvalue_reference);
+
+  // Moved to itself, which leaves it in an unspecified state.
+  assign_moved(rvalue_reference, rvalue_reference);
+  assign_moved(rvalue_reference, reference);
+  printf("self move: %s\n", rvalue_reference.c_str());
   return 0;
 }

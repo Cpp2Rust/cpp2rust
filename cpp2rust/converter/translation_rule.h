@@ -32,6 +32,8 @@ struct PlaceholderFragment {
   unsigned n; // "a0", "a1", ...
   Access access;
   bool is_index_base = false;
+  // Whether the rule uses the reference that it takes, rather than the object.
+  bool by_ref = false;
   // Whether it is in a loop, a closure or a branch, which may evaluate it other
   // than once.
   bool conditional = false;
@@ -124,6 +126,9 @@ struct Elems {
   std::string type;
 };
 
+// What separates the operands of an assignment in a TextFragment.
+inline constexpr std::string_view kAssignment = " = ";
+
 struct TypeInfo {
   std::vector<std::string> derives;
   std::string type;
@@ -134,7 +139,9 @@ struct TypeInfo {
   unsigned generic = 0;
   std::optional<ReferenceMarker> reference_marker;
   bool is_parameter_object = false;
-  bool is_object_access = false;
+  // Whether what the rule passes a &mut parameter to takes a pointer to the
+  // object too.
+  bool accepts_pointer = false;
 
   bool is_pointer() const { return is_refcount_pointer || is_unsafe_pointer; }
 
@@ -152,6 +159,9 @@ struct ExprRule {
   bool returns_place = false;
 
   void dump() const;
+  // The parameter that the body assigns a value to, *a0 = ..., if it does
+  // nothing else, apart from returning a reference to it.
+  std::optional<unsigned> assignedParam() const;
   // Whether the body constructs the result in the storage that ret points to.
   bool usesRet() const;
   // The operand of the reference that the body ends with, if it returns one.

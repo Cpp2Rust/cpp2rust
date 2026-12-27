@@ -65,7 +65,7 @@ pub fn test_fputc_fputs_0() {
     );
     (*buf.borrow_mut())[(0) as usize] = 2_i8;
     assert!(
-        (match fp.with_mut(|__v: &mut CFile| __v.seek((0_i64), (::libc::SEEK_SET))) {
+        (match (fp).with_mut(|__f| __f.seek((0_i64), (::libc::SEEK_SET))) {
             -1 => -1,
             _ => 0,
         } == 0)
@@ -356,7 +356,7 @@ pub fn test_fgets_getc_2() {
     assert!((((fp).with(|__f| __f.eof) as i32 != 0) && (!((fp).with(|__f| __f.err) as i32 != 0))));
     assert!(((fp).with(|__f| __f.tell()) == 12_i64));
     assert!(
-        (match fp.with_mut(|__v: &mut CFile| __v.seek((0_i64), (::libc::SEEK_CUR))) {
+        (match (fp).with_mut(|__f| __f.seek((0_i64), (::libc::SEEK_CUR))) {
             -1 => -1,
             _ => 0,
         } == 0)

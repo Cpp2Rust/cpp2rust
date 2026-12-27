@@ -97,7 +97,7 @@ pub static mut global_counter_8: std::cell::LazyCell<i32> =
 pub static mut seed_9: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe {
     {
         (*(*std::cell::LazyCell::force_mut(&mut *&raw mut global_map_6)).subscript(
-            &(*std::cell::LazyCell::force_mut(&mut *&raw mut global_key_7)),
+            (&(*std::cell::LazyCell::force_mut(&mut *&raw mut global_key_7))),
             || 0_i32,
         )) = 10;
         0
@@ -157,7 +157,7 @@ unsafe fn main_0() -> i32 {
                                                                 if (((subset) & ((1) << (k))) != 0)
                                                                 {
                                                                     (*(m)
-                                                                        .subscript(&(k), || {
+                                                                        .subscript((&k), || {
                                                                             0_i32
                                                                         })) = ((10) + (k));
                                                                     size.prefix_inc();
@@ -213,7 +213,7 @@ unsafe fn main_0() -> i32 {
                                                     let mut found: bool =
                                                         Cpp17EqualityComparable::is_equal(
                                                             (&mut (result).0).bind_lvalue_const(),
-                                                            (&mut ((m).find(&(key))))
+                                                            (&mut ((m).find((&key))))
                                                                 .bind_lvalue_const(),
                                                         );
                                                     ok = ((ok as i32) & (found as i32)) != 0;

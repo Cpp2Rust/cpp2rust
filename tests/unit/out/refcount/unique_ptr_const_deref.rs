@@ -41,7 +41,7 @@ fn main_0() -> i32 {
     {
         temporary!(__tmp_0: Value<Option<Value<i32>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            ((*h.borrow_mut()).val) =
+            (*h.borrow_mut()).val =
                 (temporary!(__tmp_0 = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(10))))))
                     .with_mut(|__v: &mut Option<Value<i32>>| __v.take());
         }

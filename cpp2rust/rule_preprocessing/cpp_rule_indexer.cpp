@@ -24,6 +24,7 @@
 #include <format>
 #include <set>
 #include <string>
+#include <unordered_map>
 #include <unordered_set>
 #include <vector>
 
@@ -262,9 +263,65 @@ bool IsRequirementsNamespace(const clang::Decl *decl) {
                 ns->getName() == "cpp2rust_concepts");
 }
 
+// How C++ passes an argument to a parameter of the type, for the
+// rule-preprocessor to check that of the Rust side.
+llvm::StringRef PassingOf(clang::QualType type) {
+  if (auto pack = type->getAs<clang::PackExpansionType>()) {
+    type = pack->getPattern();
+  }
+  if (type->isLValueReferenceType()) {
+    return type->getPointeeType().isConstQualified() ? "const_lvalue_ref"
+                                                     : "lvalue_ref";
+  }
+  return type->isRValueReferenceType() ? "rvalue_ref" : "value";
+}
+
+// The class of a type, or the class and the name of a member type.
+std::string ClassOrMemberType(clang::QualType type) {
+  type = type.getNonReferenceType();
+  if (auto name = type->getAs<clang::DependentNameType>()) {
+    return std::format("{}::{}", ClassOf(type),
+                       name->getIdentifier()->getName().str());
+  }
+  if (auto alias = type->getAs<clang::TypedefType>()) {
+    if (auto record = llvm::dyn_cast<clang::CXXRecordDecl>(
+            alias->getDecl()->getDeclContext())) {
+      return std::format("{}::{}", RulesLoader::ClassKey(record),
+                         alias->getDecl()->getName().str());
+    }
+  }
+  return ClassOf(type);
+}
+
+using TypeRules = std::unordered_map<std::string, std::vector<std::string>>;
+
+llvm::json::Object SignatureOf(const clang::Decl *decl,
+                               const TypeRules &types) {
+  auto fn = decl->getAsFunction();
+  auto type =
+      fn ? fn->getType() : llvm::cast<clang::ValueDecl>(decl)->getType();
+  if (type->isPointerType()) {
+    type = type->getPointeeType();
+  }
+  auto proto = type->castAs<clang::FunctionProtoType>();
+  llvm::json::Array params;
+  for (auto param : proto->param_types()) {
+    llvm::json::Object entry{{"passing", PassingOf(param)}};
+    if (auto rules = types.find(ClassOrMemberType(param));
+        rules != types.end()) {
+      entry["types"] = llvm::json::Array(rules->second);
+    }
+    params.push_back(std::move(entry));
+  }
+  return llvm::json::Object{
+      {"params", std::move(params)},
+      {"returns_ref", proto->getReturnType()->isReferenceType()}};
+}
+
 void IndexRuleFile(clang::ASTContext &ctx, const std::string &dir_name,
-                   llvm::json::Object &rules) {
+                   llvm::json::Object &rules, llvm::json::Object &signatures) {
   auto &sm = ctx.getSourceManager();
+  TypeRules types;
   for (auto *decl : ctx.getTranslationUnitDecl()->decls()) {
     if (decl->isImplicit() ||
         !sm.isInMainFile(sm.getExpansionLoc(decl->getLocation())) ||
@@ -294,6 +351,11 @@ void IndexRuleFile(clang::ASTContext &ctx, const std::string &dir_name,
     auto alias = llvm::dyn_cast<clang::TypedefNameDecl>(decl);
     if (auto tmpl = llvm::dyn_cast<clang::TypeAliasTemplateDecl>(decl)) {
       alias = tmpl->getTemplatedDecl();
+    }
+    if (!alias) {
+      signatures[name] = SignatureOf(decl, types);
+    } else {
+      types[ClassOrMemberType(alias->getUnderlyingType())].push_back(name);
     }
     auto key = alias ? TypeKey(alias) : ExprKey(ctx, decl);
     if (key.empty()) {
@@ -348,10 +410,10 @@ BuildAST(const fs::path &src_path, bool is_c,
 }
 
 void Index(const fs::path &src_path, bool is_c, const std::string &dir_name,
-           const std::vector<std::string> &cxx_flags,
-           llvm::json::Object &rules) {
+           const std::vector<std::string> &cxx_flags, llvm::json::Object &rules,
+           llvm::json::Object &signatures) {
   auto ast = BuildAST(src_path, is_c, cxx_flags);
-  IndexRuleFile(ast->getASTContext(), dir_name, rules);
+  IndexRuleFile(ast->getASTContext(), dir_name, rules, signatures);
 }
 
 void WriteJson(const fs::path &path, llvm::json::Object object) {
@@ -525,9 +587,10 @@ void IndexRequirementFile(clang::ASTContext &ctx, const fs::path &src_path,
 
 void IndexDir(const fs::path &rule_dir, const fs::path &out) {
   auto dir_name = rule_dir.filename().string();
+  llvm::json::Object signatures;
   llvm::json::Object c_rules;
   if (fs::exists(rule_dir / "src.c")) {
-    Index(rule_dir / "src.c", /*is_c=*/true, dir_name, {}, c_rules);
+    Index(rule_dir / "src.c", /*is_c=*/true, dir_name, {}, c_rules, signatures);
   }
   llvm::json::Object cxx_rules;
   llvm::json::Object requirements;
@@ -536,7 +599,7 @@ void IndexDir(const fs::path &rule_dir, const fs::path &out) {
     auto ast = BuildAST(src_path, /*is_c=*/false,
                         {std::format("-std=c++{}", range.since)});
     llvm::json::Object rules;
-    IndexRuleFile(ast->getASTContext(), dir_name, rules);
+    IndexRuleFile(ast->getASTContext(), dir_name, rules, signatures);
     for (auto &[key, entries] : rules) {
       for (auto &entry : *entries.getAsArray()) {
         auto &rule = *entry.getAsObject();
@@ -549,7 +612,8 @@ void IndexDir(const fs::path &rule_dir, const fs::path &out) {
     MergeRules(cxx_rules, std::move(rules));
     IndexRequirementFile(ast->getASTContext(), src_path, range, requirements);
   }
-  WriteJson(out, llvm::json::Object{{"c", std::move(c_rules)},
+  WriteJson(out, llvm::json::Object{{"signatures", std::move(signatures)},
+                                    {"c", std::move(c_rules)},
                                     {"cpp", std::move(cxx_rules)},
                                     {"requirements", std::move(requirements)}});
 }

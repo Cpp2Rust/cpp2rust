@@ -44,7 +44,7 @@ pub unsafe fn find_and_fill_scalars_0() {
             ) {
                 <i32 as AssignableFrom<_>>::assign_from(
                     Indirection::indirection(__it.bind_lvalue_const()),
-                    (&(x)).bind_lvalue_const(),
+                    (&x).bind_lvalue_const(),
                 );
                 PrefixIncrement::prefix_increment(__it.bind_lvalue());
             }
@@ -71,7 +71,7 @@ pub unsafe fn find_and_fill_scalars_0() {
                         __last.bind_lvalue_const(),
                     ) && !Cpp17EqualityComparable::is_equal(
                         Indirection::indirection(__it.bind_lvalue_const()),
-                        (&(x)).bind_lvalue_const(),
+                        (&x).bind_lvalue_const(),
                     ) {
                         PrefixIncrement::prefix_increment(__it.bind_lvalue());
                     }

@@ -340,10 +340,7 @@ pub unsafe fn test_15() {
         assert!(
             (((*temporary!(
                 __tmp_4,
-                Constructor::construct(
-                    (&raw mut __tmp_4),
-                    (CxxVector::get_allocator((&mut u).bind_lvalue_const()),)
-                )
+                Constructor::construct((&raw mut __tmp_4), ((u).get_allocator(),))
             ))
             .id) == (7))
         )
@@ -355,10 +352,7 @@ pub unsafe fn test_15() {
             ({
                 temporary!(
                     __tmp_5,
-                    Constructor::construct(
-                        (&raw mut __tmp_5),
-                        (CxxVector::get_allocator((&mut u).bind_lvalue_const()),)
-                    )
+                    Constructor::construct((&raw mut __tmp_5), ((u).get_allocator(),))
                 );
                 temporary!(__tmp_6, Alloc_int_::constructor_2(&raw mut __tmp_6, 7));
                 operator_eq_3(LvalueRef::bind(&mut __tmp_5), LvalueRef::bind(&mut __tmp_6))

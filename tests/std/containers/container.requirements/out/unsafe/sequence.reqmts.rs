@@ -108,9 +108,8 @@ pub unsafe fn test_2() {
         temporary!(__tmp_2: CxxInitializerList<i32> = ZeroInitialization::zero_init());
         assert!(
             (((*{
-                let __this = (&mut v).bind_lvalue().as_ptr();
                 CxxVector::assign_list(
-                    LvalueRef::<CxxVector<i32, CxxAllocator<i32>>>::bind(__this),
+                    (&mut v).bind_lvalue(),
                     (temporary!(
                         __tmp_2 = CxxInitializerList::new(
                             (temporary!(__tmp_3 = [4, 5,]) as *const i32),
@@ -119,7 +118,7 @@ pub unsafe fn test_2() {
                     ))
                     .bind_parameter_object(),
                 );
-                &mut *__this
+                &mut (v)
             })
             .size())
                 == (2_usize))
@@ -130,9 +129,8 @@ pub unsafe fn test_2() {
         temporary!(__tmp_5: [ i32 ; 4] = ZeroInitialization::zero_init());
         temporary!(__tmp_4: CxxInitializerList<i32> = ZeroInitialization::zero_init());
         {
-            let __this = (&mut v).bind_lvalue().as_ptr();
             CxxVector::assign_list(
-                LvalueRef::<CxxVector<i32, CxxAllocator<i32>>>::bind(__this),
+                (&mut v).bind_lvalue(),
                 (temporary!(
                     __tmp_4 = CxxInitializerList::new(
                         (temporary!(__tmp_5 = [6, 7, 8, 9,]) as *const i32),
@@ -141,7 +139,6 @@ pub unsafe fn test_2() {
                 ))
                 .bind_parameter_object(),
             );
-            &mut *__this
         }
     };
     assert!(

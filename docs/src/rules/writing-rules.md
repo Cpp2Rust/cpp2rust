@@ -108,28 +108,28 @@ implementations already do the right thing.
 
 ## Taking references
 
-How a rule takes a C++ reference parameter depends on what it does with it:
+The type of a parameter says what the rule does with the C++ object, and the
+converter decides how to pass it. For a parameter that is a reference in C++,
+the receiver included, it is:
 
-- `&T` or `&mut T`, by default, e.g., `a0: &CxxVector<T1, T2>` for
-  `std::vector::size`. A rule that is the same in both models is written only in
-  `tgt_unsafe.rs`.
-- `impl ObjectAccess<T>`, in the refcount model, if the rule modifies the object
-  and may run user code meanwhile, but never needs its address, e.g.,
-  `std::vector::push_back`. The object is only borrowed inside `with` and
-  `with_mut`. It is passed as `&mut` if it is a local variable that no pointer
-  is made to, which is then not boxed, and as an `LvalueRef<T>` otherwise. For
-  that, the rules of the constructors of `T` must take `ret` like this too, and
-  `T` must implement `LocalObject`.
-- `LvalueRef<T>`, `LvalueRef<Const<T>>` or `RvalueRef<T>`, if the rule needs the
-  address of the object: it keeps it, runs user code that may access the object,
-  or passes it to a constructor or an assignment operator of `T`.
+- `&T` if the rule only reads the object, e.g., `a0: &CxxVector<T1, T2>` for
+  `std::vector::size`.
+- `&mut T` if the rule modifies it, e.g., `a0: &mut CxxVector<T1, T2>` for
+  `std::vector::push_back`.
+- `T` if the rule moves it, e.g., `a1: Vec<i8>` for the source of the copy
+  assignment of `std::string`. The converter makes the copy. A scalar may be
+  taken by value too.
+- `Ptr<T>`, `*mut T`, `LvalueRef<T>`, `LvalueRef<Const<T>>` or `RvalueRef<T>`
+  only if the rule needs the address of the object: it keeps or returns it, or
+  passes it to a function that takes such a type, e.g., a constructor or an
+  assignment operator of `T`.
 - A generic type that only the Rust side has, if the parameter is only read, or
   what an object is copied or moved from:
 
 ```rust
 // void f80(std::vector<T1, T2> &o, const T1 &value) { return o.push_back(value); }
 fn f80<T1: Cpp17CopyInsertable<T2> + Cpp17InsertableFrom<T2, T3>, T2, T3>(
-    a0: LvalueRef<CxxVector<T1, T2>>,
+    a0: &mut CxxVector<T1, T2>,
     a1: T3,
 ) {
     CxxVector::push_back(a0, a1)
@@ -152,6 +152,32 @@ A rule that needs a reference to the object either way, e.g., to compare it with
 others, makes one with `T1::reference_from(a1)`, for `T1: ReferenceFrom<T3>`. In
 shims, `as_pointer()` of a reference to const gives a read-only `ConstPtr`.
 
+References are used as in any Rust function: `a0.len()`, `*a0 = a1`, `a0[a1]`,
+or `f(a0)` to pass them on, with `f(&mut *a0)` if `f` is generic and `a0` is
+used again. The rule-preprocessor checks these types, see
+[Parameter types](./conventions.md#parameter-types).
+
+### Objects that user code may access
+
+In the refcount model, an object that is not a local variable of its own is
+borrowed while the rule uses a `&mut T` to it. A function that runs user code
+that may access the same object, such as the copy constructor of an element that
+`std::vector::push_back` runs, takes an `impl ObjectAccess<T>` in the shim,
+instead of a `&mut T`:
+
+```rust
+// rules/vector/shim.rs
+pub fn push_back<S>(mut this: impl ObjectAccess<Self>, src: S) { ... }
+```
+
+The object is then only borrowed inside `with` and `with_mut`. Rules pass such
+functions their `&mut T` parameter as usual. The converter passes a `&mut` to a
+local variable that no pointer is made to, which is then not boxed, and a
+pointer to the object otherwise. For that, the constructors of `T` take `ret` as
+`&mut T` too, `T` implements `LocalObject`, and `&mut T` implements
+`ObjectAccess<T>`, so that the rules type-check. In the unsafe model the trait
+is `ObjectAccessUnsafe<T>`, and a pointer is always passed.
+
 ## Returning references
 
 A rule whose C++ side returns a reference returns a Rust reference to the
@@ -159,7 +185,9 @@ _place_ the C++ reference refers to: the parameter itself, written as the
 parameter alone, or an element of it, written `&mut a0[...]` (`&a0[...]` for a
 const reference). Statements that compute the place may come first. The rule is
 written against `&mut T` whatever the call-site argument is, an unboxed local, a
-value in a `Value`, or one reached through a `Ptr` or a raw pointer:
+value in a `Value`, or one reached through a `Ptr` or a raw pointer. A rule that
+only assigns the object, `*a0 = ...; a0`, is translated like an assignment of
+the C++ code, which borrows it only after the value is computed:
 
 ```cpp
 // rules/string/src.cpp

@@ -141,7 +141,7 @@ unsafe fn main_0() -> i32 {
                     };
                 }
                 let inserted: *const CxxVector<i32> =
-                    &raw const (*(m).get(&(1)).expect("out of range!")).1;
+                    &raw const (*(m).get((&1)).expect("out of range!")).1;
                 libc::printf(
                     c"receiver=%d hint=%d source=%d inserted=%d\n".as_ptr() as *const libc::c_char,
                     (a),

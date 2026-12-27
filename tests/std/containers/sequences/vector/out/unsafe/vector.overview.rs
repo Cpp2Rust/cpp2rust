@@ -28,7 +28,7 @@ pub unsafe fn test_1() {
     ));
     object!(a, (CxxAllocator<i32>), |a| Constructor::construct(
         (a),
-        (CxxVector::get_allocator((&mut v).bind_lvalue_const()),)
+        ((v).get_allocator(),)
     ));
     object!(w, (CxxVector<i32>), |w| Constructor::construct(
         (w),

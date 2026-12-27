@@ -111,8 +111,8 @@ pub fn test_1() {
     );
 }
 pub fn test_2() {
-    object!(v, (CxxVector<i32>), |v| CxxVector::construct(
-        (v.clone()),
+    object!(mut v, (CxxVector<i32>), |v| CxxVector::construct(
+        (v),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay()),
             3
@@ -125,9 +125,8 @@ pub fn test_2() {
         temporary!(__tmp_2: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             ((*{
-                let __this = (v.as_pointer()).bind_lvalue().as_pointer();
                 CxxVector::assign_list(
-                    LvalueRef::bind(__this.clone()),
+                    (&mut v),
                     (temporary!(
                         __tmp_2 = Rc::new(RefCell::new(CxxInitializerList::new(
                             (temporary!(
@@ -139,25 +138,19 @@ pub fn test_2() {
                     ))
                     .bind_parameter_object(),
                 );
-                __this
-            }
-            .upgrade()
-            .deref())
+                &mut (v)
+            })
             .size()
                 == 2_usize)
         )
     };
-    assert!(
-        (((({ (*v.borrow()).element((0_usize)) }).read()) == 4)
-            && ((({ (*v.borrow()).element((1_usize)) }).read()) == 5))
-    );
+    assert!(((((v).element((0_usize)).read()) == 4) && (((v).element((1_usize)).read()) == 5)));
     {
         temporary!(__tmp_5: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..4).map(|_| ZeroInitialization::zero_init()).collect())));
         temporary!(__tmp_4: Value<CxxInitializerList<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         {
-            let __this = (v.as_pointer()).bind_lvalue().as_pointer();
             CxxVector::assign_list(
-                LvalueRef::bind(__this.clone()),
+                (&mut v),
                 (temporary!(
                     __tmp_4 = Rc::new(RefCell::new(CxxInitializerList::new(
                         (temporary!(
@@ -169,15 +162,11 @@ pub fn test_2() {
                 ))
                 .bind_parameter_object(),
             );
-            __this
         }
     };
     assert!(
-        ({
-            (((*v.borrow()).size() == 4_usize)
-                && ((({ (*v.borrow()).element((0_usize)) }).read()) == 6))
-                && ((({ (*v.borrow()).element((3_usize)) }).read()) == 9)
-        })
+        ((((v).size() == 4_usize) && (((v).element((0_usize)).read()) == 6))
+            && (((v).element((3_usize)).read()) == 9))
     );
 }
 pub fn test_3() {

@@ -104,7 +104,10 @@ pub mod __capture {
 }
 
 mod object;
-pub use object::{ConstructIn, DestroyGuard, DestroyGuardUnsafe, Local, LocalObject, ObjectAccess};
+pub use object::{
+    ConstructIn, DestroyGuard, DestroyGuardUnsafe, Local, LocalObject, ObjectAccess,
+    ObjectAccessUnsafe,
+};
 // Used by object! and object_unsafe!.
 #[doc(hidden)]
 pub mod __object {

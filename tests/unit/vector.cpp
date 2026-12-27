@@ -21,7 +21,17 @@ struct Wrapped {
 
 static void exchange(std::vector<int> &x, std::vector<int> &y) { x.swap(y); }
 
+static void assign_lists() {
+  std::vector<int> v = {1, 2};
+  v = {v[1], v[0], 7};
+  assert(v.size() == 3 && v[0] == 2 && v[1] == 1 && v[2] == 7);
+  std::vector<int> &assigned = (v = {5, 6});
+  assigned.push_back(8);
+  assert(v.size() == 3 && v[2] == 8);
+}
+
 int main() {
+  assign_lists();
   std::vector<int> v1;
   assert(v1.size() == 0);
   assert(v1.empty());

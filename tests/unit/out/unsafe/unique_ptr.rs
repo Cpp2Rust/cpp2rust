@@ -57,7 +57,7 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Box<SafePointe
         .as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)) = 1;
     {
-        (x1) = (x2).take();
+        x1 = (x2).take();
     };
     let mut raw_ptr1: *mut i32 = (&mut (*(x1)
         .as_deref()
@@ -97,7 +97,7 @@ pub unsafe fn DoStuffWithSafePointer_0(safe_ptr: LvalueRef<Option<Box<SafePointe
             .as_deref()
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32)));
     {
-        (x4) = (x3).take();
+        x4 = (x3).take();
     };
     let mut raw_ptr2: *mut i32 = (&mut (*(x4)
         .as_deref()
@@ -176,7 +176,7 @@ pub unsafe fn RndStuff_2() {
             i.prefix_inc();
         }
     }
-    (x2) = Some(Box::from_raw(
+    x2 = Some(Box::from_raw(
         (Box::leak((0..200_usize).map(|_| 0_i32).collect::<Box<[i32]>>())),
     ));
     {
@@ -245,7 +245,7 @@ pub unsafe fn RndStuff_2() {
             i.prefix_inc();
         }
     }
-    (x3) = Some(Box::from_raw(
+    x3 = Some(Box::from_raw(
         (Box::leak(
             (0..50_usize)
                 .map(|_| <Pair>::default())
@@ -645,7 +645,7 @@ unsafe fn main_0() -> i32 {
     let _dtor_p = DestroyGuard::new(&raw mut p);
     {
         let mut __tmp_6 = { (Box::leak(Box::new(2)) as *mut i32) };
-        (p) = if (__tmp_6).is_null() {
+        p = if (__tmp_6).is_null() {
             None
         } else {
             Some(Box::from_raw((__tmp_6)))
@@ -657,7 +657,7 @@ unsafe fn main_0() -> i32 {
             .map_or(::std::ptr::null_mut(), |v| v as *const i32 as *mut i32))
             == (2))
     );
-    (p) = None;
+    p = None;
     assert!(((p).is_none()));
     unique_ptr_that_wraps_container_3();
     make_unique_constructors_4();

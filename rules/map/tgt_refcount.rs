@@ -21,7 +21,7 @@ fn f1<
     a0.subscript(a1, || <T2>::default_constructed())
 }
 
-fn f2<T1: ByteRepr, T2>(a0: Map<T1, (Value<T1>, Value<T2>)>) -> usize {
+fn f2<T1: ByteRepr, T2>(a0: &Map<T1, (Value<T1>, Value<T2>)>) -> usize {
     a0.len()
 }
 
@@ -47,7 +47,7 @@ fn f6<
 }
 
 fn f7<T1: ReferenceFrom<T3> + LessThanComparable + ByteRepr, T2: ByteRepr, T3>(
-    a0: &mut Map<T1, (Value<T1>, Value<T2>)>,
+    a0: &Map<T1, (Value<T1>, Value<T2>)>,
     a1: T3,
 ) -> Ptr<T2> {
     a0.get(a1).expect("out of range!").borrow().1.as_pointer()
@@ -89,7 +89,7 @@ fn f14<T1: ByteRepr, T2: ByteRepr>(
 }
 
 fn f15<T1: ReferenceFrom<T3> + LessThanComparable + ByteRepr, T2: ByteRepr, T3>(
-    a0: &mut Map<T1, (Value<T1>, Value<T2>)>,
+    a0: &Map<T1, (Value<T1>, Value<T2>)>,
     a1: T3,
 ) -> Ptr<T2> {
     a0.get(a1).expect("out of range!").borrow().1.as_pointer()
@@ -103,9 +103,9 @@ fn f17<T1: ReferenceFrom<T3> + LessThanComparable + ByteRepr, T2: ByteRepr, T3>(
 }
 
 fn f24<T1: ByteRepr, T2: ByteRepr>(
-    a0: Ptr<Map<T1, (Value<T1>, Value<T2>)>>,
+    a0: &mut Map<T1, (Value<T1>, Value<T2>)>,
 ) -> Map<T1, (Value<T1>, Value<T2>)> {
-    a0.with_mut(std::mem::take)
+    std::mem::take(a0)
 }
 
 fn f25<T1: ByteRepr, T2: ByteRepr>(

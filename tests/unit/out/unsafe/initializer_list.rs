@@ -14,7 +14,7 @@ pub unsafe fn f_0(bytes: ParameterObject<CxxInitializerList<i32>>) -> usize {
         Constructor::construct((__p), ((&mut ((*bytes).clone())).bind_parameter_object(),));
         __p
     };
-    let mut n: usize = CxxInitializerList::size((bytes).bind_lvalue_const());
+    let mut n: usize = (*bytes).size();
     {
         let __p = buf;
         if !__p.is_null() {
@@ -61,7 +61,7 @@ unsafe fn main_0() -> i32 {
     temporary!(__tmp_2: [ i32 ; 2] = ZeroInitialization::zero_init());
     let mut l: CxxInitializerList<i32> =
         CxxInitializerList::new((temporary!(__tmp_2 = [7, 8,]) as *const i32), 2);
-    assert!(((CxxInitializerList::size((&mut l).bind_lvalue_const())) == (2_usize)));
+    assert!((((l).size()) == (2_usize)));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

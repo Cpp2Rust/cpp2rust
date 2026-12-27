@@ -1868,8 +1868,8 @@ pub unsafe fn test_stable_containers_58() {
     }) as u32);
     let mut m: Map<i32, (i32, u32)> = Map::new();
     let _dtor_m = DestroyGuard::new(&raw mut m);
-    (*(m).subscript(&(k), || 0_u32)) = 10_u32;
-    let mut mapped_value: u32 = (match ({ 1_u32 }, &mut (*(m).subscript(&(k), || 0_u32))) {
+    (*(m).subscript((&k), || 0_u32)) = 10_u32;
+    let mut mapped_value: u32 = (match ({ 1_u32 }, &mut (*(m).subscript((&k), || 0_u32))) {
         (__tmp_155, __tmp_156) => {
             (*__tmp_156) = (*__tmp_156).wrapping_add(__tmp_155);
             (*__tmp_156)

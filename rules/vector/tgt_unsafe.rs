@@ -69,7 +69,7 @@ unsafe fn f38(
     Constructor::construct(ret, (a0, a1))
 }
 
-unsafe fn f40<T1>(a0: Vec<T1>) -> *const T1 {
+unsafe fn f40<T1>(a0: &Vec<T1>) -> *const T1 {
     a0.as_ptr().add(a0.len())
 }
 
@@ -81,7 +81,7 @@ unsafe fn f60<
     T1: MoveAssignable + Cpp17Erasable<T2> + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
 >(
-    a0: LvalueRef<CxxVector<T1, T2>>,
+    a0: &mut CxxVector<T1, T2>,
     a1: ParameterObject<RandomAccessIterator<T1>>,
 ) -> RandomAccessIterator<T1> {
     CxxVector::erase(a0, a1)
@@ -103,7 +103,7 @@ unsafe fn f64<
     T1: Cpp17Erasable<T2> + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
 >(
-    a0: LvalueRef<CxxVector<T1, T2>>,
+    a0: &mut CxxVector<T1, T2>,
 ) {
     CxxVector::pop_back(a0)
 }
@@ -142,7 +142,7 @@ unsafe fn f71<
     T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
 >(
-    a0: LvalueRef<CxxVector<T1, T2>>,
+    a0: &mut CxxVector<T1, T2>,
     a1: usize,
 ) {
     CxxVector::reserve(a0, a1)
@@ -157,7 +157,7 @@ unsafe fn f73<
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
     T3,
 >(
-    a0: LvalueRef<CxxVector<T1, T2>>,
+    a0: &mut CxxVector<T1, T2>,
     a1: T3,
 ) {
     CxxVector::push_back(a0, a1)
@@ -167,7 +167,7 @@ unsafe fn f74<
     T1: Cpp17Erasable<T2> + Cpp17DefaultInsertable<T2> + Cpp17MoveInsertable<T2> + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
 >(
-    a0: LvalueRef<CxxVector<T1, T2>>,
+    a0: &mut CxxVector<T1, T2>,
     a1: usize,
 ) {
     CxxVector::resize(a0, a1)
@@ -177,7 +177,7 @@ unsafe fn f75<
     T1: Cpp17Erasable<T2> + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
 >(
-    a0: LvalueRef<CxxVector<T1, T2>>,
+    a0: &mut CxxVector<T1, T2>,
 ) {
     CxxVector::clear(a0)
 }
@@ -195,7 +195,7 @@ unsafe fn f77<
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
     T3,
 >(
-    a0: LvalueRef<CxxVector<T1, T2>>,
+    a0: &mut CxxVector<T1, T2>,
     a1: ParameterObject<RandomAccessIterator<T1>>,
     a2: T3,
 ) -> RandomAccessIterator<T1> {
@@ -222,7 +222,7 @@ unsafe fn f79<
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
     T3,
 >(
-    a0: LvalueRef<CxxVector<T1, T2>>,
+    a0: &mut CxxVector<T1, T2>,
     a1: ParameterObject<RandomAccessIterator<T1>>,
     a2: T3,
 ) -> RandomAccessIterator<T1> {
@@ -234,7 +234,7 @@ unsafe fn f80<
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
     T3,
 >(
-    a0: LvalueRef<CxxVector<T1, T2>>,
+    a0: &mut CxxVector<T1, T2>,
     a1: T3,
 ) {
     CxxVector::push_back(a0, a1)
@@ -308,7 +308,7 @@ unsafe fn f101<
     T3: CppInputIterator<T4> + IteratorTraits,
     T4: ZeroInitialization,
 >(
-    a0: LvalueRef<CxxVector<T1, T2>>,
+    a0: &mut CxxVector<T1, T2>,
     a1: ParameterObject<RandomAccessIterator<T1>>,
     a2: ParameterObject<T3>,
     a3: ParameterObject<T3>,
@@ -323,7 +323,7 @@ unsafe fn f102<
     T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
 >(
-    a0: LvalueRef<CxxVector<T1, T2>>,
+    a0: &mut CxxVector<T1, T2>,
     a1: usize,
     a2: LvalueRef<Const<T1>>,
 ) {
@@ -364,7 +364,7 @@ unsafe fn f106<
     T1: Cpp17Erasable<T2> + Cpp17MoveInsertable<T2> + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
 >(
-    a0: LvalueRef<CxxVector<T1, T2>>,
+    a0: &mut CxxVector<T1, T2>,
 ) {
     CxxVector::shrink_to_fit(a0)
 }
@@ -395,7 +395,7 @@ unsafe fn f114<
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
     T3,
 >(
-    a0: LvalueRef<CxxVector<T1, T2>>,
+    a0: &mut CxxVector<T1, T2>,
     a1: T3,
 ) -> &'a mut T1 {
     &mut *CxxVector::emplace_back(a0, a1)
@@ -409,7 +409,7 @@ unsafe fn f122<
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
     T3,
 >(
-    a0: LvalueRef<CxxVector<T1, T2>>,
+    a0: &mut CxxVector<T1, T2>,
     a1: T3,
 ) {
     CxxVector::emplace_back(a0, a1);
@@ -419,7 +419,7 @@ unsafe fn f115<
     T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
 >(
-    a0: LvalueRef<CxxVector<T1, T2>>,
+    a0: &mut CxxVector<T1, T2>,
     a1: ParameterObject<RandomAccessIterator<T1>>,
     a2: usize,
     a3: LvalueRef<Const<T1>>,
@@ -431,7 +431,7 @@ unsafe fn f116<
     T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + MoveAssignable + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
 >(
-    a0: LvalueRef<CxxVector<T1, T2>>,
+    a0: &mut CxxVector<T1, T2>,
     a1: ParameterObject<RandomAccessIterator<T1>>,
     a2: ParameterObject<CxxInitializerList<T1>>,
 ) -> RandomAccessIterator<T1> {
@@ -664,21 +664,19 @@ unsafe fn f146<'a, T1, T2>(a0: &CxxVector<T1, T2>) -> &'a T1 {
     &*a0.front()
 }
 
-unsafe fn f147<T1, T2: AllocatorTraits<SizeType = usize>>(
-    a0: LvalueRef<Const<CxxVector<T1, T2>>>,
-) -> usize {
-    CxxVector::max_size(a0)
+fn f147<T1, T2: AllocatorTraits<SizeType = usize>>(a0: &CxxVector<T1, T2>) -> usize {
+    a0.max_size()
 }
 
-unsafe fn f148<T1, T2: CopyConstructible>(ret: *mut T2, a0: LvalueRef<Const<CxxVector<T1, T2>>>) {
-    Constructor::construct(ret, (CxxVector::get_allocator(a0),))
+unsafe fn f148<T1, T2: CopyConstructible>(ret: *mut T2, a0: &CxxVector<T1, T2>) {
+    Constructor::construct(ret, (a0.get_allocator(),))
 }
 
 unsafe fn f149<
     T1: MoveAssignable + Cpp17Erasable<T2> + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
 >(
-    a0: LvalueRef<CxxVector<T1, T2>>,
+    a0: &mut CxxVector<T1, T2>,
     a1: ParameterObject<RandomAccessIterator<T1>>,
     a2: ParameterObject<RandomAccessIterator<T1>>,
 ) -> RandomAccessIterator<T1> {
@@ -690,7 +688,7 @@ unsafe fn f150<
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
     T3: ByteRepr,
 >(
-    a0: LvalueRef<CxxVector<T1, T2>>,
+    a0: &mut CxxVector<T1, T2>,
     a1: LvalueRef<Const<T3>>,
 ) -> usize {
     CxxVector::erase_value(a0, a1)
@@ -700,7 +698,7 @@ unsafe fn f151<
     T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + CopyAssignable + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
 >(
-    a0: LvalueRef<CxxVector<T1, T2>>,
+    a0: &mut CxxVector<T1, T2>,
     a1: usize,
     a2: LvalueRef<Const<T1>>,
 ) {
@@ -711,23 +709,21 @@ unsafe fn f152<
     T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + CopyAssignable + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
 >(
-    a0: LvalueRef<CxxVector<T1, T2>>,
+    a0: &mut CxxVector<T1, T2>,
     a1: ParameterObject<CxxInitializerList<T1>>,
 ) {
     CxxVector::assign_list(a0, a1)
 }
 
 unsafe fn f153<
-    'a,
     T1: Cpp17Erasable<T2> + Cpp17CopyInsertable<T2> + CopyAssignable + ZeroInitialization,
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
 >(
-    a0: LvalueRef<CxxVector<T1, T2>>,
+    a0: &mut CxxVector<T1, T2>,
     a1: ParameterObject<CxxInitializerList<T1>>,
-) -> &'a mut CxxVector<T1, T2> {
-    let __this = a0.as_ptr();
-    CxxVector::assign_list(LvalueRef::<CxxVector<T1, T2>>::bind(__this), a1);
-    &mut *__this
+) -> &mut CxxVector<T1, T2> {
+    CxxVector::assign_list(&mut *a0, a1);
+    a0
 }
 
 unsafe fn f154<
@@ -748,7 +744,7 @@ unsafe fn f155<
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
     T3,
 >(
-    a0: LvalueRef<CxxVector<T1, T2>>,
+    a0: &mut CxxVector<T1, T2>,
     a1: ParameterObject<RandomAccessIterator<T1>>,
     a2: T3,
 ) -> RandomAccessIterator<T1> {
@@ -760,7 +756,7 @@ unsafe fn f156<
     T2: AllocatorTraits<ValueType = T1, SizeType = usize>,
     T3,
 >(
-    a0: LvalueRef<CxxVector<T1, T2>>,
+    a0: &mut CxxVector<T1, T2>,
     a1: ParameterObject<T3>,
 ) -> usize
 where
@@ -776,7 +772,7 @@ unsafe fn f157<
     T3: CppInputIterator<T4> + IteratorTraits,
     T4: ZeroInitialization,
 >(
-    a0: LvalueRef<CxxVector<T1, T2>>,
+    a0: &mut CxxVector<T1, T2>,
     a1: ParameterObject<T3>,
     a2: ParameterObject<T3>,
 ) where

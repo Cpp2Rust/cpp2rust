@@ -451,7 +451,7 @@ unsafe fn main_0() -> i32 {
                         __last.bind_lvalue_const(),
                     ) && !Cpp17EqualityComparable::is_equal(
                         Indirection::indirection(__it.bind_lvalue_const()),
-                        (&(ri2)).bind_lvalue_const(),
+                        (&ri2).bind_lvalue_const(),
                     ) {
                         PrefixIncrement::prefix_increment(__it.bind_lvalue());
                     }

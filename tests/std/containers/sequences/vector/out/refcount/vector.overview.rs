@@ -31,9 +31,7 @@ pub fn test_1() {
     ));
     object!(a, (CxxAllocator<i32>), |a| Constructor::construct(
         (a.clone()),
-        (CxxVector::get_allocator(
-            (v.as_pointer()).bind_lvalue_const()
-        ),)
+        ((*v.borrow()).get_allocator(),)
     ));
     object!(mut w, (CxxVector<i32>), |w| CxxVector::construct(
         (w),

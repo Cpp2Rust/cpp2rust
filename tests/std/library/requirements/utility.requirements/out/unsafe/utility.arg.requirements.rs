@@ -605,9 +605,9 @@ pub unsafe fn test_3() {
         (table29_member_operator_Version, i32),
     > = Map::new();
     let _dtor_downloads = DestroyGuard::new(&raw mut downloads);
-    (*(downloads).subscript(&(new_version), || 0_i32)) = 7;
-    (*(downloads).subscript(&(old_version), || 0_i32)) = 3;
-    (*(downloads).subscript(&(new_version), || 0_i32)) += 1;
+    (*(downloads).subscript((&new_version), || 0_i32)) = 7;
+    (*(downloads).subscript((&old_version), || 0_i32)) = 3;
+    (*(downloads).subscript((&new_version), || 0_i32)) += 1;
     assert!((((downloads).len()) == (2_usize)));
     {
         temporary!(__tmp_34: BidirectionalIterator<(table29_member_operator_Version, i32)> = ZeroInitialization::zero_init());
@@ -619,7 +619,7 @@ pub unsafe fn test_3() {
             .1) == (3))
         )
     };
-    assert!(((*(downloads).subscript(&(new_version), || 0_i32)) == (8)));
+    assert!(((*(downloads).subscript((&new_version), || 0_i32)) == (8)));
 }
 #[repr(C)]
 #[derive(TypeTraits)]

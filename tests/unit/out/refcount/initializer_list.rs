@@ -19,7 +19,7 @@ pub fn f_0(bytes: ParameterObject<CxxInitializerList<i32>>) -> usize {
         );
         __p
     };
-    let mut n: usize = CxxInitializerList::size(((bytes).clone()).bind_lvalue_const());
+    let mut n: usize = (*bytes.upgrade().deref()).size();
     {
         let __p = buf;
         if !__p.is_null() {
@@ -70,7 +70,7 @@ fn main_0() -> i32 {
         (temporary!(__tmp_2 = Rc::new(RefCell::new(Box::<[_]>::from([7, 8,])))).decay()),
         2,
     )));
-    assert!((CxxInitializerList::size((l.as_pointer()).bind_lvalue_const()) == 2_usize));
+    assert!(({ ((*l.borrow()).size() == 2_usize) }));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

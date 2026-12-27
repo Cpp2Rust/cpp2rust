@@ -27,11 +27,11 @@ fn t6<T2>() -> T2 {
     unimplemented!()
 }
 
-fn f1<T1, const T2: usize>(a0: [T1; T2]) -> *const T1 {
+fn f1<T1, const T2: usize>(a0: &[T1; T2]) -> *const T1 {
     a0.as_ptr()
 }
 
-fn f2<T1, const T2: usize>(a0: [T1; T2]) -> usize {
+fn f2<T1, const T2: usize>(a0: &[T1; T2]) -> usize {
     T2
 }
 

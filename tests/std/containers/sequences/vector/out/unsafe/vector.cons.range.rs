@@ -73,7 +73,7 @@ pub unsafe fn test_3() {
         let mut k: i32 = 1;
         'loop_: while ((k) <= (5)) {
             'for_body: {
-                (*(src).subscript(&(k), || 0_i32)) = ((k) * (10));
+                (*(src).subscript((&k), || 0_i32)) = ((k) * (10));
             }
             k.prefix_inc();
         }

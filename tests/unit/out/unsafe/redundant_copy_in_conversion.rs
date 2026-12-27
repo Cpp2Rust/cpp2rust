@@ -39,7 +39,7 @@ unsafe fn main_0() -> i32 {
     let _dtor_m = DestroyGuard::new(&raw mut m);
     (*(m).subscript_move((&mut (0)), || 0_i32)) = 1;
     let mut end: BidirectionalIterator<(i32, i32)> = (m).end();
-    let mut it0: BidirectionalIterator<(i32, i32)> = (m).find(&(0));
+    let mut it0: BidirectionalIterator<(i32, i32)> = (m).find((&0));
     object!(const_it, (BidirectionalIterator<(i32, i32)>), |const_it| {
         Constructor::construct((const_it), ((&mut it0).bind_lvalue_const(),))
     });

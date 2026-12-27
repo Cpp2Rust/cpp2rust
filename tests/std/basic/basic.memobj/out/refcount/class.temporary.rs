@@ -326,12 +326,10 @@ pub fn sum_of_17(list: ParameterObject<CxxInitializerList<Tracked>>) -> i32 {
     let list = list.as_pointer();
     let mut sum: i32 = 0;
     {
-        let __begin1: Value<Ptr<Tracked>> = Rc::new(RefCell::new(CxxInitializerList::begin(
-            ((list).clone()).bind_lvalue_const(),
-        )));
-        let __end1: Value<Ptr<Tracked>> = Rc::new(RefCell::new(CxxInitializerList::end(
-            ((list).clone()).bind_lvalue_const(),
-        )));
+        let __begin1: Value<Ptr<Tracked>> =
+            Rc::new(RefCell::new(({ (*list.upgrade().deref()).begin() })));
+        let __end1: Value<Ptr<Tracked>> =
+            Rc::new(RefCell::new(({ (*list.upgrade().deref()).end() })));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
@@ -1700,10 +1698,7 @@ pub fn test_71() {
                 .decay()),
                 2,
             )));
-        assert!(
-            ((({ count_4() }) == 0)
-                && (CxxInitializerList::size((list.as_pointer()).bind_lvalue_const()) == 2_usize))
-        );
+        assert!(({ (({ count_4() }) == 0) && ((*list.borrow()).size() == 2_usize) }));
     }
     assert!(
         (((({ count_4() }) == 2)
@@ -2232,12 +2227,10 @@ pub fn test_91() {
                 2
             )))
         );
-        let __begin1: Value<Ptr<Tracked>> = Rc::new(RefCell::new(CxxInitializerList::begin(
-            ((__range1).clone()).bind_lvalue_const(),
-        )));
-        let __end1: Value<Ptr<Tracked>> = Rc::new(RefCell::new(CxxInitializerList::end(
-            ((__range1).clone()).bind_lvalue_const(),
-        )));
+        let __begin1: Value<Ptr<Tracked>> =
+            Rc::new(RefCell::new(({ (*__range1.upgrade().deref()).begin() })));
+        let __end1: Value<Ptr<Tracked>> =
+            Rc::new(RefCell::new(({ (*__range1.upgrade().deref()).end() })));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),

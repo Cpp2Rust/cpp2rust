@@ -410,12 +410,7 @@ pub fn test_15() {
         assert!(
             (temporary!(
                 __tmp_4,
-                Constructor::construct(
-                    (__tmp_4.as_pointer()),
-                    (CxxVector::get_allocator(
-                        (u.as_pointer()).bind_lvalue_const()
-                    ),)
-                )
+                Constructor::construct((__tmp_4.as_pointer()), ((*u.borrow()).get_allocator(),))
             )
             .with(|__s| __s.id)
                 == 7)
@@ -430,9 +425,7 @@ pub fn test_15() {
                     __tmp_5,
                     Constructor::construct(
                         (__tmp_5.as_pointer()),
-                        (CxxVector::get_allocator(
-                            (u.as_pointer()).bind_lvalue_const()
-                        ),)
+                        ((*u.borrow()).get_allocator(),)
                     )
                 );
                 temporary!(__tmp_6, Alloc_int_::constructor_2(__tmp_6.as_pointer(), 7));

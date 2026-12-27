@@ -82,7 +82,7 @@ unsafe fn main_0() -> i32 {
         CxxAllocator<CxxVector<Vec<libc::c_char>>>,
         _,
         _,
-    >((*(v).element((1_usize))).as_mut(), ());
+    >((&mut (*(v).element((1_usize)))), ());
     {
         temporary!(__tmp_4: Vec<libc::c_char> = ZeroInitialization::zero_init());
         CxxVector::push_back(
@@ -163,7 +163,7 @@ unsafe fn main_0() -> i32 {
             ) as *mut Vec<libc::c_char>),
         ) {
             (__tmp_6, __tmp_7) => {
-                (*__tmp_6) = std::mem::replace(&mut (*__tmp_7), vec![0]);
+                (*__tmp_6) = std::mem::replace((&mut (*__tmp_7)), vec![0]);
             }
         }
     };

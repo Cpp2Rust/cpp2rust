@@ -33,15 +33,31 @@ Notes:
 
 ## Function qualifiers
 
-- In `tgt_unsafe.rs`, expression rules are `unsafe fn`; type rules (`tN`) are
-  plain `fn`.
-- In `tgt_refcount.rs`, all rules are safe `fn`. The refcount model produces
-  fully safe Rust, so a refcount rule body must not need `unsafe`.
+- A rule is `unsafe fn` if, and only if, its body does an unsafe operation. It
+  must not have `unsafe` blocks.
+- The rules that the refcount model uses are safe: those in `tgt_refcount.rs`,
+  and those in `tgt_unsafe.rs` that it has no version of.
+- An expression rule that is the same in both models is written only in
+  `tgt_unsafe.rs`.
 
-The build does not check the qualifiers themselves; only rustc's usual rules
-apply when the `rules` crate compiles. In particular, nothing stops an `unsafe`
-block inside a refcount rule body from being spliced into the output, so keeping
-refcount rules safe is what upholds the model's safety guarantee.
+## Parameter types
+
+A parameter takes a C++ reference as
+[Taking references](./writing-rules.md#taking-references) says. The preprocessor
+compares what the body does with the parameter to its type, and rejects:
+
+- a `&` or `&mut` if C++ passes the parameter by value;
+- a `&mut` that is only read, or that is to a const object, except in the unsafe
+  model, where the pointers that a const `std::unique_ptr` gives are mutable;
+- a pointer or a reference marker whose address is not needed, because the body
+  only accesses the object, or passes it to functions that take any
+  `ObjectAccess`;
+- a pointer that is only returned where C++ returns a reference: the rule must
+  take and return a Rust reference;
+- a value that is not moved, unless it is `Copy`;
+- a type of the form `impl Trait`.
+
+A C++ class that maps to a pointer, e.g., `std::reference_wrapper`, is a value.
 
 ## C++ pattern shape
 

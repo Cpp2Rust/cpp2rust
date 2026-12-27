@@ -14,15 +14,6 @@ fn t5<T1: ByteRepr>() -> Ptr<T1> {
     Ptr::null()
 }
 
-fn f1<T1>(a0: &mut Vec<T1>) -> &mut T1 {
-    let __n = a0.len() - 1;
-    &mut a0[__n]
-}
-
-fn f2<T1>(a0: &mut Vec<T1>) -> &mut T1 {
-    &mut a0[0]
-}
-
 fn f8<T1: ByteRepr>(ret: Ptr<Vec<T1>>, a0: Ptr<Vec<T1>>)
 where
     Vec<T1>: CopyConstructible,

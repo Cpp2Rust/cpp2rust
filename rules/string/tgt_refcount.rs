@@ -25,12 +25,10 @@ fn t7() -> i8 {
     0_i8
 }
 
-fn f1(a0: Ptr<Vec<i8>>, a1: usize, a2: usize) -> Vec<i8> {
-    a0.with(|__s: &Vec<i8>| {
-        let mut __tmp1 = __s[a1..::std::cmp::min(a1 + a2, __s.len().saturating_sub(1))].to_vec();
-        __tmp1.push(0);
-        __tmp1
-    })
+fn f1(a0: &Vec<i8>, a1: usize, a2: usize) -> Vec<i8> {
+    let mut __tmp1 = a0[a1..::std::cmp::min(a1 + a2, a0.len().saturating_sub(1))].to_vec();
+    __tmp1.push(0);
+    __tmp1
 }
 
 fn f3(a0: Vec<i8>, a1: Ptr<i8>) -> Vec<i8> {
@@ -87,7 +85,7 @@ fn f15(a0: Ptr<i8>) -> RandomAccessIterator<i8> {
     RandomAccessIterator::Vec(a0.to_last())
 }
 
-fn f16(a0: Vec<i8>, a1: Ptr<i8>) -> usize {
+fn f16(a0: &Vec<i8>, a1: Ptr<i8>) -> usize {
     a1.with_c_str(|__lookup| {
         a0.iter()
             .take(a0.len().saturating_sub(1))
@@ -105,7 +103,7 @@ fn f17(a0: Vec<i8>, a1: Ptr<i8>) -> Vec<i8> {
     __tmp2
 }
 
-fn f18(a0: Vec<i8>, a1: Ptr<i8>) -> bool {
+fn f18(a0: &Vec<i8>, a1: Ptr<i8>) -> bool {
     a1.with_c_str(|__s| a0[..a0.len().saturating_sub(1)] == *__s)
 }
 
@@ -123,7 +121,7 @@ fn f26(a0: &mut Vec<i8>, a1: usize) -> &mut i8 {
     &mut a0[a1]
 }
 
-fn f2(a0: Vec<i8>) -> usize {
+fn f2(a0: &Vec<i8>) -> usize {
     (a0.len() - 1)
 }
 
@@ -153,11 +151,11 @@ fn f13(a0: &mut Vec<i8>, a1: usize) {
     a0.push(0)
 }
 
-fn f19(a0: Vec<i8>) -> usize {
+fn f19(a0: &Vec<i8>) -> usize {
     (a0.len() - 1)
 }
 
-fn f22(a0: Vec<i8>) -> bool {
+fn f22(a0: &Vec<i8>) -> bool {
     a0.len() <= 1
 }
 
@@ -184,8 +182,8 @@ fn f27(a0: Vec<i8>) -> Vec<i8> {
     a0
 }
 
-fn f28(a0: Ptr<Vec<i8>>) -> Vec<i8> {
-    a0.with_mut(|__v| std::mem::replace(__v, vec![0]))
+fn f28(a0: &mut Vec<i8>) -> Vec<i8> {
+    a0.take_chars()
 }
 
 fn f29(a0: &mut Vec<i8>, a1: Vec<i8>) -> &mut Vec<i8> {
@@ -193,16 +191,16 @@ fn f29(a0: &mut Vec<i8>, a1: Vec<i8>) -> &mut Vec<i8> {
     a0
 }
 
-fn f30<'a>(a0: &'a mut Vec<i8>, a1: Ptr<Vec<i8>>) -> &'a mut Vec<i8> {
-    *a0 = a1.with_mut(|__v| std::mem::replace(__v, vec![0]));
+fn f30<'a>(a0: &'a mut Vec<i8>, a1: &mut Vec<i8>) -> &'a mut Vec<i8> {
+    *a0 = a1.take_chars();
     a0
 }
 
-fn f31(a0: Vec<i8>, a1: Ptr<i8>) -> bool {
+fn f31(a0: &Vec<i8>, a1: Ptr<i8>) -> bool {
     a1.with_c_str(|__s| a0[..a0.len().saturating_sub(1)] != *__s)
 }
 
-fn f32(a0: Vec<i8>, a1: Ptr<i8>, a2: usize) -> usize {
+fn f32(a0: &Vec<i8>, a1: Ptr<i8>, a2: usize) -> usize {
     let __hay = &a0[..a0.len().saturating_sub(1)];
     a1.with_c_str(|__needle| {
         (a2..=__hay.len().saturating_sub(__needle.len()))

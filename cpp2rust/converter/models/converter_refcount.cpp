@@ -3358,9 +3358,11 @@ std::vector<bool> ConverterRefCount::ArgsToEvaluateFirst(
   auto first = Converter::ArgsToEvaluateFirst(expr, rule, args, bind);
   auto uses = GetArgUses(rule, args.size(), DiscardsRef(expr, rule));
   std::vector<const clang::VarDecl *> borrowed;
+  auto assigned = rule.assignedParam();
   for (unsigned i = 0; i < args.size(); ++i) {
     // The receiver of a call through a pointer is reached through it.
-    if (uses[i].borrow_mut && !RuleRegistry::ParamIsPointer(ctx_, expr, i) &&
+    if (i != assigned && uses[i].borrow_mut &&
+        !RuleRegistry::ParamIsPointer(ctx_, expr, i) &&
         (args[i]->getType()->isPointerType() || !IsUnboxedPlace(args[i]))) {
       borrowed.push_back(GetReferencedVar(args[i]));
     }

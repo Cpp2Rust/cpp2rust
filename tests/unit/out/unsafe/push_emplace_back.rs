@@ -176,17 +176,17 @@ pub unsafe fn emplace_reads_last_8(mut pairs: *mut CxxVector<Pair>) {
 }
 pub unsafe fn emplace_deque_9(mut queue: *mut Vec<Pair>) {
     deque_emplace_back::<Pair, CxxAllocator<Pair>, _, _>(
-        (*queue).as_mut(),
+        (&mut (*queue)),
         (
             <RvalueRef<i32>>::bind(&mut (6)),
             <RvalueRef<i32>>::bind(&mut (7)),
         ),
     );
-    deque_emplace_back::<Pair, CxxAllocator<Pair>, _, _>((*queue).as_mut(), <Pair>::default());
+    deque_emplace_back::<Pair, CxxAllocator<Pair>, _, _>((&mut (*queue)), <Pair>::default());
 }
 pub unsafe fn emplace_deque_self_read_10(queue: LvalueRef<Vec<Pair>>) {
     let queue = (queue.as_ptr() as *mut Vec<Pair>);
-    deque_emplace_back::<Pair, CxxAllocator<Pair>, _, _>((*queue).as_mut(), ((&mut (*queue))[0]));
+    deque_emplace_back::<Pair, CxxAllocator<Pair>, _, _>((&mut (*queue)), ((&mut (*queue))[0]));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -208,7 +208,7 @@ impl Owner {
 pub unsafe fn emplace_deque_self_move_11(queue: LvalueRef<Vec<Owner>>) {
     let queue = (queue.as_ptr() as *mut Vec<Owner>);
     deque_emplace_back::<Owner, CxxAllocator<Owner>, _, _>(
-        (*queue).as_mut(),
+        (&mut (*queue)),
         (<RvalueRef<Owner>>::bind(&raw mut (&mut (*queue))[0]),),
     );
 }
@@ -745,7 +745,7 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_12: Owner = ZeroInitialization::zero_init());
         deque_emplace_back::<Owner, CxxAllocator<Owner>, _, _>(
-            (owners).as_mut(),
+            (&mut owners),
             (<RvalueRef<Owner>>::bind(temporary!(
                 __tmp_12 = Owner {
                     value: Some(new_object::<i32, _, _>(3)),
@@ -788,7 +788,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut ints_queue: Vec<i32> = Vec::new();
     let _dtor_ints_queue = DestroyGuard::new(&raw mut ints_queue);
-    (*deque_emplace_back::<i32, CxxAllocator<i32>, _, _>((ints_queue).as_mut(), 2)) += 3;
+    (*deque_emplace_back::<i32, CxxAllocator<i32>, _, _>((&mut ints_queue), 2)) += 3;
     assert!((((ints_queue)[0]) == (5)));
     object!(more_pairs, (CxxVector<Pair>), |more_pairs| {
         Constructor::construct((more_pairs), ())

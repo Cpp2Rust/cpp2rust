@@ -43,18 +43,18 @@ where
     ((a0 as u32) >> a1) as u8
 }
 
-unsafe fn f3<'a, T1>(a0: *mut u8, a1: T1) -> &'a mut u8
+fn f3<T1>(a0: &mut u8, a1: T1) -> &mut u8
 where
     u32: ::std::ops::Shl<T1, Output = u32>,
 {
     *a0 = ((*a0 as u32) << a1) as u8;
-    &mut *a0
+    a0
 }
 
-unsafe fn f4<'a, T1>(a0: *mut u8, a1: T1) -> &'a mut u8
+fn f4<T1>(a0: &mut u8, a1: T1) -> &mut u8
 where
     u32: ::std::ops::Shr<T1, Output = u32>,
 {
     *a0 = ((*a0 as u32) >> a1) as u8;
-    &mut *a0
+    a0
 }

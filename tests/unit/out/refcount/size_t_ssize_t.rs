@@ -132,7 +132,7 @@ pub fn size_t_in_rules_3() {
         )
     };
     let m2: Value<Map<u64, (Value<u64>, Value<u64>)>> =
-        Rc::new(RefCell::new((m.as_pointer()).with_mut(std::mem::take)));
+        Rc::new(RefCell::new(std::mem::take((&mut (*m.borrow_mut())))));
     let _dtor_m2 = DestroyGuard::new(&m2);
     assert!(({ ((*m2.borrow()).len() == 2_usize) }));
     let p: Value<(Value<u64>, Value<u64>)> = Rc::new(RefCell::new((
@@ -182,24 +182,11 @@ pub fn size_t_in_rules_3() {
         (0..(3_usize)).map(|_| 0_u64).collect::<Box<[_]>>(),
     )))));
     let _dtor_ua = DestroyGuard::new(&ua);
-    (ua.as_pointer())
-        .bind_lvalue_const()
-        .as_pointer()
-        .with(|__p: &Option<Value<Box<[u64]>>>| __p.decay())
-        .offset((1_usize))
-        .write(4_u64);
-    assert!(
-        (((ua.as_pointer())
-            .bind_lvalue_const()
-            .as_pointer()
-            .with(|__p: &Option<Value<Box<[u64]>>>| __p.decay())
-            .offset((1_usize))
-            .read())
-            == 4_u64)
-    );
+    ({ (*ua.borrow()).decay().offset((1_usize)) }).write(4_u64);
+    assert!(((({ (*ua.borrow()).decay().offset((1_usize)) }).read()) == 4_u64));
     let u: Value<Option<Value<u64>>> = Rc::new(RefCell::new(None));
     let _dtor_u = DestroyGuard::new(&u);
-    (u.as_pointer()).write((Ptr::alloc((3_usize as u64))).to_owned_opt());
+    (*u.borrow_mut()) = (Ptr::alloc((3_usize as u64))).to_owned_opt();
     let mut up: Ptr<usize> = ({ (*u.borrow()).as_pointer() }).reinterpret_cast::<usize>();
     assert!((((up.read()) == 3_usize) && ((({ (*u.borrow()).as_pointer() }).read()) == 3_u64)));
     object!(v, (CxxVector<u64>), |v| CxxVector::construct(
@@ -320,12 +307,7 @@ pub fn size_t_in_rules_3() {
     )));
     (*(*pk.borrow()).0.borrow_mut()) = ((*k.borrow()) as u64);
     ({ (*u.borrow()).as_pointer() }).write({ ((*k.borrow()) as u64) });
-    (ua.as_pointer())
-        .bind_lvalue_const()
-        .as_pointer()
-        .with(|__p: &Option<Value<Box<[u64]>>>| __p.decay())
-        .offset((0_usize))
-        .write({ ((*k.borrow()) as u64) });
+    ({ (*ua.borrow()).decay().offset((0_usize)) }).write({ ((*k.borrow()) as u64) });
     object!(v3, (CxxVector<u64>), |v3| CxxVector::construct(
         (v3.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(

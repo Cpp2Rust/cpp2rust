@@ -39,17 +39,9 @@ pub fn fill_1(arr: LvalueRef<Option<Value<Box<[Ptr<i32>]>>>>, n1: LvalueRef<i32>
             )
         }),
     ));
-    ((arr).clone())
-        .bind_lvalue_const()
-        .as_pointer()
-        .with(|__p: &Option<Value<Box<[Ptr<i32>]>>>| __p.decay())
-        .offset((0_usize))
+    ({ (*arr.upgrade().deref()).decay().offset((0_usize)) })
         .write(({ (*pair.borrow()).x1.clone() }).clone());
-    ((arr).clone())
-        .bind_lvalue_const()
-        .as_pointer()
-        .with(|__p: &Option<Value<Box<[Ptr<i32>]>>>| __p.decay())
-        .offset((1_usize))
+    ({ (*arr.upgrade().deref()).decay().offset((1_usize)) })
         .write(({ (*pair.borrow()).x2.clone() }).clone());
 }
 pub fn any_2(arr: LvalueRef<Option<Value<Box<[Ptr<i32>]>>>>, n1: LvalueRef<i32>) -> bool {
@@ -61,13 +53,8 @@ pub fn any_2(arr: LvalueRef<Option<Value<Box<[Ptr<i32>]>>>>, n1: LvalueRef<i32>)
         'loop_: while ({ i } < { (n1.read()) }) {
             'for_body: {
                 out = (out)
-                    || (((((arr).clone())
-                        .bind_lvalue_const()
-                        .as_pointer()
-                        .with(|__p: &Option<Value<Box<[Ptr<i32>]>>>| __p.decay())
-                        .offset((i as usize))
+                    || (((({ (*arr.upgrade().deref()).decay().offset((i as usize)) }).read())
                         .read())
-                    .read())
                         == 0);
             }
             i.prefix_inc();

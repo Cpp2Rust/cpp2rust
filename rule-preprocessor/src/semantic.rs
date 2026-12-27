@@ -2,26 +2,34 @@
 // Distributed under the MIT license that can be found in the LICENSE file.
 
 use crate::ir::{Access, FnIr, Model, RuleIr, RulesIR};
+use crate::standards::{Signatures, Taken, UseFinder, check_param};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
 pub struct SemanticAnalysis;
 
 impl SemanticAnalysis {
-    pub fn run(ir: RulesIR, out_dir: &Path) -> RulesIR {
+    pub fn run(ir: RulesIR, signatures: Signatures, out_dir: &Path) -> RulesIR {
         let crate_root = write_crate_root(&ir, out_dir);
         let args = build_rustc_args(&crate_root);
-        let mut resolver = MethodResolver { ir };
+        let mut resolver = MethodResolver {
+            ir,
+            signatures,
+            errors: Vec::new(),
+        };
 
-        if rustc_driver::catch_fatal_errors(|| {
+        rustc_driver::catch_fatal_errors(|| {
             rustc_driver::compiler_entrypoint(&args, &mut resolver);
         })
-        .is_err()
-        {
-            eprintln!("warning: rustc compilation had errors during semantic analysis");
-        }
+        .expect("the rules must compile");
 
         resolver.assert_no_unknowns();
+        if !resolver.errors.is_empty() {
+            for error in &resolver.errors {
+                eprintln!("error: {error}");
+            }
+            std::process::exit(1);
+        }
         resolver.ir
     }
 }
@@ -157,18 +165,20 @@ struct FnDecl<'tcx> {
     body: &'tcx rustc_hir::Body<'tcx>,
 }
 
+fn param_name(param: &rustc_hir::Param<'_>) -> String {
+    if let rustc_hir::PatKind::Binding(_, _, ident, _) = param.pat.kind {
+        ident.name.as_str().to_string()
+    } else {
+        panic!("Argument is not a simple binding");
+    }
+}
+
 impl<'tcx> FnDecl<'tcx> {
     fn param_names(&self) -> Vec<String> {
         self.body
             .params
             .iter()
-            .map(|p| {
-                if let rustc_hir::PatKind::Binding(_, _, ident, _) = p.pat.kind {
-                    ident.name.as_str().to_string()
-                } else {
-                    panic!("Argument is not a simple binding");
-                }
-            })
+            .map(param_name)
             .filter(|name| name != "ret")
             .collect()
     }
@@ -289,6 +299,9 @@ impl<'tcx> rustc_hir::intravisit::Visitor<'tcx> for UnsafeFinder<'tcx> {
 
 struct MethodResolver {
     ir: RulesIR,
+    signatures: Signatures,
+    /// What is wrong with the rules, all of which is reported at once.
+    errors: Vec<String>,
 }
 
 impl MethodResolver {
@@ -317,31 +330,108 @@ impl MethodResolver {
             }
             None => return,
         }
+        self.check_params(tcx, f);
 
         // A rule is either unsafe as a whole or does nothing unsafe.
         let uses = f.unsafe_uses(tcx);
-        assert!(
-            !uses.block,
-            "{} ({}): rules must not have unsafe blocks; mark the rule unsafe instead",
-            f.name, f.source_file
-        );
-        if tcx.fn_sig(f.def_id).skip_binder().safety().is_unsafe() {
-            assert!(
-                !used_by_refcount,
-                "{} ({}): the refcount model uses this rule, so it must not be unsafe",
-                f.name, f.source_file
+        let is_unsafe = tcx.fn_sig(f.def_id).skip_binder().safety().is_unsafe();
+        if uses.block {
+            self.error(
+                f,
+                "rules must not have unsafe blocks; mark the rule unsafe instead",
             );
-            assert!(
-                uses.op,
-                "{} ({}): the rule does no unsafe operation, so it must not be unsafe",
-                f.name, f.source_file
+        }
+        if is_unsafe && used_by_refcount {
+            self.error(
+                f,
+                "the refcount model uses this rule, so it must not be unsafe",
             );
-        } else {
-            assert!(
-                !uses.op,
-                "{} ({}): the rule does an unsafe operation, so it must be unsafe",
-                f.name, f.source_file
+        }
+        if is_unsafe && !uses.op {
+            self.error(
+                f,
+                "the rule does no unsafe operation, so it must not be unsafe",
             );
+        }
+        if !is_unsafe && uses.op {
+            self.error(f, "the rule does an unsafe operation, so it must be unsafe");
+        }
+    }
+
+    fn error(&mut self, f: &FnDecl<'_>, message: &str) {
+        self.errors
+            .push(format!("{} ({}): {message}", f.name, f.source_file));
+    }
+
+    /// Whether the Rust type of the type rule is ty, a pointer.
+    fn maps_to_pointer(&self, type_rule: &str, ty: &str) -> bool {
+        [&self.ir.refcount_ir, &self.ir.unsafe_ir]
+            .into_iter()
+            .flatten()
+            .any(|ir| {
+                matches!(ir.get(type_rule), Some(RuleIr::Type(rule)) if rule.type_info.ty == ty)
+            })
+    }
+
+    /// Checks how the rule takes its parameters, and finds those that may be
+    /// passed as pointers.
+    fn check_params<'tcx>(&mut self, tcx: rustc_middle::ty::TyCtxt<'tcx>, f: &FnDecl<'tcx>) {
+        use rustc_middle::ty::{Mutability, TyKind};
+
+        let Some(RuleIr::Fn(fn_ir)) = self
+            .ir
+            .get_mut(&f.source_file)
+            .and_then(|ir| ir.get_mut(&f.name))
+        else {
+            return;
+        };
+        let mut params = fn_ir.params.clone().unwrap_or_default();
+        let inputs = tcx.fn_sig(f.def_id).skip_binder().inputs().skip_binder();
+        let uses = UseFinder::find(tcx, f.def_id, f.body);
+        let names: Vec<_> = f.body.params.iter().map(param_name).collect();
+        for ((name, uses), ty) in names.iter().zip(&uses).zip(inputs) {
+            if let Some(param) = params.get_mut(name) {
+                param.accepts_pointer =
+                    uses.only_access() && matches!(ty.kind(), TyKind::Ref(_, _, Mutability::Mut));
+            }
+        }
+        fn_ir.params = fn_ir.params.is_some().then(|| params.clone());
+
+        let is_unsafe = f.source_file.ends_with(Model::Unsafe.src_filename());
+        let signature = self.signatures.get(&f.name).cloned();
+        for ((name, uses), ty) in names.iter().zip(uses).zip(inputs) {
+            let taken = match ty.kind() {
+                TyKind::Ref(_, _, Mutability::Mut) => Taken::RefMut,
+                TyKind::Ref(_, _, Mutability::Not) => Taken::Ref,
+                _ if UseFinder::is_pointer(tcx, *ty) => Taken::Pointer,
+                _ if is_copy(tcx, tcx.param_env(f.def_id), *ty) => Taken::Copy,
+                _ => Taken::Object,
+            };
+            let error = if name == "ret" {
+                (uses.only_access() != (taken == Taken::RefMut)).then_some(
+                    "`ret` is taken by `&mut` if, and only if, the rule doesn't need its address",
+                )
+            } else if let Some(signature) = &signature
+                && let Some(index) = name.strip_prefix('a').and_then(|n| n.parse::<usize>().ok())
+                && let Some(param) = signature.params.get(index)
+            {
+                // A pointer that is the object itself, not one to it.
+                let is_object = taken == Taken::Pointer
+                    && param
+                        .types
+                        .iter()
+                        .any(|rule| self.maps_to_pointer(rule, &params[name].ty));
+                if is_object {
+                    None
+                } else {
+                    check_param(is_unsafe, param.passing, signature.returns_ref, taken, uses)
+                }
+            } else {
+                None
+            };
+            if let Some(error) = error {
+                self.error(f, &format!("parameter `{name}`: {error}"));
+            }
         }
     }
 
@@ -419,7 +509,7 @@ fn decl_source_file(
     )
 }
 
-fn is_copy<'tcx>(
+pub fn is_copy<'tcx>(
     tcx: rustc_middle::ty::TyCtxt<'tcx>,
     param_env: rustc_middle::ty::ParamEnv<'tcx>,
     ty: rustc_middle::ty::Ty<'tcx>,

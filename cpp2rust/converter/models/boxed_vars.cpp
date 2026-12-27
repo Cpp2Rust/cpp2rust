@@ -414,15 +414,16 @@ private:
         TraverseStmt(init);
         continue;
       }
+      if (rule->params[i].accepts_pointer) {
+        if (all_args[i] != referenced &&
+            CanBorrowArg(expr, *rule, evaluated, i)) {
+          AddValueUse(arg, /*write=*/true);
+        }
+        continue;
+      }
       // The object that a conditional selects is borrowed through a pointer.
       if (clang::isa<clang::ConditionalOperator>(arg->IgnoreParens()) &&
           arg->isLValue() && rule->params[i].type.starts_with('&')) {
-        continue;
-      }
-      if (rule->params[i].is_object_access) {
-        if (CanBorrowArg(expr, *rule, evaluated, i)) {
-          AddValueUse(arg, /*write=*/true);
-        }
         continue;
       }
       auto *record = arg->getType()->getAsRecordDecl();

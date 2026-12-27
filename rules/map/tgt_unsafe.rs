@@ -20,14 +20,14 @@ fn t6<T1, T2>() -> T2 {
     unimplemented!()
 }
 
-unsafe fn f1<T1: LessThanComparable + CopyConstructible, T2: DefaultConstructible>(
-    a0: &mut Map<T1, (T1, T2)>,
-    a1: T1,
-) -> &mut T2 {
-    &mut (*a0.subscript(&a1, || <T2>::default_constructed()))
+unsafe fn f1<'a, T1: LessThanComparable + CopyConstructible, T2: DefaultConstructible>(
+    a0: &'a mut Map<T1, (T1, T2)>,
+    a1: &T1,
+) -> &'a mut T2 {
+    &mut (*a0.subscript(a1, || <T2>::default_constructed()))
 }
 
-fn f2<T1, T2>(a0: Map<T1, (T1, T2)>) -> usize {
+fn f2<T1, T2>(a0: &Map<T1, (T1, T2)>) -> usize {
     a0.len()
 }
 
@@ -49,8 +49,8 @@ unsafe fn f6<T1: LessThanComparable + CopyConstructible, T2: CopyConstructible>(
     Constructor::construct(ret, ((&raw const *a0).bind_lvalue_const(),))
 }
 
-unsafe fn f7<T1: LessThanComparable, T2>(a0: &mut Map<T1, (T1, T2)>, a1: T1) -> *const T2 {
-    &raw const (*a0.get(&a1).expect("out of range!")).1
+unsafe fn f7<T1: LessThanComparable, T2>(a0: &Map<T1, (T1, T2)>, a1: &T1) -> *const T2 {
+    &raw const (*a0.get(a1).expect("out of range!")).1
 }
 
 unsafe fn f8<T1: LessThanComparable + MoveConstructible, T2: DefaultConstructible>(
@@ -60,34 +60,34 @@ unsafe fn f8<T1: LessThanComparable + MoveConstructible, T2: DefaultConstructibl
     &mut (*a0.subscript_move(a1, || <T2>::default_constructed()))
 }
 
-fn f9<T1, T2>(a0: Map<T1, (T1, T2)>) -> BidirectionalIterator<(T1, T2)> {
+fn f9<T1, T2>(a0: &Map<T1, (T1, T2)>) -> BidirectionalIterator<(T1, T2)> {
     a0.end()
 }
 
 fn f10<T1: LessThanComparable, T2>(
-    a0: &mut Map<T1, (T1, T2)>,
-    a1: T1,
+    a0: &Map<T1, (T1, T2)>,
+    a1: &T1,
 ) -> BidirectionalIterator<(T1, T2)> {
-    a0.find(&a1)
+    a0.find(a1)
 }
 
-fn f12<T1, T2>(a0: &mut Map<T1, (T1, T2)>) -> BidirectionalIterator<(T1, T2)> {
+fn f12<T1, T2>(a0: &Map<T1, (T1, T2)>) -> BidirectionalIterator<(T1, T2)> {
     a0.begin()
 }
 
-fn f14<T1, T2>(a0: &mut Map<T1, (T1, T2)>) -> BidirectionalIterator<(T1, T2)> {
+fn f14<T1, T2>(a0: &Map<T1, (T1, T2)>) -> BidirectionalIterator<(T1, T2)> {
     a0.end()
 }
 
-unsafe fn f15<T1: LessThanComparable, T2>(a0: &mut Map<T1, (T1, T2)>, a1: T1) -> *const T2 {
-    &raw const (*a0.get(&a1).expect("out of range!")).1
+unsafe fn f15<T1: LessThanComparable, T2>(a0: &Map<T1, (T1, T2)>, a1: &T1) -> *const T2 {
+    &raw const (*a0.get(a1).expect("out of range!")).1
 }
 
 fn f17<T1: LessThanComparable, T2>(
-    a0: Map<T1, (T1, T2)>,
-    a1: T1,
+    a0: &Map<T1, (T1, T2)>,
+    a1: &T1,
 ) -> BidirectionalIterator<(T1, T2)> {
-    a0.find(&a1)
+    a0.find(a1)
 }
 
 unsafe fn f24<T1, T2>(ret: *mut Map<T1, (T1, T2)>, a0: &mut Map<T1, (T1, T2)>) {
@@ -119,11 +119,11 @@ unsafe fn f27<T1: LessThanComparable, T2>(
     a0.erase(&*a1.as_ptr())
 }
 
-fn f28<T1: LessThanComparable, T2>(a0: &mut Map<T1, (T1, T2)>, a1: T1) -> usize {
-    a0.erase_key(&a1)
+fn f28<T1: LessThanComparable, T2>(a0: &mut Map<T1, (T1, T2)>, a1: &T1) -> usize {
+    a0.erase_key(a1)
 }
 
-fn f29<T1, T2>(a0: Map<T1, (T1, T2)>) -> BidirectionalIterator<(T1, T2)> {
+fn f29<T1, T2>(a0: &Map<T1, (T1, T2)>) -> BidirectionalIterator<(T1, T2)> {
     a0.begin()
 }
 

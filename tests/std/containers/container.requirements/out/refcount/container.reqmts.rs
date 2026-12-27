@@ -372,8 +372,8 @@ pub fn test_12() {
     );
 }
 pub fn test_13() {
-    object!(v, (CxxVector<i32>), |v| CxxVector::construct(
-        (v.clone()),
+    object!(mut v, (CxxVector<i32>), |v| CxxVector::construct(
+        (v),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay()),
             2
@@ -381,17 +381,15 @@ pub fn test_13() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    assert!(
-        ({ (CxxVector::max_size((v.as_pointer()).bind_lvalue_const()) >= (*v.borrow()).size()) })
-    );
+    assert!(((v).max_size() >= (v).size()));
     {
         temporary!(__tmp_3: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (CxxVector::max_size((v.as_pointer()).bind_lvalue_const())
-                == CxxVector::max_size(
-                    (temporary!(__tmp_3, CxxVector::construct((__tmp_3.as_pointer()), ())))
-                        .bind_lvalue_const()
-                ))
+            ((v).max_size()
+                == (*temporary!(__tmp_3, CxxVector::construct((__tmp_3.as_pointer()), ()))
+                    .upgrade()
+                    .deref())
+                .max_size())
         )
     };
 }

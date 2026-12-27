@@ -90,7 +90,7 @@ unsafe fn main_0() -> i32 {
             None => std::ptr::null_mut(),
         }) == (7))
     );
-    (b) = None;
+    b = None;
     assert!((!((b).is_some())));
     assert!(
         ((match (&mut b as *mut Option<Box<dyn std::any::Any>>)

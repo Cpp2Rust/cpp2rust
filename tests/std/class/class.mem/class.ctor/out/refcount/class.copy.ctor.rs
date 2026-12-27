@@ -66,8 +66,8 @@ pub fn test_3() {
     )));
     let moved: Value<CxxInitializerList<i32>> =
         Rc::new(RefCell::new((*source.borrow_mut()).clone()));
-    assert!((CxxInitializerList::size((moved.as_pointer()).bind_lvalue_const()) == 3_usize));
-    assert!((CxxInitializerList::size((source.as_pointer()).bind_lvalue_const()) == 3_usize));
+    assert!(({ ((*moved.borrow()).size() == 3_usize) }));
+    assert!(({ ((*source.borrow()).size() == 3_usize) }));
     object!(mut values, (CxxVector<i32>), |values| CxxVector::construct(
         (values),
         (((Rc::new(RefCell::new(CxxInitializerList::new(

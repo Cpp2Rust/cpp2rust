@@ -821,7 +821,7 @@ bool ConstructsWithAccess(clang::ASTContext &ctx, const clang::Expr *init) {
     return ConstructsWithAccess(ctx, construct->getArg(0));
   }
   auto *rule = GetExprRule(ctx, construct);
-  return rule && rule->ret.is_object_access;
+  return rule && rule->ret.accepts_pointer;
 }
 
 void SetBorrowed(const clang::VarDecl *var) { borrowed_vars_.insert(var); }
@@ -835,7 +835,7 @@ bool BorrowsArg(clang::ASTContext &ctx, const clang::Expr *expr,
   auto *rule = GetExprRule(ctx, expr);
   auto *call = clang::dyn_cast<clang::CallExpr>(expr);
   if (!call || index >= rule->params.size() ||
-      !rule->params[index].is_object_access) {
+      !rule->params[index].accepts_pointer) {
     return false;
   }
   auto *use = const_cast<clang::CallExpr *>(call);
@@ -977,7 +977,7 @@ GetParamReferenceMarker(clang::ASTContext &ctx, const clang::Expr *expr,
   if (param.reference_marker) {
     return param.reference_marker;
   }
-  if (param.is_object_access && !BorrowsArg(ctx, expr, index)) {
+  if (param.accepts_pointer && !BorrowsArg(ctx, expr, index)) {
     return ReferenceMarker::kLvalue;
   }
   if (!BindsGenericToReference(param, bindings)) {
@@ -1002,7 +1002,7 @@ bool ParamIsPointer(clang::ASTContext &ctx, const clang::Expr *expr,
   return param.is_pointer() || param.reference_marker.has_value() ||
          param.is_parameter_object ||
          BindsGenericToReference(param, bindings) ||
-         (param.is_object_access && !BorrowsArg(ctx, expr, index));
+         (param.accepts_pointer && !BorrowsArg(ctx, expr, index));
 }
 
 bool ParamTakesPointerValue(const clang::Expr *expr, unsigned index) {

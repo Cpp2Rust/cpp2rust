@@ -21,7 +21,7 @@ fn f1<T1: ByteRepr>(a0: Ptr<T1>) -> Ptr<T1> {
     a0
 }
 
-fn f2<T1: ByteRepr, const T2: usize>(a0: Ptr<T1>) -> usize {
+fn f2<T1: ByteRepr, const T2: usize>(a0: &Box<[T1]>) -> usize {
     T2
 }
 

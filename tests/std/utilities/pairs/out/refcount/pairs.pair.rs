@@ -40,9 +40,7 @@ pub fn test_1() {
     }));
     let _dtor_text = DestroyGuard::new(&text);
     let moved_text: Value<(Value<Vec<i8>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(
-            ((text.as_pointer()).with_mut(|__v| std::mem::replace(__v, vec![0]))),
-        )),
+        Rc::new(RefCell::new(({ (*text.borrow_mut()).take_chars() }))),
         Rc::new(RefCell::new((2))),
     )));
     let _dtor_moved_text = DestroyGuard::new(&moved_text);

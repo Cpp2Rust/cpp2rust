@@ -57,8 +57,8 @@ pub unsafe fn test_3() {
     let mut source: CxxInitializerList<i32> =
         CxxInitializerList::new((temporary!(__tmp_0 = [1, 2, 3,]) as *const i32), 3);
     let mut moved: CxxInitializerList<i32> = source.clone();
-    assert!(((CxxInitializerList::size((&mut moved).bind_lvalue_const())) == (3_usize)));
-    assert!(((CxxInitializerList::size((&mut source).bind_lvalue_const())) == (3_usize)));
+    assert!((((moved).size()) == (3_usize)));
+    assert!((((source).size()) == (3_usize)));
     object!(values, (CxxVector<i32>), |values| Constructor::construct(
         (values),
         (

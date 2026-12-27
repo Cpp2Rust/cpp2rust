@@ -137,12 +137,8 @@ unsafe fn main_0() -> i32 {
         }
     }
     let mut s3: Vec<libc::c_char> = {
-        let __range = (2_usize)
-            ..::std::cmp::min(
-                (2_usize) + (5_usize),
-                (*(&mut s2 as *const Vec<libc::c_char>)).len() - 1,
-            );
-        let mut __tmp1 = (&*(&mut s2 as *const Vec<libc::c_char>))[__range].to_vec();
+        let __range = (2_usize)..::std::cmp::min((2_usize) + (5_usize), (s2).len() - 1);
+        let mut __tmp1 = (s2)[__range].to_vec();
         __tmp1.push(0);
         __tmp1
     };
@@ -171,9 +167,9 @@ unsafe fn main_0() -> i32 {
                         Some(idx) => idx,
                         None => usize::MAX,
                     }),
-                (*(&mut s1 as *const Vec<libc::c_char>)).len() - 1,
+                (s1).len() - 1,
             );
-        let mut __tmp1 = (&*(&mut s1 as *const Vec<libc::c_char>))[__range].to_vec();
+        let mut __tmp1 = (s1)[__range].to_vec();
         __tmp1.push(0);
         __tmp1
     };
@@ -317,12 +313,8 @@ unsafe fn main_0() -> i32 {
     assert!(((result[(6_usize)] as i32) == (('o' as libc::c_char) as i32)));
     assert!(((result[(7_usize)] as i32) == (('o' as libc::c_char) as i32)));
     let mut substr_0: Vec<libc::c_char> = {
-        let __range = (5_usize)
-            ..::std::cmp::min(
-                (5_usize) + (3_usize),
-                (*(&mut result as *const Vec<libc::c_char>)).len() - 1,
-            );
-        let mut __tmp1 = (&*(&mut result as *const Vec<libc::c_char>))[__range].to_vec();
+        let __range = (5_usize)..::std::cmp::min((5_usize) + (3_usize), (result).len() - 1);
+        let mut __tmp1 = (result)[__range].to_vec();
         __tmp1.push(0);
         __tmp1
     };
@@ -332,12 +324,8 @@ unsafe fn main_0() -> i32 {
     assert!(((substr_0[(1_usize)] as i32) == (('o' as libc::c_char) as i32)));
     assert!(((substr_0[(2_usize)] as i32) == (('o' as libc::c_char) as i32)));
     let mut substr_1: Vec<libc::c_char> = {
-        let __range = (0_usize)
-            ..::std::cmp::min(
-                (0_usize) + (5_usize),
-                (*(&mut result as *const Vec<libc::c_char>)).len() - 1,
-            );
-        let mut __tmp1 = (&*(&mut result as *const Vec<libc::c_char>))[__range].to_vec();
+        let __range = (0_usize)..::std::cmp::min((0_usize) + (5_usize), (result).len() - 1);
+        let mut __tmp1 = (result)[__range].to_vec();
         __tmp1.push(0);
         __tmp1
     };
@@ -349,12 +337,8 @@ unsafe fn main_0() -> i32 {
     assert!(((substr_1[(3_usize)] as i32) == (0)));
     assert!(((substr_1[(4_usize)] as i32) == ((' ' as libc::c_char) as i32)));
     let mut substr_2: Vec<libc::c_char> = {
-        let __range = (0_usize)
-            ..::std::cmp::min(
-                (0_usize) + (15_usize),
-                (*(&mut result as *const Vec<libc::c_char>)).len() - 1,
-            );
-        let mut __tmp1 = (&*(&mut result as *const Vec<libc::c_char>))[__range].to_vec();
+        let __range = (0_usize)..::std::cmp::min((0_usize) + (15_usize), (result).len() - 1);
+        let mut __tmp1 = (result)[__range].to_vec();
         __tmp1.push(0);
         __tmp1
     };
@@ -480,12 +464,8 @@ unsafe fn main_0() -> i32 {
     let mut substr_pos: usize = 1_usize;
     let mut once: Vec<libc::c_char> = {
         let mut __tmp_0 = { substr_pos.postfix_inc() };
-        let __range = (__tmp_0)
-            ..::std::cmp::min(
-                (__tmp_0) + (2_usize),
-                (*(&mut s1 as *const Vec<libc::c_char>)).len() - 1,
-            );
-        let mut __tmp1 = (&*(&mut s1 as *const Vec<libc::c_char>))[__range].to_vec();
+        let __range = (__tmp_0)..::std::cmp::min((__tmp_0) + (2_usize), (s1).len() - 1);
+        let mut __tmp1 = (s1)[__range].to_vec();
         __tmp1.push(0);
         __tmp1
     };
@@ -499,20 +479,19 @@ unsafe fn main_0() -> i32 {
     {
         temporary!(__tmp_1: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
-            (once) = std::mem::replace(
-                &mut (*(temporary!(
+            once = std::mem::replace(
+                (&mut (*(temporary!(
                     __tmp_1 = {
                         let __range = (1_usize)
                             ..::std::cmp::min(
                                 (1_usize) + (substr_count.postfix_inc()),
-                                (*(&mut s1 as *const Vec<libc::c_char>)).len() - 1,
+                                (s1).len() - 1,
                             );
-                        let mut __tmp1 =
-                            (&*(&mut s1 as *const Vec<libc::c_char>))[__range].to_vec();
+                        let mut __tmp1 = (s1)[__range].to_vec();
                         __tmp1.push(0);
                         __tmp1
                     }
-                ))),
+                )))),
                 vec![0],
             );
         }
@@ -527,8 +506,8 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_4: Vec<libc::c_char> = ZeroInitialization::zero_init());
         temporary!(__tmp_2: Vec<libc::c_char> = ZeroInitialization::zero_init());
         {
-            (once) = std::mem::replace(
-                &mut (*(temporary!(
+            once = std::mem::replace(
+                (&mut (*(temporary!(
                     __tmp_2 = match ((temporary!(
                         __tmp_4,
                         counted_string_0(&raw mut __tmp_4, LvalueRef::bind(&mut receiver_calls),)
@@ -537,18 +516,14 @@ unsafe fn main_0() -> i32 {
                         (__tmp_3,) => {
                             {
                                 let __range = (1_usize)
-                                    ..::std::cmp::min(
-                                        (1_usize) + (2_usize),
-                                        (*(__tmp_3 as *const Vec<libc::c_char>)).len() - 1,
-                                    );
-                                let mut __tmp1 =
-                                    (&*(__tmp_3 as *const Vec<libc::c_char>))[__range].to_vec();
+                                    ..::std::cmp::min((1_usize) + (2_usize), (*__tmp_3).len() - 1);
+                                let mut __tmp1 = (&(*__tmp_3))[__range].to_vec();
                                 __tmp1.push(0);
                                 __tmp1
                             }
                         }
                     }
-                ))),
+                )))),
                 vec![0],
             );
         }
@@ -634,7 +609,7 @@ unsafe fn main_0() -> i32 {
     {
         {
             ({
-                (chained) = ((target).clone());
+                chained = ((target).clone());
             });
             {
                 (chained).splice((chained).len().saturating_sub(1)..(chained).len(), {
@@ -671,7 +646,7 @@ unsafe fn main_0() -> i32 {
     );
     {
         ({
-            (chained) = std::mem::replace(&mut (once), vec![0]);
+            chained = std::mem::replace((&mut once), vec![0]);
         });
         {
             (chained).splice((chained).len().saturating_sub(1)..(chained).len(), {
@@ -784,7 +759,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     {
-        (local) = ((local).clone());
+        local = ((local).clone());
     };
     assert!(
         ((local) == {

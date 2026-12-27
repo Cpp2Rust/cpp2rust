@@ -188,10 +188,7 @@ pub unsafe fn test_8() {
         assert!(
             (((*temporary!(
                 __tmp_0,
-                Constructor::construct(
-                    (&raw mut __tmp_0),
-                    (CxxVector::get_allocator((&mut u).bind_lvalue_const()),)
-                )
+                Constructor::construct((&raw mut __tmp_0), ((u).get_allocator(),))
             ))
             .id) == (3))
         )
@@ -425,7 +422,7 @@ pub unsafe fn test_14() {
     object!(v, (CxxVector<i32, FullAlloc_int_>), |v| {
         Constructor::construct((v), ())
     });
-    assert!(((CxxVector::max_size((&mut v).bind_lvalue_const())) == (100_usize)));
+    assert!((((v).max_size()) == (100_usize)));
 }
 pub unsafe fn test_15() {
     object!(v, (CxxVector<i32, FullAlloc_int_>), |v| {
@@ -439,10 +436,7 @@ pub unsafe fn test_15() {
         assert!(
             (((*temporary!(
                 __tmp_2,
-                Constructor::construct(
-                    (&raw mut __tmp_2),
-                    (CxxVector::get_allocator((&mut u).bind_lvalue_const()),)
-                )
+                Constructor::construct((&raw mut __tmp_2), ((u).get_allocator(),))
             ))
             .id) == (1))
         )

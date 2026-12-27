@@ -625,7 +625,7 @@ unsafe fn main_0() -> i32 {
     o1.arr[(1) as usize] = 6;
     {
         let mut __tmp_1 = { (Box::leak(Box::new(7)) as *mut i32) };
-        (o1.p) = if (__tmp_1).is_null() {
+        o1.p = if (__tmp_1).is_null() {
             None
         } else {
             Some(Box::from_raw((__tmp_1)))
@@ -684,7 +684,7 @@ unsafe fn main_0() -> i32 {
     object!(h1, Holder::constructor_1(4));
     {
         let mut __tmp_2 = { (Box::leak(Box::new(9)) as *mut i32) };
-        (h1.p) = if (__tmp_2).is_null() {
+        h1.p = if (__tmp_2).is_null() {
             None
         } else {
             Some(Box::from_raw((__tmp_2)))
