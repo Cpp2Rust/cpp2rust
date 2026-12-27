@@ -34,6 +34,18 @@ auto from_class(Arg &&arg) -> typename std::enable_if<
 } // namespace optional_clauses
 } // namespace Constructor
 
+// [meta.unary.prop]
+namespace IsNothrowMoveConstructible {
+template <class Self>
+using Type = typename std::is_nothrow_move_constructible<Self>::type;
+} // namespace IsNothrowMoveConstructible
+
+// [meta.unary.prop]
+namespace IsCopyConstructible {
+template <class Self>
+using Type = typename std::is_copy_constructible<Self>::type;
+} // namespace IsCopyConstructible
+
 } // namespace cpp2rust_requirements
 
 namespace cpp2rust_concepts {

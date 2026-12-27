@@ -12,6 +12,9 @@ namespace cpp2rust_requirements {
 
 // [expos.only.entity]
 namespace IsThreeWayComparable {
+template <class Self>
+using Type = std::bool_constant<std::three_way_comparable<Self>>;
+
 namespace optional_clauses {
 // impl<T: ThreeWayComparable> SynthThreeWay<T> for TrueType
 template <class Self>

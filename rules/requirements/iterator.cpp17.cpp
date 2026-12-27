@@ -3,8 +3,32 @@
 
 #pragma once
 
+#include <iterator>
+
 #include "concepts.cpp"
 #include "expr.compound.cpp"
+
+namespace cpp2rust_requirements {
+
+// [iterator.traits]
+namespace IteratorTraits {
+template <class Self>
+using DifferenceType = typename std::iterator_traits<Self>::difference_type;
+
+template <class Self>
+using ValueType = typename std::iterator_traits<Self>::value_type;
+
+template <class Self>
+using Pointer = typename std::iterator_traits<Self>::pointer;
+
+template <class Self>
+using Reference = typename std::iterator_traits<Self>::reference;
+
+template <class Self>
+using IteratorCategory = typename std::iterator_traits<Self>::iterator_category;
+} // namespace IteratorTraits
+
+} // namespace cpp2rust_requirements
 
 namespace cpp2rust_concepts {
 
