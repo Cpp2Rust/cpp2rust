@@ -502,6 +502,7 @@ public:
         type->isRecordType() && IsDefaultInit(expr)) {
       InstantiateTypeBounds(type, /*default_value=*/true);
     }
+    InstantiateAliasRequirement(expr);
     if (!llvm::isa<clang::CallExpr, clang::CXXConstructExpr,
                    clang::CXXRewrittenBinaryOperator>(expr)) {
       return;
@@ -529,6 +530,38 @@ public:
   }
 
 private:
+  void InstantiateAliasRequirement(const clang::Expr *expr) {
+    clang::TypeSourceInfo *written = nullptr;
+    if (auto *init = llvm::dyn_cast<clang::CXXScalarValueInitExpr>(expr)) {
+      written = init->getTypeSourceInfo();
+    } else if (auto *temporary =
+                   llvm::dyn_cast<clang::CXXTemporaryObjectExpr>(expr)) {
+      written = temporary->getTypeSourceInfo();
+    }
+    if (!written) {
+      return;
+    }
+    auto *spec = written->getType()->getAs<clang::TemplateSpecializationType>();
+    if (!spec || !spec->isTypeAlias()) {
+      return;
+    }
+    auto *alias = spec->getTemplateName().getAsTemplateDecl();
+    auto *requirement =
+        alias ? RuleRegistry::GetEnclosingRequirement(alias) : nullptr;
+    if (!requirement) {
+      return;
+    }
+    std::vector<clang::QualType> types;
+    for (const auto &arg : spec->template_arguments()) {
+      if (arg.getKind() != clang::TemplateArgument::Type) {
+        return;
+      }
+      types.push_back(arg.getAsType());
+    }
+    types.front() = types.front().getNonReferenceType().getUnqualifiedType();
+    InstantiateTrait(requirement->getName(), types);
+  }
+
   // std::array<T, N> and std::pair<T, U> are valid for a T that is not
   // DefaultConstructible, as long as no default value is built.
   void InstantiateTypeBounds(clang::QualType type, bool default_value) {
