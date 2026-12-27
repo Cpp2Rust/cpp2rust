@@ -405,13 +405,13 @@ macro_rules! raw_pointer_operators {
         }
 
         impl<T: 'static> SubscriptingUnsafe<isize> for $ptr {
-            type SubscriptingResult = LvalueRefUnsafe<T>;
+            type SubscriptingResult = LvalueRefUnsafe<$pointee>;
 
             #[inline]
             unsafe fn subscripting(
                 lhs: LvalueRefUnsafe<Const<$ptr>>,
                 rhs: LvalueRefUnsafe<Const<isize>>,
-            ) -> LvalueRefUnsafe<T> {
+            ) -> LvalueRefUnsafe<$pointee> {
                 LvalueRefUnsafe::bind(unsafe { (*lhs.as_const_ptr()).wrapping_offset(*rhs.as_const_ptr()) })
             }
         }

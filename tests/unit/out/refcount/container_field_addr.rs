@@ -23,35 +23,29 @@ impl S {
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<S>) {
         let _a0 = _a0.as_pointer();
         field!(this, tag).write({ (*_a0.upgrade().deref()).tag });
-        Constructor::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
+        CxxVector::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, tag).write(0_i32);
-        Constructor::construct((field_ptr!(this, v)), ());
+        CxxVector::construct((field_ptr!(this, v)), ());
     }
 }
-pub fn add_0(mut v: Ptr<CxxVector<i32>>, k: i32) {
-    let k: Value<i32> = Rc::new(RefCell::new(k));
-    CxxVector::push_back(
-        ((v).clone()).bind_lvalue(),
-        (k.as_pointer()).bind_lvalue_const(),
-    );
+pub fn add_0(mut v: Ptr<CxxVector<i32>>, mut k: i32) {
+    CxxVector::push_back(((v).clone()).bind_lvalue(), (k));
 }
 pub fn run_1(mut h: Ptr<S>) {
     ({ add_0((field_ptr!(h, v)), h.with(|__s| __s.tag)) });
     let mut pv: Ptr<CxxVector<i32>> = (field_ptr!(h, v));
-    CxxVector::push_back_rvalue(
+    CxxVector::push_back(
         ((pv).clone()).bind_lvalue(),
-        ((Rc::new(RefCell::new(
-            ((CxxVector::size(((pv).clone()).bind_lvalue_const())) as i32),
-        )))
-        .as_pointer())
-        .bind_rvalue(),
+        ({ (((*pv.upgrade().deref()).size()) as i32) }),
     );
     assert!(
-        (((CxxVector::size((field_ptr!(h, v)).bind_lvalue_const()) == 2_usize)
-            && ((CxxVector::element((field_ptr!(h, v)).bind_lvalue(), (0_usize)).read()) == 7))
-            && ((CxxVector::element((field_ptr!(h, v)).bind_lvalue(), (1_usize)).read()) == 1))
+        ({
+            ((((*h.upgrade().deref()).v).size() == 2_usize)
+                && ((({ ((*h.upgrade().deref()).v).element((0_usize)) }).read()) == 7))
+                && ((({ ((*h.upgrade().deref()).v).element((1_usize)) }).read()) == 1)
+        })
     );
     assert!((h.with(|__s| __s.tag) == 7));
 }

@@ -51,12 +51,12 @@ impl LifetimeTracked {
         (*ctorCount_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<LifetimeTracked>>) {
-        let _a0 = _a0.as_pointer();
+        let _a0 = _a0.const_cast();
         field!(this, uses).write(0);
         (*copyCount_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn use_(this: LvalueRef<Const<Self>>) {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         field!(this, uses).with_mut(|__v| {
             __v.prefix_inc();
         });

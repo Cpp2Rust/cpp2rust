@@ -20,7 +20,7 @@ unsafe fn main_0() -> i32 {
     ));
     {
         temporary!(__tmp_0: CxxVector<i32> = ZeroInitialization::zero_init());
-        CxxVector::push_back_rvalue(
+        CxxVector::push_back(
             (&mut v).bind_lvalue(),
             (temporary!(
                 __tmp_0,

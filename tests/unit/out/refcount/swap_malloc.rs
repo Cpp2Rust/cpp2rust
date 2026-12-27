@@ -69,30 +69,17 @@ fn main_0() -> i32 {
     );
     let s1: Value<i32> = Rc::new(RefCell::new(1));
     let s2: Value<i32> = Rc::new(RefCell::new(2));
-    let sp: Value<Ptr<i32>> = Rc::new(RefCell::new((s1.as_pointer())));
-    let sq: Value<Ptr<i32>> = Rc::new(RefCell::new((s2.as_pointer())));
-    swap(
-        (sp.as_pointer()).bind_lvalue(),
-        (sq.as_pointer()).bind_lvalue(),
-    );
+    let mut sp: Ptr<i32> = (s1.as_pointer());
+    let mut sq: Ptr<i32> = (s2.as_pointer());
+    swap((&mut sp), (&mut sq));
     assert!(
-        ({
-            ({ (*sp.borrow()).clone() } == { (s2.as_pointer()) })
-                && ({ (*sq.borrow()).clone() } == { (s1.as_pointer()) })
-        })
+        (({ (sp).clone() } == { (s2.as_pointer()) })
+            && ({ (sq).clone() } == { (s1.as_pointer()) }))
     );
     assert!(({ ((*s1.borrow()) == 1) && ((*s2.borrow()) == 2) }));
-    let null_ptr: Value<Ptr<i32>> = Rc::new(RefCell::new(Ptr::<i32>::null()));
-    swap(
-        (null_ptr.as_pointer()).bind_lvalue(),
-        (sp.as_pointer()).bind_lvalue(),
-    );
-    assert!(
-        ({
-            ({ (*null_ptr.borrow()).clone() } == { (s2.as_pointer()) })
-                && ((*sp.borrow()).is_null())
-        })
-    );
+    let mut null_ptr: Ptr<i32> = Ptr::<i32>::null();
+    swap((&mut null_ptr), (&mut sp));
+    assert!((({ (null_ptr).clone() } == { (s2.as_pointer()) }) && ((sp).is_null())));
     libcc2rs::c_free(((other).to_any()));
     libcc2rs::c_free(((buf).to_any()));
     return 0;

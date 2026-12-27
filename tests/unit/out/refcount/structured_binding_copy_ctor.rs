@@ -26,7 +26,7 @@ impl Counted {
         field!(this, y).write(y);
     }
     pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<Counted>>) {
-        let other = other.as_pointer();
+        let other = other.const_cast();
         field!(this, x).write((other.with(|__s| __s.x) * 2));
         field!(this, y).write((other.with(|__s| __s.y) * 2));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();

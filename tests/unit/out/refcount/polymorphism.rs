@@ -44,7 +44,7 @@ impl Dog {
 pub struct Cat {}
 impl Cat {
     fn meow(this: LvalueRef<Const<Self>>) -> bool {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return true;
     }
     pub fn constructor_1(this: Ptr<Self>) {}

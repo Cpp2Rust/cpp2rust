@@ -29,11 +29,11 @@ impl StructWithCtor {
         });
     }
     pub fn x1(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<i32>> {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return LvalueRef::bind(field_ptr!(this, x1_));
     }
     pub fn x2(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<i32>> {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return LvalueRef::bind(field_ptr!(this, x2_));
     }
 }
@@ -87,11 +87,11 @@ fn main_0() -> i32 {
             .read())
             == 3)
             && ((({ StructWithCtor::x1(LvalueRef::bind(struct_with_ctor.as_pointer()),) })
-                .as_pointer()
+                .const_cast()
                 .read())
                 == 2))
             && ((({ StructWithCtor::x2(LvalueRef::bind(struct_with_ctor.as_pointer()),) })
-                .as_pointer()
+                .const_cast()
                 .read())
                 == 1))
     );

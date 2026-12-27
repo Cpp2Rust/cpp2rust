@@ -21,7 +21,7 @@ impl Counted {
         this.write(<Self as Default>::default());
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Counted>>) {
-        let o = o.as_pointer();
+        let o = o.const_cast();
         field!(this, copies).write((o.with(|__s| __s.copies) + 1));
         field!(this, moves).write(o.with(|__s| __s.moves));
     }
@@ -54,7 +54,7 @@ impl Dropped {
         this.write(<Self as Default>::default());
     }
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<Dropped>>) {
-        let _a0 = _a0.as_pointer();
+        let _a0 = _a0.const_cast();
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Dropped>) {
         let _a0 = _a0.as_pointer();

@@ -14,13 +14,11 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(vec_, (CxxVector<i32>), |vec_| Constructor::construct(
-        (vec_.clone()),
+    object!(mut vec_, (CxxVector<i32>), |vec_| CxxVector::construct(
+        (vec_),
         ((4_usize),)
     ));
-    let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
-        (vec_.as_pointer()).bind_lvalue(),
-    )));
+    let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new((vec_).begin()));
     {
         temporary!(__tmp_0: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({

@@ -17,7 +17,7 @@ pub struct p4_implicit_object_parameter_type_Counter {
 }
 impl p4_implicit_object_parameter_type_Counter {
     pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return this.with(|__s| __s.value);
     }
     pub fn bump(this: LvalueRef<Self>) {
@@ -27,11 +27,11 @@ impl p4_implicit_object_parameter_type_Counter {
         };
     }
     pub fn get_lvalue(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (this.with(|__s| __s.value) + 10);
     }
     pub fn get_rvalue(this: RvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (this.with(|__s| __s.value) + 20);
     }
     pub fn bump_lvalue(this: LvalueRef<Self>) {
@@ -47,7 +47,7 @@ impl p4_implicit_object_parameter_type_Counter {
         return taken;
     }
     pub fn sum(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return ((({
             p4_implicit_object_parameter_type_Counter::get(LvalueRef::bind(this.clone()))
         }) + ({

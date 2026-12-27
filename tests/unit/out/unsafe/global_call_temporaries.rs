@@ -242,24 +242,15 @@ unsafe fn main_0() -> i32 {
         'loop_: while ((choose) < (2)) {
             'for_body: {
                 object!(v, (CxxVector<i32>), |v| Constructor::construct((v), ()));
-                {
-                    temporary!(__tmp_21: Pair = ZeroInitialization::zero_init());
-                    temporary!(__tmp_22: Pair = ZeroInitialization::zero_init());
-                    CxxVector::push_back_rvalue(
-                        (&mut v).bind_lvalue(),
-                        (if (choose != 0) {
-                            (&mut (*temporary!(__tmp_21 = make_15(1,))).first as *mut i32)
-                        } else {
-                            (&mut (*(temporary!(__tmp_22 = make_15(2,)))).rest[(1) as usize]
-                                as *mut i32)
-                        })
-                        .bind_rvalue(),
-                    )
-                };
-                assert!(
-                    ((*CxxVector::element((&mut v).bind_lvalue(), (0_usize)))
-                        == (if (choose != 0) { 1 } else { 4 }))
+                CxxVector::push_back(
+                    (&mut v).bind_lvalue(),
+                    (if (choose != 0) {
+                        make_15(1).first
+                    } else {
+                        make_15(2).rest[(1) as usize]
+                    }),
                 );
+                assert!(((*(v).element((0_usize))) == (if (choose != 0) { 1 } else { 4 })));
             }
             choose.prefix_inc();
         }

@@ -92,26 +92,26 @@ fn main_0() -> i32 {
     return 0;
 }
 pub fn operator_eq_0(x: LvalueRef<Const<S>>, y: LvalueRef<Const<S>>) -> bool {
-    let x = x.as_pointer();
-    let y = y.as_pointer();
+    let x = x.const_cast();
+    let y = y.const_cast();
     return ({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) })
         && ({ x.with(|__s| __s.b) } == { y.with(|__s| __s.b) });
 }
 pub fn operator_ne_1(x: LvalueRef<Const<S>>, y: LvalueRef<Const<S>>) -> bool {
-    let x = x.as_pointer();
-    let y = y.as_pointer();
+    let x = x.const_cast();
+    let y = y.const_cast();
     return !({ operator_eq_0(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
 pub fn operator_lt_2(x: LvalueRef<Const<S>>, y: LvalueRef<Const<S>>) -> bool {
-    let x = x.as_pointer();
-    let y = y.as_pointer();
+    let x = x.const_cast();
+    let y = y.const_cast();
     return ({ x.with(|__s| __s.a) } < { y.with(|__s| __s.a) })
         || (({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) })
             && ({ x.with(|__s| __s.b) } < { y.with(|__s| __s.b) }));
 }
 pub fn compare_3(x: LvalueRef<Const<S>>, y: LvalueRef<Const<S>>) -> i32 {
-    let x = x.as_pointer();
-    let y = y.as_pointer();
+    let x = x.const_cast();
+    let y = y.const_cast();
     if ({ operator_lt_2(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) }) {
         return -1_i32;
     }

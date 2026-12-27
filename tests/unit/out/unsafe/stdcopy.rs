@@ -129,7 +129,7 @@ unsafe fn main_0() -> i32 {
                 let __last = (temporary!(__tmp_4 = input.as_mut_ptr().offset((3) as isize)))
                     .bind_parameter_object()
                     .as_ptr();
-                let __out = (temporary!(__tmp_5 = CxxVector::begin((&mut widened).bind_lvalue())))
+                let __out = (temporary!(__tmp_5 = (widened).begin()))
                     .bind_parameter_object()
                     .as_ptr();
                 while NotEqualComparable::is_not_equal(
@@ -148,8 +148,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((*CxxVector::element((&mut widened).bind_lvalue(), (0_usize))) == (1_i64))
-            && ((*CxxVector::element((&mut widened).bind_lvalue(), (2_usize))) == (3_i64)))
+        (((*(widened).element((0_usize))) == (1_i64))
+            && ((*(widened).element((2_usize))) == (3_i64)))
     );
     object!(constructed, (CxxVector<Degrees>), |constructed| {
         temporary!(__tmp_6: Degrees = ZeroInitialization::zero_init());
@@ -175,10 +175,9 @@ unsafe fn main_0() -> i32 {
                 let __last = (temporary!(__tmp_8 = input.as_mut_ptr().offset((3) as isize)))
                     .bind_parameter_object()
                     .as_ptr();
-                let __out =
-                    (temporary!(__tmp_9 = CxxVector::begin((&mut constructed).bind_lvalue())))
-                        .bind_parameter_object()
-                        .as_ptr();
+                let __out = (temporary!(__tmp_9 = (constructed).begin()))
+                    .bind_parameter_object()
+                    .as_ptr();
                 while NotEqualComparable::is_not_equal(
                     __first.bind_lvalue_const(),
                     __last.bind_lvalue_const(),
@@ -195,8 +194,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((((*CxxVector::element((&mut constructed).bind_lvalue(), (0_usize))).value) == (1))
-            && (((*CxxVector::element((&mut constructed).bind_lvalue(), (2_usize))).value) == (3)))
+        ((((*(constructed).element((0_usize))).value) == (1))
+            && (((*(constructed).element((2_usize))).value) == (3)))
     );
     let mut wide: [i64; 2] = [7_i64, 8_i64];
     object!(floating, (CxxVector<f64>), |floating| {
@@ -215,10 +214,9 @@ unsafe fn main_0() -> i32 {
                 let __last = (temporary!(__tmp_11 = wide.as_mut_ptr().offset((2) as isize)))
                     .bind_parameter_object()
                     .as_ptr();
-                let __out =
-                    (temporary!(__tmp_12 = CxxVector::begin((&mut floating).bind_lvalue())))
-                        .bind_parameter_object()
-                        .as_ptr();
+                let __out = (temporary!(__tmp_12 = (floating).begin()))
+                    .bind_parameter_object()
+                    .as_ptr();
                 while NotEqualComparable::is_not_equal(
                     __first.bind_lvalue_const(),
                     __last.bind_lvalue_const(),
@@ -234,7 +232,7 @@ unsafe fn main_0() -> i32 {
             };
         }
     };
-    assert!(((*CxxVector::element((&mut floating).bind_lvalue(), (1_usize))) == (8_f64)));
+    assert!(((*(floating).element((1_usize))) == (8_f64)));
     let mut counters: [Counter; 2] = [Counter { hits: 1 }, Counter { hits: 2 }];
     object!(tallies, (CxxVector<Tally>), |tallies| {
         Constructor::construct((tallies), ((2_usize),))
@@ -252,7 +250,7 @@ unsafe fn main_0() -> i32 {
                 let __last = (temporary!(__tmp_14 = counters.as_mut_ptr().offset((2) as isize)))
                     .bind_parameter_object()
                     .as_ptr();
-                let __out = (temporary!(__tmp_15 = CxxVector::begin((&mut tallies).bind_lvalue())))
+                let __out = (temporary!(__tmp_15 = (tallies).begin()))
                     .bind_parameter_object()
                     .as_ptr();
                 while NotEqualComparable::is_not_equal(
@@ -271,8 +269,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((((*CxxVector::element((&mut tallies).bind_lvalue(), (0_usize))).mutated)
-            && (((*CxxVector::element((&mut tallies).bind_lvalue(), (1_usize))).seen) == (2)))
+        ((((*(tallies).element((0_usize))).mutated)
+            && (((*(tallies).element((1_usize))).seen) == (2)))
             && ((counters[(1) as usize].hits) == (3)))
     );
     let mut const_counters: *const Counter = (counters.as_mut_ptr()).cast_const();
@@ -289,7 +287,7 @@ unsafe fn main_0() -> i32 {
                 let __last = (temporary!(__tmp_17 = const_counters.offset((2) as isize)))
                     .bind_parameter_object()
                     .as_ptr();
-                let __out = (temporary!(__tmp_18 = CxxVector::begin((&mut tallies).bind_lvalue())))
+                let __out = (temporary!(__tmp_18 = (tallies).begin()))
                     .bind_parameter_object()
                     .as_ptr();
                 while NotEqualComparable::is_not_equal(
@@ -308,8 +306,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((!((*CxxVector::element((&mut tallies).bind_lvalue(), (0_usize))).mutated))
-            && (((*CxxVector::element((&mut tallies).bind_lvalue(), (1_usize))).seen) == (3)))
+        (((!((*(tallies).element((0_usize))).mutated))
+            && (((*(tallies).element((1_usize))).seen) == (3)))
             && ((counters[(1) as usize].hits) == (3)))
     );
     return 0;

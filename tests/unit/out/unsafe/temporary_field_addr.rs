@@ -85,10 +85,8 @@ pub unsafe fn sum_1(values: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
     let values = (values.as_ptr() as *const CxxVector<i32>);
     let mut total: i32 = 0;
     {
-        let mut __begin1: RandomAccessIterator<i32> =
-            CxxVector::begin_const((values).bind_lvalue_const());
-        let mut __end1: RandomAccessIterator<i32> =
-            CxxVector::end_const((values).bind_lvalue_const());
+        let mut __begin1: RandomAccessIterator<i32> = (*values).begin();
+        let mut __end1: RandomAccessIterator<i32> = (*values).end();
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
@@ -131,15 +129,12 @@ unsafe fn main_0() -> i32 {
     };
     let mut element: i32 = {
         temporary!(__tmp_2: Outer = ZeroInitialization::zero_init());
-        (*CxxVector::at(
-            (&mut (*temporary!(
-                __tmp_2,
-                make_0(&raw mut __tmp_2, LvalueRef::bind(&mut calls),)
-            ))
-            .values)
-                .bind_lvalue(),
-            (((calls) - (2)) as usize),
+        (*((*temporary!(
+            __tmp_2,
+            make_0(&raw mut __tmp_2, LvalueRef::bind(&mut calls),)
         ))
+        .values)
+            .at((((calls) - (2)) as usize)))
     };
     let mut length: usize = {
         temporary!(__tmp_3: Outer = ZeroInitialization::zero_init());

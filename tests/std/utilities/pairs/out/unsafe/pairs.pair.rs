@@ -73,11 +73,8 @@ pub unsafe fn test_1() {
     ));
     let mut copied: (CxxVector<i32>, i32) = (((values).clone()), (3));
     let _dtor_copied = DestroyGuard::new(&raw mut copied);
-    assert!(((CxxVector::size((&values).bind_lvalue_const())) == (2_usize)));
-    assert!(
-        (((CxxVector::size((&mut (copied).0).bind_lvalue_const())) == (2_usize))
-            && ((*CxxVector::element((&mut (copied).0).bind_lvalue(), (1_usize))) == (7)))
-    );
+    assert!((((values).size()) == (2_usize)));
+    assert!((((((copied).0).size()) == (2_usize)) && ((*((copied).0).element((1_usize))) == (7))));
     let mut referent: i32 = 5;
     let mut bound: (LvalueRef<Const<i32>>, libc::c_char) =
         ((&mut referent).bind_lvalue_const(), ('c' as libc::c_char));

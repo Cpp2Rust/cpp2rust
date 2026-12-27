@@ -11,29 +11,20 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, (CxxVector<i32>), |v| Constructor::construct(
-        (v.clone()),
-        ()
-    ));
+    object!(mut v, (CxxVector<i32>), |v| CxxVector::construct((v), ()));
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < 10) {
+        let mut i: i32 = 0;
+        'loop_: while (i < 10) {
             'for_body: {
-                CxxVector::push_back(
-                    (v.as_pointer()).bind_lvalue(),
-                    (i.as_pointer()).bind_lvalue_const(),
-                );
+                CxxVector::push_back((&mut v), (i));
             }
-            (*i.borrow_mut()).prefix_inc();
+            i.prefix_inc();
         }
     }
     let mut sum: i32 = 0;
     {
-        let __begin1: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
-            (v.as_pointer()).bind_lvalue(),
-        )));
-        let __end1: Value<RandomAccessIterator<i32>> =
-            Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())));
+        let __begin1: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new((v).begin()));
+        let __end1: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new((v).end()));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),

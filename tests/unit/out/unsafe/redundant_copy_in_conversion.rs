@@ -87,7 +87,7 @@ unsafe fn main_0() -> i32 {
     object!(middle, (RandomAccessIterator<u32>), |middle| {
         Addition::addition(
             (middle),
-            (&mut (CxxVector::begin((&mut values).bind_lvalue()))).bind_lvalue_const(),
+            (&mut ((values).begin())).bind_lvalue_const(),
             (&(1_isize)).bind_lvalue_const(),
         )
     });

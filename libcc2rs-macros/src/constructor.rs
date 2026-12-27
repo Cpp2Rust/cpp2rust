@@ -387,7 +387,7 @@ fn impl_memberwise(input: &DeriveInput, op: &str, is_unsafe: bool) -> TokenStrea
                 this: ::libcc2rs::LvalueRef<Self>,
                 src: #src_ty,
             ) -> ::libcc2rs::LvalueRef<Self> {
-                let src = src.as_pointer();
+                let src = src.const_cast();
                 #(#tr::#method(
                     ::libcc2rs::ReferenceBinding::bind_lvalue(::libcc2rs::field_ptr!(this.as_pointer(), #members)),
                     #marker::bind(::libcc2rs::field_ptr!(src, #members)),

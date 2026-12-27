@@ -7,8 +7,8 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_0() {
-    object!(v, (CxxVector<i32>), |v| Constructor::construct(
-        (v.clone()),
+    object!(mut v, (CxxVector<i32>), |v| CxxVector::construct(
+        (v),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 1, 3, 1,])))).decay()),
             5
@@ -16,24 +16,13 @@ pub fn test_0() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
+    assert!((CxxVector::erase_value((&mut v), (1)) == 3_usize));
     assert!(
-        (CxxVector::erase_value(
-            (v.as_pointer()).bind_lvalue(),
-            ((Rc::new(RefCell::new(1))).as_pointer()).bind_lvalue_const()
-        ) == 3_usize)
+        ((((v).size() == 2_usize) && (((v).element((0_usize)).read()) == 2))
+            && (((v).element((1_usize)).read()) == 3))
     );
-    assert!(
-        (((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 2_usize)
-            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).read()) == 2))
-            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).read()) == 3))
-    );
-    assert!(
-        (CxxVector::erase_value(
-            (v.as_pointer()).bind_lvalue(),
-            ((Rc::new(RefCell::new(4))).as_pointer()).bind_lvalue_const()
-        ) == 0_usize)
-    );
-    assert!((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 2_usize));
+    assert!((CxxVector::erase_value((&mut v), (4)) == 0_usize));
+    assert!(((v).size() == 2_usize));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -51,15 +40,15 @@ impl p1_erase_records_Item {
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_erase_records_Item>>,
     ) -> bool {
-        let this = this.as_pointer();
-        let other = other.as_pointer();
+        let this = this.const_cast();
+        let other = other.const_cast();
         return ({ this.with(|__s| __s.key) } == { other.with(|__s| __s.key) });
     }
 }
 pub fn test_1() {
-    object!(v, (CxxVector<p1_erase_records_Item>), |v| {
-        Constructor::construct(
-            (v.clone()),
+    object!(mut v, (CxxVector<p1_erase_records_Item>), |v| {
+        CxxVector::construct(
+            (v),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 ((Rc::new(RefCell::new(Box::<[_]>::from([
                     p1_erase_records_Item {
@@ -88,35 +77,31 @@ pub fn test_1() {
     });
     assert!(
         (CxxVector::erase_value(
-            (v.as_pointer()).bind_lvalue(),
+            (&mut v),
             ((Rc::new(RefCell::new(p1_erase_records_Item { key: 1, payload: 0 }))).as_pointer())
                 .bind_lvalue_const()
         ) == 2_usize)
     );
-    assert!((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 2_usize));
+    assert!(((v).size() == 2_usize));
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.key) == 2)
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize))
-                .with(|__s| __s.payload)
-                == 20))
+        (((v).element((0_usize)).with(|__s| __s.key) == 2)
+            && ((v).element((0_usize)).with(|__s| __s.payload) == 20))
     );
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).with(|__s| __s.key) == 3)
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize))
-                .with(|__s| __s.payload)
-                == 40))
+        (((v).element((1_usize)).with(|__s| __s.key) == 3)
+            && ((v).element((1_usize)).with(|__s| __s.payload) == 40))
     );
 }
 pub fn is_odd_2(value: LvalueRef<Const<i32>>) -> bool {
-    let value = value.as_pointer();
+    let value = value.const_cast();
     return (((value.read()) % 2) != 0);
 }
 pub fn is_negative_3(mut value: i32) -> bool {
     return (value < 0);
 }
 pub fn test_4() {
-    object!(v, (CxxVector<i32>), |v| Constructor::construct(
-        (v.clone()),
+    object!(mut v, (CxxVector<i32>), |v| CxxVector::construct(
+        (v),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4, 5,])))).decay()),
             5
@@ -126,7 +111,7 @@ pub fn test_4() {
     ));
     assert!(
         (CxxVector::erase_if(
-            (v.as_pointer()).bind_lvalue(),
+            (&mut v),
             ((Rc::new(RefCell::new(
                 FnPtr::<fn(LvalueRef<Const<i32>>) -> bool>::new(is_odd_2)
             )))
@@ -135,18 +120,17 @@ pub fn test_4() {
         ) == 3_usize)
     );
     assert!(
-        (((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 2_usize)
-            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).read()) == 2))
-            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).read()) == 4))
+        ((((v).size() == 2_usize) && (((v).element((0_usize)).read()) == 2))
+            && (((v).element((1_usize)).read()) == 4))
     );
     assert!(
         (CxxVector::erase_if(
-            (v.as_pointer()).bind_lvalue(),
+            (&mut v),
             ((Rc::new(RefCell::new(FnPtr::<fn(i32) -> bool>::new(is_negative_3)))).as_pointer())
                 .bind_parameter_object()
         ) == 0_usize)
     );
-    assert!((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 2_usize));
+    assert!(((v).size() == 2_usize));
 }
 #[derive(TypeTraits)]
 #[is_nothrow_move_constructible]
@@ -173,15 +157,15 @@ impl p2_erase_if_function_object_KeyIs {
         this: LvalueRef<Const<Self>>,
         item: LvalueRef<Const<p2_erase_if_function_object_Item>>,
     ) -> bool {
-        let this = this.as_pointer();
-        let item = item.as_pointer();
+        let this = this.const_cast();
+        let item = item.const_cast();
         return ({ item.with(|__s| __s.key) } == { this.with(|__s| __s.key) });
     }
 }
 pub fn test_5() {
-    object!(v, (CxxVector<p2_erase_if_function_object_Item>), |v| {
-        Constructor::construct(
-            (v.clone()),
+    object!(mut v, (CxxVector<p2_erase_if_function_object_Item>), |v| {
+        CxxVector::construct(
+            (v),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 ((Rc::new(RefCell::new(Box::<[_]>::from([
                     p2_erase_if_function_object_Item {
@@ -210,23 +194,19 @@ pub fn test_5() {
     });
     assert!(
         (CxxVector::erase_if(
-            (v.as_pointer()).bind_lvalue(),
+            (&mut v),
             ((Rc::new(RefCell::new(p2_erase_if_function_object_KeyIs { key: 1 }))).as_pointer())
                 .bind_parameter_object()
         ) == 2_usize)
     );
-    assert!((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 2_usize));
+    assert!(((v).size() == 2_usize));
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.key) == 2)
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize))
-                .with(|__s| __s.payload)
-                == 20))
+        (((v).element((0_usize)).with(|__s| __s.key) == 2)
+            && ((v).element((0_usize)).with(|__s| __s.payload) == 20))
     );
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).with(|__s| __s.key) == 3)
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize))
-                .with(|__s| __s.payload)
-                == 40))
+        (((v).element((1_usize)).with(|__s| __s.key) == 3)
+            && ((v).element((1_usize)).with(|__s| __s.payload) == 40))
     );
 }
 #[derive(TypeTraits)]
@@ -240,14 +220,14 @@ pub struct p2_erase_if_int_result_Remainder {
 }
 impl p2_erase_if_int_result_Remainder {
     pub fn operator_call(this: LvalueRef<Const<Self>>, value: LvalueRef<i32>) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         let value = value.as_pointer();
         return ({ (value.read()) } % { this.with(|__s| __s.divisor) });
     }
 }
 pub fn test_6() {
-    object!(v, (CxxVector<i32>), |v| Constructor::construct(
-        (v.clone()),
+    object!(mut v, (CxxVector<i32>), |v| CxxVector::construct(
+        (v),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([3, 4, 6, 7, 9,])))).decay()),
             5
@@ -257,7 +237,7 @@ pub fn test_6() {
     ));
     assert!(
         (CxxVector::erase_if(
-            (v.as_pointer()).bind_lvalue(),
+            (&mut v),
             ((Rc::new(RefCell::new(p2_erase_if_int_result_Remainder {
                 divisor: 3,
             })))
@@ -266,10 +246,9 @@ pub fn test_6() {
         ) == 2_usize)
     );
     assert!(
-        ((((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 3_usize)
-            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).read()) == 3))
-            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).read()) == 6))
-            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize)).read()) == 9))
+        (((((v).size() == 3_usize) && (((v).element((0_usize)).read()) == 3))
+            && (((v).element((1_usize)).read()) == 6))
+            && (((v).element((2_usize)).read()) == 9))
     );
 }
 pub fn main() {
@@ -289,8 +268,8 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>
 {
     type EqualResult = bool;
     fn equal(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
-        let a = a.as_pointer();
-        let b = b.as_pointer();
+        let a = a.const_cast();
+        let b = b.const_cast();
         __return.write(
             ({ Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
         );
@@ -329,14 +308,14 @@ impl Invocable<(LvalueRef<i32>,)> for p2_erase_if_int_result_Remainder {
 impl Constructor<(LvalueRef<Const<Self>>,)> for p1_erase_records_Item {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
-        let args = args.as_pointer();
+        let args = args.const_cast();
         __return.write(args.read());
     }
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for p2_erase_if_function_object_Item {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
-        let args = args.as_pointer();
+        let args = args.const_cast();
         __return.write(args.read());
     }
 }

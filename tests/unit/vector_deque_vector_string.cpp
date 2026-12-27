@@ -3,6 +3,10 @@
 #include <string>
 #include <vector>
 
+static void push(std::vector<std::string> &v, const std::string &s) {
+  v.push_back(s);
+}
+
 int main() {
   std::vector<std::deque<std::vector<std::string>>> v;
   v.emplace_back();
@@ -41,5 +45,16 @@ int main() {
   r = 5;
   std::deque<int>::const_reference c = d.back();
   assert(d.front() == 5 && c == 2);
+  std::deque<int> ints = d;
+  ints.front() = 7;
+  assert(ints.front() == 7 && ints.back() == 2 && d.front() == 5);
+
+  std::string text = "text";
+  push(row, text);
+  text[0] = 'n';
+  push(row, text);
+  push(row, row[3]);
+  assert(row.size() == 6 && row[3] == "text" && row[4] == "next");
+  assert(row[5] == "text" && row[5].size() == 4);
   return 0;
 }

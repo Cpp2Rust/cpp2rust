@@ -29,30 +29,30 @@ pub struct S {
 }
 impl S {
     pub fn operator_call_1(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return this.with(|__s| __s.v);
     }
     pub fn operator_call_2(this: LvalueRef<Const<Self>>, mut a: i32) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (this.with(|__s| __s.v) + a);
     }
     pub fn operator_call_3(this: LvalueRef<Const<Self>>, mut a: i32, mut b: i32) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return ((this.with(|__s| __s.v) + a) + b);
     }
     pub fn operator_comma(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> S {
-        let this = this.as_pointer();
-        let o = o.as_pointer();
+        let this = this.const_cast();
+        let o = o.const_cast();
         return S {
             v: ({ (this.with(|__s| __s.v) * 10) } + { o.with(|__s| __s.v) }),
         };
     }
     pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return this.with(|__s| __s.v);
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (this.with(|__s| __s.v) != 0);
     }
 }

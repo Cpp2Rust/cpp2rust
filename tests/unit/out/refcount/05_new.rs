@@ -20,7 +20,7 @@ pub struct A {}
 pub struct D {}
 impl D {
     pub fn operator_call(this: LvalueRef<Const<Self>>, mut ptr: Ptr<A>) {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         ptr.delete();
     }
 }

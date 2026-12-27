@@ -123,7 +123,7 @@ impl p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves {
         this: Ptr<Self>,
         _a0: LvalueRef<Const<p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves>>,
     ) {
-        let _a0 = _a0.as_pointer();
+        let _a0 = _a0.const_cast();
         (*copyCount_9.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn constructor_3(
@@ -148,7 +148,7 @@ impl p6_data_member_of_rvalue_is_xvalue_HoldsCounted {
         this: Ptr<Self>,
         _a0: LvalueRef<Const<p6_data_member_of_rvalue_is_xvalue_HoldsCounted>>,
     ) {
-        let _a0 = _a0.as_pointer();
+        let _a0 = _a0.const_cast();
         p6_data_member_of_rvalue_is_xvalue_CountsCopiesAndMoves::constructor_2(
             field_ptr!(this, member),
             LvalueRef::bind(field_ptr!(_a0, member)),

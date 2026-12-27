@@ -66,7 +66,7 @@ impl p7_1_class_prvalue_operands_S {
         (*constructed_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<p7_1_class_prvalue_operands_S>>) {
-        let other = other.as_pointer();
+        let other = other.const_cast();
         field!(this, value).write((other.with(|__s| __s.value) + 100));
         (*constructed_2.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -84,7 +84,7 @@ pub fn pick_4(__return: Ptr<p7_1_class_prvalue_operands_S>, mut first: bool) {
     return;
 }
 pub fn read_5(s: LvalueRef<Const<p7_1_class_prvalue_operands_S>>) -> i32 {
-    let s = s.as_pointer();
+    let s = s.const_cast();
     return s.with(|__s| __s.value);
 }
 #[derive(TypeTraits)]
@@ -109,7 +109,7 @@ impl p7_1_class_prvalue_operands_Holder {
         this: Ptr<Self>,
         _a0: LvalueRef<Const<p7_1_class_prvalue_operands_Holder>>,
     ) {
-        let _a0 = _a0.as_pointer();
+        let _a0 = _a0.const_cast();
         p7_1_class_prvalue_operands_S::constructor_2(
             field_ptr!(this, held),
             LvalueRef::bind(field_ptr!(_a0, held)),

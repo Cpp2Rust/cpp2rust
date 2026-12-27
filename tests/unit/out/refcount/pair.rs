@@ -37,9 +37,9 @@ fn main_0() -> i32 {
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2])));
     let mut n: u32 = 2_u32;
     object!(
-        const_ptr_pairs,
+        mut const_ptr_pairs,
         (CxxVector<(Value<Ptr<i32>>, Value<u64>)>),
-        |const_ptr_pairs| Constructor::construct((const_ptr_pairs.clone()), ((1_usize),))
+        |const_ptr_pairs| CxxVector::construct((const_ptr_pairs), ((1_usize),))
     );
     {
         temporary!(__tmp_1: Value<(Value<Ptr< i32 >>, Value<u32>) > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -51,8 +51,7 @@ fn main_0() -> i32 {
         ),)
         {
             (__tmp_0,) => AssignableFrom::assign_from(
-                (CxxVector::element((const_ptr_pairs.as_pointer()).bind_lvalue(), (0_usize)))
-                    .bind_lvalue(),
+                ((const_ptr_pairs).element((0_usize))).bind_lvalue(),
                 ((__tmp_0).clone()).bind_rvalue(),
             )
             .as_pointer(),
@@ -60,21 +59,14 @@ fn main_0() -> i32 {
     };
     assert!(
         ({
-            (((*(*CxxVector::element((const_ptr_pairs.as_pointer()).bind_lvalue(), (0_usize))
-                .upgrade()
-                .deref())
-            .0
-            .borrow())
+            (((*(*(const_ptr_pairs).element((0_usize)).upgrade().deref())
+                .0
+                .borrow())
             .read())
                 == 2)
-                && ((*(*CxxVector::element(
-                    (const_ptr_pairs.as_pointer()).bind_lvalue(),
-                    (0_usize),
-                )
-                .upgrade()
-                .deref())
-                .1
-                .borrow())
+                && ((*(*(const_ptr_pairs).element((0_usize)).upgrade().deref())
+                    .1
+                    .borrow())
                     == 2_u64)
         })
     );
@@ -197,7 +189,7 @@ fn main_0() -> i32 {
     .borrow_mut()) = 10_i64;
     assert!(({ ((pw.read()) == 10_i64) && ((*(*w.borrow()).1.borrow()) == 4_i64) }));
     object!(pairs, (CxxVector<(Value<i32>, Value<i32>)>), |pairs| {
-        Constructor::construct(
+        CxxVector::construct(
             (pairs.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 ((Rc::new(RefCell::new(Box::<[_]>::from([
@@ -211,10 +203,7 @@ fn main_0() -> i32 {
             .bind_parameter_object(),),
         )
     });
-    let mut first: Ptr<i32> =
-        ((*CxxVector::element((pairs.as_pointer()).bind_lvalue(), (0_usize))
-            .upgrade()
-            .deref())
+    let mut first: Ptr<i32> = ((*({ (*pairs.borrow()).element((0_usize)) }).upgrade().deref())
         .0
         .as_pointer());
     {
@@ -225,11 +214,10 @@ fn main_0() -> i32 {
                 __tmp_2,
                 Constructor::construct(
                     (__tmp_2.as_pointer()),
-                    (((Rc::new(RefCell::new(CxxVector::begin(
-                        (pairs.as_pointer()).bind_lvalue()
-                    ))))
-                    .as_pointer())
-                    .bind_lvalue_const(),)
+                    (
+                        (({ Rc::new(RefCell::new((*pairs.borrow()).begin())) }).as_pointer())
+                            .bind_lvalue_const(),
+                    )
                 )
             ))
             .bind_parameter_object(),
@@ -238,22 +226,18 @@ fn main_0() -> i32 {
     assert!(
         ({
             ((first.read()) == 3)
-                && ((*(*CxxVector::element((pairs.as_pointer()).bind_lvalue(), (0_usize))
-                    .upgrade()
-                    .deref())
-                .1
-                .borrow())
+                && ((*(*({ (*pairs.borrow()).element((0_usize)) }).upgrade().deref())
+                    .1
+                    .borrow())
                     == 4)
         })
     );
     first.write(5);
     assert!(
         ({
-            ((*(*CxxVector::element((pairs.as_pointer()).bind_lvalue(), (0_usize))
-                .upgrade()
-                .deref())
-            .0
-            .borrow())
+            ((*(*({ (*pairs.borrow()).element((0_usize)) }).upgrade().deref())
+                .0
+                .borrow())
                 == 5)
         })
     );

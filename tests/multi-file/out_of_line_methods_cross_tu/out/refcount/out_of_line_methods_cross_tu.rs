@@ -18,7 +18,7 @@ pub struct S {
 }
 impl S {
     pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return this.with(|__s| __s.v);
     }
 }
@@ -115,7 +115,7 @@ impl M {
         field!(this, v).write({ (*_a0.upgrade().deref()).v });
     }
     pub fn constructor_3(this: Ptr<Self>, o: LvalueRef<Const<M>>) {
-        let o = o.as_pointer();
+        let o = o.const_cast();
         field!(this, v).write((o.with(|__s| __s.v) + 1));
     }
 }

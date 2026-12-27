@@ -21,7 +21,7 @@ pub fn test_2() {
     assert!(({ ((*v.borrow()) == 7) }));
     ({ take_1(RvalueRef::bind((cr).clone())) });
     assert!(({ ((*v.borrow()) == 8) }));
-    object!(vec_, (CxxVector<i32>), |vec_| Constructor::construct(
+    object!(vec_, (CxxVector<i32>), |vec_| CxxVector::construct(
         (vec_.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1,])))).decay()),
@@ -31,11 +31,8 @@ pub fn test_2() {
         .bind_parameter_object(),)
     ));
     let cvec: Ptr<CxxVector<i32>> = vec_.as_pointer();
-    CxxVector::push_back_rvalue(
-        ((cvec).clone()).bind_lvalue(),
-        ((Rc::new(RefCell::new(2))).as_pointer()).bind_rvalue(),
-    );
-    assert!((CxxVector::size((vec_.as_pointer()).bind_lvalue_const()) == 2_usize));
+    CxxVector::push_back(((cvec).clone()).bind_lvalue(), (2));
+    assert!(({ ((*vec_.borrow()).size() == 2_usize) }));
 }
 pub fn main() {
     __cpp2rust_init_globals();

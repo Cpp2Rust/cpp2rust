@@ -43,7 +43,7 @@ impl Buffer {
         (*alive_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Buffer>>) {
-        let o = o.as_pointer();
+        let o = o.const_cast();
         field!(this, data).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
         field!(this, size).write(o.with(|__s| __s.size));
         {
@@ -86,7 +86,7 @@ impl Destructible for Buffer {
 impl CopyAssignable for Buffer {
     fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Buffer>>) -> LvalueRef<Buffer> {
         let this = this.as_pointer();
-        let o = o.as_pointer();
+        let o = o.const_cast();
         if (this == (o)) {
             return LvalueRef::bind((this).clone());
         }

@@ -28,11 +28,8 @@ unsafe fn main_0() -> i32 {
     let b: *const i32 = {
         temporary!(__tmp_0: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         ((foo_0(LvalueRef::bind(
-            &(*((Indirection::indirection(
-                (temporary!(__tmp_0 = CxxVector::begin((&mut v).bind_lvalue())))
-                    .bind_lvalue_const(),
-            ))
-            .as_ptr() as *mut i32)),
+            &(*((Indirection::indirection((temporary!(__tmp_0 = (v).begin())).bind_lvalue_const()))
+                .as_ptr() as *mut i32)),
         )))
         .as_ptr() as *const i32)
     };

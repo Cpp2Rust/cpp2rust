@@ -175,7 +175,7 @@ pub unsafe fn size_t_in_rules_3() {
                 __tmp_5,
                 Constructor::construct(
                     (&raw mut __tmp_5),
-                    ((&mut (CxxVector::begin((&mut v).bind_lvalue()))).bind_lvalue_const(),)
+                    ((&mut ((v).begin())).bind_lvalue_const(),)
                 )
             ))
             .bind_parameter_object(),
@@ -186,7 +186,7 @@ pub unsafe fn size_t_in_rules_3() {
         temporary!(__tmp_7: *mut i32 = ZeroInitialization::zero_init());
         {
             Constructor::construct((v2), ());
-            let mut __pos = CxxVector::<u64, CxxAllocator<u64>>::end((v2).bind_lvalue());
+            let mut __pos = (*(v2)).end();
             CxxVector::<u64, CxxAllocator<u64>>::insert_iterators(
                 (v2).bind_lvalue(),
                 ParameterObject::bind(&raw mut __pos),
@@ -196,24 +196,18 @@ pub unsafe fn size_t_in_rules_3() {
             );
         }
     });
-    assert!(
-        (((CxxVector::size((&mut v).bind_lvalue_const())) == (4_usize))
-            && ((*CxxVector::element((&mut v2).bind_lvalue(), (1_usize))) == (2_u64)))
-    );
+    assert!(((((v).size()) == (4_usize)) && ((*(v2).element((1_usize))) == (2_u64))));
     let mut k: usize = 9_usize;
-    CxxVector::push_back(
-        (&mut v).bind_lvalue(),
-        (&mut (k as u64)).bind_lvalue_const(),
-    );
+    CxxVector::push_back((&mut v).bind_lvalue(), (k as u64));
     &mut *CxxVector::emplace_back((&mut v).bind_lvalue(), (k as u64));
     {
         temporary!(__tmp_8: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
         temporary!(__tmp_9: RandomAccessIterator<u64> = ZeroInitialization::zero_init());
         {
-            let __it = (temporary!(__tmp_8 = CxxVector::begin((&mut v).bind_lvalue())))
+            let __it = (temporary!(__tmp_8 = (v).begin()))
                 .bind_parameter_object()
                 .as_ptr();
-            let __last = (temporary!(__tmp_9 = CxxVector::end((&mut v).bind_lvalue())))
+            let __last = (temporary!(__tmp_9 = (v).end()))
                 .bind_parameter_object()
                 .as_ptr();
             while NotEqualComparable::is_not_equal(
@@ -229,7 +223,7 @@ pub unsafe fn size_t_in_rules_3() {
         }
     };
     swap(
-        (&mut *CxxVector::element((&mut v).bind_lvalue(), (0_usize))).bind_lvalue(),
+        (&mut *(v).element((0_usize))).bind_lvalue(),
         ((&mut k as *mut usize).cast::<u64>()).bind_lvalue(),
     );
     let mut big: usize = {
@@ -237,7 +231,7 @@ pub unsafe fn size_t_in_rules_3() {
         (({
             temporary!(__tmp_10 = (k as u64));
             (*{
-                let __a: *const _ = (&mut *CxxVector::element((&mut v).bind_lvalue(), (1_usize)));
+                let __a: *const _ = (&mut *(v).element((1_usize)));
                 let __b: *const _ = (&mut __tmp_10);
                 if LessThanComparable::is_less(__a.bind_lvalue_const(), __b.bind_lvalue_const()) {
                     __b
@@ -247,10 +241,9 @@ pub unsafe fn size_t_in_rules_3() {
             })
         }) as usize)
     };
-    let elem: *mut usize =
-        &mut *(&raw mut (*CxxVector::element((&mut v).bind_lvalue(), (2_usize)))).cast::<usize>();
+    let elem: *mut usize = &mut *(&raw mut (*(v).element((2_usize)))).cast::<usize>();
     (*elem) = k;
-    k = ((*CxxVector::back((&mut v).bind_lvalue())) as usize);
+    k = ((*(v).back()) as usize);
     (m2).emplace(map_emplace_constructed::<
         (u64, u64),
         CxxAllocator<(u64, u64)>,
@@ -300,11 +293,11 @@ pub unsafe fn size_t_in_rules_3() {
                 __tmp_12,
                 Constructor::construct(
                     (&raw mut __tmp_12),
-                    ((&mut (CxxVector::begin((&mut v3).bind_lvalue()))).bind_lvalue_const(),)
+                    ((&mut ((v3).begin())).bind_lvalue_const(),)
                 )
             ))
             .bind_parameter_object(),
-            (&mut (k as u64)).bind_lvalue_const(),
+            (k as u64),
         )
     };
     CxxVector::resize_value(
@@ -319,10 +312,10 @@ pub unsafe fn size_t_in_rules_3() {
         assert!(
             (NotEqualComparable::is_not_equal(
                 (temporary!(__tmp_13, {
-                    let __it = (temporary!(__tmp_14 = CxxVector::begin((&mut v3).bind_lvalue())))
+                    let __it = (temporary!(__tmp_14 = (v3).begin()))
                         .bind_parameter_object()
                         .as_ptr();
-                    let __last = (temporary!(__tmp_15 = CxxVector::end((&mut v3).bind_lvalue())))
+                    let __last = (temporary!(__tmp_15 = (v3).end()))
                         .bind_parameter_object()
                         .as_ptr();
                     while NotEqualComparable::is_not_equal(
@@ -337,21 +330,15 @@ pub unsafe fn size_t_in_rules_3() {
                     Constructor::construct((&raw mut __tmp_13), (__it.bind_rvalue(),));
                 }))
                 .bind_lvalue_const(),
-                (&mut (CxxVector::end((&mut v3).bind_lvalue()))).bind_lvalue_const()
+                (&mut ((v3).end())).bind_lvalue_const()
             ))
         )
     };
-    assert!(
-        ((((CxxVector::size((&mut v3).bind_lvalue_const())) == (5_usize)) && ((big) >= (k)))
-            && ((((pk).1) as usize) == (k)))
-    );
+    assert!((((((v3).size()) == (5_usize)) && ((big) >= (k))) && ((((pk).1) as usize) == (k))));
     object!(
         ci,
         (RandomAccessIterator<u64>),
-        |ci| Constructor::construct(
-            (ci),
-            ((&mut (CxxVector::begin((&mut v).bind_lvalue()))).bind_lvalue_const(),)
-        )
+        |ci| Constructor::construct((ci), ((&mut ((v).begin())).bind_lvalue_const(),))
     );
     assert!(
         ((*((Indirection::indirection((&mut ci).bind_lvalue_const())).as_ptr() as *const u64))

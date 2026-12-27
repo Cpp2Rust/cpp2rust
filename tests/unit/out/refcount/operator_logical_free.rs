@@ -16,17 +16,17 @@ pub struct S {
     pub v: i32,
 }
 pub fn operator_not_0(a: LvalueRef<Const<S>>) -> bool {
-    let a = a.as_pointer();
+    let a = a.const_cast();
     return (a.with(|__s| __s.v) == 0);
 }
 pub fn operator_and_1(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> bool {
-    let a = a.as_pointer();
-    let b = b.as_pointer();
+    let a = a.const_cast();
+    let b = b.const_cast();
     return (a.with(|__s| __s.v) != 0) && (b.with(|__s| __s.v) != 0);
 }
 pub fn operator_or_2(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> bool {
-    let a = a.as_pointer();
-    let b = b.as_pointer();
+    let a = a.const_cast();
+    let b = b.const_cast();
     return (a.with(|__s| __s.v) != 0) || (b.with(|__s| __s.v) != 0);
 }
 pub fn main() {

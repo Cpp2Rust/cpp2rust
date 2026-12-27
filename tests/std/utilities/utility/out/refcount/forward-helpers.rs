@@ -27,7 +27,7 @@ impl p6_forward_like_Movable {
         field!(this, value).write(value);
     }
     pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<p6_forward_like_Movable>>) {
-        let other = other.as_pointer();
+        let other = other.const_cast();
         field!(this, value).write(other.with(|__s| __s.value));
     }
     pub fn constructor_3(this: Ptr<Self>, other: RvalueRef<p6_forward_like_Movable>) {
@@ -47,7 +47,7 @@ pub struct p6_forward_like_Holder {
 }
 impl p6_forward_like_Holder {
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<p6_forward_like_Holder>>) {
-        let _a0 = _a0.as_pointer();
+        let _a0 = _a0.const_cast();
         p6_forward_like_Movable::constructor_2(
             field_ptr!(this, member),
             LvalueRef::bind(field_ptr!(_a0, member)),
@@ -124,8 +124,8 @@ pub fn test_4() {
         p9_move_Movable::constructor_2(RvalueRef::bind(source.as_pointer()))
     );
     assert!((({ (*destination.borrow()).value } == 3) && ({ (*source.borrow()).value } == 0)));
-    object!(strings, (CxxVector<Vec<i8>>), |strings| {
-        Constructor::construct((strings.clone()), ())
+    object!(mut strings, (CxxVector<Vec<i8>>), |strings| {
+        CxxVector::construct((strings), ())
     });
     let text: Value<Vec<i8>> = Rc::new(RefCell::new({
         let mut __bytes = (Ptr::<i8>::from_string_literal(b"text")).to_c_bytes();
@@ -133,17 +133,10 @@ pub fn test_4() {
         __bytes
     }));
     let _dtor_text = DestroyGuard::new(&text);
-    CxxVector::push_back_rvalue(
-        (strings.as_pointer()).bind_lvalue(),
-        (text.as_pointer()).bind_rvalue(),
-    );
+    CxxVector::push_back((&mut strings), (text.as_pointer()).bind_rvalue());
     assert!(
         ({
-            match (CxxVector::element(
-                (strings.as_pointer()).bind_lvalue(),
-                (0_usize),
-            ),)
-            {
+            match ((strings).element((0_usize)),) {
                 (__tmp_0,) => (Ptr::<i8>::from_string_literal(b"text")).with_c_str(|__s| {
                     (*__tmp_0.upgrade().deref())
                         [..(*__tmp_0.upgrade().deref()).len().saturating_sub(1)]
@@ -172,7 +165,7 @@ impl p10_forward_in_template_A {
         field!(this, moves).write(0);
     }
     pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<p10_forward_in_template_A>>) {
-        let other = other.as_pointer();
+        let other = other.const_cast();
         field!(this, value).write(other.with(|__s| __s.value));
         field!(this, copies).write((other.with(|__s| __s.copies) + 1));
         field!(this, moves).write(0);
@@ -237,7 +230,7 @@ impl p11_move_if_noexcept_NoexceptMove {
         this: Ptr<Self>,
         other: LvalueRef<Const<p11_move_if_noexcept_NoexceptMove>>,
     ) {
-        let other = other.as_pointer();
+        let other = other.const_cast();
         field!(this, value).write(other.with(|__s| __s.value));
     }
     pub fn constructor_3(this: Ptr<Self>, other: RvalueRef<p11_move_if_noexcept_NoexceptMove>) {
@@ -262,7 +255,7 @@ impl p11_move_if_noexcept_ThrowingMove {
         this: Ptr<Self>,
         other: LvalueRef<Const<p11_move_if_noexcept_ThrowingMove>>,
     ) {
-        let other = other.as_pointer();
+        let other = other.const_cast();
         field!(this, value).write(other.with(|__s| __s.value));
     }
     pub fn constructor_3(this: Ptr<Self>, other: RvalueRef<p11_move_if_noexcept_ThrowingMove>) {

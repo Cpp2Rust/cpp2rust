@@ -239,18 +239,18 @@ pub unsafe fn test_20() {
         )
     ));
     stable_sort(
-        (&mut (CxxVector::begin((&mut values).bind_lvalue()))).bind_parameter_object(),
-        (&mut (CxxVector::end((&mut values).bind_lvalue()))).bind_parameter_object(),
+        (&mut ((values).begin())).bind_parameter_object(),
+        (&mut ((values).end())).bind_parameter_object(),
         (&mut (Some(
             descending_19 as unsafe fn(LvalueRef<Const<i32>>, LvalueRef<Const<i32>>) -> bool,
         )))
             .bind_parameter_object(),
     );
-    assert!(((*CxxVector::element((&mut values).bind_lvalue(), (0_usize))) == (5)));
-    assert!(((*CxxVector::element((&mut values).bind_lvalue(), (1_usize))) == (4)));
-    assert!(((*CxxVector::element((&mut values).bind_lvalue(), (2_usize))) == (3)));
-    assert!(((*CxxVector::element((&mut values).bind_lvalue(), (3_usize))) == (1)));
-    assert!(((*CxxVector::element((&mut values).bind_lvalue(), (4_usize))) == (-1_i32)));
+    assert!(((*(values).element((0_usize))) == (5)));
+    assert!(((*(values).element((1_usize))) == (4)));
+    assert!(((*(values).element((2_usize))) == (3)));
+    assert!(((*(values).element((3_usize))) == (1)));
+    assert!(((*(values).element((4_usize))) == (-1_i32)));
     {
         temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());

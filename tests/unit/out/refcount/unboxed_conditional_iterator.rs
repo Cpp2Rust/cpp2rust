@@ -40,15 +40,15 @@ pub fn assign_2(mut c: bool, mut v: i32) -> i32 {
     return (((*a.borrow()) * 10) + (*b.borrow()));
 }
 pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
-    object!(items, (CxxVector<u32>), |items| Constructor::construct(
-        (items.clone()),
+    object!(mut items, (CxxVector<u32>), |items| CxxVector::construct(
+        (items),
         ((len as usize),)
     ));
     {
         let mut i: u32 = 0_u32;
         'loop_: while (i < len) {
             'for_body: {
-                CxxVector::element((items.as_pointer()).bind_lvalue(), (i as usize)).write(i);
+                (items).element((i as usize)).write(i);
             }
             i.prefix_inc();
         }
@@ -61,24 +61,17 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                     temporary!(__tmp_0: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     temporary!(__tmp_1: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     {
-                        let __it = (temporary!(
-                            __tmp_0 = Rc::new(RefCell::new(CxxVector::begin(
-                                (items.as_pointer()).bind_lvalue()
-                            )))
-                        ))
-                        .bind_parameter_object();
-                        let __last = (temporary!(
-                            __tmp_1 = Rc::new(RefCell::new(CxxVector::end(
-                                (items.as_pointer()).bind_lvalue()
-                            )))
-                        ))
-                        .bind_parameter_object();
+                        let __it = (temporary!(__tmp_0 = Rc::new(RefCell::new((items).begin()))))
+                            .bind_parameter_object();
+                        let __last = (temporary!(__tmp_1 = Rc::new(RefCell::new((items).end()))))
+                            .bind_parameter_object();
+                        let __value = <u32>::reference_from((elem!(sigma, i).read()));
                         while NotEqualComparable::is_not_equal(
                             __it.as_pointer().bind_lvalue_const(),
                             __last.as_pointer().bind_lvalue_const(),
                         ) && !Cpp17EqualityComparable::is_equal(
                             Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
-                            (sigma.offset((i) as isize)).clone().bind_lvalue_const(),
+                            __value.clone(),
                         ) {
                             PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                         }
@@ -88,37 +81,29 @@ pub fn lehmer_3(mut sigma: Ptr<u32>, mut len: u32, mut code: Ptr<u32>) {
                 assert!(
                     (NotEqualComparable::is_not_equal(
                         (it.as_pointer()).bind_lvalue_const(),
-                        ((Rc::new(RefCell::new(CxxVector::end(
-                            (items.as_pointer()).bind_lvalue()
-                        ))))
-                        .as_pointer())
-                        .bind_lvalue_const()
+                        ((Rc::new(RefCell::new((items).end()))).as_pointer()).bind_lvalue_const()
                     ))
                 );
                 {
                     temporary!(__tmp_3: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                    let __rhs = ((match (temporary!(
-                        __tmp_3 = Rc::new(RefCell::new(CxxVector::begin(
-                            (items.as_pointer()).bind_lvalue()
-                        )))
-                    ),)
-                    {
-                        (__tmp_2,) => {
-                            let __r: Value<isize> = Rc::new(RefCell::new(0));
-                            Subtraction::subtraction(
-                                __r.as_pointer(),
-                                (it.as_pointer()).bind_lvalue_const(),
-                                ((__tmp_2).clone()).bind_lvalue_const(),
-                            );
-                            __r.as_pointer().read()
-                        }
-                    }) as u32);
+                    let __rhs =
+                        ((match (temporary!(__tmp_3 = Rc::new(RefCell::new((items).begin()))),) {
+                            (__tmp_2,) => {
+                                let __r: Value<isize> = Rc::new(RefCell::new(0));
+                                Subtraction::subtraction(
+                                    __r.as_pointer(),
+                                    (it.as_pointer()).bind_lvalue_const(),
+                                    ((__tmp_2).clone()).bind_lvalue_const(),
+                                );
+                                __r.as_pointer().read()
+                            }
+                        }) as u32);
                     elem!(code, i).write(__rhs)
                 };
                 {
                     temporary!(__tmp_4: Value<RandomAccessIterator<u32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     CxxVector::erase(
-                        (items.as_pointer()).bind_lvalue(),
+                        (&mut items),
                         (temporary!(
                             __tmp_4,
                             Constructor::construct(
@@ -139,10 +124,10 @@ pub fn sum_4(v: LvalueRef<CxxVector<i32>>) -> i32 {
     let mut s: i32 = 0;
     {
         let it: Value<RandomAccessIterator<i32>> =
-            Rc::new(RefCell::new(CxxVector::begin(((v).clone()).bind_lvalue())));
+            Rc::new(RefCell::new((*v.upgrade().deref()).begin()));
         'loop_: while NotEqualComparable::is_not_equal(
             (it.as_pointer()).bind_lvalue_const(),
-            ((Rc::new(RefCell::new(CxxVector::end(((v).clone()).bind_lvalue())))).as_pointer())
+            (({ Rc::new(RefCell::new((*v.upgrade().deref()).end())) }).as_pointer())
                 .bind_lvalue_const(),
         ) {
             'for_body: {
@@ -180,7 +165,7 @@ fn main_0() -> i32 {
                 && ((*code.borrow())[(3) as usize] == 0_u32)
         })
     );
-    object!(v, (CxxVector<i32>), |v| Constructor::construct(
+    object!(v, (CxxVector<i32>), |v| CxxVector::construct(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay()),

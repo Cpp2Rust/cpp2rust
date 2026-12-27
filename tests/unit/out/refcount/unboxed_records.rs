@@ -68,14 +68,14 @@ pub fn set_0(mut p: Ptr<i32>, mut v: i32) {
     p.write(v);
 }
 pub fn get_1(c: LvalueRef<Const<Cookie>>) -> i32 {
-    let c = c.as_pointer();
+    let c = c.const_cast();
     return c.with(|__s| __s.x);
 }
 pub fn first_2(mut p: Ptr<i32>) -> i32 {
     return (elem!(p, 0).read());
 }
 pub fn consume_3(cookie: LvalueRef<Const<Cookie>>) -> i32 {
-    let cookie = cookie.as_pointer();
+    let cookie = cookie.const_cast();
     let mut c: Cookie = cookie.read();
     let mut sum: i32 = 0;
     {

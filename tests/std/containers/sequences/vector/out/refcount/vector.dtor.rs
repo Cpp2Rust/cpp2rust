@@ -39,20 +39,20 @@ pub struct Holder {
 impl Holder {
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Holder>) {
         let _a0 = _a0.as_pointer();
-        Constructor::construct(
+        CxxVector::construct(
             (field_ptr!(this, items)),
             ((field_ptr!(_a0, items)).bind_rvalue(),),
         );
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        Constructor::construct((field_ptr!(this, items)), ());
+        CxxVector::construct((field_ptr!(this, items)), ());
     }
 }
 pub fn test_1() {
     destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     {
-        object!(v, (CxxVector<Counted>), |v| Constructor::construct(
-            (v.clone()),
+        object!(mut v, (CxxVector<Counted>), |v| CxxVector::construct(
+            (v),
             ((3_usize),)
         ));
         assert!((destroyed_0.with(|rc| *rc.borrow()) == 0));
@@ -62,7 +62,7 @@ pub fn test_1() {
 pub fn test_2() {
     {
         object!(h, (Holder), |h| {
-            Constructor::construct((field_ptr!(h.clone(), items)), ((2_usize),));
+            CxxVector::construct((field_ptr!(h.clone(), items)), ((2_usize),));
         });
         destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     }
@@ -72,7 +72,7 @@ pub fn test_3() {
     destroyed_0.with(|rc| *rc.borrow_mut() = 0);
     let mut p: Ptr<CxxVector<Counted>> = {
         let __p = Ptr::alloc(<CxxVector<Counted>>::zero_init());
-        Constructor::construct((__p.clone()), ((4_usize),));
+        CxxVector::construct((__p.clone()), ((4_usize),));
         __p
     };
     assert!((destroyed_0.with(|rc| *rc.borrow()) == 0));
@@ -93,7 +93,7 @@ fn main_0() -> i32 {
 impl Constructor<(LvalueRef<Const<Self>>,)> for Counted {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
-        let args = args.as_pointer();
+        let args = args.const_cast();
         __return.write((*args.upgrade().deref()).clone());
     }
 }

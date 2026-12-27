@@ -17,52 +17,52 @@ pub struct S {
 }
 impl S {
     pub fn operator_eq(this: LvalueRef<Const<Self>>, mut o: i32) -> bool {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (this.with(|__s| __s.v) == o);
     }
     pub fn operator_ne(this: LvalueRef<Const<Self>>, mut o: i32) -> bool {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (this.with(|__s| __s.v) != o);
     }
     pub fn operator_lt(this: LvalueRef<Const<Self>>, mut o: i32) -> bool {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (this.with(|__s| __s.v) < o);
     }
     pub fn operator_gt(this: LvalueRef<Const<Self>>, mut o: f64) -> bool {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return ((this.with(|__s| __s.v) as f64) > o);
     }
     pub fn operator_le(this: LvalueRef<Const<Self>>, mut o: i64) -> bool {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return ((this.with(|__s| __s.v) as i64) <= o);
     }
     pub fn operator_ge(this: LvalueRef<Const<Self>>, mut o: Ptr<i8>) -> bool {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return ({ this.with(|__s| __s.v) } >= { (((o.read()) as i32) - (('0' as i8) as i32)) });
     }
 }
 pub fn operator_eq_0(mut a: i32, b: LvalueRef<Const<S>>) -> bool {
-    let b = b.as_pointer();
+    let b = b.const_cast();
     return ({ a } == { b.with(|__s| __s.v) });
 }
 pub fn operator_ne_1(mut a: i32, b: LvalueRef<Const<S>>) -> bool {
-    let b = b.as_pointer();
+    let b = b.const_cast();
     return ({ a } != { b.with(|__s| __s.v) });
 }
 pub fn operator_lt_2(mut a: i32, b: LvalueRef<Const<S>>) -> bool {
-    let b = b.as_pointer();
+    let b = b.const_cast();
     return ({ a } < { b.with(|__s| __s.v) });
 }
 pub fn operator_gt_3(mut a: f64, b: LvalueRef<Const<S>>) -> bool {
-    let b = b.as_pointer();
+    let b = b.const_cast();
     return ({ a } > { (b.with(|__s| __s.v) as f64) });
 }
 pub fn operator_le_4(mut a: i64, b: LvalueRef<Const<S>>) -> bool {
-    let b = b.as_pointer();
+    let b = b.const_cast();
     return ({ a } <= { (b.with(|__s| __s.v) as i64) });
 }
 pub fn operator_ge_5(mut a: Ptr<i8>, b: LvalueRef<Const<S>>) -> bool {
-    let b = b.as_pointer();
+    let b = b.const_cast();
     return ({ (((a.read()) as i32) - (('0' as i8) as i32)) } >= { b.with(|__s| __s.v) });
 }
 pub fn operator_lt_6(a: LvalueRef<S>, mut b: i32) -> bool {

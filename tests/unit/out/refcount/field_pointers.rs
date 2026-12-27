@@ -63,14 +63,14 @@ impl Outer {
         return (array_elem!(this, buf, field!(this, x).with_mut(|__v| __v.postfix_inc())).read());
     }
     pub fn sum(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (this.with(|__s| __s.x) + this.with(|__s| __s.inner.a));
     }
     pub fn push(this: LvalueRef<Self>, mut k: i32) {
         let this = this.as_pointer();
-        CxxVector::push_back_rvalue(
+        CxxVector::push_back(
             (field_ptr!(this, v)).bind_lvalue(),
-            ((Rc::new(RefCell::new((k + this.with(|__s| __s.x))))).as_pointer()).bind_rvalue(),
+            (k + this.with(|__s| __s.x)),
         );
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Outer>) {
@@ -80,7 +80,7 @@ impl Outer {
         field!(this, items).write(Box::<[_]>::from(std::array::from_fn::<_, 3, _>(
             |__i: usize| ((*_a0.upgrade().deref()).items[(__i) as usize]).clone(),
         )));
-        Constructor::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
+        CxxVector::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
         field!(this, cursor).write({ (*_a0.upgrade().deref()).cursor.clone() });
         field!(this, buf).write(Box::<[_]>::from(std::array::from_fn::<_, 4, _>(
             |__i: usize| (*_a0.upgrade().deref()).buf[(__i) as usize],
@@ -90,7 +90,7 @@ impl Outer {
         field!(this, x).write(0_i32);
         field!(this, inner).write(<Inner>::default());
         field!(this, items).write((0..3).map(|_| <Inner>::default()).collect::<Box<[Inner]>>());
-        Constructor::construct((field_ptr!(this, v)), ());
+        CxxVector::construct((field_ptr!(this, v)), ());
         field!(this, cursor).write(Ptr::<i32>::null());
         field!(this, buf).write((0..4).map(|_| 0_i32).collect::<Box<[i32]>>());
     }
@@ -115,7 +115,7 @@ fn main_0() -> i32 {
             <Inner>::default(),
             <Inner>::default(),
         ]));
-        Constructor::construct((field_ptr!(o.clone(), v)), ());
+        CxxVector::construct((field_ptr!(o.clone(), v)), ());
         (field_ptr!(o.clone(), cursor)).write(Ptr::<i32>::null());
         (field_ptr!(o.clone(), buf)).write(Box::<[_]>::from([0; 4]));
     });
@@ -180,10 +180,10 @@ fn main_0() -> i32 {
     assert!(({ (*o.borrow()).x } == 4));
     ({ Outer::push(LvalueRef::bind(o.as_pointer()), { (*o.borrow()).inner.a }) });
     assert!(
-        ((CxxVector::size((field_ptr!(o.as_pointer(), v)).bind_lvalue_const()) == 1_usize)
-            && ((CxxVector::element((field_ptr!(o.as_pointer(), v)).bind_lvalue(), (0_usize))
-                .read())
-                == 7))
+        ({
+            (((*o.borrow()).v).size() == 1_usize)
+                && ((({ ((*o.borrow()).v).element((0_usize)) }).read()) == 7)
+        })
     );
     assert!((({ Outer::sum(LvalueRef::bind(o.as_pointer()),) }) == 7));
     let y: Value<i32> = Rc::new(RefCell::new(0));

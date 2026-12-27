@@ -23,7 +23,7 @@ impl p1_1_parameter_hides_member_in_constructor_HasMemberNamedLikeParameter {
         assert!((this.with(|__s| __s.amount) == 5));
     }
     pub fn add(this: LvalueRef<Const<Self>>, mut amount: i32) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (this.with(|__s| __s.amount) + amount);
     }
 }

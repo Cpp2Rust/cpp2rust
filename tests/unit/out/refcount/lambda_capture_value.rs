@@ -18,7 +18,7 @@ pub struct S {
     pub y: i32,
 }
 pub fn read_0(v: LvalueRef<Const<i32>>) -> i32 {
-    let v = v.as_pointer();
+    let v = v.const_cast();
     return (v.read());
 }
 pub fn main() {

@@ -430,9 +430,7 @@ impl p4_pointer_into_argument_temporary_Text {
             temporary!(__tmp_20: *const libc::c_char = ZeroInitialization::zero_init());
             {
                 Constructor::construct((&raw mut (*this).chars), ());
-                let mut __pos = CxxVector::<libc::c_char, CxxAllocator<libc::c_char>>::end(
-                    (&raw mut (*this).chars).bind_lvalue(),
-                );
+                let mut __pos = (*(&raw mut (*this).chars)).end();
                 CxxVector::<libc::c_char, CxxAllocator<libc::c_char>>::insert_iterators(
                     (&raw mut (*this).chars).bind_lvalue(),
                     ParameterObject::bind(&raw mut __pos),
@@ -444,7 +442,7 @@ impl p4_pointer_into_argument_temporary_Text {
     }
     pub unsafe fn data(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
         let this = (this.as_ptr() as *const p4_pointer_into_argument_temporary_Text);
-        return CxxVector::data_const((&(*this).chars).bind_lvalue_const());
+        return ((*this).chars).data();
     }
     pub unsafe fn constructor_4(
         this: *mut Self,
@@ -1085,21 +1083,18 @@ pub unsafe fn test_50() {
         CxxVector::reserve((&mut values).bind_lvalue(), (1_usize));
         {
             temporary!(__tmp_60: Tracked = ZeroInitialization::zero_init());
-            CxxVector::push_back_rvalue(
+            CxxVector::push_back(
                 (&mut values).bind_lvalue(),
                 (temporary!(__tmp_60, Tracked::constructor_1(&raw mut __tmp_60, 3))).bind_rvalue(),
             )
         };
-        assert!(
-            (((count_4()) == (1))
-                && (((*CxxVector::element((&mut values).bind_lvalue(), (0_usize))).id) == (3)))
-        );
+        assert!((((count_4()) == (1)) && (((*(values).element((0_usize))).id) == (3))));
         object!(numbers, (CxxVector<i32>), |numbers| Constructor::construct(
             (numbers),
             ()
         ));
-        CxxVector::push_back_rvalue((&mut numbers).bind_lvalue(), (&mut (5)).bind_rvalue());
-        assert!(((*CxxVector::element((&mut numbers).bind_lvalue(), (0_usize))) == (5)));
+        CxxVector::push_back((&mut numbers).bind_lvalue(), (5));
+        assert!(((*(numbers).element((0_usize))) == (5)));
     }
     assert!(((count_4()) == (2)));
 }

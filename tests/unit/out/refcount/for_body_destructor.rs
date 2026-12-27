@@ -18,7 +18,7 @@ pub struct Guard {
 }
 impl Guard {
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (this.with(|__s| __s.digit) != 0);
     }
 }

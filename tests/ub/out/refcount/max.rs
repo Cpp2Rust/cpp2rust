@@ -12,42 +12,22 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let a: Ptr<i32> = {
+        temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match (
-            temporary!(__tmp_1 = Rc::new(RefCell::new(1))),
-            temporary!(__tmp_3 = Rc::new(RefCell::new(2))),
-        ) {
-            (__tmp_0, __tmp_2) => {
-                if LessThanComparable::is_less(
-                    ((__tmp_2).clone()).clone().bind_lvalue_const(),
-                    ((__tmp_0).clone()).clone().bind_lvalue_const(),
-                ) {
-                    ((__tmp_2).clone())
-                } else {
-                    ((__tmp_0).clone())
-                }
-            }
-        }
+        (libcc2rs::min(
+            (temporary!(__tmp_0 = Rc::new(RefCell::new(1)))).bind_lvalue_const(),
+            (temporary!(__tmp_1 = Rc::new(RefCell::new(2)))).bind_lvalue_const(),
+        ))
+        .const_cast()
     };
     let b: Ptr<i32> = {
-        temporary!(__tmp_5: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_7: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        match (
-            temporary!(__tmp_5 = Rc::new(RefCell::new(1))),
-            temporary!(__tmp_7 = Rc::new(RefCell::new(2))),
-        ) {
-            (__tmp_4, __tmp_6) => {
-                if LessThanComparable::is_less(
-                    ((__tmp_4).clone()).clone().bind_lvalue_const(),
-                    ((__tmp_6).clone()).clone().bind_lvalue_const(),
-                ) {
-                    ((__tmp_6).clone())
-                } else {
-                    ((__tmp_4).clone())
-                }
-            }
-        }
+        temporary!(__tmp_2: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_3: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        (libcc2rs::max(
+            (temporary!(__tmp_2 = Rc::new(RefCell::new(1)))).bind_lvalue_const(),
+            (temporary!(__tmp_3 = Rc::new(RefCell::new(2)))).bind_lvalue_const(),
+        ))
+        .const_cast()
     };
     return (({ (a.read()) } == { (b.read()) }) as i32);
 }

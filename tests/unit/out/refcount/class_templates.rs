@@ -19,16 +19,16 @@ pub struct MyContainer_int_ {
 }
 impl MyContainer_int_ {
     pub fn empty(this: LvalueRef<Const<Self>>) -> bool {
-        let this = this.as_pointer();
-        return CxxVector::empty((field_ptr!(this, vec_)).bind_lvalue_const());
+        let this = this.const_cast();
+        return ((*this.upgrade().deref()).vec_).empty();
     }
     pub fn size(this: LvalueRef<Const<Self>>) -> usize {
-        let this = this.as_pointer();
-        return CxxVector::size((field_ptr!(this, vec_)).bind_lvalue_const());
+        let this = this.const_cast();
+        return ((*this.upgrade().deref()).vec_).size();
     }
     pub fn back_4(this: LvalueRef<Self>) -> LvalueRef<i32> {
         let this = this.as_pointer();
-        return LvalueRef::bind(CxxVector::back((field_ptr!(this, vec_)).bind_lvalue()));
+        return LvalueRef::bind(({ ((*this.upgrade().deref()).vec_).back() }));
     }
     pub fn pop_back(this: LvalueRef<Self>) {
         let this = this.as_pointer();
@@ -37,21 +37,18 @@ impl MyContainer_int_ {
     }
     pub fn push_back(this: LvalueRef<Self>, item: LvalueRef<Const<i32>>) {
         let this = this.as_pointer();
-        let item = item.as_pointer();
-        CxxVector::push_back(
-            (field_ptr!(this, vec_)).bind_lvalue(),
-            ((item).clone()).bind_lvalue_const(),
-        );
+        let item = item.const_cast();
+        CxxVector::push_back((field_ptr!(this, vec_)).bind_lvalue(), (item.read()));
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<MyContainer_int_>) {
         let _a0 = _a0.as_pointer();
-        Constructor::construct(
+        CxxVector::construct(
             (field_ptr!(this, vec_)),
             ((field_ptr!(_a0, vec_)).bind_rvalue(),),
         );
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        Constructor::construct((field_ptr!(this, vec_)), ());
+        CxxVector::construct((field_ptr!(this, vec_)), ());
     }
 }
 #[derive(TypeTraits)]
@@ -67,16 +64,16 @@ pub struct MyContainer_char_ {
 }
 impl MyContainer_char_ {
     pub fn empty(this: LvalueRef<Const<Self>>) -> bool {
-        let this = this.as_pointer();
-        return CxxVector::empty((field_ptr!(this, vec_)).bind_lvalue_const());
+        let this = this.const_cast();
+        return ((*this.upgrade().deref()).vec_).empty();
     }
     pub fn size(this: LvalueRef<Const<Self>>) -> usize {
-        let this = this.as_pointer();
-        return CxxVector::size((field_ptr!(this, vec_)).bind_lvalue_const());
+        let this = this.const_cast();
+        return ((*this.upgrade().deref()).vec_).size();
     }
     pub fn back_4(this: LvalueRef<Self>) -> LvalueRef<i8> {
         let this = this.as_pointer();
-        return LvalueRef::bind(CxxVector::back((field_ptr!(this, vec_)).bind_lvalue()));
+        return LvalueRef::bind(({ ((*this.upgrade().deref()).vec_).back() }));
     }
     pub fn pop_back(this: LvalueRef<Self>) {
         let this = this.as_pointer();
@@ -85,21 +82,18 @@ impl MyContainer_char_ {
     }
     pub fn push_back(this: LvalueRef<Self>, item: LvalueRef<Const<i8>>) {
         let this = this.as_pointer();
-        let item = item.as_pointer();
-        CxxVector::push_back(
-            (field_ptr!(this, vec_)).bind_lvalue(),
-            ((item).clone()).bind_lvalue_const(),
-        );
+        let item = item.const_cast();
+        CxxVector::push_back((field_ptr!(this, vec_)).bind_lvalue(), (item.read()));
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<MyContainer_char_>) {
         let _a0 = _a0.as_pointer();
-        Constructor::construct(
+        CxxVector::construct(
             (field_ptr!(this, vec_)),
             ((field_ptr!(_a0, vec_)).bind_rvalue(),),
         );
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        Constructor::construct((field_ptr!(this, vec_)), ());
+        CxxVector::construct((field_ptr!(this, vec_)), ());
     }
 }
 #[derive(TypeTraits)]
@@ -115,16 +109,16 @@ pub struct MyContainer_float_ {
 }
 impl MyContainer_float_ {
     pub fn empty(this: LvalueRef<Const<Self>>) -> bool {
-        let this = this.as_pointer();
-        return CxxVector::empty((field_ptr!(this, vec_)).bind_lvalue_const());
+        let this = this.const_cast();
+        return ((*this.upgrade().deref()).vec_).empty();
     }
     pub fn size(this: LvalueRef<Const<Self>>) -> usize {
-        let this = this.as_pointer();
-        return CxxVector::size((field_ptr!(this, vec_)).bind_lvalue_const());
+        let this = this.const_cast();
+        return ((*this.upgrade().deref()).vec_).size();
     }
     pub fn back_4(this: LvalueRef<Self>) -> LvalueRef<f32> {
         let this = this.as_pointer();
-        return LvalueRef::bind(CxxVector::back((field_ptr!(this, vec_)).bind_lvalue()));
+        return LvalueRef::bind(({ ((*this.upgrade().deref()).vec_).back() }));
     }
     pub fn pop_back(this: LvalueRef<Self>) {
         let this = this.as_pointer();
@@ -133,21 +127,18 @@ impl MyContainer_float_ {
     }
     pub fn push_back(this: LvalueRef<Self>, item: LvalueRef<Const<f32>>) {
         let this = this.as_pointer();
-        let item = item.as_pointer();
-        CxxVector::push_back(
-            (field_ptr!(this, vec_)).bind_lvalue(),
-            ((item).clone()).bind_lvalue_const(),
-        );
+        let item = item.const_cast();
+        CxxVector::push_back((field_ptr!(this, vec_)).bind_lvalue(), (item.read()));
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<MyContainer_float_>) {
         let _a0 = _a0.as_pointer();
-        Constructor::construct(
+        CxxVector::construct(
             (field_ptr!(this, vec_)),
             ((field_ptr!(_a0, vec_)).bind_rvalue(),),
         );
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        Constructor::construct((field_ptr!(this, vec_)), ());
+        CxxVector::construct((field_ptr!(this, vec_)), ());
     }
 }
 #[derive(TypeTraits)]
@@ -164,7 +155,7 @@ impl Boxed_short_ {
         return (((v as i32) + (v as i32)) as i16);
     }
     pub fn plus(this: LvalueRef<Const<Self>>, mut other: i16) -> i16 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (((this.with(|__s| __s.value) as i32) + (other as i32)) as i16);
     }
 }
@@ -182,7 +173,7 @@ impl Boxed_int_ {
         return (v + v);
     }
     pub fn plus(this: LvalueRef<Const<Self>>, mut other: i32) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (this.with(|__s| __s.value) + other);
     }
 }
@@ -200,7 +191,7 @@ impl Boxed_long_ {
         return (v + v);
     }
     pub fn plus(this: LvalueRef<Const<Self>>, mut other: i64) -> i64 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (this.with(|__s| __s.value) + other);
     }
 }
@@ -217,7 +208,7 @@ pub struct Outer_int__Inner_int_ {
 }
 impl Outer_int__Inner_int_ {
     pub fn sum(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return ((this.with(|__s| __s.t) as i32) + (this.with(|__s| __s.u) as i32));
     }
 }
@@ -232,7 +223,7 @@ pub struct Outer_int_ {
 }
 impl Outer_int_ {
     pub fn with(this: LvalueRef<Const<Self>>, mut n: i32) -> Outer_int__Inner_int_ {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return Outer_int__Inner_int_ {
             t: this.with(|__s| __s.v),
             u: n,
@@ -252,7 +243,7 @@ pub struct Outer_long__Inner_int_ {
 }
 impl Outer_long__Inner_int_ {
     pub fn sum(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return ((this.with(|__s| __s.t) as i32) + (this.with(|__s| __s.u) as i32));
     }
 }
@@ -269,7 +260,7 @@ pub struct Outer_long__Inner_char_ {
 }
 impl Outer_long__Inner_char_ {
     pub fn sum(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return ((this.with(|__s| __s.t) as i32) + (this.with(|__s| __s.u) as i32));
     }
 }
@@ -284,7 +275,7 @@ pub struct Outer_long_ {
 }
 impl Outer_long_ {
     pub fn with(this: LvalueRef<Const<Self>>, mut n: i32) -> Outer_long__Inner_int_ {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return Outer_long__Inner_int_ {
             t: this.with(|__s| __s.v),
             u: n,
@@ -305,17 +296,12 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(ev, (CxxVector<Elem>), |ev| Constructor::construct(
-        (ev.clone()),
+    object!(mut ev, (CxxVector<Elem>), |ev| CxxVector::construct(
+        (ev),
         ()
     ));
-    CxxVector::push_back_rvalue(
-        (ev.as_pointer()).bind_lvalue(),
-        ((Rc::new(RefCell::new(Elem { i: 2 }))).as_pointer()).bind_rvalue(),
-    );
-    assert!(
-        (CxxVector::element((ev.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.i) == 2)
-    );
+    CxxVector::push_back((&mut ev), (Elem { i: 2 }));
+    assert!(((ev).element((0_usize)).with(|__s| __s.i) == 2));
     assert!(((({ Boxed_short_::twice(2_i16,) }) as i32) == 4));
     let oi: Value<Outer_int_> = Rc::new(RefCell::new(Outer_int_ { v: 3 }));
     {

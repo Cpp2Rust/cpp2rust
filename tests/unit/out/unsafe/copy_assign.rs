@@ -449,12 +449,11 @@ unsafe fn main_0() -> i32 {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_1)) == (0)));
     object!(e1, ExplicitOperatorCall::constructor_1());
     object!(e2, ExplicitOperatorCall::constructor_1());
-    CxxVector::push_back_rvalue((&mut e1.w).bind_lvalue(), (&mut (5)).bind_rvalue());
+    CxxVector::push_back((&mut e1.w).bind_lvalue(), (5));
     assign!(e2 = e1);
     assert!(
-        ((((CxxVector::size((&mut e2.w).bind_lvalue_const())) == (1_usize))
-            && ((*CxxVector::element((&mut e2.w).bind_lvalue(), (0_usize))) == (5)))
-            && ((CxxVector::size((&mut e1.w).bind_lvalue_const())) == (1_usize)))
+        (((((e2.w).size()) == (1_usize)) && ((*(e2.w).element((0_usize))) == (5)))
+            && (((e1.w).size()) == (1_usize)))
     );
     object!(sw1, Swapped::constructor_1(1));
     object!(sw2, Swapped::constructor_1(2));

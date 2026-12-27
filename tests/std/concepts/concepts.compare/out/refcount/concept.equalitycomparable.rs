@@ -23,16 +23,16 @@ impl p1_3_not_equal_Meters {
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_3_not_equal_Meters>>,
     ) -> bool {
-        let this = this.as_pointer();
-        let other = other.as_pointer();
+        let this = this.const_cast();
+        let other = other.const_cast();
         return ({ this.with(|__s| __s.value) } == { other.with(|__s| __s.value) });
     }
     pub fn operator_ne(
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_3_not_equal_Meters>>,
     ) -> bool {
-        let this = this.as_pointer();
-        let other = other.as_pointer();
+        let this = this.const_cast();
+        let other = other.const_cast();
         (*not_equal_calls_0.with(Value::clone).borrow_mut()).prefix_inc();
         return ({ this.with(|__s| __s.value) } != { other.with(|__s| __s.value) });
     }
@@ -81,8 +81,8 @@ pub struct p1_2_reversed_operands_Meters {
 }
 impl p1_2_reversed_operands_Meters {
     pub fn operator_eq(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<i32>>) -> bool {
-        let this = this.as_pointer();
-        let other = other.as_pointer();
+        let this = this.const_cast();
+        let other = other.const_cast();
         return ({ this.with(|__s| __s.value) } == { (other.read()) });
     }
 }
@@ -149,15 +149,17 @@ pub struct p1_different_types_Meters {
 }
 impl p1_different_types_Meters {
     pub fn operator_eq(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<i32>>) -> bool {
-        let this = this.as_pointer();
-        let other = other.as_pointer();
+        let this = this.const_cast();
+        let other = other.const_cast();
         return ({ this.with(|__s| __s.value) } == { (other.read()) });
     }
 }
 pub fn test_3() {
-    object!(lengths, (CxxVector<p1_different_types_Meters>), |lengths| {
-        Constructor::construct(
-            (lengths.clone()),
+    object!(
+        mut lengths,
+        (CxxVector<p1_different_types_Meters>),
+        |lengths| CxxVector::construct(
+            (lengths),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 ((Rc::new(RefCell::new(Box::<[_]>::from([
                     p1_different_types_Meters { value: 1 },
@@ -165,55 +167,41 @@ pub fn test_3() {
                     p1_different_types_Meters { value: 3 },
                 ]))))
                 .decay()),
-                3,
+                3
             ))))
             .as_pointer())
-            .bind_parameter_object(),),
+            .bind_parameter_object(),)
         )
-    });
+    );
     object!(
         found,
         (RandomAccessIterator<p1_different_types_Meters>),
         |found| {
-            temporary!(__tmp_5: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            temporary!(__tmp_6: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            temporary!(__tmp_7: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-            match (temporary!(__tmp_5 = Rc::new(RefCell::new(2))),) {
-                (__tmp_4,) => {
-                    let __it = (temporary!(
-                        __tmp_6 = Rc::new(RefCell::new(CxxVector::begin(
-                            (lengths.as_pointer()).bind_lvalue()
-                        )))
-                    ))
+            temporary!(__tmp_4: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            temporary!(__tmp_5: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+            {
+                let __it = (temporary!(__tmp_4 = Rc::new(RefCell::new((lengths).begin()))))
                     .bind_parameter_object();
-                    let __last = (temporary!(
-                        __tmp_7 = Rc::new(RefCell::new(CxxVector::end(
-                            (lengths.as_pointer()).bind_lvalue()
-                        )))
-                    ))
+                let __last = (temporary!(__tmp_5 = Rc::new(RefCell::new((lengths).end()))))
                     .bind_parameter_object();
-                    while NotEqualComparable::is_not_equal(
-                        __it.as_pointer().bind_lvalue_const(),
-                        __last.as_pointer().bind_lvalue_const(),
-                    ) && !Cpp17EqualityComparable::is_equal(
-                        Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
-                        ((__tmp_4).clone()).clone().bind_lvalue_const(),
-                    ) {
-                        PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
-                    }
-                    Constructor::construct((found.clone()), (__it.as_pointer().bind_rvalue(),));
+                let __value = <i32>::reference_from((2));
+                while NotEqualComparable::is_not_equal(
+                    __it.as_pointer().bind_lvalue_const(),
+                    __last.as_pointer().bind_lvalue_const(),
+                ) && !Cpp17EqualityComparable::is_equal(
+                    Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
+                    __value.clone(),
+                ) {
+                    PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                 }
+                Constructor::construct((found.clone()), (__it.as_pointer().bind_rvalue(),));
             }
         }
     );
     assert!(
         (NotEqualComparable::is_not_equal(
             (found.as_pointer()).bind_lvalue_const(),
-            ((Rc::new(RefCell::new(CxxVector::end(
-                (lengths.as_pointer()).bind_lvalue()
-            ))))
-            .as_pointer())
-            .bind_lvalue_const()
+            ((Rc::new(RefCell::new((lengths).end()))).as_pointer()).bind_lvalue_const()
         ))
     );
     assert!(
@@ -223,53 +211,33 @@ pub fn test_3() {
             == 2)
     );
     {
-        temporary!(__tmp_10: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_11: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_7: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_8: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_6: Value<RandomAccessIterator<p1_different_types_Meters> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (Cpp17EqualityComparable::is_equal(
-                (temporary!(
-                    __tmp_8,
-                    match ((Rc::new(RefCell::new(7))).as_pointer(),) {
-                        (__tmp_9,) => {
-                            {
-                                let __it = (temporary!(
-                                    __tmp_10 = Rc::new(RefCell::new(CxxVector::begin(
-                                        (lengths.as_pointer()).bind_lvalue()
-                                    )))
-                                ))
-                                .bind_parameter_object();
-                                let __last = (temporary!(
-                                    __tmp_11 = Rc::new(RefCell::new(CxxVector::end(
-                                        (lengths.as_pointer()).bind_lvalue()
-                                    )))
-                                ))
-                                .bind_parameter_object();
-                                while NotEqualComparable::is_not_equal(
-                                    __it.as_pointer().bind_lvalue_const(),
-                                    __last.as_pointer().bind_lvalue_const(),
-                                ) && !Cpp17EqualityComparable::is_equal(
-                                    Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
-                                    ((__tmp_9).clone()).clone().bind_lvalue_const(),
-                                ) {
-                                    PrefixIncrement::prefix_increment(
-                                        __it.as_pointer().bind_lvalue(),
-                                    );
-                                }
-                                Constructor::construct(
-                                    (__tmp_8.as_pointer()),
-                                    (__it.as_pointer().bind_rvalue(),),
-                                );
-                            }
-                        }
+                (temporary!(__tmp_6, {
+                    let __it = (temporary!(__tmp_7 = Rc::new(RefCell::new((lengths).begin()))))
+                        .bind_parameter_object();
+                    let __last = (temporary!(__tmp_8 = Rc::new(RefCell::new((lengths).end()))))
+                        .bind_parameter_object();
+                    let __value = <i32>::reference_from((7));
+                    while NotEqualComparable::is_not_equal(
+                        __it.as_pointer().bind_lvalue_const(),
+                        __last.as_pointer().bind_lvalue_const(),
+                    ) && !Cpp17EqualityComparable::is_equal(
+                        Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
+                        __value.clone(),
+                    ) {
+                        PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                     }
-                ))
+                    Constructor::construct(
+                        (__tmp_6.as_pointer()),
+                        (__it.as_pointer().bind_rvalue(),),
+                    );
+                }))
                 .bind_lvalue_const(),
-                ((Rc::new(RefCell::new(CxxVector::end(
-                    (lengths.as_pointer()).bind_lvalue()
-                ))))
-                .as_pointer())
-                .bind_lvalue_const()
+                ((Rc::new(RefCell::new((lengths).end()))).as_pointer()).bind_lvalue_const()
             ))
         )
     };
@@ -288,8 +256,8 @@ impl p1_not_equal_only_Code {
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_not_equal_only_Code>>,
     ) -> bool {
-        let this = this.as_pointer();
-        let other = other.as_pointer();
+        let this = this.const_cast();
+        let other = other.const_cast();
         return ({ this.with(|__s| __s.value) } != { other.with(|__s| __s.value) });
     }
 }
@@ -333,7 +301,7 @@ impl Cpp17EqualityComparable<i32, LvalueRef<Self>, LvalueRef<Const<i32>>>
     type EqualResult = bool;
     fn equal(__return: Ptr<bool>, a: LvalueRef<Self>, b: LvalueRef<Const<i32>>) {
         let a = a.as_pointer();
-        let b = b.as_pointer();
+        let b = b.const_cast();
         __return.write(
             ({ Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
         );
@@ -342,7 +310,7 @@ impl Cpp17EqualityComparable<i32, LvalueRef<Self>, LvalueRef<Const<i32>>>
 impl Constructor<(LvalueRef<Const<Self>>,)> for p1_different_types_Meters {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
-        let args = args.as_pointer();
+        let args = args.const_cast();
         __return.write(args.read());
     }
 }

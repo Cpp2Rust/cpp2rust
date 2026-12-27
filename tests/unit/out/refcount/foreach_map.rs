@@ -14,15 +14,14 @@ fn main_0() -> i32 {
     let m: Value<Map<i32, (Value<i32>, Value<f64>)>> = Rc::new(RefCell::new(Map::new()));
     let _dtor_m = DestroyGuard::new(&m);
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
+        let mut i: i32 = 0;
         let mut k: i32 = 100;
-        'loop_: while ((*i.borrow()) < 100) {
+        'loop_: while (i < 100) {
             'for_body: {
-                ({ (*m.borrow_mut()).subscript((i.as_pointer()), || 0_f64) })
-                    .write(((k as f64) / 2_f64));
+                ({ (*m.borrow_mut()).subscript((i), || 0_f64) }).write(((k as f64) / 2_f64));
             }
             {
-                (*i.borrow_mut()).prefix_inc();
+                i.prefix_inc();
                 k.prefix_dec()
             };
         }

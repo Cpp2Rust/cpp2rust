@@ -74,10 +74,13 @@ impl MinHeap {
             left: std::ptr::null_mut(),
             right: std::ptr::null_mut(),
         };
-        return (&mut (*((*this).alloc)
-            .as_deref()
-            .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut MinHeapNode)
-            .add(((*this).next.postfix_inc() as usize))) as *mut MinHeapNode);
+        return (&mut (*{
+            let mut __tmp_0 = { ((*this).next.postfix_inc() as usize) };
+            ((*this).alloc)
+                .as_deref()
+                .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut MinHeapNode)
+                .add((__tmp_0))
+        }) as *mut MinHeapNode);
     }
     pub unsafe fn Heapify(this: LvalueRef<Self>, mut idx: i32) {
         let this = (this.as_ptr() as *mut MinHeap);
@@ -209,12 +212,15 @@ impl MinHeap {
             let mut i: i32 = 0;
             'loop_: while ((i) < (n)) {
                 'for_body: {
-                    (*((*this).arr)
-                        .as_deref()
-                        .map_or(::std::ptr::null_mut(), |s| {
-                            s.as_ptr() as *mut *mut MinHeapNode
-                        })
-                        .add(((*this).size.postfix_inc() as usize))) = ({
+                    (*{
+                        let mut __tmp_1 = { ((*this).size.postfix_inc() as usize) };
+                        ((*this).arr)
+                            .as_deref()
+                            .map_or(::std::ptr::null_mut(), |s| {
+                                s.as_ptr() as *mut *mut MinHeapNode
+                            })
+                            .add((__tmp_1))
+                    }) = ({
                         let _data: libc::c_char = (*(*data)
                             .as_deref()
                             .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut libc::c_char)
@@ -257,10 +263,10 @@ impl MinHeap {
 }
 pub unsafe fn AllocMinHeap_1(__return: *mut Option<Box<MinHeap>>, mut capacity: i32) {
     let mut minHeap: Option<Box<MinHeap>> = {
-        temporary!(__tmp_0: MinHeap = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: MinHeap = ZeroInitialization::zero_init());
         Some(new_object::<MinHeap, _, _>((<RvalueRef<MinHeap>>::bind(
             temporary!(
-                __tmp_0 = MinHeap {
+                __tmp_2 = MinHeap {
                     size: 0,
                     capacity: capacity,
                     arr: Some(

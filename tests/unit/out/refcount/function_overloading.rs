@@ -31,7 +31,7 @@ pub fn bar_4(x: LvalueRef<i32>) -> i32 {
 pub struct Foo {}
 impl Foo {
     pub fn foo_1(this: LvalueRef<Const<Self>>) {
-        let this = this.as_pointer();
+        let this = this.const_cast();
     }
     pub fn foo_2(this: LvalueRef<Self>) {
         let this = this.as_pointer();
@@ -40,13 +40,13 @@ impl Foo {
         let this = this.as_pointer();
     }
     pub fn method_4(this: LvalueRef<Const<Self>>, mut x: i32) {
-        let this = this.as_pointer();
+        let this = this.const_cast();
     }
     pub fn method2_5(this: LvalueRef<Const<Self>>, mut x: i32, mut y: i32) {
-        let this = this.as_pointer();
+        let this = this.const_cast();
     }
     pub fn method2_6(this: LvalueRef<Const<Self>>, mut x: f64, mut y: f64) {
-        let this = this.as_pointer();
+        let this = this.const_cast();
     }
 }
 pub fn func_5(mut x: i32) -> i32 {

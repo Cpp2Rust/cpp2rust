@@ -22,7 +22,7 @@ impl Tracker {
         printf!(b"construct %d\n", tag);
     }
     pub fn touch(this: LvalueRef<Const<Self>>) {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         printf!(b"touch %d\n", this.with(|__s| __s.tag));
     }
 }
@@ -117,7 +117,7 @@ thread_local!(
             Tracker::constructor_1(
                 __v.as_pointer(),
                 (({ local_static_during_global_init_4() })
-                    .as_pointer()
+                    .const_cast()
                     .with(|__s| __s.tag)
                     + 1),
             );
@@ -204,7 +204,7 @@ pub fn test_14() {
     ({ run_local_static_12() });
     ({
         Tracker::touch(LvalueRef::bind(
-            ({ local_static_during_global_init_4() }).as_pointer(),
+            ({ local_static_during_global_init_4() }).const_cast(),
         ))
     });
     printf!(b"trivial %d\n", { trivial_9.with(|rc| *rc.borrow()).value });

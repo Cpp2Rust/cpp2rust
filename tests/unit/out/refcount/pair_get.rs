@@ -7,11 +7,11 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn second_of_0(p: LvalueRef<Const<(Value<f64>, Value<i32>)>>) -> i32 {
-    let p = p.as_pointer();
+    let p = p.const_cast();
     return (({ (*p.upgrade().deref()).get_value::<1>().as_pointer() }).read());
 }
 pub fn first_of_1(p: LvalueRef<Const<(Value<f64>, Value<i32>)>>) -> f64 {
-    let p = p.as_pointer();
+    let p = p.const_cast();
     return (({ (*p.upgrade().deref()).get_value::<0>().as_pointer() }).read());
 }
 pub fn main() {

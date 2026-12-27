@@ -41,7 +41,7 @@ pub struct HashHolder_unsigned_long__ptr__bool__ {
 }
 impl HashHolder_unsigned_long__ptr__bool__ {
     pub fn constructor_1(this: Ptr<Self>, h: LvalueRef<Const<FnPtr<fn(bool) -> u64>>>) {
-        let h = h.as_pointer();
+        let h = h.const_cast();
         field!(this, h).write((h.read()));
     }
 }
@@ -61,8 +61,8 @@ pub fn string_size_10(s: ParameterObject<Vec<i8>>) -> usize {
 }
 pub fn vector_sum_11(v: ParameterObject<CxxVector<i32>>) -> i32 {
     let v = v.as_pointer();
-    return ((CxxVector::element(((v).clone()).bind_lvalue(), (0_usize)).read())
-        + (CxxVector::element(((v).clone()).bind_lvalue(), (1_usize)).read()));
+    return ((({ (*v.upgrade().deref()).element((0_usize)) }).read())
+        + (({ (*v.upgrade().deref()).element((1_usize)) }).read()));
 }
 pub fn is_less_12(o: libcc2rs::StrongOrdering) -> bool {
     let o: Value<libcc2rs::StrongOrdering> = Rc::new(RefCell::new(o));
@@ -151,7 +151,7 @@ fn main_0() -> i32 {
             (({
                 temporary!(
                     __tmp_3,
-                    Constructor::construct(
+                    CxxVector::construct(
                         (__tmp_3.as_pointer()),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
                             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay()),

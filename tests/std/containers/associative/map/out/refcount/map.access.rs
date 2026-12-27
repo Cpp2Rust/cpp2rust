@@ -9,10 +9,10 @@ use std::rc::{Rc, Weak};
 pub fn test_0() {
     let m: Value<Map<i32, (Value<i32>, Value<Vec<i8>>)>> = Rc::new(RefCell::new(Map::new()));
     let _dtor_m = DestroyGuard::new(&m);
-    let key: Value<i32> = Rc::new(RefCell::new(1));
+    let mut key: i32 = 1;
     assert!(
         ({
-            (((*({ (*m.borrow_mut()).subscript((key.as_pointer()), || vec![0]) })
+            (((*({ (*m.borrow_mut()).subscript((key), || vec![0]) })
                 .upgrade()
                 .deref())
             .len()
@@ -21,8 +21,7 @@ pub fn test_0() {
         })
     );
     assert!(
-        ((((({ (*m.borrow_mut()).subscript((key.as_pointer()), || vec![0]) }).decay()).read())
-            as i32)
+        ((((({ (*m.borrow_mut()).subscript((key), || vec![0]) }).decay()).read()) as i32)
             == (('\0' as i8) as i32))
     );
     assert!(({ ((*m.borrow()).len() == 1_usize) }));

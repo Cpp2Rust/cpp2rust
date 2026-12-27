@@ -34,8 +34,8 @@ unsafe fn main_0() -> i32 {
     write!((*libcc2rs::cerr_unsafe()), "{:} a", i,);
     (*libcc2rs::cerr_unsafe()).write_all(
         &([
-            (&[(*CxxVector::element((&mut vec_).bind_lvalue(), (0_usize))) as u8] as &[u8]),
-            (&[(*CxxVector::element((&mut vec_).bind_lvalue(), (1_usize))) as u8] as &[u8]),
+            (&[(*(vec_).element((0_usize))) as u8] as &[u8]),
+            (&[(*(vec_).element((1_usize))) as u8] as &[u8]),
             (&[('o' as libc::c_char) as u8] as &[u8]),
             (&(str)
                 .split_last()
@@ -61,9 +61,9 @@ unsafe fn main_0() -> i32 {
     write!((*libcc2rs::cerr_unsafe()), "Hello, World!\n",);
     (*libcc2rs::cerr_unsafe()).write_all(
         &([
-            (&[(*CxxVector::element((&mut vec_).bind_lvalue(), (0_usize))) as u8] as &[u8]),
+            (&[(*(vec_).element((0_usize))) as u8] as &[u8]),
             (&[('\n' as libc::c_char) as u8] as &[u8]),
-            (&[(*CxxVector::element((&mut vec_).bind_lvalue(), (1_usize))) as u8] as &[u8]),
+            (&[(*(vec_).element((1_usize))) as u8] as &[u8]),
             (&[('\n' as libc::c_char) as u8] as &[u8]),
         ]
         .concat()),

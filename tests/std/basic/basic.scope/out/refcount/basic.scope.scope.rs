@@ -52,7 +52,7 @@ pub const p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size_large:
 pub struct p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum {}
 impl p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum {
     pub fn scale(this: LvalueRef<Const<Self>>, mut count: i32) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (count
             * (p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size_large as i32));
     }
@@ -156,7 +156,7 @@ pub struct p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion {
 }
 impl p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion {
     pub fn read_count(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (anon_9::member_count(field_ptr!(this, anon_9)).read());
     }
 }
@@ -226,7 +226,7 @@ impl p3_2_const_qualified_member_is_distinct_HasConstOverload {
         return 1;
     }
     pub fn get_2(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         field!(this, const_calls).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -421,7 +421,7 @@ impl p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload
         return (value + 1);
     }
     pub fn get_2_int(this: LvalueRef<Const<Self>>, mut value: i32) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         field!(this, const_calls).with_mut(|__v| {
             __v.prefix_inc();
         });

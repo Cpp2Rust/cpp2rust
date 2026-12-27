@@ -29,7 +29,7 @@ fn f1<T1: CppRandomAccessIterator<T2>, T2: LessThanComparable + Clone + ByteRepr
     };
     let mut __order: Vec<isize> = (0..__n).collect();
     // TODO: C++ sort calls operator< once per comparison; this calls it twice.
-    __order.sort_by(|&__x, &__y| cpp_cmp(&__at(__x), &__at(__y)));
+    __order.sort_by(|&__x, &__y| cpp_cmp(&__at(__x).into(), &__at(__y).into()));
     reorder(__order, __at);
 }
 
@@ -63,22 +63,24 @@ fn f2<
 
 fn f3<
     T1: CppInputIterator<T3>,
-    T2: ByteRepr,
+    T2: ReferenceFrom<T4>,
     T3: Cpp17EqualityComparable<T2, <T1 as Indirection>::IndirectionResult> + ByteRepr,
+    T4,
 >(
     ret: Ptr<T1>,
     a0: ParameterObject<T1>,
     a1: ParameterObject<T1>,
-    a2: Ptr<T2>,
+    a2: T4,
 ) {
     let __it = a0;
     let __last = a1;
+    let __value = T2::reference_from(a2);
     while NotEqualComparable::is_not_equal(
         __it.as_pointer().bind_lvalue_const(),
         __last.as_pointer().bind_lvalue_const(),
     ) && !Cpp17EqualityComparable::is_equal(
         Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
-        a2.clone().bind_lvalue_const(),
+        __value.clone(),
     ) {
         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
     }
@@ -137,9 +139,12 @@ fn f8<
     Constructor::construct(ret, (__best.as_pointer().bind_rvalue(),));
 }
 
-fn f9<T1: MoveConstructible + MoveAssignable + Destructible + ZeroInitialization>(
-    a0: LvalueRef<T1>,
-    a1: LvalueRef<T1>,
+fn f9<
+    T1: MoveConstructible + MoveAssignable + Destructible + ZeroInitialization,
+    T2: SwapOperand,
+>(
+    a0: T2,
+    a1: T2,
 ) {
     swap(a0, a1)
 }
@@ -190,22 +195,24 @@ fn f10<
 
 fn f12<
     T1: CppInputIterator<T3> + Indirection<IndirectionResult = LvalueRef<T3>>,
-    T2: ByteRepr,
+    T2: ReferenceFrom<T4>,
     T3: AssignableFrom<LvalueRef<Const<T2>>> + ByteRepr,
+    T4,
 >(
     a0: ParameterObject<T1>,
     a1: ParameterObject<T1>,
-    a2: Ptr<T2>,
+    a2: T4,
 ) {
     let __it = a0;
     let __last = a1;
+    let __value = T2::reference_from(a2);
     while NotEqualComparable::is_not_equal(
         __it.as_pointer().bind_lvalue_const(),
         __last.as_pointer().bind_lvalue_const(),
     ) {
         T3::assign_from(
             Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
-            a2.clone().bind_lvalue_const(),
+            __value.clone(),
         );
         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
     }
@@ -241,26 +248,12 @@ where
     a2
 }
 
-fn f16<T1: LessThanComparable>(a0: Ptr<T1>, a1: Ptr<T1>) -> Ptr<T1> {
-    if LessThanComparable::is_less(
-        a1.clone().bind_lvalue_const(),
-        a0.clone().bind_lvalue_const(),
-    ) {
-        a1
-    } else {
-        a0
-    }
+fn f16<T1: LessThanComparable, T2: LessThanOperand>(a0: T2, a1: T2) -> T2 {
+    libcc2rs::min(a0, a1)
 }
 
-fn f17<T1: LessThanComparable>(a0: Ptr<T1>, a1: Ptr<T1>) -> Ptr<T1> {
-    if LessThanComparable::is_less(
-        a0.clone().bind_lvalue_const(),
-        a1.clone().bind_lvalue_const(),
-    ) {
-        a1
-    } else {
-        a0
-    }
+fn f17<T1: LessThanComparable, T2: LessThanOperand>(a0: T2, a1: T2) -> T2 {
+    libcc2rs::max(a0, a1)
 }
 
 fn f18<T1: CppRandomAccessIterator<T2>, T2: Swappable>(

@@ -106,6 +106,52 @@ No destructor rules exist so far: the STL and libc APIs covered by the current
 rules have not needed any, since their types map to Rust types whose `Drop`
 implementations already do the right thing.
 
+## Taking references
+
+How a rule takes a C++ reference parameter depends on what it does with it:
+
+- `&T` or `&mut T`, by default, e.g., `a0: &CxxVector<T1, T2>` for
+  `std::vector::size`. A rule that is the same in both models is written only in
+  `tgt_unsafe.rs`.
+- `impl ObjectAccess<T>`, in the refcount model, if the rule modifies the object
+  and may run user code meanwhile, but never needs its address, e.g.,
+  `std::vector::push_back`. The object is only borrowed inside `with` and
+  `with_mut`. It is passed as `&mut` if it is a local variable that no pointer
+  is made to, which is then not boxed, and as an `LvalueRef<T>` otherwise. For
+  that, the rules of the constructors of `T` must take `ret` like this too, and
+  `T` must implement `LocalObject`.
+- `LvalueRef<T>`, `LvalueRef<Const<T>>` or `RvalueRef<T>`, if the rule needs the
+  address of the object: it keeps it, runs user code that may access the object,
+  or passes it to a constructor or an assignment operator of `T`.
+- A generic type that only the Rust side has, if the parameter is only read, or
+  what an object is copied or moved from:
+
+```rust
+// void f80(std::vector<T1, T2> &o, const T1 &value) { return o.push_back(value); }
+fn f80<T1: Cpp17CopyInsertable<T2> + Cpp17InsertableFrom<T2, T3>, T2, T3>(
+    a0: LvalueRef<CxxVector<T1, T2>>,
+    a1: T3,
+) {
+    CxxVector::push_back(a0, a1)
+}
+```
+
+The generic type is the object if C++ code can't tell the difference, so
+`v.push_back(x)` needs no address of `x`, and the reference marker otherwise. It
+is the object if:
+
+- it is trivially copyable, or primitive if user code may implement a bound on
+  it, e.g., `LessThanComparable`;
+- no bound relates it to another user-defined type, e.g., an allocator;
+- the result is only read, if the rule returns the generic type, as `std::max`
+  does;
+- the arguments are different local variables, if the parameter is a `T &`, as
+  those of `std::swap`, which are then passed as `&mut T`.
+
+A rule that needs a reference to the object either way, e.g., to compare it with
+others, makes one with `T1::reference_from(a1)`, for `T1: ReferenceFrom<T3>`. In
+shims, `as_pointer()` of a reference to const gives a read-only `ConstPtr`.
+
 ## Returning references
 
 A rule whose C++ side returns a reference returns a Rust reference to the
@@ -131,9 +177,8 @@ T1 &f69(std::vector<T1, T2> &o) {
 ```rust
 // rules/string/tgt_refcount.rs
 fn f4(a0: &mut Vec<i8>, a1: Ptr<i8>, a2: usize) -> &mut Vec<i8> {
-    a0.pop();
-    a1.with_slice(a2, |__s| a0.extend_from_slice(__s));
-    a0.push(0);
+    let __s = a1.with_slice(a2, |__s| __s.to_vec());
+    a0.append_chars(&__s);
     a0
 }
 

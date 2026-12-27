@@ -23,7 +23,7 @@ impl p2_reference_does_not_instantiate_Member {
         this: Ptr<Self>,
         _a0: LvalueRef<Const<p2_reference_does_not_instantiate_Wrapper_int_>>,
     ) {
-        let _a0 = _a0.as_pointer();
+        let _a0 = _a0.const_cast();
         field!(this, value).write(2);
     }
 }

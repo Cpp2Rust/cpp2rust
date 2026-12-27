@@ -36,10 +36,10 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(s, S::constructor_1());
-    CxxVector::push_back_rvalue((&mut s.v).bind_lvalue(), (&mut (1)).bind_rvalue());
+    CxxVector::push_back((&mut s.v).bind_lvalue(), (1));
     {
-        let mut __begin1: RandomAccessIterator<i32> = CxxVector::begin((&mut s.v).bind_lvalue());
-        let mut __end1: RandomAccessIterator<i32> = CxxVector::end((&mut s.v).bind_lvalue());
+        let mut __begin1: RandomAccessIterator<i32> = (s.v).begin();
+        let mut __end1: RandomAccessIterator<i32> = (s.v).end();
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),

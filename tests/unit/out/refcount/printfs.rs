@@ -18,7 +18,7 @@ pub fn fn_0(__return: Ptr<Vec<i8>>, v: ParameterObject<Vec<i8>>) {
     return;
 }
 pub fn fn2_1(v: LvalueRef<Const<Vec<i8>>>) -> LvalueRef<Const<Vec<i8>>> {
-    let v = v.as_pointer();
+    let v = v.const_cast();
     return LvalueRef::bind((v).clone());
 }
 pub fn log_to_2(mut out: Ptr<CFile>, mut fmt: Ptr<i8>, mut args_2: Ptr<i8>, mut args_3: i32) {
@@ -104,7 +104,7 @@ fn main_0() -> i32 {
     printf!(
         b"%s\n",
         (({ fn2_1(LvalueRef::bind(s.as_pointer()),) })
-            .as_pointer()
+            .const_cast()
             .decay())
     );
     ({

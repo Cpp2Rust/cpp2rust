@@ -7,8 +7,8 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn first_0(u: LvalueRef<Const<Option<Value<CxxVector<u8>>>>>) -> Ptr<u8> {
-    let u = u.as_pointer();
-    return CxxVector::data(({ (*u.upgrade().deref()).as_pointer() }).bind_lvalue());
+    let u = u.const_cast();
+    return ({ (*({ (*u.upgrade().deref()).as_pointer() }).upgrade().deref()).data() });
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -18,13 +18,13 @@ fn main_0() -> i32 {
     let v: Value<Option<Value<CxxVector<u8>>>> = Rc::new(RefCell::new(
         ({
             let __p = Ptr::alloc(<CxxVector<u8>>::zero_init());
-            Constructor::construct((__p.clone()), ((3_usize),));
+            CxxVector::construct((__p.clone()), ((3_usize),));
             __p
         })
         .to_owned_opt(),
     ));
     let _dtor_v = DestroyGuard::new(&v);
-    let mut p: Ptr<u8> = CxxVector::data(({ (*v.borrow()).as_pointer() }).bind_lvalue());
+    let mut p: Ptr<u8> = ({ (*({ (*v.borrow()).as_pointer() }).upgrade().deref()).data() });
     elem!(p, 2).write(1_u8);
     elem!(({ first_0(LvalueRef::bind(v.as_pointer()),) }), 0).write(5_u8);
     assert!((((elem!(p, 0).read()) as i32) == 5));

@@ -20,10 +20,10 @@ pub struct Holder {
 impl Holder {
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Holder>) {
         let _a0 = _a0.as_pointer();
-        Constructor::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
+        CxxVector::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        Constructor::construct((field_ptr!(this, v)), ());
+        CxxVector::construct((field_ptr!(this, v)), ());
     }
 }
 pub fn write_through_0(mut p: Ptr<i32>) {
@@ -34,39 +34,27 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, (CxxVector<i32>), |v| Constructor::construct(
+    object!(v, (CxxVector<i32>), |v| CxxVector::construct(
         (v.clone()),
         ()
     ));
-    CxxVector::push_back_rvalue(
-        (v.as_pointer()).bind_lvalue(),
-        ((Rc::new(RefCell::new(10))).as_pointer()).bind_rvalue(),
-    );
-    CxxVector::push_back_rvalue(
-        (v.as_pointer()).bind_lvalue(),
-        ((Rc::new(RefCell::new(20))).as_pointer()).bind_rvalue(),
-    );
+    CxxVector::push_back((v.as_pointer()).bind_lvalue(), (10));
+    CxxVector::push_back((v.as_pointer()).bind_lvalue(), (20));
     let mut p: Ptr<CxxVector<i32>> = (v.as_pointer());
-    let mut a: i32 = (CxxVector::element(((p).clone()).bind_lvalue(), (0_usize)).read());
-    CxxVector::element(((p).clone()).bind_lvalue(), (1_usize)).write(30);
+    let mut a: i32 = (({ (*p.upgrade().deref()).element((0_usize)) }).read());
+    ({ (*p.upgrade().deref()).element((1_usize)) }).write(30);
     object!(h, Holder::constructor_1());
-    CxxVector::push_back_rvalue(
-        (field_ptr!(h.as_pointer(), v)).bind_lvalue(),
-        ((Rc::new(RefCell::new(40))).as_pointer()).bind_rvalue(),
-    );
-    CxxVector::push_back_rvalue(
-        (field_ptr!(h.as_pointer(), v)).bind_lvalue(),
-        ((Rc::new(RefCell::new(50))).as_pointer()).bind_rvalue(),
-    );
+    CxxVector::push_back((field_ptr!(h.as_pointer(), v)).bind_lvalue(), (40));
+    CxxVector::push_back((field_ptr!(h.as_pointer(), v)).bind_lvalue(), (50));
     let mut hp: Ptr<Holder> = (h.as_pointer());
-    let mut b: i32 = (CxxVector::element((field_ptr!((hp), v)).bind_lvalue(), (0_usize)).read());
-    CxxVector::element((field_ptr!((hp), v)).bind_lvalue(), (1_usize)).write(60);
+    let mut b: i32 = (({ ((*hp.upgrade().deref()).v).element((0_usize)) }).read());
+    ({ ((*hp.upgrade().deref()).v).element((1_usize)) }).write(60);
     assert!((a == 10));
-    assert!(((CxxVector::element(((p).clone()).bind_lvalue(), (1_usize)).read()) == 30));
+    assert!(((({ (*p.upgrade().deref()).element((1_usize)) }).read()) == 30));
     assert!((b == 40));
-    assert!(((CxxVector::element((field_ptr!((hp), v)).bind_lvalue(), (1_usize)).read()) == 60));
-    ({ write_through_0((CxxVector::at(((p).clone()).bind_lvalue(), (0_usize)))) });
-    assert!(((CxxVector::element(((p).clone()).bind_lvalue(), (0_usize)).read()) == 42));
+    assert!(((({ ((*hp.upgrade().deref()).v).element((1_usize)) }).read()) == 60));
+    ({ write_through_0(({ (*p.upgrade().deref()).at((0_usize)) })) });
+    assert!(((({ (*p.upgrade().deref()).element((0_usize)) }).read()) == 42));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

@@ -80,6 +80,8 @@ pub struct TypeInfo {
     pub reference_marker: Option<ReferenceMarker>,
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub is_parameter_object: bool,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub is_object_access: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

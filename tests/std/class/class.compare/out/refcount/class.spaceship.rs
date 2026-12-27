@@ -25,8 +25,8 @@ impl p1_memberwise_in_declaration_order_Date {
         this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<p1_memberwise_in_declaration_order_Date>>,
     ) -> libcc2rs::StrongOrdering {
-        let this = this.as_pointer();
-        let _a0 = _a0.as_pointer();
+        let this = this.const_cast();
+        let _a0 = _a0.const_cast();
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
@@ -60,8 +60,8 @@ impl p1_memberwise_in_declaration_order_Date {
         this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<p1_memberwise_in_declaration_order_Date>>,
     ) -> bool {
-        let this = this.as_pointer();
-        let _a0 = _a0.as_pointer();
+        let this = this.const_cast();
+        let _a0 = _a0.const_cast();
         return ({ this.with(|__s| __s.year) } == { _a0.with(|__s| __s.year) })
             && (({ this.with(|__s| __s.month) } == { _a0.with(|__s| __s.month) })
                 && ({ this.with(|__s| __s.day) } == { _a0.with(|__s| __s.day) }));
@@ -190,8 +190,8 @@ impl p2_common_comparison_category_Reading {
         this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<p2_common_comparison_category_Reading>>,
     ) -> libcc2rs::PartialOrdering {
-        let this = this.as_pointer();
-        let _a0 = _a0.as_pointer();
+        let this = this.const_cast();
+        let _a0 = _a0.const_cast();
         {
             let cmp: Value<libcc2rs::PartialOrdering> =
                 Rc::new(RefCell::new(libcc2rs::PartialOrdering::from(
@@ -223,8 +223,8 @@ impl p2_common_comparison_category_Reading {
         this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<p2_common_comparison_category_Reading>>,
     ) -> bool {
-        let this = this.as_pointer();
-        let _a0 = _a0.as_pointer();
+        let this = this.const_cast();
+        let _a0 = _a0.const_cast();
         return ({ this.with(|__s| __s.sensor) } == { _a0.with(|__s| __s.sensor) })
             && ({ this.with(|__s| __s.value) } == { _a0.with(|__s| __s.value) });
     }
@@ -306,8 +306,8 @@ impl weak_ordering_from_user_operator_Fraction {
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<weak_ordering_from_user_operator_Fraction>>,
     ) -> libcc2rs::WeakOrdering {
-        let this = this.as_pointer();
-        let other = other.as_pointer();
+        let this = this.const_cast();
+        let other = other.const_cast();
         return libcc2rs::WeakOrdering::from(
             (libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
                 &({ this.with(|__s| __s.numerator) } * { other.with(|__s| __s.denominator) }),
@@ -393,26 +393,20 @@ pub fn test_2() {
         ))
     );
     assert!(
-        (if LessThanComparable::is_less(
-            (third.as_pointer()).clone().bind_lvalue_const(),
-            (half.as_pointer()).clone().bind_lvalue_const(),
-        ) {
-            (half.as_pointer())
-        } else {
-            (third.as_pointer())
-        }
+        ((libcc2rs::max(
+            (third.as_pointer()).bind_lvalue_const(),
+            (half.as_pointer()).bind_lvalue_const()
+        ))
+        .const_cast()
         .with(|__s| __s.denominator)
             == 2)
     );
     assert!(
-        (if LessThanComparable::is_less(
-            (half.as_pointer()).clone().bind_lvalue_const(),
-            (third.as_pointer()).clone().bind_lvalue_const(),
-        ) {
-            (half.as_pointer())
-        } else {
-            (third.as_pointer())
-        }
+        ((libcc2rs::min(
+            (third.as_pointer()).bind_lvalue_const(),
+            (half.as_pointer()).bind_lvalue_const()
+        ))
+        .const_cast()
         .with(|__s| __s.denominator)
             == 3)
     );
@@ -433,8 +427,8 @@ impl partial_ordering_from_user_operator_Interval {
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<partial_ordering_from_user_operator_Interval>>,
     ) -> libcc2rs::PartialOrdering {
-        let this = this.as_pointer();
-        let other = other.as_pointer();
+        let this = this.const_cast();
+        let other = other.const_cast();
         if ({ this.with(|__s| __s.high) } < { other.with(|__s| __s.low) }) {
             return (*libcc2rs::partial_ordering_less().upgrade().deref());
         }
@@ -570,8 +564,8 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
 {
     type Result = bool;
     fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
-        let a = a.as_pointer();
-        let b = b.as_pointer();
+        let a = a.const_cast();
+        let b = b.const_cast();
         __return.write(libcc2rs::is_lt(
             ({ Self::operator_cmp(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
         ));

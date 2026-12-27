@@ -77,7 +77,7 @@ fn main_0() -> i32 {
             let depth: Ptr<i32> = depth.as_pointer();
         },
         |self_: LvalueRef<Const<FnPtr<Generic>>>, mut n: i32| {
-            let self_ = self_.as_pointer();
+            let self_ = self_.const_cast();
             if (n == 0) {
                 return;
             }

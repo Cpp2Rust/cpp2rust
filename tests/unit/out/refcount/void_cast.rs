@@ -21,17 +21,17 @@ pub struct NonTrivial {
 impl NonTrivial {
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<NonTrivial>) {
         let _a0 = _a0.as_pointer();
-        Constructor::construct(
+        CxxVector::construct(
             (field_ptr!(this, data)),
             ((field_ptr!(_a0, data)).bind_rvalue(),),
         );
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        Constructor::construct((field_ptr!(this, data)), ());
+        CxxVector::construct((field_ptr!(this, data)), ());
     }
 }
 pub fn unused_ref_param_1(x: LvalueRef<Const<NonTrivial>>) {
-    let x = x.as_pointer();
+    let x = x.const_cast();
 }
 pub fn unused_ptr_param_2(mut p: Ptr<NonTrivial>) {}
 thread_local!(
@@ -71,7 +71,7 @@ impl NonCopyable {
     }
 }
 pub fn unused_noncopyable_param_5(x: LvalueRef<Const<NonCopyable>>) {
-    let x = x.as_pointer();
+    let x = x.const_cast();
 }
 pub fn main() {
     __cpp2rust_init_globals();

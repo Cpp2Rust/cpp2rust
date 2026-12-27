@@ -72,17 +72,11 @@ unsafe fn main_0() -> i32 {
         (v),
         ()
     ));
-    CxxVector::push_back_rvalue(
-        (&mut v).bind_lvalue(),
-        (&mut (Box::leak(Box::new(2)) as *mut i32)).bind_rvalue(),
-    );
-    CxxVector::push_back_rvalue(
-        (&mut v).bind_lvalue(),
-        (&mut (Box::leak(Box::new(3)) as *mut i32)).bind_rvalue(),
-    );
+    CxxVector::push_back((&mut v).bind_lvalue(), (Box::leak(Box::new(2)) as *mut i32));
+    CxxVector::push_back((&mut v).bind_lvalue(), (Box::leak(Box::new(3)) as *mut i32));
     {
-        let mut __begin1: RandomAccessIterator<*mut i32> = CxxVector::begin((&mut v).bind_lvalue());
-        let mut __end1: RandomAccessIterator<*mut i32> = CxxVector::end((&mut v).bind_lvalue());
+        let mut __begin1: RandomAccessIterator<*mut i32> = (v).begin();
+        let mut __end1: RandomAccessIterator<*mut i32> = (v).end();
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),

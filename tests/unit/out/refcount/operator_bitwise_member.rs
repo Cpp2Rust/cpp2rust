@@ -17,40 +17,40 @@ pub struct S {
 }
 impl S {
     pub fn operator_bitnot(this: LvalueRef<Const<Self>>) -> S {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return S {
             v: !this.with(|__s| __s.v),
         };
     }
     pub fn operator_bitand(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> S {
-        let this = this.as_pointer();
-        let o = o.as_pointer();
+        let this = this.const_cast();
+        let o = o.const_cast();
         return S {
             v: ({ this.with(|__s| __s.v) } & { o.with(|__s| __s.v) }),
         };
     }
     pub fn operator_bitor(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> S {
-        let this = this.as_pointer();
-        let o = o.as_pointer();
+        let this = this.const_cast();
+        let o = o.const_cast();
         return S {
             v: ({ this.with(|__s| __s.v) } | { o.with(|__s| __s.v) }),
         };
     }
     pub fn operator_bitxor(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> S {
-        let this = this.as_pointer();
-        let o = o.as_pointer();
+        let this = this.const_cast();
+        let o = o.const_cast();
         return S {
             v: ({ this.with(|__s| __s.v) } ^ { o.with(|__s| __s.v) }),
         };
     }
     pub fn operator_shl(this: LvalueRef<Const<Self>>, mut n: i32) -> S {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return S {
             v: (this.with(|__s| __s.v) << n),
         };
     }
     pub fn operator_shr(this: LvalueRef<Const<Self>>, mut n: i32) -> S {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return S {
             v: (this.with(|__s| __s.v) >> n),
         };

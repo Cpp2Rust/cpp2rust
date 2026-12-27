@@ -38,7 +38,7 @@ impl p7_1_function_body_names_later_member_HasLaterMembers {
             + (anon_2_reserve as i32));
     }
     pub fn minimum(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return 2;
     }
     pub fn constructor_1(this: Ptr<Self>) {
@@ -144,7 +144,7 @@ pub struct p7_5_default_member_initializer_names_later_member_HasLaterInitialize
 }
 impl p7_5_default_member_initializer_names_later_member_HasLaterInitializerOperands {
     pub fn scaled(this: LvalueRef<Const<Self>>, mut amount: i32) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         (*member_calls_7.with(Value::clone).borrow_mut()).prefix_inc();
         return (amount * 10);
     }

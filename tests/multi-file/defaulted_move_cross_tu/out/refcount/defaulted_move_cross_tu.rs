@@ -21,20 +21,13 @@ pub struct S {
     pub n: Box<[i32]>,
 }
 impl S {
-    pub fn constructor_1(this: Ptr<Self>, x: i32) {
-        let x: Value<i32> = Rc::new(RefCell::new(x));
-        Constructor::construct(
-            (field_ptr!(this, v)),
-            (
-                ({ ((*x.borrow()) as usize) }),
-                (x.as_pointer()).bind_lvalue_const(),
-            ),
-        );
-        field!(this, n).write(Box::<[_]>::from([(*x.borrow()), ((*x.borrow()) + 1)]));
+    pub fn constructor_1(this: Ptr<Self>, mut x: i32) {
+        CxxVector::construct((field_ptr!(this, v)), ((x as usize), (x)));
+        field!(this, n).write(Box::<[_]>::from([x, (x + 1)]));
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<S>) {
         let _a0 = _a0.as_pointer();
-        Constructor::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
+        CxxVector::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
         field!(this, n).write(Box::<[_]>::from(std::array::from_fn::<_, 2, _>(
             |__i: usize| (*_a0.upgrade().deref()).n[(__i) as usize],
         )));
@@ -53,23 +46,21 @@ pub struct T {
 }
 impl T {
     pub fn size(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
-        return ((CxxVector::size((field_ptr!(this, v)).bind_lvalue_const())) as i32);
+        let this = this.const_cast();
+        return ((((*this.upgrade().deref()).v).size()) as i32);
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<T>) {
         let _a0 = _a0.as_pointer();
-        Constructor::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
+        CxxVector::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        Constructor::construct((field_ptr!(this, v)), ());
+        CxxVector::construct((field_ptr!(this, v)), ());
     }
 }
 pub fn sum_0(s: LvalueRef<Const<S>>) -> i32 {
-    let s = s.as_pointer();
+    let s = s.const_cast();
     return ({
-        ({ ((CxxVector::size((field_ptr!(s, v)).bind_lvalue_const())) as i32) } + {
-            (array_elem!(s, n, 0).read())
-        })
+        ({ ((((*s.upgrade().deref()).v).size()) as i32) } + { (array_elem!(s, n, 0).read()) })
     } + { (array_elem!(s, n, 1).read()) });
 }
 pub fn main() {
@@ -81,7 +72,7 @@ fn main_0() -> i32 {
     assert!((({ sum_0(LvalueRef::bind(s.as_pointer()),) }) == 7));
     assert!((({ shuffle_1(3,) }) == 10));
     object!(t, (T), |t| {
-        Constructor::construct(
+        CxxVector::construct(
             (field_ptr!(t.clone(), v)),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2])))).decay()),
@@ -97,12 +88,12 @@ fn main_0() -> i32 {
 pub fn shuffle_1(mut x: i32) -> i32 {
     object!(a, S::constructor_1(x));
     object!(b, S::constructor_3(RvalueRef::bind(a.as_pointer())));
-    assert!((CxxVector::empty((field_ptr!(a.as_pointer(), v)).bind_lvalue_const())));
+    assert!(({ ((*a.borrow()).v).empty() }));
     object!(c, S::constructor_1(1));
     assign!(c = RvalueRef(b));
-    assert!((CxxVector::empty((field_ptr!(b.as_pointer(), v)).bind_lvalue_const())));
+    assert!(({ ((*b.borrow()).v).empty() }));
     object!(t, (T), |t| {
-        Constructor::construct(
+        CxxVector::construct(
             (field_ptr!(t.clone(), v)),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 ((Rc::new(RefCell::new(Box::<[_]>::from([1])))).decay()),

@@ -107,12 +107,12 @@ unsafe fn main_0() -> i32 {
         RvalueRef::bind(&raw mut h),
         __decomp_3,
     ));
-    assert!(((CxxVector::size((&mut __decomp_3.xs).bind_lvalue_const())) == (3_usize)));
-    assert!(((CxxVector::size((&mut __decomp_3.ys).bind_lvalue_const())) == (2_usize)));
-    assert!(((*CxxVector::element((&mut __decomp_3.xs).bind_lvalue(), (2_usize))) == (3)));
-    assert!(((*CxxVector::element((&mut __decomp_3.ys).bind_lvalue(), (0_usize))) == (4)));
-    assert!((CxxVector::empty((&mut h.xs).bind_lvalue_const())));
-    assert!((CxxVector::empty((&mut h.ys).bind_lvalue_const())));
+    assert!((((__decomp_3.xs).size()) == (3_usize)));
+    assert!((((__decomp_3.ys).size()) == (2_usize)));
+    assert!(((*(__decomp_3.xs).element((2_usize))) == (3)));
+    assert!(((*(__decomp_3.ys).element((0_usize))) == (4)));
+    assert!(((h.xs).empty()));
+    assert!(((h.ys).empty()));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {

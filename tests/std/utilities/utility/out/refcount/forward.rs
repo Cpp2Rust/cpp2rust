@@ -37,25 +37,19 @@ pub fn test_1() {
     assert!(((assigned.x == 3) && (assigned.y == 4)));
     assert!(((other.x == 3) && (other.y == 4)));
     object!(
-        points,
+        mut points,
         (CxxVector<p9_move_trivially_copyable_Point>),
-        |points| Constructor::construct((points.clone()), ())
+        |points| CxxVector::construct((points), ())
     );
     let element: Value<p9_move_trivially_copyable_Point> =
         Rc::new(RefCell::new(p9_move_trivially_copyable_Point {
             x: 5,
             y: 6,
         }));
-    CxxVector::push_back_rvalue(
-        (points.as_pointer()).bind_lvalue(),
-        (element.as_pointer()).bind_rvalue(),
-    );
+    CxxVector::push_back((&mut points), ({ (*element.borrow()) }));
     assert!(
-        ((CxxVector::element((points.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.x)
-            == 5)
-            && (CxxVector::element((points.as_pointer()).bind_lvalue(), (0_usize))
-                .with(|__s| __s.y)
-                == 6))
+        (((points).element((0_usize)).with(|__s| __s.x) == 5)
+            && ((points).element((0_usize)).with(|__s| __s.y) == 6))
     );
     assert!((({ (*element.borrow()).x } == 5) && ({ (*element.borrow()).y } == 6)));
 }
@@ -83,18 +77,12 @@ pub fn test_2() {
     );
     assert!(({ (*target.borrow()).value } == 1));
     assert!(({ (*source.borrow()).value } == 0));
-    object!(values, (CxxVector<p10_move_constructor_A>), |values| {
-        Constructor::construct((values.clone()), ())
+    object!(mut values, (CxxVector<p10_move_constructor_A>), |values| {
+        CxxVector::construct((values), ())
     });
     object!(element, p10_move_constructor_A::constructor_1(2));
-    CxxVector::push_back_rvalue(
-        (values.as_pointer()).bind_lvalue(),
-        (element.as_pointer()).bind_rvalue(),
-    );
-    assert!(
-        (CxxVector::element((values.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.value)
-            == 2)
-    );
+    CxxVector::push_back((&mut values), (element.as_pointer()).bind_rvalue());
+    assert!(((values).element((0_usize)).with(|__s| __s.value) == 2));
     assert!(({ (*element.borrow()).value } == 0));
 }
 pub fn main() {

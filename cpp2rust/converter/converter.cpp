@@ -547,6 +547,12 @@ bool Converter::VisitTranslationUnitDecl(clang::TranslationUnitDecl *decl) {
   return false;
 }
 
+void Converter::SetRequirements(
+    const std::vector<RuleRegistry::RequirementImpl> &requirements) {
+  requirements_ = &requirements;
+  boxed_vars_ = std::make_shared<BoxedVars>(ctx_, requirements);
+}
+
 void Converter::EmitRequirementImpls() {
   if (!requirements_) {
     return;
@@ -660,53 +666,9 @@ void Converter::EmitRequirementAliases(
   }
 }
 
-static const clang::CXXNewExpr *
-GetInPlaceConstruction(const RuleRegistry::RequirementImpl &impl) {
-  auto *body =
-      clang::cast<clang::CompoundStmt>(impl.methods.front()->getBody());
-  auto *ret = clang::dyn_cast<clang::ReturnStmt>(body->body_front());
-  return ret ? clang::dyn_cast<clang::CXXNewExpr>(
-                   ret->getRetValue()->IgnoreParenCasts())
-             : nullptr;
-}
-
-// Whether C++ code can't tell if the object that impl constructs is constructed
-// earlier and moved: its constructor only sets fields to values.
-static bool ConstructsValue(clang::ASTContext &ctx,
-                            const RuleRegistry::RequirementImpl &impl) {
-  auto *create = GetInPlaceConstruction(impl);
-  auto *record = impl.types.front()->getAsCXXRecordDecl();
-  if (!create || (record && !record->canPassInRegisters())) {
-    return false;
-  }
-  // The conversions of the arguments are a part of the construction.
-  if (create->getInitializer() &&
-      llvm::any_of(create->getInitializer()->children(), [&](auto *arg) {
-        return clang::cast<clang::Expr>(arg)->HasSideEffects(ctx);
-      })) {
-    return false;
-  }
-  auto *construct = create->getConstructExpr();
-  if (!construct || construct->getConstructor()->isTrivial()) {
-    return true;
-  }
-  const clang::FunctionDecl *ctor;
-  auto *body = clang::dyn_cast_or_null<clang::CompoundStmt>(
-      construct->getConstructor()->getBody(ctor));
-  return body && body->body_empty() &&
-         llvm::all_of(clang::cast<clang::CXXConstructorDecl>(ctor)->inits(),
-                      [&](const clang::CXXCtorInitializer *field) {
-                        auto *ref = clang::dyn_cast<clang::DeclRefExpr>(
-                            field->getInit()->IgnoreParenImpCasts());
-                        return field->getInit()->isEvaluatable(ctx) ||
-                               (ref &&
-                                clang::isa<clang::ParmVarDecl>(ref->getDecl()));
-                      });
-}
-
 std::string
 Converter::GetOverloadTag(const RuleRegistry::RequirementImpl &impl) {
-  auto *create = GetInPlaceConstruction(impl);
+  auto *create = RuleRegistry::GetInPlaceConstruction(impl);
   if (impl.calls.empty() || (create && !create->getConstructExpr())) {
     return "";
   }
@@ -2009,6 +1971,16 @@ bool Converter::VisitReturnStmt(clang::ReturnStmt *stmt) {
     if (bind) {
       StrCat(GetReferenceMarker(return_type->isRValueReferenceType()),
              "::bind");
+      // The temporary dies in the block that makes the pointer to it, as the
+      // Rust reference to it would, if the block weren't of a pointer type.
+      auto *value = stmt->getRetValue();
+      if (auto *cleanups = clang::dyn_cast<clang::ExprWithCleanups>(value)) {
+        value = cleanups->getSubExpr();
+      }
+      if (clang::isa<clang::MaterializeTemporaryExpr>(value->IgnoreParens())) {
+        auto pointee = return_type->getPointeeType();
+        StrCat(std::format("::<{}>", ToString(ctx_.getPointerType(pointee))));
+      }
     }
     PushParen paren(*this, bind);
     ConvertVarInit(return_type, stmt->getRetValue());
@@ -2661,7 +2633,8 @@ void Converter::EmitCallResult(clang::CallExpr *expr, std::string str,
                                const TempMaterializationCtx *temps) {
   bool deref = (GetReturnTypeOfFunction(expr)->isReferenceType() ||
                 (temps && IsReferenceType(expr))) &&
-               !isAddrOf() && !isVoid() && !ExprMapsValueToPointer(expr);
+               !isAddrOf() && !isVoid() && !ExprMapsValueToPointer(expr) &&
+               !RuleRegistry::ReturnsObject(ctx_, expr);
   // The dereference is in the block of the temporaries, so they are still
   // alive, as is the read of a field of the result.
   if (deref && !(temps && Mapper::IsRefExpr(ctx_, expr))) {
@@ -3914,9 +3887,6 @@ void Converter::ConvertAssignmentOnce(clang::BinaryOperator *expr) {
 }
 
 bool Converter::MayBePointedTo(const clang::VarDecl *var) {
-  if (!boxed_vars_) {
-    boxed_vars_ = std::make_shared<BoxedVars>(ctx_);
-  }
   return boxed_vars_->contains(var);
 }
 
@@ -4346,10 +4316,7 @@ bool Converter::ConvertLValueConditional(clang::ConditionalOperator *expr) {
   }
   // `(c ? a : b) = v` -> `*(c ? &a : &b) = v`
   if (isLValue()) {
-    Convert(clang::UnaryOperator::Create(
-        ctx_, MakeConditionalAddrOf(ctx_, expr), clang::UO_Deref,
-        expr->getType(), clang::VK_LValue, clang::OK_Ordinary,
-        expr->getExprLoc(), false, clang::FPOptionsOverride()));
+    Convert(MakeDeref(ctx_, MakeConditionalAddrOf(ctx_, expr)));
     return true;
   }
   return false;
@@ -5490,13 +5457,15 @@ void Converter::EmitLocalObject(clang::VarDecl *decl) {
     EmitScopedDestructor(decl);
     return;
   }
+  bool borrowed = RuleRegistry::IsBorrowed(decl);
   std::optional<std::string> tail;
   std::string declarations;
   std::string init;
   {
     Buffer buf(*this);
     ScopedValue scope(full_expression_temporaries_, &declarations);
-    ConvertIntoStorage(decl->getInit(), GetStorageReceiver(name), &tail);
+    ConvertIntoStorage(decl->getInit(),
+                       borrowed ? name : GetStorageReceiver(name), &tail);
     init = std::move(buf).str();
   }
   if (!tail) {
@@ -5507,7 +5476,8 @@ void Converter::EmitLocalObject(clang::VarDecl *decl) {
         declarations.empty() ? init
                              : std::format("{{ {}{} }}", declarations, init));
   }
-  StrCat(std::format("object!({}, {});", name, *tail));
+  StrCat(
+      std::format("object!({}{}, {});", borrowed ? "mut " : "", name, *tail));
 }
 
 std::string Converter::GetStorageReceiver(std::string_view name) const {
@@ -6918,6 +6888,15 @@ std::string Converter::ConvertPlaceholder(clang::Expr *expr, clang::Expr *arg,
   if (ph_ctx.declared_in_rule_as_rust_ptr && arg->getType()->isArrayType()) {
     return ConvertElementPtr(arg);
   }
+  if (auto type = GetParamType(expr, ph_ctx.arg_idx);
+      RuleRegistry::BorrowsArg(ctx_, expr, ph_ctx.arg_idx) ||
+      (type && IsMutableLvalueReference(*type) &&
+       RuleRegistry::PassesObject(ctx_, expr, ph_ctx.arg_idx))) {
+    auto place = "&mut " + ConvertLValue(arg);
+    // The rule uses the borrow.
+    MarkNotFresh();
+    return place;
+  }
 
   if (auto *init =
           RuleRegistry::BuildParamConversion(ctx_, expr, ph_ctx.arg_idx, arg)) {
@@ -6980,6 +6959,14 @@ std::string Converter::ConvertPlaceholder(clang::Expr *expr, clang::Expr *arg,
       ph_ctx.is_index_base
           ? std::optional(ph_ctx.access == TranslationRule::Access::kBorrowMut)
           : std::nullopt);
+
+  // A rule borrows the object that a conditional selects, not a copy of it.
+  if (auto *cond = clang::dyn_cast<clang::ConditionalOperator>(
+          arg->IgnoreParenNoopCasts(ctx_));
+      cond && cond->isLValue() &&
+      Mapper::GetParamType(*this, expr, ph_ctx.arg_idx).starts_with('&')) {
+    arg = MakeDeref(ctx_, MakeConditionalAddrOf(ctx_, cond));
+  }
 
   if (ph_ctx.needs_object_receiver()) {
     Buffer buf(*this);
@@ -7238,6 +7225,9 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
     // one of the translated argument, e.g., size_t and unsigned long for
     // std::move(x).
     if (by_value) {
+      ScopedValue inline_args(inline_temporaries_, true);
+      ScopedValue outlive(temporaries_outlive_block_,
+                          temporaries_outlive_block_ || MayReferToObject(type));
       values.push_back(
           std::format("{{ {} }}", ConvertFreshRValue(arg, var_type)));
     } else {
@@ -7325,10 +7315,10 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
                                    : tgt_ir->body,
                                bindings, expr, all_args, ctx);
     if (tgt_ir->multi_statement &&
-        (!let_block || place || tgt_ir->returnsMarker(expr))) {
+        (!let_block || place || tgt_ir->returnsMarker(ctx_, expr))) {
       result = '{' + result + '}';
     }
-    if (tgt_ir->returnsMarker(expr)) {
+    if (tgt_ir->returnsMarker(ctx_, expr)) {
       result = GetReferredObjectPointer(
           std::format("({})", result),
           ctx_.getLValueReferenceType(expr->getType()));
@@ -7350,7 +7340,7 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
   // A pointer that the rule returns doesn't need the borrows of its arguments,
   // e.g., of the map that std::map::operator[] inserts into, which end with
   // the block, unless it may point to a temporary, which would end too.
-  if (borrows_ && tgt_ir->returnsPointer(expr) &&
+  if (borrows_ && tgt_ir->returnsPointer(ctx_, expr) &&
       llvm::none_of(all_args,
                     [&](clang::Expr *arg) { return CreatesTemporary(arg); })) {
     result = std::format("({{ {} }})", result);
@@ -7391,7 +7381,7 @@ std::string Converter::GetMappedAsString(clang::Expr *expr, clang::Expr **args,
   }
   if (auto referred = RuleRegistry::GetReferenceReturnedByReference(expr);
       !referred.isNull() && IsReferenceToObject(referred) &&
-      tgt_ir->returnsPointer(expr)) {
+      tgt_ir->returnsPointer(ctx_, expr)) {
     result = CollapseReference(result, referred, place);
   }
   return result;
@@ -7419,11 +7409,65 @@ bool Converter::UsedOnce(const TranslationRule::ExprRule &rule, unsigned n) {
   return uses == 1;
 }
 
-std::vector<bool>
-Converter::ArgsToEvaluateFirst(clang::Expr *, const TranslationRule::ExprRule &,
-                               llvm::ArrayRef<clang::Expr *> args,
-                               const std::vector<bool> &) {
-  return std::vector<bool>(args.size());
+std::vector<bool> Converter::ArgsToEvaluateFirst(
+    clang::Expr *expr, const TranslationRule::ExprRule &rule,
+    llvm::ArrayRef<clang::Expr *> args, const std::vector<bool> &bind) {
+  auto any_var = [](const clang::VarDecl *) { return true; };
+  auto pointed_to = [this](const clang::VarDecl *var) {
+    return MayBePointedTo(var);
+  };
+  std::vector<bool> first(args.size());
+  auto num_args = std::min(args.size(), rule.params.size());
+  for (size_t i = 0; i < num_args; ++i) {
+    auto *place = args[i];
+    bool borrows = RuleRegistry::BorrowsArg(ctx_, expr, i);
+    if ((!borrows && !rule.params[i].type.starts_with('&')) ||
+        place->HasSideEffects(ctx_)) {
+      continue;
+    }
+    // The receiver of a call through a pointer is the object it points to.
+    if (place->getType()->isPointerType()) {
+      place = MakeDeref(ctx_, place);
+    }
+    // Those that the body evaluates after a statement that modifies the object.
+    std::vector<bool> late(args.size());
+    bool modifies = false, modified = false;
+    TranslationRule::AnyFragment(rule.body, [&](const auto &frag) {
+      if (auto *ph = std::get_if<TranslationRule::PlaceholderFragment>(&frag)) {
+        if (ph->n < late.size()) {
+          late[ph->n] = late[ph->n] || modified;
+        }
+        modifies |=
+            ph->n == i && ph->access == TranslationRule::Access::kBorrowMut;
+      } else if (auto *text =
+                     std::get_if<TranslationRule::TextFragment>(&frag)) {
+        modified |= modifies && text->text.contains(';');
+      }
+      return false;
+    });
+    bool conflicts = false;
+    for (auto j = num_args; j-- > 0;) {
+      // An object that the rule refers to can't be evaluated into a copy.
+      if (j == i || bind[j] || args[j]->getType()->isRecordType() ||
+          (args[j]->isGLValue() && rule.takesAddress(ctx_, expr, j, args[j]))) {
+        continue;
+      }
+      // Those that the body reads after it modifies the object, or that may
+      // access the object, or in refcount its whole Value, while it is
+      // borrowed. A local variable stays borrowed mutably.
+      bool same_var = ReferToCommonVar(args[j], place);
+      bool conflict =
+          (borrows && same_var) ||
+          (late[j] && MayAccessSameValue(ctx_, args[j], place, any_var)) ||
+          (MayHaveSideEffects(ctx_, args[j]) &&
+           (same_var || MayAccessSameValue(ctx_, args[j], place, pointed_to)));
+      // Those evaluated before a conflicting argument stay in order.
+      conflicts |= conflict;
+      first[j] =
+          first[j] || conflict || (conflicts && args[j]->HasSideEffects(ctx_));
+    }
+  }
+  return first;
 }
 
 std::string Converter::GetCvObjectAsString(clang::QualType object) {
@@ -7489,7 +7533,7 @@ std::string Converter::ConvertIRFragment(
     if (auto *t = std::get_if<TextFragment>(&frag)) {
       result += t->text;
     } else if (auto *g = std::get_if<GenericFragment>(&frag)) {
-      if (g->n <= bindings.size()) {
+      if (g->n <= bindings.size() && !bindings[g->n - 1].isNull()) {
         result += GetTemplateArgumentAsString(bindings[g->n - 1]);
       } else {
         assert(expr && "unbound generic outside an expression rule");
@@ -7660,25 +7704,16 @@ Converter::ConvertVariadicTail(clang::Expr *expr,
 std::string Converter::ConvertForwardedArgs(
     clang::Expr *expr, llvm::ArrayRef<clang::Expr *> all_args, unsigned first) {
   ScopedValue inline_args(inline_temporaries_, rule_temporaries_in_place_);
-  auto impl = llvm::find_if(*requirements_, [&](const auto &impl) {
-    return llvm::is_contained(impl.calls, expr);
-  });
-  assert(impl != requirements_->end() && "arguments forwarded to no impl");
-  auto forwarded = all_args.drop_front(first);
-  // The constructor reads its arguments after all of them are evaluated.
-  if (ConstructsValue(ctx_, *impl) &&
-      (forwarded.size() <= 1 || llvm::none_of(forwarded, [&](auto *arg) {
-         return arg->HasSideEffects(ctx_);
-       }))) {
-    auto type = impl->types.front().getCanonicalType();
-    auto *object =
-        BuildInitExpr(GetSema(), type, forwarded, expr->getExprLoc());
+  auto *impl = RuleRegistry::GetForwardedTo(*requirements_, expr);
+  assert(impl && "arguments forwarded to no impl");
+  if (auto *object = RuleRegistry::BuildForwardedObject(
+          ctx_, *impl, expr, all_args.drop_front(first))) {
     return ConvertArg(expr, [&] {
       PushExprKind push(*this, ExprKind::RValue);
-      ConvertInit(type, object);
+      ConvertInit(impl->types.front().getCanonicalType(), object);
     });
   }
-  forwarded_to_.insert(&*impl);
+  forwarded_to_.insert(impl);
   std::string tuple = "(";
   for (unsigned i = first; i < all_args.size(); ++i) {
     auto type = *GetParamType(expr, i);

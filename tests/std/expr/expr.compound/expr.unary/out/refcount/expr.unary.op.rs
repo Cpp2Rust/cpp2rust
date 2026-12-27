@@ -49,7 +49,7 @@ impl p3_2_explicit_object_member_is_ordinary_pointer_HasExplicitObjectMember {
         >,
         mut amount: i32,
     ) -> i32 {
-        let self_ = self_.as_pointer();
+        let self_ = self_.const_cast();
         return ({ self_.with(|__s| __s.base) } + { amount });
     }
 }

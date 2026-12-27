@@ -43,6 +43,8 @@ TypeInfo ParseTypeInfoJSON(const llvm::json::Object &obj) {
     info.generic = *v;
   if (auto v = obj.getBoolean("is_parameter_object"))
     info.is_parameter_object = *v;
+  if (auto v = obj.getBoolean("is_object_access"))
+    info.is_object_access = *v;
   if (auto marker = obj.getString("reference_marker")) {
     info.reference_marker =
         llvm::StringSwitch<std::optional<ReferenceMarker>>(*marker)
@@ -481,6 +483,13 @@ bool ExprRule::isFlatExpression() const {
   });
 }
 
+bool ExprRule::returnsMarker(clang::ASTContext &ctx,
+                             const clang::Expr *call) const {
+  return call->isGLValue() && !return_type.is_pointer() &&
+         !return_type.is_reference && !returns_place &&
+         !return_type.type.empty() && !RuleRegistry::ReturnsObject(ctx, call);
+}
+
 bool ExprRule::takesAddress(clang::ASTContext &ctx, const clang::Expr *expr,
                             unsigned i, const clang::Expr *arg) const {
   if (i >= params.size()) {
@@ -539,6 +548,8 @@ void TypeInfo::dump() const {
     log() << " [" << GetBindMethod(*reference_marker) << ']';
   if (is_parameter_object)
     log() << " [parameter_object]";
+  if (is_object_access)
+    log() << " [object_access]";
   for (const auto &d : derives)
     log() << " +" << d;
 }

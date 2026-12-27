@@ -78,6 +78,17 @@ fn is_parameter_object(ty: &ast::Type) -> bool {
         .is_some_and(|(name, _)| name == "ParameterObject" || name == "ParameterObjectUnsafe")
 }
 
+fn is_object_access(ty: &ast::Type) -> bool {
+    let ast::Type::ImplTraitType(ty) = ty else {
+        return false;
+    };
+    ty.type_bound_list()
+        .into_iter()
+        .flat_map(|list| list.bounds())
+        .filter_map(|bound| path_segment(&bound.ty()?))
+        .any(|(name, _)| name == "ObjectAccess")
+}
+
 fn defaulted_types(ty: &ast::Type, generic_names: &[String]) -> Vec<DefaultedType> {
     let Some((_, segment)) = path_segment(ty) else {
         return Vec::new();
@@ -646,6 +657,7 @@ struct ParamInfo {
     is_mut_ref: bool,
     reference_marker: Option<ReferenceMarker>,
     is_parameter_object: bool,
+    is_object_access: bool,
     is_va_args: bool,
     is_ret: bool,
 }
@@ -684,8 +696,8 @@ impl<'a> FnIrBuilder<'a> {
             );
             let is_ret = name == "ret";
             assert!(
-                !is_ret || is_refcount_pointer || is_unsafe_pointer,
-                "`ret` must be a pointer to the result"
+                !is_ret || is_refcount_pointer || is_unsafe_pointer || is_object_access(&ty),
+                "`ret` must give access to the result"
             );
             params.push(ParamInfo {
                 name,
@@ -695,6 +707,7 @@ impl<'a> FnIrBuilder<'a> {
                 is_mut_ref: matches!(&ty, ast::Type::RefType(r) if r.mut_token().is_some()),
                 reference_marker: reference_marker(&ty),
                 is_parameter_object: is_parameter_object(&ty),
+                is_object_access: is_object_access(&ty),
                 is_va_args,
                 is_ret,
             });
@@ -723,6 +736,7 @@ impl<'a> FnIrBuilder<'a> {
                 generic: None,
                 reference_marker: None,
                 is_parameter_object: false,
+                is_object_access: false,
             })
         }
     }
@@ -1042,6 +1056,7 @@ impl<'a> FnIrBuilder<'a> {
                             .then(|| p.ty[1..].parse().unwrap_or(0)),
                         reference_marker: p.reference_marker,
                         is_parameter_object: p.is_parameter_object,
+                        is_object_access: p.is_object_access,
                     },
                 )
             })
@@ -1156,6 +1171,7 @@ impl<'a> TypeIrBuilder<'a> {
                 generic: None,
                 reference_marker: None,
                 is_parameter_object: false,
+                is_object_access: false,
             },
         }
     }

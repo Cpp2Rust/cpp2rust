@@ -5,12 +5,40 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use crate::{
-    AsPointer, BinaryPredicate, BinaryPredicateUnsafe, ByteRepr, ConstReferenceBinding,
+    AsPointer, BinaryPredicate, BinaryPredicateUnsafe, ByteRepr, Const, ConstReferenceBinding,
     ConvertibleTo, ConvertibleToUnsafe, CppRandomAccessIterator, CppRandomAccessIteratorUnsafe,
-    LvalueRef, LvalueRefUnsafe, ParameterObject, ParameterObjectUnsafe, Ptr, ReferenceBinding,
-    RvalueRef, RvalueRefUnsafe, Subscripting, SubscriptingUnsafe, Subtraction, SubtractionUnsafe,
-    Value, reorder,
+    LessThanComparable, LvalueRef, LvalueRefUnsafe, ParameterObject, ParameterObjectUnsafe, Ptr,
+    ReferenceBinding, RvalueRef, RvalueRefUnsafe, Subscripting, SubscriptingUnsafe, Subtraction,
+    SubtractionUnsafe, Value, reorder,
 };
+
+// What std::min and std::max compare: const references, or values of primitive
+// types, which no user code compares.
+pub trait LessThanOperand {
+    fn is_less_than(&self, other: &Self) -> bool;
+}
+
+impl<T: PartialOrd> LessThanOperand for T {
+    fn is_less_than(&self, other: &Self) -> bool {
+        self < other
+    }
+}
+
+impl<T: LessThanComparable> LessThanOperand for LvalueRef<Const<T>> {
+    fn is_less_than(&self, other: &Self) -> bool {
+        T::is_less(self.clone(), other.clone())
+    }
+}
+
+// [alg.min.max]/4
+pub fn min<S: LessThanOperand>(a: S, b: S) -> S {
+    if b.is_less_than(&a) { b } else { a }
+}
+
+// [alg.min.max]/12
+pub fn max<S: LessThanOperand>(a: S, b: S) -> S {
+    if a.is_less_than(&b) { b } else { a }
+}
 
 // [stable.sort]
 pub fn stable_sort<I, T, C>(

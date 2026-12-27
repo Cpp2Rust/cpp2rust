@@ -17,11 +17,11 @@ pub struct S {
 }
 impl S {
     pub fn to_i8(this: LvalueRef<Const<Self>>) -> i8 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (this.with(|__s| __s.v) as i8);
     }
     pub fn to_u8(this: LvalueRef<Const<Self>>) -> u8 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return ((this.with(|__s| __s.v) + 1) as u8);
     }
 }
@@ -36,11 +36,11 @@ pub struct T {
 }
 impl T {
     pub fn to_i64_1(this: LvalueRef<Const<Self>>) -> i64 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (this.with(|__s| __s.v) as i64);
     }
     pub fn to_i64_2(this: LvalueRef<Const<Self>>) -> i64 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return ((this.with(|__s| __s.v) + 1) as i64);
     }
 }

@@ -42,7 +42,7 @@ impl Holder {
     }
 }
 pub fn sum_1(p: LvalueRef<Const<Pair>>) -> i32 {
-    let p = p.as_pointer();
+    let p = p.const_cast();
     return ({ p.with(|__s| __s.a) } + { p.with(|__s| __s.b) });
 }
 #[derive(TypeTraits)]
@@ -74,8 +74,8 @@ fn main_0() -> i32 {
     let mut carr1: [i32; 2] = [1, 2];
     let mut carr2: [i32; 3] = [1, 0_i32, 0_i32];
     let arr: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[i32]>::from(([1, 2, 3]))));
-    object!(vec_, (CxxVector<i32>), |vec_| Constructor::construct(
-        (vec_.clone()),
+    object!(mut vec_, (CxxVector<i32>), |vec_| CxxVector::construct(
+        (vec_),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay()),
             3

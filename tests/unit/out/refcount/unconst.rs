@@ -11,7 +11,7 @@ pub fn set_0(r: LvalueRef<i32>) {
     r.write(7);
 }
 pub fn set_through_1(v: LvalueRef<Const<i32>>) {
-    let v = v.as_pointer();
+    let v = v.const_cast();
     ({ set_0(LvalueRef::bind((v).clone())) });
 }
 #[derive(TypeTraits)]
@@ -28,7 +28,7 @@ pub struct Object {
     pub a: Box<[i32]>,
 }
 pub fn set_eleven_2(r: LvalueRef<Const<i32>>) {
-    let r = r.as_pointer();
+    let r = r.const_cast();
     r.write(11);
 }
 pub fn test_writes_through_const_3() {

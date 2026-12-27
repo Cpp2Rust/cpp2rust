@@ -16,6 +16,7 @@
 #include <clang/Sema/Initialization.h>
 #include <clang/Sema/Lookup.h>
 #include <clang/Sema/Sema.h>
+#include <llvm/ADT/SmallPtrSet.h>
 #include <llvm/Support/ConvertUTF.h>
 #include <llvm/Support/ErrorHandling.h>
 #include <llvm/Support/raw_ostream.h>
@@ -625,14 +626,19 @@ static bool IsUserWrittenMember(const clang::CXXMethodDecl *method) {
   return !definition || !definition->isDefaulted();
 }
 
-bool HasUserCopyConstructor(const clang::RecordDecl *decl) {
+// A record may hold objects of its own type through a library type, e.g.,
+// struct Node { std::vector<Node> children; }.
+static bool HasUserCopyConstructor(
+    const clang::RecordDecl *decl,
+    llvm::SmallPtrSetImpl<const clang::RecordDecl *> &visited) {
   auto *cxx = clang::dyn_cast<clang::CXXRecordDecl>(decl);
-  if (!cxx || !cxx->hasDefinition()) {
+  if (!cxx || !cxx->hasDefinition() ||
+      !visited.insert(cxx->getCanonicalDecl()).second) {
     return false;
   }
-  auto has = [](clang::QualType type) {
+  auto has = [&](clang::QualType type) {
     auto *record = type->getBaseElementTypeUnsafe()->getAsRecordDecl();
-    return record && HasUserCopyConstructor(record);
+    return record && HasUserCopyConstructor(record, visited);
   };
   // A library type, such as std::vector<T>, copies the objects of its type
   // arguments.
@@ -655,6 +661,11 @@ bool HasUserCopyConstructor(const clang::RecordDecl *decl) {
          llvm::any_of(cxx->fields(), [&](const clang::FieldDecl *field) {
            return has(field->getType());
          });
+}
+
+bool HasUserCopyConstructor(const clang::RecordDecl *decl) {
+  llvm::SmallPtrSet<const clang::RecordDecl *, 8> visited;
+  return HasUserCopyConstructor(decl, visited);
 }
 
 const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method) {
@@ -2509,6 +2520,18 @@ MakeConditionalAddrOf(clang::ASTContext &ctx,
       clang::OK_Ordinary);
 }
 
+bool IsMutableLvalueReference(clang::QualType type) {
+  return type->isLValueReferenceType() &&
+         !type->getPointeeType().isConstQualified();
+}
+
+clang::Expr *MakeDeref(clang::ASTContext &ctx, clang::Expr *ptr) {
+  return clang::UnaryOperator::Create(
+      ctx, ptr, clang::UO_Deref, ptr->getType()->getPointeeType(),
+      clang::VK_LValue, clang::OK_Ordinary, ptr->getExprLoc(), false,
+      clang::FPOptionsOverride());
+}
+
 clang::Expr *ToAddrOf(clang::ASTContext &ctx, clang::Expr *expr) {
   return clang::UnaryOperator::Create(
       ctx, expr, clang::UnaryOperatorKind::UO_AddrOf, expr->getType(),
@@ -3203,11 +3226,13 @@ const clang::Expr *IgnoreTransparentStdCall(clang::ASTContext &ctx,
   return expr;
 }
 
-bool MayReferToObject(const clang::Expr *expr) {
-  auto type = expr->getType();
-  return expr->isGLValue() ||
-         !(type->isVoidType() || type->isArithmeticType() ||
+bool MayReferToObject(clang::QualType type) {
+  return !(type->isVoidType() || type->isArithmeticType() ||
            type->isEnumeralType() || type->isNullPtrType());
+}
+
+bool MayReferToObject(const clang::Expr *expr) {
+  return expr->isGLValue() || MayReferToObject(expr->getType());
 }
 
 bool IsTemporaryObject(clang::ASTContext &ctx, const clang::Expr *expr) {

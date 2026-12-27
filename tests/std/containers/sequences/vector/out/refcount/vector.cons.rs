@@ -28,19 +28,17 @@ impl Default for Foo {
     }
 }
 pub fn test_0() {
-    object!(v, (CxxVector<Foo>), |v| Constructor::construct(
-        (v.clone()),
+    object!(mut v, (CxxVector<Foo>), |v| CxxVector::construct(
+        (v),
         ((2_usize),)
     ));
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.v) == 0)
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.w)
-                == 7))
+        (((v).element((0_usize)).with(|__s| __s.v) == 0)
+            && ((v).element((0_usize)).with(|__s| __s.w) == 7))
     );
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).with(|__s| __s.v) == 0)
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).with(|__s| __s.w)
-                == 7))
+        (((v).element((1_usize)).with(|__s| __s.v) == 0)
+            && ((v).element((1_usize)).with(|__s| __s.w) == 7))
     );
 }
 pub fn main() {

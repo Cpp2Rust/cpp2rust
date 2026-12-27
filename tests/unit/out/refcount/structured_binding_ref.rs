@@ -20,7 +20,7 @@ pub struct Triple {
     pub c: i32,
 }
 pub fn sum_0(t: LvalueRef<Const<Triple>>) -> i32 {
-    let t = t.as_pointer();
+    let t = t.const_cast();
     let __decomp_1: Ptr<Triple> = (t).clone();
     return ((__decomp_1.with(|__s| __s.a) + (if __decomp_1.with(|__s| __s.b) { 1 } else { 0 }))
         + __decomp_1.with(|__s| __s.c));

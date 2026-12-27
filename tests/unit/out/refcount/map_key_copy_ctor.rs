@@ -28,7 +28,7 @@ impl Key {
         field!(this, k).write(k);
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Key>>) {
-        let o = o.as_pointer();
+        let o = o.const_cast();
         field!(this, k).write(o.with(|__s| __s.k));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -38,8 +38,8 @@ impl Key {
         (*moves_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
     pub fn operator_lt(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Key>>) -> bool {
-        let this = this.as_pointer();
-        let o = o.as_pointer();
+        let this = this.const_cast();
+        let o = o.const_cast();
         return ({ this.with(|__s| __s.k) } < { o.with(|__s| __s.k) });
     }
 }
@@ -60,17 +60,17 @@ fn main_0() -> i32 {
     object!(b, Key::constructor_1(2));
     object!(c, Key::constructor_1(3));
     match (a.as_pointer(),) {
-        (__tmp_0,) => ({ (*m.borrow_mut()).subscript((__tmp_0), || 0_i32) }),
+        (__tmp_0,) => ({ (*m.borrow_mut()).subscript((__tmp_0).bind_lvalue_const(), || 0_i32) }),
     }
     .write(10);
     ok = { ((ok as i32) & ((copies_0.with(|rc| *rc.borrow()) == 1) as i32)) != 0 };
     match (b.as_pointer(),) {
-        (__tmp_1,) => ({ (*m.borrow_mut()).subscript((__tmp_1), || 0_i32) }),
+        (__tmp_1,) => ({ (*m.borrow_mut()).subscript((__tmp_1).bind_lvalue_const(), || 0_i32) }),
     }
     .write(20);
     ok = { ((ok as i32) & ((copies_0.with(|rc| *rc.borrow()) == 2) as i32)) != 0 };
     match (a.as_pointer(),) {
-        (__tmp_2,) => ({ (*m.borrow_mut()).subscript((__tmp_2), || 0_i32) }),
+        (__tmp_2,) => ({ (*m.borrow_mut()).subscript((__tmp_2).bind_lvalue_const(), || 0_i32) }),
     }
     .write(11);
     ok = { ((ok as i32) & ((copies_0.with(|rc| *rc.borrow()) == 2) as i32)) != 0 };
@@ -80,8 +80,10 @@ fn main_0() -> i32 {
             ((ok as i32)
                 & (((*(*Indirection::indirection(
                     (temporary!(
-                        __tmp_3 =
-                            Rc::new(RefCell::new(Map::find((m.as_pointer()), &(a.as_pointer()))))
+                        __tmp_3 = Rc::new(RefCell::new(Map::find(
+                            (m.as_pointer()),
+                            (a.as_pointer()).bind_lvalue_const()
+                        )))
                     ))
                     .bind_lvalue_const(),
                 )
@@ -98,7 +100,7 @@ fn main_0() -> i32 {
         ((ok as i32)
             & (((({
                 (*m.borrow())
-                    .get(&(b.as_pointer()))
+                    .get((b.as_pointer()).bind_lvalue_const())
                     .expect("out of range!")
                     .borrow()
                     .1
@@ -165,7 +167,9 @@ fn main_0() -> i32 {
             .0
             .as_pointer(),)
             {
-                (__tmp_10,) => ({ (*m.borrow_mut()).subscript((__tmp_10), || 0_i32) }),
+                (__tmp_10,) => {
+                    ({ (*m.borrow_mut()).subscript((__tmp_10).bind_lvalue_const(), || 0_i32) })
+                }
             }
             .with_mut(|__v| *__v = *__v + 1)
         }
@@ -174,7 +178,9 @@ fn main_0() -> i32 {
         ((ok as i32)
             & (((copies_0.with(|rc| *rc.borrow()) == 2)
                 && ((match (a.as_pointer(),) {
-                    (__tmp_12,) => ({ (*m.borrow_mut()).subscript((__tmp_12), || 0_i32) }),
+                    (__tmp_12,) => {
+                        ({ (*m.borrow_mut()).subscript((__tmp_12).bind_lvalue_const(), || 0_i32) })
+                    }
                 }
                 .read())
                     == 12)) as i32))
@@ -213,7 +219,7 @@ fn main_0() -> i32 {
                         (temporary!(
                             __tmp_16 = Rc::new(RefCell::new(Map::find(
                                 (m.as_pointer()),
-                                &(a.as_pointer())
+                                (a.as_pointer()).bind_lvalue_const()
                             )))
                         ))
                         .bind_lvalue_const(),
@@ -235,7 +241,9 @@ fn main_0() -> i32 {
         ((ok as i32)
             & ((((*n.borrow()).len() == 5_usize)
                 && ((match (a.as_pointer(),) {
-                    (__tmp_17,) => ({ (*n.borrow_mut()).subscript((__tmp_17), || 0_i32) }),
+                    (__tmp_17,) => {
+                        ({ (*n.borrow_mut()).subscript((__tmp_17).bind_lvalue_const(), || 0_i32) })
+                    }
                 }
                 .read())
                     == 12)) as i32))
@@ -243,15 +251,23 @@ fn main_0() -> i32 {
     };
     Map::erase(
         (m.as_pointer()),
-        ((Rc::new(RefCell::new(Map::find((m.as_pointer()), &(a.as_pointer()))))).as_pointer())
-            .bind_parameter_object(),
+        ((Rc::new(RefCell::new(Map::find(
+            (m.as_pointer()),
+            (a.as_pointer()).bind_lvalue_const(),
+        ))))
+        .as_pointer())
+        .bind_parameter_object(),
     );
     ok = {
-        ((ok as i32) & ((Map::erase_key((m.as_pointer()), &(b.as_pointer())) == 1_usize) as i32))
+        ((ok as i32)
+            & ((Map::erase_key((m.as_pointer()), (b.as_pointer()).bind_lvalue_const()) == 1_usize)
+                as i32))
             != 0
     };
     ok = {
-        ((ok as i32) & ((Map::erase_key((m.as_pointer()), &(b.as_pointer())) == 0_usize) as i32))
+        ((ok as i32)
+            & ((Map::erase_key((m.as_pointer()), (b.as_pointer()).bind_lvalue_const()) == 0_usize)
+                as i32))
             != 0
     };
     {
@@ -260,7 +276,7 @@ fn main_0() -> i32 {
             ((ok as i32)
                 & ((Map::erase_key(
                     (m.as_pointer()),
-                    &((*Indirection::indirection(
+                    ((*Indirection::indirection(
                         (temporary!(
                             __tmp_18 = Rc::new(RefCell::new(Map::begin((m.as_pointer()))))
                         ))
@@ -270,7 +286,8 @@ fn main_0() -> i32 {
                     .upgrade()
                     .deref())
                     .0
-                    .as_pointer()),
+                    .as_pointer())
+                    .bind_lvalue_const(),
                 ) == 1_usize) as i32))
                 != 0
         }
@@ -322,8 +339,8 @@ fn main_0() -> i32 {
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Key {
     type Result = bool;
     fn less(__return: Ptr<bool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
-        let a = a.as_pointer();
-        let b = b.as_pointer();
+        let a = a.const_cast();
+        let b = b.const_cast();
         __return.write(
             ({ Self::operator_lt(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
         );
@@ -332,7 +349,7 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
 impl Constructor<(LvalueRef<Const<Self>>,)> for Key {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
-        let args = args.as_pointer();
+        let args = args.const_cast();
         Key::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
     }
 }

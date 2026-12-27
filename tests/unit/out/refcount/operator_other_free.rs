@@ -16,8 +16,8 @@ pub struct S {
     pub v: i32,
 }
 pub fn operator_comma_0(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> S {
-    let a = a.as_pointer();
-    let b = b.as_pointer();
+    let a = a.const_cast();
+    let b = b.const_cast();
     return S {
         v: ({ (a.with(|__s| __s.v) * 10) } + { b.with(|__s| __s.v) }),
     };

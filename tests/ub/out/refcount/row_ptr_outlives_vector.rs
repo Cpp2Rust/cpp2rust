@@ -7,13 +7,13 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn second_row_0() -> Ptr<i32> {
-    object!(rows, (CxxVector<CxxVector<i32>>), |rows| {
+    object!(mut rows, (CxxVector<CxxVector<i32>>), |rows| {
         temporary!(__tmp_0: Value<Box<[ CxxVector<i32> ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-        Constructor::construct(
-            (rows.clone()),
+        CxxVector::construct(
+            (rows),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 (temporary!(__tmp_0, {
-                    Constructor::construct(
+                    CxxVector::construct(
                         (__tmp_0.as_pointer().decay().offset(0)),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
                             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])))).decay()),
@@ -22,7 +22,7 @@ pub fn second_row_0() -> Ptr<i32> {
                         .as_pointer())
                         .bind_parameter_object(),),
                     );
-                    Constructor::construct(
+                    CxxVector::construct(
                         (__tmp_0.as_pointer().decay().offset(1)),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
                             ((Rc::new(RefCell::new(Box::<[_]>::from([4, 5, 6])))).decay()),
@@ -39,9 +39,7 @@ pub fn second_row_0() -> Ptr<i32> {
             .bind_parameter_object(),),
         )
     });
-    return CxxVector::data(
-        (CxxVector::element((rows.as_pointer()).bind_lvalue(), (1_usize))).bind_lvalue(),
-    );
+    return ({ (*(rows).element((1_usize)).upgrade().deref()).data() });
 }
 pub fn main() {
     __cpp2rust_init_globals();

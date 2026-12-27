@@ -23,8 +23,8 @@ impl p1_defaulted_three_way_Version {
         this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<p1_defaulted_three_way_Version>>,
     ) -> libcc2rs::StrongOrdering {
-        let this = this.as_pointer();
-        let _a0 = _a0.as_pointer();
+        let this = this.const_cast();
+        let _a0 = _a0.const_cast();
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
@@ -49,8 +49,8 @@ impl p1_defaulted_three_way_Version {
         this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<p1_defaulted_three_way_Version>>,
     ) -> bool {
-        let this = this.as_pointer();
-        let _a0 = _a0.as_pointer();
+        let this = this.const_cast();
+        let _a0 = _a0.const_cast();
         return ({ this.with(|__s| __s.major) } == { _a0.with(|__s| __s.major) })
             && ({ this.with(|__s| __s.minor) } == { _a0.with(|__s| __s.minor) });
     }
@@ -147,16 +147,16 @@ impl p1_user_written_three_way_Money {
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_user_written_three_way_Money>>,
     ) -> bool {
-        let this = this.as_pointer();
-        let other = other.as_pointer();
+        let this = this.const_cast();
+        let other = other.const_cast();
         return ({ this.with(|__s| __s.cents) } == { other.with(|__s| __s.cents) });
     }
     pub fn operator_cmp(
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_user_written_three_way_Money>>,
     ) -> libcc2rs::StrongOrdering {
-        let this = this.as_pointer();
-        let other = other.as_pointer();
+        let this = this.const_cast();
+        let other = other.const_cast();
         (*three_way_calls_1.with(Value::clone).borrow_mut()).prefix_inc();
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
             &(this.with(|__s| __s.cents)),
@@ -246,16 +246,16 @@ impl p1_weaker_category_Temperature {
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_weaker_category_Temperature>>,
     ) -> bool {
-        let this = this.as_pointer();
-        let other = other.as_pointer();
+        let this = this.const_cast();
+        let other = other.const_cast();
         return ({ this.with(|__s| __s.degrees) } == { other.with(|__s| __s.degrees) });
     }
     pub fn operator_cmp(
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_weaker_category_Temperature>>,
     ) -> libcc2rs::PartialOrdering {
-        let this = this.as_pointer();
-        let other = other.as_pointer();
+        let this = this.const_cast();
+        let other = other.const_cast();
         return libcc2rs::PartialOrdering::from(std::cmp::PartialOrd::partial_cmp(
             &(this.with(|__s| __s.degrees)),
             &(other.with(|__s| __s.degrees)),
@@ -320,8 +320,8 @@ impl p1_three_way_without_equality_Rank {
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_three_way_without_equality_Rank>>,
     ) -> libcc2rs::StrongOrdering {
-        let this = this.as_pointer();
-        let other = other.as_pointer();
+        let this = this.const_cast();
+        let other = other.const_cast();
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
             &(this.with(|__s| __s.value)),
             &(other.with(|__s| __s.value)),

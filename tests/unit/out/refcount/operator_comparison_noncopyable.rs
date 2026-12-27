@@ -7,13 +7,13 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn operator_eq_0(x: LvalueRef<Const<S>>, y: LvalueRef<Const<S>>) -> bool {
-    let x = x.as_pointer();
-    let y = y.as_pointer();
+    let x = x.const_cast();
+    let y = y.const_cast();
     return ({ x.with(|__s| __s.data_) } == { y.with(|__s| __s.data_) });
 }
 pub fn operator_lt_1(x: LvalueRef<Const<S>>, y: LvalueRef<Const<S>>) -> bool {
-    let x = x.as_pointer();
-    let y = y.as_pointer();
+    let x = x.const_cast();
+    let y = y.const_cast();
     return ({ x.with(|__s| __s.data_) } < { y.with(|__s| __s.data_) });
 }
 #[derive(TypeTraits)]

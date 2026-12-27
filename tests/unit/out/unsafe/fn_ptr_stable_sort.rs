@@ -34,44 +34,35 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(v, (CxxVector<Item>), |v| Constructor::construct((v), ()));
-    CxxVector::push_back_rvalue(
-        (&mut v).bind_lvalue(),
-        (&mut (Item { key: 3, value: 30 })).bind_rvalue(),
-    );
-    CxxVector::push_back_rvalue(
-        (&mut v).bind_lvalue(),
-        (&mut (Item { key: 1, value: 10 })).bind_rvalue(),
-    );
-    CxxVector::push_back_rvalue(
-        (&mut v).bind_lvalue(),
-        (&mut (Item { key: 2, value: 20 })).bind_rvalue(),
-    );
+    CxxVector::push_back((&mut v).bind_lvalue(), (Item { key: 3, value: 30 }));
+    CxxVector::push_back((&mut v).bind_lvalue(), (Item { key: 1, value: 10 }));
+    CxxVector::push_back((&mut v).bind_lvalue(), (Item { key: 2, value: 20 }));
     stable_sort(
-        (&mut (CxxVector::begin((&mut v).bind_lvalue()))).bind_parameter_object(),
-        (&mut (CxxVector::end((&mut v).bind_lvalue()))).bind_parameter_object(),
+        (&mut ((v).begin())).bind_parameter_object(),
+        (&mut ((v).end())).bind_parameter_object(),
         (&mut (Some(
             Compare_0 as unsafe fn(LvalueRef<Const<Item>>, LvalueRef<Const<Item>>) -> bool,
         )))
             .bind_parameter_object(),
     );
-    assert!((((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))).key) == (1)));
-    assert!((((*CxxVector::element((&mut v).bind_lvalue(), (1_usize))).key) == (2)));
-    assert!((((*CxxVector::element((&mut v).bind_lvalue(), (2_usize))).key) == (3)));
+    assert!((((*(v).element((0_usize))).key) == (1)));
+    assert!((((*(v).element((1_usize))).key) == (2)));
+    assert!((((*(v).element((2_usize))).key) == (3)));
     stable_sort(
-        (&mut (CxxVector::begin((&mut v).bind_lvalue()))).bind_parameter_object(),
-        (&mut (CxxVector::end((&mut v).bind_lvalue()))).bind_parameter_object(),
+        (&mut ((v).begin())).bind_parameter_object(),
+        (&mut ((v).end())).bind_parameter_object(),
         (&mut (Some(
             CompareDesc_1 as unsafe fn(LvalueRef<Const<Item>>, LvalueRef<Const<Item>>) -> bool,
         )))
             .bind_parameter_object(),
     );
-    assert!((((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))).key) == (3)));
-    assert!((((*CxxVector::element((&mut v).bind_lvalue(), (1_usize))).key) == (2)));
-    assert!((((*CxxVector::element((&mut v).bind_lvalue(), (2_usize))).key) == (1)));
+    assert!((((*(v).element((0_usize))).key) == (3)));
+    assert!((((*(v).element((1_usize))).key) == (2)));
+    assert!((((*(v).element((2_usize))).key) == (1)));
     assert!(
         ({
-            let _a: *const Item = &(*CxxVector::element((&mut v).bind_lvalue(), (2_usize)));
-            let _b: *const Item = &(*CxxVector::element((&mut v).bind_lvalue(), (0_usize)));
+            let _a: *const Item = &(*(v).element((2_usize)));
+            let _b: *const Item = &(*(v).element((0_usize)));
             (Compare_0)(LvalueRef::bind(_a), LvalueRef::bind(_b))
         })
     );

@@ -83,19 +83,16 @@ pub fn ret_struct_ref_11(p: LvalueRef<pair_t>) -> pair_t {
 }
 pub fn ret_vec_12(__return: Ptr<CxxVector<i32>>, v: ParameterObject<CxxVector<i32>>) {
     let v = v.as_pointer();
-    Constructor::construct((__return.clone()), (((v).clone()).bind_rvalue(),));
+    CxxVector::construct((__return.clone()), (((v).clone()).bind_rvalue(),));
     return;
 }
 pub fn ret_vec_local_13(__return: Ptr<CxxVector<i32>>) {
-    object!(v, (CxxVector<i32>), |v| Constructor::construct(
+    object!(v, (CxxVector<i32>), |v| CxxVector::construct(
         (v.clone()),
         ()
     ));
-    CxxVector::push_back_rvalue(
-        (v.as_pointer()).bind_lvalue(),
-        ((Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
-    );
-    Constructor::construct((__return.clone()), ((v.as_pointer()).bind_rvalue(),));
+    CxxVector::push_back((v.as_pointer()).bind_lvalue(), (1));
+    CxxVector::construct((__return.clone()), ((v.as_pointer()).bind_rvalue(),));
     return;
 }
 pub fn ret_loop_14(mut n: Ptr<node>) -> Ptr<node> {
@@ -144,19 +141,20 @@ fn main_0() -> i32 {
         temporary!(__tmp_1: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_0: Value<CxxVector<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
-            (CxxVector::size(
-                (temporary!(
-                    __tmp_0,
-                    ({
-                        temporary!(__tmp_1, ({ ret_vec_local_13(__tmp_1.as_pointer(),) }));
-                        ret_vec_12(
-                            __tmp_0.as_pointer(),
-                            ParameterObject::bind(__tmp_1.as_pointer()),
-                        )
-                    })
-                ))
-                .bind_lvalue_const()
-            ) == 1_usize)
+            ((*temporary!(
+                __tmp_0,
+                ({
+                    temporary!(__tmp_1, ({ ret_vec_local_13(__tmp_1.as_pointer(),) }));
+                    ret_vec_12(
+                        __tmp_0.as_pointer(),
+                        ParameterObject::bind(__tmp_1.as_pointer()),
+                    )
+                })
+            )
+            .upgrade()
+            .deref())
+            .size()
+                == 1_usize)
         )
     };
     assert!((({ ret_loop_14((a.as_pointer()),) }) == (b.as_pointer())));

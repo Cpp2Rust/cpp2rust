@@ -10,7 +10,7 @@ pub fn f_0(bytes: ParameterObject<CxxInitializerList<i32>>) -> usize {
     let bytes = bytes.as_pointer();
     let mut buf: Ptr<CxxVector<i32>> = {
         let __p = Ptr::alloc(<CxxVector<i32>>::zero_init());
-        Constructor::construct(
+        CxxVector::construct(
             (__p.clone()),
             (
                 ((Rc::new(RefCell::new((*bytes.upgrade().deref()).clone()))).as_pointer())
@@ -50,8 +50,8 @@ fn main_0() -> i32 {
             }) == 3_usize)
         )
     };
-    object!(v, (CxxVector<i32>), |v| Constructor::construct(
-        (v.clone()),
+    object!(mut v, (CxxVector<i32>), |v| CxxVector::construct(
+        (v),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([4, 5, 6,])))).decay()),
             3
@@ -59,11 +59,10 @@ fn main_0() -> i32 {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    assert!((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 3_usize));
+    assert!(((v).size() == 3_usize));
     assert!(
-        ((((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).read())
-            + (CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).read()))
-            + (CxxVector::element((v.as_pointer()).bind_lvalue(), (2_usize)).read()))
+        (((((v).element((0_usize)).read()) + ((v).element((1_usize)).read()))
+            + ((v).element((2_usize)).read()))
             == 15)
     );
     temporary!(__tmp_2: Value<Box<[ i32 ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));

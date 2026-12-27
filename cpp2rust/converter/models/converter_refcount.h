@@ -11,9 +11,8 @@
 namespace cpp2rust {
 class ConverterRefCount final : public Converter {
 public:
-  ConverterRefCount(std::string &rs_code, clang::ASTContext &ctx);
   ConverterRefCount(std::string &rs_code, clang::ASTContext &ctx,
-                    std::shared_ptr<const BoxedVars> boxed_vars);
+                    std::shared_ptr<const BoxedVars> boxed_vars = nullptr);
 
   void EmitFilePreamble() override;
 

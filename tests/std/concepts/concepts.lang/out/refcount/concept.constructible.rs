@@ -33,7 +33,7 @@ pub struct p1_constructible_from_Ratio {
 }
 impl p1_constructible_from_Ratio {
     pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator));
     }
 }

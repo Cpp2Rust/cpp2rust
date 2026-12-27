@@ -25,7 +25,7 @@ impl Elem {
         field!(this, v).write(v);
     }
     pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<Elem>>) {
-        let other = other.as_pointer();
+        let other = other.const_cast();
         field!(this, v).write((other.with(|__s| __s.v) + 100));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -50,7 +50,7 @@ pub struct Two {
 }
 impl Two {
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<Two>>) {
-        let _a0 = _a0.as_pointer();
+        let _a0 = _a0.const_cast();
         Elem::constructor_2(field_ptr!(this, a), LvalueRef::bind(field_ptr!(_a0, a)));
         Elem::constructor_2(field_ptr!(this, b), LvalueRef::bind(field_ptr!(_a0, b)));
     }
@@ -156,7 +156,7 @@ fn main_0() -> i32 {
 impl Constructor<(LvalueRef<Const<Self>>,)> for Elem {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
-        let args = args.as_pointer();
+        let args = args.const_cast();
         Elem::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
     }
 }

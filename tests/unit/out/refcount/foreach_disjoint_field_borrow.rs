@@ -22,11 +22,11 @@ pub struct S {
 impl S {
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<S>) {
         let _a0 = _a0.as_pointer();
-        Constructor::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
+        CxxVector::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
         field!(this, a).write({ (*_a0.upgrade().deref()).a });
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        Constructor::construct((field_ptr!(this, v)), ());
+        CxxVector::construct((field_ptr!(this, v)), ());
         field!(this, a).write(0_i32);
     }
 }
@@ -36,17 +36,12 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(s, S::constructor_1());
-    CxxVector::push_back_rvalue(
-        (field_ptr!(s.as_pointer(), v)).bind_lvalue(),
-        ((Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
-    );
+    CxxVector::push_back((field_ptr!(s.as_pointer(), v)).bind_lvalue(), (1));
     {
-        let __begin1: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
-            (field_ptr!(s.as_pointer(), v)).bind_lvalue(),
-        )));
-        let __end1: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::end(
-            (field_ptr!(s.as_pointer(), v)).bind_lvalue(),
-        )));
+        let __begin1: Value<RandomAccessIterator<i32>> =
+            Rc::new(RefCell::new(((*s.borrow()).v).begin()));
+        let __end1: Value<RandomAccessIterator<i32>> =
+            Rc::new(RefCell::new(((*s.borrow()).v).end()));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),

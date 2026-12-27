@@ -50,10 +50,7 @@ impl Outer {
     }
     pub unsafe fn push(this: LvalueRef<Self>, mut k: i32) {
         let this = (this.as_ptr() as *mut Outer);
-        CxxVector::push_back_rvalue(
-            (&mut (*this).v).bind_lvalue(),
-            (&mut ((k) + ((*this).x))).bind_rvalue(),
-        );
+        CxxVector::push_back((&mut (*this).v).bind_lvalue(), ((k) + ((*this).x)));
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<Outer>) {
         let _a0 = (_a0.as_ptr() as *mut Outer);
@@ -140,10 +137,7 @@ unsafe fn main_0() -> i32 {
         let _k: i32 = o.inner.a;
         Outer::push(LvalueRef::bind(&raw mut o), _k)
     });
-    assert!(
-        (((CxxVector::size((&mut o.v).bind_lvalue_const())) == (1_usize))
-            && ((*CxxVector::element((&mut o.v).bind_lvalue(), (0_usize))) == (7)))
-    );
+    assert!(((((o.v).size()) == (1_usize)) && ((*(o.v).element((0_usize))) == (7))));
     assert!(((Outer::sum(LvalueRef::bind(&raw const o),)) == (7)));
     let mut y: i32 = 0;
     {

@@ -19,7 +19,7 @@ pub struct Pair {
 }
 impl Pair {
     pub fn sum(this: LvalueRef<Const<Self>>) -> u32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (((this.with(|__s| __s.lo) as i32) + (this.with(|__s| __s.hi) as i32)) as u32);
     }
 }

@@ -31,16 +31,16 @@ impl Counted {
         field!(this, value).write(v);
     }
     pub fn constructor_2(this: Ptr<Self>, other: LvalueRef<Const<Counted>>) {
-        let other = other.as_pointer();
+        let other = other.const_cast();
         field!(this, value).write((other.with(|__s| __s.value) + 100));
     }
 }
 pub fn twice_0(v: LvalueRef<Const<i64>>) -> i64 {
-    let v = v.as_pointer();
+    let v = v.const_cast();
     return ((v.read()) * 2_i64);
 }
 pub fn sum_1(p: LvalueRef<Const<Pair>>) -> i32 {
-    let p = p.as_pointer();
+    let p = p.const_cast();
     return ({ p.with(|__s| __s.first) } + { p.with(|__s| __s.second) });
 }
 pub fn main() {
@@ -85,7 +85,7 @@ fn main_0() -> i32 {
         assert!((a == 1));
         assert!((b == 2));
     }
-    object!(v1, (CxxVector<i32>), |v1| Constructor::construct(
+    object!(v1, (CxxVector<i32>), |v1| CxxVector::construct(
         (v1.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay()),
@@ -94,21 +94,18 @@ fn main_0() -> i32 {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(v2, (CxxVector<i32>), |v2| Constructor::construct(
-        (v2.clone()),
+    object!(mut v2, (CxxVector<i32>), |v2| CxxVector::construct(
+        (v2),
         (({
             a = 5;
             v1.as_pointer()
         })
         .bind_lvalue_const(),)
     ));
-    CxxVector::push_back_rvalue(
-        (v2.as_pointer()).bind_lvalue(),
-        ((Rc::new(RefCell::new(3))).as_pointer()).bind_rvalue(),
-    );
+    CxxVector::push_back((&mut v2), (3));
     assert!((a == 5));
-    assert!((CxxVector::size((v1.as_pointer()).bind_lvalue_const()) == 2_usize));
-    assert!((CxxVector::size((v2.as_pointer()).bind_lvalue_const()) == 3_usize));
+    assert!(({ ((*v1.borrow()).size() == 2_usize) }));
+    assert!(((v2).size() == 3_usize));
     let p1: Value<Pair> = Rc::new(RefCell::new(Pair {
         first: 1,
         second: 2,

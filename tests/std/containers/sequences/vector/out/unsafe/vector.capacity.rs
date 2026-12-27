@@ -31,18 +31,12 @@ pub unsafe fn test_0() {
         (v),
         ((1_usize),)
     ));
-    (*CxxVector::element((&mut v).bind_lvalue(), (0_usize))).v = 5;
-    (*CxxVector::element((&mut v).bind_lvalue(), (0_usize))).w = 9;
+    (*(v).element((0_usize))).v = 5;
+    (*(v).element((0_usize))).w = 9;
     CxxVector::resize((&mut v).bind_lvalue(), (0_usize));
     CxxVector::resize((&mut v).bind_lvalue(), (2_usize));
-    assert!(
-        ((((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))).v) == (0))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))).w) == (7)))
-    );
-    assert!(
-        ((((*CxxVector::element((&mut v).bind_lvalue(), (1_usize))).v) == (0))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), (1_usize))).w) == (7)))
-    );
+    assert!(((((*(v).element((0_usize))).v) == (0)) && (((*(v).element((0_usize))).w) == (7))));
+    assert!(((((*(v).element((1_usize))).v) == (0)) && (((*(v).element((1_usize))).w) == (7))));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -103,14 +97,12 @@ pub unsafe fn test_1() {
     CxxVector::resize_value(
         (&mut v).bind_lvalue(),
         (4_usize),
-        (&mut *CxxVector::element((&mut v).bind_lvalue(), (0_usize))).bind_lvalue_const(),
+        (&mut *(v).element((0_usize))).bind_lvalue_const(),
     );
-    assert!(((CxxVector::size((&mut v).bind_lvalue_const())) == (4_usize)));
+    assert!((((v).size()) == (4_usize)));
     {
-        let mut __begin1: RandomAccessIterator<p18_copy_insertable_only_Fixed> =
-            CxxVector::begin((&mut v).bind_lvalue());
-        let mut __end1: RandomAccessIterator<p18_copy_insertable_only_Fixed> =
-            CxxVector::end((&mut v).bind_lvalue());
+        let mut __begin1: RandomAccessIterator<p18_copy_insertable_only_Fixed> = (v).begin();
+        let mut __end1: RandomAccessIterator<p18_copy_insertable_only_Fixed> = (v).end();
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
@@ -126,10 +118,7 @@ pub unsafe fn test_1() {
         (2_usize),
         (&mut (p18_copy_insertable_only_Fixed { v: 9 })).bind_lvalue_const(),
     );
-    assert!(
-        (((CxxVector::size((&mut v).bind_lvalue_const())) == (2_usize))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), (1_usize))).v) == (1)))
-    );
+    assert!(((((v).size()) == (2_usize)) && (((*(v).element((1_usize))).v) == (1))));
 }
 pub fn main() {
     unsafe {

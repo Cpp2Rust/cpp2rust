@@ -29,24 +29,24 @@ impl p1_each_relation_is_an_operator_Score {
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
     ) -> bool {
-        let this = this.as_pointer();
-        let other = other.as_pointer();
+        let this = this.const_cast();
+        let other = other.const_cast();
         return ({ this.with(|__s| __s.points) } == { other.with(|__s| __s.points) });
     }
     pub fn operator_lt(
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
     ) -> bool {
-        let this = this.as_pointer();
-        let other = other.as_pointer();
+        let this = this.const_cast();
+        let other = other.const_cast();
         return ({ this.with(|__s| __s.points) } < { other.with(|__s| __s.points) });
     }
     pub fn operator_gt(
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
     ) -> bool {
-        let this = this.as_pointer();
-        let other = other.as_pointer();
+        let this = this.const_cast();
+        let other = other.const_cast();
         (*greater_calls_0.with(Value::clone).borrow_mut()).prefix_inc();
         return ({ this.with(|__s| __s.points) } > { other.with(|__s| __s.points) });
     }
@@ -54,8 +54,8 @@ impl p1_each_relation_is_an_operator_Score {
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
     ) -> bool {
-        let this = this.as_pointer();
-        let other = other.as_pointer();
+        let this = this.const_cast();
+        let other = other.const_cast();
         (*less_equal_calls_1.with(Value::clone).borrow_mut()).prefix_inc();
         return ({ this.with(|__s| __s.points) } <= { other.with(|__s| __s.points) });
     }
@@ -63,8 +63,8 @@ impl p1_each_relation_is_an_operator_Score {
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_each_relation_is_an_operator_Score>>,
     ) -> bool {
-        let this = this.as_pointer();
-        let other = other.as_pointer();
+        let this = this.const_cast();
+        let other = other.const_cast();
         (*greater_equal_calls_2.with(Value::clone).borrow_mut()).prefix_inc();
         return ({ this.with(|__s| __s.points) } >= { other.with(|__s| __s.points) });
     }
@@ -145,16 +145,16 @@ impl p1_relations_from_three_way_Level {
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_relations_from_three_way_Level>>,
     ) -> bool {
-        let this = this.as_pointer();
-        let other = other.as_pointer();
+        let this = this.const_cast();
+        let other = other.const_cast();
         return ({ this.with(|__s| __s.depth) } == { other.with(|__s| __s.depth) });
     }
     pub fn operator_cmp(
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_relations_from_three_way_Level>>,
     ) -> libcc2rs::StrongOrdering {
-        let this = this.as_pointer();
-        let other = other.as_pointer();
+        let this = this.const_cast();
+        let other = other.const_cast();
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
             &(this.with(|__s| __s.depth)),
             &(other.with(|__s| __s.depth)),
@@ -244,8 +244,8 @@ impl p1_operator_preferred_over_three_way_Level {
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_operator_preferred_over_three_way_Level>>,
     ) -> libcc2rs::StrongOrdering {
-        let this = this.as_pointer();
-        let other = other.as_pointer();
+        let this = this.const_cast();
+        let other = other.const_cast();
         return libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
             &(this.with(|__s| __s.depth)),
             &(other.with(|__s| __s.depth)),
@@ -255,8 +255,8 @@ impl p1_operator_preferred_over_three_way_Level {
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_operator_preferred_over_three_way_Level>>,
     ) -> bool {
-        let this = this.as_pointer();
-        let other = other.as_pointer();
+        let this = this.const_cast();
+        let other = other.const_cast();
         (*greater_calls_5.with(Value::clone).borrow_mut()).prefix_inc();
         return ({ this.with(|__s| __s.depth) } > { other.with(|__s| __s.depth) });
     }
@@ -315,16 +315,16 @@ impl p1_some_relations_Deadline {
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_some_relations_Deadline>>,
     ) -> bool {
-        let this = this.as_pointer();
-        let other = other.as_pointer();
+        let this = this.const_cast();
+        let other = other.const_cast();
         return ({ this.with(|__s| __s.day) } > { other.with(|__s| __s.day) });
     }
     pub fn operator_le(
         this: LvalueRef<Const<Self>>,
         other: LvalueRef<Const<p1_some_relations_Deadline>>,
     ) -> bool {
-        let this = this.as_pointer();
-        let other = other.as_pointer();
+        let this = this.const_cast();
+        let other = other.const_cast();
         return ({ this.with(|__s| __s.day) } <= { other.with(|__s| __s.day) });
     }
 }
@@ -378,13 +378,13 @@ pub struct p1_one_direction_with_other_type_Temperature {
 }
 impl p1_one_direction_with_other_type_Temperature {
     pub fn operator_lt(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<i32>>) -> bool {
-        let this = this.as_pointer();
-        let other = other.as_pointer();
+        let this = this.const_cast();
+        let other = other.const_cast();
         return ({ this.with(|__s| __s.degrees) } < { (other.read()) });
     }
     pub fn operator_ge(this: LvalueRef<Const<Self>>, other: LvalueRef<Const<i32>>) -> bool {
-        let this = this.as_pointer();
-        let other = other.as_pointer();
+        let this = this.const_cast();
+        let other = other.const_cast();
         return ({ this.with(|__s| __s.degrees) } >= { (other.read()) });
     }
 }

@@ -415,12 +415,11 @@ unsafe fn main_0() -> i32 {
         (<RvalueRef<i32>>::bind(&mut (5)),),
     );
     swap(
-        (&mut *CxxVector::element((&mut vec_).bind_lvalue(), (0_usize))).bind_lvalue(),
-        (&mut *CxxVector::element((&mut vec_).bind_lvalue(), (1_usize))).bind_lvalue(),
+        (&mut *(vec_).element((0_usize))).bind_lvalue(),
+        (&mut *(vec_).element((1_usize))).bind_lvalue(),
     );
     assert!(
-        ((((*CxxVector::element((&mut vec_).bind_lvalue(), (0_usize))).v) == (5))
-            && (((*CxxVector::element((&mut vec_).bind_lvalue(), (1_usize))).v) == (4)))
+        ((((*(vec_).element((0_usize))).v) == (5)) && (((*(vec_).element((1_usize))).v) == (4)))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut pairs: [Pair; 2] = ZeroInitialization::zero_init();
@@ -475,54 +474,32 @@ unsafe fn main_0() -> i32 {
         Constructor::construct((grid), ((2_usize),))
     });
     &mut *CxxVector::emplace_back(
-        (&mut *CxxVector::element((&mut grid).bind_lvalue(), (0_usize))).bind_lvalue(),
+        (&mut *(grid).element((0_usize))).bind_lvalue(),
         (<RvalueRef<i32>>::bind(&mut (1)),),
     );
     &mut *CxxVector::emplace_back(
-        (&mut *CxxVector::element((&mut grid).bind_lvalue(), (0_usize))).bind_lvalue(),
+        (&mut *(grid).element((0_usize))).bind_lvalue(),
         (<RvalueRef<i32>>::bind(&mut (2)),),
     );
     &mut *CxxVector::emplace_back(
-        (&mut *CxxVector::element((&mut grid).bind_lvalue(), (1_usize))).bind_lvalue(),
+        (&mut *(grid).element((1_usize))).bind_lvalue(),
         (<RvalueRef<i32>>::bind(&mut (3)),),
     );
     swap(
-        (&mut *CxxVector::element(
-            (&mut *CxxVector::element((&mut grid).bind_lvalue(), (0_usize))).bind_lvalue(),
-            (1_usize),
-        ))
-            .bind_lvalue(),
-        (&mut *CxxVector::element(
-            (&mut *CxxVector::element((&mut grid).bind_lvalue(), (1_usize))).bind_lvalue(),
-            (0_usize),
-        ))
-            .bind_lvalue(),
+        (&mut *(*(grid).element((0_usize))).element((1_usize))).bind_lvalue(),
+        (&mut *(*(grid).element((1_usize))).element((0_usize))).bind_lvalue(),
     );
     assert!(
-        ((((*CxxVector::element(
-            (&mut *CxxVector::element((&mut grid).bind_lvalue(), (0_usize))).bind_lvalue(),
-            (1_usize)
-        ))
-        .v) == (3))
-            && (((*CxxVector::element(
-                (&mut *CxxVector::element((&mut grid).bind_lvalue(), (1_usize))).bind_lvalue(),
-                (0_usize)
-            ))
-            .v) == (2)))
+        ((((*(*(grid).element((0_usize))).element((1_usize))).v) == (3))
+            && (((*(*(grid).element((1_usize))).element((0_usize))).v) == (2)))
     );
     swap(
-        (&mut *CxxVector::element((&mut grid).bind_lvalue(), (0_usize))).bind_lvalue(),
-        (&mut *CxxVector::element((&mut grid).bind_lvalue(), (1_usize))).bind_lvalue(),
+        (&mut *(grid).element((0_usize))).bind_lvalue(),
+        (&mut *(grid).element((1_usize))).bind_lvalue(),
     );
     assert!(
-        (((CxxVector::size(
-            (&mut *CxxVector::element((&mut grid).bind_lvalue(), (0_usize))).bind_lvalue_const()
-        )) == (1_usize))
-            && (((*CxxVector::element(
-                (&mut *CxxVector::element((&mut grid).bind_lvalue(), (0_usize))).bind_lvalue(),
-                (0_usize)
-            ))
-            .v) == (2)))
+        ((((*(grid).element((0_usize))).size()) == (1_usize))
+            && (((*(*(grid).element((0_usize))).element((0_usize))).v) == (2)))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (0)));
     let mut maps: [Map<i32, (i32, Tracked)>; 2] = std::array::from_fn::<_, 2, _>(|_| Map::new());

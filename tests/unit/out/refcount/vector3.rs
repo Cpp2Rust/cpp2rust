@@ -11,40 +11,21 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, (CxxVector<CxxVector<i32>>), |v| Constructor::construct(
-        (v.clone()),
-        ()
-    ));
-    CxxVector::resize((v.as_pointer()).bind_lvalue(), (2_usize));
-    CxxVector::resize(
-        (CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize))).bind_lvalue(),
-        (2_usize),
+    object!(
+        mut v,
+        (CxxVector<CxxVector<i32>>),
+        |v| CxxVector::construct((v), ())
     );
-    CxxVector::resize(
-        (CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize))).bind_lvalue(),
-        (1_usize),
-    );
-    CxxVector::element(
-        (CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize))).bind_lvalue(),
-        (0_usize),
-    )
-    .write(1);
-    CxxVector::element(
-        (CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize))).bind_lvalue(),
-        (1_usize),
-    )
-    .write(5);
-    CxxVector::element(
-        (CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize))).bind_lvalue(),
-        (0_usize),
-    )
-    .write(6);
+    CxxVector::resize((&mut v), (2_usize));
+    CxxVector::resize(((v).element((0_usize))).bind_lvalue(), (2_usize));
+    CxxVector::resize(((v).element((1_usize))).bind_lvalue(), (1_usize));
+    ({ (*(v).element((0_usize)).upgrade().deref()).element((0_usize)) }).write(1);
+    ({ (*(v).element((0_usize)).upgrade().deref()).element((1_usize)) }).write(5);
+    ({ (*(v).element((1_usize)).upgrade().deref()).element((0_usize)) }).write(6);
     {
-        let __begin1: Value<RandomAccessIterator<CxxVector<i32>>> = Rc::new(RefCell::new(
-            CxxVector::begin((v.as_pointer()).bind_lvalue()),
-        ));
-        let __end1: Value<RandomAccessIterator<CxxVector<i32>>> =
-            Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())));
+        let __begin1: Value<RandomAccessIterator<CxxVector<i32>>> =
+            Rc::new(RefCell::new((v).begin()));
+        let __end1: Value<RandomAccessIterator<CxxVector<i32>>> = Rc::new(RefCell::new((v).end()));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
@@ -54,9 +35,9 @@ fn main_0() -> i32 {
                     .as_pointer();
             {
                 let __begin2: Value<RandomAccessIterator<i32>> =
-                    Rc::new(RefCell::new(CxxVector::begin(((v2).clone()).bind_lvalue())));
+                    Rc::new(RefCell::new((*v2.upgrade().deref()).begin()));
                 let __end2: Value<RandomAccessIterator<i32>> =
-                    Rc::new(RefCell::new(CxxVector::end(((v2).clone()).bind_lvalue())));
+                    Rc::new(RefCell::new((*v2.upgrade().deref()).end()));
                 'loop_: for _ in Iterator::new(
                     (__begin2.as_pointer()).bind_lvalue(),
                     (__end2.as_pointer()).bind_lvalue_const(),
@@ -72,11 +53,9 @@ fn main_0() -> i32 {
         }
     }
     {
-        let __begin1: Value<RandomAccessIterator<CxxVector<i32>>> = Rc::new(RefCell::new(
-            CxxVector::begin((v.as_pointer()).bind_lvalue()),
-        ));
-        let __end1: Value<RandomAccessIterator<CxxVector<i32>>> =
-            Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())));
+        let __begin1: Value<RandomAccessIterator<CxxVector<i32>>> =
+            Rc::new(RefCell::new((v).begin()));
+        let __end1: Value<RandomAccessIterator<CxxVector<i32>>> = Rc::new(RefCell::new((v).end()));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
@@ -86,9 +65,9 @@ fn main_0() -> i32 {
                     .as_pointer();
             {
                 let __begin2: Value<RandomAccessIterator<i32>> =
-                    Rc::new(RefCell::new(CxxVector::begin(((v2).clone()).bind_lvalue())));
+                    Rc::new(RefCell::new((*v2.upgrade().deref()).begin()));
                 let __end2: Value<RandomAccessIterator<i32>> =
-                    Rc::new(RefCell::new(CxxVector::end(((v2).clone()).bind_lvalue())));
+                    Rc::new(RefCell::new((*v2.upgrade().deref()).end()));
                 'loop_: for _ in Iterator::new(
                     (__begin2.as_pointer()).bind_lvalue(),
                     (__end2.as_pointer()).bind_lvalue_const(),
@@ -103,17 +82,15 @@ fn main_0() -> i32 {
         }
     }
     {
-        let __begin1: Value<RandomAccessIterator<CxxVector<i32>>> = Rc::new(RefCell::new(
-            CxxVector::begin((v.as_pointer()).bind_lvalue()),
-        ));
-        let __end1: Value<RandomAccessIterator<CxxVector<i32>>> =
-            Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())));
+        let __begin1: Value<RandomAccessIterator<CxxVector<i32>>> =
+            Rc::new(RefCell::new((v).begin()));
+        let __end1: Value<RandomAccessIterator<CxxVector<i32>>> = Rc::new(RefCell::new((v).end()));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
         ) {
-            object!(v2, (CxxVector<i32>), |v2| Constructor::construct(
-                (v2.clone()),
+            object!(mut v2, (CxxVector<i32>), |v2| CxxVector::construct(
+                (v2),
                 (
                     ((Indirection::indirection((__begin1.as_pointer()).bind_lvalue_const()))
                         .as_pointer())
@@ -121,12 +98,9 @@ fn main_0() -> i32 {
                 )
             ));
             {
-                let __begin2: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(
-                    CxxVector::begin((v2.as_pointer()).bind_lvalue()),
-                ));
-                let __end2: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(
-                    CxxVector::end((v2.as_pointer()).bind_lvalue()),
-                ));
+                let __begin2: Value<RandomAccessIterator<i32>> =
+                    Rc::new(RefCell::new((v2).begin()));
+                let __end2: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new((v2).end()));
                 'loop_: for _ in Iterator::new(
                     (__begin2.as_pointer()).bind_lvalue(),
                     (__end2.as_pointer()).bind_lvalue_const(),

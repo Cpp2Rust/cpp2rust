@@ -96,14 +96,11 @@ pub unsafe fn run_0(mut o: *mut S) {
     assert!(((Counter::get(LvalueRef::bind(&raw const (*o).c),)) == (0)));
     S::bump(LvalueRef::bind(&raw mut (*o)));
     assert!(((Counter::get(LvalueRef::bind(&raw const (*o).c),)) == (1)));
-    CxxVector::push_back_rvalue(
+    CxxVector::push_back(
         (&mut (*o).v).bind_lvalue(),
-        (&mut (Counter::get(LvalueRef::bind(&raw const (*o).c)))).bind_rvalue(),
+        (Counter::get(LvalueRef::bind(&raw const (*o).c))),
     );
-    assert!(
-        (((CxxVector::size((&mut (*o).v).bind_lvalue_const())) == (1_usize))
-            && ((*CxxVector::element((&mut (*o).v).bind_lvalue(), (0_usize))) == (1)))
-    );
+    assert!((((((*o).v).size()) == (1_usize)) && ((*((*o).v).element((0_usize))) == (1))));
     assert!((((*o).tag) == (1)));
 }
 pub fn main() {

@@ -102,6 +102,30 @@ bool ParamBindsReference(clang::ASTContext &ctx, const clang::Expr *expr,
 bool ParamIsParameterObject(clang::ASTContext &ctx, const clang::Expr *expr,
                             unsigned index);
 
+// Whether argument index of expr is passed as the object that C++ passes a
+// reference to.
+bool PassesObject(clang::ASTContext &ctx, const clang::Expr *expr,
+                  unsigned index);
+
+// Whether the rule of expr returns the object that C++ returns a reference to.
+bool ReturnsObject(clang::ASTContext &ctx, const clang::Expr *expr);
+
+// Tells that the object that call returns a reference to is only read, before
+// the rule of call is first used.
+void SetOnlyRead(const clang::Expr *call);
+
+// Whether init constructs an object with a rule that only needs access to it.
+bool ConstructsWithAccess(clang::ASTContext &ctx, const clang::Expr *init);
+
+// Tells that no pointer is made to var, a local object, which rules that only
+// need access to it then borrow, before they are converted.
+void SetBorrowed(const clang::VarDecl *var);
+bool IsBorrowed(const clang::VarDecl *var);
+
+// Whether argument index of expr is a borrow of a local variable.
+bool BorrowsArg(clang::ASTContext &ctx, const clang::Expr *expr,
+                unsigned index);
+
 std::optional<TranslationRule::ReferenceMarker>
 GetParamReferenceMarker(clang::ASTContext &ctx, const clang::Expr *expr,
                         unsigned index);
@@ -114,6 +138,21 @@ bool ParamTakesPointerValue(const clang::Expr *expr, unsigned index);
 clang::Expr *BuildParamConversion(clang::ASTContext &ctx,
                                   const clang::Expr *expr, unsigned index,
                                   clang::Expr *arg);
+
+// The new expression that impl consists of, if any.
+const clang::CXXNewExpr *GetInPlaceConstruction(const RequirementImpl &impl);
+
+// The implementation that call forwards its arguments to, if any.
+const RequirementImpl *
+GetForwardedTo(llvm::ArrayRef<RequirementImpl> requirements,
+               const clang::Expr *call);
+
+// The object that impl constructs from args, which call forwards to it, if the
+// call can be passed the object instead, as C++ code can't tell the difference.
+clang::Expr *BuildForwardedObject(clang::ASTContext &ctx,
+                                  const RequirementImpl &impl,
+                                  const clang::Expr *call,
+                                  llvm::ArrayRef<clang::Expr *> args);
 
 bool MapsToPointer(clang::ASTContext &ctx, clang::QualType qual_type);
 bool MapsToRefcountPointer(clang::ASTContext &ctx, clang::QualType qual_type);

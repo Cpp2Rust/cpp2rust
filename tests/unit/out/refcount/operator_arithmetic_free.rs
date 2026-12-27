@@ -16,48 +16,48 @@ pub struct S {
     pub v: i32,
 }
 pub fn operator_add_0(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> S {
-    let a = a.as_pointer();
-    let b = b.as_pointer();
+    let a = a.const_cast();
+    let b = b.const_cast();
     return S {
         v: ({ a.with(|__s| __s.v) } + { b.with(|__s| __s.v) }),
     };
 }
 pub fn operator_sub_1(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> S {
-    let a = a.as_pointer();
-    let b = b.as_pointer();
+    let a = a.const_cast();
+    let b = b.const_cast();
     return S {
         v: ({ a.with(|__s| __s.v) } - { b.with(|__s| __s.v) }),
     };
 }
 pub fn operator_mul_2(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> S {
-    let a = a.as_pointer();
-    let b = b.as_pointer();
+    let a = a.const_cast();
+    let b = b.const_cast();
     return S {
         v: ({ a.with(|__s| __s.v) } * { b.with(|__s| __s.v) }),
     };
 }
 pub fn operator_div_3(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> S {
-    let a = a.as_pointer();
-    let b = b.as_pointer();
+    let a = a.const_cast();
+    let b = b.const_cast();
     return S {
         v: ({ a.with(|__s| __s.v) } / { b.with(|__s| __s.v) }),
     };
 }
 pub fn operator_rem_4(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> S {
-    let a = a.as_pointer();
-    let b = b.as_pointer();
+    let a = a.const_cast();
+    let b = b.const_cast();
     return S {
         v: ({ a.with(|__s| __s.v) } % { b.with(|__s| __s.v) }),
     };
 }
 pub fn operator_pos_5(a: LvalueRef<Const<S>>) -> S {
-    let a = a.as_pointer();
+    let a = a.const_cast();
     return S {
         v: a.with(|__s| __s.v),
     };
 }
 pub fn operator_neg_6(a: LvalueRef<Const<S>>) -> S {
-    let a = a.as_pointer();
+    let a = a.const_cast();
     return S {
         v: -a.with(|__s| __s.v),
     };
@@ -93,13 +93,13 @@ pub fn operator_post_dec_10(a: LvalueRef<S>, mut _a1: i32) -> S {
     return old;
 }
 pub fn operator_add_11(a: LvalueRef<Const<S>>, mut b: i32) -> S {
-    let a = a.as_pointer();
+    let a = a.const_cast();
     return S {
         v: ({ a.with(|__s| __s.v) } + { b }),
     };
 }
 pub fn operator_add_12(mut a: i32, b: LvalueRef<Const<S>>) -> S {
-    let b = b.as_pointer();
+    let b = b.const_cast();
     return S {
         v: ({ a } + { b.with(|__s| __s.v) }),
     };

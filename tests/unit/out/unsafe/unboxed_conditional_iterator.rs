@@ -46,7 +46,7 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
         let mut i: u32 = 0_u32;
         'loop_: while ((i) < (len)) {
             'for_body: {
-                (*CxxVector::element((&mut items).bind_lvalue(), (i as usize))) = i;
+                (*(items).element((i as usize))) = i;
             }
             i.prefix_inc();
         }
@@ -59,14 +59,12 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                     temporary!(__tmp_0: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
                     temporary!(__tmp_1: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
                     {
-                        let __it =
-                            (temporary!(__tmp_0 = CxxVector::begin((&mut items).bind_lvalue())))
-                                .bind_parameter_object()
-                                .as_ptr();
-                        let __last =
-                            (temporary!(__tmp_1 = CxxVector::end((&mut items).bind_lvalue())))
-                                .bind_parameter_object()
-                                .as_ptr();
+                        let __it = (temporary!(__tmp_0 = (items).begin()))
+                            .bind_parameter_object()
+                            .as_ptr();
+                        let __last = (temporary!(__tmp_1 = (items).end()))
+                            .bind_parameter_object()
+                            .as_ptr();
                         while NotEqualComparable::is_not_equal(
                             __it.bind_lvalue_const(),
                             __last.bind_lvalue_const(),
@@ -82,26 +80,25 @@ pub unsafe fn lehmer_3(mut sigma: *const u32, mut len: u32, mut code: *mut u32) 
                 assert!(
                     (NotEqualComparable::is_not_equal(
                         (&mut it).bind_lvalue_const(),
-                        (&mut (CxxVector::end((&mut items).bind_lvalue()))).bind_lvalue_const()
+                        (&mut ((items).end())).bind_lvalue_const()
                     ))
                 );
                 {
                     temporary!(__tmp_3: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
-                    (*code.offset((i) as isize)) = ((match ((temporary!(
-                        __tmp_3 = CxxVector::begin((&mut items).bind_lvalue())
-                    )
-                        as *const RandomAccessIterator<u32>),)
-                    {
-                        (__tmp_2,) => {
-                            let mut __r: isize = 0;
-                            Subtraction::subtraction(
-                                &raw mut __r,
-                                (&mut it).bind_lvalue_const(),
-                                (__tmp_2).bind_lvalue_const(),
-                            );
-                            __r
-                        }
-                    }) as u32)
+                    (*code.offset((i) as isize)) =
+                        ((match ((temporary!(__tmp_3 = (items).begin())
+                            as *const RandomAccessIterator<u32>),)
+                        {
+                            (__tmp_2,) => {
+                                let mut __r: isize = 0;
+                                Subtraction::subtraction(
+                                    &raw mut __r,
+                                    (&mut it).bind_lvalue_const(),
+                                    (__tmp_2).bind_lvalue_const(),
+                                );
+                                __r
+                            }
+                        }) as u32)
                 };
                 {
                     temporary!(__tmp_4: RandomAccessIterator<u32> = ZeroInitialization::zero_init());
@@ -126,10 +123,10 @@ pub unsafe fn sum_4(v: LvalueRef<CxxVector<i32>>) -> i32 {
     let v = (v.as_ptr() as *mut CxxVector<i32>);
     let mut s: i32 = 0;
     {
-        let mut it: RandomAccessIterator<i32> = CxxVector::begin((v).bind_lvalue());
+        let mut it: RandomAccessIterator<i32> = (*v).begin();
         'loop_: while NotEqualComparable::is_not_equal(
             (&mut it).bind_lvalue_const(),
-            (&mut (CxxVector::end((v).bind_lvalue()))).bind_lvalue_const(),
+            (&mut ((*v).end())).bind_lvalue_const(),
         ) {
             'for_body: {
                 s += (*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr()

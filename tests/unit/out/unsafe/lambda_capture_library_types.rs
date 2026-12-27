@@ -30,7 +30,7 @@ unsafe fn main_0() -> i32 {
             };
         },
         || -> i32 {
-            return ((CxxVector::size((&mut v).bind_lvalue_const())) as i32);
+            return (((v).size()) as i32);
         }
     );
     let _dtor_f = DestroyGuard::new(&raw mut f);

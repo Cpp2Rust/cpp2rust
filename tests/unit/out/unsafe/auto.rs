@@ -18,12 +18,12 @@ unsafe fn main_0() -> i32 {
     let mut x2: i16 = 2_i16;
     let mut x3: u32 = 4_u32;
     object!(v, (CxxVector<i32>), |v| Constructor::construct((v), ()));
-    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (1)).bind_rvalue());
-    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (2)).bind_rvalue());
+    CxxVector::push_back((&mut v).bind_lvalue(), (1));
+    CxxVector::push_back((&mut v).bind_lvalue(), (2));
     let mut sum: i32 = 0;
     {
-        let mut __begin1: RandomAccessIterator<i32> = CxxVector::begin((&mut v).bind_lvalue());
-        let mut __end1: RandomAccessIterator<i32> = CxxVector::end((&mut v).bind_lvalue());
+        let mut __begin1: RandomAccessIterator<i32> = (v).begin();
+        let mut __end1: RandomAccessIterator<i32> = (v).end();
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),

@@ -15,24 +15,24 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(v, (CxxVector<i32>), |v| Constructor::construct((v), ()));
-    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (10)).bind_rvalue());
-    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (1)).bind_rvalue());
-    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (9)).bind_rvalue());
-    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (2)).bind_rvalue());
-    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (8)).bind_rvalue());
-    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (3)).bind_rvalue());
-    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (7)).bind_rvalue());
-    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (4)).bind_rvalue());
-    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (5)).bind_rvalue());
-    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (6)).bind_rvalue());
+    CxxVector::push_back((&mut v).bind_lvalue(), (10));
+    CxxVector::push_back((&mut v).bind_lvalue(), (1));
+    CxxVector::push_back((&mut v).bind_lvalue(), (9));
+    CxxVector::push_back((&mut v).bind_lvalue(), (2));
+    CxxVector::push_back((&mut v).bind_lvalue(), (8));
+    CxxVector::push_back((&mut v).bind_lvalue(), (3));
+    CxxVector::push_back((&mut v).bind_lvalue(), (7));
+    CxxVector::push_back((&mut v).bind_lvalue(), (4));
+    CxxVector::push_back((&mut v).bind_lvalue(), (5));
+    CxxVector::push_back((&mut v).bind_lvalue(), (6));
     {
         temporary!(__tmp_0: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_1: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         {
-            let __first = (temporary!(__tmp_0 = CxxVector::begin((&mut v).bind_lvalue())))
+            let __first = (temporary!(__tmp_0 = (v).begin()))
                 .bind_parameter_object()
                 .as_ptr();
-            let __last = (temporary!(__tmp_1 = CxxVector::end((&mut v).bind_lvalue())))
+            let __last = (temporary!(__tmp_1 = (v).end()))
                 .bind_parameter_object()
                 .as_ptr();
             let mut __n: isize = 0;
@@ -71,16 +71,11 @@ unsafe fn main_0() -> i32 {
     };
     {
         let mut i: u32 = 0_u32;
-        'loop_: while ((i as usize)
-            < ((CxxVector::size((&mut v).bind_lvalue_const())).wrapping_sub(1_usize)))
-        {
+        'loop_: while ((i as usize) < (((v).size()).wrapping_sub(1_usize))) {
             'for_body: {
                 assert!(
-                    ((*CxxVector::element((&mut v).bind_lvalue(), (i as usize)))
-                        < (*CxxVector::element(
-                            (&mut v).bind_lvalue(),
-                            (((i).wrapping_add(1_u32)) as usize)
-                        )))
+                    ((*(v).element((i as usize)))
+                        < (*(v).element((((i).wrapping_add(1_u32)) as usize))))
                 );
             }
             i.prefix_inc();

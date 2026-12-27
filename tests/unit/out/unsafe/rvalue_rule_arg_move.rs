@@ -45,13 +45,13 @@ unsafe fn main_0() -> i32 {
     object!(b, Elem::constructor_1(2));
     {
         temporary!(__tmp_0: RandomAccessIterator<Elem> = ZeroInitialization::zero_init());
-        CxxVector::insert_rvalue(
+        CxxVector::insert(
             (&mut v).bind_lvalue(),
             (temporary!(
                 __tmp_0,
                 Constructor::construct(
                     (&raw mut __tmp_0),
-                    ((&mut (CxxVector::end((&mut v).bind_lvalue()))).bind_lvalue_const(),)
+                    ((&mut ((v).end())).bind_lvalue_const(),)
                 )
             ))
             .bind_parameter_object(),
@@ -66,7 +66,7 @@ unsafe fn main_0() -> i32 {
                 __tmp_1,
                 Constructor::construct(
                     (&raw mut __tmp_1),
-                    ((&mut (CxxVector::end((&mut v).bind_lvalue()))).bind_lvalue_const(),)
+                    ((&mut ((v).end())).bind_lvalue_const(),)
                 )
             ))
             .bind_parameter_object(),
@@ -75,8 +75,8 @@ unsafe fn main_0() -> i32 {
     };
     let mut ok: bool = ((((*std::cell::LazyCell::force_mut(&mut *&raw mut copies_0)) == (1))
         && ((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (1)))
-        && (((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))).v) == (1)))
-        && (((*CxxVector::element((&mut v).bind_lvalue(), (1_usize))).v) == (2));
+        && (((*(v).element((0_usize))).v) == (1)))
+        && (((*(v).element((1_usize))).v) == (2));
     let mut pa: *mut Elem = (&mut a as *mut Elem);
     libc::printf(
         c"%d %d %d\n".as_ptr() as *const libc::c_char,

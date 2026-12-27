@@ -7,20 +7,20 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn get_0(v: LvalueRef<Const<V>>) -> i32 {
-    let v = v.as_pointer();
+    let v = v.const_cast();
     return v.with(|__s| __s.x);
 }
 pub fn operator_eq_1(a: LvalueRef<Const<V>>, b: LvalueRef<Const<V>>) -> bool {
-    let a = a.as_pointer();
-    let b = b.as_pointer();
+    let a = a.const_cast();
+    let b = b.const_cast();
     return ({ a.with(|__s| __s.x) } == { b.with(|__s| __s.x) });
 }
 pub fn scaled_2(v: LvalueRef<Const<V>>, mut k: i32) -> i32 {
-    let v = v.as_pointer();
+    let v = v.const_cast();
     return ({ v.with(|__s| __s.x) } * { k });
 }
 pub fn scaled_3(v: LvalueRef<Const<V>>, mut k: f64) -> f64 {
-    let v = v.as_pointer();
+    let v = v.const_cast();
     return ({ (v.with(|__s| __s.x) as f64) } * { k });
 }
 #[derive(TypeTraits)]
@@ -33,7 +33,7 @@ pub struct V {
     pub x: i32,
 }
 pub fn get_4(w: LvalueRef<Const<W_int_>>) -> i32 {
-    let w = w.as_pointer();
+    let w = w.const_cast();
     return w.with(|__s| __s.x);
 }
 #[derive(TypeTraits)]
@@ -46,7 +46,7 @@ pub struct W_int_ {
     pub x: i32,
 }
 pub fn get_5(w: LvalueRef<Const<W_long_>>) -> i64 {
-    let w = w.as_pointer();
+    let w = w.const_cast();
     return w.with(|__s| __s.x);
 }
 #[derive(TypeTraits)]
@@ -68,7 +68,7 @@ pub struct D {
     pub x: i32,
 }
 pub fn declared_then_defined_6(d: LvalueRef<Const<D>>) -> i32 {
-    let d = d.as_pointer();
+    let d = d.const_cast();
     return (d.with(|__s| __s.x) + 1);
 }
 pub fn main() {

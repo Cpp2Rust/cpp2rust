@@ -275,10 +275,10 @@ fn main_0() -> i32 {
         (out.decay()),
         ({ (*text.borrow()).value.clone() }.decay())
     );
-    object!(strings, (CxxVector<Vec<i8>>), |strings| {
+    object!(mut strings, (CxxVector<Vec<i8>>), |strings| {
         temporary!(__tmp_22: Value<Box<[ Vec<i8> ]> > = Rc::new(RefCell::new((0..2).map(|_| ZeroInitialization::zero_init()).collect())));
-        Constructor::construct(
-            (strings.clone()),
+        CxxVector::construct(
+            (strings),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 (temporary!(
                     __tmp_22 = Rc::new(RefCell::new(Box::<[_]>::from([
@@ -308,14 +308,13 @@ fn main_0() -> i32 {
         temporary!(__tmp_24: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         match (temporary!(
             __tmp_24 = Rc::new(RefCell::new(
-                (CxxVector::element((strings.as_pointer()).bind_lvalue(), (index.postfix_inc())))
-                    .with(|__s: &Vec<i8>| {
-                        let mut __tmp1 = __s[(1_usize)
-                            ..::std::cmp::min((1_usize) + (2_usize), __s.len().saturating_sub(1))]
-                            .to_vec();
-                        __tmp1.push(0);
-                        __tmp1
-                    })
+                ((strings).element((index.postfix_inc()))).with(|__s: &Vec<i8>| {
+                    let mut __tmp1 = __s[(1_usize)
+                        ..::std::cmp::min((1_usize) + (2_usize), __s.len().saturating_sub(1))]
+                        .to_vec();
+                    __tmp1.push(0);
+                    __tmp1
+                })
             ))
         ),)
         {

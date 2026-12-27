@@ -12,7 +12,7 @@ use crate::fn_ptr::{FnPtr, FnSig};
 use crate::initialization::{ZeroInitialization, ZeroInitializationUnsafe};
 use crate::member_ptr::DataMemberPointer;
 use crate::rc::{AsPointer, Ptr, Value};
-use crate::reference::{Const, LvalueRef, LvalueRefUnsafe, RvalueRef, RvalueRefUnsafe};
+use crate::reference::{Const, ConstPtr, LvalueRef, LvalueRefUnsafe, RvalueRef, RvalueRefUnsafe};
 use crate::reinterpret::ByteRepr;
 use crate::type_traits::{
     IsCopyConstructible, IsNothrowMoveConstructible, MoveIfNoexceptType, MoveIfNoexceptTypeUnsafe,
@@ -49,7 +49,7 @@ pub trait CopyConstructible: MoveConstructible + Constructor<(LvalueRef<Const<Se
     // TODO: remove me.
     // A copy of the value that src points to, made by the copy constructor,
     // which a type with Clone clones.
-    fn copied(src: Ptr<Self>) -> Self
+    fn copied(src: ConstPtr<Self>) -> Self
     where
         Self: ZeroInitialization,
     {
@@ -59,10 +59,13 @@ pub trait CopyConstructible: MoveConstructible + Constructor<(LvalueRef<Const<Se
     // TODO: remove me.
     // A copy of the elements of the vector that src points to, made by the
     // copy constructor, which a type with Clone clones.
-    fn copied_elems(src: &Ptr<Vec<Self>>) -> Vec<Self>
+    fn copied_elems(src: &ConstPtr<Vec<Self>>) -> Vec<Self>
     where
         Self: ZeroInitialization + ByteRepr,
     {
+        if let Some(copies) = src.with(|elems| Self::cloned(elems)) {
+            return copies;
+        }
         let len = src.with(|elems| elems.len());
         let elems = src.decay();
         (0..len).map(|i| Self::copied(elems.offset(i))).collect()
@@ -134,6 +137,31 @@ where
 {
     fn copy_insert(a: LvalueRef<A>, p: Ptr<T>, v: LvalueRef<Const<T>>) {
         <A as AllocatorTraits>::construct(a, p, (v,))
+    }
+}
+
+// The insertion of an object into a container, [container.alloc.reqmts]/2.3 and
+// /2.4, from the reference that C++ copies or moves it from, or from the object
+// itself if C++ code can't tell the difference.
+pub trait Cpp17InsertableFrom<A: ByteRepr, S>: ByteRepr + Sized {
+    fn insert_from(a: LvalueRef<A>, p: Ptr<Self>, src: S);
+}
+
+impl<T: ByteRepr, A: ByteRepr> Cpp17InsertableFrom<A, T> for T {
+    fn insert_from(_a: LvalueRef<A>, p: Ptr<T>, src: T) {
+        p.write(src)
+    }
+}
+
+impl<T: Cpp17CopyInsertable<A>, A: ByteRepr> Cpp17InsertableFrom<A, LvalueRef<Const<T>>> for T {
+    fn insert_from(a: LvalueRef<A>, p: Ptr<T>, src: LvalueRef<Const<T>>) {
+        T::copy_insert(a, p, src)
+    }
+}
+
+impl<T: Cpp17MoveInsertable<A>, A: ByteRepr> Cpp17InsertableFrom<A, RvalueRef<T>> for T {
+    fn insert_from(a: LvalueRef<A>, p: Ptr<T>, src: RvalueRef<T>) {
+        T::move_insert(a, p, src)
     }
 }
 
@@ -327,6 +355,33 @@ where
 {
     unsafe fn copy_insert(a: LvalueRefUnsafe<A>, p: *mut T, v: LvalueRefUnsafe<Const<T>>) {
         unsafe { <A as AllocatorTraitsUnsafe>::construct(a, p, (v,)) }
+    }
+}
+
+pub trait Cpp17InsertableFromUnsafe<A, S>: Sized {
+    /// # Safety
+    /// `a` refers to a live allocator, `p` is storage for an object, and `src` is an object or
+    /// refers to a live one.
+    unsafe fn insert_from(a: LvalueRefUnsafe<A>, p: *mut Self, src: S);
+}
+
+impl<T, A> Cpp17InsertableFromUnsafe<A, T> for T {
+    unsafe fn insert_from(_a: LvalueRefUnsafe<A>, p: *mut T, src: T) {
+        unsafe { p.write(src) }
+    }
+}
+
+impl<T: Cpp17CopyInsertableUnsafe<A>, A> Cpp17InsertableFromUnsafe<A, LvalueRefUnsafe<Const<T>>>
+    for T
+{
+    unsafe fn insert_from(a: LvalueRefUnsafe<A>, p: *mut T, src: LvalueRefUnsafe<Const<T>>) {
+        unsafe { T::copy_insert(a, p, src) }
+    }
+}
+
+impl<T: Cpp17MoveInsertableUnsafe<A>, A> Cpp17InsertableFromUnsafe<A, RvalueRefUnsafe<T>> for T {
+    unsafe fn insert_from(a: LvalueRefUnsafe<A>, p: *mut T, src: RvalueRefUnsafe<T>) {
+        unsafe { T::move_insert(a, p, src) }
     }
 }
 
@@ -949,7 +1004,7 @@ impl<A: CopyAssignable + ByteRepr, B: CopyAssignable + ByteRepr> CopyAssignable
 {
     fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         let (a, b) = pair_members(&this.as_pointer());
-        let (src_a, src_b) = pair_members(&src.as_pointer());
+        let (src_a, src_b) = pair_members(&src.const_cast());
         A::copy_assign(LvalueRef::bind(a), LvalueRef::bind(src_a));
         B::copy_assign(LvalueRef::bind(b), LvalueRef::bind(src_b));
         this
@@ -1273,7 +1328,7 @@ impl<T: CopyConstructible + ZeroInitialization + ByteRepr> Constructor<(LvalueRe
     for Box<[T]>
 {
     fn construct(this: Ptr<Self>, (src,): (LvalueRef<Const<Self>>,)) {
-        construct_elems(&this, &src.as_pointer(), |dst, src| {
+        construct_elems(&this, &src.const_cast(), |dst, src| {
             <T as Constructor<(LvalueRef<Const<T>>,)>>::construct(dst, (LvalueRef::bind(src),))
         });
     }
@@ -1300,7 +1355,7 @@ impl<T: TriviallyMoveAssignable + ByteRepr> TriviallyMoveAssignable for Box<[T]>
 
 impl<T: CopyAssignable + ByteRepr> CopyAssignable for Box<[T]> {
     fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
-        assign_elems(&this.as_pointer(), &src.as_pointer(), |dst, src| {
+        assign_elems(&this.as_pointer(), &src.const_cast(), |dst, src| {
             T::copy_assign(LvalueRef::bind(dst), LvalueRef::bind(src)).as_pointer()
         });
         this

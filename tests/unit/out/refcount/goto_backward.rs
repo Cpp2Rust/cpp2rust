@@ -7,20 +7,20 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn retry_0(mut n: i32) -> i32 {
-    let mut count: i32 = 0_i32;
-    let mut acc: i32 = 0_i32;
+    let count: Value<i32> = Rc::new(RefCell::new(0_i32));
+    let acc: Value<i32> = Rc::new(RefCell::new(0_i32));
     goto_block!({
         '__entry: {
-            count = 0;
-            acc = 0;
+            *count.borrow_mut() = 0;
+            *acc.borrow_mut() = 0;
         }
         'again: {
-            count += 1;
-            acc += n;
-            if (count < 3) {
+            (*count.borrow_mut()) += 1;
+            (*acc.borrow_mut()) += n;
+            if ((*count.borrow()) < 3) {
                 goto!('again);
             }
-            return acc;
+            return (*acc.borrow());
         }
     });
     panic!("ub: non-void function does not return a value")

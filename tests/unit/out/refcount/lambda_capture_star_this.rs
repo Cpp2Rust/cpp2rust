@@ -17,7 +17,7 @@ pub struct S {
 }
 impl S {
     pub fn twice(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (this.with(|__s| __s.n) * 2);
     }
     pub fn modify_copy(this: LvalueRef<Self>) -> i32 {

@@ -91,9 +91,7 @@ public:
   void SetSema(clang::Sema &sema) { sema_ = &sema; }
 
   void SetRequirements(
-      const std::vector<RuleRegistry::RequirementImpl> &requirements) {
-    requirements_ = &requirements;
-  }
+      const std::vector<RuleRegistry::RequirementImpl> &requirements);
 
   auto &GetSema() {
     assert(sema_ && "sema_ should already be set");

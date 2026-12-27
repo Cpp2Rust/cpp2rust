@@ -4,6 +4,28 @@
 
 void append_to_reference(std::string &s) { s.append(1, 'r'); }
 
+char append_and_get(std::string &s) {
+  s.push_back('n');
+  return 'q';
+}
+
+// The arguments are evaluated before the string is modified.
+void modify_from_own_size() {
+  std::string s;
+  s.push_back(static_cast<char>('a' + s.size()));
+  s.push_back(static_cast<char>('a' + s.size()));
+  s.push_back(s[0]);
+  assert(s == "aba");
+  s.resize(s.size() - 1);
+  assert(s == "ab" && s.size() == 2);
+  std::string *p = &s;
+  p->push_back(static_cast<char>('a' + p->size()));
+  p->resize(p->size() - 1);
+  assert(s == "ab");
+  s.push_back(append_and_get(s));
+  assert(s == "abnq");
+}
+
 int main() {
   const std::size_t lengths[] = {0, 1, 2, 3, 7, 8, 15, 16, 31, 64};
   const std::size_t counts[] = {0, 1, 2, 3, 8, 33};
@@ -45,6 +67,12 @@ int main() {
   std::string chained = "a";
   chained.append(3, 'x').append(2, 'y');
   assert(chained == "axxxyy");
+  std::string own = "abcd";
+  own.append(own.c_str() + 1, 2);
+  assert(own == "abcdbc");
+  own.replace(0, 1, own.c_str() + 2, 2);
+  assert(own == "cdbcdbc");
   printf("checked %zu appends\n", cases);
+  modify_from_own_size();
   return 0;
 }

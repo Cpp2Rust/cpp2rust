@@ -11,8 +11,8 @@ pub fn print_moved_from_0(
     from: LvalueRef<Const<Vec<i8>>>,
     to: LvalueRef<Const<Vec<i8>>>,
 ) {
-    let from = from.as_pointer();
-    let to = to.as_pointer();
+    let from = from.const_cast();
+    let to = to.const_cast();
     let sub: Value<Vec<i8>> = Rc::new(RefCell::new((from).with(|__s: &Vec<i8>| {
         let mut __tmp1 = __s
             [(0_usize)..::std::cmp::min((0_usize) + (0_usize), __s.len().saturating_sub(1))]
@@ -138,12 +138,11 @@ fn main_0() -> i32 {
             LvalueRef::bind(assigned_short.as_pointer()),
         )
     });
-    word.with_mut(|__b0| {
-        (*__b0).pop();
-        (Ptr::<i8>::from_string_literal(b"again"))
-            .with_slice((5_usize), |__s| (*__b0).extend_from_slice(__s));
-        (*__b0).push(0);
-    });
+    {
+        let __s =
+            (Ptr::<i8>::from_string_literal(b"again")).with_slice((5_usize), |__s| __s.to_vec());
+        (*word.borrow_mut()).append_chars(&__s);
+    };
     printf!(
         b"reuse: %zu %s\n",
         ((*word.borrow()).len() - 1),
@@ -186,12 +185,11 @@ fn main_0() -> i32 {
             LvalueRef::bind(reference.as_pointer()),
         )
     });
-    source.with_mut(|__b0| {
-        (*__b0).pop();
-        (Ptr::<i8>::from_string_literal(b"rvalue reference"))
-            .with_slice((16_usize), |__s| (*__b0).extend_from_slice(__s));
-        (*__b0).push(0);
-    });
+    {
+        let __s = (Ptr::<i8>::from_string_literal(b"rvalue reference"))
+            .with_slice((16_usize), |__s| __s.to_vec());
+        (*source.borrow_mut()).append_chars(&__s);
+    };
     object!(rvalue_reference, (Vec<i8>), |rvalue_reference| ({
         return_rvalue_reference_4(
             rvalue_reference.clone(),

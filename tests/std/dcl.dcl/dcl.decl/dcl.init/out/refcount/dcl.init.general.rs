@@ -158,7 +158,7 @@ thread_local!(
         Rc::new(RefCell::new(<p6_2_zero_initialized_class_Outer>::default()));
 );
 pub fn check_14(outer: LvalueRef<Const<p6_2_zero_initialized_class_Outer>>) {
-    let outer = outer.as_pointer();
+    let outer = outer.const_cast();
     assert!(((outer.with(|__s| __s.letter) as i32) == (('\0' as i8) as i32)));
     assert!((outer.with(|__s| __s.inner.number) == 0));
     assert!((outer.with(|__s| __s.inner.real) == 0_f64));
@@ -357,7 +357,7 @@ impl p7_2_default_initialized_array_S {
         this: Ptr<Self>,
         other: LvalueRef<Const<p7_2_default_initialized_array_S>>,
     ) {
-        let other = other.as_pointer();
+        let other = other.const_cast();
         field!(this, value).write((other.with(|__s| __s.value) + 100));
         (*constructed_22.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -378,7 +378,7 @@ impl p7_2_default_initialized_array_WithArray {
         this: Ptr<Self>,
         _a0: LvalueRef<Const<p7_2_default_initialized_array_WithArray>>,
     ) {
-        let _a0 = _a0.as_pointer();
+        let _a0 = _a0.const_cast();
         for __tmp_0 in 0..2 {
             p7_2_default_initialized_array_S::constructor_2(
                 field_ptr!(this, items).decay().offset(__tmp_0),

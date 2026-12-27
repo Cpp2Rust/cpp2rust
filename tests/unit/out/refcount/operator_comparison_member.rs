@@ -17,37 +17,37 @@ pub struct S {
 }
 impl S {
     pub fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
-        let this = this.as_pointer();
-        let o = o.as_pointer();
+        let this = this.const_cast();
+        let o = o.const_cast();
         return ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) });
     }
     pub fn operator_ne(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
-        let this = this.as_pointer();
-        let o = o.as_pointer();
+        let this = this.const_cast();
+        let o = o.const_cast();
         return ({ this.with(|__s| __s.v) } != { o.with(|__s| __s.v) });
     }
     pub fn operator_lt_3(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
-        let this = this.as_pointer();
-        let o = o.as_pointer();
+        let this = this.const_cast();
+        let o = o.const_cast();
         return ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) });
     }
     pub fn operator_gt(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
-        let this = this.as_pointer();
-        let o = o.as_pointer();
+        let this = this.const_cast();
+        let o = o.const_cast();
         return ({ this.with(|__s| __s.v) } > { o.with(|__s| __s.v) });
     }
     pub fn operator_le(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
-        let this = this.as_pointer();
-        let o = o.as_pointer();
+        let this = this.const_cast();
+        let o = o.const_cast();
         return ({ this.with(|__s| __s.v) } <= { o.with(|__s| __s.v) });
     }
     pub fn operator_ge(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> bool {
-        let this = this.as_pointer();
-        let o = o.as_pointer();
+        let this = this.const_cast();
+        let o = o.const_cast();
         return ({ this.with(|__s| __s.v) } >= { o.with(|__s| __s.v) });
     }
     pub fn operator_lt_7(this: LvalueRef<Const<Self>>, mut o: i32) -> bool {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (this.with(|__s| __s.v) < o);
     }
 }

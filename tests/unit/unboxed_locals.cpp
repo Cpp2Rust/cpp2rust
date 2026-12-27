@@ -47,6 +47,107 @@ struct Square : Shape {
   int scale(int factor) override { return factor * side; }
 };
 
+static int destroyed = 0;
+
+struct Digit {
+  int value;
+  explicit Digit(int v) : value(v) {}
+  Digit(const Digit &o) : value(o.value) {}
+  ~Digit() { destroyed = destroyed * 10 + value; }
+};
+
+struct Position {
+  const std::vector<Position> *in;
+  int index;
+  explicit Position(const std::vector<Position> *v) : in(v), index(-1) {}
+  Position(const Position &o)
+      : in(o.in), index(static_cast<int>(o.in->size())) {}
+};
+
+static void local_vectors(bool first) {
+  // Unboxed: the arguments that read it are evaluated first.
+  std::vector<int> v;
+  v.push_back(static_cast<int>(v.size()) + 1);
+  v.push_back(v[0] + v.back());
+  v.resize(v.size() * 2, v[1]);
+  assert(v.size() == 4 && v[0] == 1 && v[1] == 2 && v[3] == 2);
+
+  // So are those that modify it.
+  assert(v[(v.push_back(5), 4)] == 5);
+  assert(v.at((v.pop_back(), 1)) == 2 && v.size() == 4);
+
+  // The temporaries of an argument evaluated first end with it.
+  v.resize(std::unique(v.begin(), v.end()) - v.begin());
+  assert(v.size() == 2 && v[0] == 1 && v[1] == 2);
+
+  // Unboxed: constructed from iterators, and iterated.
+  int array[] = {1, 2, 3};
+  std::vector<int> range(array, array + 3);
+  int sum = 0;
+  for (int &x : range) {
+    x *= 2;
+  }
+  for (int x : range) {
+    sum += x;
+  }
+  for (auto it = range.begin(); it != range.end(); ++it) {
+    sum += *it;
+  }
+  assert(sum == 24);
+
+  // Unboxed: declared in a loop.
+  for (int i = 0; i < 3; ++i) {
+    std::vector<int> loop = {i};
+    if (i == 1) {
+      continue;
+    }
+    loop.push_back(i);
+    assert(loop.size() == 2 && loop[1] == i);
+  }
+
+  // Boxed: borrowed while an iterator made from it is passed.
+  std::vector<int> erased = {1, 2, 3};
+  erased.erase(erased.begin());
+  erased.insert(erased.end(), static_cast<int>(erased.size()));
+  assert(erased.size() == 3 && erased[0] == 2 && erased[2] == 2);
+
+  // Boxed: selected through a pointer.
+  std::vector<int> a(2, 1), b(2, 5);
+  (first ? a : b).at(0)++;
+  (first ? a : b).push_back(1);
+  assert(a.size() == (first ? 3 : 2) && b[0] == (first ? 5 : 6));
+
+  // Boxed: captured by reference.
+  std::vector<int> captured;
+  auto add = [&](int x) { captured.push_back(x); };
+  add(3);
+  assert(captured.back() == 3);
+}
+
+static void destroys_elements() {
+  // Boxed: an argument that constructs an element reads it.
+  std::vector<Digit> boxed;
+  boxed.reserve(3);
+  boxed.emplace_back(1);
+  boxed.emplace_back(2);
+  boxed.emplace_back(static_cast<int>(boxed.size()) + 3);
+
+  // Unboxed: it is still destroyed first.
+  std::vector<Digit> unboxed;
+  unboxed.reserve(1);
+  unboxed.emplace_back(7);
+}
+
+static void copies_while_pushing() {
+  // Boxed: the copy constructor of its elements reads it.
+  std::vector<Position> v;
+  v.reserve(2);
+  Position p(&v);
+  v.push_back(p);
+  v.push_back(p);
+  assert(v[0].index == 0 && v[1].index == 1);
+}
+
 int main() {
   // Unboxed: only its value is accessed.
   int plain = 1;
@@ -140,15 +241,21 @@ int main() {
   std::vector<int> by_ref(2, 3);
   assert(total(by_ref) == 6);
 
-  // Boxed: a pointer to one of its elements is made.
+  // Unboxed: a pointer to one of its elements isn't one to it.
   std::vector<int> elem_ptr(2, 0);
   set(&elem_ptr[1], 7);
   assert(elem_ptr[1] == 7);
 
-  // Boxed: a pointer to its storage is made.
+  // Unboxed: nor is one to its storage.
   std::vector<int> data(2, 0);
   set(data.data(), 8);
   assert(data[0] == 8);
+
+  local_vectors(true);
+  local_vectors(false);
+  destroys_elements();
+  assert(destroyed == 7125);
+  copies_while_pushing();
 
   Square square;
   Shape *shape = &square;

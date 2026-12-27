@@ -52,7 +52,7 @@ thread_local!(
 pub struct S_8 {}
 impl S_8 {
     pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (*(*x_7.with(Value::clone).borrow_mut()).prefix_inc());
     }
 }

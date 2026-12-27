@@ -20,13 +20,13 @@ pub struct Inner {
 impl Inner {
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Inner>) {
         let _a0 = _a0.as_pointer();
-        Constructor::construct(
+        CxxVector::construct(
             (field_ptr!(this, values)),
             ((field_ptr!(_a0, values)).bind_rvalue(),),
         );
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        Constructor::construct((field_ptr!(this, values)), ());
+        CxxVector::construct((field_ptr!(this, values)), ());
     }
 }
 #[derive(TypeTraits)]
@@ -46,7 +46,7 @@ pub struct Outer {
 impl Outer {
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Outer>) {
         let _a0 = _a0.as_pointer();
-        Constructor::construct(
+        CxxVector::construct(
             (field_ptr!(this, values)),
             ((field_ptr!(_a0, values)).bind_rvalue(),),
         );
@@ -56,13 +56,13 @@ impl Outer {
         );
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        Constructor::construct((field_ptr!(this, values)), ());
+        CxxVector::construct((field_ptr!(this, values)), ());
         Inner::constructor_1(field_ptr!(this, inner));
     }
 }
 pub fn make_0(__return: Ptr<Outer>) {
     {
-        Constructor::construct(
+        CxxVector::construct(
             (field_ptr!(__return.clone(), values)),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])))).decay()),
@@ -72,7 +72,7 @@ pub fn make_0(__return: Ptr<Outer>) {
             .bind_parameter_object(),),
         );
         {
-            Constructor::construct(
+            CxxVector::construct(
                 (field_ptr!(field_ptr!(__return.clone(), inner), values)),
                 (((Rc::new(RefCell::new(CxxInitializerList::new(
                     ((Rc::new(RefCell::new(Box::<[_]>::from([4, 5, 6])))).decay()),
@@ -86,10 +86,11 @@ pub fn make_0(__return: Ptr<Outer>) {
     return;
 }
 pub fn two_1(a: LvalueRef<Const<CxxVector<i32>>>, b: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
-    let a = a.as_pointer();
-    let b = b.as_pointer();
-    return ({ (CxxVector::element_const(((a).clone()).bind_lvalue_const(), (0_usize)).read()) }
-        + { (CxxVector::element_const(((b).clone()).bind_lvalue_const(), (2_usize)).read()) });
+    let a = a.const_cast();
+    let b = b.const_cast();
+    return ({ (({ (*a.upgrade().deref()).element((0_usize)) }).read()) } + {
+        (({ (*b.upgrade().deref()).element((2_usize)) }).read())
+    });
 }
 pub fn main() {
     __cpp2rust_init_globals();

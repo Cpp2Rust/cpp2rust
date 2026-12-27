@@ -44,7 +44,7 @@ pub struct p2_implicit_conversion_function_Ratio {
 }
 impl p2_implicit_conversion_function_Ratio {
     pub fn to_i32(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (this.with(|__s| __s.numerator) / this.with(|__s| __s.denominator));
     }
 }
@@ -98,7 +98,7 @@ pub struct p2_explicit_conversion_function_Flag {
 }
 impl p2_explicit_conversion_function_Flag {
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (this.with(|__s| __s.value) != 0);
     }
 }
@@ -136,7 +136,7 @@ impl p2_conversion_function_to_class_Celsius {
         this: Ptr<Self>,
         other: LvalueRef<Const<p2_conversion_function_to_class_Celsius>>,
     ) {
-        let other = other.as_pointer();
+        let other = other.const_cast();
         field!(this, degrees).write((other.with(|__s| __s.degrees) + 100));
     }
 }
@@ -154,7 +154,7 @@ impl p2_conversion_function_to_class_Kelvin {
         this: LvalueRef<Const<Self>>,
         __return: Ptr<p2_conversion_function_to_class_Celsius>,
     ) {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         p2_conversion_function_to_class_Celsius::constructor_1(
             __return.clone(),
             (this.with(|__s| __s.degrees) - 273),

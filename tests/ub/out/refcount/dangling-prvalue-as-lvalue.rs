@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn foo_0(a: LvalueRef<Const<i32>>) -> LvalueRef<Const<i32>> {
-    let a = a.as_pointer();
+    let a = a.const_cast();
     return LvalueRef::bind((a).clone());
 }
 pub fn main() {
@@ -15,8 +15,8 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, (CxxVector<i32>), |v| Constructor::construct(
-        (v.clone()),
+    object!(mut v, (CxxVector<i32>), |v| CxxVector::construct(
+        (v),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay()),
             2
@@ -29,19 +29,14 @@ fn main_0() -> i32 {
         ({
             foo_0(LvalueRef::bind(
                 (Indirection::indirection(
-                    (temporary!(
-                        __tmp_0 = Rc::new(RefCell::new(CxxVector::begin(
-                            (v.as_pointer()).bind_lvalue()
-                        )))
-                    ))
-                    .bind_lvalue_const(),
+                    (temporary!(__tmp_0 = Rc::new(RefCell::new((v).begin())))).bind_lvalue_const(),
                 ))
                 .as_pointer(),
             ))
         })
-        .as_pointer()
+        .const_cast()
     };
-    CxxVector::clear((v.as_pointer()).bind_lvalue());
+    CxxVector::clear((&mut v));
     return (b.read());
 }
 pub fn __cpp2rust_init_globals() {}

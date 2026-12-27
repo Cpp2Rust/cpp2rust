@@ -110,13 +110,13 @@ pub struct VecHolder {
 impl VecHolder {
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<VecHolder>) {
         let _a0 = _a0.as_pointer();
-        Constructor::construct(
+        CxxVector::construct(
             (field_ptr!(this, items)),
             ((field_ptr!(_a0, items)).bind_rvalue(),),
         );
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        Constructor::construct((field_ptr!(this, items)), ());
+        CxxVector::construct((field_ptr!(this, items)), ());
     }
 }
 pub fn bump_0(mut p: Ptr<NoCopy>) {
@@ -166,7 +166,7 @@ fn main_0() -> i32 {
         h2,
         VecHolder::constructor_3(RvalueRef::bind(h.as_pointer()))
     );
-    assert!((CxxVector::size((field_ptr!(h2.as_pointer(), items)).bind_lvalue_const()) == 0_usize));
+    assert!(({ (((*h2.borrow()).items).size() == 0_usize) }));
     return 0;
 }
 impl CopyAssignable for PrivateCopy {

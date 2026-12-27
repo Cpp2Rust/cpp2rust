@@ -42,9 +42,9 @@ fn f3(a0: Vec<i8>, a1: Ptr<i8>) -> Vec<i8> {
 }
 
 fn f4(a0: &mut Vec<i8>, a1: Ptr<i8>, a2: usize) -> &mut Vec<i8> {
-    a0.pop();
-    a1.with_slice(a2, |__s| a0.extend_from_slice(__s));
-    a0.push(0);
+    // The characters may be in a0, which is borrowed only after they are read.
+    let __s = a1.with_slice(a2, |__s| __s.to_vec());
+    a0.append_chars(&__s);
     a0
 }
 
@@ -78,10 +78,8 @@ fn f12(a0: Ptr<i8>) -> RandomAccessIterator<i8> {
 }
 
 fn f14(a0: &mut Vec<i8>, a1: usize, a2: usize, a3: Ptr<i8>, a4: usize) -> &mut Vec<i8> {
-    let __end = std::cmp::min(a1 + a2, a0.len().saturating_sub(1));
-    a3.with_slice(a4, |__s| {
-        a0.splice(a1..__end, __s.iter().copied());
-    });
+    let __s = a3.with_slice(a4, |__s| __s.to_vec());
+    a0.replace_chars(a1, a2, &__s);
     a0
 }
 

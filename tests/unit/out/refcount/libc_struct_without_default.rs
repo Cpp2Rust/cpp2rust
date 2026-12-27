@@ -34,13 +34,13 @@ impl UserDefined {
                 );
             }
         };
-        Constructor::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
+        CxxVector::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, a).write(Box::<[i32]>::from(std::array::from_fn::<_, 1, _>(|_| {
             0_i32
         })));
-        Constructor::construct((field_ptr!(this, v)), ());
+        CxxVector::construct((field_ptr!(this, v)), ());
     }
 }
 #[derive(TypeTraits)]
@@ -81,7 +81,7 @@ fn main_0() -> i32 {
     object!(ud, UserDefined::constructor_1());
     elem!(field_ref!(ud.as_pointer(), a).decay(), 0_usize).write(3);
     assert!(((elem!(field_ref!(ud.as_pointer(), a).decay(), 0_usize).read()) == 3));
-    assert!((CxxVector::size((field_ptr!(ud.as_pointer(), v)).bind_lvalue_const()) == 0_usize));
+    assert!(({ (((*ud.borrow()).v).size() == 0_usize) }));
     let mut filt: FieldIsLibcType = <FieldIsLibcType>::default();
     filt.addr.sa_family = 2_u16;
     assert!(((filt.addr.sa_family as i32) == 2));

@@ -26,7 +26,7 @@ impl Tracked {
         field!(this, v).write(v);
     }
     pub fn constructor_3(this: Ptr<Self>, o: LvalueRef<Const<Tracked>>) {
-        let o = o.as_pointer();
+        let o = o.const_cast();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -38,7 +38,7 @@ impl Tracked {
 impl CopyAssignable for Tracked {
     fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Tracked>>) -> LvalueRef<Tracked> {
         let this = this.as_pointer();
-        let o = o.as_pointer();
+        let o = o.const_cast();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
         return LvalueRef::bind((this).clone());
@@ -73,7 +73,7 @@ pub struct Pair {
 }
 impl Pair {
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<Pair>>) {
-        let _a0 = _a0.as_pointer();
+        let _a0 = _a0.const_cast();
         Tracked::constructor_3(field_ptr!(this, x), LvalueRef::bind(field_ptr!(_a0, x)));
         Tracked::constructor_3(field_ptr!(this, y), LvalueRef::bind(field_ptr!(_a0, y)));
     }
@@ -114,7 +114,7 @@ pub struct Arrays {
 }
 impl Arrays {
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<Arrays>>) {
-        let _a0 = _a0.as_pointer();
+        let _a0 = _a0.const_cast();
         for __tmp_0 in 0..2 {
             Tracked::constructor_3(
                 field_ptr!(this, a).decay().offset(__tmp_0),
@@ -180,7 +180,7 @@ impl CopyOnly {
         field!(this, v).write(v);
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<CopyOnly>>) {
-        let o = o.as_pointer();
+        let o = o.const_cast();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copy_only_copies_1.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -194,7 +194,7 @@ impl Destructible for CopyOnly {
 impl CopyAssignable for CopyOnly {
     fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<CopyOnly>>) -> LvalueRef<CopyOnly> {
         let this = this.as_pointer();
-        let o = o.as_pointer();
+        let o = o.const_cast();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copy_only_copies_1.with(Value::clone).borrow_mut()).prefix_inc();
         return LvalueRef::bind((this).clone());
@@ -215,7 +215,7 @@ pub struct CopyOnlyPair {
 }
 impl CopyOnlyPair {
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<CopyOnlyPair>>) {
-        let _a0 = _a0.as_pointer();
+        let _a0 = _a0.const_cast();
         CopyOnly::constructor_2(field_ptr!(this, x), LvalueRef::bind(field_ptr!(_a0, x)));
         CopyOnly::constructor_2(field_ptr!(this, y), LvalueRef::bind(field_ptr!(_a0, y)));
     }
@@ -248,7 +248,7 @@ impl Moved {
         field!(this, v).write(v);
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Moved>>) {
-        let o = o.as_pointer();
+        let o = o.const_cast();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -262,7 +262,7 @@ impl Moved {
 impl CopyAssignable for Moved {
     fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Moved>>) -> LvalueRef<Moved> {
         let this = this.as_pointer();
-        let o = o.as_pointer();
+        let o = o.const_cast();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
         return LvalueRef::bind((this).clone());
@@ -300,7 +300,7 @@ pub struct MovedPair {
 }
 impl MovedPair {
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<MovedPair>>) {
-        let _a0 = _a0.as_pointer();
+        let _a0 = _a0.const_cast();
         Moved::constructor_2(field_ptr!(this, x), LvalueRef::bind(field_ptr!(_a0, x)));
         Moved::constructor_2(field_ptr!(this, y), LvalueRef::bind(field_ptr!(_a0, y)));
     }
@@ -520,31 +520,29 @@ fn main_0() -> i32 {
     );
     assert!(({ (*arr.borrow())[(1) as usize].v } == 2));
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    object!(vec_, (CxxVector<Tracked>), |vec_| Constructor::construct(
-        (vec_.clone()),
+    object!(mut vec_, (CxxVector<Tracked>), |vec_| CxxVector::construct(
+        (vec_),
         ()
     ));
     CxxVector::emplace_back(
-        (vec_.as_pointer()).bind_lvalue(),
+        (&mut vec_),
         (<RvalueRef<i32>>::bind(
             (Rc::new(RefCell::new(4))).as_pointer(),
         ),),
     );
     CxxVector::emplace_back(
-        (vec_.as_pointer()).bind_lvalue(),
+        (&mut vec_),
         (<RvalueRef<i32>>::bind(
             (Rc::new(RefCell::new(5))).as_pointer(),
         ),),
     );
     swap(
-        (CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize))).bind_lvalue(),
-        (CxxVector::element((vec_.as_pointer()).bind_lvalue(), (1_usize))).bind_lvalue(),
+        ((vec_).element((0_usize))).bind_lvalue(),
+        ((vec_).element((1_usize))).bind_lvalue(),
     );
     assert!(
-        ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.v) == 5)
-            && (CxxVector::element((vec_.as_pointer()).bind_lvalue(), (1_usize))
-                .with(|__s| __s.v)
-                == 4))
+        (((vec_).element((0_usize)).with(|__s| __s.v) == 5)
+            && ((vec_).element((1_usize)).with(|__s| __s.v) == 4))
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let pairs: Value<Box<[Pair]>> = Rc::new(RefCell::new(
@@ -612,67 +610,50 @@ fn main_0() -> i32 {
             && (array_elem!(arrays.as_pointer(), a, 1).with(|__s| __s.v) == 2))
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
-    object!(grid, (CxxVector<CxxVector<Tracked>>), |grid| {
-        Constructor::construct((grid.clone()), ((2_usize),))
+    object!(mut grid, (CxxVector<CxxVector<Tracked>>), |grid| {
+        CxxVector::construct((grid), ((2_usize),))
     });
     CxxVector::emplace_back(
-        (CxxVector::element((grid.as_pointer()).bind_lvalue(), (0_usize))).bind_lvalue(),
+        ((grid).element((0_usize))).bind_lvalue(),
         (<RvalueRef<i32>>::bind(
             (Rc::new(RefCell::new(1))).as_pointer(),
         ),),
     );
     CxxVector::emplace_back(
-        (CxxVector::element((grid.as_pointer()).bind_lvalue(), (0_usize))).bind_lvalue(),
+        ((grid).element((0_usize))).bind_lvalue(),
         (<RvalueRef<i32>>::bind(
             (Rc::new(RefCell::new(2))).as_pointer(),
         ),),
     );
     CxxVector::emplace_back(
-        (CxxVector::element((grid.as_pointer()).bind_lvalue(), (1_usize))).bind_lvalue(),
+        ((grid).element((1_usize))).bind_lvalue(),
         (<RvalueRef<i32>>::bind(
             (Rc::new(RefCell::new(3))).as_pointer(),
         ),),
     );
     swap(
-        (CxxVector::element(
-            (CxxVector::element((grid.as_pointer()).bind_lvalue(), (0_usize))).bind_lvalue(),
-            (1_usize),
-        ))
-        .bind_lvalue(),
-        (CxxVector::element(
-            (CxxVector::element((grid.as_pointer()).bind_lvalue(), (1_usize))).bind_lvalue(),
-            (0_usize),
-        ))
-        .bind_lvalue(),
+        ({ (*(grid).element((0_usize)).upgrade().deref()).element((1_usize)) }).bind_lvalue(),
+        ({ (*(grid).element((1_usize)).upgrade().deref()).element((0_usize)) }).bind_lvalue(),
     );
     assert!(
-        ((CxxVector::element(
-            (CxxVector::element((grid.as_pointer()).bind_lvalue(), (0_usize))).bind_lvalue(),
-            (1_usize)
-        )
-        .with(|__s| __s.v)
-            == 3)
-            && (CxxVector::element(
-                (CxxVector::element((grid.as_pointer()).bind_lvalue(), (1_usize))).bind_lvalue(),
-                (0_usize)
-            )
+        ((({ (*(grid).element((0_usize)).upgrade().deref()).element((1_usize)) })
             .with(|__s| __s.v)
+            == 3)
+            && (({ (*(grid).element((1_usize)).upgrade().deref()).element((0_usize)) })
+                .with(|__s| __s.v)
                 == 2))
     );
     swap(
-        (CxxVector::element((grid.as_pointer()).bind_lvalue(), (0_usize))).bind_lvalue(),
-        (CxxVector::element((grid.as_pointer()).bind_lvalue(), (1_usize))).bind_lvalue(),
+        ((grid).element((0_usize))).bind_lvalue(),
+        ((grid).element((1_usize))).bind_lvalue(),
     );
     assert!(
-        ((CxxVector::size(
-            (CxxVector::element((grid.as_pointer()).bind_lvalue(), (0_usize))).bind_lvalue_const()
-        ) == 1_usize)
-            && (CxxVector::element(
-                (CxxVector::element((grid.as_pointer()).bind_lvalue(), (0_usize))).bind_lvalue(),
-                (0_usize)
-            )
-            .with(|__s| __s.v)
-                == 2))
+        ({
+            ((*(grid).element((0_usize)).upgrade().deref()).size() == 1_usize)
+                && (({ (*(grid).element((0_usize)).upgrade().deref()).element((0_usize)) })
+                    .with(|__s| __s.v)
+                    == 2)
+        })
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 0));
     let maps: Value<Box<[Map<i32, (Value<i32>, Value<Tracked>)>]>> = Rc::new(RefCell::new(

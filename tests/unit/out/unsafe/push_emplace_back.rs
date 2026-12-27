@@ -54,7 +54,7 @@ impl JPEGData {
 pub unsafe fn push_param_0(mut dest: *mut CxxVector<CxxVector<u8>>) {
     {
         temporary!(__tmp_0: CxxVector<u8> = ZeroInitialization::zero_init());
-        CxxVector::push_back_rvalue(
+        CxxVector::push_back(
             (dest).bind_lvalue(),
             (temporary!(__tmp_0, Constructor::construct((&raw mut __tmp_0), ()))).bind_rvalue(),
         )
@@ -72,12 +72,11 @@ pub unsafe fn push_local_from_field_1(mut jpg: *mut JPEGData, mut cond: bool) {
         temporary!(__tmp_2: *mut u8 = ZeroInitialization::zero_init());
         temporary!(__tmp_3: *mut u8 = ZeroInitialization::zero_init());
         temporary!(__tmp_1: CxxVector<u8> = ZeroInitialization::zero_init());
-        CxxVector::push_back_rvalue(
+        CxxVector::push_back(
             (dest).bind_lvalue(),
             (temporary!(__tmp_1, {
                 Constructor::construct((&raw mut __tmp_1), ());
-                let mut __pos =
-                    CxxVector::<u8, CxxAllocator<u8>>::end((&raw mut __tmp_1).bind_lvalue());
+                let mut __pos = (*(&raw mut __tmp_1)).end();
                 CxxVector::<u8, CxxAllocator<u8>>::insert_iterators(
                     (&raw mut __tmp_1).bind_lvalue(),
                     ParameterObject::bind(&raw mut __pos),
@@ -94,10 +93,7 @@ pub unsafe fn shrink_through_ptr_2(mut comps: *mut CxxVector<Chunk>) {
     CxxVector::shrink_to_fit((comps).bind_lvalue());
 }
 pub unsafe fn nested_push_move_3(mut bw: *mut Writer) {
-    CxxVector::push_back_rvalue(
-        ((*bw).output).bind_lvalue(),
-        (&mut (*bw).chunk).bind_rvalue(),
-    );
+    CxxVector::push_back(((*bw).output).bind_lvalue(), ((*bw).chunk));
 }
 pub unsafe fn emplace_local_from_field_4(mut jpg: *mut JPEGData, mut cond: bool) {
     let mut head: [u8; 3] = [1_u8, 2_u8, 3_u8];
@@ -119,10 +115,7 @@ pub unsafe fn nested_emplace_move_5(mut bw: *mut Writer) {
     &mut *CxxVector::emplace_back(((*bw).output).bind_lvalue(), (*bw).chunk);
 }
 pub unsafe fn self_ref_push_6(mut comps: *mut CxxVector<Chunk>) {
-    CxxVector::push_back(
-        (comps).bind_lvalue(),
-        (&mut *CxxVector::front((comps).bind_lvalue())).bind_lvalue_const(),
-    );
+    CxxVector::push_back((comps).bind_lvalue(), (*(*comps).front()));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -249,19 +242,14 @@ pub unsafe fn emplace_self_reads_15(
 ) {
     &mut *CxxVector::emplace_back(
         (values).bind_lvalue(),
-        ((CxxVector::size(((values).cast_const()).bind_lvalue_const())) as i64),
+        (((*(values).cast_const()).size()) as i64),
     );
-    &mut *CxxVector::emplace_back(
-        (pairs).bind_lvalue(),
-        (*CxxVector::element((pairs).bind_lvalue(), (0_usize))),
-    );
+    &mut *CxxVector::emplace_back((pairs).bind_lvalue(), (*(*pairs).element((0_usize))));
     &mut *CxxVector::emplace_back(
         (pairs).bind_lvalue(),
         (
-            <LvalueRef<i32>>::bind(&mut (*CxxVector::back((pairs).bind_lvalue())).first),
-            <RvalueRef<i32>>::bind(
-                &mut ((CxxVector::size(((pairs).cast_const()).bind_lvalue_const())) as i32),
-            ),
+            <LvalueRef<i32>>::bind(&mut (*(*pairs).back()).first),
+            <RvalueRef<i32>>::bind(&mut (((*(pairs).cast_const()).size()) as i32)),
         ),
     );
 }
@@ -269,7 +257,7 @@ pub unsafe fn emplace_ref_self_read_16(values: LvalueRef<CxxVector<i64>>) -> Lva
     let values = (values.as_ptr() as *mut CxxVector<i64>);
     return LvalueRef::bind(&mut *CxxVector::emplace_back(
         (values).bind_lvalue(),
-        (*CxxVector::front((values).bind_lvalue())),
+        (*(*values).front()),
     ));
 }
 #[repr(C)]
@@ -294,8 +282,7 @@ impl Bytes {
     }
 }
 pub unsafe fn emplace_from_element_17(mut v: *mut CxxVector<CxxVector<u8>>) {
-    let mut p: *mut u8 =
-        CxxVector::data((&mut *CxxVector::element((v).bind_lvalue(), (0_usize))).bind_lvalue());
+    let mut p: *mut u8 = (*(*v).element((0_usize))).data();
     &mut *CxxVector::emplace_back(
         (v).bind_lvalue(),
         (
@@ -358,8 +345,7 @@ pub unsafe fn emplace_from_arrays_19() {
     &mut *CxxVector::emplace_back((&mut v).bind_lvalue(), ((&constant as *const [i32; 3]),));
     &mut *CxxVector::emplace_back((&mut v).bind_lvalue(), ((&mut array as *mut [i32; 2]),));
     assert!(
-        (((((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))).n) == (15))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), (1_usize))).n) == (7)))
+        (((((*(v).element((0_usize))).n) == (15)) && (((*(v).element((1_usize))).n) == (7)))
             && ((array[(0) as usize]) == (0)))
     );
     {
@@ -384,7 +370,7 @@ pub unsafe fn emplace_from_arrays_19() {
         ((c"abc".as_ptr().cast::<[libc::c_char; 4]>() as *const [libc::c_char; 4]),),
     );
     assert!(
-        ((*CxxVector::element((&mut strings).bind_lvalue(), (0_usize))) == {
+        ((*(strings).element((0_usize))) == {
             std::slice::from_raw_parts(
                 (c"abc".as_ptr()),
                 (0..)
@@ -408,10 +394,9 @@ pub struct Counted {
 }
 impl Counted {
     pub unsafe fn constructor_1(this: *mut Self, mut _a0: i32) {
-        (&raw mut (*this).seen).write(CxxVector::size(
-            ((*std::cell::LazyCell::force_mut(&mut *&raw mut all_counted_20)).cast_const())
-                .bind_lvalue_const(),
-        ));
+        (&raw mut (*this).seen).write(
+            (*(*std::cell::LazyCell::force_mut(&mut *&raw mut all_counted_20)).cast_const()).size(),
+        );
     }
 }
 impl Counted {}
@@ -435,8 +420,8 @@ pub unsafe fn push_addresses_23(
 ) {
     let chunks = (chunks.as_ptr() as *mut CxxVector<Chunk>);
     {
-        let mut __begin1: RandomAccessIterator<Chunk> = CxxVector::begin((chunks).bind_lvalue());
-        let mut __end1: RandomAccessIterator<Chunk> = CxxVector::end((chunks).bind_lvalue());
+        let mut __begin1: RandomAccessIterator<Chunk> = (*chunks).begin();
+        let mut __end1: RandomAccessIterator<Chunk> = (*chunks).end();
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
@@ -444,15 +429,199 @@ pub unsafe fn push_addresses_23(
             let chunk: *mut Chunk =
                 &mut (*((Indirection::indirection((&mut __begin1).bind_lvalue_const())).as_ptr()
                     as *mut Chunk));
-            {
-                temporary!(__tmp_5: *mut Chunk = ZeroInitialization::zero_init());
-                CxxVector::push_back_rvalue(
-                    (dest).bind_lvalue(),
-                    (temporary!(__tmp_5 = (chunk))).bind_rvalue(),
-                )
-            };
+            CxxVector::push_back((dest).bind_lvalue(), (chunk));
         }
     }
+}
+pub unsafe fn push_values_24(v: LvalueRef<CxxVector<i32>>) {
+    let v = (v.as_ptr() as *mut CxxVector<i32>);
+    let mut x: i32 = 3;
+    CxxVector::push_back((v).bind_lvalue(), (x));
+    &mut *CxxVector::emplace_back((v).bind_lvalue(), x);
+    CxxVector::push_back((v).bind_lvalue(), (5));
+    {
+        temporary!(__tmp_5: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        CxxVector::insert(
+            (v).bind_lvalue(),
+            (temporary!(
+                __tmp_5,
+                Constructor::construct(
+                    (&raw mut __tmp_5),
+                    ((&mut ((*v).begin())).bind_lvalue_const(),)
+                )
+            ))
+            .bind_parameter_object(),
+            (x),
+        )
+    };
+    {
+        temporary!(__tmp_7: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        CxxVector::insert(
+            (v).bind_lvalue(),
+            (temporary!(
+                __tmp_6,
+                Constructor::construct(
+                    (&raw mut __tmp_6),
+                    ((temporary!(
+                        __tmp_7,
+                        Addition::addition(
+                            (&raw mut __tmp_7),
+                            (&mut ((*v).begin())).bind_lvalue_const(),
+                            (&(1_isize)).bind_lvalue_const()
+                        )
+                    ))
+                    .bind_lvalue_const(),)
+                )
+            ))
+            .bind_parameter_object(),
+            (9),
+        )
+    };
+    let mut chunk: Chunk = Chunk { data: x };
+    object!(chunks, (CxxVector<Chunk>), |chunks| Constructor::construct(
+        (chunks),
+        ()
+    ));
+    CxxVector::push_back((&mut chunks).bind_lvalue(), (chunk));
+    CxxVector::push_back((&mut chunks).bind_lvalue(), (Chunk { data: 4 }));
+    assert!(
+        ((((*(chunks).element((0_usize))).data) == (3))
+            && (((*(chunks).element((1_usize))).data) == (4)))
+    );
+}
+pub unsafe fn push_self_reads_25(mut v: *mut CxxVector<i32>) {
+    CxxVector::push_back((v).bind_lvalue(), (((*(v).cast_const()).size()) as i32));
+    CxxVector::push_back(
+        (v).bind_lvalue(),
+        (if (*(v).cast_const()).empty() { 1 } else { 2 }),
+    );
+    CxxVector::push_back((v).bind_lvalue(), (*(*v).back()));
+    {
+        temporary!(__tmp_8: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        CxxVector::insert(
+            (v).bind_lvalue(),
+            (temporary!(
+                __tmp_8,
+                Constructor::construct(
+                    (&raw mut __tmp_8),
+                    ((&mut ((*v).begin())).bind_lvalue_const(),)
+                )
+            ))
+            .bind_parameter_object(),
+            ((*(*v).front()) + (*(*v).element((1_usize)))),
+        )
+    };
+}
+#[repr(C)]
+#[derive(TypeTraits)]
+#[is_copy_constructible]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
+pub struct Copied {
+    pub n: i32,
+}
+impl Copied {
+    pub unsafe fn constructor_1(this: *mut Self, mut x: i32) {
+        (&raw mut (*this).n).write(x);
+    }
+    pub unsafe fn constructor_2(this: *mut Self, o: LvalueRef<Const<Copied>>) {
+        let o = (o.as_ptr() as *const Copied);
+        (&raw mut (*this).n).write((((*o).n) + (1)));
+    }
+    pub unsafe fn constructor_3(this: *mut Self, o: RvalueRef<Copied>) {
+        let o = (o.as_ptr() as *mut Copied);
+        (&raw mut (*this).n).write((((*o).n) + (10)));
+    }
+}
+pub unsafe fn push_copied_26() {
+    object!(v, (CxxVector<Copied>), |v| Constructor::construct((v), ()));
+    CxxVector::reserve((&mut v).bind_lvalue(), (3_usize));
+    object!(c, Copied::constructor_1(1));
+    CxxVector::push_back((&mut v).bind_lvalue(), (&mut c).bind_lvalue_const());
+    {
+        temporary!(__tmp_9: Copied = ZeroInitialization::zero_init());
+        CxxVector::push_back(
+            (&mut v).bind_lvalue(),
+            (temporary!(__tmp_9, Copied::constructor_1(&raw mut __tmp_9, 2))).bind_rvalue(),
+        )
+    };
+    CxxVector::push_back((&mut v).bind_lvalue(), (&mut c).bind_rvalue());
+    assert!(
+        (((((*(v).element((0_usize))).n) == (2)) && (((*(v).element((1_usize))).n) == (12)))
+            && (((*(v).element((2_usize))).n) == (11)))
+    );
+}
+pub unsafe fn fill_scalars_27() {
+    let mut x: i32 = 4;
+    object!(v, (CxxVector<i32>), |v| Constructor::construct(
+        (v),
+        ((3_usize), (&mut x).bind_lvalue_const())
+    ));
+    CxxVector::resize_value(
+        (&mut v).bind_lvalue(),
+        (5_usize),
+        (&mut x).bind_lvalue_const(),
+    );
+    x = 8;
+    {
+        temporary!(__tmp_11: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        temporary!(__tmp_10: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
+        CxxVector::insert_fill(
+            (&mut v).bind_lvalue(),
+            (temporary!(
+                __tmp_10,
+                Constructor::construct(
+                    (&raw mut __tmp_10),
+                    ((temporary!(
+                        __tmp_11,
+                        Addition::addition(
+                            (&raw mut __tmp_11),
+                            (&mut ((v).begin())).bind_lvalue_const(),
+                            (&(1_isize)).bind_lvalue_const()
+                        )
+                    ))
+                    .bind_lvalue_const(),)
+                )
+            ))
+            .bind_parameter_object(),
+            (2_usize),
+            (&mut x).bind_lvalue_const(),
+        )
+    };
+    assert!(
+        (((((((v).size()) == (7_usize)) && ((*(v).element((0_usize))) == (4)))
+            && ((*(v).element((1_usize))) == (8)))
+            && ((*(v).element((2_usize))) == (8)))
+            && ((*(v).element((6_usize))) == (4)))
+    );
+    CxxVector::assign_fill(
+        (&mut v).bind_lvalue(),
+        (2_usize),
+        (&mut x).bind_lvalue_const(),
+    );
+    CxxVector::resize_value(
+        (&mut v).bind_lvalue(),
+        (4_usize),
+        (&mut *(v).element((1_usize))).bind_lvalue_const(),
+    );
+    assert!(
+        (((((v).size()) == (4_usize)) && ((*(v).element((0_usize))) == (8)))
+            && ((*(v).element((3_usize))) == (8)))
+    );
+}
+pub unsafe fn sum_const_parameter_28(v: ParameterObject<CxxVector<i32>>) -> i32 {
+    let v = (v.as_ptr() as *const CxxVector<i32>);
+    let mut sum: i32 = 0;
+    {
+        let mut i: usize = 0_usize;
+        'loop_: while ((i) < ((*v).size())) {
+            'for_body: {
+                sum += (*(*v).element((i)));
+            }
+            i.prefix_inc();
+        }
+    }
+    return sum;
 }
 pub fn main() {
     unsafe {
@@ -465,122 +634,78 @@ unsafe fn main_0() -> i32 {
         Constructor::construct((vecs), ())
     });
     push_param_0((&mut vecs as *mut CxxVector<CxxVector<u8>>));
-    assert!(((CxxVector::size((&mut vecs).bind_lvalue_const())) == (1_usize)));
-    assert!(
-        (CxxVector::empty(
-            (&mut *CxxVector::element((&mut vecs).bind_lvalue(), (0_usize))).bind_lvalue_const()
-        ))
-    );
+    assert!((((vecs).size()) == (1_usize)));
+    assert!(((*(vecs).element((0_usize))).empty()));
     object!(jpg, JPEGData::constructor_1());
     push_local_from_field_1((&mut jpg as *mut JPEGData), true);
-    assert!(((CxxVector::size((&mut jpg.com_data).bind_lvalue_const())) == (1_usize)));
-    assert!(
-        ((CxxVector::size(
-            (&mut *CxxVector::element((&mut jpg.com_data).bind_lvalue(), (0_usize)))
-                .bind_lvalue_const()
-        )) == (3_usize))
-    );
-    assert!(
-        (((*CxxVector::element(
-            (&mut *CxxVector::element((&mut jpg.com_data).bind_lvalue(), (0_usize))).bind_lvalue(),
-            (0_usize)
-        )) as i32)
-            == (1))
-    );
-    assert!(
-        (((*CxxVector::element(
-            (&mut *CxxVector::element((&mut jpg.com_data).bind_lvalue(), (0_usize))).bind_lvalue(),
-            (1_usize)
-        )) as i32)
-            == (2))
-    );
-    assert!(
-        (((*CxxVector::element(
-            (&mut *CxxVector::element((&mut jpg.com_data).bind_lvalue(), (0_usize))).bind_lvalue(),
-            (2_usize)
-        )) as i32)
-            == (3))
-    );
-    assert!((CxxVector::empty((&mut jpg.app_data).bind_lvalue_const())));
+    assert!((((jpg.com_data).size()) == (1_usize)));
+    assert!((((*(jpg.com_data).element((0_usize))).size()) == (3_usize)));
+    assert!((((*(*(jpg.com_data).element((0_usize))).element((0_usize))) as i32) == (1)));
+    assert!((((*(*(jpg.com_data).element((0_usize))).element((1_usize))) as i32) == (2)));
+    assert!((((*(*(jpg.com_data).element((0_usize))).element((2_usize))) as i32) == (3)));
+    assert!(((jpg.app_data).empty()));
     object!(chunks, (CxxVector<Chunk>), |chunks| Constructor::construct(
         (chunks),
         ()
     ));
     shrink_through_ptr_2((&mut chunks as *mut CxxVector<Chunk>));
-    assert!((CxxVector::empty((&mut chunks).bind_lvalue_const())));
+    assert!(((chunks).empty()));
     let mut w: Writer = <Writer>::default();
     w.chunk.data = 42;
     w.output = (&mut chunks as *mut CxxVector<Chunk>);
     nested_push_move_3((&mut w as *mut Writer));
-    assert!(((CxxVector::size((&mut chunks).bind_lvalue_const())) == (1_usize)));
-    assert!((((*CxxVector::element((&mut chunks).bind_lvalue(), (0_usize))).data) == (42)));
+    assert!((((chunks).size()) == (1_usize)));
+    assert!((((*(chunks).element((0_usize))).data) == (42)));
     emplace_local_from_field_4((&mut jpg as *mut JPEGData), false);
-    assert!(((CxxVector::size((&mut jpg.app_data).bind_lvalue_const())) == (1_usize)));
-    assert!(
-        ((CxxVector::size(
-            (&mut *CxxVector::element((&mut jpg.app_data).bind_lvalue(), (0_usize)))
-                .bind_lvalue_const()
-        )) == (3_usize))
-    );
-    assert!(
-        (((*CxxVector::element(
-            (&mut *CxxVector::element((&mut jpg.app_data).bind_lvalue(), (0_usize))).bind_lvalue(),
-            (0_usize)
-        )) as i32)
-            == (1))
-    );
-    assert!(
-        (((*CxxVector::element(
-            (&mut *CxxVector::element((&mut jpg.app_data).bind_lvalue(), (0_usize))).bind_lvalue(),
-            (2_usize)
-        )) as i32)
-            == (3))
-    );
-    assert!(((CxxVector::size((&mut jpg.com_data).bind_lvalue_const())) == (1_usize)));
+    assert!((((jpg.app_data).size()) == (1_usize)));
+    assert!((((*(jpg.app_data).element((0_usize))).size()) == (3_usize)));
+    assert!((((*(*(jpg.app_data).element((0_usize))).element((0_usize))) as i32) == (1)));
+    assert!((((*(*(jpg.app_data).element((0_usize))).element((2_usize))) as i32) == (3)));
+    assert!((((jpg.com_data).size()) == (1_usize)));
     w.chunk.data = 99;
     w.output = (&mut chunks as *mut CxxVector<Chunk>);
     nested_emplace_move_5((&mut w as *mut Writer));
-    assert!(((CxxVector::size((&mut chunks).bind_lvalue_const())) == (2_usize)));
-    assert!((((*CxxVector::element((&mut chunks).bind_lvalue(), (1_usize))).data) == (99)));
+    assert!((((chunks).size()) == (2_usize)));
+    assert!((((*(chunks).element((1_usize))).data) == (99)));
     self_ref_push_6((&mut chunks as *mut CxxVector<Chunk>));
-    assert!(((CxxVector::size((&mut chunks).bind_lvalue_const())) == (3_usize)));
-    assert!((((*CxxVector::element((&mut chunks).bind_lvalue(), (2_usize))).data) == (42)));
+    assert!((((chunks).size()) == (3_usize)));
+    assert!((((*(chunks).element((2_usize))).data) == (42)));
     object!(reserved, (CxxVector<Chunk>), |reserved| {
         Constructor::construct((reserved), ())
     });
     CxxVector::reserve((&mut reserved).bind_lvalue(), (2_usize));
     CxxVector::push_back(
         (&mut reserved).bind_lvalue(),
-        (&mut *CxxVector::element((&mut chunks).bind_lvalue(), (1_usize))).bind_lvalue_const(),
+        (*(chunks).element((1_usize))),
     );
     self_ref_push_6((&mut reserved as *mut CxxVector<Chunk>));
-    assert!(((CxxVector::size((&mut reserved).bind_lvalue_const())) == (2_usize)));
+    assert!((((reserved).size()) == (2_usize)));
     assert!(
-        ((((*CxxVector::element((&mut reserved).bind_lvalue(), (0_usize))).data) == (99))
-            && (((*CxxVector::element((&mut reserved).bind_lvalue(), (1_usize))).data) == (99)))
+        ((((*(reserved).element((0_usize))).data) == (99))
+            && (((*(reserved).element((1_usize))).data) == (99)))
     );
     object!(pairs, (CxxVector<Pair>), |pairs| Constructor::construct(
         (pairs),
         ()
     ));
     emplace_ctor_args_7((&mut pairs as *mut CxxVector<Pair>));
-    assert!(((CxxVector::size((&mut pairs).bind_lvalue_const())) == (3_usize)));
+    assert!((((pairs).size()) == (3_usize)));
     assert!(
-        ((((*CxxVector::element((&mut pairs).bind_lvalue(), (0_usize))).first) == (-1_i32))
-            && (((*CxxVector::element((&mut pairs).bind_lvalue(), (0_usize))).second) == (-1_i32)))
+        ((((*(pairs).element((0_usize))).first) == (-1_i32))
+            && (((*(pairs).element((0_usize))).second) == (-1_i32)))
     );
     assert!(
-        ((((*CxxVector::element((&mut pairs).bind_lvalue(), (1_usize))).first) == (3))
-            && (((*CxxVector::element((&mut pairs).bind_lvalue(), (1_usize))).second) == (0)))
+        ((((*(pairs).element((1_usize))).first) == (3))
+            && (((*(pairs).element((1_usize))).second) == (0)))
     );
     assert!(
-        ((((*CxxVector::element((&mut pairs).bind_lvalue(), (2_usize))).first) == (4))
-            && (((*CxxVector::element((&mut pairs).bind_lvalue(), (2_usize))).second) == (10)))
+        ((((*(pairs).element((2_usize))).first) == (4))
+            && (((*(pairs).element((2_usize))).second) == (10)))
     );
     emplace_reads_last_8((&mut pairs as *mut CxxVector<Pair>));
     assert!(
-        ((((*CxxVector::element((&mut pairs).bind_lvalue(), (3_usize))).first) == (6))
-            && (((*CxxVector::element((&mut pairs).bind_lvalue(), (3_usize))).second) == (10)))
+        ((((*(pairs).element((3_usize))).first) == (6))
+            && (((*(pairs).element((3_usize))).second) == (10)))
     );
     let mut queue: Vec<Pair> = Vec::new();
     let _dtor_queue = DestroyGuard::new(&raw mut queue);
@@ -618,11 +743,11 @@ unsafe fn main_0() -> i32 {
     let mut owners: Vec<Owner> = Vec::new();
     let _dtor_owners = DestroyGuard::new(&raw mut owners);
     {
-        temporary!(__tmp_6: Owner = ZeroInitialization::zero_init());
+        temporary!(__tmp_12: Owner = ZeroInitialization::zero_init());
         deque_emplace_back::<Owner, CxxAllocator<Owner>, _, _>(
             (owners).as_mut(),
             (<RvalueRef<Owner>>::bind(temporary!(
-                __tmp_6 = Owner {
+                __tmp_12 = Owner {
                     value: Some(new_object::<i32, _, _>(3)),
                 }
             )),),
@@ -645,9 +770,9 @@ unsafe fn main_0() -> i32 {
         ()
     ));
     emplace_scalar_12((&mut values as *mut CxxVector<i64>), 7);
-    assert!(((CxxVector::size((&mut values).bind_lvalue_const())) == (2_usize)));
-    assert!(((*CxxVector::element((&mut values).bind_lvalue(), (0_usize))) == (0_i64)));
-    assert!(((*CxxVector::element((&mut values).bind_lvalue(), (1_usize))) == (7_i64)));
+    assert!((((values).size()) == (2_usize)));
+    assert!(((*(values).element((0_usize))) == (0_i64)));
+    assert!(((*(values).element((1_usize))) == (7_i64)));
     object!(ints, (CxxVector<i32>), |ints| Constructor::construct(
         (ints),
         ()
@@ -658,9 +783,8 @@ unsafe fn main_0() -> i32 {
     let mut q: *mut i32 = emplace_addr_14(LvalueRef::bind(&mut ints));
     (*q) += 1;
     assert!(
-        ((((CxxVector::size((&mut ints).bind_lvalue_const())) == (3_usize))
-            && ((*CxxVector::element((&mut ints).bind_lvalue(), (1_usize))) == (5)))
-            && ((*CxxVector::element((&mut ints).bind_lvalue(), (2_usize))) == (10)))
+        (((((ints).size()) == (3_usize)) && ((*(ints).element((1_usize))) == (5)))
+            && ((*(ints).element((2_usize))) == (10)))
     );
     let mut ints_queue: Vec<i32> = Vec::new();
     let _dtor_ints_queue = DestroyGuard::new(&raw mut ints_queue);
@@ -671,12 +795,12 @@ unsafe fn main_0() -> i32 {
     });
     emplace_ref_through_ptr_13((&mut more_pairs as *mut CxxVector<Pair>));
     assert!(
-        ((((*CxxVector::element((&mut more_pairs).bind_lvalue(), (0_usize))).first) == (1))
-            && (((*CxxVector::element((&mut more_pairs).bind_lvalue(), (0_usize))).second) == (3)))
+        ((((*(more_pairs).element((0_usize))).first) == (1))
+            && (((*(more_pairs).element((0_usize))).second) == (3)))
     );
     assert!(
-        ((((*CxxVector::element((&mut more_pairs).bind_lvalue(), (1_usize))).first) == (4))
-            && (((*CxxVector::element((&mut more_pairs).bind_lvalue(), (1_usize))).second) == (1)))
+        ((((*(more_pairs).element((1_usize))).first) == (4))
+            && (((*(more_pairs).element((1_usize))).second) == (1)))
     );
     object!(self_values, (CxxVector<i64>), |self_values| {
         Constructor::construct(
@@ -704,26 +828,26 @@ unsafe fn main_0() -> i32 {
     (*((emplace_ref_self_read_16(LvalueRef::bind(&mut self_values))).as_ptr() as *mut i64)) +=
         1_i64;
     assert!(
-        ((((CxxVector::size((&mut self_values).bind_lvalue_const())) == (3_usize))
-            && ((*CxxVector::element((&mut self_values).bind_lvalue(), (1_usize))) == (1_i64)))
-            && ((*CxxVector::element((&mut self_values).bind_lvalue(), (2_usize))) == (8_i64)))
+        (((((self_values).size()) == (3_usize))
+            && ((*(self_values).element((1_usize))) == (1_i64)))
+            && ((*(self_values).element((2_usize))) == (8_i64)))
     );
     assert!(
-        ((((*CxxVector::element((&mut self_pairs).bind_lvalue(), (1_usize))).first) == (1))
-            && (((*CxxVector::element((&mut self_pairs).bind_lvalue(), (1_usize))).second) == (4)))
+        ((((*(self_pairs).element((1_usize))).first) == (1))
+            && (((*(self_pairs).element((1_usize))).second) == (4)))
     );
     assert!(
-        ((((*CxxVector::element((&mut self_pairs).bind_lvalue(), (2_usize))).first) == (1))
-            && (((*CxxVector::element((&mut self_pairs).bind_lvalue(), (2_usize))).second) == (4)))
+        ((((*(self_pairs).element((2_usize))).first) == (1))
+            && (((*(self_pairs).element((2_usize))).second) == (4)))
     );
     object!(rows, (CxxVector<CxxVector<u8>>), |rows| {
-        temporary!(__tmp_7: [ CxxVector<u8> ; 1] = ZeroInitialization::zero_init());
+        temporary!(__tmp_13: [ CxxVector<u8> ; 1] = ZeroInitialization::zero_init());
         Constructor::construct(
             (rows),
             ((&mut (CxxInitializerList::new(
-                (temporary!(__tmp_7, {
+                (temporary!(__tmp_13, {
                     Constructor::construct(
-                        (&raw mut (*&raw mut __tmp_7)[0]),
+                        (&raw mut (*&raw mut __tmp_13)[0]),
                         ((&mut (CxxInitializerList::new(
                             (&mut ([1_u8, 2_u8, 3_u8]) as *const u8),
                             3,
@@ -738,12 +862,8 @@ unsafe fn main_0() -> i32 {
     });
     emplace_from_element_17((&mut rows as *mut CxxVector<CxxVector<u8>>));
     assert!(
-        (((CxxVector::size((&mut rows).bind_lvalue_const())) == (2_usize))
-            && (((*CxxVector::element(
-                (&mut *CxxVector::element((&mut rows).bind_lvalue(), (1_usize))).bind_lvalue(),
-                (2_usize)
-            )) as i32)
-                == (3)))
+        ((((rows).size()) == (2_usize))
+            && (((*(*(rows).element((1_usize))).element((2_usize))) as i32) == (3)))
     );
     object!(bytes, (Bytes), |bytes| {
         Constructor::construct((&raw mut (*bytes).v), ());
@@ -751,12 +871,8 @@ unsafe fn main_0() -> i32 {
     });
     emplace_from_sibling_22((&mut bytes as *mut Bytes));
     assert!(
-        (((CxxVector::size((&mut bytes.v).bind_lvalue_const())) == (1_usize))
-            && (((*CxxVector::element(
-                (&mut *CxxVector::element((&mut bytes.v).bind_lvalue(), (0_usize))).bind_lvalue(),
-                (2_usize)
-            )) as i32)
-                == (6)))
+        ((((bytes.v).size()) == (1_usize))
+            && (((*(*(bytes.v).element((0_usize))).element((2_usize))) as i32) == (6)))
     );
     object!(plains, (CxxVector<Plain>), |plains| Constructor::construct(
         (plains),
@@ -764,9 +880,8 @@ unsafe fn main_0() -> i32 {
     ));
     emplace_plain_18((&mut plains as *mut CxxVector<Plain>));
     assert!(
-        ((((*CxxVector::element((&mut plains).bind_lvalue(), (0_usize))).a) == (1))
-            && (((*CxxVector::element((&mut plains).bind_lvalue(), (0_usize))).b[(1) as usize])
-                == (3_f64)))
+        ((((*(plains).element((0_usize))).a) == (1))
+            && (((*(plains).element((0_usize))).b[(1) as usize]) == (3_f64)))
     );
     emplace_from_arrays_19();
     object!(counted, (CxxVector<Counted>), |counted| {
@@ -777,9 +892,8 @@ unsafe fn main_0() -> i32 {
     emplace_counted_21((&mut counted as *mut CxxVector<Counted>));
     emplace_counted_21((&mut counted as *mut CxxVector<Counted>));
     assert!(
-        ((((*CxxVector::element((&mut counted).bind_lvalue(), (0_usize))).seen) == (0_usize))
-            && (((*CxxVector::element((&mut counted).bind_lvalue(), (1_usize))).seen)
-                == (1_usize)))
+        ((((*(counted).element((0_usize))).seen) == (0_usize))
+            && (((*(counted).element((1_usize))).seen) == (1_usize)))
     );
     object!(pointers, (CxxVector<*mut Chunk>), |pointers| {
         Constructor::construct((pointers), ())
@@ -789,14 +903,51 @@ unsafe fn main_0() -> i32 {
         LvalueRef::bind(&mut chunks),
     );
     assert!(
-        ((((CxxVector::size((&mut pointers).bind_lvalue_const())) == (3_usize))
-            && ((*CxxVector::element((&mut pointers).bind_lvalue(), (0_usize)))
-                == (&mut (*CxxVector::element((&mut chunks).bind_lvalue(), (0_usize)))
-                    as *mut Chunk)))
-            && ((*CxxVector::element((&mut pointers).bind_lvalue(), (2_usize)))
-                == (&mut (*CxxVector::element((&mut chunks).bind_lvalue(), (2_usize)))
-                    as *mut Chunk)))
+        (((((pointers).size()) == (3_usize))
+            && ((*(pointers).element((0_usize)))
+                == (&mut (*(chunks).element((0_usize))) as *mut Chunk)))
+            && ((*(pointers).element((2_usize)))
+                == (&mut (*(chunks).element((2_usize))) as *mut Chunk)))
     );
+    object!(pushed, (CxxVector<i32>), |pushed| Constructor::construct(
+        (pushed),
+        ()
+    ));
+    push_values_24(LvalueRef::bind(&mut pushed));
+    assert!(
+        (((((pushed).size()) == (5_usize)) && ((*(pushed).element((0_usize))) == (3)))
+            && ((*(pushed).element((1_usize))) == (9)))
+    );
+    assert!(
+        ((((*(pushed).element((2_usize))) == (3)) && ((*(pushed).element((3_usize))) == (3)))
+            && ((*(pushed).element((4_usize))) == (5)))
+    );
+    push_self_reads_25((&mut pushed as *mut CxxVector<i32>));
+    assert!(((((pushed).size()) == (9_usize)) && ((*(pushed).element((0_usize))) == (12))));
+    assert!(
+        ((((*(pushed).element((6_usize))) == (5)) && ((*(pushed).element((7_usize))) == (2)))
+            && ((*(pushed).element((8_usize))) == (2)))
+    );
+    push_copied_26();
+    fill_scalars_27();
+    {
+        temporary!(__tmp_14: CxxVector<i32> = ZeroInitialization::zero_init());
+        assert!(
+            (({
+                temporary!(
+                    __tmp_14,
+                    Constructor::construct(
+                        (&raw mut __tmp_14),
+                        (
+                            (&mut (CxxInitializerList::new((&mut ([1, 2, 3,]) as *const i32), 3)))
+                                .bind_parameter_object(),
+                        )
+                    )
+                );
+                sum_const_parameter_28(ParameterObject::bind(&mut __tmp_14))
+            }) == (6))
+        )
+    };
     return 0;
 }
 pub struct OrphanRuleMarker;
@@ -818,16 +969,16 @@ impl
         &({
             let __p: *mut CxxVector<u8> = (p as *mut ::libc::c_void).cast();
             {
-                temporary!(__tmp_8: *mut u8 = ZeroInitialization::zero_init());
-                temporary!(__tmp_9: *mut u8 = ZeroInitialization::zero_init());
+                temporary!(__tmp_15: *mut u8 = ZeroInitialization::zero_init());
+                temporary!(__tmp_16: *mut u8 = ZeroInitialization::zero_init());
                 {
                     Constructor::construct((__p), ());
-                    let mut __pos = CxxVector::<u8, CxxAllocator<u8>>::end((__p).bind_lvalue());
+                    let mut __pos = (*(__p)).end();
                     CxxVector::<u8, CxxAllocator<u8>>::insert_iterators(
                         (__p).bind_lvalue(),
                         ParameterObject::bind(&raw mut __pos),
-                        (temporary!(__tmp_8 = (*args_2).as_mut_ptr())).bind_parameter_object(),
-                        (temporary!(__tmp_9 = (*args_3))).bind_parameter_object(),
+                        (temporary!(__tmp_15 = (*args_2).as_mut_ptr())).bind_parameter_object(),
+                        (temporary!(__tmp_16 = (*args_3))).bind_parameter_object(),
                     );
                 }
             };
@@ -916,16 +1067,16 @@ impl
         &({
             let __p: *mut CxxVector<u8> = (p as *mut ::libc::c_void).cast();
             {
-                temporary!(__tmp_10: *mut u8 = ZeroInitialization::zero_init());
-                temporary!(__tmp_11: *mut u8 = ZeroInitialization::zero_init());
+                temporary!(__tmp_17: *mut u8 = ZeroInitialization::zero_init());
+                temporary!(__tmp_18: *mut u8 = ZeroInitialization::zero_init());
                 {
                     Constructor::construct((__p), ());
-                    let mut __pos = CxxVector::<u8, CxxAllocator<u8>>::end((__p).bind_lvalue());
+                    let mut __pos = (*(__p)).end();
                     CxxVector::<u8, CxxAllocator<u8>>::insert_iterators(
                         (__p).bind_lvalue(),
                         ParameterObject::bind(&raw mut __pos),
-                        (temporary!(__tmp_10 = (*args_2))).bind_parameter_object(),
-                        (temporary!(__tmp_11 = (*args_3))).bind_parameter_object(),
+                        (temporary!(__tmp_17 = (*args_2))).bind_parameter_object(),
+                        (temporary!(__tmp_18 = (*args_3))).bind_parameter_object(),
                     );
                 }
             };
@@ -994,10 +1145,10 @@ impl
         &({
             let __p: *mut Vec<libc::c_char> = (p as *mut ::libc::c_void).cast();
             (__p).write({
-                let mut __tmp_12 = { (*args).as_ptr() };
+                let mut __tmp_19 = { (*args).as_ptr() };
                 std::slice::from_raw_parts(
-                    (__tmp_12),
-                    (0..).take_while(|&i| *(__tmp_12).add(i) != 0).count() + 1,
+                    (__tmp_19),
+                    (0..).take_while(|&i| *(__tmp_19).add(i) != 0).count() + 1,
                 )
                 .to_vec()
             });
@@ -1063,6 +1214,20 @@ impl Constructor<(RvalueRef<Self>,)> for Counted {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
         __return.write((*args));
+    }
+}
+impl Constructor<(RvalueRef<Self>,)> for Copied {
+    unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *mut Self);
+        Copied::constructor_3(__return, RvalueRef::bind(args));
+    }
+}
+impl Constructor<(LvalueRef<Const<Self>>,)> for Copied {
+    unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
+        let (args,) = __args;
+        let args = (args.as_ptr() as *const Self);
+        Copied::constructor_2(__return, LvalueRef::bind(args));
     }
 }
 pub unsafe fn __cpp2rust_init_globals() {

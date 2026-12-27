@@ -20,15 +20,14 @@ pub unsafe fn test_0() {
             == (3_usize))
     );
     assert!(
-        ((((CxxVector::size((&mut v).bind_lvalue_const())) == (2_usize))
-            && ((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))) == (2)))
-            && ((*CxxVector::element((&mut v).bind_lvalue(), (1_usize))) == (3)))
+        (((((v).size()) == (2_usize)) && ((*(v).element((0_usize))) == (2)))
+            && ((*(v).element((1_usize))) == (3)))
     );
     assert!(
         ((CxxVector::erase_value((&mut v).bind_lvalue(), (&mut (4)).bind_lvalue_const()))
             == (0_usize))
     );
-    assert!(((CxxVector::size((&mut v).bind_lvalue_const())) == (2_usize)));
+    assert!((((v).size()) == (2_usize)));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -83,14 +82,12 @@ pub unsafe fn test_1() {
             (&mut (p1_erase_records_Item { key: 1, payload: 0 })).bind_lvalue_const()
         )) == (2_usize))
     );
-    assert!(((CxxVector::size((&mut v).bind_lvalue_const())) == (2_usize)));
+    assert!((((v).size()) == (2_usize)));
     assert!(
-        ((((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))).key) == (2))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))).payload) == (20)))
+        ((((*(v).element((0_usize))).key) == (2)) && (((*(v).element((0_usize))).payload) == (20)))
     );
     assert!(
-        ((((*CxxVector::element((&mut v).bind_lvalue(), (1_usize))).key) == (3))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), (1_usize))).payload) == (40)))
+        ((((*(v).element((1_usize))).key) == (3)) && (((*(v).element((1_usize))).payload) == (40)))
     );
 }
 pub unsafe fn is_odd_2(value: LvalueRef<Const<i32>>) -> bool {
@@ -116,9 +113,8 @@ pub unsafe fn test_4() {
         )) == (3_usize))
     );
     assert!(
-        ((((CxxVector::size((&mut v).bind_lvalue_const())) == (2_usize))
-            && ((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))) == (2)))
-            && ((*CxxVector::element((&mut v).bind_lvalue(), (1_usize))) == (4)))
+        (((((v).size()) == (2_usize)) && ((*(v).element((0_usize))) == (2)))
+            && ((*(v).element((1_usize))) == (4)))
     );
     assert!(
         ((CxxVector::erase_if(
@@ -126,7 +122,7 @@ pub unsafe fn test_4() {
             (&mut (Some(is_negative_3 as unsafe fn(i32) -> bool))).bind_parameter_object()
         )) == (0_usize))
     );
-    assert!(((CxxVector::size((&mut v).bind_lvalue_const())) == (2_usize)));
+    assert!((((v).size()) == (2_usize)));
 }
 #[repr(C)]
 #[derive(TypeTraits)]
@@ -189,14 +185,12 @@ pub unsafe fn test_5() {
             (&mut (p2_erase_if_function_object_KeyIs { key: 1 })).bind_parameter_object()
         )) == (2_usize))
     );
-    assert!(((CxxVector::size((&mut v).bind_lvalue_const())) == (2_usize)));
+    assert!((((v).size()) == (2_usize)));
     assert!(
-        ((((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))).key) == (2))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))).payload) == (20)))
+        ((((*(v).element((0_usize))).key) == (2)) && (((*(v).element((0_usize))).payload) == (20)))
     );
     assert!(
-        ((((*CxxVector::element((&mut v).bind_lvalue(), (1_usize))).key) == (3))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), (1_usize))).payload) == (40)))
+        ((((*(v).element((1_usize))).key) == (3)) && (((*(v).element((1_usize))).payload) == (40)))
     );
 }
 #[repr(C)]
@@ -229,10 +223,9 @@ pub unsafe fn test_6() {
         )) == (2_usize))
     );
     assert!(
-        (((((CxxVector::size((&mut v).bind_lvalue_const())) == (3_usize))
-            && ((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))) == (3)))
-            && ((*CxxVector::element((&mut v).bind_lvalue(), (1_usize))) == (6)))
-            && ((*CxxVector::element((&mut v).bind_lvalue(), (2_usize))) == (9)))
+        ((((((v).size()) == (3_usize)) && ((*(v).element((0_usize))) == (3)))
+            && ((*(v).element((1_usize))) == (6)))
+            && ((*(v).element((2_usize))) == (9)))
     );
 }
 pub fn main() {

@@ -100,10 +100,10 @@ unsafe fn main_0() -> i32 {
         })
         .bind_lvalue_const(),)
     ));
-    CxxVector::push_back_rvalue((&mut v2).bind_lvalue(), (&mut (3)).bind_rvalue());
+    CxxVector::push_back((&mut v2).bind_lvalue(), (3));
     assert!(((a) == (5)));
-    assert!(((CxxVector::size((&mut v1).bind_lvalue_const())) == (2_usize)));
-    assert!(((CxxVector::size((&mut v2).bind_lvalue_const())) == (3_usize)));
+    assert!((((v1).size()) == (2_usize)));
+    assert!((((v2).size()) == (3_usize)));
     let mut p1: Pair = Pair {
         first: 1,
         second: 2,

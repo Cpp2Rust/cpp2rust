@@ -17,7 +17,7 @@ pub struct Counter {
 }
 impl Counter {
     pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return this.with(|__s| __s.n);
     }
     pub fn add(this: LvalueRef<Self>, mut k: i32) {
@@ -76,7 +76,7 @@ impl S {
         field!(this, arr).write(Box::<[_]>::from(std::array::from_fn::<_, 2, _>(
             |__i: usize| (*_a0.upgrade().deref()).arr[(__i) as usize],
         )));
-        Constructor::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
+        CxxVector::construct((field_ptr!(this, v)), ((field_ptr!(_a0, v)).bind_rvalue(),));
     }
     pub fn constructor_1(this: Ptr<Self>) {
         field!(this, tag).write(0_i32);
@@ -86,7 +86,7 @@ impl S {
                 .map(|_| <Counter>::default())
                 .collect::<Box<[Counter]>>(),
         );
-        Constructor::construct((field_ptr!(this, v)), ());
+        CxxVector::construct((field_ptr!(this, v)), ());
     }
 }
 pub fn run_0(mut o: Ptr<S>) {
@@ -137,17 +137,15 @@ pub fn run_0(mut o: Ptr<S>) {
     assert!((({ Counter::get(LvalueRef::bind(field_ptr!(o, c)),) }) == 0));
     ({ S::bump(LvalueRef::bind((o).clone())) });
     assert!((({ Counter::get(LvalueRef::bind(field_ptr!(o, c)),) }) == 1));
-    CxxVector::push_back_rvalue(
+    CxxVector::push_back(
         (field_ptr!(o, v)).bind_lvalue(),
-        ((Rc::new(RefCell::new(
-            ({ Counter::get(LvalueRef::bind(field_ptr!(o, c))) }),
-        )))
-        .as_pointer())
-        .bind_rvalue(),
+        ({ Counter::get(LvalueRef::bind(field_ptr!(o, c))) }),
     );
     assert!(
-        ((CxxVector::size((field_ptr!(o, v)).bind_lvalue_const()) == 1_usize)
-            && ((CxxVector::element((field_ptr!(o, v)).bind_lvalue(), (0_usize)).read()) == 1))
+        ({
+            (((*o.upgrade().deref()).v).size() == 1_usize)
+                && ((({ ((*o.upgrade().deref()).v).element((0_usize)) }).read()) == 1)
+        })
     );
     assert!((o.with(|__s| __s.tag) == 1));
 }
@@ -160,7 +158,7 @@ fn main_0() -> i32 {
         (field_ptr!(local.clone(), tag)).write(0_i32);
         (field_ptr!(local.clone(), c)).write(<Counter>::default());
         (field_ptr!(local.clone(), arr)).write(Box::<[_]>::from([<Counter>::default(); 2]));
-        Constructor::construct((field_ptr!(local.clone(), v)), ());
+        CxxVector::construct((field_ptr!(local.clone(), v)), ());
     });
     (*local.borrow_mut()).tag = 1;
     ({ run_0((local.as_pointer())) });
@@ -170,7 +168,7 @@ fn main_0() -> i32 {
             (field_ptr!(__p.clone(), tag)).write(0_i32);
             (field_ptr!(__p.clone(), c)).write(<Counter>::default());
             (field_ptr!(__p.clone(), arr)).write(Box::<[_]>::from([<Counter>::default(); 2]));
-            Constructor::construct((field_ptr!(__p.clone(), v)), ());
+            CxxVector::construct((field_ptr!(__p.clone(), v)), ());
         };
         __p
     };

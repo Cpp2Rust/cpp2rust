@@ -135,9 +135,9 @@ pub unsafe fn test_4() {
     )
     .to_vec();
     let _dtor_text = DestroyGuard::new(&raw mut text);
-    CxxVector::push_back_rvalue((&mut strings).bind_lvalue(), (&mut text).bind_rvalue());
+    CxxVector::push_back((&mut strings).bind_lvalue(), (&mut text).bind_rvalue());
     assert!(
-        ((*CxxVector::element((&mut strings).bind_lvalue(), (0_usize))) == {
+        ((*(strings).element((0_usize))) == {
             std::slice::from_raw_parts(
                 (c"text".as_ptr()),
                 (0..)

@@ -29,7 +29,7 @@ impl S {
     }
 }
 pub unsafe fn add_0(mut v: *mut CxxVector<i32>, mut k: i32) {
-    CxxVector::push_back((v).bind_lvalue(), (&mut k).bind_lvalue_const());
+    CxxVector::push_back((v).bind_lvalue(), (k));
 }
 pub unsafe fn run_1(mut h: *mut S) {
     ({
@@ -38,14 +38,10 @@ pub unsafe fn run_1(mut h: *mut S) {
         add_0(_v, _k)
     });
     let mut pv: *mut CxxVector<i32> = (&mut (*h).v as *mut CxxVector<i32>);
-    CxxVector::push_back_rvalue(
-        (pv).bind_lvalue(),
-        (&mut ((CxxVector::size(((pv).cast_const()).bind_lvalue_const())) as i32)).bind_rvalue(),
-    );
+    CxxVector::push_back((pv).bind_lvalue(), (((*(pv).cast_const()).size()) as i32));
     assert!(
-        ((((CxxVector::size((&mut (*h).v).bind_lvalue_const())) == (2_usize))
-            && ((*CxxVector::element((&mut (*h).v).bind_lvalue(), (0_usize))) == (7)))
-            && ((*CxxVector::element((&mut (*h).v).bind_lvalue(), (1_usize))) == (1)))
+        ((((((*h).v).size()) == (2_usize)) && ((*((*h).v).element((0_usize))) == (7)))
+            && ((*((*h).v).element((1_usize))) == (1)))
     );
     assert!((((*h).tag) == (7)));
 }

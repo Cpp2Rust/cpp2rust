@@ -23,7 +23,7 @@ impl Counted {
         field!(this, v).write(v);
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Counted>>) {
-        let o = o.as_pointer();
+        let o = o.const_cast();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -46,7 +46,7 @@ impl NonConst {
         field!(this, mark).write((o.with(|__s| __s.mark) + 1));
     }
     pub fn constructor_3(this: Ptr<Self>, o: LvalueRef<Const<NonConst>>) {
-        let o = o.as_pointer();
+        let o = o.const_cast();
         field!(this, mark).write((o.with(|__s| __s.mark) + 10));
     }
 }
@@ -69,7 +69,7 @@ impl Ignored {
         field!(this, v).write(v);
     }
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<Ignored>>) {
-        let _a0 = _a0.as_pointer();
+        let _a0 = _a0.const_cast();
         field!(this, v).write(-1_i32);
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -90,7 +90,7 @@ pub struct Holder {
 }
 impl Holder {
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<Holder>>) {
-        let _a0 = _a0.as_pointer();
+        let _a0 = _a0.const_cast();
         Counted::constructor_2(field_ptr!(this, c), LvalueRef::bind(field_ptr!(_a0, c)));
         for __tmp_0 in 0..2 {
             Counted::constructor_2(
@@ -124,7 +124,7 @@ impl Box_int_ {
         field!(this, val).write(v);
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Box_int_>>) {
-        let o = o.as_pointer();
+        let o = o.const_cast();
         field!(this, val).write(o.with(|__s| __s.val));
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Box_int_>) {
@@ -144,7 +144,7 @@ pub struct Owner {
 }
 impl Owner {
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<Owner>>) {
-        let _a0 = _a0.as_pointer();
+        let _a0 = _a0.const_cast();
         Box_int_::constructor_2(
             field_ptr!(this, box_),
             LvalueRef::bind(field_ptr!(_a0, box_)),
@@ -172,7 +172,7 @@ impl OutOfLine {
         field!(this, v).write(v);
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<OutOfLine>>) {
-        let o = o.as_pointer();
+        let o = o.const_cast();
         field!(this, v).write((o.with(|__s| __s.v) + 100));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -191,7 +191,7 @@ impl Tracked {
         this.write(<Self as Default>::default());
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Tracked>>) {
-        let o = o.as_pointer();
+        let o = o.const_cast();
         field!(this, copied_from).write(0);
         field!(o, copied_from).with_mut(|__v| {
             __v.prefix_inc();
@@ -201,7 +201,7 @@ impl Tracked {
 impl CopyAssignable for Tracked {
     fn copy_assign(this: LvalueRef<Self>, o: LvalueRef<Const<Tracked>>) -> LvalueRef<Tracked> {
         let this = this.as_pointer();
-        let o = o.as_pointer();
+        let o = o.const_cast();
         field!(o, copied_from).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -241,7 +241,7 @@ impl SelfPtr {
         field!(this, self_).write((this).clone());
     }
     pub fn constructor_2(this: Ptr<Self>, _a0: LvalueRef<Const<SelfPtr>>) {
-        let _a0 = _a0.as_pointer();
+        let _a0 = _a0.const_cast();
         field!(this, self_).write((this).clone());
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<SelfPtr>) {
@@ -270,7 +270,7 @@ impl Derived {
         Counted::constructor_1(field_ptr!(this, c), 20);
     }
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<Derived>>) {
-        let _a0 = _a0.as_pointer();
+        let _a0 = _a0.const_cast();
         Counted::constructor_2(field_ptr!(this, c), LvalueRef::bind(field_ptr!(_a0, c)));
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<Derived>) {
@@ -331,17 +331,12 @@ fn main_0() -> i32 {
             && (array_elem!(hold2.as_pointer(), arr, 1).with(|__s| __s.v) == 10))
     );
     assert!((copies_0.with(|rc| *rc.borrow()) == 9));
-    object!(vec_, (CxxVector<Counted>), |vec_| Constructor::construct(
-        (vec_.clone()),
+    object!(mut vec_, (CxxVector<Counted>), |vec_| CxxVector::construct(
+        (vec_),
         ()
     ));
-    CxxVector::push_back(
-        (vec_.as_pointer()).bind_lvalue(),
-        (a.as_pointer()).bind_lvalue_const(),
-    );
-    assert!(
-        (CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.v) == 1)
-    );
+    CxxVector::push_back((&mut vec_), (a.as_pointer()).bind_lvalue_const());
+    assert!(((vec_).element((0_usize)).with(|__s| __s.v) == 1));
     assert!((copies_0.with(|rc| *rc.borrow()) == 10));
     object!(i1, Ignored::constructor_1(1));
     object!(i2, Ignored::constructor_2(LvalueRef::bind(i1.as_pointer())));
@@ -385,78 +380,51 @@ fn main_0() -> i32 {
     assert!(
         (({ (*der2.borrow()).c.v } == 20) && (copies_0.with(|rc| *rc.borrow()) == (before + 1)))
     );
-    object!(range, (CxxVector<Counted>), |range| {
-        temporary!(__tmp_3: Value<RandomAccessIterator<Counted> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        temporary!(__tmp_4: Value<RandomAccessIterator<Counted> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        {
-            Constructor::construct((range.clone()), ());
-            let __pos: Value<RandomAccessIterator<Counted>> =
-                Rc::new(RefCell::new(CxxVector::end((range.clone()).bind_lvalue())));
-            CxxVector::insert_iterators(
-                (range.clone()).bind_lvalue(),
-                ParameterObject::bind(__pos.as_pointer()),
-                (temporary!(
-                    __tmp_3 = Rc::new(RefCell::new(CxxVector::begin(
-                        (vec_.as_pointer()).bind_lvalue()
-                    )))
-                ))
-                .bind_parameter_object(),
-                (temporary!(
-                    __tmp_4 = Rc::new(RefCell::new(CxxVector::end(
-                        (vec_.as_pointer()).bind_lvalue()
-                    )))
-                ))
-                .bind_parameter_object(),
-            );
-        }
+    object!(mut range, (CxxVector<Counted>), |range| {
+        CxxVector::construct_range(
+            (range),
+            ((Rc::new(RefCell::new((vec_).begin()))).as_pointer()).bind_parameter_object(),
+            ((Rc::new(RefCell::new((vec_).end()))).as_pointer()).bind_parameter_object(),
+            (),
+        )
     });
     assert!(
-        ((CxxVector::element((range.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.v)
-            == 1)
+        (((range).element((0_usize)).with(|__s| __s.v) == 1)
             && (copies_0.with(|rc| *rc.borrow()) == (before + 2)))
     );
-    object!(selfs, (CxxVector<SelfPtr>), |selfs| Constructor::construct(
-        (selfs.clone()),
-        ()
-    ));
-    CxxVector::reserve((selfs.as_pointer()).bind_lvalue(), (2_usize));
+    object!(mut selfs, (CxxVector<SelfPtr>), |selfs| {
+        CxxVector::construct((selfs), ())
+    });
+    CxxVector::reserve((&mut selfs), (2_usize));
     {
-        temporary!(__tmp_5: Value<SelfPtr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        CxxVector::push_back_rvalue(
-            (selfs.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_5, SelfPtr::constructor_1(__tmp_5.as_pointer()))).bind_rvalue(),
+        temporary!(__tmp_3: Value<SelfPtr > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        CxxVector::push_back(
+            (&mut selfs),
+            (temporary!(__tmp_3, SelfPtr::constructor_1(__tmp_3.as_pointer()))).bind_rvalue(),
         )
     };
     object!(self_src, SelfPtr::constructor_1());
-    CxxVector::push_back(
-        (selfs.as_pointer()).bind_lvalue(),
-        (self_src.as_pointer()).bind_lvalue_const(),
-    );
+    CxxVector::push_back((&mut selfs), (self_src.as_pointer()).bind_lvalue_const());
     assert!(
-        (({
-            CxxVector::element((selfs.as_pointer()).bind_lvalue(), (0_usize))
-                .with(|__s| __s.self_.clone())
-        } == { (CxxVector::element((selfs.as_pointer()).bind_lvalue(), (0_usize))) })
-            && ({
-                CxxVector::element((selfs.as_pointer()).bind_lvalue(), (1_usize))
-                    .with(|__s| __s.self_.clone())
-            } == { (CxxVector::element((selfs.as_pointer()).bind_lvalue(), (1_usize))) }))
+        (({ (selfs).element((0_usize)).with(|__s| __s.self_.clone()) } == {
+            ((selfs).element((0_usize)))
+        }) && ({ (selfs).element((1_usize)).with(|__s| __s.self_.clone()) } == {
+            ((selfs).element((1_usize)))
+        }))
     );
-    object!(temps, (CxxVector<Counted>), |temps| Constructor::construct(
-        (temps.clone()),
-        ()
-    ));
-    CxxVector::reserve((temps.as_pointer()).bind_lvalue(), (1_usize));
+    object!(mut temps, (CxxVector<Counted>), |temps| {
+        CxxVector::construct((temps), ())
+    });
+    CxxVector::reserve((&mut temps), (1_usize));
     {
-        temporary!(__tmp_6: Value<Counted > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        CxxVector::push_back_rvalue(
-            (temps.as_pointer()).bind_lvalue(),
-            (temporary!(__tmp_6, Counted::constructor_1(__tmp_6.as_pointer(), 30))).bind_rvalue(),
+        temporary!(__tmp_4: Value<Counted > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        CxxVector::push_back(
+            (&mut temps),
+            (temporary!(__tmp_4, Counted::constructor_1(__tmp_4.as_pointer(), 30))).bind_rvalue(),
         )
     };
     assert!(
-        ((CxxVector::element((temps.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.v)
-            == 30)
+        (((temps).element((0_usize)).with(|__s| __s.v) == 30)
             && (copies_0.with(|rc| *rc.borrow()) == (before + 3)))
     );
     return 0;
@@ -471,7 +439,7 @@ impl Constructor<(LvalueRef<Self>,)> for Counted {
 impl Constructor<(LvalueRef<Const<Self>>,)> for Counted {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
-        let args = args.as_pointer();
+        let args = args.const_cast();
         Counted::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
     }
 }
@@ -492,7 +460,7 @@ impl Constructor<(RvalueRef<Self>,)> for SelfPtr {
 impl Constructor<(LvalueRef<Const<Self>>,)> for SelfPtr {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
-        let args = args.as_pointer();
+        let args = args.const_cast();
         SelfPtr::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
     }
 }

@@ -31,13 +31,13 @@ pub struct Outer {
 impl Outer {
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<Outer>) {
         let _a0 = _a0.as_pointer();
-        Constructor::construct(
+        CxxVector::construct(
             (field_ptr!(this, runs)),
             ((field_ptr!(_a0, runs)).bind_rvalue(),),
         );
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        Constructor::construct((field_ptr!(this, runs)), ());
+        CxxVector::construct((field_ptr!(this, runs)), ());
     }
 }
 pub fn main() {
@@ -46,30 +46,21 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(o, Outer::constructor_1());
-    let info: Value<Outer_RunInfo> = Rc::new(RefCell::new(<Outer_RunInfo>::default()));
-    (*info.borrow_mut()).block_idx = 1;
-    (*info.borrow_mut()).num_extra_zero_runs = 2;
-    CxxVector::push_back(
-        (field_ptr!(o.as_pointer(), runs)).bind_lvalue(),
-        (info.as_pointer()).bind_lvalue_const(),
-    );
-    assert!((CxxVector::size((field_ptr!(o.as_pointer(), runs)).bind_lvalue_const()) == 1_usize));
+    let mut info: Outer_RunInfo = <Outer_RunInfo>::default();
+    info.block_idx = 1;
+    info.num_extra_zero_runs = 2;
+    CxxVector::push_back((field_ptr!(o.as_pointer(), runs)).bind_lvalue(), (info));
+    assert!(({ (((*o.borrow()).runs).size() == 1_usize) }));
+    assert!((({ ((*o.borrow()).runs).element((0_usize)) }).with(|__s| __s.block_idx) == 1));
     assert!(
-        (CxxVector::element((field_ptr!(o.as_pointer(), runs)).bind_lvalue(), (0_usize))
-            .with(|__s| __s.block_idx)
-            == 1)
-    );
-    assert!(
-        (CxxVector::element((field_ptr!(o.as_pointer(), runs)).bind_lvalue(), (0_usize))
-            .with(|__s| __s.num_extra_zero_runs)
-            == 2)
+        (({ ((*o.borrow()).runs).element((0_usize)) }).with(|__s| __s.num_extra_zero_runs) == 2)
     );
     return 0;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Outer_RunInfo {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
-        let args = args.as_pointer();
+        let args = args.const_cast();
         __return.write(args.read());
     }
 }

@@ -42,7 +42,7 @@ pub struct T {
 impl T {
     pub unsafe fn size(this: LvalueRef<Const<Self>>) -> i32 {
         let this = (this.as_ptr() as *const T);
-        return ((CxxVector::size((&(*this).v).bind_lvalue_const())) as i32);
+        return ((((*this).v).size()) as i32);
     }
     pub unsafe fn constructor_3(this: *mut Self, _a0: RvalueRef<T>) {
         let _a0 = (_a0.as_ptr() as *mut T);
@@ -54,8 +54,7 @@ impl T {
 }
 pub unsafe fn sum_0(s: LvalueRef<Const<S>>) -> i32 {
     let s = (s.as_ptr() as *const S);
-    return ((((CxxVector::size((&(*s).v).bind_lvalue_const())) as i32) + ((*s).n[(0) as usize]))
-        + ((*s).n[(1) as usize]));
+    return ((((((*s).v).size()) as i32) + ((*s).n[(0) as usize])) + ((*s).n[(1) as usize]));
 }
 pub fn main() {
     unsafe {
@@ -82,10 +81,10 @@ unsafe fn main_0() -> i32 {
 pub unsafe fn shuffle_1(mut x: i32) -> i32 {
     object!(a, S::constructor_1(x));
     object!(b, S::constructor_3(RvalueRef::bind(&mut a)));
-    assert!((CxxVector::empty((&mut a.v).bind_lvalue_const())));
+    assert!(((a.v).empty()));
     object!(c, S::constructor_1(1));
     assign!(c = RvalueRef(b));
-    assert!((CxxVector::empty((&mut b.v).bind_lvalue_const())));
+    assert!(((b.v).empty()));
     object!(t, (T), |t| {
         Constructor::construct(
             (&raw mut (*t).v),

@@ -32,7 +32,7 @@ pub fn apply_3(f: FnPtr<fn(i32) -> i32>, mut x: i32) -> i32 {
     return ({ (*f.borrow()).call(x) });
 }
 pub fn by_ref_4(v: LvalueRef<Const<i32>>) -> i32 {
-    let v = v.as_pointer();
+    let v = v.const_cast();
     return ((v.read()) * 2);
 }
 thread_local!(

@@ -26,7 +26,7 @@ impl Elem {
         field!(this, v).write(v);
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Elem>>) {
-        let o = o.as_pointer();
+        let o = o.const_cast();
         field!(this, v).write(o.with(|__s| __s.v));
         (*copies_0.with(Value::clone).borrow_mut()).prefix_inc();
     }
@@ -41,7 +41,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, (CxxVector<Elem>), |v| Constructor::construct(
+    object!(v, (CxxVector<Elem>), |v| CxxVector::construct(
         (v.clone()),
         ()
     ));
@@ -50,16 +50,15 @@ fn main_0() -> i32 {
     object!(b, Elem::constructor_1(2));
     {
         temporary!(__tmp_0: Value<RandomAccessIterator<Elem> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        CxxVector::insert_rvalue(
+        CxxVector::insert(
             (v.as_pointer()).bind_lvalue(),
             (temporary!(
                 __tmp_0,
                 Constructor::construct(
                     (__tmp_0.as_pointer()),
                     (
-                        ((Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue()))))
-                            .as_pointer())
-                        .bind_lvalue_const(),
+                        (({ Rc::new(RefCell::new((*v.borrow()).end())) }).as_pointer())
+                            .bind_lvalue_const(),
                     )
                 )
             ))
@@ -76,9 +75,8 @@ fn main_0() -> i32 {
                 Constructor::construct(
                     (__tmp_1.as_pointer()),
                     (
-                        ((Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue()))))
-                            .as_pointer())
-                        .bind_lvalue_const(),
+                        (({ Rc::new(RefCell::new((*v.borrow()).end())) }).as_pointer())
+                            .bind_lvalue_const(),
                     )
                 )
             ))
@@ -88,8 +86,8 @@ fn main_0() -> i32 {
     };
     let mut ok: bool = (((copies_0.with(|rc| *rc.borrow()) == 1)
         && (moves_1.with(|rc| *rc.borrow()) == 1))
-        && (CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.v) == 1))
-        && (CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).with(|__s| __s.v) == 2);
+        && (({ (*v.borrow()).element((0_usize)) }).with(|__s| __s.v) == 1))
+        && (({ (*v.borrow()).element((1_usize)) }).with(|__s| __s.v) == 2);
     let mut pa: Ptr<Elem> = (a.as_pointer());
     printf!(
         b"%d %d %d\n",
@@ -109,7 +107,7 @@ impl Constructor<(RvalueRef<Self>,)> for Elem {
 impl Constructor<(LvalueRef<Const<Self>>,)> for Elem {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
-        let args = args.as_pointer();
+        let args = args.const_cast();
         Elem::constructor_2(__return.clone(), LvalueRef::bind((args).clone()));
     }
 }

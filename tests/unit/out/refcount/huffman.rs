@@ -25,7 +25,7 @@ pub struct MinHeapNode {
 }
 impl MinHeapNode {
     pub fn IsLeaf(this: LvalueRef<Const<Self>>) -> bool {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return ((this.with(|__s| __s.left.clone())).is_null())
             && ((this.with(|__s| __s.right.clone())).is_null());
     }

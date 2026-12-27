@@ -239,8 +239,8 @@ impl p9_not_part_of_the_type_Scale {
     }
 }
 pub fn descending_19(a: LvalueRef<Const<i32>>, b: LvalueRef<Const<i32>>) -> bool {
-    let a = a.as_pointer();
-    let b = b.as_pointer();
+    let a = a.const_cast();
+    let b = b.const_cast();
     return ({ (a.read()) } > { (b.read()) });
 }
 pub fn test_20() {
@@ -254,8 +254,8 @@ pub fn test_20() {
         (FnPtr::<fn(i32, i32) -> i32>::new(p9_not_part_of_the_type_Scale::times));
     assert!((({ s.call(2, 5,) }) == 10));
     assert!((({ p9_not_part_of_the_type_Scale::times(2, 3,) }) == 6));
-    object!(values, (CxxVector<i32>), |values| Constructor::construct(
-        (values.clone()),
+    object!(mut values, (CxxVector<i32>), |values| CxxVector::construct(
+        (values),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([3, -1_i32, 4, 1, 5,])))).decay()),
             5
@@ -264,29 +264,19 @@ pub fn test_20() {
         .bind_parameter_object(),)
     ));
     stable_sort(
-        ((Rc::new(RefCell::new(CxxVector::begin(
-            (values.as_pointer()).bind_lvalue(),
-        ))))
-        .as_pointer())
-        .bind_parameter_object(),
-        ((Rc::new(RefCell::new(CxxVector::end(
-            (values.as_pointer()).bind_lvalue(),
-        ))))
-        .as_pointer())
-        .bind_parameter_object(),
+        ((Rc::new(RefCell::new((values).begin()))).as_pointer()).bind_parameter_object(),
+        ((Rc::new(RefCell::new((values).end()))).as_pointer()).bind_parameter_object(),
         ((Rc::new(RefCell::new(FnPtr::<
             fn(LvalueRef<Const<i32>>, LvalueRef<Const<i32>>) -> bool,
         >::new(descending_19))))
         .as_pointer())
         .bind_parameter_object(),
     );
-    assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), (0_usize)).read()) == 5));
-    assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), (1_usize)).read()) == 4));
-    assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), (2_usize)).read()) == 3));
-    assert!(((CxxVector::element((values.as_pointer()).bind_lvalue(), (3_usize)).read()) == 1));
-    assert!(
-        ((CxxVector::element((values.as_pointer()).bind_lvalue(), (4_usize)).read()) == -1_i32)
-    );
+    assert!((((values).element((0_usize)).read()) == 5));
+    assert!((((values).element((1_usize)).read()) == 4));
+    assert!((((values).element((2_usize)).read()) == 3));
+    assert!((((values).element((3_usize)).read()) == 1));
+    assert!((((values).element((4_usize)).read()) == -1_i32));
     {
         temporary!(__tmp_0: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_1: Value<i32 > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));

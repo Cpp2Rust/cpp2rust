@@ -35,7 +35,7 @@ pub struct RefCtor_unsigned_long_ {
 }
 impl RefCtor_unsigned_long_ {
     pub fn constructor_1(this: Ptr<Self>, x: LvalueRef<Const<u64>>) {
-        let x = x.as_pointer();
+        let x = x.const_cast();
         field!(this, v).write((x.read()).wrapping_add(1_u64));
     }
 }

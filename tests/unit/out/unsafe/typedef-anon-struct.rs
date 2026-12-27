@@ -45,13 +45,10 @@ unsafe fn main_0() -> i32 {
     let mut info: Outer_RunInfo = <Outer_RunInfo>::default();
     info.block_idx = 1;
     info.num_extra_zero_runs = 2;
-    CxxVector::push_back((&mut o.runs).bind_lvalue(), (&mut info).bind_lvalue_const());
-    assert!(((CxxVector::size((&mut o.runs).bind_lvalue_const())) == (1_usize)));
-    assert!((((*CxxVector::element((&mut o.runs).bind_lvalue(), (0_usize))).block_idx) == (1)));
-    assert!(
-        (((*CxxVector::element((&mut o.runs).bind_lvalue(), (0_usize))).num_extra_zero_runs)
-            == (2))
-    );
+    CxxVector::push_back((&mut o.runs).bind_lvalue(), (info));
+    assert!((((o.runs).size()) == (1_usize)));
+    assert!((((*(o.runs).element((0_usize))).block_idx) == (1)));
+    assert!((((*(o.runs).element((0_usize))).num_extra_zero_runs) == (2)));
     return 0;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Outer_RunInfo {

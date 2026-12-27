@@ -18,7 +18,7 @@ pub struct S {
 }
 impl S {
     pub fn constructor_1(this: Ptr<Self>, x: LvalueRef<Const<i32>>) {
-        let x = x.as_pointer();
+        let x = x.const_cast();
         field!(this, r).write((x).clone());
     }
 }

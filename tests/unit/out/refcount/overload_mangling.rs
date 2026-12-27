@@ -41,7 +41,7 @@ impl Access_S_ {
     }
     pub fn ref_4(this: LvalueRef<Self>, r: LvalueRef<Const<S>>) -> i32 {
         let this = this.as_pointer();
-        let r = r.as_pointer();
+        let r = r.const_cast();
         return (r.with(|__s| __s.base) + 3);
     }
 }
@@ -56,20 +56,20 @@ pub struct S {
 }
 impl S {
     pub fn plain_4(this: LvalueRef<Const<Self>>, mut x: i32) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (this.with(|__s| __s.base) + x);
     }
     pub fn plain_5(this: LvalueRef<Const<Self>>, mut x: i64) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return ((this.with(|__s| __s.base) + (x as i32)) + 1);
     }
     pub fn take_6(this: LvalueRef<Const<Self>>, x: LvalueRef<i32>) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         let x = x.as_pointer();
         return (({ this.with(|__s| __s.base) } + { (x.read()) }) + 1);
     }
     pub fn take_7(this: LvalueRef<Const<Self>>, x: RvalueRef<i32>) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         let x = x.as_pointer();
         return (({ this.with(|__s| __s.base) } + { (x.read()) }) + 2);
     }
@@ -78,7 +78,7 @@ impl S {
         p: ParameterObject<(Value<i32>, Value<i32>)>,
     ) -> i32 {
         let p = p.as_pointer();
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (this.with(|__s| __s.base) + (*(*p.upgrade().deref()).0.borrow()));
     }
     pub fn pick_9(
@@ -86,23 +86,23 @@ impl S {
         p: ParameterObject<(Value<i32>, Value<i64>)>,
     ) -> i32 {
         let p = p.as_pointer();
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (this.with(|__s| __s.base) + ((*(*p.upgrade().deref()).1.borrow()) as i32));
     }
     pub fn apply_10(this: LvalueRef<Const<Self>>, mut f: FnPtr<fn(Ptr<i32>)>, x: i32) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         let x: Value<i32> = Rc::new(RefCell::new(x));
         ({ f.call((x.as_pointer())) });
         return (this.with(|__s| __s.base) + (*x.borrow()));
     }
     pub fn apply_11(this: LvalueRef<Const<Self>>, mut f: FnPtr<fn(Ptr<i32>, i32)>, x: i32) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         let x: Value<i32> = Rc::new(RefCell::new(x));
         ({ f.call((x.as_pointer()), 10) });
         return (this.with(|__s| __s.base) + (*x.borrow()));
     }
     pub fn apply_12(this: LvalueRef<Const<Self>>, mut f: FnPtr<fn(i32) -> i32>, mut x: i32) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return ({ this.with(|__s| __s.base) } + { ({ f.call(x) }) });
     }
     pub fn combine_13(
@@ -112,8 +112,8 @@ impl S {
         mut q: Ptr<i32>,
         mut n: u64,
     ) -> i32 {
-        let this = this.as_pointer();
-        let p = p.as_pointer();
+        let this = this.const_cast();
+        let p = p.const_cast();
         return ({
             ({
                 ({ this.with(|__s| __s.base) } + { ((*(*p.upgrade().deref()).1.borrow()) as i32) })
@@ -127,34 +127,34 @@ impl S {
         mut q: Ptr<i32>,
         mut n: u64,
     ) -> i32 {
-        let this = this.as_pointer();
-        let p = p.as_pointer();
+        let this = this.const_cast();
+        let p = p.const_cast();
         ({ f.call((q).clone(), (n as i32)) });
         return ({ ({ this.with(|__s| __s.base) } + { (*(*p.upgrade().deref()).0.borrow()) }) }
             + { (q.read()) });
     }
     pub fn width_1_char(this: LvalueRef<Const<Self>>, mut x: i32) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (this.with(|__s| __s.base) + (x * (::std::mem::size_of::<i8>() as i32)));
     }
     pub fn width_1_int(this: LvalueRef<Const<Self>>, mut x: i32) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (this.with(|__s| __s.base) + (x * (::std::mem::size_of::<i32>() as i32)));
     }
     pub fn scale_2_2(this: LvalueRef<Const<Self>>, mut x: i32) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (this.with(|__s| __s.base) + (x * 2));
     }
     pub fn scale_2_3(this: LvalueRef<Const<Self>>, mut x: i32) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (this.with(|__s| __s.base) + (x * 3));
     }
     pub fn count_3(this: LvalueRef<Const<Self>>, mut x: i32) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return ((this.with(|__s| __s.base) + x) + (0 as i32));
     }
     pub fn count_3_int_long(this: LvalueRef<Const<Self>>, mut x: i32) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return ((this.with(|__s| __s.base) + x) + (2 as i32));
     }
 }

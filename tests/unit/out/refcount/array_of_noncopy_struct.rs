@@ -22,14 +22,14 @@ pub struct NonCopy {
 impl NonCopy {
     pub fn constructor_3(this: Ptr<Self>, _a0: RvalueRef<NonCopy>) {
         let _a0 = _a0.as_pointer();
-        Constructor::construct(
+        CxxVector::construct(
             (field_ptr!(this, data)),
             ((field_ptr!(_a0, data)).bind_rvalue(),),
         );
         field!(this, tag).write({ (*_a0.upgrade().deref()).tag });
     }
     pub fn constructor_1(this: Ptr<Self>) {
-        Constructor::construct((field_ptr!(this, data)), ());
+        CxxVector::construct((field_ptr!(this, data)), ());
         field!(this, tag).write(0);
     }
 }
@@ -46,26 +46,15 @@ fn main_0() -> i32 {
     }
     let _dtor_arr = DestroyGuard::new(&arr);
     (*arr.borrow_mut())[(0) as usize].tag = 7;
-    CxxVector::push_back_rvalue(
+    CxxVector::push_back(
         (field_ptr!(arr.decay().offset(1), data)).bind_lvalue(),
-        ((Rc::new(RefCell::new(42))).as_pointer()).bind_rvalue(),
+        (42),
     );
     assert!(({ (*arr.borrow())[(0) as usize].tag } == 7));
-    assert!(
-        (CxxVector::size((field_ptr!(arr.decay().offset(1), data)).bind_lvalue_const()) == 1_usize)
-    );
-    assert!(
-        ((CxxVector::element(
-            (field_ptr!(arr.decay().offset(1), data)).bind_lvalue(),
-            (0_usize)
-        )
-        .read())
-            == 42)
-    );
+    assert!(({ (((*arr.borrow())[(1) as usize].data).size() == 1_usize) }));
+    assert!(((({ ((*arr.borrow())[(1) as usize].data).element((0_usize)) }).read()) == 42));
     assert!(({ (*arr.borrow())[(2) as usize].tag } == 0));
-    assert!(
-        (CxxVector::size((field_ptr!(arr.decay().offset(2), data)).bind_lvalue_const()) == 0_usize)
-    );
+    assert!(({ (((*arr.borrow())[(2) as usize].data).size() == 0_usize) }));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

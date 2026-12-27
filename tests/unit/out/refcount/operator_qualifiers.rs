@@ -21,7 +21,7 @@ impl S {
         return (this.with(|__s| __s.v) + a);
     }
     pub fn operator_add_2(this: LvalueRef<Const<Self>>, mut a: i32) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return ((this.with(|__s| __s.v) + a) + 1);
     }
     pub fn operator_add_3(this: LvalueRef<Self>, mut a: i32) -> i32 {
@@ -37,11 +37,11 @@ impl S {
         return ((this.with(|__s| __s.v) - a) - 1);
     }
     pub fn operator_mul_6(this: LvalueRef<Const<Self>>, mut a: i32) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (this.with(|__s| __s.v) * a);
     }
     pub fn operator_mul_7(this: RvalueRef<Const<Self>>, mut a: i32) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return ((this.with(|__s| __s.v) * a) * 2);
     }
     pub fn operator_index_8(this: LvalueRef<Self>, mut i: i32) -> i32 {
@@ -49,7 +49,7 @@ impl S {
         return (this.with(|__s| __s.v) + i);
     }
     pub fn operator_index_9(this: LvalueRef<Const<Self>>, mut i: i32) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return ((this.with(|__s| __s.v) + i) + 100);
     }
 }

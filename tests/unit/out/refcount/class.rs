@@ -22,11 +22,11 @@ impl Pair {
         let this = this.as_pointer();
     }
     pub fn GetFirst(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return this.with(|__s| __s.first);
     }
     pub fn GetSecond(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return this.with(|__s| __s.second);
     }
     pub fn Set(this: LvalueRef<Self>, field: LvalueRef<i32>, mut new_val: i32) -> i32 {
@@ -93,15 +93,15 @@ pub struct Counter {
 }
 impl Counter {
     pub fn Get(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         field!(this, calls).with_mut(|__v| {
             __v.prefix_inc();
         });
         return this.with(|__s| __s.v);
     }
     pub fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Counter>>) -> bool {
-        let this = this.as_pointer();
-        let o = o.as_pointer();
+        let this = this.const_cast();
+        let o = o.const_cast();
         field!(this, calls).with_mut(|__v| {
             __v.prefix_inc();
         });
@@ -126,7 +126,7 @@ impl Tally {
         return 1;
     }
     pub fn SameNameBetweenConstAndNonConst_2(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         {
             field!(this, calls).with_mut(|__v| *__v = *__v + 10)
         };

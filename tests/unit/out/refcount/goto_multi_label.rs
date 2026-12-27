@@ -7,24 +7,24 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn classify_0(mut n: i32) -> i32 {
-    let mut ret: i32 = 0_i32;
+    let ret: Value<i32> = Rc::new(RefCell::new(0_i32));
     goto_block!({
         '__entry: {
-            ret = 0;
+            *ret.borrow_mut() = 0;
             if (n < 0) {
                 goto!('error);
             }
             if (n == 0) {
                 goto!('out);
             }
-            ret = n;
+            (*ret.borrow_mut()) = n;
             goto!('out);
         }
         'error: {
-            ret = -1_i32;
+            (*ret.borrow_mut()) = -1_i32;
         }
         'out: {
-            return ret;
+            return (*ret.borrow());
         }
     });
     panic!("ub: non-void function does not return a value")

@@ -52,15 +52,16 @@ pub use constructor::{
     CopyAssignable, CopyAssignableUnsafe, CopyConstructible, CopyConstructibleUnsafe, Copyable,
     CopyableUnsafe, Cpp17CopyInsertable, Cpp17CopyInsertableUnsafe, Cpp17DefaultInsertable,
     Cpp17DefaultInsertableUnsafe, Cpp17EmplaceConstructible, Cpp17EmplaceConstructibleUnsafe,
-    Cpp17Erasable, Cpp17ErasableUnsafe, Cpp17MoveInsertable, Cpp17MoveInsertableUnsafe,
-    DefaultConstructible, DefaultConstructibleUnsafe, DefaultInitializable,
-    DefaultInitializableUnsafe, Movable, MovableUnsafe, MoveAssignable, MoveAssignableUnsafe,
-    MoveConstructible, MoveConstructibleUnsafe, Swappable, SwappableUnsafe,
-    TriviallyCopyAssignable, TriviallyCopyAssignableUnsafe, TriviallyCopyConstructible,
-    TriviallyCopyConstructibleUnsafe, TriviallyCopyable, TriviallyCopyableUnsafe,
-    TriviallyDefaultConstructible, TriviallyDefaultConstructibleUnsafe, TriviallyMoveAssignable,
-    TriviallyMoveAssignableUnsafe, TriviallyMoveConstructible, TriviallyMoveConstructibleUnsafe,
-    ValueInitialization, ValueInitializationUnsafe,
+    Cpp17Erasable, Cpp17ErasableUnsafe, Cpp17InsertableFrom, Cpp17InsertableFromUnsafe,
+    Cpp17MoveInsertable, Cpp17MoveInsertableUnsafe, DefaultConstructible,
+    DefaultConstructibleUnsafe, DefaultInitializable, DefaultInitializableUnsafe, Movable,
+    MovableUnsafe, MoveAssignable, MoveAssignableUnsafe, MoveConstructible,
+    MoveConstructibleUnsafe, Swappable, SwappableUnsafe, TriviallyCopyAssignable,
+    TriviallyCopyAssignableUnsafe, TriviallyCopyConstructible, TriviallyCopyConstructibleUnsafe,
+    TriviallyCopyable, TriviallyCopyableUnsafe, TriviallyDefaultConstructible,
+    TriviallyDefaultConstructibleUnsafe, TriviallyMoveAssignable, TriviallyMoveAssignableUnsafe,
+    TriviallyMoveConstructible, TriviallyMoveConstructibleUnsafe, ValueInitialization,
+    ValueInitializationUnsafe,
 };
 
 mod type_traits;
@@ -88,8 +89,8 @@ pub use initialization::{ZeroInitialization, ZeroInitializationUnsafe};
 
 mod swap;
 pub use swap::{
-    copy_constructed, copy_constructed_unsafe, move_constructed, move_constructed_unsafe, swap,
-    swap_unsafe,
+    SwapOperand, copy_constructed, copy_constructed_unsafe, move_constructed,
+    move_constructed_unsafe, swap, swap_unsafe,
 };
 // Used by lambda! and lambda_unsafe!.
 #[doc(hidden)]
@@ -103,7 +104,7 @@ pub mod __capture {
 }
 
 mod object;
-pub use object::{DestroyGuard, DestroyGuardUnsafe};
+pub use object::{ConstructIn, DestroyGuard, DestroyGuardUnsafe, Local, LocalObject, ObjectAccess};
 // Used by object! and object_unsafe!.
 #[doc(hidden)]
 pub mod __object {
@@ -206,6 +207,7 @@ pub mod unsafe_model {
     pub use crate::Cpp17EmplaceConstructibleUnsafe as Cpp17EmplaceConstructible;
     pub use crate::Cpp17EqualityComparableUnsafe as Cpp17EqualityComparable;
     pub use crate::Cpp17ErasableUnsafe as Cpp17Erasable;
+    pub use crate::Cpp17InsertableFromUnsafe as Cpp17InsertableFrom;
     pub use crate::Cpp17MoveInsertableUnsafe as Cpp17MoveInsertable;
     pub use crate::CppBidirectionalIteratorUnsafe as CppBidirectionalIterator;
     pub use crate::CppForwardIteratorUnsafe as CppForwardIterator;
@@ -291,6 +293,7 @@ pub mod unsafe_model {
     pub use crate::ValueInitializationUnsafe as ValueInitialization;
     pub use crate::WeaklyEqualityComparableWithUnsafe as WeaklyEqualityComparableWith;
     pub use crate::ZeroInitializationUnsafe as ZeroInitialization;
+    pub use crate::array_three_way_unsafe as array_three_way;
     pub use crate::assign_unsafe as assign;
     pub use crate::c_calloc_unsafe as c_calloc;
     pub use crate::c_fread_unsafe as c_fread;

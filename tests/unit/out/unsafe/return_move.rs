@@ -81,7 +81,7 @@ pub unsafe fn ret_vec_12(__return: *mut CxxVector<i32>, v: ParameterObject<CxxVe
 }
 pub unsafe fn ret_vec_local_13(__return: *mut CxxVector<i32>) {
     object!(v, (CxxVector<i32>), |v| Constructor::construct((v), ()));
-    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (1)).bind_rvalue());
+    CxxVector::push_back((&mut v).bind_lvalue(), (1));
     Constructor::construct((__return), ((&mut v).bind_rvalue(),));
     return;
 }
@@ -131,16 +131,15 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_1: CxxVector<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_0: CxxVector<i32> = ZeroInitialization::zero_init());
         assert!(
-            ((CxxVector::size(
-                (temporary!(
-                    __tmp_0,
-                    ({
-                        temporary!(__tmp_1, ret_vec_local_13(&raw mut __tmp_1,));
-                        ret_vec_12(&raw mut __tmp_0, ParameterObject::bind(&mut __tmp_1))
-                    })
-                ))
-                .bind_lvalue_const()
-            )) == (1_usize))
+            (((*temporary!(
+                __tmp_0,
+                ({
+                    temporary!(__tmp_1, ret_vec_local_13(&raw mut __tmp_1,));
+                    ret_vec_12(&raw mut __tmp_0, ParameterObject::bind(&mut __tmp_1))
+                })
+            ))
+            .size())
+                == (1_usize))
         )
     };
     assert!(((ret_loop_14((&mut a as *mut node),)) == (&mut b as *mut node)));

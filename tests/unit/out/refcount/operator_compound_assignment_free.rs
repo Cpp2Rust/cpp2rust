@@ -17,37 +17,37 @@ pub struct S {
 }
 pub fn operator_add_assign_0(a: LvalueRef<S>, b: LvalueRef<Const<S>>) -> LvalueRef<S> {
     let a = a.as_pointer();
-    let b = b.as_pointer();
+    let b = b.const_cast();
     field!(a, v).write({ (a.with(|__s| __s.v)).wrapping_add(b.with(|__s| __s.v)) });
     return LvalueRef::bind((a).clone());
 }
 pub fn operator_sub_assign_1(a: LvalueRef<S>, b: LvalueRef<Const<S>>) -> LvalueRef<S> {
     let a = a.as_pointer();
-    let b = b.as_pointer();
+    let b = b.const_cast();
     field!(a, v).write({ (a.with(|__s| __s.v)).wrapping_sub(b.with(|__s| __s.v)) });
     return LvalueRef::bind((a).clone());
 }
 pub fn operator_mul_assign_2(a: LvalueRef<S>, b: LvalueRef<Const<S>>) -> LvalueRef<S> {
     let a = a.as_pointer();
-    let b = b.as_pointer();
+    let b = b.const_cast();
     field!(a, v).write({ (a.with(|__s| __s.v)).wrapping_mul(b.with(|__s| __s.v)) });
     return LvalueRef::bind((a).clone());
 }
 pub fn operator_div_assign_3(a: LvalueRef<S>, b: LvalueRef<Const<S>>) -> LvalueRef<S> {
     let a = a.as_pointer();
-    let b = b.as_pointer();
+    let b = b.const_cast();
     field!(a, v).write({ (a.with(|__s| __s.v)).wrapping_div(b.with(|__s| __s.v)) });
     return LvalueRef::bind((a).clone());
 }
 pub fn operator_rem_assign_4(a: LvalueRef<S>, b: LvalueRef<Const<S>>) -> LvalueRef<S> {
     let a = a.as_pointer();
-    let b = b.as_pointer();
+    let b = b.const_cast();
     field!(a, v).write({ (a.with(|__s| __s.v)).wrapping_rem(b.with(|__s| __s.v)) });
     return LvalueRef::bind((a).clone());
 }
 pub fn operator_bitand_assign_5(a: LvalueRef<S>, b: LvalueRef<Const<S>>) -> LvalueRef<S> {
     let a = a.as_pointer();
-    let b = b.as_pointer();
+    let b = b.const_cast();
     {
         let __rhs = b.with(|__s| __s.v);
         field!(a, v).with_mut(|__v| *__v = *__v & __rhs)
@@ -56,7 +56,7 @@ pub fn operator_bitand_assign_5(a: LvalueRef<S>, b: LvalueRef<Const<S>>) -> Lval
 }
 pub fn operator_bitor_assign_6(a: LvalueRef<S>, b: LvalueRef<Const<S>>) -> LvalueRef<S> {
     let a = a.as_pointer();
-    let b = b.as_pointer();
+    let b = b.const_cast();
     {
         let __rhs = b.with(|__s| __s.v);
         field!(a, v).with_mut(|__v| *__v = *__v | __rhs)
@@ -65,7 +65,7 @@ pub fn operator_bitor_assign_6(a: LvalueRef<S>, b: LvalueRef<Const<S>>) -> Lvalu
 }
 pub fn operator_bitxor_assign_7(a: LvalueRef<S>, b: LvalueRef<Const<S>>) -> LvalueRef<S> {
     let a = a.as_pointer();
-    let b = b.as_pointer();
+    let b = b.const_cast();
     {
         let __rhs = b.with(|__s| __s.v);
         field!(a, v).with_mut(|__v| *__v = *__v ^ __rhs)

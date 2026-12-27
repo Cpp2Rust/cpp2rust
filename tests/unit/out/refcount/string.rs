@@ -585,19 +585,17 @@ fn main_0() -> i32 {
                 let mut __tmp_12 = { (*target.borrow()).clone() };
                 (*chained.borrow_mut()) = (__tmp_12);
             });
-            chained.with_mut(|__b0| {
-                (*__b0).pop();
-                (Ptr::<i8>::from_string_literal(b"bc"))
-                    .with_slice((2_usize), |__s| (*__b0).extend_from_slice(__s));
-                (*__b0).push(0);
-            })
+            {
+                let __s = (Ptr::<i8>::from_string_literal(b"bc"))
+                    .with_slice((2_usize), |__s| __s.to_vec());
+                (*chained.borrow_mut()).append_chars(&__s);
+            }
         };
-        chained.with_mut(|__b0| {
-            let __end = std::cmp::min((0_usize) + (1_usize), (*__b0).len().saturating_sub(1));
-            (Ptr::<i8>::from_string_literal(b"X")).with_slice((1_usize), |__s| {
-                (*__b0).splice((0_usize)..__end, __s.iter().copied());
-            });
-        })
+        {
+            let __s =
+                (Ptr::<i8>::from_string_literal(b"X")).with_slice((1_usize), |__s| __s.to_vec());
+            (*chained.borrow_mut()).replace_chars((0_usize), (1_usize), &__s);
+        }
     };
     assert!(
         ({
@@ -615,12 +613,11 @@ fn main_0() -> i32 {
                     (__tmp_13).with_mut(|__v| std::mem::replace(__v, vec![0]));
             }
         });
-        chained.with_mut(|__b0| {
-            (*__b0).pop();
-            (Ptr::<i8>::from_string_literal(b"!"))
-                .with_slice((1_usize), |__s| (*__b0).extend_from_slice(__s));
-            (*__b0).push(0);
-        })
+        {
+            let __s =
+                (Ptr::<i8>::from_string_literal(b"!")).with_slice((1_usize), |__s| __s.to_vec());
+            (*chained.borrow_mut()).append_chars(&__s);
+        }
     };
     assert!(
         ({

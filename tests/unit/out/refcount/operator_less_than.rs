@@ -20,7 +20,7 @@ pub struct Pair {
 impl Pair {
     pub fn operator_lt(this: LvalueRef<Self>, other: LvalueRef<Const<Pair>>) -> bool {
         let this = this.as_pointer();
-        let other = other.as_pointer();
+        let other = other.const_cast();
         return ({ this.with(|__s| __s.x) } < { other.with(|__s| __s.x) })
             || (({ this.with(|__s| __s.x) } == { other.with(|__s| __s.x) })
                 && ({ this.with(|__s| __s.y) } < { other.with(|__s| __s.y) }));

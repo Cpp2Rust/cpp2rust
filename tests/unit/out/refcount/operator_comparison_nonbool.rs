@@ -53,8 +53,8 @@ pub struct Custom {
 }
 impl Custom {
     pub fn operator_cmp(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Custom>>) -> Result {
-        let this = this.as_pointer();
-        let o = o.as_pointer();
+        let this = this.const_cast();
+        let o = o.const_cast();
         return Result {
             r: ({ this.with(|__s| __s.v) } - { o.with(|__s| __s.v) }),
         };
@@ -71,15 +71,15 @@ pub struct Mixed {
 }
 impl Mixed {
     pub fn operator_cmp(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Mixed>>) -> Result {
-        let this = this.as_pointer();
-        let o = o.as_pointer();
+        let this = this.const_cast();
+        let o = o.const_cast();
         return Result {
             r: ({ this.with(|__s| __s.v) } - { o.with(|__s| __s.v) }),
         };
     }
     pub fn operator_lt(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Mixed>>) -> i32 {
-        let this = this.as_pointer();
-        let o = o.as_pointer();
+        let this = this.const_cast();
+        let o = o.const_cast();
         return if ({ this.with(|__s| __s.v) } < { o.with(|__s| __s.v) }) {
             8
         } else {
@@ -87,8 +87,8 @@ impl Mixed {
         };
     }
     pub fn operator_eq(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<Mixed>>) -> i32 {
-        let this = this.as_pointer();
-        let o = o.as_pointer();
+        let this = this.const_cast();
+        let o = o.const_cast();
         return if ({ this.with(|__s| __s.v) } == { o.with(|__s| __s.v) }) {
             9
         } else {
@@ -111,7 +111,7 @@ impl MyBool {
         field!(this, value).write(v);
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return this.with(|__s| __s.value);
     }
 }
@@ -152,7 +152,7 @@ impl RefBool {
         field!(this, value).write(v);
     }
     pub fn to_bool(this: LvalueRef<Const<Self>>) -> bool {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return this.with(|__s| __s.value);
     }
 }
@@ -177,8 +177,8 @@ impl RefInt {
         this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<RefInt>>,
     ) -> LvalueRef<RefBool> {
-        let this = this.as_pointer();
-        let _a0 = _a0.as_pointer();
+        let this = this.const_cast();
+        let _a0 = _a0.const_cast();
         return LvalueRef::bind(ref_true_8.with(|v| v.as_pointer()));
     }
 }
@@ -227,7 +227,7 @@ fn main_0() -> i32 {
                 .as_pointer()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
-            __order.sort_by(|&__x, &__y| cpp_cmp(&__at(__x), &__at(__y)));
+            __order.sort_by(|&__x, &__y| cpp_cmp(&__at(__x).into(), &__at(__y).into()));
             reorder(__order, __at);
         }
     };
@@ -295,7 +295,7 @@ fn main_0() -> i32 {
                 .as_pointer()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
-            __order.sort_by(|&__x, &__y| cpp_cmp(&__at(__x), &__at(__y)));
+            __order.sort_by(|&__x, &__y| cpp_cmp(&__at(__x).into(), &__at(__y).into()));
             reorder(__order, __at);
         }
     };
@@ -365,7 +365,7 @@ fn main_0() -> i32 {
                 .as_pointer()
             };
             let mut __order: Vec<isize> = (0..__n).collect();
-            __order.sort_by(|&__x, &__y| cpp_cmp(&__at(__x), &__at(__y)));
+            __order.sort_by(|&__x, &__y| cpp_cmp(&__at(__x).into(), &__at(__y).into()));
             reorder(__order, __at);
         }
     };
@@ -406,12 +406,13 @@ fn main_0() -> i32 {
                         __tmp_9 = Rc::new(RefCell::new(ris.decay().offset((2) as isize)))
                     ))
                     .bind_parameter_object();
+                    let __value = <RefInt>::reference_from((ri2.as_pointer()).bind_lvalue_const());
                     while NotEqualComparable::is_not_equal(
                         __it.as_pointer().bind_lvalue_const(),
                         __last.as_pointer().bind_lvalue_const(),
                     ) && !Cpp17EqualityComparable::is_equal(
                         Indirection::indirection(__it.as_pointer().bind_lvalue_const()),
-                        (ri2.as_pointer()).clone().bind_lvalue_const(),
+                        __value.clone(),
                     ) {
                         PrefixIncrement::prefix_increment(__it.as_pointer().bind_lvalue());
                     }
@@ -426,16 +427,16 @@ fn main_0() -> i32 {
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for X {
     type Result = i32;
     fn less(__return: Ptr<i32>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
-        let a = a.as_pointer();
-        let b = b.as_pointer();
+        let a = a.const_cast();
+        let b = b.const_cast();
         __return.write(({ operator_lt_2(a.read(), b.read()) }));
     }
 }
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Mixed {
     type Result = i32;
     fn less(__return: Ptr<i32>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
-        let a = a.as_pointer();
-        let b = b.as_pointer();
+        let a = a.const_cast();
+        let b = b.const_cast();
         __return.write(
             ({ Self::operator_lt(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
         );
@@ -444,8 +445,8 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
 impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> for Boolish {
     type Result = MyBool;
     fn less(__return: Ptr<MyBool>, a: LvalueRef<Const<Self>>, b: LvalueRef<Const<Self>>) {
-        let a = a.as_pointer();
-        let b = b.as_pointer();
+        let a = a.const_cast();
+        let b = b.const_cast();
         __return.write(({ operator_lt_7(a.read(), b.read()) }));
     }
 }
@@ -453,7 +454,7 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for 
     type EqualResult = LvalueRef<RefBool>;
     fn equal(__return: Ptr<LvalueRef<RefBool>>, a: LvalueRef<Self>, b: LvalueRef<Const<Self>>) {
         let a = a.as_pointer();
-        let b = b.as_pointer();
+        let b = b.const_cast();
         __return.write(LvalueRef::bind(
             ({ Self::operator_eq(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) })
                 .as_pointer(),

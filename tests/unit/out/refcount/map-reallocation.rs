@@ -12,14 +12,12 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     let mut N: i32 = 10000;
-    let sentinel: Value<i32> = Rc::new(RefCell::new((N / 2)));
+    let mut sentinel: i32 = (N / 2);
     let m: Value<Map<i32, (Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(Map::new()));
     let _dtor_m = DestroyGuard::new(&m);
-    let __rhs = (*sentinel.borrow());
-    ({ (*m.borrow_mut()).subscript((sentinel.as_pointer()), || 0_i32) }).write(__rhs);
-    let it: Value<BidirectionalIterator<(Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(
-        Map::find((m.as_pointer()), &(sentinel.as_pointer())),
-    ));
+    ({ (*m.borrow_mut()).subscript((sentinel), || 0_i32) }).write(sentinel);
+    let it: Value<BidirectionalIterator<(Value<i32>, Value<i32>)>> =
+        Rc::new(RefCell::new(Map::find((m.as_pointer()), (sentinel))));
     let mut p: Ptr<i32> = ((*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
         .as_pointer()
         .upgrade()
@@ -34,7 +32,7 @@ fn main_0() -> i32 {
                 .deref())
             .1
             .borrow())
-                == (*sentinel.borrow()))
+                == sentinel)
                 && (!(Ptr::<i8>::from_string_literal(
                     b"iterator does not have correct value before insert",
                 ))
@@ -42,32 +40,28 @@ fn main_0() -> i32 {
         })
     );
     assert!(
-        ({
-            ({ (p.read()) } == { (*sentinel.borrow()) })
-                && (!(Ptr::<i8>::from_string_literal(
-                    b"pointer does not have correct value before insert",
-                ))
-                .is_null())
-        })
+        (({ (p.read()) } == { sentinel })
+            && (!(Ptr::<i8>::from_string_literal(
+                b"pointer does not have correct value before insert"
+            ))
+            .is_null()))
     );
     {
-        let i: Value<i32> = Rc::new(RefCell::new(0));
-        'loop_: while ((*i.borrow()) < (*sentinel.borrow())) {
+        let mut i: i32 = 0;
+        'loop_: while (i < sentinel) {
             'for_body: {
-                let __rhs = (*i.borrow());
-                ({ (*m.borrow_mut()).subscript((i.as_pointer()), || 0_i32) }).write(__rhs);
+                ({ (*m.borrow_mut()).subscript((i), || 0_i32) }).write(i);
             }
-            (*i.borrow_mut()).prefix_inc();
+            i.prefix_inc();
         }
     }
     {
-        let i: Value<i32> = Rc::new(RefCell::new(((*sentinel.borrow()) + 1)));
-        'loop_: while ((*i.borrow()) <= N) {
+        let mut i: i32 = (sentinel + 1);
+        'loop_: while (i <= N) {
             'for_body: {
-                let __rhs = (*i.borrow());
-                ({ (*m.borrow_mut()).subscript((i.as_pointer()), || 0_i32) }).write(__rhs);
+                ({ (*m.borrow_mut()).subscript((i), || 0_i32) }).write(i);
             }
-            (*i.borrow_mut()).prefix_inc();
+            i.prefix_inc();
         }
     }
     assert!(
@@ -93,7 +87,7 @@ fn main_0() -> i32 {
                 .deref())
             .1
             .borrow())
-                == (*sentinel.borrow()))
+                == sentinel)
                 && (!(Ptr::<i8>::from_string_literal(
                     b"iterator does not have correct value after insert",
                 ))
@@ -101,13 +95,11 @@ fn main_0() -> i32 {
         })
     );
     assert!(
-        ({
-            ({ (p.read()) } == { (*sentinel.borrow()) })
-                && (!(Ptr::<i8>::from_string_literal(
-                    b"pointer does not have correct value after insert",
-                ))
-                .is_null())
-        })
+        (({ (p.read()) } == { sentinel })
+            && (!(Ptr::<i8>::from_string_literal(
+                b"pointer does not have correct value after insert"
+            ))
+            .is_null()))
     );
     (*(*Indirection::indirection((it.as_pointer()).bind_lvalue_const())
         .as_pointer()
@@ -115,9 +107,7 @@ fn main_0() -> i32 {
         .deref())
     .1
     .borrow_mut()) = 57005;
-    assert!(
-        ((({ (*m.borrow_mut()).subscript((sentinel.as_pointer()), || 0_i32) }).read()) == 57005)
-    );
+    assert!(((({ (*m.borrow_mut()).subscript((sentinel), || 0_i32) }).read()) == 57005));
     assert!(((p.read()) == 57005));
     assert!(({ ((*m.borrow()).len() == (((N + 1) as u32) as usize)) }));
     let mut prev: i32 = -1_i32;

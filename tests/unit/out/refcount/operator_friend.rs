@@ -7,8 +7,8 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn operator_eq_0(_a0: LvalueRef<Const<Defaulted>>, _a1: LvalueRef<Const<Defaulted>>) -> bool {
-    let _a0 = _a0.as_pointer();
-    let _a1 = _a1.as_pointer();
+    let _a0 = _a0.const_cast();
+    let _a1 = _a1.const_cast();
     return ({ _a0.with(|__s| __s.a) } == { _a1.with(|__s| __s.a) })
         && ({ _a0.with(|__s| __s.b) } == { _a1.with(|__s| __s.b) });
 }
@@ -27,8 +27,8 @@ pub fn operator_cmp_1(
     _a0: LvalueRef<Const<DefaultedOrd>>,
     _a1: LvalueRef<Const<DefaultedOrd>>,
 ) -> libcc2rs::StrongOrdering {
-    let _a0 = _a0.as_pointer();
-    let _a1 = _a1.as_pointer();
+    let _a0 = _a0.const_cast();
+    let _a1 = _a1.const_cast();
     {
         let cmp: Value<libcc2rs::StrongOrdering> =
             Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
@@ -44,8 +44,8 @@ pub fn operator_eq_2(
     _a0: LvalueRef<Const<DefaultedOrd>>,
     _a1: LvalueRef<Const<DefaultedOrd>>,
 ) -> bool {
-    let _a0 = _a0.as_pointer();
-    let _a1 = _a1.as_pointer();
+    let _a0 = _a0.const_cast();
+    let _a1 = _a1.const_cast();
     return ({ _a0.with(|__s| __s.a) } == { _a1.with(|__s| __s.a) });
 }
 #[derive(TypeTraits)]
@@ -59,18 +59,18 @@ pub struct DefaultedOrd {
     pub a: i32,
 }
 pub fn operator_eq_3(x: LvalueRef<Const<Inline>>, y: LvalueRef<Const<Inline>>) -> bool {
-    let x = x.as_pointer();
-    let y = y.as_pointer();
+    let x = x.const_cast();
+    let y = y.const_cast();
     return ({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) });
 }
 pub fn operator_lt_4(x: LvalueRef<Const<Inline>>, y: LvalueRef<Const<Inline>>) -> bool {
-    let x = x.as_pointer();
-    let y = y.as_pointer();
+    let x = x.const_cast();
+    let y = y.const_cast();
     return ({ x.with(|__s| __s.a) } < { y.with(|__s| __s.a) });
 }
 pub fn operator_add_5(x: LvalueRef<Const<Inline>>, y: LvalueRef<Const<Inline>>) -> Inline {
-    let x = x.as_pointer();
-    let y = y.as_pointer();
+    let x = x.const_cast();
+    let y = y.const_cast();
     return Inline {
         a: ({ x.with(|__s| __s.a) } + { y.with(|__s| __s.a) }),
     };
@@ -94,28 +94,28 @@ pub struct OutOfLine {
     pub a: i32,
 }
 pub fn operator_eq_6(x: LvalueRef<Const<OutOfLine>>, y: LvalueRef<Const<OutOfLine>>) -> bool {
-    let x = x.as_pointer();
-    let y = y.as_pointer();
+    let x = x.const_cast();
+    let y = y.const_cast();
     return ({ x.with(|__s| __s.a) } == { y.with(|__s| __s.a) });
 }
 pub fn operator_ne_7(x: LvalueRef<Const<OutOfLine>>, y: LvalueRef<Const<OutOfLine>>) -> bool {
-    let x = x.as_pointer();
-    let y = y.as_pointer();
+    let x = x.const_cast();
+    let y = y.const_cast();
     return !({ operator_eq_6(LvalueRef::bind((x).clone()), LvalueRef::bind((y).clone())) });
 }
 pub fn operator_eq_8(x: LvalueRef<Const<Tmpl_int_>>, y: LvalueRef<Const<Tmpl_int_>>) -> bool {
-    let x = x.as_pointer();
-    let y = y.as_pointer();
+    let x = x.const_cast();
+    let y = y.const_cast();
     return ({ x.with(|__s| __s.v) } == { y.with(|__s| __s.v) });
 }
 pub fn operator_lt_9(x: LvalueRef<Const<Tmpl_int_>>, y: LvalueRef<Const<Tmpl_int_>>) -> bool {
-    let x = x.as_pointer();
-    let y = y.as_pointer();
+    let x = x.const_cast();
+    let y = y.const_cast();
     return ({ x.with(|__s| __s.v) } < { y.with(|__s| __s.v) });
 }
 pub fn operator_eq_10(x: LvalueRef<Const<Tmpl_int_>>, y: LvalueRef<Const<Tmpl_long_>>) -> bool {
-    let x = x.as_pointer();
-    let y = y.as_pointer();
+    let x = x.const_cast();
+    let y = y.const_cast();
     return ({ (x.with(|__s| __s.v) as i64) } == { y.with(|__s| __s.v) });
 }
 #[derive(TypeTraits)]
@@ -140,8 +140,8 @@ pub fn operator_eq_11(
     _a0: LvalueRef<Const<TmplDefaulted_int_>>,
     _a1: LvalueRef<Const<TmplDefaulted_int_>>,
 ) -> bool {
-    let _a0 = _a0.as_pointer();
-    let _a1 = _a1.as_pointer();
+    let _a0 = _a0.const_cast();
+    let _a1 = _a1.const_cast();
     return ({ _a0.with(|__s| __s.v) } == { _a1.with(|__s| __s.v) });
 }
 #[derive(TypeTraits)]

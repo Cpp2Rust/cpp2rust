@@ -49,7 +49,7 @@ impl S {
         return LvalueRef::bind(array_field_ptr!(this, data).offset((i) as isize));
     }
     pub fn operator_index_2(this: LvalueRef<Const<Self>>, mut i: i32) -> LvalueRef<Const<i32>> {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return LvalueRef::bind(array_field_ptr!(this, data).offset((i) as isize));
     }
     pub fn operator_deref(this: LvalueRef<Self>) -> LvalueRef<Inner> {
@@ -92,7 +92,7 @@ fn main_0() -> i32 {
     let cs: Ptr<S> = s.as_pointer();
     assert!(
         ((({ S::operator_index_2(LvalueRef::bind((cs).clone()), 2,) })
-            .as_pointer()
+            .const_cast()
             .read())
             == 3)
     );

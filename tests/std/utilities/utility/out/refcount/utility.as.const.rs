@@ -21,7 +21,7 @@ impl p1_as_const_Counter {
         return (this.with(|__s| __s.value) + 1);
     }
     pub fn get_2(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return this.with(|__s| __s.value);
     }
 }

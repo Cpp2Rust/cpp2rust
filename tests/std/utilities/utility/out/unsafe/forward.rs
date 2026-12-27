@@ -42,10 +42,10 @@ pub unsafe fn test_1() {
     );
     let mut element: p9_move_trivially_copyable_Point =
         p9_move_trivially_copyable_Point { x: 5, y: 6 };
-    CxxVector::push_back_rvalue((&mut points).bind_lvalue(), (&mut element).bind_rvalue());
+    CxxVector::push_back((&mut points).bind_lvalue(), (element));
     assert!(
-        ((((*CxxVector::element((&mut points).bind_lvalue(), (0_usize))).x) == (5))
-            && (((*CxxVector::element((&mut points).bind_lvalue(), (0_usize))).y) == (6)))
+        ((((*(points).element((0_usize))).x) == (5))
+            && (((*(points).element((0_usize))).y) == (6)))
     );
     assert!((((element.x) == (5)) && ((element.y) == (6))));
 }
@@ -76,8 +76,8 @@ pub unsafe fn test_2() {
         Constructor::construct((values), ())
     });
     object!(element, p10_move_constructor_A::constructor_1(2));
-    CxxVector::push_back_rvalue((&mut values).bind_lvalue(), (&mut element).bind_rvalue());
-    assert!((((*CxxVector::element((&mut values).bind_lvalue(), (0_usize))).value) == (2)));
+    CxxVector::push_back((&mut values).bind_lvalue(), (&mut element).bind_rvalue());
+    assert!((((*(values).element((0_usize))).value) == (2)));
     assert!(((element.value) == (0)));
 }
 pub fn main() {

@@ -189,6 +189,66 @@ void push_addresses(std::vector<Chunk *> *dest, std::vector<Chunk> &chunks) {
   }
 }
 
+// The arguments are passed by value, so the variables need no address.
+void push_values(std::vector<int> &v) {
+  int x = 3;
+  v.push_back(x);
+  v.emplace_back(x);
+  v.push_back(5);
+  v.insert(v.begin(), x);
+  v.insert(v.begin() + 1, 9);
+  Chunk chunk{x};
+  std::vector<Chunk> chunks;
+  chunks.push_back(chunk);
+  chunks.push_back({4});
+  assert(chunks[0].data == 3 && chunks[1].data == 4);
+}
+
+void push_self_reads(std::vector<int> *v) {
+  v->push_back(static_cast<int>(v->size()));
+  v->push_back(v->empty() ? 1 : 2);
+  v->push_back(v->back());
+  v->insert(v->begin(), v->front() + (*v)[1]);
+}
+
+// The copy and move constructors are given references.
+struct Copied {
+  int n;
+  Copied(int x) : n(x) {}
+  Copied(const Copied &o) : n(o.n + 1) {}
+  Copied(Copied &&o) : n(o.n + 10) {}
+};
+
+void push_copied() {
+  std::vector<Copied> v;
+  v.reserve(3);
+  Copied c(1);
+  v.push_back(c);
+  v.push_back(Copied(2));
+  v.push_back(std::move(c));
+  assert(v[0].n == 2 && v[1].n == 12 && v[2].n == 11);
+}
+
+void fill_scalars() {
+  int x = 4;
+  std::vector<int> v(3, x);
+  v.resize(5, x);
+  x = 8;
+  v.insert(v.begin() + 1, 2, x);
+  assert(v.size() == 7 && v[0] == 4 && v[1] == 8 && v[2] == 8 && v[6] == 4);
+  v.assign(2, x);
+  v.resize(4, v[1]);
+  assert(v.size() == 4 && v[0] == 8 && v[3] == 8);
+}
+
+int sum_const_parameter(const std::vector<int> v) {
+  int sum = 0;
+  for (std::size_t i = 0; i < v.size(); ++i) {
+    sum += v[i];
+  }
+  return sum;
+}
+
 int main() {
   std::vector<std::vector<uint8_t>> vecs;
   push_param(&vecs);
@@ -317,5 +377,16 @@ int main() {
   assert(pointers.size() == 3 && pointers[0] == &chunks[0] &&
          pointers[2] == &chunks[2]);
 
+  std::vector<int> pushed;
+  push_values(pushed);
+  assert(pushed.size() == 5 && pushed[0] == 3 && pushed[1] == 9);
+  assert(pushed[2] == 3 && pushed[3] == 3 && pushed[4] == 5);
+  push_self_reads(&pushed);
+  assert(pushed.size() == 9 && pushed[0] == 12);
+  assert(pushed[6] == 5 && pushed[7] == 2 && pushed[8] == 2);
+  push_copied();
+
+  fill_scalars();
+  assert(sum_const_parameter({1, 2, 3}) == 6);
   return 0;
 }

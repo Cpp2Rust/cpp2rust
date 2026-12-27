@@ -8,7 +8,7 @@ use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn more_refs_0(x1: i32, x2: i32, r1: LvalueRef<i32>, r2: LvalueRef<Const<i32>>) {
     let r1 = r1.as_pointer();
-    let r2 = r2.as_pointer();
+    let r2 = r2.const_cast();
     let x1: Value<i32> = Rc::new(RefCell::new(x1));
     let x2: Value<i32> = Rc::new(RefCell::new(x2));
     let rx1: Ptr<i32> = x1.as_pointer();

@@ -53,7 +53,7 @@ pub fn which_3(_a0: LvalueRef<i32>) -> i32 {
     return 1;
 }
 pub fn which_4(_a0: LvalueRef<Const<i32>>) -> i32 {
-    let _a0 = _a0.as_pointer();
+    let _a0 = _a0.const_cast();
     return 2;
 }
 pub fn which_5(_a0: RvalueRef<i32>) -> i32 {
@@ -77,7 +77,7 @@ pub fn test_6() {
     assert!((({ which_5(RvalueRef::bind(x.as_pointer()),) }) == 3));
 }
 pub fn which_7(_a0: LvalueRef<Const<i32>>) -> i32 {
-    let _a0 = _a0.as_pointer();
+    let _a0 = _a0.const_cast();
     return 1;
 }
 pub fn which_8(_a0: RvalueRef<i32>) -> i32 {

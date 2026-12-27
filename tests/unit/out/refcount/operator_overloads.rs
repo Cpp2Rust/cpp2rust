@@ -17,11 +17,11 @@ pub struct S {
 }
 impl S {
     pub fn operator_eq_1(this: LvalueRef<Const<Self>>, mut o: i32) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return if (this.with(|__s| __s.v) == o) { 1 } else { 0 };
     }
     pub fn operator_eq_2(this: LvalueRef<Const<Self>>, mut o: i64) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return if ((this.with(|__s| __s.v) as i64) == o) {
             2
         } else {
@@ -29,7 +29,7 @@ impl S {
         };
     }
     pub fn operator_eq_3(this: LvalueRef<Const<Self>>, mut o: f64) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return if ((this.with(|__s| __s.v) as f64) == o) {
             3
         } else {
@@ -37,27 +37,27 @@ impl S {
         };
     }
     pub fn operator_add(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> i32 {
-        let this = this.as_pointer();
-        let o = o.as_pointer();
+        let this = this.const_cast();
+        let o = o.const_cast();
         return ({ this.with(|__s| __s.v) } + { o.with(|__s| __s.v) });
     }
     pub fn operator_sub(this: LvalueRef<Const<Self>>, mut o: S) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (this.with(|__s| __s.v) - o.v);
     }
     pub fn operator_mul_6(this: LvalueRef<Const<Self>>, o: LvalueRef<Const<S>>) -> i32 {
-        let this = this.as_pointer();
-        let o = o.as_pointer();
+        let this = this.const_cast();
+        let o = o.const_cast();
         return ({ this.with(|__s| __s.v) } * { o.with(|__s| __s.v) });
     }
     pub fn operator_mul_7(this: LvalueRef<Const<Self>>, mut o: i32) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return ((this.with(|__s| __s.v) * o) + 1);
     }
 }
 pub fn operator_div_0(a: LvalueRef<Const<S>>, b: LvalueRef<Const<S>>) -> i32 {
-    let a = a.as_pointer();
-    let b = b.as_pointer();
+    let a = a.const_cast();
+    let b = b.const_cast();
     return ({ a.with(|__s| __s.v) } / { b.with(|__s| __s.v) });
 }
 pub fn operator_div_1(mut a: S, mut b: i32) -> i32 {
@@ -67,14 +67,14 @@ pub fn operator_rem_2(mut a: S, mut b: S) -> i32 {
     return (a.v % b.v);
 }
 pub fn operator_rem_3(a: LvalueRef<Const<S>>, mut b: i32) -> i32 {
-    let a = a.as_pointer();
+    let a = a.const_cast();
     return (({ a.with(|__s| __s.v) } % { b }) + 1);
 }
 pub fn operator_eq_4(mut a: i32, mut b: S) -> i32 {
     return if (a == b.v) { 4 } else { 0 };
 }
 pub fn operator_eq_5(mut a: i64, b: LvalueRef<Const<S>>) -> i32 {
-    let b = b.as_pointer();
+    let b = b.const_cast();
     return if ({ a } == { (b.with(|__s| __s.v) as i64) }) {
         5
     } else {

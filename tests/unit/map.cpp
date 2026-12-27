@@ -14,6 +14,19 @@ struct Point {
   Point(int x, int y) : x(x), y(y) {}
 };
 
+void map_scalar_keys() {
+  std::map<int, int> m;
+  for (int i = 0; i < 5; ++i) {
+    m[i] = i * i;
+  }
+  int key = 3;
+  assert(m[key] == 9 && m.at(key) == 9 && m.find(key)->second == 9);
+  assert(m.erase(key) == 1 && m.find(key) == m.end());
+  m[m[2]] = 77;
+  m[key]++;
+  assert(m[4] == 77 && m.at(3) == 1);
+}
+
 int main() {
   std::map<short, unsigned> m;
   m[0] = 1;
@@ -184,5 +197,6 @@ int main() {
     int x = t[1] + t[2];
     assert(x == 10 && t[1] == 4 && t[2] == 6 && t[3] == 2);
   }
+  map_scalar_keys();
   return 0;
 }

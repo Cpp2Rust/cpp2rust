@@ -62,6 +62,14 @@ pub trait ByteRepr: 'static {
     {
         *self = Self::from_bytes(buf);
     }
+    // A copy of the values made at once, for the types whose copy constructor
+    // can't be told from a clone. Those of others are copied one by one.
+    fn cloned(_values: &[Self]) -> Option<Vec<Self>>
+    where
+        Self: Sized,
+    {
+        None
+    }
 }
 
 macro_rules! impl_byte_repr {
@@ -80,6 +88,10 @@ macro_rules! impl_byte_repr {
                 let mut a = [0u8; std::mem::size_of::<$ty>()];
                 a.copy_from_slice(buf);
                 <$ty>::from_ne_bytes(a)
+            }
+            #[inline]
+            fn cloned(values: &[Self]) -> Option<Vec<Self>> {
+                Some(values.to_vec())
             }
         }
     };

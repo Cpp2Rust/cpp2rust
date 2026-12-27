@@ -24,7 +24,7 @@ impl S {
         return Overload_kMutableOverload;
     }
     pub fn f_2(this: LvalueRef<Const<Self>>) -> Overload {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return Overload_kConstOverload;
     }
     pub fn value_ref_3(this: LvalueRef<Self>) -> LvalueRef<i32> {
@@ -32,7 +32,7 @@ impl S {
         return LvalueRef::bind(field_ptr!(this, v));
     }
     pub fn value_ref_4(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<i32>> {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return LvalueRef::bind(field_ptr!(this, v));
     }
 }
@@ -41,7 +41,7 @@ pub fn g_0(_a0: LvalueRef<S>) -> Overload {
     return Overload_kMutableOverload;
 }
 pub fn g_1(_a0: LvalueRef<Const<S>>) -> Overload {
-    let _a0 = _a0.as_pointer();
+    let _a0 = _a0.const_cast();
     return Overload_kConstOverload;
 }
 pub fn main() {
@@ -71,7 +71,7 @@ fn main_0() -> i32 {
     assert!(({ (*s.borrow()).v } == 9));
     assert!(
         ((({ S::value_ref_4(LvalueRef::bind(s.as_pointer()),) })
-            .as_pointer()
+            .const_cast()
             .read())
             == 9)
     );

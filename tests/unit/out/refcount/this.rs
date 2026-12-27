@@ -73,11 +73,11 @@ impl S {
         ({ bump_0((this).clone()) });
     }
     pub fn cref(this: LvalueRef<Const<Self>>) -> LvalueRef<Const<S>> {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return LvalueRef::bind((this).clone());
     }
     pub fn is(this: LvalueRef<Const<Self>>, mut o: Ptr<S>) -> bool {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (o == this);
     }
     pub fn destroy(this: LvalueRef<Self>) {
@@ -167,7 +167,7 @@ fn main_0() -> i32 {
     assert!(({ (*s.borrow()).a_ } == 9));
     object!(d, D::constructor_1(3));
     assert!(({ (*d.borrow()).a_ } == 6));
-    let cr: Ptr<S> = ({ S::cref(LvalueRef::bind(s.as_pointer())) }).as_pointer();
+    let cr: Ptr<S> = ({ S::cref(LvalueRef::bind(s.as_pointer())) }).const_cast();
     assert!((cr.with(|__s| __s.a_) == 9));
     object!(t, S::constructor_1(0));
     assert!(({ S::is(LvalueRef::bind(s.as_pointer()), (s.as_pointer()),) }));

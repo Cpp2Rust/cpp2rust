@@ -19,7 +19,7 @@ impl Chain {
         field!(this, v).write(v);
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Chain>>) {
-        let o = o.as_pointer();
+        let o = o.const_cast();
         field!(this, v).write((o.with(|__s| __s.v) + 100));
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Chain>) {
@@ -47,7 +47,7 @@ impl Chain {
         return;
     }
     pub fn copy(this: LvalueRef<Const<Self>>, __return: Ptr<Chain>) {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         Chain::constructor_2(__return.clone(), LvalueRef::bind((this).clone()));
         return;
     }

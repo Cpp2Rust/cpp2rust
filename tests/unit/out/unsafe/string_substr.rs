@@ -362,10 +362,8 @@ unsafe fn main_0() -> i32 {
         {
             (out) = std::mem::replace(
                 &mut (*(temporary!(
-                    __tmp_18 = match ((&mut *CxxVector::element(
-                        (&mut strings).bind_lvalue(),
-                        (index.postfix_inc())
-                    ) as *const Vec<libc::c_char>),)
+                    __tmp_18 = match ((&mut *(strings).element((index.postfix_inc()))
+                        as *const Vec<libc::c_char>),)
                     {
                         (__tmp_19,) => {
                             {

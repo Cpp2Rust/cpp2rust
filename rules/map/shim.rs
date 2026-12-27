@@ -8,12 +8,12 @@ use std::ops::Bound;
 use std::rc::{Rc, Weak};
 
 use crate::{
-    AsPointer, BidirectionalIterator, BidirectionalIteratorUnsafe, ByteRepr, Const, Constructor,
-    ConstructorUnsafe, CopyAssignable, CopyAssignableUnsafe, CopyConstructible,
+    AsPointer, BidirectionalIterator, BidirectionalIteratorUnsafe, ByteRepr, Const, ConstPtr,
+    Constructor, ConstructorUnsafe, CopyAssignable, CopyAssignableUnsafe, CopyConstructible,
     CopyConstructibleUnsafe, LessThanComparable, LessThanComparableUnsafe, LvalueRef,
-    LvalueRefUnsafe, MoveConstructible, MoveConstructibleUnsafe, ParameterObject, Ptr, Value,
-    ZeroInitialization, copy_constructed, copy_constructed_unsafe, cpp_cmp, move_constructed,
-    move_constructed_unsafe,
+    LvalueRefUnsafe, MoveConstructible, MoveConstructibleUnsafe, ParameterObject, Ptr,
+    ReferenceFrom, Value, ZeroInitialization, copy_constructed, copy_constructed_unsafe, cpp_cmp,
+    move_constructed, move_constructed_unsafe,
 };
 
 impl<K: 'static, V: 'static> ByteRepr for BTreeMap<K, V> {}
@@ -22,7 +22,7 @@ impl<K: 'static, V: 'static> ByteRepr for BTreeMap<K, V> {}
 // have side effects. Its index points to the keys of the entries, is ordered
 // by them with operator< (LessThanComparable), and is searched for a key through a
 // pointer to it.
-struct MapKey<K: ByteRepr>(Ptr<K>);
+struct MapKey<K: ByteRepr>(ConstPtr<K>);
 
 impl<K: LessThanComparable> Ord for MapKey<K> {
     fn cmp(&self, other: &Self) -> Ordering {
@@ -138,7 +138,7 @@ where
     K: LessThanComparable + CopyConstructible + ZeroInitialization + ByteRepr,
     V: CopyConstructible + ZeroInitialization + ByteRepr,
 {
-    fn copied(src: Ptr<Self>) -> Self {
+    fn copied(src: ConstPtr<Self>) -> Self {
         let mut map = Self::default();
         let mut prev = map.header.clone();
         let nodes: Vec<_> = src.with(|src| src.nodes.values().cloned().collect());
@@ -231,7 +231,7 @@ impl<K: LessThanComparable + ByteRepr, V: ByteRepr> Map<K, Entry<K, V>> {
         prev: Value<MapNode<Entry<K, V>>>,
         entry: Entry<K, V>,
     ) -> Value<MapNode<Entry<K, V>>> {
-        let key = MapKey(entry.0.as_pointer());
+        let key = MapKey(entry.0.as_pointer().into());
         let next = MapNode::next(&prev);
         let node = Rc::new(RefCell::new(MapNode {
             value: Some(Rc::new(RefCell::new(entry))),
@@ -245,7 +245,7 @@ impl<K: LessThanComparable + ByteRepr, V: ByteRepr> Map<K, Entry<K, V>> {
     }
 
     // The node with the given key, or else the node after which it goes.
-    fn search(&self, key: &Ptr<K>) -> Result<EntryNode<K, V>, EntryNode<K, V>> {
+    fn search(&self, key: &ConstPtr<K>) -> Result<EntryNode<K, V>, EntryNode<K, V>> {
         let key = MapKey(key.clone());
         match self
             .nodes
@@ -273,8 +273,12 @@ impl<K: LessThanComparable + ByteRepr, V: ByteRepr> Map<K, Entry<K, V>> {
         Self::mapped(&self.link_after(prev, entry))
     }
 
-    pub fn get(&self, key: &Ptr<K>) -> Option<Value<Entry<K, V>>> {
-        self.nodes.get(&MapKey(key.clone())).map(|node| {
+    pub fn get<S>(&self, key: S) -> Option<Value<Entry<K, V>>>
+    where
+        K: ReferenceFrom<S>,
+    {
+        let key = K::reference_from(key);
+        self.nodes.get(&MapKey(key.as_pointer())).map(|node| {
             node.borrow()
                 .value
                 .clone()
@@ -296,10 +300,12 @@ impl<K: LessThanComparable + ByteRepr, V: ByteRepr> Map<K, Entry<K, V>> {
 impl<K: LessThanComparable + ByteRepr, V: ByteRepr> Map<K, Entry<K, V>> {
     // operator[] with a key that is copied, and a value made by new_value, if
     // inserted.
-    pub fn subscript(&mut self, key: Ptr<K>, new_value: impl FnOnce() -> V) -> Ptr<V>
+    pub fn subscript<S>(&mut self, key: S, new_value: impl FnOnce() -> V) -> Ptr<V>
     where
-        K: ZeroInitialization + CopyConstructible,
+        K: ReferenceFrom<S> + ZeroInitialization + CopyConstructible,
     {
+        let key = K::reference_from(key);
+        let key = key.as_pointer();
         match self.search(&key) {
             Ok(node) => Self::mapped(&node),
             Err(prev) => self.insert_after(prev, copy_constructed(key), new_value()),
@@ -312,7 +318,7 @@ impl<K: LessThanComparable + ByteRepr, V: ByteRepr> Map<K, Entry<K, V>> {
     where
         K: ZeroInitialization + MoveConstructible,
     {
-        match self.search(&key) {
+        match self.search(&key.clone().into()) {
             Ok(node) => Self::mapped(&node),
             Err(prev) => self.insert_after(prev, move_constructed(&key), new_value()),
         }
@@ -323,7 +329,7 @@ impl<K: LessThanComparable + ByteRepr, V: ByteRepr> Map<K, Entry<K, V>> {
     // and whether it was inserted.
     pub fn emplace(
         map: Ptr<Self>,
-        key: &Ptr<K>,
+        key: &ConstPtr<K>,
         entry: impl FnOnce() -> Entry<K, V>,
     ) -> (BidirectionalIterator<Entry<K, V>>, bool) {
         map.with_mut(|map| match map.search(key) {
@@ -335,9 +341,33 @@ impl<K: LessThanComparable + ByteRepr, V: ByteRepr> Map<K, Entry<K, V>> {
         })
     }
 
-    pub fn find(map: Ptr<Self>, key: &Ptr<K>) -> BidirectionalIterator<Entry<K, V>> {
+    // try_emplace with a key that is copied, and a value made by new_value, if
+    // inserted.
+    pub fn try_emplace<S>(
+        map: Ptr<Self>,
+        key: S,
+        new_value: impl FnOnce() -> V,
+    ) -> (BidirectionalIterator<Entry<K, V>>, bool)
+    where
+        K: ReferenceFrom<S> + ZeroInitialization + CopyConstructible,
+    {
+        let key = K::reference_from(key);
+        let key = key.as_pointer();
+        Self::emplace(map, &key, || {
+            (
+                Rc::new(RefCell::new(copy_constructed(key.clone()))),
+                Rc::new(RefCell::new(new_value())),
+            )
+        })
+    }
+
+    pub fn find<S>(map: Ptr<Self>, key: S) -> BidirectionalIterator<Entry<K, V>>
+    where
+        K: ReferenceFrom<S>,
+    {
+        let key = K::reference_from(key);
         BidirectionalIterator::Map(map.with(|map: &Self| {
-            let node = map.nodes.get(&MapKey(key.clone()));
+            let node = map.nodes.get(&MapKey(key.as_pointer()));
             node.unwrap_or(&map.header).clone()
         }))
     }
@@ -358,12 +388,16 @@ impl<K: LessThanComparable + ByteRepr, V: ByteRepr> Map<K, Entry<K, V>> {
             .0
             .as_pointer();
         let next = Self::unlink(&node);
-        map.with_mut(|map| map.nodes.remove(&MapKey(key)));
+        map.with_mut(|map| map.nodes.remove(&MapKey(key.into())));
         BidirectionalIterator::Map(next)
     }
 
-    pub fn erase_key(map: Ptr<Self>, key: &Ptr<K>) -> usize {
-        match map.with_mut(|map| map.nodes.remove(&MapKey(key.clone()))) {
+    pub fn erase_key<S>(map: Ptr<Self>, key: S) -> usize
+    where
+        K: ReferenceFrom<S>,
+    {
+        let key = K::reference_from(key);
+        match map.with_mut(|map| map.nodes.remove(&MapKey(key.as_pointer()))) {
             Some(node) => {
                 Self::unlink(&node);
                 1

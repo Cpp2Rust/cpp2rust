@@ -28,7 +28,7 @@ impl Tracked {
         field!(this, moves).write(0);
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<Tracked>>) {
-        let o = o.as_pointer();
+        let o = o.const_cast();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(this, copies).write((o.with(|__s| __s.copies) + 1));
         field!(this, moves).write(o.with(|__s| __s.moves));
@@ -42,7 +42,7 @@ impl Tracked {
     }
 }
 pub fn chosen_overload_0(_a0: LvalueRef<Const<Tracked>>) -> Overload {
-    let _a0 = _a0.as_pointer();
+    let _a0 = _a0.const_cast();
     return Overload_kLvalueOverload;
 }
 pub fn chosen_overload_1(_a0: RvalueRef<Tracked>) -> Overload {
@@ -72,7 +72,7 @@ pub struct Holder {
 }
 impl Holder {
     pub fn constructor_3(this: Ptr<Self>, _a0: LvalueRef<Const<Holder>>) {
-        let _a0 = _a0.as_pointer();
+        let _a0 = _a0.const_cast();
         Tracked::constructor_2(field_ptr!(this, t), LvalueRef::bind(field_ptr!(_a0, t)));
     }
     pub fn constructor_4(this: Ptr<Self>, _a0: RvalueRef<Holder>) {

@@ -152,7 +152,7 @@ unsafe fn main_0() -> i32 {
     assert!(((((d.inner.v) == (6)) && ((d.tag) == (7))) && ((c.inner.v) == (0))));
     object!(h, VecHolder::constructor_1());
     object!(h2, VecHolder::constructor_3(RvalueRef::bind(&mut h)));
-    assert!(((CxxVector::size((&mut h2.items).bind_lvalue_const())) == (0_usize)));
+    assert!((((h2.items).size()) == (0_usize)));
     return 0;
 }
 impl CopyAssignable for PrivateCopy {

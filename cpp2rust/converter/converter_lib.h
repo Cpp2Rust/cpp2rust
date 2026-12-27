@@ -438,6 +438,9 @@ clang::Expr *ToAddrOf(clang::ASTContext &ctx, clang::Expr *expr);
 clang::ConditionalOperator *
 MakeConditionalAddrOf(clang::ASTContext &ctx, clang::ConditionalOperator *expr);
 
+// `*ptr`
+clang::Expr *MakeDeref(clang::ASTContext &ctx, clang::Expr *ptr);
+
 clang::CXXConstructExpr *MakeConstructExpr(clang::ASTContext &ctx,
                                            clang::QualType type,
                                            clang::CXXConstructorDecl *ctor,
@@ -493,6 +496,9 @@ bool ReadsMemory(const clang::Stmt *stmt);
 bool CreatesTemporary(const clang::Stmt *stmt);
 
 bool HasReceiver(clang::Expr *expr);
+
+// Whether type is `T &`, for a T that is not const.
+bool IsMutableLvalueReference(clang::QualType type);
 
 std::optional<clang::QualType> GetParamType(clang::Expr *expr,
                                             unsigned arg_idx);
@@ -565,7 +571,9 @@ bool IsTransparentStdCall(clang::ASTContext &ctx, const clang::CallExpr *expr);
 const clang::Expr *IgnoreTransparentStdCall(clang::ASTContext &ctx,
                                             const clang::Expr *expr);
 
-// Whether the value of the expression may be, or hold, a pointer or reference.
+// Whether a value of the type, or that of the expression, may be, or hold, a
+// pointer or reference.
+bool MayReferToObject(clang::QualType type);
 bool MayReferToObject(const clang::Expr *expr);
 
 bool IsTemporaryObject(clang::ASTContext &ctx, const clang::Expr *expr);

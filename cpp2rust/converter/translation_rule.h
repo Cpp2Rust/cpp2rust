@@ -134,6 +134,7 @@ struct TypeInfo {
   unsigned generic = 0;
   std::optional<ReferenceMarker> reference_marker;
   bool is_parameter_object = false;
+  bool is_object_access = false;
 
   bool is_pointer() const { return is_refcount_pointer || is_unsafe_pointer; }
 
@@ -184,14 +185,10 @@ struct ExprRule {
 
   // Whether the body takes a pointer to arg, argument i of expr, rather than
   // its value.
-  bool returnsMarker(const clang::Expr *call) const {
-    return call->isGLValue() && !return_type.is_pointer() &&
-           !return_type.is_reference && !returns_place &&
-           !return_type.type.empty();
-  }
+  bool returnsMarker(clang::ASTContext &ctx, const clang::Expr *call) const;
 
-  bool returnsPointer(const clang::Expr *call) const {
-    return return_type.is_pointer() || returnsMarker(call);
+  bool returnsPointer(clang::ASTContext &ctx, const clang::Expr *call) const {
+    return return_type.is_pointer() || returnsMarker(ctx, call);
   }
 
   bool takesAddress(clang::ASTContext &ctx, const clang::Expr *expr, unsigned i,
