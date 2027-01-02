@@ -1,5 +1,6 @@
 #include <assert.h>
 #include <stddef.h>
+#include <stdlib.h>
 
 unsigned long call_with_ulong(unsigned long (*g)(unsigned long)) {
   return g(3) + 1;
@@ -19,6 +20,65 @@ struct pair make_pair(size_t n) {
   struct pair p = {(int)n, (int)n * 2};
   return p;
 }
+
+typedef void (*handler)(int);
+
+static int handled = 0;
+
+_Noreturn static void die(int code) { exit(code - code); }
+
+// It ends with a call to another noreturn function.
+__attribute__((noreturn)) static void die_twice(int code) { die(code); }
+
+// It ends with a statement that doesn't return, but isn't a call.
+_Noreturn static void die_in_loop(int code) {
+  while (1) {
+    if (code > 0) {
+      die(code);
+    }
+    code++;
+  }
+}
+
+// It returns the result of a call, which doesn't return.
+_Noreturn static void die_in_return(int code) {
+  if (code > 0) {
+    return die(code);
+  }
+  abort();
+}
+
+static void handle(int code) { handled += code; }
+
+// The functions below don't return a value on all paths, but don't return
+// either on those on which they don't.
+static int user_function(int x) {
+  if (x > 0) {
+    return x;
+  }
+  die_twice(x);
+}
+
+static int library_function(int x) {
+  if (x > 0) {
+    return x;
+  }
+  exit(1);
+}
+
+static int not_last(int x) {
+  if (x > 0) {
+    return x;
+  } else {
+    die_in_loop(x);
+  }
+}
+
+static int in_expression(int x) { return x > 0 ? x : (die_in_return(x), 0); }
+
+static handler global_handler = die;
+
+static void call(handler h, int code) { h(code); }
 
 int main() {
   assert(call_with_ulong(same_type) == 4);
@@ -45,5 +105,22 @@ int main() {
   assert(q.a == 5);
   assert(q.b == 10);
 
-  return 0;
+  assert(user_function(1) == 1);
+  assert(library_function(2) == 2);
+  assert(not_last(3) == 3);
+  assert(in_expression(4) == 4);
+
+  // noreturn is not part of the type of the function.
+  handler h = handle;
+  h(5);
+  assert(handled == 5);
+  assert(h != die);
+  h = die;
+  assert(h == die);
+  assert(h == global_handler);
+  assert(h != die_twice);
+
+  // This exits with 0.
+  call(h, 6);
+  return 1;
 }

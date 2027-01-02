@@ -3,7 +3,7 @@
 
 use libcc2rs::unsafe_model::*;
 
-fn f1() {
+fn f1() -> ! {
     std::process::abort();
 }
 
@@ -67,6 +67,6 @@ unsafe fn f9(a0: *const libc::c_char, a1: *mut libc::c_char) -> *mut libc::c_cha
     libc::realpath(a0, a1)
 }
 
-fn f10(a0: i32) {
+fn f10(a0: i32) -> ! {
     libcc2rs::cpp2rust_exit(a0);
 }

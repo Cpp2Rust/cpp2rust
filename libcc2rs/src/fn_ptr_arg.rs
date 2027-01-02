@@ -39,6 +39,16 @@ impl FnPtrArg for () {
     }
 }
 
+// What functions that don't return, return.
+impl FnPtrArg for ! {
+    fn to_repr(self) -> ArgRepr {
+        self
+    }
+    fn from_repr(_: ArgRepr) -> Self {
+        panic!("ub: noreturn function returns")
+    }
+}
+
 macro_rules! impl_fn_ptr_arg_prim {
     ($ty:ty) => {
         impl FnPtrArg for $ty {

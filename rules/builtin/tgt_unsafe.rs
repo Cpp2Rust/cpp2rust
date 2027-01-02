@@ -58,7 +58,7 @@ unsafe fn f14(a0: *mut u8, a1: *const u8, a2: usize) -> *mut u8 {
     a0
 }
 
-fn f15() {
+fn f15() -> ! {
     std::process::abort()
 }
 

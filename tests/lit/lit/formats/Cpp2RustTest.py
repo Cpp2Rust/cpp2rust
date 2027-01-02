@@ -337,6 +337,7 @@ class TestContext:
 class Cpp2RustTest(TestFormat):
     def __init__(self):
         os.environ["RUSTFLAGS"] = "-Awarnings"
+        add_cxx_runtime_path()
         # Runs once, in the main lit process. Each test removes its own dirs,
         # so this only removes the top-level dir.
         atexit.register(shutil.rmtree, get_temp_dir(), ignore_errors=True)
@@ -422,6 +423,16 @@ def read_cargo_artifacts():
                 if f.suffix in (".rlib", ".so", ".dylib"):
                     libs[msg["target"]["name"]] = f
     return libs
+
+
+def add_cxx_runtime_path():
+    """Let the C++ programs find the libc++ that ships with the compiler."""
+    out, _, rc = lit.util.executeCommand([str(CXX), "-print-file-name=libc++.so.1"])
+    lib = Path(out.strip())
+    # The compiler prints just the file name if it doesn't have the library
+    if rc == 0 and lib.is_absolute():
+        paths = [str(lib.parent), os.environ.get("LD_LIBRARY_PATH")]
+        os.environ["LD_LIBRARY_PATH"] = os.pathsep.join(filter(None, paths))
 
 
 def get_temp_dir():
