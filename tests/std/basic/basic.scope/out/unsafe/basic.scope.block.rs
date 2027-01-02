@@ -12,8 +12,6 @@ pub static mut copyCount_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(
 pub static mut dtorCount_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut useCount_3: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_copy_constructible]
 #[derive(CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct LifetimeTracked {
@@ -59,9 +57,6 @@ pub static mut else_runs_5: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0_i32 });
 pub static mut dtorCount_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct p1_1_condition_variable_visible_in_else_ConvertsToBool {

@@ -8,9 +8,6 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Pair {
     pub lo: u16,
@@ -23,9 +20,6 @@ impl Pair {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct WithArray {
     pub tag: i32,
@@ -246,9 +240,6 @@ pub unsafe fn test_reference_casts_8() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut side_count_5)) == (3)));
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct WithMatrix {
     pub m: [[i32; 2]; 2],

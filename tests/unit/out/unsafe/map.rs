@@ -19,9 +19,6 @@ pub unsafe fn inc_2(x: LvalueRef<i32>) {
     (*x).postfix_inc();
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct Point {
     pub x: i32,

@@ -6,9 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
 pub struct p1_default_member_initializer_names_object_Holder {
@@ -33,9 +30,6 @@ pub fn test_0() {
     );
     assert!(({ (*holder.borrow()).value } == 4));
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(16)]
 pub struct p1_mem_initializer_names_object_Holder {
@@ -63,9 +57,6 @@ pub fn test_1() {
     );
     assert!(({ (*holder.borrow()).value } == 5));
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct p1_this_is_a_copy_of_the_pointer_Node {

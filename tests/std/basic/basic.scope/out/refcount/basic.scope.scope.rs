@@ -44,9 +44,6 @@ pub const p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size_small:
     p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size = 3;
 pub const p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size_large:
     p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum_Size = 8;
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct p2_11_unscoped_enumerator_in_both_scopes_HasUnscopedEnum {}
@@ -82,9 +79,6 @@ pub fn test_5() {
 thread_local!(
     pub static count_6: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct p2_12_class_name_in_own_scope_HasStaticCounter {}
@@ -101,9 +95,6 @@ pub fn test_7() {
     count_6.with(|rc| *rc.borrow_mut() = 6);
     assert!((count_6.with(|rc| *rc.borrow()) == 6));
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct anon_8 {
@@ -123,9 +114,6 @@ impl anon_8 {
 thread_local!(
     pub static anon_8: Value<anon_8> = Rc::new(RefCell::new(<anon_8>::default()));
 );
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct anon_9 {
@@ -142,9 +130,6 @@ impl anon_9 {
         this.reinterpret_cast()
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct p2_13_anonymous_union_members_in_parent_scope_HasAnonymousUnion {
@@ -187,9 +172,6 @@ pub fn test_10() {
     anon_11::block_ratio(anon_11.as_pointer()).write(0.75_f64);
     assert!(((anon_11::block_ratio(anon_11.as_pointer()).read()) == 0.75_f64));
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(VaArg, FnPtrArg, Trivial, ByteRepr, Clone, ZeroInitialization)]
 #[byte_size(8)]
 pub struct anon_11 {
@@ -206,9 +188,6 @@ impl anon_11 {
         this.reinterpret_cast()
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct p3_2_const_qualified_member_is_distinct_HasConstOverload {
@@ -276,9 +255,6 @@ thread_local!(
 thread_local!(
     pub static rvalue_calls_14: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct p3_2_explicit_object_and_rvalue_members_are_distinct_HasExplicitObjectOverload {
@@ -347,9 +323,6 @@ thread_local!(
 thread_local!(
     pub static rvalue_calls_17: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct p3_2_ref_qualified_members_are_distinct_HasRefQualifiedOverloads {}
@@ -398,9 +371,6 @@ pub fn test_18() {
     assert!((lvalue_calls_16.with(|rc| *rc.borrow()) == 1));
     assert!((rvalue_calls_17.with(|rc| *rc.borrow()) == 2));
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct p3_4_const_qualified_member_templates_are_distinct_HasConstTemplateOverload {
@@ -473,9 +443,6 @@ thread_local!(
 thread_local!(
     pub static rvalue_calls_21: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct p3_4_ref_qualified_member_templates_are_distinct_HasRefQualifiedTemplateOverloads {}
@@ -521,9 +488,6 @@ pub fn test_22() {
 thread_local!(
     pub static friend_calls_23: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct p4_friend_definition_defines_earlier_friend_declaration_DeclaresFriend {}
@@ -531,9 +495,6 @@ pub fn shared_friend_24() -> i32 {
     (*friend_calls_23.with(Value::clone).borrow_mut()).prefix_inc();
     return 7;
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct p4_friend_definition_defines_earlier_friend_declaration_DefinesFriend {}
@@ -566,9 +527,6 @@ pub fn test_30() {
 thread_local!(
     pub static function_calls_31: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p4_2_class_and_function_share_name_Reading {
@@ -587,9 +545,6 @@ pub fn test_33() {
     assert!((({ Reading_32(reading.value,) }) == 5));
     assert!((function_calls_31.with(|rc| *rc.borrow()) == 1));
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p4_2_class_and_variable_share_name_Limit {

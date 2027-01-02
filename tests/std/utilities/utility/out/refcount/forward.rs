@@ -12,9 +12,6 @@ pub fn test_0() {
     assert!((target == 1));
     assert!((source == 1));
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p9_move_trivially_copyable_Point {
@@ -53,7 +50,7 @@ pub fn test_1() {
     );
     assert!((({ (*element.borrow()).x } == 5) && ({ (*element.borrow()).y } == 6)));
 }
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct p10_move_constructor_A {
     #[offset(0)]
@@ -94,6 +91,18 @@ fn main_0() -> i32 {
     ({ test_1() });
     ({ test_2() });
     return 0;
+}
+impl IsNothrowMoveConstructible for p9_move_trivially_copyable_Point {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p9_move_trivially_copyable_Point {
+    type Type = TrueType;
+}
+impl IsNothrowMoveConstructible for p10_move_constructor_A {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for p10_move_constructor_A {
+    type Type = FalseType;
 }
 impl Constructor<(RvalueRef<Self>,)> for p9_move_trivially_copyable_Point {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {

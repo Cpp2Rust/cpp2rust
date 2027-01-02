@@ -9,9 +9,6 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut balance_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 50 });
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct p1_member_hides_namespace_variable_HasBalance {
     pub balance: i32,
@@ -58,9 +55,6 @@ pub unsafe fn test_1() {
 }
 pub static mut initial_2: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 100 });
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, TriviallyCopyable)]
 pub struct p1_out_of_class_definition_is_in_class_scope_HasStaticTotal {
     pub held: i32,

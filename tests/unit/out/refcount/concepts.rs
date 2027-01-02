@@ -11,9 +11,6 @@ const _: () = assert!(
     (::std::mem::size_of::<i32>() == 4_usize),
     "sizeof(int) == 4"
 );
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct Sized {}

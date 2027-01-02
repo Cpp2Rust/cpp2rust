@@ -10,9 +10,6 @@ pub type E = u32;
 pub const E_A: E = 0;
 pub const E_B: E = 1;
 pub const E_C: E = 2;
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Pair {
@@ -21,9 +18,6 @@ pub struct Pair {
     #[offset(4)]
     pub y: i32,
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(64)]
 #[byte_align(64)]
@@ -31,9 +25,6 @@ pub struct Wide {
     #[offset(0)]
     pub c: i8,
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(40)]
 pub struct Grid {
@@ -48,9 +39,6 @@ pub struct Grid {
     #[array_len(2, 3)]
     pub cells: Box<[Box<[i32]>]>,
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(32)]

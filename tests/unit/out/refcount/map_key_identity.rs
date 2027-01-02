@@ -9,9 +9,6 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static default_constructions_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Key {
@@ -30,9 +27,6 @@ pub fn operator_eq_2(a: LvalueRef<Const<Key>>, b: LvalueRef<Const<Key>>) -> bool
     let b = b.const_cast();
     return ({ a.with(|__s| __s.identity) } == { b.with(|__s| __s.identity) });
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct Mapped {

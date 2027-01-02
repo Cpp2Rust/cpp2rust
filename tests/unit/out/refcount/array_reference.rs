@@ -60,9 +60,6 @@ pub fn fill_and_sum_9(a: Ptr<i32>, mut v: i32, out: LvalueRef<i32>) {
 pub fn pick_10(s: Ptr<i8>) -> Ptr<i8> {
     return (s).clone();
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Point {
@@ -95,9 +92,6 @@ thread_local!(
         Box::<[_]>::from([4, 5, 6]),
     ])));
 );
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(28)]
 pub struct Arrays {

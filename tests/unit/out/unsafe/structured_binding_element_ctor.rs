@@ -10,8 +10,6 @@ use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct Elem {
     pub v: i32,
@@ -33,8 +31,6 @@ impl Elem {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct Two {
     pub a: Elem,

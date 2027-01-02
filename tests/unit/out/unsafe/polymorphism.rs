@@ -11,9 +11,6 @@ pub unsafe trait Animal {
     unsafe fn bark(&self) -> bool;
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(
     Copy,
     Clone,
@@ -33,9 +30,6 @@ impl Dog {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(
     Copy,
     Clone,

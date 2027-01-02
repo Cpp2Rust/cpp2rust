@@ -9,9 +9,6 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut copies_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct Tracked {
     pub v: i32,
@@ -69,8 +66,6 @@ pub unsafe fn greater_2(a: LvalueRef<Const<Tracked>>, b: LvalueRef<Const<Tracked
     return (((*a).v) > ((*b).v));
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
 #[memberwise(move_assign)]
 pub struct MoveOnly {
@@ -91,9 +86,6 @@ pub unsafe fn operator_lt_3(a: LvalueRef<Const<MoveOnly>>, b: LvalueRef<Const<Mo
     return (((*a).v) < ((*b).v));
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct Bag {
@@ -760,12 +752,24 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
         );
     }
 }
+impl IsNothrowMoveConstructible for Tracked {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Tracked {
+    type Type = TrueType;
+}
 impl Constructor<(RvalueRef<Self>,)> for Bag {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *mut Self);
         Bag::constructor_3(__return, RvalueRef::bind(args));
     }
+}
+impl IsNothrowMoveConstructible for MoveOnly {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for MoveOnly {
+    type Type = FalseType;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Tracked {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {

@@ -9,9 +9,6 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub static mut destroyed_0: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, TriviallyDefaultConstructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct Counted {
@@ -24,9 +21,6 @@ impl Destructible for Counted {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, VaArg, CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct Holder {
@@ -87,6 +81,12 @@ unsafe fn main_0() -> i32 {
     test_2();
     test_3();
     return 0;
+}
+impl IsNothrowMoveConstructible for Counted {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Counted {
+    type Type = TrueType;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Counted {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {

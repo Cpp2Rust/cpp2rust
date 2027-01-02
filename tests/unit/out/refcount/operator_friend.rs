@@ -12,9 +12,6 @@ pub fn operator_eq_0(_a0: LvalueRef<Const<Defaulted>>, _a1: LvalueRef<Const<Defa
     return ({ _a0.with(|__s| __s.a) } == { _a1.with(|__s| __s.a) })
         && ({ _a0.with(|__s| __s.b) } == { _a1.with(|__s| __s.b) });
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Defaulted {
@@ -48,10 +45,6 @@ pub fn operator_eq_2(
     let _a1 = _a1.const_cast();
     return ({ _a0.with(|__s| __s.a) } == { _a1.with(|__s| __s.a) });
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[is_three_way_comparable]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct DefaultedOrd {
@@ -75,18 +68,12 @@ pub fn operator_add_5(x: LvalueRef<Const<Inline>>, y: LvalueRef<Const<Inline>>) 
         a: ({ x.with(|__s| __s.a) } + { y.with(|__s| __s.a) }),
     };
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Inline {
     #[offset(0)]
     pub a: i32,
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct OutOfLine {
@@ -118,18 +105,12 @@ pub fn operator_eq_10(x: LvalueRef<Const<Tmpl_int_>>, y: LvalueRef<Const<Tmpl_lo
     let y = y.const_cast();
     return ({ (x.with(|__s| __s.v) as i64) } == { y.with(|__s| __s.v) });
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Tmpl_int_ {
     #[offset(0)]
     pub v: i32,
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Tmpl_long_ {
@@ -144,9 +125,6 @@ pub fn operator_eq_11(
     let _a1 = _a1.const_cast();
     return ({ _a0.with(|__s| __s.v) } == { _a1.with(|__s| __s.v) });
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct TmplDefaulted_int_ {

@@ -29,7 +29,9 @@ using MoveIfNoexceptType = typename std::conditional<
     const Self &, Self &&>::type;
 
 template <class Self, class A> void check() {
-  return Cpp17AllocatorConstruct::check<A, Self, Self &&>(),
+  return (void)cpp2rust_requirements::IsNothrowMoveConstructible::Type<Self>(),
+         (void)cpp2rust_requirements::IsCopyConstructible::Type<Self>(),
+         Cpp17AllocatorConstruct::check<A, Self, Self &&>(),
          Cpp17AllocatorConstruct::check<A, Self, MoveIfNoexceptType<Self>>();
 }
 } // namespace Cpp17MoveInsertable

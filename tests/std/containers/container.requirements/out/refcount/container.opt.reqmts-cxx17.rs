@@ -53,9 +53,6 @@ pub fn test_0() {
         ))))
     );
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct ordering_Key {
@@ -216,6 +213,12 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
             ({ Self::operator_lt(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }),
         );
     }
+}
+impl IsNothrowMoveConstructible for ordering_Key {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for ordering_Key {
+    type Type = TrueType;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for ordering_Key {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {

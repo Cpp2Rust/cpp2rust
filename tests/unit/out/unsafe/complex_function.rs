@@ -18,17 +18,11 @@ pub unsafe fn bar_2(x: LvalueRef<i32>) -> LvalueRef<i32> {
     return LvalueRef::bind(x);
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct X1 {
     pub v: i32,
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct X2 {
     pub v: *mut X1,
@@ -40,9 +34,6 @@ impl X2 {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct X3 {
     pub v: *mut X2,
@@ -54,9 +45,6 @@ impl X3 {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct X4 {
     pub v: X3,

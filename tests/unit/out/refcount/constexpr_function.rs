@@ -21,9 +21,6 @@ pub fn scaled_2(mut x: i32) -> i32 {
 pub fn half_3(mut x: f64) -> f64 {
     return (x / 2_f64);
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Flag {
@@ -53,9 +50,6 @@ const _: () = assert!(true, "in_constant_context()");
 pub fn imm_7(mut b: bool) -> bool {
     return b;
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct P {

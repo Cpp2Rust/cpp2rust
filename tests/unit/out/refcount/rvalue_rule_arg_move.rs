@@ -12,8 +12,6 @@ thread_local!(
 thread_local!(
     pub static moves_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits)]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(4)]
@@ -96,6 +94,12 @@ fn main_0() -> i32 {
         pa.with(|__s| __s.v)
     );
     return if ok { 0 } else { 1 };
+}
+impl IsNothrowMoveConstructible for Elem {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for Elem {
+    type Type = TrueType;
 }
 impl Constructor<(RvalueRef<Self>,)> for Elem {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {

@@ -6,9 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
@@ -32,9 +29,6 @@ impl Destructible for Tracker {
         printf!(b"destroy %d\n", this.with(|__s| __s.tag));
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
 #[memberwise(move_assign, copy_assign)]
 #[byte_size(4)]
@@ -43,9 +37,6 @@ pub struct HoldsTracker {
     #[byte_size(4)]
     pub member: Tracker,
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct TriviallyDestructible {
@@ -152,9 +143,6 @@ thread_local!(
     pub static trivial_9: Value<TriviallyDestructible> =
         Rc::new(RefCell::new(TriviallyDestructible { value: 6 }));
 );
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct p3_reverse_completion_order_WithStaticMember {}

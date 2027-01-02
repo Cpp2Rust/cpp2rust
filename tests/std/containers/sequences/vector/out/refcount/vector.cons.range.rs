@@ -12,9 +12,6 @@ thread_local!(
 thread_local!(
     pub static moves_1: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(4)]
@@ -90,9 +87,6 @@ pub fn test_3() {
     assert!((constructions_0.with(|rc| *rc.borrow()) == 5));
     assert!((moves_1.with(|rc| *rc.borrow()) == 0));
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p10_input_iterators_Input {
@@ -137,13 +131,6 @@ impl p10_input_iterators_Input {
         return ({ this.with(|__s| __s.p.clone()) } != { other.with(|__s| __s.p.clone()) });
     }
 }
-impl IteratorTraits for p10_input_iterators_Input {
-    type DifferenceType = isize;
-    type ValueType = i32;
-    type Pointer = Ptr<i32>;
-    type Reference = LvalueRef<i32>;
-    type IteratorCategory = InputIteratorTag;
-}
 pub fn test_4() {
     let src: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4, 5])));
     constructions_0.with(|rc| *rc.borrow_mut() = 0);
@@ -167,8 +154,6 @@ pub fn test_4() {
 thread_local!(
     pub static live_5: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits)]
-#[is_copy_constructible]
 #[derive(CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(8)]
@@ -245,13 +230,6 @@ impl Destructible for p10_non_trivial_input_iterators_Input {
         (*live_5.with(Value::clone).borrow_mut()).prefix_dec();
     }
 }
-impl IteratorTraits for p10_non_trivial_input_iterators_Input {
-    type DifferenceType = isize;
-    type ValueType = i32;
-    type Pointer = Ptr<i32>;
-    type Reference = LvalueRef<i32>;
-    type IteratorCategory = InputIteratorTag;
-}
 pub fn test_6() {
     let src: Value<Box<[i32]>> = Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3])));
     object!(
@@ -306,6 +284,26 @@ fn main_0() -> i32 {
     ({ test_4() });
     ({ test_6() });
     return 0;
+}
+impl IteratorTraits for p10_input_iterators_Input {
+    type DifferenceType = isize;
+    type ValueType = i32;
+    type Pointer = Ptr<i32>;
+    type Reference = LvalueRef<i32>;
+    type IteratorCategory = InputIteratorTag;
+}
+impl IteratorTraits for p10_non_trivial_input_iterators_Input {
+    type DifferenceType = isize;
+    type ValueType = i32;
+    type Pointer = Ptr<i32>;
+    type Reference = LvalueRef<i32>;
+    type IteratorCategory = InputIteratorTag;
+}
+impl IsNothrowMoveConstructible for Foo {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Foo {
+    type Type = TrueType;
 }
 impl Constructor<(LvalueRef<i32>,)> for Foo {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<i32>,)) {

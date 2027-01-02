@@ -6,9 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct p1_constructible_from_Meters {
@@ -20,9 +17,6 @@ impl p1_constructible_from_Meters {
         field!(this, value).write(v);
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p1_constructible_from_Ratio {
@@ -65,9 +59,7 @@ pub fn test_0() {
         })
     );
 }
-#[derive(
-    TypeTraits, CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable,
-)]
+#[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
 pub struct p1_copy_constructible_NonConstCopy {

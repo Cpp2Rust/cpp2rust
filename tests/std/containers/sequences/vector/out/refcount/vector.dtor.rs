@@ -9,9 +9,6 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static destroyed_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
@@ -25,9 +22,6 @@ impl Destructible for Counted {
         (*destroyed_0.with(Value::clone).borrow_mut()).postfix_inc();
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(24)]
@@ -89,6 +83,12 @@ fn main_0() -> i32 {
     ({ test_2() });
     ({ test_3() });
     return 0;
+}
+impl IsNothrowMoveConstructible for Counted {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Counted {
+    type Type = TrueType;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Counted {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {

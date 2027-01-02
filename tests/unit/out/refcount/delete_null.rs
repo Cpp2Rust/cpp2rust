@@ -15,9 +15,6 @@ thread_local!(
 thread_local!(
     pub static calls_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
@@ -31,9 +28,6 @@ impl Destructible for Counter {
         dtors_0.with(|rc| *rc.borrow_mut() += 1);
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
@@ -47,9 +41,6 @@ impl Destructible for Reader {
         sum_1.with(|rc| *rc.borrow_mut() += this.with(|__s| __s.x));
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Destructible, Memberwise)]
 #[memberwise(move_assign, copy_assign)]
 #[byte_size(4)]

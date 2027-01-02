@@ -25,9 +25,6 @@ pub unsafe fn scaled_3(v: LvalueRef<Const<V>>, mut k: f64) -> f64 {
     return (((*v).x as f64) * (k));
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct V {
     pub x: i32,
@@ -37,9 +34,6 @@ pub unsafe fn get_4(w: LvalueRef<Const<W_int_>>) -> i32 {
     return (*w).x;
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct W_int_ {
     pub x: i32,
@@ -49,17 +43,11 @@ pub unsafe fn get_5(w: LvalueRef<Const<W_long_>>) -> i64 {
     return (*w).x;
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct W_long_ {
     pub x: i64,
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct D {
     pub x: i32,

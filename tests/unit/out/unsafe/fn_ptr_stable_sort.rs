@@ -8,9 +8,6 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Item {
     pub key: i32,
@@ -67,6 +64,12 @@ unsafe fn main_0() -> i32 {
         })
     );
     return 0;
+}
+impl IsNothrowMoveConstructible for Item {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Item {
+    type Type = TrueType;
 }
 impl Constructor<(RvalueRef<Self>,)> for Item {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {

@@ -164,9 +164,6 @@ const RecordTrait *GetRecordTrait(const clang::CXXMethodDecl *method);
 
 const RecordTrait *GetMethodTrait(const clang::FunctionDecl *decl);
 
-bool SatisfiesStdConcept(clang::Sema &sema, llvm::StringRef name,
-                         llvm::ArrayRef<clang::QualType> types);
-
 // Whether method is a C++ defaulted copy or move assignment that is translated
 // as a memberwise derive of its trait, rather than from its body.
 bool IsDerivedCopyOrMove(const clang::CXXMethodDecl *method);
@@ -520,9 +517,6 @@ BuildUnifiedArgs(clang::Expr *expr, clang::Expr **args, unsigned num_args);
 clang::Expr *BuildInitExpr(clang::Sema &sema, clang::QualType type,
                            llvm::ArrayRef<clang::Expr *> args,
                            clang::SourceLocation loc);
-
-bool EvaluateTypeTrait(clang::Sema &sema, clang::TypeTrait kind,
-                       llvm::ArrayRef<clang::QualType> types);
 
 bool IsVaListType(clang::QualType type);
 

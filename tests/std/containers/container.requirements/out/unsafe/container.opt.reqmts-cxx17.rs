@@ -49,9 +49,6 @@ pub unsafe fn test_0() {
     );
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct ordering_Key {
     pub v: i32,
@@ -200,6 +197,12 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
             LvalueRef::bind(b),
         ));
     }
+}
+impl IsNothrowMoveConstructible for ordering_Key {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for ordering_Key {
+    type Type = TrueType;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for ordering_Key {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {

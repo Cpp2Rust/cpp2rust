@@ -8,9 +8,6 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct P {
     pub x: i32,
@@ -457,6 +454,12 @@ impl Cpp17EqualityComparable<Self, LvalueRef<Self>, LvalueRef<Const<Self>>> for 
             LvalueRef::bind(b),
         ));
     }
+}
+impl IsNothrowMoveConstructible for P {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for P {
+    type Type = TrueType;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for P {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {

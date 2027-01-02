@@ -6,7 +6,7 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct MoveOnly {
     #[offset(0)]
@@ -34,7 +34,7 @@ impl MoveAssignable for MoveOnly {
         return LvalueRef::bind((this).clone());
     }
 }
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct ConstMoveAssign {
     #[offset(0)]
@@ -144,6 +144,12 @@ fn main_0() -> i32 {
     assert!(({ (*m1.borrow()).mark } == 1));
     assert!(({ (*m2.borrow()).mark } == 10));
     return 0;
+}
+impl IsNothrowMoveConstructible for MoveOnly {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for MoveOnly {
+    type Type = FalseType;
 }
 impl Constructor<(RvalueRef<Self>,)> for MoveOnly {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {

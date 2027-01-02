@@ -9,9 +9,6 @@ use std::rc::{Rc, Weak};
 thread_local!(
     pub static copies_0: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct Tracked {
@@ -57,9 +54,6 @@ impl Default for Tracked {
         { Tracked { v: 0 } }
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(8)]
@@ -96,9 +90,6 @@ impl Default for Pair {
         }
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(16)]
@@ -167,8 +158,6 @@ thread_local!(
 thread_local!(
     pub static copy_only_dtors_2: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits)]
-#[is_copy_constructible]
 #[derive(CppRecord, MoveAssignable)]
 #[byte_size(4)]
 pub struct CopyOnly {
@@ -200,8 +189,6 @@ impl CopyAssignable for CopyOnly {
         return LvalueRef::bind((this).clone());
     }
 }
-#[derive(TypeTraits)]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(8)]
@@ -234,9 +221,6 @@ thread_local!(
 thread_local!(
     pub static moved_dtors_5: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(CppRecord)]
 #[byte_size(4)]
 pub struct Moved {
@@ -284,9 +268,6 @@ impl Destructible for Moved {
         (*moved_dtors_5.with(Value::clone).borrow_mut()).prefix_inc();
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(8)]
@@ -327,8 +308,6 @@ pub fn swapped_once_6() -> bool {
     });
     return ok;
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(move_assign)]
 #[byte_size(8)]
@@ -862,6 +841,12 @@ impl Constructor<()> for Tracked {
         let () = __args;
         __return.write(<Self>::default());
     }
+}
+impl IsNothrowMoveConstructible for Tracked {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Tracked {
+    type Type = TrueType;
 }
 impl Constructor<(RvalueRef<Self>,)> for Pair {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {

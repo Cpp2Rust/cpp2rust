@@ -11,9 +11,6 @@ pub static mut constructions_0: std::cell::LazyCell<i32> =
     std::cell::LazyCell::new(|| unsafe { 0 });
 pub static mut moves_1: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 pub struct Foo {
@@ -102,9 +99,6 @@ pub unsafe fn test_3() {
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (0)));
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p10_input_iterators_Input {
     pub p: *mut i32,
@@ -145,13 +139,6 @@ impl p10_input_iterators_Input {
         return (((*this).p) != ((*other).p));
     }
 }
-impl IteratorTraits for p10_input_iterators_Input {
-    type DifferenceType = isize;
-    type ValueType = i32;
-    type Pointer = *mut i32;
-    type Reference = LvalueRef<i32>;
-    type IteratorCategory = InputIteratorTag;
-}
 pub unsafe fn test_4() {
     let mut src: [i32; 5] = [1, 2, 3, 4, 5];
     (*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_0)) = 0;
@@ -187,8 +174,6 @@ pub unsafe fn test_4() {
 }
 pub static mut live_5: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_copy_constructible]
 #[derive(CppRecord, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 pub struct p10_non_trivial_input_iterators_Input {
@@ -255,13 +240,6 @@ impl Destructible for p10_non_trivial_input_iterators_Input {
         (*std::cell::LazyCell::force_mut(&mut *&raw mut live_5)).prefix_dec();
     }
 }
-impl IteratorTraits for p10_non_trivial_input_iterators_Input {
-    type DifferenceType = isize;
-    type ValueType = i32;
-    type Pointer = *mut i32;
-    type Reference = LvalueRef<i32>;
-    type IteratorCategory = InputIteratorTag;
-}
 pub unsafe fn test_6() {
     let mut src: [i32; 3] = [1, 2, 3];
     object!(
@@ -322,6 +300,26 @@ unsafe fn main_0() -> i32 {
     test_4();
     test_6();
     return 0;
+}
+impl IteratorTraits for p10_input_iterators_Input {
+    type DifferenceType = isize;
+    type ValueType = i32;
+    type Pointer = *mut i32;
+    type Reference = LvalueRef<i32>;
+    type IteratorCategory = InputIteratorTag;
+}
+impl IteratorTraits for p10_non_trivial_input_iterators_Input {
+    type DifferenceType = isize;
+    type ValueType = i32;
+    type Pointer = *mut i32;
+    type Reference = LvalueRef<i32>;
+    type IteratorCategory = InputIteratorTag;
+}
+impl IsNothrowMoveConstructible for Foo {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Foo {
+    type Type = TrueType;
 }
 impl Constructor<(LvalueRef<i32>,)> for Foo {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<i32>,)) {

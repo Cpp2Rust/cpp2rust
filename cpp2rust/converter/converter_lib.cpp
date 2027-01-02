@@ -2315,35 +2315,6 @@ private:
 };
 } // namespace
 
-bool SatisfiesStdConcept(clang::Sema &sema, llvm::StringRef name,
-                         llvm::ArrayRef<clang::QualType> types) {
-  auto *std_namespace = sema.getStdNamespace();
-  if (!std_namespace) {
-    return false;
-  }
-  auto &ctx = sema.getASTContext();
-  clang::LookupResult lookup(sema, &ctx.Idents.get(name), {},
-                             clang::Sema::LookupOrdinaryName);
-  if (!sema.LookupQualifiedName(lookup, std_namespace)) {
-    return false;
-  }
-  auto *concept_decl = lookup.getAsSingle<clang::ConceptDecl>();
-  if (!concept_decl) {
-    return false;
-  }
-  clang::TemplateArgumentListInfo args;
-  for (auto type : types) {
-    args.addArgument(clang::TemplateArgumentLoc(
-        clang::TemplateArgument(type), ctx.getTrivialTypeSourceInfo(type)));
-  }
-  auto result = sema.CheckConceptTemplateId(
-      {}, {}, clang::DeclarationNameInfo(concept_decl->getDeclName(), {}),
-      concept_decl, concept_decl, &args);
-  assert(result.isUsable());
-  return clang::cast<clang::ConceptSpecializationExpr>(result.get())
-      ->isSatisfied();
-}
-
 void DefineImplicitMembers(clang::Sema &sema, clang::CXXRecordDecl *decl) {
   TranslationUnitScope tu_scope(sema);
   sema.ForceDeclarationOfImplicitMembers(decl);
@@ -2888,18 +2859,6 @@ clang::Expr *BuildInitExpr(clang::Sema &sema, clang::QualType type,
   }
 
   return result.get();
-}
-
-bool EvaluateTypeTrait(clang::Sema &sema, clang::TypeTrait kind,
-                       llvm::ArrayRef<clang::QualType> types) {
-  auto &ctx = sema.getASTContext();
-  llvm::SmallVector<clang::TypeSourceInfo *, 2> args;
-  for (auto type : types) {
-    args.push_back(ctx.getTrivialTypeSourceInfo(type));
-  }
-  auto result = sema.BuildTypeTrait(kind, {}, args, {});
-  assert(result.isUsable());
-  return clang::cast<clang::TypeTraitExpr>(result.get())->getBoolValue();
 }
 
 clang::Expr *GetCallee(clang::CallExpr *expr) {

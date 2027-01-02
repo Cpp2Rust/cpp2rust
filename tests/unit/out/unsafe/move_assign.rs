@@ -8,7 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct MoveOnly {
     pub v: i32,
 }
@@ -35,7 +35,7 @@ impl MoveAssignable for MoveOnly {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 pub struct ConstMoveAssign {
     pub mark: i32,
 }
@@ -139,6 +139,12 @@ unsafe fn main_0() -> i32 {
     assert!(((m1.mark) == (1)));
     assert!(((m2.mark) == (10)));
     return 0;
+}
+impl IsNothrowMoveConstructible for MoveOnly {
+    type Type = FalseType;
+}
+impl IsCopyConstructible for MoveOnly {
+    type Type = FalseType;
 }
 impl Constructor<(RvalueRef<Self>,)> for MoveOnly {
     unsafe fn construct(__return: *mut Self, __args: (RvalueRef<Self>,)) {

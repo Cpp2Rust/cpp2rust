@@ -6,9 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Item {
@@ -71,6 +68,12 @@ fn main_0() -> i32 {
         })
     );
     return 0;
+}
+impl IsNothrowMoveConstructible for Item {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Item {
+    type Type = TrueType;
 }
 impl Constructor<(RvalueRef<Self>,)> for Item {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {

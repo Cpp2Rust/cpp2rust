@@ -8,9 +8,6 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Lt {
     pub v: i32,
@@ -23,9 +20,6 @@ impl Lt {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Eq {
     pub v: i32,
@@ -38,10 +32,6 @@ impl Eq {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Cmp {
     pub v: i32,
@@ -62,9 +52,6 @@ impl Cmp {
     }
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Free {
     pub v: i32,
@@ -80,9 +67,6 @@ pub unsafe fn operator_eq_1(a: LvalueRef<Const<Free>>, b: LvalueRef<Const<Free>>
     return (((*a).v) == ((*b).v));
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Wrapped_int_ {
     pub v: i32,
@@ -484,12 +468,24 @@ impl Constructor<(RvalueRef<Self>,)> for Lt {
         __return.write((*args));
     }
 }
+impl IsNothrowMoveConstructible for Lt {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Lt {
+    type Type = TrueType;
+}
 impl Constructor<(LvalueRef<Const<Self>>,)> for Lt {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *const Self);
         __return.write((*args));
     }
+}
+impl IsNothrowMoveConstructible for Eq {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Eq {
+    type Type = TrueType;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Eq {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
@@ -498,12 +494,24 @@ impl Constructor<(LvalueRef<Const<Self>>,)> for Eq {
         __return.write((*args));
     }
 }
+impl IsNothrowMoveConstructible for Cmp {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Cmp {
+    type Type = TrueType;
+}
 impl Constructor<(LvalueRef<Const<Self>>,)> for Cmp {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *const Self);
         __return.write((*args));
     }
+}
+impl IsNothrowMoveConstructible for Free {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Free {
+    type Type = TrueType;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for Free {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {

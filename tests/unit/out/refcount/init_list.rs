@@ -9,9 +9,6 @@ use std::rc::{Rc, Weak};
 pub fn f_0(list: ParameterObject<CxxInitializerList<i32>>) {
     let list = list.as_pointer();
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct Pair {
@@ -20,9 +17,6 @@ pub struct Pair {
     #[offset(4)]
     pub b: i32,
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct Holder {
@@ -45,9 +39,6 @@ pub fn sum_1(p: LvalueRef<Const<Pair>>) -> i32 {
     let p = p.const_cast();
     return ({ p.with(|__s| __s.a) } + { p.with(|__s| __s.b) });
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct Seven {

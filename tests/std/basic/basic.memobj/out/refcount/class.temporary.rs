@@ -23,9 +23,6 @@ pub fn reset_3() {
 pub fn count_4() -> i32 {
     return destructions_1.with(|rc| *rc.borrow());
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
@@ -55,9 +52,6 @@ impl Destructible for Tracked {
             this.with(|__s| __s.id);
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
@@ -80,9 +74,6 @@ impl Destructible for Source {
             -this.with(|__s| __s.id);
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
@@ -98,9 +89,6 @@ impl Destructible for Plain {
             this.with(|__s| __s.id);
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, TriviallyDefaultConstructible, Destructible, Memberwise)]
 #[memberwise(move_assign, copy_assign)]
 #[byte_size(8)]
@@ -467,9 +455,6 @@ pub fn test_22() {
     };
     assert!(((id == 3) && (({ count_4() }) == 1)));
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(24)]
@@ -553,9 +538,6 @@ pub fn test_26() {
     };
     assert!(((sum == 5) && (({ count_4() }) == 3)));
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(2)]
@@ -793,9 +775,6 @@ pub fn test_40() {
     assert!((alive));
     assert!((({ count_4() }) == 1));
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct p4_mem_initializer_Wrapper {
@@ -933,9 +912,6 @@ pub fn test_44() {
         (((values[(0) as usize] == 1) && (values[(1) as usize] == 0)) && (({ count_4() }) == 1))
     );
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct p4_default_member_initializer_of_constructor_Defaults {
@@ -971,9 +947,6 @@ pub fn test_45() {
         <p4_default_member_initializer_of_constructor_Defaults>::default();
     assert!((((defaults.id == 1) && (defaults.seen == 1)) && (({ count_4() }) == 1)));
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct p4_array_initializer_default_arguments_Element {
@@ -1017,9 +990,6 @@ pub fn test_46() {
             && (({ count_4() }) == 2))
     );
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct p4_constructor_argument_Wrapper {
@@ -1231,9 +1201,6 @@ pub fn test_52(mut flag: bool) {
             }) == 3))
     );
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct p4_member_function_and_pointer_arguments_Receiver {}
@@ -1273,9 +1240,6 @@ pub fn test_53() {
     };
     assert!(((alive) && (({ count_4() }) == 2)));
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct p4_new_expression_argument_Wrapper {
@@ -1424,9 +1388,6 @@ pub fn test_62() {
             }) == 2))
     );
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct p4_return_order_Snapshot {
@@ -1472,9 +1433,6 @@ pub fn test_64() {
             }) == 1))
     );
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
 #[memberwise(move_assign, copy_assign)]
 #[byte_size(4)]
@@ -1542,9 +1500,6 @@ Rc::try_unwrap(__v).ok().unwrap().into_inner() } )) ;
             }) == 2))
     );
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct p5_default_argument_of_array_element_Element {
@@ -1580,9 +1535,6 @@ pub fn test_67() {
             && (({ count_4() }) == 2))
     );
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct p5_default_argument_of_new_array_Element {
@@ -1783,9 +1735,6 @@ pub fn test_75() {
     }
     assert!((({ count_4() }) == 1));
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p6_1_converted_initializer_Bits {
@@ -1983,9 +1932,6 @@ pub fn test_81(mut flag: bool) {
         }) == 1)
     );
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p6_recursive_extension_Holder {
@@ -2059,9 +2005,6 @@ pub fn test_85() {
     };
     assert!(((alive) && (({ count_4() }) == 2)));
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p6_10_parenthesized_aggregate_Holder {
@@ -2088,9 +2031,6 @@ pub fn test_86() {
     }
     assert!((({ count_4() }) == 1));
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct p6_12_new_initializer_Holder {
@@ -2112,9 +2052,6 @@ pub fn test_87() {
     assert!(((({ count_4() }) == 1) && (holder.with(|__s| __s.id) == 1)));
     holder.delete();
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
 #[memberwise(move_assign, copy_assign)]
 #[byte_size(12)]
@@ -2167,9 +2104,6 @@ pub fn test_88() {
             }) == 1))
     );
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
 #[memberwise(move_assign, copy_assign)]
 #[byte_size(12)]
@@ -2242,9 +2176,6 @@ pub fn test_91() {
     }
     assert!(((sum == 3) && (({ count_4() }) == 2)));
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
 #[memberwise(move_assign, copy_assign)]
 #[byte_size(4)]
@@ -2380,9 +2311,6 @@ thread_local!(
 thread_local!(
     pub static next_99: Value<i32> = Rc::new(RefCell::new(0_i32));
 );
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
@@ -2580,6 +2508,12 @@ impl LessThanComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>> fo
         __return
             .write(({ operator_lt_5(LvalueRef::bind((a).clone()), LvalueRef::bind((b).clone())) }));
     }
+}
+impl IsNothrowMoveConstructible for Tracked {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Tracked {
+    type Type = TrueType;
 }
 impl Constructor<(RvalueRef<Self>,)> for Tracked {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {

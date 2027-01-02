@@ -6,9 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct Alloc_Counted_ {
@@ -34,9 +31,6 @@ impl Default for Alloc_Counted_ {
         { Alloc_Counted_ { id: 0 } }
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct Alloc_int_ {
@@ -74,9 +68,6 @@ thread_local!(
 thread_local!(
     pub static destroyed_3: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(CppRecord)]
 #[byte_size(4)]
 pub struct Counted {
@@ -220,9 +211,6 @@ thread_local!(
 thread_local!(
     pub static allocator_destroyed_10: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct FullAlloc_int_ {
@@ -267,9 +255,6 @@ impl Default for FullAlloc_int_ {
         { FullAlloc_int_ { id: 0 } }
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p6_construct_member_Input {
@@ -313,13 +298,6 @@ impl p6_construct_member_Input {
         let other = other.const_cast();
         return ({ this.with(|__s| __s.p.clone()) } != { other.with(|__s| __s.p.clone()) });
     }
-}
-impl IteratorTraits for p6_construct_member_Input {
-    type DifferenceType = isize;
-    type ValueType = i32;
-    type Pointer = Ptr<i32>;
-    type Reference = LvalueRef<i32>;
-    type IteratorCategory = InputIteratorTag;
 }
 pub fn test_11() {
     object!(mut v, (CxxVector<i32, FullAlloc_int_>), |v| {
@@ -370,18 +348,12 @@ pub fn test_11() {
     );
     assert!((allocator_constructed_9.with(|rc| *rc.borrow()) == 3));
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p6_construct_member_not_constructible_Point {
     #[offset(0)]
     pub x: i32,
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(1)]
 pub struct p6_construct_member_not_constructible_PointAlloc_p6_construct_member_not_constructible_Point_
@@ -488,6 +460,13 @@ impl Cpp17AllocatorConstruct<i32, (LvalueRef<i32>,)> for FullAlloc_int_ {
         __return.write((args.read()));
     }
 }
+impl IteratorTraits for p6_construct_member_Input {
+    type DifferenceType = isize;
+    type ValueType = i32;
+    type Pointer = Ptr<i32>;
+    type Reference = LvalueRef<i32>;
+    type IteratorCategory = InputIteratorTag;
+}
 impl Cpp17AllocatorDestroy<Counted> for Alloc_Counted_ {}
 impl Cpp17Allocator for Alloc_Counted_ {
     type ValueType = Counted;
@@ -518,6 +497,12 @@ impl Constructor<()> for Alloc_Counted_ {
         let () = __args;
         __return.write(<Self>::default());
     }
+}
+impl IsNothrowMoveConstructible for Counted {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Counted {
+    type Type = TrueType;
 }
 impl Cpp17AllocatorConstruct<Counted, (RvalueRef<Counted>,)> for Alloc_Counted_ {
     fn construct_at(__return: Ptr<Counted>, a: LvalueRef<Self>, __args: (RvalueRef<Counted>,)) {
@@ -736,6 +721,12 @@ impl PostfixIncrement<LvalueRef<Self>> for p6_construct_member_Input {
 }
 impl Constructor<(LvalueRef<Const<Self >>,)> for p6_construct_member_not_constructible_PointAlloc_p6_construct_member_not_constructible_Point_ { fn construct ( __return: Ptr< Self > , __args: (LvalueRef<Const<Self >>,) ) { let (args,) = __args; let args = args.const_cast(); __return .write ( args.read() ) ;
 } }
+impl IsNothrowMoveConstructible for p6_construct_member_not_constructible_Point {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p6_construct_member_not_constructible_Point {
+    type Type = TrueType;
+}
 impl Cpp17AllocatorConstruct<p6_construct_member_not_constructible_Point , (RvalueRef<p6_construct_member_not_constructible_Point >,)> for p6_construct_member_not_constructible_PointAlloc_p6_construct_member_not_constructible_Point_ { fn construct_at ( __return: Ptr< p6_construct_member_not_constructible_Point > , a: LvalueRef<Self >, __args: (RvalueRef<p6_construct_member_not_constructible_Point >,) ) { let (args,) = __args; let a = a.as_pointer(); let args = args.as_pointer(); __return .write ( args.read() ) ;
 } }
 impl Constructor<(LvalueRef<Const<Self>>,)> for p6_construct_member_not_constructible_Point {

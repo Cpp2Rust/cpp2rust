@@ -87,9 +87,6 @@ pub unsafe fn test_0() {
     );
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p4_less_than_comparable_elements_Key {
     pub v: i32,
@@ -190,10 +187,6 @@ pub unsafe fn test_1() {
     );
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
-#[is_three_way_comparable]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct p4_user_three_way_elements_Version {
     pub major: i32,
@@ -420,6 +413,12 @@ unsafe fn main_0() -> i32 {
     test_4();
     return 0;
 }
+impl IsThreeWayComparable for p4_less_than_comparable_elements_Key {
+    type Type = FalseType;
+}
+impl IsThreeWayComparable for p4_user_three_way_elements_Version {
+    type Type = TrueType;
+}
 impl Cpp17EqualityComparable<Self, LvalueRef<Const<Self>>, LvalueRef<Const<Self>>>
     for p4_user_three_way_elements_Version
 {
@@ -457,12 +456,24 @@ impl ThreeWayComparable for p4_user_three_way_elements_Version {
         Self::operator_cmp(LvalueRef::bind(&raw const (*a)), LvalueRef::bind(b))
     }
 }
+impl IsNothrowMoveConstructible for p4_less_than_comparable_elements_Key {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p4_less_than_comparable_elements_Key {
+    type Type = TrueType;
+}
 impl Constructor<(LvalueRef<Const<Self>>,)> for p4_less_than_comparable_elements_Key {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
         let args = (args.as_ptr() as *const Self);
         __return.write((*args));
     }
+}
+impl IsNothrowMoveConstructible for p4_user_three_way_elements_Version {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for p4_user_three_way_elements_Version {
+    type Type = TrueType;
 }
 impl Constructor<(LvalueRef<Const<Self>>,)> for p4_user_three_way_elements_Version {
     unsafe fn construct(__return: *mut Self, __args: (LvalueRef<Const<Self>>,)) {

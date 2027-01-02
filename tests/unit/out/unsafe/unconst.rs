@@ -16,9 +16,6 @@ pub unsafe fn set_through_1(v: LvalueRef<Const<i32>>) {
     set_0(LvalueRef::bind((&raw const (*v) as *mut i32)));
 }
 #[repr(C)]
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
 pub struct Object {
     pub f: i32,

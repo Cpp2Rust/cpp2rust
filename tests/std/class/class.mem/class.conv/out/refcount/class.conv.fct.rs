@@ -6,9 +6,6 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p2_non_const_conversion_function_Gauge {
@@ -31,9 +28,6 @@ pub fn test_0() {
     assert!((converted == 21_i64));
     assert!(({ (*gauge.borrow()).value } == 21_i64));
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(8)]
 pub struct p2_implicit_conversion_function_Ratio {
@@ -87,9 +81,6 @@ pub fn test_1() {
         })
     );
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p2_explicit_conversion_function_Flag {
@@ -119,8 +110,6 @@ pub fn test_2() {
         ({ p2_explicit_conversion_function_Flag::to_bool(LvalueRef::bind(on.as_pointer())) });
     assert!((cast));
 }
-#[derive(TypeTraits)]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible, Memberwise, MoveAssignable)]
 #[memberwise(copy_assign)]
 #[byte_size(4)]
@@ -140,9 +129,6 @@ impl p2_conversion_function_to_class_Celsius {
         field!(this, degrees).write((other.with(|__s| __s.degrees) + 100));
     }
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p2_conversion_function_to_class_Kelvin {
@@ -179,9 +165,6 @@ pub fn test_3() {
     );
     assert!(({ (*celsius.borrow()).degrees } == 27));
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct p1_conversion_function_to_reference_Holder {

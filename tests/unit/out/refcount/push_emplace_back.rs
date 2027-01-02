@@ -6,18 +6,12 @@ use std::io::prelude::*;
 use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(4)]
 pub struct Chunk {
     #[offset(0)]
     pub data: i32,
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(16)]
 pub struct Writer {
@@ -28,9 +22,6 @@ pub struct Writer {
     #[byte_size(4)]
     pub chunk: Chunk,
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(48)]
@@ -133,9 +124,6 @@ pub fn self_ref_push_6(mut comps: Ptr<CxxVector<Chunk>>) {
         ({ (*({ (*comps.upgrade().deref()).front() }).upgrade().deref()) }),
     );
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct Pair {
@@ -213,8 +201,6 @@ pub fn emplace_deque_self_read_10(queue: LvalueRef<Vec<Pair>>) {
         (*queue.decay().upgrade().deref())
     });
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
 #[derive(CppRecord, Destructible, Memberwise)]
 #[memberwise(move_assign)]
 #[byte_size(8)]
@@ -296,9 +282,6 @@ pub fn emplace_ref_self_read_16(values: LvalueRef<CxxVector<i64>>) -> LvalueRef<
         (({ (*values.upgrade().deref()).front() }).read()),
     ));
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Destructible, Memberwise)]
 #[memberwise(copy_assign, move_assign)]
 #[byte_size(32)]
@@ -343,9 +326,6 @@ pub fn emplace_from_element_17(mut v: Ptr<CxxVector<CxxVector<u8>>>) {
         ),
     );
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(24)]
 pub struct Plain {
@@ -363,9 +343,6 @@ pub fn emplace_plain_18(mut v: Ptr<CxxVector<Plain>>) {
     };
     CxxVector::emplace_back(((v).clone()).bind_lvalue(), (p).clone());
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct FromArray {
@@ -445,9 +422,6 @@ thread_local!(
     pub static all_counted_20: Value<Ptr<CxxVector<Counted>>> =
         Rc::new(RefCell::new(Ptr::<CxxVector<Counted>>::null()));
 );
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(8)]
 pub struct Counted {
@@ -1359,6 +1333,36 @@ impl Cpp17EmplaceConstructible<CxxAllocator<Self>, (RvalueRef<i32>,), OrphanRule
             __p
         });
     }
+}
+impl IsNothrowMoveConstructible for Chunk {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Chunk {
+    type Type = TrueType;
+}
+impl IsNothrowMoveConstructible for Pair {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Pair {
+    type Type = TrueType;
+}
+impl IsNothrowMoveConstructible for Plain {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Plain {
+    type Type = TrueType;
+}
+impl IsNothrowMoveConstructible for FromArray {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for FromArray {
+    type Type = TrueType;
+}
+impl IsNothrowMoveConstructible for Counted {
+    type Type = TrueType;
+}
+impl IsCopyConstructible for Counted {
+    type Type = TrueType;
 }
 impl Constructor<(RvalueRef<Self>,)> for Chunk {
     fn construct(__return: Ptr<Self>, __args: (RvalueRef<Self>,)) {

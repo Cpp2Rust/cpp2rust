@@ -14,8 +14,6 @@ pub fn test_0() {
     lvalue.write(2);
     assert!(({ ((*value.borrow()) == 2) }));
 }
-#[derive(TypeTraits)]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct p6_forward_like_Movable {
@@ -36,8 +34,6 @@ impl p6_forward_like_Movable {
         field!(other, value).write(0);
     }
 }
-#[derive(TypeTraits)]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct p6_forward_like_Holder {
@@ -91,7 +87,7 @@ pub fn test_3() {
     }));
     assert!((({ (*moved.borrow()).value } == 1) && ({ (*holder.borrow()).member.value } == 0)));
 }
-#[derive(TypeTraits, CppRecord, Destructible, TriviallyDestructible)]
+#[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct p9_move_Movable {
     #[offset(0)]
@@ -146,8 +142,6 @@ pub fn test_4() {
         })
     );
 }
-#[derive(TypeTraits)]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(12)]
 pub struct p10_forward_in_template_A {
@@ -213,9 +207,6 @@ pub fn test_7() {
     );
     assert!(({ (*a.borrow()).value } == 0));
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct p11_move_if_noexcept_NoexceptMove {
@@ -239,8 +230,6 @@ impl p11_move_if_noexcept_NoexceptMove {
         field!(other, value).write(0);
     }
 }
-#[derive(TypeTraits)]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct p11_move_if_noexcept_ThrowingMove {

@@ -18,8 +18,6 @@ thread_local!(
 thread_local!(
     pub static moves_3: Value<i32> = Rc::new(RefCell::new(0));
 );
-#[derive(TypeTraits)]
-#[is_copy_constructible]
 #[derive(CppRecord, Destructible, TriviallyDestructible)]
 #[byte_size(4)]
 pub struct Item {
@@ -56,9 +54,6 @@ pub fn argument_4(item: LvalueRef<Item>) -> LvalueRef<Item> {
     (*calls_0.with(Value::clone).borrow_mut()).prefix_inc();
     return LvalueRef::bind((item).clone());
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Copy, Clone, CppRecord, VaArg, TriviallyCopyable)]
 #[byte_size(4)]
 pub struct RefItem {

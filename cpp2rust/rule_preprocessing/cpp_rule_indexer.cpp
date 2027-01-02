@@ -528,6 +528,14 @@ public:
     return true;
   }
 
+  bool
+  VisitTemplateSpecializationTypeLoc(clang::TemplateSpecializationTypeLoc loc) {
+    if (auto *decl = loc.getTypePtr()->getTemplateName().getAsTemplateDecl()) {
+      Add(decl);
+    }
+    return true;
+  }
+
   llvm::json::Array Uses() const {
     return llvm::json::Array(
         std::vector<std::string>(uses_.begin(), uses_.end()));

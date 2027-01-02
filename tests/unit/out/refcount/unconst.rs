@@ -14,9 +14,6 @@ pub fn set_through_1(v: LvalueRef<Const<i32>>) {
     let v = v.const_cast();
     ({ set_0(LvalueRef::bind((v).clone())) });
 }
-#[derive(TypeTraits)]
-#[is_nothrow_move_constructible]
-#[is_copy_constructible]
 #[derive(Clone, CppRecord, VaArg, Trivial)]
 #[byte_size(12)]
 pub struct Object {
