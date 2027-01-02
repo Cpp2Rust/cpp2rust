@@ -20,6 +20,8 @@ static void test_fputc_fputs(void) {
   assert(fseek(fp, 0, SEEK_SET) == 0);
   assert(fread(buf + 1, 1, (size_t)buf[0], fp) == 2);
   assert(memcmp(buf, "\2AB", 3) == 0);
+  assert(fprintf(fp, "%d", 7) < 0);
+  assert(ferror(fp));
   assert(fclose(fp) == 0);
   assert(unlink(path) == 0);
 }
@@ -138,6 +140,7 @@ static void test_setvbuf(void) {
   assert(fp != NULL);
   assert(setvbuf(fp, NULL, _IONBF, 0) == 0);
   assert(fputs("x", fp) >= 0);
+  assert(fprintf(fp, "%d", 42) == 2);
   assert(fclose(fp) == 0);
   assert(unlink(path) == 0);
 }
