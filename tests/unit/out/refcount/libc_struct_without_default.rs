@@ -15,7 +15,6 @@ use std::rc::{Rc, Weak};
 pub struct UserDefined {
     #[offset(0)]
     #[byte_size(4)]
-    #[array_len(1)]
     pub a: Box<[i32]>,
     #[offset(8)]
     #[byte_size(24)]

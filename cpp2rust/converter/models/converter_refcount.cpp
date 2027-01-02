@@ -777,15 +777,7 @@ static std::vector<uint64_t> GetArrayLengths(const clang::ASTContext &ctx,
       lengths.push_back(0);
       return lengths;
     }
-    auto *array =
-        llvm::dyn_cast_or_null<clang::ClassTemplateSpecializationDecl>(
-            type->getAsCXXRecordDecl());
-    if (!IsStdDecl(array, "array")) {
-      return lengths;
-    }
-    auto &args = array->getTemplateArgs();
-    lengths.push_back(args[1].getAsIntegral().getZExtValue());
-    type = args[0].getAsType();
+    return lengths;
   }
 }
 

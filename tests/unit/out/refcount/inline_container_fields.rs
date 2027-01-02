@@ -56,7 +56,6 @@ pub struct State {
     pub grid: Box<[Box<[i32]>]>,
     #[offset(28)]
     #[byte_size(12)]
-    #[array_len(3)]
     pub arr: Box<[i32]>,
     #[offset(40)]
     #[byte_size(24)]
