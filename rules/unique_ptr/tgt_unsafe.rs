@@ -95,26 +95,26 @@ fn f15<'a, T1>(
     a0
 }
 
-fn f17<T1>(a0: &mut Option<Box<T1>>) -> *mut T1 {
+fn f17<T1>(a0: &Option<Box<T1>>) -> *mut T1 {
     a0.as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const T1 as *mut T1)
 }
 
-fn f18<T1>(a0: &mut Option<Box<T1>>) -> *mut T1 {
+fn f18<T1>(a0: &Option<Box<T1>>) -> *mut T1 {
     a0.as_deref()
         .map_or(::std::ptr::null_mut(), |v| v as *const T1 as *mut T1)
 }
 
-unsafe fn f19<T1>(a0: &mut Option<Box<[T1]>>, a1: usize) -> *mut T1 {
+unsafe fn f19<T1>(a0: &Option<Box<[T1]>>, a1: usize) -> *mut T1 {
     a0.as_deref()
         .map_or(::std::ptr::null_mut(), |s| s.as_ptr() as *mut T1)
         .add(a1)
 }
 
-fn f20<T1>(a0: &mut Option<Box<T1>>) -> bool {
+fn f20<T1>(a0: &Option<Box<T1>>) -> bool {
     a0.is_none()
 }
 
-fn f21<T1>(a0: &mut Option<Box<T1>>) -> bool {
+fn f21<T1>(a0: &Option<Box<T1>>) -> bool {
     a0.is_some()
 }

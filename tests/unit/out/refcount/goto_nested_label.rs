@@ -12,16 +12,16 @@ pub fn scan_0(mut n: i32) -> i32 {
         let mut i: i32 = 0;
         'loop_: while (i < n) {
             'for_body: {
-                let mut j: i32 = 0_i32;
+                let j: Value<i32> = Rc::new(RefCell::new(0_i32));
                 goto_block!({
                     '__entry: {
-                        j = 0;
-                        'loop_: while (j < 10) {
-                            if (j == 5) {
+                        *j.borrow_mut() = 0;
+                        'loop_: while ((*j.borrow()) < 10) {
+                            if ((*j.borrow()) == 5) {
                                 goto!('next);
                             }
                             total += 1;
-                            j.postfix_inc();
+                            (*j.borrow_mut()).postfix_inc();
                         }
                         total += 100;
                     }

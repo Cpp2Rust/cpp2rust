@@ -92,10 +92,10 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_0: RandomAccessIterator<Lt> = ZeroInitialization::zero_init());
         temporary!(__tmp_1: RandomAccessIterator<Lt> = ZeroInitialization::zero_init());
         {
-            let __first = (temporary!(__tmp_0 = CxxVector::begin((&mut lts).bind_lvalue())))
+            let __first = (temporary!(__tmp_0 = (lts).begin()))
                 .bind_parameter_object()
                 .as_ptr();
-            let __last = (temporary!(__tmp_1 = CxxVector::end((&mut lts).bind_lvalue())))
+            let __last = (temporary!(__tmp_1 = (lts).end()))
                 .bind_parameter_object()
                 .as_ptr();
             let mut __n: isize = 0;
@@ -133,9 +133,8 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        (((((*CxxVector::element((&mut lts).bind_lvalue(), (0_usize))).v) == (1))
-            && (((*CxxVector::element((&mut lts).bind_lvalue(), (1_usize))).v) == (2)))
-            && (((*CxxVector::element((&mut lts).bind_lvalue(), (2_usize))).v) == (3)))
+        (((((*(lts).element((0_usize))).v) == (1)) && (((*(lts).element((1_usize))).v) == (2)))
+            && (((*(lts).element((2_usize))).v) == (3)))
     );
     object!(eqs, (CxxVector<Eq>), |eqs| Constructor::construct(
         (eqs),
@@ -154,10 +153,10 @@ unsafe fn main_0() -> i32 {
         assert!(
             (((*Indirection::indirection(
                 (temporary!(__tmp_2, {
-                    let __it = (temporary!(__tmp_3 = CxxVector::begin((&mut eqs).bind_lvalue())))
+                    let __it = (temporary!(__tmp_3 = (eqs).begin()))
                         .bind_parameter_object()
                         .as_ptr();
-                    let __last = (temporary!(__tmp_4 = CxxVector::end((&mut eqs).bind_lvalue())))
+                    let __last = (temporary!(__tmp_4 = (eqs).end()))
                         .bind_parameter_object()
                         .as_ptr();
                     while NotEqualComparable::is_not_equal(
@@ -165,7 +164,7 @@ unsafe fn main_0() -> i32 {
                         __last.bind_lvalue_const(),
                     ) && !Cpp17EqualityComparable::is_equal(
                         Indirection::indirection(__it.bind_lvalue_const()),
-                        (&(two)).bind_lvalue_const(),
+                        (&two).bind_lvalue_const(),
                     ) {
                         PrefixIncrement::prefix_increment(__it.bind_lvalue());
                     }
@@ -184,10 +183,10 @@ unsafe fn main_0() -> i32 {
         assert!(
             (Cpp17EqualityComparable::is_equal(
                 (temporary!(__tmp_5, {
-                    let __it = (temporary!(__tmp_6 = CxxVector::begin((&mut eqs).bind_lvalue())))
+                    let __it = (temporary!(__tmp_6 = (eqs).begin()))
                         .bind_parameter_object()
                         .as_ptr();
-                    let __last = (temporary!(__tmp_7 = CxxVector::end((&mut eqs).bind_lvalue())))
+                    let __last = (temporary!(__tmp_7 = (eqs).end()))
                         .bind_parameter_object()
                         .as_ptr();
                     while NotEqualComparable::is_not_equal(
@@ -195,14 +194,14 @@ unsafe fn main_0() -> i32 {
                         __last.bind_lvalue_const(),
                     ) && !Cpp17EqualityComparable::is_equal(
                         Indirection::indirection(__it.bind_lvalue_const()),
-                        (&(nine)).bind_lvalue_const(),
+                        (&nine).bind_lvalue_const(),
                     ) {
                         PrefixIncrement::prefix_increment(__it.bind_lvalue());
                     }
                     Constructor::construct((&raw mut __tmp_5), (__it.bind_rvalue(),));
                 }))
                 .bind_lvalue_const(),
-                (&mut (CxxVector::end((&mut eqs).bind_lvalue()))).bind_lvalue_const()
+                (&mut ((eqs).end())).bind_lvalue_const()
             ))
         )
     };
@@ -218,10 +217,10 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_8: RandomAccessIterator<Cmp> = ZeroInitialization::zero_init());
         temporary!(__tmp_9: RandomAccessIterator<Cmp> = ZeroInitialization::zero_init());
         {
-            let __first = (temporary!(__tmp_8 = CxxVector::begin((&mut cmps).bind_lvalue())))
+            let __first = (temporary!(__tmp_8 = (cmps).begin()))
                 .bind_parameter_object()
                 .as_ptr();
-            let __last = (temporary!(__tmp_9 = CxxVector::end((&mut cmps).bind_lvalue())))
+            let __last = (temporary!(__tmp_9 = (cmps).end()))
                 .bind_parameter_object()
                 .as_ptr();
             let mut __n: isize = 0;
@@ -259,8 +258,7 @@ unsafe fn main_0() -> i32 {
         }
     };
     assert!(
-        ((((*CxxVector::element((&mut cmps).bind_lvalue(), (0_usize))).v) == (1))
-            && (((*CxxVector::element((&mut cmps).bind_lvalue(), (2_usize))).v) == (3)))
+        ((((*(cmps).element((0_usize))).v) == (1)) && (((*(cmps).element((2_usize))).v) == (3)))
     );
     let mut three: Cmp = Cmp { v: 3 };
     {
@@ -270,10 +268,10 @@ unsafe fn main_0() -> i32 {
         assert!(
             (((*Indirection::indirection(
                 (temporary!(__tmp_10, {
-                    let __it = (temporary!(__tmp_11 = CxxVector::begin((&mut cmps).bind_lvalue())))
+                    let __it = (temporary!(__tmp_11 = (cmps).begin()))
                         .bind_parameter_object()
                         .as_ptr();
-                    let __last = (temporary!(__tmp_12 = CxxVector::end((&mut cmps).bind_lvalue())))
+                    let __last = (temporary!(__tmp_12 = (cmps).end()))
                         .bind_parameter_object()
                         .as_ptr();
                     while NotEqualComparable::is_not_equal(
@@ -281,7 +279,7 @@ unsafe fn main_0() -> i32 {
                         __last.bind_lvalue_const(),
                     ) && !Cpp17EqualityComparable::is_equal(
                         Indirection::indirection(__it.bind_lvalue_const()),
-                        (&(three)).bind_lvalue_const(),
+                        (&three).bind_lvalue_const(),
                     ) {
                         PrefixIncrement::prefix_increment(__it.bind_lvalue());
                     }
@@ -305,10 +303,10 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_13: RandomAccessIterator<Free> = ZeroInitialization::zero_init());
         temporary!(__tmp_14: RandomAccessIterator<Free> = ZeroInitialization::zero_init());
         {
-            let __first = (temporary!(__tmp_13 = CxxVector::begin((&mut frees).bind_lvalue())))
+            let __first = (temporary!(__tmp_13 = (frees).begin()))
                 .bind_parameter_object()
                 .as_ptr();
-            let __last = (temporary!(__tmp_14 = CxxVector::end((&mut frees).bind_lvalue())))
+            let __last = (temporary!(__tmp_14 = (frees).end()))
                 .bind_parameter_object()
                 .as_ptr();
             let mut __n: isize = 0;
@@ -345,7 +343,7 @@ unsafe fn main_0() -> i32 {
             }
         }
     };
-    assert!((((*CxxVector::element((&mut frees).bind_lvalue(), (0_usize))).v) == (1)));
+    assert!((((*(frees).element((0_usize))).v) == (1)));
     let mut ftwo: Free = Free { v: 2 };
     {
         temporary!(__tmp_16: RandomAccessIterator<Free> = ZeroInitialization::zero_init());
@@ -354,20 +352,18 @@ unsafe fn main_0() -> i32 {
         assert!(
             (((*Indirection::indirection(
                 (temporary!(__tmp_15, {
-                    let __it =
-                        (temporary!(__tmp_16 = CxxVector::begin((&mut frees).bind_lvalue())))
-                            .bind_parameter_object()
-                            .as_ptr();
-                    let __last =
-                        (temporary!(__tmp_17 = CxxVector::end((&mut frees).bind_lvalue())))
-                            .bind_parameter_object()
-                            .as_ptr();
+                    let __it = (temporary!(__tmp_16 = (frees).begin()))
+                        .bind_parameter_object()
+                        .as_ptr();
+                    let __last = (temporary!(__tmp_17 = (frees).end()))
+                        .bind_parameter_object()
+                        .as_ptr();
                     while NotEqualComparable::is_not_equal(
                         __it.bind_lvalue_const(),
                         __last.bind_lvalue_const(),
                     ) && !Cpp17EqualityComparable::is_equal(
                         Indirection::indirection(__it.bind_lvalue_const()),
-                        (&(ftwo)).bind_lvalue_const(),
+                        (&ftwo).bind_lvalue_const(),
                     ) {
                         PrefixIncrement::prefix_increment(__it.bind_lvalue());
                     }

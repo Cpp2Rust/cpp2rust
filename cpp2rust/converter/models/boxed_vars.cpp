@@ -13,15 +13,30 @@
 
 #include "converter/converter_lib.h"
 #include "converter/mapper.h"
+#include "converter/rules/decls.h"
 #include "converter/rules/registry.h"
 
 namespace cpp2rust {
 namespace {
+// Whether decl is a local object that is constructed by a rule that only needs
+// access to it, e.g., a std::vector.
+bool IsConstructedWithAccess(clang::ASTContext &ctx,
+                             const clang::VarDecl *decl) {
+  return decl->isLocalVarDecl() && decl->hasLocalStorage() && decl->hasInit() &&
+         !clang::isa<clang::DecompositionDecl>(decl) &&
+         decl->getType()->isRecordType() &&
+         RuleRegistry::ConstructsWithAccess(ctx, decl->getInit()) &&
+         !ReferencesVar(decl->getInit(), decl);
+}
+
 // Whether decl may be stored without a Value, if its address is not taken:
 // scalars, arrays of non-arrays, user-defined structs, and iterators
 // translated to pointers, unless they have a destructor, which is called with
-// a pointer to them.
+// a pointer to them, and objects that rules only need access to.
 bool CanUnbox(clang::ASTContext &ctx, const clang::VarDecl *decl) {
+  if (IsConstructedWithAccess(ctx, decl)) {
+    return true;
+  }
   auto type = GetConvertedVarType(decl);
   if (TypeNeedsDestruction(type)) {
     return false;
@@ -44,9 +59,12 @@ bool CanUnbox(clang::ASTContext &ctx, const clang::VarDecl *decl) {
          !IsVaListType(decl->getType());
 }
 
+// An object is also translated to itself when a member of its base class is
+// used, e.g., std::vector::get_allocator in libstdc++.
 template <typename E> E *IgnoreNoOpCasts(E *expr) {
   while (auto *cast = clang::dyn_cast<clang::ImplicitCastExpr>(expr)) {
-    if (cast->getCastKind() != clang::CK_NoOp) {
+    if (cast->getCastKind() != clang::CK_NoOp &&
+        cast->getCastKind() != clang::CK_UncheckedDerivedToBase) {
       break;
     }
     expr = cast->getSubExpr();
@@ -105,8 +123,11 @@ class AddressTakenVisitor
 public:
   AddressTakenVisitor(clang::ASTContext &ctx,
                       std::unordered_set<const clang::VarDecl *> &vars,
-                      std::unordered_set<const clang::VarDecl *> &iterators)
-      : ctx_(ctx), address_taken_(vars), range_iterators_(iterators) {}
+                      std::unordered_set<const clang::VarDecl *> &iterators,
+                      std::vector<const clang::VarDecl *> &objects,
+                      llvm::ArrayRef<RuleRegistry::RequirementImpl> reqs)
+      : ctx_(ctx), address_taken_(vars), range_iterators_(iterators),
+        objects_(objects), requirements_(reqs) {}
 
   bool VisitCXXForRangeStmt(clang::CXXForRangeStmt *stmt) {
     for (auto *iterator : {stmt->getBeginStmt(), stmt->getEndStmt()}) {
@@ -114,6 +135,12 @@ public:
         range_iterators_.insert(
             clang::cast<clang::VarDecl>(iterator->getSingleDecl()));
       }
+    }
+    auto *range =
+        clang::cast<clang::VarDecl>(stmt->getRangeStmt()->getSingleDecl());
+    if (IsAliasOfInit(ctx_, range) && BorrowsRange(stmt->getBeginStmt()) &&
+        BorrowsRange(stmt->getEndStmt())) {
+      AddValueUse(range->getInit());
     }
     AddDiscardedUse(stmt->getBody());
     return true;
@@ -137,13 +164,20 @@ public:
         expr->isSemanticForm() ? expr : expr->getSemanticForm(), queue);
   }
 
+  // The bound of an array is a constant, so the variables in it aren't used.
+  bool TraverseConstantArrayTypeLoc(clang::ConstantArrayTypeLoc loc, bool) {
+    return TraverseTypeLoc(loc.getElementLoc());
+  }
+
   bool TraverseDecltypeTypeLoc(clang::DecltypeTypeLoc, bool) { return true; }
 
   bool TraverseDecltypeType(clang::DecltypeType *, bool) { return true; }
 
   bool VisitVarDecl(clang::VarDecl *decl) {
-    if (decl->isLocalVarDecl() && decl->hasInit() &&
-        BuildsInStorage(decl->getInit())) {
+    if (IsConstructedWithAccess(ctx_, decl)) {
+      objects_.push_back(decl);
+    } else if (decl->isLocalVarDecl() && decl->hasInit() &&
+               BuildsInStorage(decl->getInit())) {
       AddressTaken(decl);
     }
     return true;
@@ -207,8 +241,18 @@ public:
   }
 
   bool VisitCompoundStmt(clang::CompoundStmt *stmt) {
+    bool hoists_decls = CompoundHasTopLevelLabel(stmt);
     for (auto *child : stmt->body()) {
       AddDiscardedUse(child);
+      // Objects declared before others are constructed are assigned later.
+      if (auto *decls = clang::dyn_cast<clang::DeclStmt>(child);
+          decls && hoists_decls) {
+        for (auto *decl : decls->decls()) {
+          if (auto *var = clang::dyn_cast<clang::VarDecl>(decl)) {
+            AddressTaken(var);
+          }
+        }
+      }
     }
     return true;
   }
@@ -355,6 +399,16 @@ private:
     // The use of the argument that the rule returns a reference to is that of
     // the reference.
     auto *referenced = RuleRegistry::GetReferencedArg(ctx_, expr);
+    auto evaluated = all_args;
+    // The object that forwarded arguments construct is built from their values.
+    if (auto *impl = RuleRegistry::GetForwardedTo(requirements_, expr)) {
+      if (auto *object = RuleRegistry::BuildForwardedObject(
+              ctx_, *impl, expr,
+              llvm::ArrayRef(all_args).drop_front(rule->params.size()))) {
+        TraverseStmt(object);
+        all_args.resize(rule->params.size());
+      }
+    }
     for (unsigned i = 0; i < all_args.size(); ++i) {
       // A glvalue argument is bound to a reference.
       if (bound[i] || i >= rule->params.size()) {
@@ -366,6 +420,18 @@ private:
       auto *arg = IgnoreNoOpCasts(all_args[i]);
       if (auto *init = RuleRegistry::BuildParamConversion(ctx_, expr, i, arg)) {
         TraverseStmt(init);
+        continue;
+      }
+      if (rule->params[i].accepts_pointer) {
+        if (all_args[i] != referenced &&
+            CanBorrowArg(expr, *rule, evaluated, i)) {
+          AddValueUse(arg, /*write=*/true);
+        }
+        continue;
+      }
+      // The object that a conditional selects is borrowed through a pointer.
+      if (clang::isa<clang::ConditionalOperator>(arg->IgnoreParens()) &&
+          arg->isLValue() && rule->params[i].type.starts_with('&')) {
         continue;
       }
       auto *record = arg->getType()->getAsRecordDecl();
@@ -389,11 +455,44 @@ private:
     }
   }
 
+  // Whether stmt declares an iterator returned by a rule that borrows the
+  // range, e.g., that of std::vector::begin.
+  bool BorrowsRange(const clang::DeclStmt *stmt) {
+    if (!stmt) {
+      return false;
+    }
+    auto *init = RuleDecls::SkipImplicit(
+        clang::cast<clang::VarDecl>(stmt->getSingleDecl())->getInit());
+    auto *call = clang::dyn_cast<clang::CXXMemberCallExpr>(init);
+    auto *rule = call ? RuleRegistry::GetExprRule(ctx_, call) : nullptr;
+    return rule && !rule->takesAddress(ctx_, call, 0,
+                                       call->getImplicitObjectArgument());
+  }
+
+  // Whether argument i can stay borrowed while the others are evaluated: those
+  // that refer to it are evaluated first, unless they are objects, which the
+  // rule may refer to.
+  bool CanBorrowArg(clang::Expr *expr, const TranslationRule::ExprRule &rule,
+                    llvm::ArrayRef<clang::Expr *> args, unsigned i) {
+    for (unsigned j = 0; j < args.size(); ++j) {
+      if (j != i && ReferToCommonVar(args[i], args[j]) &&
+          (j >= rule.params.size() || args[j]->getType()->isRecordType() ||
+           (args[j]->isGLValue() &&
+            rule.takesAddress(ctx_, expr, j, args[j])))) {
+        return false;
+      }
+    }
+    return true;
+  }
+
   // An element of an array or vector, or a field of a struct, is accessed
   // without making a pointer to it.
   void AddValueUse(const clang::Expr *expr, bool write = false) {
     expr =
         IgnoreNoOpCasts(IgnoreTransparentStdCall(ctx_, expr)->IgnoreParens());
+    if (clang::isa<clang::CallExpr>(expr) && !write) {
+      RuleRegistry::SetOnlyRead(expr);
+    }
     if (auto *op = clang::dyn_cast<clang::UnaryOperator>(expr);
         op && op->isPrefix() && op->isIncrementDecrementOp()) {
       AddValueUse(op->getSubExpr(), /*write=*/true);
@@ -475,14 +574,25 @@ private:
   clang::ASTContext &ctx_;
   std::unordered_set<const clang::VarDecl *> &address_taken_;
   std::unordered_set<const clang::VarDecl *> &range_iterators_;
+  std::vector<const clang::VarDecl *> &objects_;
+  llvm::ArrayRef<RuleRegistry::RequirementImpl> requirements_;
   // The references to variables that only access their value.
   std::unordered_set<const clang::DeclRefExpr *> value_uses_;
 };
 } // namespace
 
-BoxedVars::BoxedVars(clang::ASTContext &ctx) : ctx_(ctx) {
-  AddressTakenVisitor(ctx, address_taken_, range_iterators_)
+BoxedVars::BoxedVars(clang::ASTContext &ctx,
+                     llvm::ArrayRef<RuleRegistry::RequirementImpl> requirements)
+    : ctx_(ctx) {
+  std::vector<const clang::VarDecl *> objects;
+  AddressTakenVisitor(ctx, address_taken_, range_iterators_, objects,
+                      requirements)
       .TraverseDecl(ctx.getTranslationUnitDecl());
+  for (auto *object : objects) {
+    if (!contains(object)) {
+      RuleRegistry::SetBorrowed(object);
+    }
+  }
 }
 
 bool BoxedVars::contains(const clang::VarDecl *decl) const {

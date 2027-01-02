@@ -526,11 +526,11 @@ unsafe fn main_0() -> i32 {
     );
     let mut changed: Map<i32, (i32, i32)> = Map::new();
     let _dtor_changed = DestroyGuard::new(&raw mut changed);
-    (*(changed).subscript(&(key), || 0_i32)) = 10;
+    (*(changed).subscript((&key), || 0_i32)) = 10;
     let mut effects: i32 = 0;
     let mut erased: (BidirectionalIterator<(i32, i32)>, bool) = {
         let __args = {
-            (changed).erase_key(&(key));
+            (changed).erase_key((&key));
             (*effects.prefix_inc())
         };
         (changed).try_emplace((key), || {
@@ -544,7 +544,7 @@ unsafe fn main_0() -> i32 {
     );
     let mut updated: (BidirectionalIterator<(i32, i32)>, bool) = {
         let __args = {
-            (*(changed).subscript(&(key), || 0_i32)).prefix_inc();
+            (*(changed).subscript((&key), || 0_i32)).prefix_inc();
             (*effects.prefix_inc())
         };
         (changed).try_emplace((key), || {
@@ -589,7 +589,7 @@ unsafe fn main_0() -> i32 {
                             (&mut __end3).bind_lvalue_const(),
                         ) {
                             let mut k: i32 = (*__begin3);
-                            (*(values).subscript(&(k), || 0_i32)) = 42;
+                            (*(values).subscript((&k), || 0_i32)) = 42;
                         }
                     }
                 }
@@ -664,7 +664,7 @@ unsafe fn main_0() -> i32 {
                     ) {
                         let mut k: i32 = (*__begin2);
                         assert!(
-                            ((*(values).subscript(&(k), || 0_i32))
+                            ((*(values).subscript((&k), || 0_i32))
                                 == (if (hit != 0) {
                                     42
                                 } else {
@@ -699,7 +699,7 @@ unsafe fn main_0() -> i32 {
                                     ) {
                                         let mut k: i32 = (*__begin4);
                                         (*(selected)
-                                            .subscript(&(k), || <Item>::default_constructed()))
+                                            .subscript((&k), || <Item>::default_constructed()))
                                         .value = 42;
                                     }
                                 }
@@ -895,7 +895,7 @@ unsafe fn main_0() -> i32 {
                             (&mut __end3).bind_lvalue_const(),
                         ) {
                             let mut k: i32 = (*__begin3);
-                            (*(values).subscript(&(k), || 0_i32)) = 42;
+                            (*(values).subscript((&k), || 0_i32)) = 42;
                         }
                     }
                 }
@@ -989,7 +989,7 @@ unsafe fn main_0() -> i32 {
                                         })
                                     };
                                     value = (*(*(references)
-                                        .subscript(&(key), || <Held>::default_constructed()))
+                                        .subscript((&key), || <Held>::default_constructed()))
                                     .ptr)
                                 }
                             };
@@ -1055,7 +1055,7 @@ unsafe fn main_0() -> i32 {
                                         })
                                     };
                                     value = (*(*(arrays)
-                                        .subscript(&(key), || <Held>::default_constructed()))
+                                        .subscript((&key), || <Held>::default_constructed()))
                                     .ptr
                                     .offset((1) as isize))
                                 }
@@ -1090,7 +1090,7 @@ unsafe fn main_0() -> i32 {
                             (&mut __end3).bind_lvalue_const(),
                         ) {
                             let mut k: i32 = (*__begin3);
-                            (*(values).subscript(&(k), || 0_i32)) = 42;
+                            (*(values).subscript((&k), || 0_i32)) = 42;
                         }
                     }
                 }
@@ -1221,7 +1221,7 @@ unsafe fn main_0() -> i32 {
                     ) {
                         let mut k: i32 = (*__begin2);
                         assert!(
-                            ((*(values).subscript(&(k), || 0_i32))
+                            ((*(values).subscript((&k), || 0_i32))
                                 == (if (hit != 0) {
                                     42
                                 } else {
@@ -1291,7 +1291,7 @@ unsafe fn main_0() -> i32 {
                                         })
                                     };
                                     value = (*(*(references)
-                                        .subscript(&(key), || <Held>::default_constructed()))
+                                        .subscript((&key), || <Held>::default_constructed()))
                                     .ptr)
                                 }
                             };
@@ -1335,7 +1335,7 @@ unsafe fn main_0() -> i32 {
                                         })
                                     };
                                     value = (*(*(owners)
-                                        .subscript(&(key), || <Held>::default_constructed()))
+                                        .subscript((&key), || <Held>::default_constructed()))
                                     .ptr)
                                 }
                             };
@@ -1691,7 +1691,7 @@ impl
         let args = (args.as_ptr() as *mut Vec<libc::c_char>);
         &({
             let __p: *mut Vec<libc::c_char> = (p as *mut ::libc::c_void).cast();
-            (__p).write(std::mem::replace(&mut (*args), vec![0]));
+            (__p).write(std::mem::replace((&mut (*args)), vec![0]));
             __p
         });
     }

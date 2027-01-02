@@ -119,9 +119,10 @@ derivable standard traits (`Copy`, `Clone`, `Debug`, `Default`, `PartialEq`,
 `Eq`, `PartialOrd`, `Ord`, `Hash`) the mapped type implements. A placeholder
 still `unknown` after this phase fails the build.
 
-The preprocessor assumes the `rules` crate is buildable, which the earlier
-`cargo build` of the crate ensures; errors from the in-process compilation are
-therefore only reported as a warning.
+This phase also checks that rules follow the [conventions](./conventions.md),
+against the C++ signatures that the C++ side records in its index. All the
+violations of a module are reported at once, and fail the build, as do the
+errors of the in-process compilation.
 
 The result is one `ir_<model>.json` per input file, keyed by rule name. The
 output file name is derived from the input file name (`tgt_unsafe.rs` becomes

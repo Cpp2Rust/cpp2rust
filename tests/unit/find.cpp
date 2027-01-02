@@ -8,6 +8,16 @@ struct P {
   bool operator==(const P &o) const { return x == o.x; }
 };
 
+void find_and_fill_scalars() {
+  int x = 6;
+  std::vector<int> v(4);
+  std::fill(v.begin(), v.end(), x);
+  v[2] = 1;
+  x = 1;
+  assert(std::find(v.begin(), v.end(), x) == v.begin() + 2);
+  assert(std::find(v.begin(), v.end(), v[3]) == v.begin());
+}
+
 int main() {
   std::vector<int> v;
   v.push_back(1);
@@ -32,5 +42,6 @@ int main() {
   assert(std::find(w.begin() + 2, w.begin() + 4, 5) == w.begin() + 4);
   std::vector<P> p = {P{0}, P{1}, P{2}};
   assert(std::find(p.begin(), p.end(), P{1}) == p.begin() + 1);
+  find_and_fill_scalars();
   return 0;
 }

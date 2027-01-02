@@ -30,11 +30,11 @@ pub unsafe fn test_2() {
         )
     ));
     let cvec: *const CxxVector<i32> = &vec_;
-    CxxVector::push_back_rvalue(
+    CxxVector::push_back(
         (&raw const (*cvec) as *mut CxxVector<i32>).bind_lvalue(),
-        (&mut (2)).bind_rvalue(),
+        (2),
     );
-    assert!(((CxxVector::size((&mut vec_).bind_lvalue_const())) == (2_usize)));
+    assert!((((vec_).size()) == (2_usize)));
 }
 pub fn main() {
     unsafe {

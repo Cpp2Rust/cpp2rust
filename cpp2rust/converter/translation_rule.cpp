@@ -43,6 +43,8 @@ TypeInfo ParseTypeInfoJSON(const llvm::json::Object &obj) {
     info.generic = *v;
   if (auto v = obj.getBoolean("is_parameter_object"))
     info.is_parameter_object = *v;
+  if (auto v = obj.getBoolean("accepts_pointer"))
+    info.accepts_pointer = *v;
   if (auto marker = obj.getString("reference_marker")) {
     info.reference_marker =
         llvm::StringSwitch<std::optional<ReferenceMarker>>(*marker)
@@ -94,6 +96,7 @@ ParsePlaceholderFragmentJSON(const llvm::json::Object &obj) {
       (unsigned)*obj.getInteger("arg"),
       ParseAccessJSON(*access),
       obj.getBoolean("is_index_base").value_or(false),
+      obj.getBoolean("by_ref").value_or(false),
       obj.getBoolean("conditional").value_or(false),
   };
 }
@@ -330,6 +333,35 @@ void ExprRule::dump() const {
   }
 }
 
+std::optional<unsigned> ExprRule::assignedParam() const {
+  auto *base = refExprBase();
+  if (base ? refExprOperand()->size() > 1 : multi_statement) {
+    return std::nullopt;
+  }
+  auto statement = base ? refExprEffect() : llvm::ArrayRef(body);
+  if (statement.size() < 2) {
+    return std::nullopt;
+  }
+  auto *ph = std::get_if<PlaceholderFragment>(&statement[0]);
+  auto *text = std::get_if<TextFragment>(&statement[1]);
+  if (!ph || ph->by_ref || !text || !text->text.starts_with(kAssignment)) {
+    return std::nullopt;
+  }
+  unsigned statements = 0;
+  bool used =
+      AnyFragment(statement.drop_front(), [&](const BodyFragment &frag) {
+        if (auto *text = std::get_if<TextFragment>(&frag)) {
+          statements += llvm::count(text->text, ';');
+        }
+        auto *other = std::get_if<PlaceholderFragment>(&frag);
+        return other && other->n == ph->n;
+      });
+  if (used || statements > 1) {
+    return std::nullopt;
+  }
+  return ph->n;
+}
+
 bool ExprRule::usesRet() const {
   return AnyFragment(body, [](const BodyFragment &frag) {
     return std::holds_alternative<RetFragment>(frag);
@@ -481,6 +513,13 @@ bool ExprRule::isFlatExpression() const {
   });
 }
 
+bool ExprRule::returnsMarker(clang::ASTContext &ctx,
+                             const clang::Expr *call) const {
+  return call->isGLValue() && !return_type.is_pointer() &&
+         !return_type.is_reference && !returns_place &&
+         !return_type.type.empty() && !RuleRegistry::ReturnsObject(ctx, call);
+}
+
 bool ExprRule::takesAddress(clang::ASTContext &ctx, const clang::Expr *expr,
                             unsigned i, const clang::Expr *arg) const {
   if (i >= params.size()) {
@@ -539,6 +578,8 @@ void TypeInfo::dump() const {
     log() << " [" << GetBindMethod(*reference_marker) << ']';
   if (is_parameter_object)
     log() << " [parameter_object]";
+  if (accepts_pointer)
+    log() << " [accepts_pointer]";
   for (const auto &d : derives)
     log() << " +" << d;
 }

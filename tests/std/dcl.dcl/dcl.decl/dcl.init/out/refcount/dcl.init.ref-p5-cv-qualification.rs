@@ -23,7 +23,7 @@ pub fn which_1(_a0: LvalueRef<i32>) -> i32 {
     return 1;
 }
 pub fn which_2(_a0: LvalueRef<Const<i32>>) -> i32 {
-    let _a0 = _a0.as_pointer();
+    let _a0 = _a0.const_cast();
     return 2;
 }
 pub fn which_3(_a0: LvalueRef<Volatile<i32>>) -> i32 {
@@ -31,7 +31,7 @@ pub fn which_3(_a0: LvalueRef<Volatile<i32>>) -> i32 {
     return 3;
 }
 pub fn which_4(_a0: LvalueRef<Const<Volatile<i32>>>) -> i32 {
-    let _a0 = _a0.as_pointer();
+    let _a0 = _a0.const_cast();
     return 4;
 }
 pub fn test_5() {

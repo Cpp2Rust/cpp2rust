@@ -91,9 +91,7 @@ public:
   void SetSema(clang::Sema &sema) { sema_ = &sema; }
 
   void SetRequirements(
-      const std::vector<RuleRegistry::RequirementImpl> &requirements) {
-    requirements_ = &requirements;
-  }
+      const std::vector<RuleRegistry::RequirementImpl> &requirements);
 
   auto &GetSema() {
     assert(sema_ && "sema_ should already be set");
@@ -423,6 +421,14 @@ public:
                     clang::Expr *expr, llvm::ArrayRef<clang::Expr *> args,
                     TempMaterializationCtx *ctx);
 
+  // Converts the statements of a rule. An assignment to an argument is
+  // converted like one of the C++ code.
+  std::string ConvertRuleStatements(
+      const TranslationRule::ExprRule &rule,
+      llvm::ArrayRef<TranslationRule::BodyFragment> statements,
+      llvm::ArrayRef<clang::TemplateArgument> bindings, clang::Expr *expr,
+      llvm::ArrayRef<clang::Expr *> args, TempMaterializationCtx *ctx);
+
   std::string
   ConvertGenericCall(const TranslationRule::GenericCallFragment &call,
                      llvm::ArrayRef<clang::TemplateArgument> bindings,
@@ -481,6 +487,7 @@ public:
     bool maps_to_rust_ptr;
     bool declared_in_rule_as_rust_ptr;
     bool is_index_base;
+    bool by_ref = false;
 
     bool needs_materialization() const {
       return materialize_ctx && materialize_idx >= 0 &&
@@ -717,6 +724,9 @@ public:
   // Emits `lhs = value`, where value is the result of a compound assignment
   // to lhs, and then the value of lhs, if used. rhs is the right operand of
   // the compound assignment, or null if it has already been evaluated.
+  // Assigns the value rhs to lhs, which is evaluated after it.
+  virtual void EmitSetOrAssign(clang::Expr *lhs, std::string_view rhs);
+
   virtual void EmitCompoundSetOrAssign(clang::Expr *lhs, clang::Expr *rhs,
                                        std::string_view value);
 

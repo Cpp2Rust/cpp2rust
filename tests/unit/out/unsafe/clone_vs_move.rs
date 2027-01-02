@@ -101,7 +101,7 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
             'for_body: {
-                CxxVector::push_back((&mut v1).bind_lvalue(), (&mut i).bind_lvalue_const());
+                CxxVector::push_back((&mut v1).bind_lvalue(), (i));
             }
             i.prefix_inc();
         }
@@ -114,7 +114,7 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
             'for_body: {
-                assert!(((*CxxVector::element((&mut v2).bind_lvalue(), (i as usize))) == (i)));
+                assert!(((*(v2).element((i as usize))) == (i)));
             }
             i.prefix_inc();
         }
@@ -123,7 +123,7 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
             'for_body: {
-                (*CxxVector::element((&mut v2).bind_lvalue(), (i as usize))).prefix_inc();
+                (*(v2).element((i as usize))).prefix_inc();
             }
             i.prefix_inc();
         }
@@ -132,10 +132,8 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
             'for_body: {
-                assert!(
-                    ((*CxxVector::element((&mut v2).bind_lvalue(), (i as usize))) == ((i) + (1)))
-                );
-                assert!(((*CxxVector::element((&mut v1).bind_lvalue(), (i as usize))) == (i)));
+                assert!(((*(v2).element((i as usize))) == ((i) + (1))));
+                assert!(((*(v1).element((i as usize))) == (i)));
             }
             i.prefix_inc();
         }
@@ -151,7 +149,7 @@ unsafe fn main_0() -> i32 {
             'for_body: {
                 {
                     temporary!(__tmp_0: CxxVector<i32> = ZeroInitialization::zero_init());
-                    CxxVector::push_back_rvalue(
+                    CxxVector::push_back(
                         (&mut m1).bind_lvalue(),
                         (temporary!(
                             __tmp_0,
@@ -173,41 +171,17 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
             'for_body: {
-                assert!(
-                    ((CxxVector::size(
-                        (&mut *CxxVector::element((&mut m1).bind_lvalue(), (i as usize)))
-                            .bind_lvalue_const()
-                    )) == (10_usize))
-                );
-                assert!(
-                    ((CxxVector::size(
-                        (&mut *CxxVector::element((&mut m2).bind_lvalue(), (i as usize)))
-                            .bind_lvalue_const()
-                    )) == (10_usize))
-                );
+                assert!((((*(m1).element((i as usize))).size()) == (10_usize)));
+                assert!((((*(m2).element((i as usize))).size()) == (10_usize)));
                 {
                     let mut j: i32 = 0;
                     'loop_: while ((j) < (10)) {
                         'for_body: {
                             assert!(
-                                ((*CxxVector::element(
-                                    (&mut *CxxVector::element(
-                                        (&mut m1).bind_lvalue(),
-                                        (i as usize)
-                                    ))
-                                        .bind_lvalue(),
-                                    (j as usize)
-                                )) == (0))
+                                ((*(*(m1).element((i as usize))).element((j as usize))) == (0))
                             );
                             assert!(
-                                ((*CxxVector::element(
-                                    (&mut *CxxVector::element(
-                                        (&mut m2).bind_lvalue(),
-                                        (i as usize)
-                                    ))
-                                        .bind_lvalue(),
-                                    (j as usize)
-                                )) == (0))
+                                ((*(*(m2).element((i as usize))).element((j as usize))) == (0))
                             );
                         }
                         j.prefix_inc();
@@ -225,12 +199,7 @@ unsafe fn main_0() -> i32 {
                     let mut j: i32 = 0;
                     'loop_: while ((j) < (10)) {
                         'for_body: {
-                            (*CxxVector::element(
-                                (&mut *CxxVector::element((&mut m2).bind_lvalue(), (i as usize)))
-                                    .bind_lvalue(),
-                                (j as usize),
-                            ))
-                            .postfix_inc();
+                            (*(*(m2).element((i as usize))).element((j as usize))).postfix_inc();
                         }
                         j.prefix_inc();
                     }
@@ -243,41 +212,17 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
             'for_body: {
-                assert!(
-                    ((CxxVector::size(
-                        (&mut *CxxVector::element((&mut m1).bind_lvalue(), (i as usize)))
-                            .bind_lvalue_const()
-                    )) == (10_usize))
-                );
-                assert!(
-                    ((CxxVector::size(
-                        (&mut *CxxVector::element((&mut m2).bind_lvalue(), (i as usize)))
-                            .bind_lvalue_const()
-                    )) == (10_usize))
-                );
+                assert!((((*(m1).element((i as usize))).size()) == (10_usize)));
+                assert!((((*(m2).element((i as usize))).size()) == (10_usize)));
                 {
                     let mut j: i32 = 0;
                     'loop_: while ((j) < (10)) {
                         'for_body: {
                             assert!(
-                                ((*CxxVector::element(
-                                    (&mut *CxxVector::element(
-                                        (&mut m1).bind_lvalue(),
-                                        (i as usize)
-                                    ))
-                                        .bind_lvalue(),
-                                    (j as usize)
-                                )) == (0))
+                                ((*(*(m1).element((i as usize))).element((j as usize))) == (0))
                             );
                             assert!(
-                                ((*CxxVector::element(
-                                    (&mut *CxxVector::element(
-                                        (&mut m2).bind_lvalue(),
-                                        (i as usize)
-                                    ))
-                                        .bind_lvalue(),
-                                    (j as usize)
-                                )) == (1))
+                                ((*(*(m2).element((i as usize))).element((j as usize))) == (1))
                             );
                         }
                         j.prefix_inc();
@@ -293,7 +238,7 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
             'for_body: {
-                (*(map1).subscript(&(i), || 0_i32)) = i;
+                (*(map1).subscript((&i), || 0_i32)) = i;
             }
             i.prefix_inc();
         }
@@ -306,8 +251,8 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
             'for_body: {
-                assert!(((*(map2).subscript(&(i), || 0_i32)) == (i)));
-                (*(map2).subscript(&(i), || 0_i32)).prefix_inc();
+                assert!(((*(map2).subscript((&i), || 0_i32)) == (i)));
+                (*(map2).subscript((&i), || 0_i32)).prefix_inc();
             }
             i.prefix_inc();
         }
@@ -316,8 +261,8 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
             'for_body: {
-                assert!(((*(map1).subscript(&(i), || 0_i32)) == (i)));
-                assert!(((*(map2).subscript(&(i), || 0_i32)) == ((i) + (1))));
+                assert!(((*(map1).subscript((&i), || 0_i32)) == (i)));
+                assert!(((*(map2).subscript((&i), || 0_i32)) == ((i) + (1))));
             }
             i.prefix_inc();
         }
@@ -345,11 +290,11 @@ unsafe fn main_0() -> i32 {
     object!(pair4, ((CxxVector<i32>, i32)), |pair4| {
         Constructor::construct((pair4), ((&mut pair3).bind_lvalue_const(),))
     });
-    CxxVector::push_back_rvalue((&mut (pair4).0).bind_lvalue(), (&mut (1)).bind_rvalue());
+    CxxVector::push_back((&mut (pair4).0).bind_lvalue(), (1));
     (pair4).1 = 1;
-    assert!(((CxxVector::size((&mut (pair4).0).bind_lvalue_const())) == (1_usize)));
+    assert!(((((pair4).0).size()) == (1_usize)));
     assert!((((pair4).1) == (1)));
-    assert!(((CxxVector::size((&mut (pair3).0).bind_lvalue_const())) == (0_usize)));
+    assert!(((((pair3).0).size()) == (0_usize)));
     assert!((((pair3).1) == (0)));
     let mut s1: Vec<libc::c_char> = vec![('a' as libc::c_char); (3_usize) as usize]
         .iter()
@@ -380,10 +325,8 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
             'for_body: {
-                assert!(
-                    ((*CxxVector::element((&mut v4).bind_lvalue(), (i as usize))) == ((i) + (1)))
-                );
-                (*CxxVector::element((&mut v4).bind_lvalue(), (i as usize))).prefix_inc();
+                assert!(((*(v4).element((i as usize))) == ((i) + (1))));
+                (*(v4).element((i as usize))).prefix_inc();
             }
             i.prefix_inc();
         }
@@ -392,12 +335,8 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (N)) {
             'for_body: {
-                assert!(
-                    ((*CxxVector::element((&mut v4).bind_lvalue(), (i as usize))) == ((i) + (2)))
-                );
-                assert!(
-                    ((*CxxVector::element((&mut v2).bind_lvalue(), (i as usize))) == ((i) + (1)))
-                );
+                assert!(((*(v4).element((i as usize))) == ((i) + (2))));
+                assert!(((*(v2).element((i as usize))) == ((i) + (1))));
             }
             i.prefix_inc();
         }

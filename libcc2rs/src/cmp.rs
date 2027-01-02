@@ -13,7 +13,7 @@ use crate::conversion::{
 };
 use crate::rc::{AsPointer, Ptr, Value};
 use crate::reference::{
-    Const, LvalueRef, LvalueRefUnsafe, RemoveCvref, RvalueRef, RvalueRefUnsafe,
+    Const, ConstPtr, LvalueRef, LvalueRefUnsafe, RemoveCvref, RvalueRef, RvalueRefUnsafe,
 };
 use crate::reinterpret::ByteRepr;
 use crate::type_traits::{FalseType, IsThreeWayComparable, TrueType};
@@ -65,7 +65,7 @@ pub trait LessThanComparableUnsafe<
             let mut __v = false;
             <Self::Result as ConvertibleToUnsafe<bool>>::convert(
                 &raw mut __v,
-                RvalueRefUnsafe::bind(&raw const __r),
+                RvalueRefUnsafe::bind(&raw mut __r),
             );
             __v
         }
@@ -115,7 +115,7 @@ pub trait Cpp17EqualityComparableUnsafe<
             let mut __v = false;
             <Self::EqualResult as ConvertibleToUnsafe<bool>>::convert(
                 &raw mut __v,
-                RvalueRefUnsafe::bind(&raw const __r),
+                RvalueRefUnsafe::bind(&raw mut __r),
             );
             __v
         }
@@ -166,7 +166,7 @@ pub trait NotEqualComparableUnsafe<
             let mut __v = false;
             <Self::NotEqualResult as ConvertibleToUnsafe<bool>>::convert(
                 &raw mut __v,
-                RvalueRefUnsafe::bind(&raw const __r),
+                RvalueRefUnsafe::bind(&raw mut __r),
             );
             __v
         }
@@ -931,7 +931,7 @@ pub trait GreaterThanComparableUnsafe<
             let mut __v = false;
             <Self::GreaterResult as ConvertibleToUnsafe<bool>>::convert(
                 &raw mut __v,
-                RvalueRefUnsafe::bind(&raw const __r),
+                RvalueRefUnsafe::bind(&raw mut __r),
             );
             __v
         }
@@ -982,7 +982,7 @@ pub trait LessEqualComparableUnsafe<
             let mut __v = false;
             <Self::LessEqualResult as ConvertibleToUnsafe<bool>>::convert(
                 &raw mut __v,
-                RvalueRefUnsafe::bind(&raw const __r),
+                RvalueRefUnsafe::bind(&raw mut __r),
             );
             __v
         }
@@ -1033,7 +1033,7 @@ pub trait GreaterEqualComparableUnsafe<
             let mut __v = false;
             <Self::GreaterEqualResult as ConvertibleToUnsafe<bool>>::convert(
                 &raw mut __v,
-                RvalueRefUnsafe::bind(&raw const __r),
+                RvalueRefUnsafe::bind(&raw mut __r),
             );
             __v
         }
@@ -1559,7 +1559,7 @@ impl_three_way_comparable_unsafe!(
 impl_three_way_comparable_unsafe!(PartialOrdering, PartialOrd::partial_cmp, <> f32, <> f64);
 
 // The order of two values that std::sort and std::map derive from operator<.
-pub fn cpp_cmp<T: LessThanComparable + ByteRepr>(lhs: &Ptr<T>, rhs: &Ptr<T>) -> Ordering {
+pub fn cpp_cmp<T: LessThanComparable + ByteRepr>(lhs: &ConstPtr<T>, rhs: &ConstPtr<T>) -> Ordering {
     let (x, y) = (LvalueRef::bind(lhs.clone()), LvalueRef::bind(rhs.clone()));
     if T::is_less(x, y) {
         return Ordering::Less;

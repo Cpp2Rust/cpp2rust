@@ -10,9 +10,9 @@ pub fn change_0(p: LvalueRef<Option<Value<i32>>>) {
     let p = p.as_pointer();
     let q: Value<Option<Value<i32>>> = Rc::new(RefCell::new(Some(new_object::<i32, _, _>(7))));
     let _dtor_q = DestroyGuard::new(&q);
-    p.with_mut(|__b0| {
-        (*__b0) = (*q.borrow_mut()).take();
-    });
+    {
+        p.write({ (*q.borrow_mut()).take() });
+    };
 }
 pub fn main() {
     __cpp2rust_init_globals();

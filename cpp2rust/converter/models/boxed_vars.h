@@ -10,6 +10,8 @@
 
 #include <unordered_set>
 
+#include "converter/rules/registry.h"
+
 namespace cpp2rust {
 // The local variables and parameters that must be stored in a Value, as
 // pointers to them are made: their address is taken, either explicitly with &
@@ -18,10 +20,12 @@ namespace cpp2rust {
 // write the value of a variable is taken to make a pointer to it.
 //
 // Only scalars, arrays, user-defined structs, vectors and iterators translated
-// to pointers are stored directly; other variables are always boxed.
+// to pointers are stored directly, and the objects that rules only need access
+// to; other variables are always boxed.
 class BoxedVars {
 public:
-  explicit BoxedVars(clang::ASTContext &ctx);
+  BoxedVars(clang::ASTContext &ctx,
+            llvm::ArrayRef<RuleRegistry::RequirementImpl> requirements);
 
   bool contains(const clang::VarDecl *decl) const;
 

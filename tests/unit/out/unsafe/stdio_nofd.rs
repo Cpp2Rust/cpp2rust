@@ -76,6 +76,14 @@ pub unsafe fn test_fputc_fputs_0() {
             diff
         }) == (0))
     );
+    assert!(
+        ((libc::fprintf(
+            fp as *mut ::libc::FILE,
+            (c"%d".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
+            (7),
+        )) < (0))
+    );
+    assert!((libc::ferror((fp)) != 0));
     assert!(((libc::fclose((fp))) == (0)));
     assert!(((libc::unlink((path))) == (0)));
 }
@@ -350,6 +358,13 @@ pub unsafe fn test_setvbuf_7() {
     assert!((!((fp).is_null())));
     assert!(((libc::setvbuf((fp), (std::ptr::null_mut()), (2), (0_usize))) == (0)));
     assert!(((libc::fputs(((c"x".as_ptr().cast_mut()).cast_const()), (fp))) >= (0)));
+    assert!(
+        ((libc::fprintf(
+            fp as *mut ::libc::FILE,
+            (c"%d".as_ptr().cast_mut()).cast_const() as *const libc::c_char,
+            (42),
+        )) == (2))
+    );
     assert!(((libc::fclose((fp))) == (0)));
     assert!(((libc::unlink((path))) == (0)));
 }

@@ -163,3 +163,60 @@ error[E0277]: the trait bound `LvalueRefUnsafe<i32>: From<RvalueRefUnsafe<i32>>`
              `LvalueRefUnsafe<libcc2rs::Const<Volatile<T>>>` implements `From<LvalueRefUnsafe<T>>`
              `LvalueRefUnsafe<libcc2rs::Const<Volatile<T>>>` implements `From<LvalueRefUnsafe<libcc2rs::Const<T>>>`
    = note: required for `RvalueRefUnsafe<i32>` to implement `Into<LvalueRefUnsafe<i32>>`
+
+error[E0599]: no method named `write` found for struct `ConstPtr<T>` in the current scope
+  --> tests/ui/reference_binding.rs:49:20
+   |
+49 |     r.as_pointer().write(1);
+   |                    ^^^^^ method not found in `ConstPtr<i32>`
+
+error[E0277]: the trait bound `libcc2rs::Ptr<T>: From<ConstPtr<T>>` is not satisfied
+  --> tests/ui/reference_binding.rs:53:21
+   |
+53 |     RvalueRef::bind(r.as_pointer())
+   |     --------------- ^^^^^^^^^^^^^^ the trait `From<ConstPtr<T>>` is not implemented for `libcc2rs::Ptr<T>`
+   |     |
+   |     required by a bound introduced by this call
+   |
+   = note: required for `ConstPtr<T>` to implement `Into<libcc2rs::Ptr<T>>`
+note: required by a bound in `libcc2rs::RvalueRef::<T>::bind`
+  --> $LIBCC2RS/src/reference.rs
+   |
+   |         impl<T: Cv> $name<T> {
+   |             #[inline]
+   |             pub fn bind<P: Into<T::Pointer>>(ptr: P) -> Self {
+   |                            ^^^^^^^^^^^^^^^^ required by this bound in `RvalueRef::<T>::bind`
+...
+   | reference!(RvalueRef);
+   | --------------------- in this macro invocation
+   = note: this error originates in the macro `reference` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `*const i32: BindsUnsafe<i32>` is not satisfied
+  --> tests/ui/reference_binding.rs:57:27
+   |
+57 |     RvalueRefUnsafe::bind(r.as_const_ptr())
+   |     --------------------- ^^^^^^^^^^^^^^^^ the trait `BindsUnsafe<i32>` is not implemented for `*const i32`
+   |     |
+   |     required by a bound introduced by this call
+   |
+   = help: the following other types implement trait `BindsUnsafe<T>`:
+             `&T` implements `BindsUnsafe<libcc2rs::Const<T>>`
+             `&T` implements `BindsUnsafe<libcc2rs::Const<Volatile<T>>>`
+             `&mut T` implements `BindsUnsafe<T>`
+             `&mut T` implements `BindsUnsafe<Volatile<T>>`
+             `&mut T` implements `BindsUnsafe<libcc2rs::Const<T>>`
+             `&mut T` implements `BindsUnsafe<libcc2rs::Const<Volatile<T>>>`
+             `*const T` implements `BindsUnsafe<libcc2rs::Const<T>>`
+             `*const T` implements `BindsUnsafe<libcc2rs::Const<Volatile<T>>>`
+           and $N others
+note: required by a bound in `RvalueRefUnsafe::<T>::bind`
+  --> $LIBCC2RS/src/reference.rs
+   |
+   |         impl<T> $name<T> {
+   |             #[inline]
+   |             pub fn bind<P: BindsUnsafe<T>>(ptr: P) -> Self {
+   |                            ^^^^^^^^^^^^^^ required by this bound in `RvalueRefUnsafe::<T>::bind`
+...
+   | reference_unsafe!(RvalueRefUnsafe);
+   | ---------------------------------- in this macro invocation
+   = note: this error originates in the macro `reference_unsafe` (in Nightly builds, run with -Z macro-backtrace for more info)

@@ -13,7 +13,7 @@ pub unsafe fn receiver_0(
     mut calls: *mut i32,
 ) -> *mut Map<i32, (i32, CxxVector<i32>)> {
     (*calls).prefix_inc();
-    (*CxxVector::element((v).bind_lvalue(), (2_usize))) = 9;
+    (*(*v).element((2_usize))) = 9;
     return m;
 }
 pub unsafe fn hint_1(
@@ -23,7 +23,7 @@ pub unsafe fn hint_1(
     mut calls: *mut i32,
 ) {
     (*calls).prefix_inc();
-    (*CxxVector::element((v).bind_lvalue(), (2_usize))) = 7;
+    (*(*v).element((2_usize))) = 7;
     __return.write((*m).end());
     return;
 }
@@ -141,13 +141,13 @@ unsafe fn main_0() -> i32 {
                     };
                 }
                 let inserted: *const CxxVector<i32> =
-                    &raw const (*(m).get(&(1)).expect("out of range!")).1;
+                    &raw const (*(m).get((&1)).expect("out of range!")).1;
                 libc::printf(
                     c"receiver=%d hint=%d source=%d inserted=%d\n".as_ptr() as *const libc::c_char,
                     (a),
                     (b),
-                    (*CxxVector::element((&mut v).bind_lvalue(), (2_usize))),
-                    (*CxxVector::element_const((inserted).bind_lvalue_const(), (2_usize))),
+                    (*(v).element((2_usize))),
+                    (*(*inserted).element((2_usize))),
                 );
             }
             select_receiver.prefix_dec();

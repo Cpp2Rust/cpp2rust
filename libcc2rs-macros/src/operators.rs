@@ -292,7 +292,8 @@ impl Model {
         match (self.is_unsafe, kind) {
             (true, Operand::Const) => quote!(let #operand = #operand.as_ptr() as *const #ty;),
             (true, Operand::Mut) => quote!(let #operand = #operand.as_ptr().cast::<#ty>();),
-            (false, _) => quote!(let #operand = #operand.as_pointer();),
+            (false, Operand::Const) => quote!(let #operand = #operand.const_cast();),
+            (false, Operand::Mut) => quote!(let #operand = #operand.as_pointer();),
         }
     }
 

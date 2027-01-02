@@ -11,18 +11,18 @@ fn t2() -> usize {
     0_usize
 }
 
-unsafe fn f1<T1>(a0: LvalueRef<Const<CxxInitializerList<T1>>>) -> usize {
-    CxxInitializerList::size(a0)
+fn f1<T1>(a0: &CxxInitializerList<T1>) -> usize {
+    a0.size()
 }
 
 fn f2<T1, const T2: usize>(a0: *const T1) -> CxxInitializerList<T1> {
     CxxInitializerList::new(a0, T2)
 }
 
-unsafe fn f3<T1>(a0: LvalueRef<Const<CxxInitializerList<T1>>>) -> *const T1 {
-    CxxInitializerList::begin(a0)
+fn f3<T1>(a0: &CxxInitializerList<T1>) -> *const T1 {
+    a0.begin()
 }
 
-unsafe fn f4<T1>(a0: LvalueRef<Const<CxxInitializerList<T1>>>) -> *const T1 {
-    CxxInitializerList::end(a0)
+fn f4<T1>(a0: &CxxInitializerList<T1>) -> *const T1 {
+    a0.end()
 }

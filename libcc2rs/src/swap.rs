@@ -14,6 +14,7 @@ use crate::constructor::{
 };
 use crate::initialization::ZeroInitialization;
 use crate::rc::{AsPointer, Ptr, Value};
+use crate::reference::ConstPtr;
 use crate::reinterpret::ByteRepr;
 
 pub fn pointer<T: ByteRepr>(value: &Value<T>) -> Ptr<T> {
@@ -33,13 +34,15 @@ pub fn move_constructed<T: ZeroInitialization + MoveConstructible>(src: &Ptr<T>)
 // TODO: remove me.
 // A copy of the value that src points to, by its copy constructor, which a
 // type with Clone clones.
-pub fn copy_constructed<T: ZeroInitialization + CopyConstructible>(src: Ptr<T>) -> T {
-    T::copied(src)
+pub fn copy_constructed<T: ZeroInitialization + CopyConstructible>(
+    src: impl Into<ConstPtr<T>>,
+) -> T {
+    T::copied(src.into())
 }
 
 // TODO: remove me.
 pub(crate) fn copy_constructed_in_storage<T: ZeroInitialization + CopyConstructible>(
-    src: Ptr<T>,
+    src: ConstPtr<T>,
 ) -> T {
     let dst: Value<T> = Rc::new(RefCell::new(T::zero_init()));
     <T as crate::Constructor<(crate::LvalueRef<crate::Const<T>>,)>>::construct(
@@ -75,19 +78,36 @@ pub unsafe fn move_constructed_unsafe<T: MoveConstructibleUnsafe>(src: *mut T) -
     }
 }
 
-pub fn swap<T>(this: crate::LvalueRef<T>, other: crate::LvalueRef<T>)
+// What std::swap is passed: references, or two different variables with scalars.
+pub trait SwapOperand {
+    fn swap_with(self, other: Self);
+}
+
+impl<T> SwapOperand for &mut T {
+    fn swap_with(self, other: Self) {
+        std::mem::swap(self, other)
+    }
+}
+
+impl<T> SwapOperand for crate::LvalueRef<T>
 where
     T: MoveConstructible + MoveAssignable + Destructible + ZeroInitialization,
 {
-    let storage: Value<T> = Rc::new(RefCell::new(T::zero_init()));
-    let tmp = AsPointer::<T>::as_pointer(&storage);
-    <T as crate::Constructor<(crate::RvalueRef<T>,)>>::construct(
-        tmp.clone(),
-        (crate::RvalueRef::bind(this.as_pointer()),),
-    );
-    T::move_assign(this, crate::RvalueRef::bind(other.as_pointer()));
-    T::move_assign(other, crate::RvalueRef::bind(tmp.clone()));
-    T::destroy(crate::LvalueRef::bind(tmp.clone()));
+    fn swap_with(self, other: Self) {
+        let storage: Value<T> = Rc::new(RefCell::new(T::zero_init()));
+        let tmp = AsPointer::<T>::as_pointer(&storage);
+        <T as crate::Constructor<(crate::RvalueRef<T>,)>>::construct(
+            tmp.clone(),
+            (crate::RvalueRef::bind(self.as_pointer()),),
+        );
+        T::move_assign(self, crate::RvalueRef::bind(other.as_pointer()));
+        T::move_assign(other, crate::RvalueRef::bind(tmp.clone()));
+        T::destroy(crate::LvalueRef::bind(tmp.clone()));
+    }
+}
+
+pub fn swap<S: SwapOperand>(this: S, other: S) {
+    this.swap_with(other)
 }
 
 /// # Safety

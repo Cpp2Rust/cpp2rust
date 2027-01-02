@@ -23,8 +23,8 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(vec_, (CxxVector<u8>), |vec_| Constructor::construct(
-        (vec_.clone()),
+    object!(mut vec_, (CxxVector<u8>), |vec_| CxxVector::construct(
+        (vec_),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([195_u8, 167_u8,])))).decay()),
             2
@@ -42,10 +42,8 @@ fn main_0() -> i32 {
     write!(libcc2rs::cout(), "{:} a", i,);
     libcc2rs::cout().write_all(
         &([
-            (&[(CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)).read()) as u8]
-                as &[u8]),
-            (&[(CxxVector::element((vec_.as_pointer()).bind_lvalue(), (1_usize)).read()) as u8]
-                as &[u8]),
+            (&[((vec_).element((0_usize)).read()) as u8] as &[u8]),
+            (&[((vec_).element((1_usize)).read()) as u8] as &[u8]),
             (&[('o' as i8) as u8] as &[u8]),
             (&(*str.borrow())
                 .split_last()
@@ -71,11 +69,9 @@ fn main_0() -> i32 {
     write!(libcc2rs::cout(), "Hello, World!\n",);
     libcc2rs::cout().write_all(
         &([
-            (&[(CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)).read()) as u8]
-                as &[u8]),
+            (&[((vec_).element((0_usize)).read()) as u8] as &[u8]),
             (&[('\n' as i8) as u8] as &[u8]),
-            (&[(CxxVector::element((vec_.as_pointer()).bind_lvalue(), (1_usize)).read()) as u8]
-                as &[u8]),
+            (&[((vec_).element((1_usize)).read()) as u8] as &[u8]),
             (&[('\n' as i8) as u8] as &[u8]),
         ]
         .concat()),

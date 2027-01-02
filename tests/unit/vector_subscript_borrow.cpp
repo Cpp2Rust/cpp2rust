@@ -8,6 +8,21 @@ static int bump(std::vector<int> *v, int x) {
   return next++;
 }
 
+int push_and_size(std::vector<int> &v) {
+  v.push_back(42);
+  return static_cast<int>(v.size());
+}
+
+int at_after_push(std::vector<int> *v) { return v->at(push_and_size(*v) - 1); }
+
+void conditional_receiver(bool first) {
+  std::vector<int> a{1, 2, 3}, b{4, 5};
+  assert((first ? a : b).size() == (first ? 3 : 2));
+  (first ? a : b).at(0)++;
+  (first ? a : b).back() = 9;
+  assert(a[0] == (first ? 2 : 1) && b[1] == (first ? 5 : 9));
+}
+
 int main() {
   std::vector<int> v(4, 1);
   std::vector<unsigned> items(3);
@@ -37,5 +52,10 @@ int main() {
   // An element is passed along with a pointer to the vector, which writes to
   // it.
   assert(bump(&v, v[2]) == 1 && v[0] == 3);
+  std::vector<int> pushed;
+  assert(at_after_push(&pushed) == 42);
+  assert(pushed.at(push_and_size(pushed) - 2) == 42 && pushed.size() == 2);
+  conditional_receiver(true);
+  conditional_receiver(false);
   return 0;
 }

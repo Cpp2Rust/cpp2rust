@@ -25,31 +25,21 @@ impl Default for Foo {
     }
 }
 pub fn test_0() {
-    object!(v, (CxxVector<Foo>), |v| Constructor::construct(
-        (v.clone()),
+    object!(mut v, (CxxVector<Foo>), |v| CxxVector::construct(
+        (v),
         ((1_usize),)
     ));
-    field!(
-        CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)),
-        v
-    )
-    .write(5);
-    field!(
-        CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)),
-        w
-    )
-    .write(9);
-    CxxVector::resize((v.as_pointer()).bind_lvalue(), (0_usize));
-    CxxVector::resize((v.as_pointer()).bind_lvalue(), (2_usize));
+    field!((v).element((0_usize)), v).write(5);
+    field!((v).element((0_usize)), w).write(9);
+    CxxVector::resize((&mut v), (0_usize));
+    CxxVector::resize((&mut v), (2_usize));
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.v) == 0)
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.w)
-                == 7))
+        (((v).element((0_usize)).with(|__s| __s.v) == 0)
+            && ((v).element((0_usize)).with(|__s| __s.w) == 7))
     );
     assert!(
-        ((CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).with(|__s| __s.v) == 0)
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).with(|__s| __s.w)
-                == 7))
+        (((v).element((1_usize)).with(|__s| __s.v) == 0)
+            && ((v).element((1_usize)).with(|__s| __s.w) == 7))
     );
 }
 #[derive(
@@ -72,7 +62,7 @@ impl p18_copy_insertable_only_Fixed {
         _a0: LvalueRef<Const<p18_copy_insertable_only_Fixed>>,
     ) {
         let this = this.as_pointer();
-        let _a0 = _a0.as_pointer();
+        let _a0 = _a0.const_cast();
         assert!((false));
     }
 }
@@ -80,7 +70,7 @@ impl CopyAssignable for p18_copy_insertable_only_Fixed {
     fn copy_assign(this: LvalueRef<Self>, src: LvalueRef<Const<Self>>) -> LvalueRef<Self> {
         p18_copy_insertable_only_Fixed::copy_assign(
             this.clone(),
-            LvalueRef::bind(src.as_pointer()),
+            LvalueRef::bind(src.const_cast()),
         );
         this
     }
@@ -96,7 +86,7 @@ impl MoveAssignable for p18_copy_insertable_only_Fixed {
 }
 pub fn test_1() {
     object!(v, (CxxVector<p18_copy_insertable_only_Fixed>), |v| {
-        Constructor::construct(
+        CxxVector::construct(
             (v.clone()),
             (((Rc::new(RefCell::new(CxxInitializerList::new(
                 ((Rc::new(RefCell::new(Box::<[_]>::from([
@@ -112,15 +102,14 @@ pub fn test_1() {
     CxxVector::resize_value(
         (v.as_pointer()).bind_lvalue(),
         (4_usize),
-        (CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize))).bind_lvalue_const(),
+        ({ (*v.borrow()).element((0_usize)) }).bind_lvalue_const(),
     );
-    assert!((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 4_usize));
+    assert!(({ ((*v.borrow()).size() == 4_usize) }));
     {
-        let __begin1: Value<RandomAccessIterator<p18_copy_insertable_only_Fixed>> = Rc::new(
-            RefCell::new(CxxVector::begin((v.as_pointer()).bind_lvalue())),
-        );
+        let __begin1: Value<RandomAccessIterator<p18_copy_insertable_only_Fixed>> =
+            Rc::new(RefCell::new((*v.borrow()).begin()));
         let __end1: Value<RandomAccessIterator<p18_copy_insertable_only_Fixed>> =
-            Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())));
+            Rc::new(RefCell::new((*v.borrow()).end()));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),
@@ -138,9 +127,10 @@ pub fn test_1() {
             .bind_lvalue_const(),
     );
     assert!(
-        ((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 2_usize)
-            && (CxxVector::element((v.as_pointer()).bind_lvalue(), (1_usize)).with(|__s| __s.v)
-                == 1))
+        ({
+            ((*v.borrow()).size() == 2_usize)
+                && (({ (*v.borrow()).element((1_usize)) }).with(|__s| __s.v) == 1)
+        })
     );
 }
 pub fn main() {
@@ -180,7 +170,7 @@ impl IsCopyConstructible for p18_copy_insertable_only_Fixed {
 impl Constructor<(LvalueRef<Const<Self>>,)> for p18_copy_insertable_only_Fixed {
     fn construct(__return: Ptr<Self>, __args: (LvalueRef<Const<Self>>,)) {
         let (args,) = __args;
-        let args = args.as_pointer();
+        let args = args.const_cast();
         __return.write((*args.upgrade().deref()));
     }
 }

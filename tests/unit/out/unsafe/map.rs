@@ -38,6 +38,47 @@ impl Default for Point {
         unsafe { Point { x: 0, y: 0 } }
     }
 }
+pub unsafe fn map_scalar_keys_3() {
+    let mut m: Map<i32, (i32, i32)> = Map::new();
+    let _dtor_m = DestroyGuard::new(&raw mut m);
+    {
+        let mut i: i32 = 0;
+        'loop_: while ((i) < (5)) {
+            'for_body: {
+                (*(m).subscript((&i), || 0_i32)) = ((i) * (i));
+            }
+            i.prefix_inc();
+        }
+    }
+    let mut key: i32 = 3;
+    {
+        temporary!(__tmp_0: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
+        assert!(
+            ((((*(m).subscript((&key), || 0_i32)) == (9))
+                && (((*(m).get((&key)).expect("out of range!")).1) == (9)))
+                && (((*Indirection::indirection(
+                    (temporary!(__tmp_0 = (m).find((&key)))).bind_lvalue_const()
+                )
+                .as_ptr())
+                .1) == (9)))
+        )
+    };
+    assert!(
+        ((((m).erase_key((&key))) == (1_usize))
+            && (Cpp17EqualityComparable::is_equal(
+                (&mut ((m).find((&key)))).bind_lvalue_const(),
+                (&mut ((m).end())).bind_lvalue_const()
+            )))
+    );
+    (*match ({ (*(m).subscript_move((&mut (2)), || 0_i32)) },) {
+        (mut __tmp_1,) => &mut (*(m).subscript((&__tmp_1), || 0_i32)),
+    }) = 77;
+    (*(m).subscript((&key), || 0_i32)).postfix_inc();
+    assert!(
+        (((*(m).subscript_move((&mut (4)), || 0_i32)) == (77))
+            && (((*(m).get((&3)).expect("out of range!")).1) == (1)))
+    );
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -71,11 +112,11 @@ unsafe fn main_0() -> i32 {
     .wrapping_add((*(m).subscript_move((&mut (2_i16)), || 0_u32)));
     assert!(((*(m).subscript_move((&mut (0_i16)), || 0_u32)) == (5_u32)));
     let mut end: BidirectionalIterator<(i16, u32)> = (m).end();
-    let mut it: BidirectionalIterator<(i16, u32)> = (m).find(&(1_i16));
+    let mut it: BidirectionalIterator<(i16, u32)> = (m).find((&1_i16));
     object!(const_it, (BidirectionalIterator<(i16, u32)>), |const_it| {
         Constructor::construct(
             (const_it),
-            ((&mut ((m).find(&(10_i16)))).bind_lvalue_const(),),
+            ((&mut ((m).find((&10_i16)))).bind_lvalue_const(),),
         )
     });
     let mut x1: u32 = if Cpp17EqualityComparable::is_equal(
@@ -88,12 +129,12 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((x1) == (4_u32)));
     let mut x2: u32 = if {
-        temporary!(__tmp_0: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_2: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
         Cpp17EqualityComparable::is_equal(
             (&mut const_it).bind_lvalue_const(),
             (temporary!(
-                __tmp_0,
-                Constructor::construct((&raw mut __tmp_0), ((&mut end).bind_lvalue_const(),))
+                __tmp_2,
+                Constructor::construct((&raw mut __tmp_2), ((&mut end).bind_lvalue_const(),))
             ))
             .bind_lvalue_const(),
         )
@@ -113,13 +154,13 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((x3) == (4_u32)));
     let mut x4: u32 = if {
-        temporary!(__tmp_1: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_3: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
         Cpp17EqualityComparable::is_equal(
             (&mut const_it).bind_lvalue_const(),
             (temporary!(
-                __tmp_1,
+                __tmp_3,
                 Constructor::construct(
-                    (&raw mut __tmp_1),
+                    (&raw mut __tmp_3),
                     ((&mut ((m).end())).bind_lvalue_const(),)
                 )
             ))
@@ -132,7 +173,7 @@ unsafe fn main_0() -> i32 {
     };
     assert!(((x4) == (0_u32)));
     (*(m).subscript_move((&mut (4_i16)), || 0_u32)) = 5_u32;
-    let mut it4: BidirectionalIterator<(i16, u32)> = (m).find(&(4_i16));
+    let mut it4: BidirectionalIterator<(i16, u32)> = (m).find((&4_i16));
     let mut p: *mut u32 =
         (&mut (*Indirection::indirection((&mut it4).bind_lvalue_const()).as_ptr()).1 as *mut u32);
     let mut x5: u32 = (*p);
@@ -150,7 +191,7 @@ unsafe fn main_0() -> i32 {
         (BidirectionalIterator<(i16, u32)>),
         |const_it4| Constructor::construct(
             (const_it4),
-            ((&mut ((m).find(&(4_i16)))).bind_lvalue_const(),)
+            ((&mut ((m).find((&4_i16)))).bind_lvalue_const(),)
         )
     );
     assert!(
@@ -163,16 +204,16 @@ unsafe fn main_0() -> i32 {
     assert!((((*r).len()) == (4_usize)));
     assert!(
         (NotEqualComparable::is_not_equal(
-            (&mut ((m).find(&(4_i16)))).bind_lvalue_const(),
+            (&mut ((m).find((&4_i16)))).bind_lvalue_const(),
             (&mut ((m).end())).bind_lvalue_const()
         ))
     );
     {
-        temporary!(__tmp_2: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_4: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
         (*r).erase(
             &*(temporary!(
-                __tmp_2,
-                Constructor::construct((&raw mut __tmp_2), ((&mut it4).bind_lvalue_const(),))
+                __tmp_4,
+                Constructor::construct((&raw mut __tmp_4), ((&mut it4).bind_lvalue_const(),))
             ))
             .bind_parameter_object()
             .as_ptr(),
@@ -181,7 +222,7 @@ unsafe fn main_0() -> i32 {
     assert!((((*r).len()) == (3_usize)));
     assert!(
         (Cpp17EqualityComparable::is_equal(
-            (&mut ((m).find(&(4_i16)))).bind_lvalue_const(),
+            (&mut ((m).find((&4_i16)))).bind_lvalue_const(),
             (&mut ((m).end())).bind_lvalue_const()
         ))
     );
@@ -189,19 +230,19 @@ unsafe fn main_0() -> i32 {
     (*(m).subscript_move((&mut (8_i16)), || 0_u32)) = 8_u32;
     (*(m).subscript_move((&mut (9_i16)), || 0_u32)) = 9_u32;
     assert!((((*r).len()) == (6_usize)));
-    assert!((((m).erase_key(&(10_i16))) == (0_usize)));
+    assert!((((m).erase_key((&10_i16))) == (0_usize)));
     let mut key9: i32 = 9;
-    assert!((((m).erase_key(&(key9 as i16))) == (1_usize)));
+    assert!((((m).erase_key((&(key9 as i16)))) == (1_usize)));
     assert!((((*r).len()) == (5_usize)));
     object!(cit, (BidirectionalIterator<(i16, u32)>), |cit| {
-        Constructor::construct((cit), ((&mut ((m).find(&(7_i16)))).bind_lvalue_const(),))
+        Constructor::construct((cit), ((&mut ((m).find((&7_i16)))).bind_lvalue_const(),))
     });
     let mut next: BidirectionalIterator<(i16, u32)> = {
-        temporary!(__tmp_3: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_5: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
         (m).erase(
             &*(temporary!(
-                __tmp_3,
-                Constructor::construct((&raw mut __tmp_3), ((&mut cit).bind_lvalue_const(),))
+                __tmp_5,
+                Constructor::construct((&raw mut __tmp_5), ((&mut cit).bind_lvalue_const(),))
             ))
             .bind_parameter_object()
             .as_ptr(),
@@ -210,17 +251,17 @@ unsafe fn main_0() -> i32 {
     assert!(
         (Cpp17EqualityComparable::is_equal(
             (&mut next).bind_lvalue_const(),
-            (&mut ((m).find(&(8_i16)))).bind_lvalue_const()
+            (&mut ((m).find((&8_i16)))).bind_lvalue_const()
         ))
     );
     {
-        temporary!(__tmp_4: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_6: BidirectionalIterator<(i16, u32)> = ZeroInitialization::zero_init());
         MoveAssignable::move_assign(
             (&mut next).bind_lvalue(),
             (&mut ((m).erase(
                 &*(temporary!(
-                    __tmp_4,
-                    Constructor::construct((&raw mut __tmp_4), ((&mut next).bind_lvalue_const(),))
+                    __tmp_6,
+                    Constructor::construct((&raw mut __tmp_6), ((&mut next).bind_lvalue_const(),))
                 ))
                 .bind_parameter_object()
                 .as_ptr(),
@@ -238,7 +279,7 @@ unsafe fn main_0() -> i32 {
     assert!((((*r).len()) == (3_usize)));
     assert!(
         (Cpp17EqualityComparable::is_equal(
-            (&mut ((m).find(&(8_i16)))).bind_lvalue_const(),
+            (&mut ((m).find((&8_i16)))).bind_lvalue_const(),
             (&mut ((m).end())).bind_lvalue_const()
         ))
     );
@@ -247,17 +288,17 @@ unsafe fn main_0() -> i32 {
     assert!((((other_map).len()) == (0_usize)));
     let mut key0: (i32, i64) = ((1), (1 as i64));
     let mut value: f64 = 2_f64;
-    (*(other_map).subscript(&(key0), || 0_f64)) = value;
-    value = (*(other_map).subscript(&(key0), || 0_f64));
+    (*(other_map).subscript((&key0), || 0_f64)) = value;
+    value = (*(other_map).subscript((&key0), || 0_f64));
     assert!((((other_map).len()) == (1_usize)));
-    assert!(((*(other_map).subscript(&(key0), || 0_f64)) == (value)));
+    assert!(((*(other_map).subscript((&key0), || 0_f64)) == (value)));
     assert!((((m).len()) == (3_usize)));
     let mut k: i32 = 0;
-    assert!((((*(m).get(&(k as i16)).expect("out of range!")).1) == (5_u32)));
+    assert!((((*(m).get((&(k as i16))).expect("out of range!")).1) == (5_u32)));
     k.prefix_inc();
-    assert!((((*(m).get(&(k as i16)).expect("out of range!")).1) == (4_u32)));
+    assert!((((*(m).get((&(k as i16))).expect("out of range!")).1) == (4_u32)));
     k.prefix_inc();
-    assert!((((*(m).get(&(k as i16)).expect("out of range!")).1) == (4_u32)));
+    assert!((((*(m).get((&(k as i16))).expect("out of range!")).1) == (4_u32)));
     let mut m2: Map<i32, (i32, bool)> = Map::new();
     let _dtor_m2 = DestroyGuard::new(&raw mut m2);
     assert!((((m2).len()) == (0_usize)));
@@ -269,10 +310,7 @@ unsafe fn main_0() -> i32 {
         let mut i: u32 = 60_u32;
         'loop_: while ((i) > (30_u32)) {
             'for_body: {
-                CxxVector::push_back_rvalue(
-                    (&mut indexes).bind_lvalue(),
-                    (&mut (i as i32)).bind_rvalue(),
-                );
+                CxxVector::push_back((&mut indexes).bind_lvalue(), (i as i32));
             }
             i.prefix_dec();
         }
@@ -281,10 +319,7 @@ unsafe fn main_0() -> i32 {
         let mut i: u32 = 100_u32;
         'loop_: while ((i) > (60_u32)) {
             'for_body: {
-                CxxVector::push_back_rvalue(
-                    (&mut indexes).bind_lvalue(),
-                    (&mut (i as i32)).bind_rvalue(),
-                );
+                CxxVector::push_back((&mut indexes).bind_lvalue(), (i as i32));
             }
             i.prefix_dec();
         }
@@ -293,27 +328,23 @@ unsafe fn main_0() -> i32 {
         let mut i: u32 = 30_u32;
         'loop_: while ((i) > (0_u32)) {
             'for_body: {
-                CxxVector::push_back_rvalue(
-                    (&mut indexes).bind_lvalue(),
-                    (&mut (i as i32)).bind_rvalue(),
-                );
+                CxxVector::push_back((&mut indexes).bind_lvalue(), (i as i32));
             }
             i.prefix_dec();
         }
     }
     {
         let mut i: u32 = 0_u32;
-        'loop_: while ((i as usize) < (CxxVector::size((&mut indexes).bind_lvalue_const()))) {
+        'loop_: while ((i as usize) < ((indexes).size())) {
             'for_body: {
-                (*(m2).subscript(
-                    &(*CxxVector::element((&mut indexes).bind_lvalue(), (i as usize))),
-                    || false,
-                )) = ((i).wrapping_rem(2_u32) != 0);
+                (*match ({ (*(indexes).element((i as usize))) },) {
+                    (mut __tmp_7,) => &mut (*(m2).subscript((&__tmp_7), || false)),
+                }) = ((i).wrapping_rem(2_u32) != 0);
             }
             i.prefix_inc();
         }
     }
-    assert!((((m2).len()) == (CxxVector::size((&mut indexes).bind_lvalue_const()))));
+    assert!((((m2).len()) == ((indexes).size())));
     let mut last: i32 = -1_i32;
     {
         let mut __begin1: BidirectionalIterator<(i32, bool)> = (m2).begin();
@@ -371,14 +402,14 @@ unsafe fn main_0() -> i32 {
     assert!(((*(m3).subscript_move((&mut (1)), || 0_i32)) == (2)));
     assert!(((*(m3).subscript_move((&mut (4)), || 0_i32)) == (5)));
     object!(hinted, (BidirectionalIterator<(i32, i32)>), |hinted| {
-        temporary!(__tmp_5: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
-        temporary!(__tmp_6: i32 = ZeroInitialization::zero_init());
-        temporary!(__tmp_7: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_8: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
+        temporary!(__tmp_9: i32 = ZeroInitialization::zero_init());
+        temporary!(__tmp_10: i32 = ZeroInitialization::zero_init());
         {
             let _ = (temporary!(
-                __tmp_5,
+                __tmp_8,
                 Constructor::construct(
-                    (&raw mut __tmp_5),
+                    (&raw mut __tmp_8),
                     ((&mut ((m3).end())).bind_lvalue_const(),)
                 )
             ))
@@ -390,8 +421,8 @@ unsafe fn main_0() -> i32 {
                     _,
                     _,
                 >((
-                    <RvalueRef<i32>>::bind(temporary!(__tmp_6 = 6)),
-                    <RvalueRef<i32>>::bind(temporary!(__tmp_7 = 7)),
+                    <RvalueRef<i32>>::bind(temporary!(__tmp_9 = 6)),
+                    <RvalueRef<i32>>::bind(temporary!(__tmp_10 = 7)),
                 )))
                 .0,
             )
@@ -435,7 +466,7 @@ unsafe fn main_0() -> i32 {
     assert!((((*(points).subscript_move((&mut (1)), || <Point>::default_constructed())).x) == (3)));
     assert!((((*(points).subscript_move((&mut (1)), || <Point>::default_constructed())).y) == (4)));
     {
-        temporary!(__tmp_8: Point = ZeroInitialization::zero_init());
+        temporary!(__tmp_11: Point = ZeroInitialization::zero_init());
         (points).emplace(map_emplace_constructed::<
             (i32, Point),
             CxxAllocator<(i32, Point)>,
@@ -444,8 +475,8 @@ unsafe fn main_0() -> i32 {
         >((
             <LvalueRef<i32>>::bind(&mut key8),
             <RvalueRef<Point>>::bind(temporary!(
-                __tmp_8,
-                Point::constructor_2(&raw mut __tmp_8, 5, 6)
+                __tmp_11,
+                Point::constructor_2(&raw mut __tmp_11, 5, 6)
             )),
         )))
     };
@@ -466,7 +497,7 @@ unsafe fn main_0() -> i32 {
             && (((*Indirection::indirection((&mut mi).bind_lvalue_const()).as_ptr()).0) == (1)))
     );
     k = 0;
-    let value_0: *const u32 = &raw const (*(m).get(&(k as i16)).expect("out of range!")).1;
+    let value_0: *const u32 = &raw const (*(m).get((&(k as i16))).expect("out of range!")).1;
     assert!(
         (((((((((m).len()).wrapping_add((x1 as usize))).wrapping_add((x2 as usize)))
             .wrapping_add((x3 as usize)))
@@ -480,14 +511,14 @@ unsafe fn main_0() -> i32 {
     let mut ptr_counts: Map<*mut i32, (*mut i32, i32)> = Map::new();
     let _dtor_ptr_counts = DestroyGuard::new(&raw mut ptr_counts);
     let mut ptr_key: *mut i32 = (&mut pk1 as *mut i32);
-    (*(ptr_counts).subscript(&(ptr_key), || 0_i32)) = 1;
+    (*(ptr_counts).subscript((&ptr_key), || 0_i32)) = 1;
     ptr_key = (&mut pk2 as *mut i32);
-    (*(ptr_counts).subscript(&(ptr_key), || 0_i32)) = 2;
-    (*(ptr_counts).subscript(&(ptr_key), || 0_i32)) += 3;
+    (*(ptr_counts).subscript((&ptr_key), || 0_i32)) = 2;
+    (*(ptr_counts).subscript((&ptr_key), || 0_i32)) += 3;
     assert!((((ptr_counts).len()) == (2_usize)));
-    assert!(((*(ptr_counts).subscript(&(ptr_key), || 0_i32)) == (5)));
+    assert!(((*(ptr_counts).subscript((&ptr_key), || 0_i32)) == (5)));
     ptr_key = (&mut pk1 as *mut i32);
-    assert!(((*(ptr_counts).subscript(&(ptr_key), || 0_i32)) == (1)));
+    assert!(((*(ptr_counts).subscript((&ptr_key), || 0_i32)) == (1)));
     (*(ptr_counts).subscript_move((&mut (&mut pk2 as *mut i32)), || 0_i32)) += 1;
     assert!(((*(ptr_counts).subscript_move((&mut (&mut pk2 as *mut i32)), || 0_i32)) == (6)));
     assert!((((pk1) == (0)) && ((pk2) == (0))));
@@ -516,6 +547,7 @@ unsafe fn main_0() -> i32 {
                 && ((*(t).subscript_move((&mut (3_i64)), || 0_i32)) == (2)))
         );
     }
+    map_scalar_keys_3();
     return 0;
 }
 pub struct OrphanRuleMarker;

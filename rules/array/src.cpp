@@ -77,3 +77,13 @@ template <std::size_t T1, typename T2, std::size_t T3>
 const T2 &&f12(const std::array<T2, T3> &&a0) {
   return std::get<T1>(std::move(a0));
 }
+
+template <typename T1, std::size_t T2>
+bool f13(const std::array<T1, T2> &a0, const std::array<T1, T2> &a1) {
+  return a0 == a1;
+}
+
+template <typename T1, std::size_t T2>
+bool f14(const std::array<T1, T2> &a0, const std::array<T1, T2> &a1) {
+  return a0 != a1;
+}

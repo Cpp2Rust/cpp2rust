@@ -20,10 +20,6 @@
 #include "converter/rules/registry.h"
 
 namespace cpp2rust {
-ConverterRefCount::ConverterRefCount(std::string &rs_code,
-                                     clang::ASTContext &ctx)
-    : ConverterRefCount(rs_code, ctx, std::make_shared<BoxedVars>(ctx)) {}
-
 ConverterRefCount::ConverterRefCount(
     std::string &rs_code, clang::ASTContext &ctx,
     std::shared_ptr<const BoxedVars> boxed_vars)
@@ -819,7 +815,10 @@ bool ConverterRefCount::VisitFieldDecl(clang::FieldDecl *decl) {
 
 std::string
 ConverterRefCount::GetReferredObjectPointer(std::string_view reference,
-                                            clang::QualType) {
+                                            clang::QualType type) {
+  if (type->getPointeeType().isConstQualified()) {
+    return std::format("{}.const_cast()", reference);
+  }
   return std::format("{}.as_pointer()", reference);
 }
 
@@ -1162,7 +1161,8 @@ void ConverterRefCount::EmitCallResult(clang::CallExpr *expr, std::string str,
   };
   auto ty = GetReturnTypeOfFunction(expr);
   if (auto *ref = ty->getAs<clang::ReferenceType>();
-      ref && !isAddrOf() && !isVoid() && !ExprMapsValueToPointer(expr)) {
+      ref && !isAddrOf() && !isVoid() && !ExprMapsValueToPointer(expr) &&
+      !RuleRegistry::ReturnsObject(ctx_, expr)) {
     if (isLValue()) {
       pending_deref_.set(wrap(std::move(str)), /*fresh=*/true);
       return;
@@ -3358,9 +3358,11 @@ std::vector<bool> ConverterRefCount::ArgsToEvaluateFirst(
   auto first = Converter::ArgsToEvaluateFirst(expr, rule, args, bind);
   auto uses = GetArgUses(rule, args.size(), DiscardsRef(expr, rule));
   std::vector<const clang::VarDecl *> borrowed;
+  auto assigned = rule.assignedParam();
   for (unsigned i = 0; i < args.size(); ++i) {
     // The receiver of a call through a pointer is reached through it.
-    if (uses[i].borrow_mut && !RuleRegistry::ParamIsPointer(ctx_, expr, i) &&
+    if (i != assigned && uses[i].borrow_mut &&
+        !RuleRegistry::ParamIsPointer(ctx_, expr, i) &&
         (args[i]->getType()->isPointerType() || !IsUnboxedPlace(args[i]))) {
       borrowed.push_back(GetReferencedVar(args[i]));
     }
@@ -3377,11 +3379,12 @@ std::vector<bool> ConverterRefCount::ArgsToEvaluateFirst(
     }
     // The temporaries that a returned pointer may point to are made first, so
     // that they outlive the borrows, which end with the call.
-    first[i] = uses[i].count && !uses[i].borrow_mut && uses[i].only_read &&
-               (!BorrowsNothing(arg, borrowed) ||
-                (rule.returnsPointer(expr) && CreatesTemporary(arg))) &&
-               (arg->isPRValue() || rule.takesAddress(ctx_, expr, i, arg) ||
-                (arg->isLValue() && uses[i].only_moved));
+    first[i] = first[i] ||
+               (uses[i].count && !uses[i].borrow_mut && uses[i].only_read &&
+                (!BorrowsNothing(arg, borrowed) ||
+                 (rule.returnsPointer(ctx_, expr) && CreatesTemporary(arg))) &&
+                (arg->isPRValue() || rule.takesAddress(ctx_, expr, i, arg) ||
+                 (arg->isLValue() && uses[i].only_moved)));
     if (!first[i] && arg->HasSideEffects(ctx_)) {
       return first;
     }
@@ -3632,10 +3635,11 @@ const char *ConverterRefCount::GetDelegatingReceiver() const {
   return "this.clone()";
 }
 
-// An unboxed variable has no storage to construct in.
+// An unboxed variable has no storage to construct in, unless it only takes
+// access to it.
 bool ConverterRefCount::CanConstructVarInPlace(
     const clang::VarDecl *decl) const {
-  return !IsUnboxedVar(decl);
+  return !IsUnboxedVar(decl) || RuleRegistry::IsBorrowed(decl);
 }
 
 std::string ConverterRefCount::TakePlacementValue(clang::QualType type) {

@@ -25,21 +25,9 @@ fn main_0() -> i32 {
     };
     write!(os2, "hello\n",);
     let is: Ptr<std::fs::File> = libcc2rs::cin();
-    assert!(
-        (((is).clone())
-            .bind_lvalue()
-            .as_pointer()
-            .with_mut(libcc2rs::istream_get)
-            == -1_i32)
-    );
+    assert!((is.with_mut(|__b0| libcc2rs::istream_get(__b0)) == -1_i32));
     let mut is_ptr: Ptr<std::fs::File> = (libcc2rs::cin());
-    assert!(
-        (((is_ptr).clone())
-            .bind_lvalue()
-            .as_pointer()
-            .with_mut(libcc2rs::istream_get)
-            == -1_i32)
-    );
+    assert!((is_ptr.with_mut(|__b0| libcc2rs::istream_get(__b0)) == -1_i32));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

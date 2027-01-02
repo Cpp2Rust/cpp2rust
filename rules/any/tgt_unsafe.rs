@@ -16,7 +16,7 @@ fn f6(a0: &mut Option<Box<dyn std::any::Any>>) {
     *a0 = None
 }
 
-fn f8(a0: Option<Box<dyn std::any::Any>>) -> bool {
+fn f8(a0: &Option<Box<dyn std::any::Any>>) -> bool {
     a0.is_some()
 }
 

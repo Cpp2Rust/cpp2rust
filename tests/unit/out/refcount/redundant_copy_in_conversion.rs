@@ -53,9 +53,8 @@ fn main_0() -> i32 {
     };
     let end: Value<BidirectionalIterator<(Value<i32>, Value<i32>)>> =
         Rc::new(RefCell::new(Map::end((m.as_pointer()))));
-    let it0: Value<BidirectionalIterator<(Value<i32>, Value<i32>)>> = Rc::new(RefCell::new(
-        Map::find((m.as_pointer()), &((Rc::new(RefCell::new(0))).as_pointer())),
-    ));
+    let it0: Value<BidirectionalIterator<(Value<i32>, Value<i32>)>> =
+        Rc::new(RefCell::new(Map::find((m.as_pointer()), (0))));
     object!(
         const_it,
         (BidirectionalIterator<(Value<i32>, Value<i32>)>),
@@ -104,8 +103,8 @@ fn main_0() -> i32 {
         1
     };
     assert!((r == 2));
-    object!(values, (CxxVector<u32>), |values| Constructor::construct(
-        (values.clone()),
+    object!(mut values, (CxxVector<u32>), |values| CxxVector::construct(
+        (values),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([7_u32, 8_u32, 9_u32,])))).decay()),
             3
@@ -119,12 +118,7 @@ fn main_0() -> i32 {
             let __n: Value<isize> = Rc::new(RefCell::new((1_isize)));
             Addition::addition(
                 (middle.clone()),
-                (temporary!(
-                    __tmp_5 = Rc::new(RefCell::new(CxxVector::begin(
-                        (values.as_pointer()).bind_lvalue()
-                    )))
-                ))
-                .bind_lvalue_const(),
+                (temporary!(__tmp_5 = Rc::new(RefCell::new((values).begin())))).bind_lvalue_const(),
                 __n.as_pointer().bind_lvalue_const(),
             )
         }
@@ -137,7 +131,7 @@ fn main_0() -> i32 {
     });
     assert!(
         (((Indirection::indirection((const_middle.as_pointer()).bind_lvalue_const()))
-            .as_pointer()
+            .const_cast()
             .read())
             == 8_u32)
     );

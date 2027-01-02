@@ -11,9 +11,9 @@ pub unsafe fn test_0() {
     let mut m: Map<i32, (i32, Vec<libc::c_char>)> = Map::new();
     let _dtor_m = DestroyGuard::new(&raw mut m);
     let mut key: i32 = 1;
-    assert!((((*(m).subscript(&(key), || vec![0])).len() - 1) == (0_usize)));
+    assert!((((*(m).subscript((&key), || vec![0])).len() - 1) == (0_usize)));
     assert!(
-        (((*(*(m).subscript(&(key), || vec![0])).as_ptr()) as i32)
+        (((*(*(m).subscript((&key), || vec![0])).as_ptr()) as i32)
             == (('\0' as libc::c_char) as i32))
     );
     assert!((((m).len()) == (1_usize)));

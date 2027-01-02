@@ -19,15 +19,15 @@ unsafe fn main_0() -> i32 {
         let mut i: i32 = 0;
         'loop_: while ((i) < (10)) {
             'for_body: {
-                CxxVector::push_back((&mut v).bind_lvalue(), (&mut i).bind_lvalue_const());
+                CxxVector::push_back((&mut v).bind_lvalue(), (i));
             }
             i.prefix_inc();
         }
     }
     let mut sum: i32 = 0;
     {
-        let mut __begin1: RandomAccessIterator<i32> = CxxVector::begin((&mut v).bind_lvalue());
-        let mut __end1: RandomAccessIterator<i32> = CxxVector::end((&mut v).bind_lvalue());
+        let mut __begin1: RandomAccessIterator<i32> = (v).begin();
+        let mut __end1: RandomAccessIterator<i32> = (v).end();
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),

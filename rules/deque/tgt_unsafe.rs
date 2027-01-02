@@ -35,12 +35,12 @@ fn f2<T1>(a0: &mut Vec<T1>) -> &mut T1 {
     &mut a0[0]
 }
 
-fn f3<T1>(a0: Vec<T1>) -> bool {
+fn f3<T1>(a0: &Vec<T1>) -> bool {
     a0.is_empty()
 }
 
 unsafe fn f4<T1: MoveConstructible>(a0: &mut Vec<T1>, a1: &mut T1) {
-    a0.push(move_constructed(&mut *a1))
+    a0.push(move_constructed(a1))
 }
 
 fn f5<T1>(a0: &mut Vec<T1>) -> T1 {
@@ -82,7 +82,7 @@ unsafe fn f12<
     a0: &mut Vec<T1>,
     a1: T3,
 ) -> &mut T1 {
-    deque_emplace_back::<T1, T2, _, _>(a0.as_mut(), a1)
+    deque_emplace_back::<T1, T2, _, _>(a0, a1)
 }
 
 unsafe fn f15<
@@ -93,7 +93,7 @@ unsafe fn f15<
     a0: &mut Vec<T1>,
     a1: T3,
 ) {
-    deque_emplace_back::<T1, T2, _, _>(a0.as_mut(), a1);
+    deque_emplace_back::<T1, T2, _, _>(a0, a1);
 }
 
 fn f14<T1>() -> Vec<T1> {

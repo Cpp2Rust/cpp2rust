@@ -61,7 +61,3 @@ fn f9(a0: Ptr<BrotliDecoderState>, a1: Ptr<usize>) -> Ptr<u8> {
 fn f35(a0: Ptr<BrotliDecoderState>) -> BrotliDecoderErrorCode {
     a0.with(|__s| __s.state.error_code as i32)
 }
-
-fn f36() -> u32 {
-    BrotliDecoderVersion()
-}

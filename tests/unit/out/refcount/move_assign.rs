@@ -58,7 +58,7 @@ impl ConstMoveAssign {
         o: RvalueRef<Const<ConstMoveAssign>>,
     ) -> LvalueRef<ConstMoveAssign> {
         let this = this.as_pointer();
-        let o = o.as_pointer();
+        let o = o.const_cast();
         field!(this, mark).write((o.with(|__s| __s.mark) + 10));
         return LvalueRef::bind((this).clone());
     }
@@ -113,22 +113,21 @@ fn main_0() -> i32 {
     assert!(({ (*a.borrow()).v } == 6));
     assign!(a = RvalueRef(a));
     assert!(({ (*a.borrow()).v } == 6));
-    object!(vec_, (CxxVector<MoveOnly>), |vec_| Constructor::construct(
-        (vec_.clone()),
-        ()
-    ));
+    object!(
+        mut vec_,
+        (CxxVector<MoveOnly>),
+        |vec_| CxxVector::construct((vec_), ())
+    );
     {
         temporary!(__tmp_3: Value<MoveOnly > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        CxxVector::push_back_rvalue(
-            (vec_.as_pointer()).bind_lvalue(),
+        CxxVector::push_back(
+            (&mut vec_),
             (temporary!(__tmp_3, MoveOnly::constructor_1(__tmp_3.as_pointer(), 7))).bind_rvalue(),
         )
     };
     object!(d, MoveOnly::constructor_1(8));
-    assign!(*CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)) = RvalueRef(d));
-    assert!(
-        (CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.v) == 8)
-    );
+    assign!(*(vec_).element((0_usize)) = RvalueRef(d));
+    assert!(((vec_).element((0_usize)).with(|__s| __s.v) == 8));
     assert!(({ (*d.borrow()).v } == 0));
     let m: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::default()));
     let m1: Value<ConstMoveAssign> = Rc::new(RefCell::new(<ConstMoveAssign>::default()));

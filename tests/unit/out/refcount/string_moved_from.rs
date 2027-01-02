@@ -11,15 +11,18 @@ pub fn print_moved_from_0(
     from: LvalueRef<Const<Vec<i8>>>,
     to: LvalueRef<Const<Vec<i8>>>,
 ) {
-    let from = from.as_pointer();
-    let to = to.as_pointer();
-    let sub: Value<Vec<i8>> = Rc::new(RefCell::new((from).with(|__s: &Vec<i8>| {
-        let mut __tmp1 = __s
-            [(0_usize)..::std::cmp::min((0_usize) + (0_usize), __s.len().saturating_sub(1))]
+    let from = from.const_cast();
+    let to = to.const_cast();
+    let sub: Value<Vec<i8>> = Rc::new(RefCell::new({
+        let mut __tmp1 = (*from.upgrade().deref())[(0_usize)
+            ..::std::cmp::min(
+                (0_usize) + (0_usize),
+                (*from.upgrade().deref()).len().saturating_sub(1),
+            )]
             .to_vec();
         __tmp1.push(0);
         __tmp1
-    })));
+    }));
     let _dtor_sub = DestroyGuard::new(&sub);
     printf!(
         b"%s: %zu %zu %d %zu %d [%s]\n",
@@ -39,23 +42,30 @@ pub fn return_local_1(__return: Ptr<Vec<i8>>) {
         __bytes
     }));
     let _dtor_word = DestroyGuard::new(&word);
-    __return.write((word.as_pointer()).with_mut(|__v| std::mem::replace(__v, vec![0])));
+    __return.write((*word.borrow_mut()).take_chars());
     return;
 }
 pub fn return_parameter_2(__return: Ptr<Vec<i8>>, word: ParameterObject<Vec<i8>>) {
     let word = word.as_pointer();
-    __return.write(((word).clone()).with_mut(|__v| std::mem::replace(__v, vec![0])));
+    __return.write(word.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
     return;
 }
 pub fn return_reference_3(__return: Ptr<Vec<i8>>, word: LvalueRef<Vec<i8>>) {
     let word = word.as_pointer();
-    __return.write(((word).clone()).with_mut(|__v| std::mem::replace(__v, vec![0])));
+    __return.write(word.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
     return;
 }
 pub fn return_rvalue_reference_4(__return: Ptr<Vec<i8>>, word: RvalueRef<Vec<i8>>) {
     let word = word.as_pointer();
-    __return.write(((word).clone()).with_mut(|__v| std::mem::replace(__v, vec![0])));
+    __return.write(word.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
     return;
+}
+pub fn assign_moved_5(to: LvalueRef<Vec<i8>>, from: LvalueRef<Vec<i8>>) {
+    let to = to.as_pointer();
+    let from = from.as_pointer();
+    {
+        to.write(from.with_mut(|__v: &mut Vec<i8>| __v.take_chars()));
+    };
 }
 pub fn main() {
     __cpp2rust_init_globals();
@@ -64,9 +74,7 @@ pub fn main() {
 fn main_0() -> i32 {
     let empty: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
     let _dtor_empty = DestroyGuard::new(&empty);
-    let from_empty: Value<Vec<i8>> = Rc::new(RefCell::new(
-        (empty.as_pointer()).with_mut(|__v| std::mem::replace(__v, vec![0])),
-    ));
+    let from_empty: Value<Vec<i8>> = Rc::new(RefCell::new((*empty.borrow_mut()).take_chars()));
     let _dtor_from_empty = DestroyGuard::new(&from_empty);
     ({
         print_moved_from_0(
@@ -81,9 +89,7 @@ fn main_0() -> i32 {
         __bytes
     }));
     let _dtor_word = DestroyGuard::new(&word);
-    let from_word: Value<Vec<i8>> = Rc::new(RefCell::new(
-        (word.as_pointer()).with_mut(|__v| std::mem::replace(__v, vec![0])),
-    ));
+    let from_word: Value<Vec<i8>> = Rc::new(RefCell::new((*word.borrow_mut()).take_chars()));
     let _dtor_from_word = DestroyGuard::new(&from_word);
     ({
         print_moved_from_0(
@@ -105,10 +111,8 @@ fn main_0() -> i32 {
         __bytes
     }));
     let _dtor_assigned = DestroyGuard::new(&assigned);
-    match (long_word.as_pointer(),) {
-        (__tmp_0,) => {
-            (*assigned.borrow_mut()) = (__tmp_0).with_mut(|__v| std::mem::replace(__v, vec![0]));
-        }
+    {
+        (*assigned.borrow_mut()) = { (*long_word.borrow_mut()).take_chars() };
     };
     ({
         print_moved_from_0(
@@ -125,11 +129,8 @@ fn main_0() -> i32 {
     let _dtor_short_word = DestroyGuard::new(&short_word);
     let assigned_short: Value<Vec<i8>> = Rc::new(RefCell::new(vec![0]));
     let _dtor_assigned_short = DestroyGuard::new(&assigned_short);
-    match (short_word.as_pointer(),) {
-        (__tmp_1,) => {
-            (*assigned_short.borrow_mut()) =
-                (__tmp_1).with_mut(|__v| std::mem::replace(__v, vec![0]));
-        }
+    {
+        (*assigned_short.borrow_mut()) = { (*short_word.borrow_mut()).take_chars() };
     };
     ({
         print_moved_from_0(
@@ -138,12 +139,11 @@ fn main_0() -> i32 {
             LvalueRef::bind(assigned_short.as_pointer()),
         )
     });
-    word.with_mut(|__b0| {
-        (*__b0).pop();
-        (Ptr::<i8>::from_string_literal(b"again"))
-            .with_slice((5_usize), |__s| (*__b0).extend_from_slice(__s));
-        (*__b0).push(0);
-    });
+    {
+        let __s =
+            (Ptr::<i8>::from_string_literal(b"again")).with_slice((5_usize), |__s| __s.to_vec());
+        (*word.borrow_mut()).append_chars(&__s);
+    };
     printf!(
         b"reuse: %zu %s\n",
         ((*word.borrow()).len() - 1),
@@ -153,10 +153,10 @@ fn main_0() -> i32 {
         return_local_1(local.clone())
     }));
     object!(parameter, (Vec<i8>), |parameter| {
-        temporary!(__tmp_2: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
+        temporary!(__tmp_0: Value<Vec<i8> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         ({
             temporary!(
-                __tmp_2 = Rc::new(RefCell::new({
+                __tmp_0 = Rc::new(RefCell::new({
                     let mut __bytes =
                         (Ptr::<i8>::from_string_literal(b"returned parameter")).to_c_bytes();
                     __bytes.push(0);
@@ -165,7 +165,7 @@ fn main_0() -> i32 {
             );
             return_parameter_2(
                 parameter.clone(),
-                ParameterObject::bind(__tmp_2.as_pointer()),
+                ParameterObject::bind(__tmp_0.as_pointer()),
             )
         })
     });
@@ -186,12 +186,11 @@ fn main_0() -> i32 {
             LvalueRef::bind(reference.as_pointer()),
         )
     });
-    source.with_mut(|__b0| {
-        (*__b0).pop();
-        (Ptr::<i8>::from_string_literal(b"rvalue reference"))
-            .with_slice((16_usize), |__s| (*__b0).extend_from_slice(__s));
-        (*__b0).push(0);
-    });
+    {
+        let __s = (Ptr::<i8>::from_string_literal(b"rvalue reference"))
+            .with_slice((16_usize), |__s| __s.to_vec());
+        (*source.borrow_mut()).append_chars(&__s);
+    };
     object!(rvalue_reference, (Vec<i8>), |rvalue_reference| ({
         return_rvalue_reference_4(
             rvalue_reference.clone(),
@@ -205,6 +204,19 @@ fn main_0() -> i32 {
             LvalueRef::bind(rvalue_reference.as_pointer()),
         )
     });
+    ({
+        assign_moved_5(
+            LvalueRef::bind(rvalue_reference.as_pointer()),
+            LvalueRef::bind(rvalue_reference.as_pointer()),
+        )
+    });
+    ({
+        assign_moved_5(
+            LvalueRef::bind(rvalue_reference.as_pointer()),
+            LvalueRef::bind(reference.as_pointer()),
+        )
+    });
+    printf!(b"self move: %s\n", (rvalue_reference.decay()));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

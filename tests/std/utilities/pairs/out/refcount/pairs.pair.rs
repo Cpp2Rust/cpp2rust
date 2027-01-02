@@ -40,9 +40,7 @@ pub fn test_1() {
     }));
     let _dtor_text = DestroyGuard::new(&text);
     let moved_text: Value<(Value<Vec<i8>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(
-            ((text.as_pointer()).with_mut(|__v| std::mem::replace(__v, vec![0]))),
-        )),
+        Rc::new(RefCell::new(({ (*text.borrow_mut()).take_chars() }))),
         Rc::new(RefCell::new((2))),
     )));
     let _dtor_moved_text = DestroyGuard::new(&moved_text);
@@ -55,27 +53,21 @@ pub fn test_1() {
             })
         })
     );
-    object!(values, (CxxVector<i32>), |values| Constructor::construct(
-        (values.clone()),
-        (
-            (2_usize),
-            ((Rc::new(RefCell::new(7))).as_pointer()).bind_lvalue_const()
-        )
+    object!(mut values, (CxxVector<i32>), |values| CxxVector::construct(
+        (values),
+        ((2_usize), (7))
     ));
     let copied: Value<(Value<CxxVector<i32>>, Value<i32>)> = Rc::new(RefCell::new((
-        Rc::new(RefCell::new(({ (*values.borrow()).clone() }))),
+        Rc::new(RefCell::new(((values).clone()))),
         Rc::new(RefCell::new((3))),
     )));
     let _dtor_copied = DestroyGuard::new(&copied);
-    assert!((CxxVector::size((values.as_pointer()).bind_lvalue_const()) == 2_usize));
+    assert!(((values).size() == 2_usize));
     assert!(
-        ((CxxVector::size(({ (*copied.borrow()).0.as_pointer() }).bind_lvalue_const()) == 2_usize)
-            && ((CxxVector::element(
-                ({ (*copied.borrow()).0.as_pointer() }).bind_lvalue(),
-                (1_usize)
-            )
-            .read())
-                == 7))
+        ({
+            ((*(*copied.borrow()).0.borrow()).size() == 2_usize)
+                && ((({ (*(*copied.borrow()).0.borrow()).element((1_usize)) }).read()) == 7)
+        })
     );
     let referent: Value<i32> = Rc::new(RefCell::new(5));
     let bound: Value<(Value<LvalueRef<Const<i32>>>, Value<i8>)> = Rc::new(RefCell::new((

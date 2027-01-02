@@ -8,7 +8,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn foo_0() -> LvalueRef<Const<i32>> {
-    return LvalueRef::bind({
+    return LvalueRef::bind::<*const i32>({
         temporary!(__tmp_0: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_0 = 5)
     });

@@ -16,6 +16,109 @@ pub unsafe fn append_to_reference_0(s: LvalueRef<Vec<libc::c_char>>) {
         );
     };
 }
+pub unsafe fn append_and_get_1(s: LvalueRef<Vec<libc::c_char>>) -> libc::c_char {
+    let s = (s.as_ptr() as *mut Vec<libc::c_char>);
+    {
+        (*s).pop();
+        (*s).push(('n' as libc::c_char));
+        (*s).push(0)
+    };
+    return ('q' as libc::c_char);
+}
+pub unsafe fn modify_from_own_size_2() {
+    let mut s: Vec<libc::c_char> = vec![0];
+    let _dtor_s = DestroyGuard::new(&raw mut s);
+    {
+        let mut __tmp_0 =
+            { (((('a' as libc::c_char) as usize).wrapping_add(((s).len() - 1))) as libc::c_char) };
+        (s).pop();
+        (s).push((__tmp_0));
+        (s).push(0)
+    };
+    {
+        let mut __tmp_1 =
+            { (((('a' as libc::c_char) as usize).wrapping_add(((s).len() - 1))) as libc::c_char) };
+        (s).pop();
+        (s).push((__tmp_1));
+        (s).push(0)
+    };
+    {
+        let mut __tmp_2 = { s[(0_usize)] };
+        (s).pop();
+        (s).push((__tmp_2));
+        (s).push(0)
+    };
+    assert!(
+        ((s) == {
+            std::slice::from_raw_parts(
+                (c"aba".as_ptr()),
+                (0..)
+                    .take_while(|&i| *(c"aba".as_ptr()).add(i) != 0)
+                    .count()
+                    + 1,
+            )
+            .to_vec()
+        })
+    );
+    {
+        let mut __tmp_3 = { ((s).len() - 1).wrapping_sub(1_usize) };
+        (s).pop();
+        (s).resize((__tmp_3) as usize, 0);
+        (s).push(0)
+    };
+    assert!(
+        (((s) == {
+            std::slice::from_raw_parts(
+                (c"ab".as_ptr()),
+                (0..).take_while(|&i| *(c"ab".as_ptr()).add(i) != 0).count() + 1,
+            )
+            .to_vec()
+        }) && (((s).len() - 1) == (2_usize)))
+    );
+    let mut p: *mut Vec<libc::c_char> = (&mut s as *mut Vec<libc::c_char>);
+    {
+        let mut __tmp_4 = {
+            (((('a' as libc::c_char) as usize).wrapping_add(((*(p).cast_const()).len() - 1)))
+                as libc::c_char)
+        };
+        (*p).pop();
+        (*p).push((__tmp_4));
+        (*p).push(0)
+    };
+    {
+        let mut __tmp_5 = { ((*(p).cast_const()).len() - 1).wrapping_sub(1_usize) };
+        (*p).pop();
+        (*p).resize((__tmp_5) as usize, 0);
+        (*p).push(0)
+    };
+    assert!(
+        ((s) == {
+            std::slice::from_raw_parts(
+                (c"ab".as_ptr()),
+                (0..).take_while(|&i| *(c"ab".as_ptr()).add(i) != 0).count() + 1,
+            )
+            .to_vec()
+        })
+    );
+    {
+        let mut __tmp_6 = { append_and_get_1(LvalueRef::bind(&mut s)) };
+        (s).pop();
+        (s).push((__tmp_6));
+        (s).push(0)
+    };
+    assert!(
+        ((s) == {
+            std::slice::from_raw_parts(
+                (c"abnq".as_ptr()),
+                (0..)
+                    .take_while(|&i| *(c"abnq".as_ptr()).add(i) != 0)
+                    .count()
+                    + 1,
+            )
+            .to_vec()
+        })
+    );
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -254,10 +357,59 @@ unsafe fn main_0() -> i32 {
             .to_vec()
         })
     );
+    let mut own: Vec<libc::c_char> = std::slice::from_raw_parts(
+        (c"abcd".as_ptr()),
+        (0..)
+            .take_while(|&i| *(c"abcd".as_ptr()).add(i) != 0)
+            .count()
+            + 1,
+    )
+    .to_vec();
+    let _dtor_own = DestroyGuard::new(&raw mut own);
+    {
+        (own).splice((own).len().saturating_sub(1)..(own).len(), {
+            let mut v =
+                ::std::slice::from_raw_parts(((own).as_ptr().offset((1) as isize)), (2_usize))
+                    .to_vec();
+            v.push(0);
+            v
+        });
+    };
+    assert!(
+        ((own) == {
+            std::slice::from_raw_parts(
+                (c"abcdbc".as_ptr()),
+                (0..)
+                    .take_while(|&i| *(c"abcdbc".as_ptr()).add(i) != 0)
+                    .count()
+                    + 1,
+            )
+            .to_vec()
+        })
+    );
+    {
+        (own).splice(
+            (0_usize)..(0_usize) + (1_usize),
+            ::std::slice::from_raw_parts(((own).as_ptr().offset((2) as isize)), (2_usize)).to_vec(),
+        );
+    };
+    assert!(
+        ((own) == {
+            std::slice::from_raw_parts(
+                (c"cdbcdbc".as_ptr()),
+                (0..)
+                    .take_while(|&i| *(c"cdbcdbc".as_ptr()).add(i) != 0)
+                    .count()
+                    + 1,
+            )
+            .to_vec()
+        })
+    );
     libc::printf(
         c"checked %zu appends\n".as_ptr() as *const libc::c_char,
         (cases),
     );
+    modify_from_own_size_2();
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

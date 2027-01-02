@@ -7,7 +7,7 @@ use std::io::{Read, Seek, Write};
 use std::os::fd::AsFd;
 use std::rc::{Rc, Weak};
 pub fn test_0() {
-    object!(src, (CxxVector<i32>), |src| Constructor::construct(
+    object!(src, (CxxVector<i32>), |src| CxxVector::construct(
         (src.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay()),
@@ -16,16 +16,14 @@ pub fn test_0() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
-        (src.as_pointer()).bind_lvalue(),
-    )));
-    object!(dst, (CxxVector<i32>), |dst| Constructor::construct(
-        (dst.clone()),
+    let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new((*src.borrow()).begin()));
+    object!(mut dst, (CxxVector<i32>), |dst| CxxVector::construct(
+        (dst),
         ((src.as_pointer()).bind_rvalue(),)
     ));
     assert!(
         (((Indirection::indirection((it.as_pointer()).bind_lvalue_const())).as_pointer())
-            == (CxxVector::element((dst.as_pointer()).bind_lvalue(), (0_usize))))
+            == ((dst).element((0_usize))))
     );
     assert!(
         (((Indirection::indirection((it.as_pointer()).bind_lvalue_const()))
@@ -35,7 +33,7 @@ pub fn test_0() {
     );
 }
 pub fn test_1() {
-    object!(src, (CxxVector<i32>), |src| Constructor::construct(
+    object!(src, (CxxVector<i32>), |src| CxxVector::construct(
         (src.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay()),
@@ -44,13 +42,11 @@ pub fn test_1() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(dst, (CxxVector<i32>), |dst| Constructor::construct(
+    object!(dst, (CxxVector<i32>), |dst| CxxVector::construct(
         (dst.clone()),
         ()
     ));
-    let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
-        (src.as_pointer()).bind_lvalue(),
-    )));
+    let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new((*src.borrow()).begin()));
     MoveAssignable::move_assign(
         (dst.as_pointer()).bind_lvalue(),
         (src.as_pointer()).bind_rvalue(),
@@ -58,7 +54,7 @@ pub fn test_1() {
     .as_pointer();
     assert!(
         (((Indirection::indirection((it.as_pointer()).bind_lvalue_const())).as_pointer())
-            == (CxxVector::element((dst.as_pointer()).bind_lvalue(), (0_usize))))
+            == ({ (*dst.borrow()).element((0_usize)) }))
     );
     PrefixIncrement::prefix_increment((it.as_pointer()).bind_lvalue()).as_pointer();
     assert!(
@@ -69,7 +65,7 @@ pub fn test_1() {
     );
 }
 pub fn test_2() {
-    object!(a, (CxxVector<i32>), |a| Constructor::construct(
+    object!(a, (CxxVector<i32>), |a| CxxVector::construct(
         (a.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2,])))).decay()),
@@ -78,7 +74,7 @@ pub fn test_2() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    object!(b, (CxxVector<i32>), |b| Constructor::construct(
+    object!(b, (CxxVector<i32>), |b| CxxVector::construct(
         (b.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([3,])))).decay()),
@@ -87,28 +83,24 @@ pub fn test_2() {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    let it_a: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
-        (a.as_pointer()).bind_lvalue(),
-    )));
-    let it_b: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
-        (b.as_pointer()).bind_lvalue(),
-    )));
+    let it_a: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new((*a.borrow()).begin()));
+    let it_b: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new((*b.borrow()).begin()));
     Swappable::swap(
         (a.as_pointer()).bind_lvalue(),
         (b.as_pointer()).bind_lvalue(),
     );
     assert!(
         (((Indirection::indirection((it_a.as_pointer()).bind_lvalue_const())).as_pointer())
-            == (CxxVector::element((b.as_pointer()).bind_lvalue(), (0_usize))))
+            == ({ (*b.borrow()).element((0_usize)) }))
     );
     assert!(
         (((Indirection::indirection((it_b.as_pointer()).bind_lvalue_const())).as_pointer())
-            == (CxxVector::element((a.as_pointer()).bind_lvalue(), (0_usize))))
+            == ({ (*a.borrow()).element((0_usize)) }))
     );
     (Indirection::indirection((it_a.as_pointer()).bind_lvalue_const()))
         .as_pointer()
         .write(10);
-    assert!(((CxxVector::element((b.as_pointer()).bind_lvalue(), (0_usize)).read()) == 10));
+    assert!(((({ (*b.borrow()).element((0_usize)) }).read()) == 10));
 }
 pub fn main() {
     __cpp2rust_init_globals();

@@ -11,7 +11,7 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, (CxxVector<i32>), |v| Constructor::construct(
+    object!(v, (CxxVector<i32>), |v| CxxVector::construct(
         (v.clone()),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3, 4,])))).decay()),
@@ -20,9 +20,7 @@ fn main_0() -> i32 {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
-        (v.as_pointer()).bind_lvalue(),
-    )));
+    let it: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new((*v.borrow()).begin()));
     PrefixIncrement::prefix_increment((it.as_pointer()).bind_lvalue()).as_pointer();
     let r: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new({
         temporary!(__tmp_1: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
@@ -52,16 +50,14 @@ fn main_0() -> i32 {
             .read())
             == 3)
     );
-    assert!((CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 3_usize));
-    let it2: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
-        (v.as_pointer()).bind_lvalue(),
-    )));
+    assert!(({ ((*v.borrow()).size() == 3_usize) }));
+    let it2: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new((*v.borrow()).begin()));
     {
         temporary!(__tmp_3: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         temporary!(__tmp_2: Value<RandomAccessIterator<i32> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         MoveAssignable::move_assign(
             (r.as_pointer()).bind_lvalue(),
-            ((Rc::new(RefCell::new(CxxVector::insert_rvalue(
+            ((Rc::new(RefCell::new(CxxVector::insert(
                 (v.as_pointer()).bind_lvalue(),
                 (temporary!(
                     __tmp_2,
@@ -78,7 +74,7 @@ fn main_0() -> i32 {
                     )
                 ))
                 .bind_parameter_object(),
-                ((Rc::new(RefCell::new(9))).as_pointer()).bind_rvalue(),
+                (9),
             ))))
             .as_pointer())
             .bind_rvalue(),
@@ -86,26 +82,22 @@ fn main_0() -> i32 {
         .as_pointer()
     };
     assert!(
-        (((((Indirection::indirection((r.as_pointer()).bind_lvalue_const()))
-            .as_pointer()
-            .read())
-            == 9)
-            && ((CxxVector::element((v.as_pointer()).bind_lvalue(), (0_usize)).read()) == 9))
-            && (CxxVector::size((v.as_pointer()).bind_lvalue_const()) == 4_usize))
+        ({
+            ((((Indirection::indirection((r.as_pointer()).bind_lvalue_const()))
+                .as_pointer()
+                .read())
+                == 9)
+                && ((({ (*v.borrow()).element((0_usize)) }).read()) == 9))
+                && ((*v.borrow()).size() == 4_usize)
+        })
     );
     let c: Ptr<CxxVector<i32>> = v.as_pointer();
     let mut i: i32 = 1;
     assert!(
-        (((CxxVector::at_const(
-            ((c).clone()).bind_lvalue_const(),
-            (i.postfix_inc() as usize)
-        )
-        .read())
-            == 1)
-            && (i == 2))
+        (((({ (*c.upgrade().deref()).at((i.postfix_inc() as usize)) }).read()) == 1) && (i == 2))
     );
-    object!(w, (CxxVector<i32>), |w| Constructor::construct(
-        (w.clone()),
+    object!(mut w, (CxxVector<i32>), |w| CxxVector::construct(
+        (w),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([10, 20, 30, 40,])))).decay()),
             4
@@ -113,8 +105,7 @@ fn main_0() -> i32 {
         .as_pointer())
         .bind_parameter_object(),)
     ));
-    let a: Value<RandomAccessIterator<i32>> =
-        Rc::new(RefCell::new(CxxVector::end((w.as_pointer()).bind_lvalue())));
+    let a: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new((w).end()));
     let ra: Ptr<RandomAccessIterator<i32>> = ({
         let __n: Value<isize> = Rc::new(RefCell::new((3_isize)));
         SubtractionAssignment::subtraction_assignment(
@@ -163,9 +154,7 @@ fn main_0() -> i32 {
                 .read())
                 == 40))
     );
-    let b: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new(CxxVector::begin(
-        (w.as_pointer()).bind_lvalue(),
-    )));
+    let b: Value<RandomAccessIterator<i32>> = Rc::new(RefCell::new((w).begin()));
     let mut x: i32 = ((Indirection::indirection(
         (PrefixIncrement::prefix_increment((b.as_pointer()).bind_lvalue()).as_pointer())
             .bind_lvalue_const(),

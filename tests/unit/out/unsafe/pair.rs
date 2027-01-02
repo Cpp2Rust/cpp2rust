@@ -40,17 +40,15 @@ unsafe fn main_0() -> i32 {
                 as *mut (*const i32, u32)),
         ) {
             (__tmp_0,) => AssignableFrom::assign_from(
-                (&mut *CxxVector::element((&mut const_ptr_pairs).bind_lvalue(), (0_usize)))
-                    .bind_lvalue(),
+                (&mut *(const_ptr_pairs).element((0_usize))).bind_lvalue(),
                 (__tmp_0).bind_rvalue(),
             )
             .as_ptr(),
         }
     };
     assert!(
-        (((*(*CxxVector::element((&mut const_ptr_pairs).bind_lvalue(), (0_usize))).0) == (2))
-            && (((*CxxVector::element((&mut const_ptr_pairs).bind_lvalue(), (0_usize))).1)
-                == (2_u64)))
+        (((*(*(const_ptr_pairs).element((0_usize))).0) == (2))
+            && (((*(const_ptr_pairs).element((0_usize))).1) == (2_u64)))
     );
     let mut p: (i32, i32) = ((1), (2));
     let mut q: (i32, i32) = ((3), (4));
@@ -108,8 +106,7 @@ unsafe fn main_0() -> i32 {
                 .bind_parameter_object(),),
         )
     });
-    let mut first: *mut i32 =
-        (&mut (*CxxVector::element((&mut pairs).bind_lvalue(), (0_usize))).0 as *mut i32);
+    let mut first: *mut i32 = (&mut (*(pairs).element((0_usize))).0 as *mut i32);
     {
         temporary!(__tmp_2: RandomAccessIterator<(i32, i32)> = ZeroInitialization::zero_init());
         CxxVector::erase(
@@ -118,18 +115,15 @@ unsafe fn main_0() -> i32 {
                 __tmp_2,
                 Constructor::construct(
                     (&raw mut __tmp_2),
-                    ((&mut (CxxVector::begin((&mut pairs).bind_lvalue()))).bind_lvalue_const(),)
+                    ((&mut ((pairs).begin())).bind_lvalue_const(),)
                 )
             ))
             .bind_parameter_object(),
         )
     };
-    assert!(
-        (((*first) == (3))
-            && (((*CxxVector::element((&mut pairs).bind_lvalue(), (0_usize))).1) == (4)))
-    );
+    assert!((((*first) == (3)) && (((*(pairs).element((0_usize))).1) == (4))));
     (*first) = 5;
-    assert!((((*CxxVector::element((&mut pairs).bind_lvalue(), (0_usize))).0) == (5)));
+    assert!((((*(pairs).element((0_usize))).0) == (5)));
     let mut left: (i32, i32) = ((1), (2));
     let mut right: (i32, i32) = ((3), (4));
     let mut pl: *mut i32 = (&mut (left).0 as *mut i32);

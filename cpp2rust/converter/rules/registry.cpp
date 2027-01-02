@@ -140,7 +140,9 @@ void checkGenerics(const std::string &dir, const std::string &name,
   collectGenerics(rule.ret.type, used);
   for (unsigned i : used) {
     if (!declared.contains(std::format("T{}", i)) &&
-        !isBoundArgument(rule, i)) {
+        !isBoundArgument(rule, i) &&
+        llvm::none_of(rule.params,
+                      [&](const auto &param) { return param.generic == i; })) {
       llvm::errs() << dir << "::" << name << ": generic T" << i
                    << " used by the target but missing from src\n";
       llvm::report_fatal_error("Absent generic from src");
@@ -379,6 +381,107 @@ Matcher::Bindings getBindings(const clang::NamedDecl *rule,
   return bindings;
 }
 
+// The calls that return a reference whose object is only read.
+std::unordered_set<const clang::Expr *> read_calls_;
+// The local variables that no pointer is made to, see SetBorrowed.
+std::unordered_set<const clang::VarDecl *> borrowed_vars_;
+
+// The type that generic n is bound to, if any.
+clang::QualType getBoundType(const Matcher::Bindings &bindings, unsigned n) {
+  if (n && n <= bindings.size() &&
+      bindings[n - 1].getKind() == clang::TemplateArgument::Type) {
+    return bindings[n - 1].getAsType();
+  }
+  return {};
+}
+
+bool mentionsType(const TranslationRule::BoundArg &arg,
+                  llvm::function_ref<bool(unsigned)> pred) {
+  return pred(arg.generic) || llvm::any_of(arg.args, [&](const auto &nested) {
+           return mentionsType(nested, pred);
+         });
+}
+
+// Whether user code may be given the reference to the object that a parameter
+// refers to: an operation that a bound requires of a type that is not
+// primitive, e.g., the operator< of the elements of a std::array, or another
+// user-defined type that a bound relates to the object, e.g., an allocator.
+bool userCodeSeesObject(clang::ASTContext &ctx,
+                        const TranslationRule::ExprRule &rule,
+                        const Matcher::Bindings &bindings,
+                        clang::QualType object) {
+  auto is_object = [&](unsigned n) {
+    auto type = getBoundType(bindings, n);
+    return !type.isNull() && ctx.hasSameUnqualifiedType(type, object);
+  };
+  auto is_other_user_type = [&](unsigned n) {
+    auto type = getBoundType(bindings, n);
+    auto *tag = type.isNull() ? nullptr : type->getAsTagDecl();
+    return tag && IsUserDefinedDecl(tag) && !is_object(n);
+  };
+  bool is_primitive = object->isBuiltinType() || object->isPointerType();
+  return llvm::any_of(rule.bounds, [&](const TranslationRule::Bound &bound) {
+    auto mentions = [&](llvm::function_ref<bool(unsigned)> pred) {
+      return mentionsType(bound.self, pred) ||
+             llvm::any_of(bound.types, [&](const auto &arg) {
+               return mentionsType(arg, pred);
+             });
+    };
+    return mentions(is_object) &&
+           (mentions(is_other_user_type) ||
+            (!is_primitive && GetRequirement(ctx, bound.trait_name)));
+  });
+}
+
+// Whether args are different local variables, which can be borrowed mutably at
+// the same time.
+bool areDistinctLocals(llvm::ArrayRef<const clang::Expr *> args) {
+  std::unordered_set<const clang::ValueDecl *> vars;
+  return llvm::all_of(args, [&](const clang::Expr *arg) {
+    auto *ref = llvm::dyn_cast<clang::DeclRefExpr>(arg->IgnoreParens());
+    auto *var = ref ? llvm::dyn_cast<clang::VarDecl>(ref->getDecl()) : nullptr;
+    return var && var->hasLocalStorage() &&
+           !var->getType()->isReferenceType() &&
+           !ref->refersToEnclosingVariableOrCapture() &&
+           vars.insert(var).second;
+  });
+}
+
+// The type that generic n, which only the target has, stands for: that of what
+// is passed to the parameters of type Tn. This is the reference that C++
+// passes, or the object, if C++ code can't tell the difference: copying it runs
+// no user code, none is given the reference, and the call doesn't return it for
+// anything but to read it.
+clang::QualType getPassedType(clang::ASTContext &ctx, const clang::Expr *expr,
+                              const TranslationRule::ExprRule &rule, unsigned n,
+                              const Matcher::Bindings &bindings) {
+  // The rule of an elided copy is that of the call that it copies.
+  auto *use = const_cast<clang::Expr *>(RuleDecls::SkipImplicit(expr));
+  auto *call = llvm::dyn_cast<clang::CallExpr>(use);
+  auto *construct = llvm::dyn_cast<clang::CXXConstructExpr>(use);
+  auto all_args =
+      call ? BuildUnifiedArgs(use, call->getArgs(), call->getNumArgs())
+           : BuildUnifiedArgs(use, construct->getArgs(),
+                              construct->getNumArgs());
+  clang::QualType type;
+  std::vector<const clang::Expr *> args;
+  for (unsigned i = 0; i < rule.params.size(); ++i) {
+    if (rule.params[i].generic == n) {
+      type = GetParamType(use, i).value();
+      args.push_back(all_args.at(i));
+    }
+  }
+  assert(!type.isNull() && "generic types no parameter");
+  auto object = type.getNonReferenceType().getUnqualifiedType();
+  bool by_reference = !object.isTriviallyCopyableType(ctx) ||
+                      userCodeSeesObject(ctx, rule, bindings, object) ||
+                      (rule.return_type.type == std::format("T{}", n) &&
+                       !read_calls_.contains(expr)) ||
+                      (IsMutableLvalueReference(type) &&
+                       !(object->isScalarType() && areDistinctLocals(args)));
+  return by_reference ? type : object;
+}
+
 } // namespace
 
 void Load(clang::Sema &sema, Model model) {
@@ -386,6 +489,8 @@ void Load(clang::Sema &sema, Model model) {
   sema_ = &sema;
   model_ = model;
   exprs_.clear();
+  read_calls_.clear();
+  borrowed_vars_.clear();
   types_.clear();
   for (auto decl : ctx.getTranslationUnitDecl()->decls()) {
     auto named = llvm::dyn_cast<clang::NamedDecl>(decl);
@@ -410,8 +515,19 @@ Matcher::Match<TranslationRule::ExprRule> Search(clang::ASTContext &ctx,
   if (!match.rule_decl) {
     return {};
   }
-  return {&match.rule_decl->rule,
-          getBindings(match.rule_decl->decl, match.args)};
+  auto &rule = match.rule_decl->rule;
+  auto bindings = getBindings(match.rule_decl->decl, match.args);
+  // A reference to a function, rather than a call of it, passes nothing.
+  bool is_call = llvm::isa<clang::CallExpr, clang::CXXConstructExpr>(expr);
+  for (const auto &param : rule.params) {
+    auto n = param.generic;
+    if (is_call && n && (n > bindings.size() || bindings[n - 1].isNull())) {
+      auto type = getPassedType(ctx, expr, rule, n, bindings);
+      bindings.resize(std::max<size_t>(bindings.size(), n));
+      bindings[n - 1] = clang::TemplateArgument(type);
+    }
+  }
+  return {&rule, std::move(bindings)};
 }
 
 clang::QualType iteratorElementType(clang::ASTContext &ctx,
@@ -662,6 +778,75 @@ bool ReturnsPointer(clang::ASTContext &ctx, const clang::Expr *expr) {
   return rule && rule->return_type.is_pointer();
 }
 
+// Whether generic n, which only the target has, is bound to an object.
+static bool isPassedObject(clang::ASTContext &ctx, const clang::Expr *expr,
+                           unsigned n) {
+  auto *tmpl =
+      llvm::dyn_cast<clang::TemplateDecl>(findExpr(expr).rule_decl->decl);
+  if (tmpl && n <= tmpl->getTemplateParameters()->size()) {
+    return false;
+  }
+  auto type = getBoundType(Search(ctx, expr).second, n);
+  return !type.isNull() && !type->isReferenceType();
+}
+
+bool PassesObject(clang::ASTContext &ctx, const clang::Expr *expr,
+                  unsigned index) {
+  auto *rule = GetExprRule(ctx, expr);
+  return index < rule->params.size() &&
+         isPassedObject(ctx, expr, rule->params[index].generic);
+}
+
+bool ReturnsObject(clang::ASTContext &ctx, const clang::Expr *expr) {
+  auto *rule = GetExprRule(ctx, expr);
+  return rule && llvm::any_of(rule->params, [&](const auto &param) {
+           return rule->return_type.type == std::format("T{}", param.generic) &&
+                  isPassedObject(ctx, expr, param.generic);
+         });
+}
+
+void SetOnlyRead(const clang::Expr *call) { read_calls_.insert(call); }
+
+bool ConstructsWithAccess(clang::ASTContext &ctx, const clang::Expr *init) {
+  init = init->IgnoreImplicit();
+  if (auto *cast = clang::dyn_cast<clang::CXXFunctionalCastExpr>(init);
+      cast && cast->getCastKind() == clang::CK_ConstructorConversion) {
+    return ConstructsWithAccess(ctx, cast->getSubExpr());
+  }
+  auto *construct = clang::dyn_cast<clang::CXXConstructExpr>(init);
+  if (!construct) {
+    return false;
+  }
+  if (construct->isElidable()) {
+    return ConstructsWithAccess(ctx, construct->getArg(0));
+  }
+  auto *rule = GetExprRule(ctx, construct);
+  return rule && rule->ret.accepts_pointer;
+}
+
+void SetBorrowed(const clang::VarDecl *var) { borrowed_vars_.insert(var); }
+
+bool IsBorrowed(const clang::VarDecl *var) {
+  return borrowed_vars_.contains(var);
+}
+
+bool BorrowsArg(clang::ASTContext &ctx, const clang::Expr *expr,
+                unsigned index) {
+  auto *rule = GetExprRule(ctx, expr);
+  auto *call = clang::dyn_cast<clang::CallExpr>(expr);
+  if (!call || index >= rule->params.size() ||
+      !rule->params[index].accepts_pointer) {
+    return false;
+  }
+  auto *use = const_cast<clang::CallExpr *>(call);
+  auto *ref = clang::dyn_cast<clang::DeclRefExpr>(
+      BuildUnifiedArgs(use, use->getArgs(), use->getNumArgs())
+          .at(index)
+          ->IgnoreParens());
+  auto *var = ref ? clang::dyn_cast<clang::VarDecl>(ref->getDecl()) : nullptr;
+  return var && IsBorrowed(var);
+}
+
 std::vector<clang::Expr *> GetRuleArgs(clang::ASTContext &ctx,
                                        clang::Expr *expr, clang::Expr **args,
                                        unsigned num_args) {
@@ -672,6 +857,12 @@ std::vector<clang::Expr *> GetRuleArgs(clang::ASTContext &ctx,
     if (copy && copy->getConstructor()->isCopyOrMoveConstructor() &&
         GetParamReferenceMarker(ctx, expr, i)) {
       all_args[i] = copy->getArg(0);
+    }
+    // No reference is bound to an object that is passed itself.
+    if (auto *temporary =
+            clang::dyn_cast<clang::MaterializeTemporaryExpr>(all_args[i]);
+        temporary && PassesObject(ctx, expr, i)) {
+      all_args[i] = temporary->getSubExpr();
     }
   }
   return all_args;
@@ -756,10 +947,8 @@ clang::QualType GetReferenceReturnedByReference(const clang::Expr *expr) {
 
 static bool BindsGenericToReference(const TranslationRule::TypeInfo &param,
                                     const Matcher::Bindings &bindings) {
-  auto n = param.generic;
-  return n && n <= bindings.size() &&
-         bindings[n - 1].getKind() == clang::TemplateArgument::Type &&
-         bindings[n - 1].getAsType()->isReferenceType();
+  auto type = getBoundType(bindings, param.generic);
+  return !type.isNull() && type->isReferenceType();
 }
 
 bool ParamBindsReference(clang::ASTContext &ctx, const clang::Expr *expr,
@@ -788,6 +977,9 @@ GetParamReferenceMarker(clang::ASTContext &ctx, const clang::Expr *expr,
   if (param.reference_marker) {
     return param.reference_marker;
   }
+  if (param.accepts_pointer && !BorrowsArg(ctx, expr, index)) {
+    return ReferenceMarker::kLvalue;
+  }
   if (!BindsGenericToReference(param, bindings)) {
     return std::nullopt;
   }
@@ -808,7 +1000,9 @@ bool ParamIsPointer(clang::ASTContext &ctx, const clang::Expr *expr,
   assert(rule && "expression must have a translation rule");
   auto &param = rule->params.at(index);
   return param.is_pointer() || param.reference_marker.has_value() ||
-         param.is_parameter_object || BindsGenericToReference(param, bindings);
+         param.is_parameter_object ||
+         BindsGenericToReference(param, bindings) ||
+         (param.accepts_pointer && !BorrowsArg(ctx, expr, index));
 }
 
 bool ParamTakesPointerValue(const clang::Expr *expr, unsigned index) {
@@ -854,6 +1048,73 @@ clang::Expr *BuildParamConversion(clang::ASTContext &ctx,
   auto *init = BuildInitExpr(*sema_, target, arg, arg->getExprLoc());
   assert(init && "argument cannot be converted to the parameter type");
   return init;
+}
+
+const clang::CXXNewExpr *GetInPlaceConstruction(const RequirementImpl &impl) {
+  auto *body =
+      clang::cast<clang::CompoundStmt>(impl.methods.front()->getBody());
+  auto *ret = clang::dyn_cast<clang::ReturnStmt>(body->body_front());
+  return ret ? clang::dyn_cast<clang::CXXNewExpr>(
+                   ret->getRetValue()->IgnoreParenCasts())
+             : nullptr;
+}
+
+// Whether C++ code can't tell if the object that impl constructs is constructed
+// earlier and moved: its constructor only sets fields to values.
+static bool ConstructsValue(clang::ASTContext &ctx,
+                            const RequirementImpl &impl) {
+  auto *create = GetInPlaceConstruction(impl);
+  auto *record = impl.types.front()->getAsCXXRecordDecl();
+  if (!create || (record && !record->canPassInRegisters())) {
+    return false;
+  }
+  // The conversions of the arguments are a part of the construction.
+  if (create->getInitializer() &&
+      llvm::any_of(create->getInitializer()->children(), [&](auto *arg) {
+        return clang::cast<clang::Expr>(arg)->HasSideEffects(ctx);
+      })) {
+    return false;
+  }
+  auto *construct = create->getConstructExpr();
+  if (!construct || construct->getConstructor()->isTrivial()) {
+    return true;
+  }
+  const clang::FunctionDecl *ctor;
+  auto *body = clang::dyn_cast_or_null<clang::CompoundStmt>(
+      construct->getConstructor()->getBody(ctor));
+  return body && body->body_empty() &&
+         llvm::all_of(clang::cast<clang::CXXConstructorDecl>(ctor)->inits(),
+                      [&](const clang::CXXCtorInitializer *field) {
+                        auto *ref = clang::dyn_cast<clang::DeclRefExpr>(
+                            field->getInit()->IgnoreParenImpCasts());
+                        return field->getInit()->isEvaluatable(ctx) ||
+                               (ref &&
+                                clang::isa<clang::ParmVarDecl>(ref->getDecl()));
+                      });
+}
+
+const RequirementImpl *
+GetForwardedTo(llvm::ArrayRef<RequirementImpl> requirements,
+               const clang::Expr *call) {
+  auto impl = llvm::find_if(requirements, [&](const auto &impl) {
+    return llvm::is_contained(impl.calls, call);
+  });
+  return impl != requirements.end() ? &*impl : nullptr;
+}
+
+clang::Expr *BuildForwardedObject(clang::ASTContext &ctx,
+                                  const RequirementImpl &impl,
+                                  const clang::Expr *call,
+                                  llvm::ArrayRef<clang::Expr *> args) {
+  // The constructor reads its arguments after all of them are evaluated.
+  if (!ConstructsValue(ctx, impl) ||
+      (args.size() > 1 && llvm::any_of(args, [&](auto *arg) {
+         return arg->HasSideEffects(ctx);
+       }))) {
+    return nullptr;
+  }
+  return BuildInitExpr(*sema_, impl.types.front().getCanonicalType(), args,
+                       call->getExprLoc());
 }
 
 bool IsLibcPassthrough(clang::ASTContext &ctx, const clang::Expr *expr) {

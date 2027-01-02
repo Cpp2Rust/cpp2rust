@@ -49,7 +49,7 @@ pub fn test_1() {
     assert!(({ (*node.borrow()).value } == 3));
 }
 pub fn test_2() {
-    let length: Value<i32> = Rc::new(RefCell::new(2));
+    let mut length: i32 = 2;
     {
         let mut length: [i32; 2] = [7, 8];
         assert!(
@@ -60,7 +60,7 @@ pub fn test_2() {
         assert!((length[(0) as usize] == 7));
         assert!((length[(1) as usize] == 8));
     }
-    assert!(({ ((*length.borrow()) == 2) }));
+    assert!((length == 2));
 }
 pub fn test_3() {
     let mut limit: i32 = 12;

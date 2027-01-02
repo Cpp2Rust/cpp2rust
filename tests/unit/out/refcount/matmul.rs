@@ -24,40 +24,31 @@ pub fn matalloc_0(
                 {
                     temporary!(__tmp_2: Value<Option<Value<Box<[i32]>>> > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
                     match (
-                        (m.as_pointer())
-                            .bind_lvalue_const()
-                            .as_pointer()
-                            .with(|__p: &Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>| {
-                                __p.decay()
-                            })
-                            .offset((i as usize)),
+                        ({ (*m.borrow()).decay().offset((i as usize)) }),
                         temporary!(
                             __tmp_2 = Rc::new(RefCell::new(Some(Rc::new(RefCell::new(
                                 (0..(p as usize)).map(|_| 0_i32).collect::<Box<[_]>>(),
                             )))))
                         ),
                     ) {
-                        (__tmp_0, __tmp_1) => __tmp_0.with_mut(|__b0| {
-                            (*__b0) =
-                                __tmp_1.with_mut(|__v: &mut Option<Value<Box<[i32]>>>| __v.take());
-                        }),
+                        (__tmp_0, __tmp_1) => {
+                            __tmp_0.write(
+                                __tmp_1.with_mut(|__v: &mut Option<Value<Box<[i32]>>>| __v.take()),
+                            );
+                        }
                     }
                 };
                 {
                     let mut j: i32 = 0;
                     'loop_: while (j < p) {
                         'for_body: {
-                            ((m.as_pointer())
-                                .bind_lvalue_const()
-                                .as_pointer()
-                                .with(|__p: &Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>| {
-                                    __p.decay()
-                                })
-                                .offset((i as usize)))
-                            .bind_lvalue_const()
-                            .as_pointer()
-                            .with(|__p: &Option<Value<Box<[i32]>>>| __p.decay())
-                            .offset((j as usize))
+                            ({
+                                (*({ (*m.borrow()).decay().offset((i as usize)) })
+                                    .upgrade()
+                                    .deref())
+                                .decay()
+                                .offset((j as usize))
+                            })
                             .write(e);
                         }
                         j.prefix_inc();
@@ -99,22 +90,39 @@ pub fn matmul_1(
                                 let mut k: i32 = 0;
                                 'loop_: while (k < p1) {
                                     'for_body: {
-                                        sum += ( ((((m1 ).clone()).bind_lvalue_const().as_pointer().with(|__p: &Option<Value<Box<[Option<Value<Box<[i32]>>> ]>>>| __p.decay()).offset((( i as usize ) )) ).bind_lvalue_const().as_pointer().with(|__p: &Option<Value<Box<[i32 ]>>>| __p.decay()).offset((( k as usize ) )) .read()) * ((((m2 ).clone()).bind_lvalue_const().as_pointer().with(|__p: &Option<Value<Box<[Option<Value<Box<[i32]>>> ]>>>| __p.decay()).offset((( k as usize ) )) ).bind_lvalue_const().as_pointer().with(|__p: &Option<Value<Box<[i32 ]>>>| __p.decay()).offset((( j as usize ) )) .read()) ) ;
+                                        sum += ((({
+                                            (*({
+                                                (*m1.upgrade().deref()).decay().offset((i as usize))
+                                            })
+                                            .upgrade()
+                                            .deref())
+                                            .decay()
+                                            .offset((k as usize))
+                                        })
+                                        .read())
+                                            * (({
+                                                (*({
+                                                    (*m2.upgrade().deref())
+                                                        .decay()
+                                                        .offset((k as usize))
+                                                })
+                                                .upgrade()
+                                                .deref())
+                                                .decay()
+                                                .offset((j as usize))
+                                            })
+                                            .read()));
                                     }
                                     k.prefix_inc();
                                 }
                             }
-                            ((m3.as_pointer())
-                                .bind_lvalue_const()
-                                .as_pointer()
-                                .with(|__p: &Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>| {
-                                    __p.decay()
-                                })
-                                .offset((i as usize)))
-                            .bind_lvalue_const()
-                            .as_pointer()
-                            .with(|__p: &Option<Value<Box<[i32]>>>| __p.decay())
-                            .offset((j as usize))
+                            ({
+                                (*({ (*m3.borrow()).decay().offset((i as usize)) })
+                                    .upgrade()
+                                    .deref())
+                                .decay()
+                                .offset((j as usize))
+                            })
                             .write(sum);
                         }
                         j.prefix_inc();
@@ -166,15 +174,13 @@ fn main_0() -> i32 {
         }
     );
     assert!(
-        ((((m3.as_pointer())
-            .bind_lvalue_const()
-            .as_pointer()
-            .with(|__p: &Option<Value<Box<[Option<Value<Box<[i32]>>>]>>>| __p.decay())
-            .offset((0_usize)))
-        .bind_lvalue_const()
-        .as_pointer()
-        .with(|__p: &Option<Value<Box<[i32]>>>| __p.decay())
-        .offset((0_usize))
+        ((({
+            (*({ (*m3.borrow()).decay().offset((0_usize)) })
+                .upgrade()
+                .deref())
+            .decay()
+            .offset((0_usize))
+        })
         .read())
             == 20)
     );

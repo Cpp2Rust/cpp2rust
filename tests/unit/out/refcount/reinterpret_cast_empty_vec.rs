@@ -11,12 +11,8 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, (CxxVector<u32>), |v| Constructor::construct(
-        (v.clone()),
-        ()
-    ));
-    let mut bytes: Ptr<u16> =
-        CxxVector::data((v.as_pointer()).bind_lvalue()).reinterpret_cast::<u16>();
+    object!(mut v, (CxxVector<u32>), |v| CxxVector::construct((v), ()));
+    let mut bytes: Ptr<u16> = (v).data().reinterpret_cast::<u16>();
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

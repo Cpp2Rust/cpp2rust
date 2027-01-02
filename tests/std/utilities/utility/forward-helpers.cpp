@@ -1,4 +1,6 @@
-// ADDITIONAL_COMPILE_FLAGS: -std=c++23
+// clang 23 doesn't deduce the return type of libstdc++'s std::forward_like when
+// it is a builtin.
+// ADDITIONAL_COMPILE_FLAGS: -std=c++23 -fno-builtin-std-forward_like
 #include <cassert>
 #include <string>
 #include <utility>

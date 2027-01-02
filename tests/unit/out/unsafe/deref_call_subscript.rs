@@ -32,10 +32,7 @@ pub fn main() {
     }
 }
 unsafe fn main_0() -> i32 {
-    (*CxxVector::element(
-        ((get_1()).as_ptr() as *mut CxxVector<u8>).bind_lvalue(),
-        (1_usize),
-    )) = 4_u8;
+    (*(*((get_1()).as_ptr() as *mut CxxVector<u8>)).element((1_usize))) = 4_u8;
     let mut v: Option<Box<CxxVector<u8>>> = Some(Box::from_raw(
         ({
             let __p: *mut CxxVector<u8> = Box::leak(Box::new(<CxxVector<u8>>::zero_init()));
@@ -44,28 +41,17 @@ unsafe fn main_0() -> i32 {
         }),
     ));
     let _dtor_v = DestroyGuard::new(&raw mut v);
-    (*CxxVector::element(
-        ((v).as_deref().map_or(::std::ptr::null_mut(), |v| {
-            v as *const CxxVector<u8> as *mut CxxVector<u8>
-        }))
-        .bind_lvalue(),
-        (2_usize),
-    )) = 5_u8;
+    (*(*(v).as_deref().map_or(::std::ptr::null_mut(), |v| {
+        v as *const CxxVector<u8> as *mut CxxVector<u8>
+    }))
+    .element((2_usize))) = 5_u8;
+    assert!((((*(*((get_1()).as_ptr() as *mut CxxVector<u8>)).element((1_usize))) as i32) == (4)));
     assert!(
-        (((*CxxVector::element(
-            ((get_1()).as_ptr() as *mut CxxVector<u8>).bind_lvalue(),
-            (1_usize)
-        )) as i32)
-            == (4))
-    );
-    assert!(
-        (((*CxxVector::element(
-            ((v).as_deref()
-                .map_or(::std::ptr::null_mut(), |v| v as *const CxxVector<u8>
-                    as *mut CxxVector<u8>))
-            .bind_lvalue(),
-            (2_usize)
-        )) as i32)
+        (((*(*(v)
+            .as_deref()
+            .map_or(::std::ptr::null_mut(), |v| v as *const CxxVector<u8>
+                as *mut CxxVector<u8>))
+        .element((2_usize))) as i32)
             == (5))
     );
     return 0;

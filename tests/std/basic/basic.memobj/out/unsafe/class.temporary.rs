@@ -278,8 +278,8 @@ pub unsafe fn sum_of_17(list: ParameterObject<CxxInitializerList<Tracked>>) -> i
     let list = (list.as_ptr() as *mut CxxInitializerList<Tracked>);
     let mut sum: i32 = 0;
     {
-        let mut __begin1: *const Tracked = CxxInitializerList::begin((list).bind_lvalue_const());
-        let mut __end1: *const Tracked = CxxInitializerList::end((list).bind_lvalue_const());
+        let mut __begin1: *const Tracked = (*list).begin();
+        let mut __end1: *const Tracked = (*list).end();
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),
@@ -415,9 +415,7 @@ impl p4_pointer_into_argument_temporary_Text {
             temporary!(__tmp_20: *const libc::c_char = ZeroInitialization::zero_init());
             {
                 Constructor::construct((&raw mut (*this).chars), ());
-                let mut __pos = CxxVector::<libc::c_char, CxxAllocator<libc::c_char>>::end(
-                    (&raw mut (*this).chars).bind_lvalue(),
-                );
+                let mut __pos = (*(&raw mut (*this).chars)).end();
                 CxxVector::<libc::c_char, CxxAllocator<libc::c_char>>::insert_iterators(
                     (&raw mut (*this).chars).bind_lvalue(),
                     ParameterObject::bind(&raw mut __pos),
@@ -429,7 +427,7 @@ impl p4_pointer_into_argument_temporary_Text {
     }
     pub unsafe fn data(this: LvalueRef<Const<Self>>) -> *const libc::c_char {
         let this = (this.as_ptr() as *const p4_pointer_into_argument_temporary_Text);
-        return CxxVector::data_const((&(*this).chars).bind_lvalue_const());
+        return ((*this).chars).data();
     }
     pub unsafe fn constructor_4(
         this: *mut Self,
@@ -1055,21 +1053,18 @@ pub unsafe fn test_50() {
         CxxVector::reserve((&mut values).bind_lvalue(), (1_usize));
         {
             temporary!(__tmp_60: Tracked = ZeroInitialization::zero_init());
-            CxxVector::push_back_rvalue(
+            CxxVector::push_back(
                 (&mut values).bind_lvalue(),
                 (temporary!(__tmp_60, Tracked::constructor_1(&raw mut __tmp_60, 3))).bind_rvalue(),
             )
         };
-        assert!(
-            (((count_4()) == (1))
-                && (((*CxxVector::element((&mut values).bind_lvalue(), (0_usize))).id) == (3)))
-        );
+        assert!((((count_4()) == (1)) && (((*(values).element((0_usize))).id) == (3))));
         object!(numbers, (CxxVector<i32>), |numbers| Constructor::construct(
             (numbers),
             ()
         ));
-        CxxVector::push_back_rvalue((&mut numbers).bind_lvalue(), (&mut (5)).bind_rvalue());
-        assert!(((*CxxVector::element((&mut numbers).bind_lvalue(), (0_usize))) == (5)));
+        CxxVector::push_back((&mut numbers).bind_lvalue(), (5));
+        assert!(((*(numbers).element((0_usize))) == (5)));
     }
     assert!(((count_4()) == (2)));
 }
@@ -1569,10 +1564,7 @@ pub unsafe fn test_71() {
             }) as *const Tracked),
             2,
         );
-        assert!(
-            (((count_4()) == (0))
-                && ((CxxInitializerList::size((&mut list).bind_lvalue_const())) == (2_usize)))
-        );
+        assert!((((count_4()) == (0)) && (((list).size()) == (2_usize))));
     }
     assert!(
         ((((count_4()) == (2))
@@ -2008,9 +2000,8 @@ pub unsafe fn test_91() {
                 2
             )
         );
-        let mut __begin1: *const Tracked =
-            CxxInitializerList::begin((__range1).bind_lvalue_const());
-        let mut __end1: *const Tracked = CxxInitializerList::end((__range1).bind_lvalue_const());
+        let mut __begin1: *const Tracked = (*__range1).begin();
+        let mut __end1: *const Tracked = (*__range1).end();
         'loop_: for _ in Iterator::new(
             (&mut __begin1).bind_lvalue(),
             (&mut __end1).bind_lvalue_const(),

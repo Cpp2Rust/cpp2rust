@@ -16,31 +16,21 @@ pub fn All_0(arr: LvalueRef<Option<Value<Box<[i32]>>>>, mut N: i32, mut element:
         let mut i: i32 = 0;
         'loop_: while (i < N) {
             'for_body: {
-                (all.as_pointer())
-                    .bind_lvalue_const()
-                    .as_pointer()
-                    .with(|__p: &Option<Value<Box<[i32]>>>| __p.decay())
-                    .offset((i as usize))
-                    .write(element);
+                ({ (*all.borrow()).decay().offset((i as usize)) }).write(element);
             }
             i.prefix_inc();
         }
     }
-    arr.with_mut(|__b0| {
-        (*__b0) = (*all.borrow_mut()).take();
-    });
+    {
+        arr.write({ (*all.borrow_mut()).take() });
+    };
 }
 pub fn Consume_1(arr: ParameterObject<Option<Value<Box<[i32]>>>>, mut N: i32) -> i32 {
     let arr = arr.as_pointer();
     let mut sum: i32 = 0;
     let mut i: i32 = -1_i32;
     'loop_: while ((*i.prefix_inc()) < N) {
-        sum += (((arr).clone())
-            .bind_lvalue_const()
-            .as_pointer()
-            .with(|__p: &Option<Value<Box<[i32]>>>| __p.decay())
-            .offset((i as usize))
-            .read());
+        sum += (({ (*arr.upgrade().deref()).decay().offset((i as usize)) }).read());
     }
     return sum;
 }

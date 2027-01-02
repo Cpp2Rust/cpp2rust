@@ -9,12 +9,10 @@ use std::os::fd::{AsFd, FromRawFd, IntoRawFd};
 use std::rc::Rc;
 pub unsafe fn first_0(u: LvalueRef<Const<Option<Box<CxxVector<u8>>>>>) -> *mut u8 {
     let u = (u.as_ptr() as *const Option<Box<CxxVector<u8>>>);
-    return CxxVector::data(
-        ((*u).as_deref().map_or(::std::ptr::null_mut(), |v| {
-            v as *const CxxVector<u8> as *mut CxxVector<u8>
-        }))
-        .bind_lvalue(),
-    );
+    return (*(*u).as_deref().map_or(::std::ptr::null_mut(), |v| {
+        v as *const CxxVector<u8> as *mut CxxVector<u8>
+    }))
+    .data();
 }
 pub fn main() {
     unsafe {
@@ -31,12 +29,10 @@ unsafe fn main_0() -> i32 {
         }),
     ));
     let _dtor_v = DestroyGuard::new(&raw mut v);
-    let mut p: *mut u8 = CxxVector::data(
-        ((v).as_deref().map_or(::std::ptr::null_mut(), |v| {
-            v as *const CxxVector<u8> as *mut CxxVector<u8>
-        }))
-        .bind_lvalue(),
-    );
+    let mut p: *mut u8 = (*(v).as_deref().map_or(::std::ptr::null_mut(), |v| {
+        v as *const CxxVector<u8> as *mut CxxVector<u8>
+    }))
+    .data();
     (*p.offset((2) as isize)) = 1_u8;
     (*first_0(LvalueRef::bind(&v)).offset((0) as isize)) = 5_u8;
     assert!((((*p.offset((0) as isize)) as i32) == (5)));

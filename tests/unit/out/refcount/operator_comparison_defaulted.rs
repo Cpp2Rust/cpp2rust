@@ -16,8 +16,8 @@ pub struct Eq {
 }
 impl Eq {
     pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Eq>>) -> bool {
-        let this = this.as_pointer();
-        let _a0 = _a0.as_pointer();
+        let this = this.const_cast();
+        let _a0 = _a0.const_cast();
         return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) })
             && ({ this.with(|__s| __s.b) } == { _a0.with(|__s| __s.b) });
     }
@@ -35,8 +35,8 @@ impl Cmp {
         this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<Cmp>>,
     ) -> libcc2rs::StrongOrdering {
-        let this = this.as_pointer();
-        let _a0 = _a0.as_pointer();
+        let this = this.const_cast();
+        let _a0 = _a0.const_cast();
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
@@ -58,8 +58,8 @@ impl Cmp {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
     pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Cmp>>) -> bool {
-        let this = this.as_pointer();
-        let _a0 = _a0.as_pointer();
+        let this = this.const_cast();
+        let _a0 = _a0.const_cast();
         return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) })
             && ({ this.with(|__s| __s.b) } == { _a0.with(|__s| __s.b) });
     }
@@ -72,16 +72,16 @@ pub struct Both {
 }
 impl Both {
     pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Both>>) -> bool {
-        let this = this.as_pointer();
-        let _a0 = _a0.as_pointer();
+        let this = this.const_cast();
+        let _a0 = _a0.const_cast();
         return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) });
     }
     pub fn operator_cmp(
         this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<Both>>,
     ) -> libcc2rs::StrongOrdering {
-        let this = this.as_pointer();
-        let _a0 = _a0.as_pointer();
+        let this = this.const_cast();
+        let _a0 = _a0.const_cast();
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
@@ -105,8 +105,8 @@ impl OrdOnly {
         this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<OrdOnly>>,
     ) -> libcc2rs::StrongOrdering {
-        let this = this.as_pointer();
-        let _a0 = _a0.as_pointer();
+        let this = this.const_cast();
+        let _a0 = _a0.const_cast();
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
@@ -130,8 +130,8 @@ impl Inner {
         this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<Inner>>,
     ) -> libcc2rs::StrongOrdering {
-        let this = this.as_pointer();
-        let _a0 = _a0.as_pointer();
+        let this = this.const_cast();
+        let _a0 = _a0.const_cast();
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
@@ -144,8 +144,8 @@ impl Inner {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
     pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Inner>>) -> bool {
-        let this = this.as_pointer();
-        let _a0 = _a0.as_pointer();
+        let this = this.const_cast();
+        let _a0 = _a0.const_cast();
         return ({ this.with(|__s| __s.x) } == { _a0.with(|__s| __s.x) });
     }
 }
@@ -163,8 +163,8 @@ impl Outer {
         this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<Outer>>,
     ) -> libcc2rs::StrongOrdering {
-        let this = this.as_pointer();
-        let _a0 = _a0.as_pointer();
+        let this = this.const_cast();
+        let _a0 = _a0.const_cast();
         {
             let cmp: Value<libcc2rs::StrongOrdering> = Rc::new(RefCell::new(
                 ({
@@ -190,8 +190,8 @@ impl Outer {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
     pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Outer>>) -> bool {
-        let this = this.as_pointer();
-        let _a0 = _a0.as_pointer();
+        let this = this.const_cast();
+        let _a0 = _a0.const_cast();
         return ({
             Inner::operator_eq(
                 LvalueRef::bind(field_ptr!(this, i)),
@@ -208,13 +208,13 @@ pub struct Secondary {
 }
 impl Secondary {
     pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Secondary>>) -> bool {
-        let this = this.as_pointer();
-        let _a0 = _a0.as_pointer();
+        let this = this.const_cast();
+        let _a0 = _a0.const_cast();
         return ({ this.with(|__s| __s.a) } == { _a0.with(|__s| __s.a) });
     }
     pub fn operator_ne(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Secondary>>) -> bool {
-        let this = this.as_pointer();
-        let _a0 = _a0.as_pointer();
+        let this = this.const_cast();
+        let _a0 = _a0.const_cast();
         return !({
             Secondary::operator_eq(
                 LvalueRef::bind((this).clone()),
@@ -226,8 +226,8 @@ impl Secondary {
         this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<Secondary>>,
     ) -> libcc2rs::StrongOrdering {
-        let this = this.as_pointer();
-        let _a0 = _a0.as_pointer();
+        let this = this.const_cast();
+        let _a0 = _a0.const_cast();
         {
             let cmp: Value<libcc2rs::StrongOrdering> =
                 Rc::new(RefCell::new(libcc2rs::StrongOrdering::from(
@@ -240,8 +240,8 @@ impl Secondary {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
     pub fn operator_lt(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Secondary>>) -> bool {
-        let this = this.as_pointer();
-        let _a0 = _a0.as_pointer();
+        let this = this.const_cast();
+        let _a0 = _a0.const_cast();
         return libcc2rs::is_lt(
             ({
                 Secondary::operator_cmp(
@@ -252,8 +252,8 @@ impl Secondary {
         );
     }
     pub fn operator_ge(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<Secondary>>) -> bool {
-        let this = this.as_pointer();
-        let _a0 = _a0.as_pointer();
+        let this = this.const_cast();
+        let _a0 = _a0.const_cast();
         return libcc2rs::is_gteq(
             ({
                 Secondary::operator_cmp(
@@ -276,8 +276,8 @@ impl PtrMember {
         this: LvalueRef<Const<Self>>,
         _a0: LvalueRef<Const<PtrMember>>,
     ) -> libcc2rs::StrongOrdering {
-        let this = this.as_pointer();
-        let _a0 = _a0.as_pointer();
+        let this = this.const_cast();
+        let _a0 = _a0.const_cast();
         {
             let cmp: Value<libcc2rs::StrongOrdering> = Rc::new(RefCell::new(
                 libcc2rs::StrongOrdering::from(std::cmp::Ord::cmp(
@@ -292,8 +292,8 @@ impl PtrMember {
         return (*libcc2rs::strong_ordering_equal().upgrade().deref());
     }
     pub fn operator_eq(this: LvalueRef<Const<Self>>, _a0: LvalueRef<Const<PtrMember>>) -> bool {
-        let this = this.as_pointer();
-        let _a0 = _a0.as_pointer();
+        let this = this.const_cast();
+        let _a0 = _a0.const_cast();
         return ({ this.with(|__s| __s.p.clone()) } == { _a0.with(|__s| __s.p.clone()) });
     }
 }

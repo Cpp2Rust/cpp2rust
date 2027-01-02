@@ -257,7 +257,7 @@ macro_rules! reference_conversions {
                 let reference = from.as_pointer().with($reference::clone);
                 <M::Object as ConvertibleTo<$to>>::convert(
                     to,
-                    RvalueRef::bind(reference.as_pointer()),
+                    RvalueRef::bind(reference.const_cast()),
                 );
             }
         }
@@ -273,7 +273,7 @@ macro_rules! reference_conversions {
                     let reference = *from.as_ptr();
                     <M::Object as ConvertibleToUnsafe<$to>>::convert(
                         to,
-                        RvalueRefUnsafe::bind(reference.as_ptr()),
+                        RvalueRefUnsafe::bind(reference.as_ptr().cast::<M::Object>()),
                     )
                 }
             }
@@ -303,7 +303,7 @@ impl<T: Cv + 'static> ConvertibleTo<LvalueRef<Const<T>>> for LvalueRef<T> {
     #[inline]
     fn convert(to: Ptr<LvalueRef<Const<T>>>, from: RvalueRef<Self>) {
         to.write(LvalueRef::bind(
-            from.as_pointer().with(LvalueRef::as_pointer),
+            from.as_pointer().with(LvalueRef::const_cast),
         ));
     }
 }
@@ -368,7 +368,7 @@ macro_rules! scalar_requirements {
         {
             #[inline]
             fn construct(this: Ptr<Self>, (from,): ($reference<M>,)) {
-                <M::Object as ConversionFunction<$ty>>::convert(this, RvalueRef::bind(from.as_pointer()));
+                <M::Object as ConversionFunction<$ty>>::convert(this, RvalueRef::bind(from.const_cast()));
             }
         }
 
@@ -381,7 +381,7 @@ macro_rules! scalar_requirements {
             fn assign_from(this: LvalueRef<Self>, rhs: $reference<M>) -> LvalueRef<Self> {
                 <M::Object as ConvertibleTo<$ty>>::convert(
                     this.as_pointer(),
-                    RvalueRef::bind(rhs.as_pointer()),
+                    RvalueRef::bind(rhs.const_cast()),
                 );
                 this
             }
@@ -397,7 +397,7 @@ macro_rules! scalar_requirements {
                 unsafe {
                     <M::Object as ConversionFunctionUnsafe<$ty>>::convert(
                         this,
-                        RvalueRefUnsafe::bind(from.as_ptr()),
+                        RvalueRefUnsafe::bind(from.as_ptr().cast::<M::Object>()),
                     )
                 }
             }
@@ -412,7 +412,7 @@ macro_rules! scalar_requirements {
                 unsafe {
                     <M::Object as ConvertibleToUnsafe<$ty>>::convert(
                         this.as_ptr(),
-                        RvalueRefUnsafe::bind(rhs.as_ptr()),
+                        RvalueRefUnsafe::bind(rhs.as_ptr().cast::<M::Object>()),
                     )
                 };
                 this

@@ -27,11 +27,11 @@ fn t6<T2>() -> T2 {
     unimplemented!()
 }
 
-fn f1<T1, const T2: usize>(a0: [T1; T2]) -> *const T1 {
+fn f1<T1, const T2: usize>(a0: &[T1; T2]) -> *const T1 {
     a0.as_ptr()
 }
 
-fn f2<T1, const T2: usize>(a0: [T1; T2]) -> usize {
+fn f2<T1, const T2: usize>(a0: &[T1; T2]) -> usize {
     T2
 }
 
@@ -87,4 +87,96 @@ fn f11<const T1: usize, T2, const T3: usize>(a0: &mut [T2; T3]) -> &mut T2 {
 
 fn f12<const T1: usize, T2, const T3: usize>(a0: &[T2; T3]) -> &T2 {
     &a0[T1]
+}
+
+unsafe fn f13<T1: Cpp17EqualityComparable, const T2: usize>(
+    a0: LvalueRef<Const<[T1; T2]>>,
+    a1: LvalueRef<Const<[T1; T2]>>,
+) -> bool {
+    Cpp17EqualityComparable::is_equal(a0, a1)
+}
+
+unsafe fn f14<T1: Cpp17EqualityComparable, const T2: usize>(
+    a0: LvalueRef<Const<[T1; T2]>>,
+    a1: LvalueRef<Const<[T1; T2]>>,
+) -> bool {
+    NotEqualComparable::is_not_equal(a0, a1)
+}
+
+unsafe fn f15<T1: LessThanComparable, const T2: usize>(
+    a0: LvalueRef<Const<[T1; T2]>>,
+    a1: LvalueRef<Const<[T1; T2]>>,
+) -> bool {
+    LessThanComparable::is_less(a0, a1)
+}
+
+unsafe fn f16<T1: LessThanComparable, const T2: usize>(
+    a0: LvalueRef<Const<[T1; T2]>>,
+    a1: LvalueRef<Const<[T1; T2]>>,
+) -> bool {
+    LessThanComparable::is_less(a1, a0)
+}
+
+unsafe fn f17<T1: LessThanComparable, const T2: usize>(
+    a0: LvalueRef<Const<[T1; T2]>>,
+    a1: LvalueRef<Const<[T1; T2]>>,
+) -> bool {
+    !LessThanComparable::is_less(a1, a0)
+}
+
+unsafe fn f18<T1: LessThanComparable, const T2: usize>(
+    a0: LvalueRef<Const<[T1; T2]>>,
+    a1: LvalueRef<Const<[T1; T2]>>,
+) -> bool {
+    !LessThanComparable::is_less(a0, a1)
+}
+
+unsafe fn f20<T1: LessThanComparable + IsThreeWayComparable, const T2: usize>(
+    a0: LvalueRef<Const<[T1; T2]>>,
+    a1: LvalueRef<Const<[T1; T2]>>,
+) -> bool
+where
+    T1::Type: SynthThreeWay<T1>,
+{
+    is_lt(array_three_way(a0, a1))
+}
+
+unsafe fn f21<T1: LessThanComparable + IsThreeWayComparable, const T2: usize>(
+    a0: LvalueRef<Const<[T1; T2]>>,
+    a1: LvalueRef<Const<[T1; T2]>>,
+) -> bool
+where
+    T1::Type: SynthThreeWay<T1>,
+{
+    is_gt(array_three_way(a0, a1))
+}
+
+unsafe fn f22<T1: LessThanComparable + IsThreeWayComparable, const T2: usize>(
+    a0: LvalueRef<Const<[T1; T2]>>,
+    a1: LvalueRef<Const<[T1; T2]>>,
+) -> bool
+where
+    T1::Type: SynthThreeWay<T1>,
+{
+    is_lteq(array_three_way(a0, a1))
+}
+
+unsafe fn f23<T1: LessThanComparable + IsThreeWayComparable, const T2: usize>(
+    a0: LvalueRef<Const<[T1; T2]>>,
+    a1: LvalueRef<Const<[T1; T2]>>,
+) -> bool
+where
+    T1::Type: SynthThreeWay<T1>,
+{
+    is_gteq(array_three_way(a0, a1))
+}
+
+unsafe fn f24<T1: LessThanComparable + IsThreeWayComparable, const T2: usize>(
+    a0: LvalueRef<Const<[T1; T2]>>,
+    a1: LvalueRef<Const<[T1; T2]>>,
+) -> SynthThreeWayResult<T1>
+where
+    T1::Type: SynthThreeWay<T1>,
+{
+    array_three_way(a0, a1)
 }

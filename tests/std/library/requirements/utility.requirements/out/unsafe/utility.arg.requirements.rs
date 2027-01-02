@@ -56,16 +56,12 @@ pub unsafe fn test_0() {
                     ) {
                         (__tmp_1,) => {
                             {
-                                let __it = (temporary!(
-                                    __tmp_3 = CxxVector::begin((&mut tickets).bind_lvalue())
-                                ))
-                                .bind_parameter_object()
-                                .as_ptr();
-                                let __last = (temporary!(
-                                    __tmp_4 = CxxVector::end((&mut tickets).bind_lvalue())
-                                ))
-                                .bind_parameter_object()
-                                .as_ptr();
+                                let __it = (temporary!(__tmp_3 = (tickets).begin()))
+                                    .bind_parameter_object()
+                                    .as_ptr();
+                                let __last = (temporary!(__tmp_4 = (tickets).end()))
+                                    .bind_parameter_object()
+                                    .as_ptr();
                                 while NotEqualComparable::is_not_equal(
                                     __it.bind_lvalue_const(),
                                     __last.bind_lvalue_const(),
@@ -100,16 +96,12 @@ pub unsafe fn test_0() {
                     {
                         (__tmp_6,) => {
                             {
-                                let __it = (temporary!(
-                                    __tmp_7 = CxxVector::begin((&mut tickets).bind_lvalue())
-                                ))
-                                .bind_parameter_object()
-                                .as_ptr();
-                                let __last = (temporary!(
-                                    __tmp_8 = CxxVector::end((&mut tickets).bind_lvalue())
-                                ))
-                                .bind_parameter_object()
-                                .as_ptr();
+                                let __it = (temporary!(__tmp_7 = (tickets).begin()))
+                                    .bind_parameter_object()
+                                    .as_ptr();
+                                let __last = (temporary!(__tmp_8 = (tickets).end()))
+                                    .bind_parameter_object()
+                                    .as_ptr();
                                 while NotEqualComparable::is_not_equal(
                                     __it.bind_lvalue_const(),
                                     __last.bind_lvalue_const(),
@@ -125,7 +117,7 @@ pub unsafe fn test_0() {
                     }
                 ))
                 .bind_lvalue_const(),
-                (&mut (CxxVector::end((&mut tickets).bind_lvalue()))).bind_lvalue_const()
+                (&mut ((tickets).end())).bind_lvalue_const()
             ))
         )
     };
@@ -136,10 +128,10 @@ pub unsafe fn test_0() {
             temporary!(__tmp_9: RandomAccessIterator<table28_equal_operator_Ticket> = ZeroInitialization::zero_init());
             temporary!(__tmp_10: RandomAccessIterator<table28_equal_operator_Ticket> = ZeroInitialization::zero_init());
             {
-                let __it = (temporary!(__tmp_9 = CxxVector::begin((&mut tickets).bind_lvalue())))
+                let __it = (temporary!(__tmp_9 = (tickets).begin()))
                     .bind_parameter_object()
                     .as_ptr();
-                let __last = (temporary!(__tmp_10 = CxxVector::end((&mut tickets).bind_lvalue())))
+                let __last = (temporary!(__tmp_10 = (tickets).end()))
                     .bind_parameter_object()
                     .as_ptr();
                 if Cpp17EqualityComparable::is_equal(
@@ -172,22 +164,22 @@ pub unsafe fn test_0() {
         }
     );
     assert!(
-        (((((*CxxVector::element((&mut tickets).bind_lvalue(), (0_usize))).number) == (4))
-            && (((*CxxVector::element((&mut tickets).bind_lvalue(), (1_usize))).number) == (7)))
-            && (((*CxxVector::element((&mut tickets).bind_lvalue(), (2_usize))).number) == (9)))
+        (((((*(tickets).element((0_usize))).number) == (4))
+            && (((*(tickets).element((1_usize))).number) == (7)))
+            && (((*(tickets).element((2_usize))).number) == (9)))
     );
     PrefixIncrement::prefix_increment((&mut last).bind_lvalue()).as_ptr();
     assert!(
         (NotEqualComparable::is_not_equal(
             (&mut last).bind_lvalue_const(),
-            (&mut (CxxVector::end((&mut tickets).bind_lvalue()))).bind_lvalue_const()
+            (&mut ((tickets).end())).bind_lvalue_const()
         ))
     );
     PrefixIncrement::prefix_increment((&mut last).bind_lvalue()).as_ptr();
     assert!(
         (Cpp17EqualityComparable::is_equal(
             (&mut last).bind_lvalue_const(),
-            (&mut (CxxVector::end((&mut tickets).bind_lvalue()))).bind_lvalue_const()
+            (&mut ((tickets).end())).bind_lvalue_const()
         ))
     );
 }
@@ -269,16 +261,12 @@ pub unsafe fn test_1() {
                     {
                         (__tmp_12,) => {
                             {
-                                let __it = (temporary!(
-                                    __tmp_14 = CxxVector::begin((&mut tickets).bind_lvalue())
-                                ))
-                                .bind_parameter_object()
-                                .as_ptr();
-                                let __last = (temporary!(
-                                    __tmp_15 = CxxVector::end((&mut tickets).bind_lvalue())
-                                ))
-                                .bind_parameter_object()
-                                .as_ptr();
+                                let __it = (temporary!(__tmp_14 = (tickets).begin()))
+                                    .bind_parameter_object()
+                                    .as_ptr();
+                                let __last = (temporary!(__tmp_15 = (tickets).end()))
+                                    .bind_parameter_object()
+                                    .as_ptr();
                                 while NotEqualComparable::is_not_equal(
                                     __it.bind_lvalue_const(),
                                     __last.bind_lvalue_const(),
@@ -314,16 +302,12 @@ pub unsafe fn test_1() {
                     ) {
                         (__tmp_17,) => {
                             {
-                                let __it = (temporary!(
-                                    __tmp_18 = CxxVector::begin((&mut tickets).bind_lvalue())
-                                ))
-                                .bind_parameter_object()
-                                .as_ptr();
-                                let __last = (temporary!(
-                                    __tmp_19 = CxxVector::end((&mut tickets).bind_lvalue())
-                                ))
-                                .bind_parameter_object()
-                                .as_ptr();
+                                let __it = (temporary!(__tmp_18 = (tickets).begin()))
+                                    .bind_parameter_object()
+                                    .as_ptr();
+                                let __last = (temporary!(__tmp_19 = (tickets).end()))
+                                    .bind_parameter_object()
+                                    .as_ptr();
                                 while NotEqualComparable::is_not_equal(
                                     __it.bind_lvalue_const(),
                                     __last.bind_lvalue_const(),
@@ -339,7 +323,7 @@ pub unsafe fn test_1() {
                     }
                 ))
                 .bind_lvalue_const(),
-                (&mut (CxxVector::end((&mut tickets).bind_lvalue()))).bind_lvalue_const()
+                (&mut ((tickets).end())).bind_lvalue_const()
             ))
         )
     };
@@ -371,16 +355,12 @@ pub unsafe fn test_1() {
                     match ((temporary!(__tmp_22 = 2) as *const i32),) {
                         (__tmp_21,) => {
                             {
-                                let __it = (temporary!(
-                                    __tmp_23 = CxxVector::begin((&mut badges).bind_lvalue())
-                                ))
-                                .bind_parameter_object()
-                                .as_ptr();
-                                let __last = (temporary!(
-                                    __tmp_24 = CxxVector::end((&mut badges).bind_lvalue())
-                                ))
-                                .bind_parameter_object()
-                                .as_ptr();
+                                let __it = (temporary!(__tmp_23 = (badges).begin()))
+                                    .bind_parameter_object()
+                                    .as_ptr();
+                                let __last = (temporary!(__tmp_24 = (badges).end()))
+                                    .bind_parameter_object()
+                                    .as_ptr();
                                 while NotEqualComparable::is_not_equal(
                                     __it.bind_lvalue_const(),
                                     __last.bind_lvalue_const(),
@@ -412,16 +392,12 @@ pub unsafe fn test_1() {
                     match ((&mut (8) as *const i32),) {
                         (__tmp_26,) => {
                             {
-                                let __it = (temporary!(
-                                    __tmp_27 = CxxVector::begin((&mut badges).bind_lvalue())
-                                ))
-                                .bind_parameter_object()
-                                .as_ptr();
-                                let __last = (temporary!(
-                                    __tmp_28 = CxxVector::end((&mut badges).bind_lvalue())
-                                ))
-                                .bind_parameter_object()
-                                .as_ptr();
+                                let __it = (temporary!(__tmp_27 = (badges).begin()))
+                                    .bind_parameter_object()
+                                    .as_ptr();
+                                let __last = (temporary!(__tmp_28 = (badges).end()))
+                                    .bind_parameter_object()
+                                    .as_ptr();
                                 while NotEqualComparable::is_not_equal(
                                     __it.bind_lvalue_const(),
                                     __last.bind_lvalue_const(),
@@ -437,7 +413,7 @@ pub unsafe fn test_1() {
                     }
                 ))
                 .bind_lvalue_const(),
-                (&mut (CxxVector::end((&mut badges).bind_lvalue()))).bind_lvalue_const()
+                (&mut ((badges).end())).bind_lvalue_const()
             ))
         )
     };
@@ -513,10 +489,10 @@ pub unsafe fn test_3() {
         temporary!(__tmp_29: RandomAccessIterator<table29_member_operator_Version> = ZeroInitialization::zero_init());
         temporary!(__tmp_30: RandomAccessIterator<table29_member_operator_Version> = ZeroInitialization::zero_init());
         {
-            let __first = (temporary!(__tmp_29 = CxxVector::begin((&mut versions).bind_lvalue())))
+            let __first = (temporary!(__tmp_29 = (versions).begin()))
                 .bind_parameter_object()
                 .as_ptr();
-            let __last = (temporary!(__tmp_30 = CxxVector::end((&mut versions).bind_lvalue())))
+            let __last = (temporary!(__tmp_30 = (versions).end()))
                 .bind_parameter_object()
                 .as_ptr();
             let mut __n: isize = 0;
@@ -554,16 +530,16 @@ pub unsafe fn test_3() {
         }
     };
     assert!(
-        ((((*CxxVector::element((&mut versions).bind_lvalue(), (0_usize))).major) == (1))
-            && (((*CxxVector::element((&mut versions).bind_lvalue(), (0_usize))).minor) == (9)))
+        ((((*(versions).element((0_usize))).major) == (1))
+            && (((*(versions).element((0_usize))).minor) == (9)))
     );
     assert!(
-        ((((*CxxVector::element((&mut versions).bind_lvalue(), (1_usize))).major) == (2))
-            && (((*CxxVector::element((&mut versions).bind_lvalue(), (1_usize))).minor) == (0)))
+        ((((*(versions).element((1_usize))).major) == (2))
+            && (((*(versions).element((1_usize))).minor) == (0)))
     );
     assert!(
-        ((((*CxxVector::element((&mut versions).bind_lvalue(), (2_usize))).major) == (2))
-            && (((*CxxVector::element((&mut versions).bind_lvalue(), (2_usize))).minor) == (1)))
+        ((((*(versions).element((2_usize))).major) == (2))
+            && (((*(versions).element((2_usize))).minor) == (1)))
     );
     {
         temporary!(__tmp_32: RandomAccessIterator<table29_member_operator_Version> = ZeroInitialization::zero_init());
@@ -572,14 +548,12 @@ pub unsafe fn test_3() {
         assert!(
             (((*Indirection::indirection(
                 (temporary!(__tmp_31, {
-                    let __it =
-                        (temporary!(__tmp_32 = CxxVector::begin((&mut versions).bind_lvalue())))
-                            .bind_parameter_object()
-                            .as_ptr();
-                    let __last =
-                        (temporary!(__tmp_33 = CxxVector::end((&mut versions).bind_lvalue())))
-                            .bind_parameter_object()
-                            .as_ptr();
+                    let __it = (temporary!(__tmp_32 = (versions).begin()))
+                        .bind_parameter_object()
+                        .as_ptr();
+                    let __last = (temporary!(__tmp_33 = (versions).end()))
+                        .bind_parameter_object()
+                        .as_ptr();
                     Constructor::construct((&raw mut __tmp_31), (__it.bind_lvalue_const(),));
                     if NotEqualComparable::is_not_equal(
                         __it.bind_lvalue_const(),
@@ -615,9 +589,9 @@ pub unsafe fn test_3() {
         (table29_member_operator_Version, i32),
     > = Map::new();
     let _dtor_downloads = DestroyGuard::new(&raw mut downloads);
-    (*(downloads).subscript(&(new_version), || 0_i32)) = 7;
-    (*(downloads).subscript(&(old_version), || 0_i32)) = 3;
-    (*(downloads).subscript(&(new_version), || 0_i32)) += 1;
+    (*(downloads).subscript((&new_version), || 0_i32)) = 7;
+    (*(downloads).subscript((&old_version), || 0_i32)) = 3;
+    (*(downloads).subscript((&new_version), || 0_i32)) += 1;
     assert!((((downloads).len()) == (2_usize)));
     {
         temporary!(__tmp_34: BidirectionalIterator<(table29_member_operator_Version, i32)> = ZeroInitialization::zero_init());
@@ -629,7 +603,7 @@ pub unsafe fn test_3() {
             .1) == (3))
         )
     };
-    assert!(((*(downloads).subscript(&(new_version), || 0_i32)) == (8)));
+    assert!(((*(downloads).subscript((&new_version), || 0_i32)) == (8)));
 }
 #[repr(C)]
 #[derive(Copy, Clone, VaArg, CppRecord, Trivial)]
@@ -884,11 +858,10 @@ pub unsafe fn test_6() {
         temporary!(__tmp_47: RandomAccessIterator<table29_result_convertible_to_bool_Priority> = ZeroInitialization::zero_init());
         temporary!(__tmp_48: RandomAccessIterator<table29_result_convertible_to_bool_Priority> = ZeroInitialization::zero_init());
         {
-            let __first =
-                (temporary!(__tmp_47 = CxxVector::begin((&mut priorities).bind_lvalue())))
-                    .bind_parameter_object()
-                    .as_ptr();
-            let __last = (temporary!(__tmp_48 = CxxVector::end((&mut priorities).bind_lvalue())))
+            let __first = (temporary!(__tmp_47 = (priorities).begin()))
+                .bind_parameter_object()
+                .as_ptr();
+            let __last = (temporary!(__tmp_48 = (priorities).end()))
                 .bind_parameter_object()
                 .as_ptr();
             let mut __n: isize = 0;
@@ -925,9 +898,9 @@ pub unsafe fn test_6() {
             }
         }
     };
-    assert!((((*CxxVector::element((&mut priorities).bind_lvalue(), (0_usize))).level) == (1)));
-    assert!((((*CxxVector::element((&mut priorities).bind_lvalue(), (1_usize))).level) == (3)));
-    assert!((((*CxxVector::element((&mut priorities).bind_lvalue(), (2_usize))).level) == (5)));
+    assert!((((*(priorities).element((0_usize))).level) == (1)));
+    assert!((((*(priorities).element((1_usize))).level) == (3)));
+    assert!((((*(priorities).element((2_usize))).level) == (5)));
     {
         temporary!(__tmp_50: RandomAccessIterator<table29_result_convertible_to_bool_Priority> = ZeroInitialization::zero_init());
         temporary!(__tmp_51: RandomAccessIterator<table29_result_convertible_to_bool_Priority> = ZeroInitialization::zero_init());
@@ -935,14 +908,12 @@ pub unsafe fn test_6() {
         assert!(
             (((*Indirection::indirection(
                 (temporary!(__tmp_49, {
-                    let __it =
-                        (temporary!(__tmp_50 = CxxVector::begin((&mut priorities).bind_lvalue())))
-                            .bind_parameter_object()
-                            .as_ptr();
-                    let __last =
-                        (temporary!(__tmp_51 = CxxVector::end((&mut priorities).bind_lvalue())))
-                            .bind_parameter_object()
-                            .as_ptr();
+                    let __it = (temporary!(__tmp_50 = (priorities).begin()))
+                        .bind_parameter_object()
+                        .as_ptr();
+                    let __last = (temporary!(__tmp_51 = (priorities).end()))
+                        .bind_parameter_object()
+                        .as_ptr();
                     Constructor::construct((&raw mut __tmp_49), (__it.bind_lvalue_const(),));
                     if NotEqualComparable::is_not_equal(
                         __it.bind_lvalue_const(),

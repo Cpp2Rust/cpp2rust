@@ -68,24 +68,15 @@ fn main_0() -> i32 {
             printf!(b"%c\n", (c as i32));
         }
     }
-    object!(v, (CxxVector<Ptr<i32>>), |v| Constructor::construct(
-        (v.clone()),
+    object!(mut v, (CxxVector<Ptr<i32>>), |v| CxxVector::construct(
+        (v),
         ()
     ));
-    CxxVector::push_back_rvalue(
-        (v.as_pointer()).bind_lvalue(),
-        ((Rc::new(RefCell::new(Ptr::alloc(2)))).as_pointer()).bind_rvalue(),
-    );
-    CxxVector::push_back_rvalue(
-        (v.as_pointer()).bind_lvalue(),
-        ((Rc::new(RefCell::new(Ptr::alloc(3)))).as_pointer()).bind_rvalue(),
-    );
+    CxxVector::push_back((&mut v), (Ptr::alloc(2)));
+    CxxVector::push_back((&mut v), (Ptr::alloc(3)));
     {
-        let __begin1: Value<RandomAccessIterator<Ptr<i32>>> = Rc::new(RefCell::new(
-            CxxVector::begin((v.as_pointer()).bind_lvalue()),
-        ));
-        let __end1: Value<RandomAccessIterator<Ptr<i32>>> =
-            Rc::new(RefCell::new(CxxVector::end((v.as_pointer()).bind_lvalue())));
+        let __begin1: Value<RandomAccessIterator<Ptr<i32>>> = Rc::new(RefCell::new((v).begin()));
+        let __end1: Value<RandomAccessIterator<Ptr<i32>>> = Rc::new(RefCell::new((v).end()));
         'loop_: for _ in Iterator::new(
             (__begin1.as_pointer()).bind_lvalue(),
             (__end1.as_pointer()).bind_lvalue_const(),

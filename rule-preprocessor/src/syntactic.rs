@@ -326,6 +326,15 @@ fn cfg_matches_host(fn_item: &ast::Fn) -> bool {
     true
 }
 
+/// The tokens of a node, apart from whitespace and comments.
+fn tokens(node: &ra_ap_syntax::SyntaxNode) -> Vec<String> {
+    node.descendants_with_tokens()
+        .filter_map(|element| element.into_token())
+        .filter(|token| !token.kind().is_trivia())
+        .map(|token| token.text().to_string())
+        .collect()
+}
+
 pub struct SyntacticAnalysis;
 
 impl SyntacticAnalysis {
@@ -334,11 +343,46 @@ impl SyntacticAnalysis {
             opt.map(|f| Self::parse_rule_file(&std::fs::read_to_string(&f).unwrap(), &f))
         });
 
+        if let [Some(refcount), Some(unsafe_)] = Self::collect_rule_files(rule_dir) {
+            Self::check_duplicates(&refcount, &unsafe_);
+        }
+
         RulesIR {
             dir: rule_dir.to_path_buf(),
             refcount_ir,
             unsafe_ir,
         }
+    }
+
+    /// The refcount model uses the rules of the unsafe model that it does not
+    /// have, so it must not repeat them. Those of types derive the traits of
+    /// each model.
+    fn check_duplicates(refcount: &Path, unsafe_: &Path) {
+        let [refcount_rules, unsafe_rules] = [refcount, unsafe_].map(|path| {
+            let source = std::fs::read_to_string(path).unwrap();
+            ra_ap_syntax::SourceFile::parse(&source, ra_ap_syntax::Edition::Edition2024)
+                .tree()
+                .syntax()
+                .descendants()
+                .filter_map(ast::Fn::cast)
+                .filter(cfg_matches_host)
+                .filter_map(|rule| Some((rule.name()?.text().to_string(), tokens(rule.syntax()))))
+                .collect::<BTreeMap<_, _>>()
+        });
+        let duplicates: Vec<_> = refcount_rules
+            .iter()
+            .filter(|(name, tokens)| {
+                name.starts_with('f') && unsafe_rules.get(*name) == Some(tokens)
+            })
+            .map(|(name, _)| name.as_str())
+            .collect();
+        assert!(
+            duplicates.is_empty(),
+            "{}: remove {}, which the refcount model takes from {}",
+            refcount.display(),
+            duplicates.join(", "),
+            unsafe_.display()
+        );
     }
 
     fn collect_rule_files(dir: &Path) -> [Option<PathBuf>; 2] {
@@ -421,6 +465,10 @@ impl<'a> FragmentCtx<'a> {
         match child {
             ra_ap_syntax::NodeOrToken::Token(token) => self.visit_token(&token),
             ra_ap_syntax::NodeOrToken::Node(node) => {
+                if let Some(param) = self.reborrowed_param(&node) {
+                    self.visit(ra_ap_syntax::NodeOrToken::Node(param));
+                    return;
+                }
                 if let Some(call) = ast::MethodCallExpr::cast(node.clone()) {
                     if self.is_ret_clone(&call) {
                         self.flush_text();
@@ -445,6 +493,27 @@ impl<'a> FragmentCtx<'a> {
                 }
             }
         }
+    }
+
+    /// The parameter in `&mut *a0`, which is the reference `a0` itself.
+    fn reborrowed_param(
+        &self,
+        node: &ra_ap_syntax::SyntaxNode,
+    ) -> Option<ra_ap_syntax::SyntaxNode> {
+        let ast::Expr::PrefixExpr(deref) = ast::RefExpr::cast(node.clone())
+            .filter(|expr| expr.raw_token().is_none())?
+            .expr()?
+        else {
+            return None;
+        };
+        let ast::Expr::PathExpr(path) = deref.expr()? else {
+            return None;
+        };
+        let name = path.path()?.as_single_name_ref()?;
+        self.params
+            .iter()
+            .any(|param| param.is_ref && param.name == name.text())
+            .then(|| path.syntax().clone())
     }
 
     fn visit_token(&mut self, token: &ra_ap_syntax::SyntaxToken) {
@@ -479,7 +548,7 @@ impl<'a> FragmentCtx<'a> {
                 let mut access = self
                     .builder
                     .classify_access(token, param.is_refcount_pointer);
-                if param.is_mut_ref && self.text_buf.ends_with('*') {
+                if param.is_ref && self.text_buf.ends_with('*') {
                     self.text_buf.pop();
                 }
                 let take = if param.is_refcount_pointer {
@@ -493,12 +562,21 @@ impl<'a> FragmentCtx<'a> {
                     self.pending_close_parens += 1;
                     access = Access::Unknown;
                 }
+                let by_ref = param.is_ref && !Self::is_object(token);
+                if by_ref {
+                    access = if param.is_mut_ref {
+                        Access::BorrowMut
+                    } else {
+                        Access::Borrow
+                    };
+                }
                 self.flush_text();
                 self.fragments.push(BodyFragment::Placeholder {
                     placeholder: PlaceholderInner {
                         arg: token.text()[1..].parse().unwrap_or(0),
                         access,
                         is_index_base: false,
+                        by_ref,
                         conditional: Self::is_conditional(token),
                     },
                 });
@@ -514,6 +592,36 @@ impl<'a> FragmentCtx<'a> {
             }
         }
         self.text_buf.push_str(token.text());
+    }
+
+    /// Whether the use of a parameter that is a reference is one of the object:
+    /// `*a0`, `a0.f`, `a0[i]` or `a0.f()`.
+    fn is_object(token: &ra_ap_syntax::SyntaxToken) -> bool {
+        let Some(name) = token.parent().and_then(ast::NameRef::cast) else {
+            // Inside a macro invocation.
+            return true;
+        };
+        let Some(expr) = name.syntax().ancestors().find_map(ast::PathExpr::cast) else {
+            return true;
+        };
+        let is_expr = |e: Option<ast::Expr>| e.is_some_and(|e| e.syntax() == expr.syntax());
+        expr.syntax().parent().is_some_and(|parent| {
+            match_ast! {
+                match parent {
+                    ast::PrefixExpr(it) => {
+                        it.op_kind() == Some(ast::UnaryOp::Deref)
+                            && it.syntax().parent().is_none_or(|parent| {
+                                !ast::RefExpr::cast(parent)
+                                    .is_some_and(|it| it.raw_token().is_none())
+                            })
+                    },
+                    ast::MethodCallExpr(it) => is_expr(it.receiver()),
+                    ast::FieldExpr(_) => true,
+                    ast::IndexExpr(it) => is_expr(it.base()),
+                    _ => false,
+                }
+            }
+        })
     }
 
     /// Whether a token is in a loop, a closure or a branch, which may evaluate
@@ -643,6 +751,7 @@ struct ParamInfo {
     ty: String,
     is_refcount_pointer: bool,
     is_unsafe_pointer: bool,
+    is_ref: bool,
     is_mut_ref: bool,
     reference_marker: Option<ReferenceMarker>,
     is_parameter_object: bool,
@@ -683,16 +792,27 @@ impl<'a> FnIrBuilder<'a> {
                 "variadic argument parameter must be named `va`, found `{name}`"
             );
             let is_ret = name == "ret";
+            let is_mut_ref = matches!(&ty, ast::Type::RefType(r) if r.mut_token().is_some());
             assert!(
-                !is_ret || is_refcount_pointer || is_unsafe_pointer,
-                "`ret` must be a pointer to the result"
+                !matches!(ty, ast::Type::ImplTraitType(_)),
+                "{}: parameter `{name}` must not be of an `impl Trait` type; take a reference to \
+                 the object, or use a generic type",
+                self.fn_item
+                    .name()
+                    .map(|n| n.text().to_string())
+                    .unwrap_or_default()
+            );
+            assert!(
+                !is_ret || is_refcount_pointer || is_unsafe_pointer || is_mut_ref,
+                "`ret` must give access to the result"
             );
             params.push(ParamInfo {
                 name,
                 ty: type_text(&ty),
                 is_refcount_pointer,
                 is_unsafe_pointer,
-                is_mut_ref: matches!(&ty, ast::Type::RefType(r) if r.mut_token().is_some()),
+                is_ref: matches!(ty, ast::Type::RefType(_)),
+                is_mut_ref,
                 reference_marker: reference_marker(&ty),
                 is_parameter_object: is_parameter_object(&ty),
                 is_va_args,
@@ -723,6 +843,7 @@ impl<'a> FnIrBuilder<'a> {
                 generic: None,
                 reference_marker: None,
                 is_parameter_object: false,
+                accepts_pointer: false,
             })
         }
     }
@@ -929,11 +1050,15 @@ impl<'a> FnIrBuilder<'a> {
             }
             let mut inner_ctx = FragmentCtx::new(self, params, generic_names);
             inner_ctx.visit(ra_ap_syntax::NodeOrToken::Node(place));
+            let mut inner = inner_ctx.finish();
+            if let [BodyFragment::Placeholder { placeholder }] = inner.as_mut_slice() {
+                placeholder.by_ref = false;
+            }
             fragments.push(BodyFragment::RefExpr {
                 ref_expr: RefExprInner {
                     prefix,
                     setup: setup_ctx.finish(),
-                    inner: inner_ctx.finish(),
+                    inner,
                 },
             });
         }
@@ -1042,6 +1167,7 @@ impl<'a> FnIrBuilder<'a> {
                             .then(|| p.ty[1..].parse().unwrap_or(0)),
                         reference_marker: p.reference_marker,
                         is_parameter_object: p.is_parameter_object,
+                        accepts_pointer: false,
                     },
                 )
             })
@@ -1156,6 +1282,7 @@ impl<'a> TypeIrBuilder<'a> {
                 generic: None,
                 reference_marker: None,
                 is_parameter_object: false,
+                accepts_pointer: false,
             },
         }
     }

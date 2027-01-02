@@ -11,7 +11,12 @@
 //     object!(e, Buffer, |e| make(Ptr::clone(e)));  // Buffer e = make();
 //
 // The last form constructs the object in any other way, from a reference to
-// its storage (&Ptr<T>). Assignment (libcc2rs-macros):
+// its storage (&Ptr<T>). An object that no pointer is made to is not stored in
+// a Value:
+//
+//     object!(mut v, CxxVector<i32>, |v| CxxVector::construct(v, ()));
+//
+// Assignment (libcc2rs-macros):
 //
 //     assign!(d = a);          // d = a;
 //     assign!(d = RvalueRef(a));  // d = std::move(a);
@@ -29,6 +34,7 @@ use std::rc::Rc;
 use crate::capture::{Destructible, DestructibleUnsafe};
 use crate::initialization::ZeroInitialization;
 use crate::rc::{AsPointer, Ptr, Value};
+use crate::reference::LvalueRefUnsafe;
 use crate::reinterpret::ByteRepr;
 
 // The pointer to an object of the assign! macro: a variable (Value) or a
@@ -54,6 +60,96 @@ impl<T: ByteRepr> ObjectPtr<T> for Ptr<T> {
 #[inline(always)]
 pub fn storage<T: ZeroInitialization>() -> Value<T> {
     Rc::new(RefCell::new(T::zero_init()))
+}
+
+// What gives access to an object for as long as a function runs: a borrow of an
+// object that no pointer is made to, or a pointer or reference to it, which is
+// then only borrowed during each access, since the program may access it too.
+pub trait ObjectAccess<T> {
+    fn with<R>(&self, f: impl FnOnce(&T) -> R) -> R;
+    fn with_mut<R>(&mut self, f: impl FnOnce(&mut T) -> R) -> R;
+}
+
+// As ObjectAccess, in the unsafe model.
+pub trait ObjectAccessUnsafe<T> {
+    fn into_ptr(self) -> *mut T;
+}
+
+impl<T: LocalObject> ObjectAccess<T> for &mut Local<T> {
+    #[inline]
+    fn with<R>(&self, f: impl FnOnce(&T) -> R) -> R {
+        f(&self.0)
+    }
+
+    #[inline]
+    fn with_mut<R>(&mut self, f: impl FnOnce(&mut T) -> R) -> R {
+        f(&mut self.0)
+    }
+}
+
+impl<T: ByteRepr> ObjectAccess<T> for Ptr<T> {
+    #[inline]
+    fn with<R>(&self, f: impl FnOnce(&T) -> R) -> R {
+        Ptr::with(self, f)
+    }
+
+    #[inline]
+    fn with_mut<R>(&mut self, f: impl FnOnce(&mut T) -> R) -> R {
+        Ptr::with_mut(self, f)
+    }
+}
+
+impl<T> ObjectAccessUnsafe<T> for &mut T {
+    #[inline]
+    fn into_ptr(self) -> *mut T {
+        self
+    }
+}
+
+impl<T> ObjectAccessUnsafe<T> for LvalueRefUnsafe<T> {
+    #[inline]
+    fn into_ptr(self) -> *mut T {
+        self.as_ptr()
+    }
+}
+
+// The types whose constructors and destructor only need access to the object.
+pub trait LocalObject: Sized {
+    fn destroy_in(this: &mut impl ObjectAccess<Self>);
+}
+
+pub trait ConstructIn<Args>: Sized {
+    fn construct_in(this: &mut impl ObjectAccess<Self>, args: Args);
+}
+
+// A local object that isn't stored in a Value. It is destroyed at the end of
+// its scope.
+pub struct Local<T: LocalObject>(T);
+
+impl<T: LocalObject + ZeroInitialization> Local<T> {
+    // The storage of the object, to construct it in.
+    #[inline]
+    #[allow(clippy::new_without_default)]
+    pub fn new() -> Self {
+        Self(T::zero_init())
+    }
+}
+
+impl<T: LocalObject> std::ops::Deref for Local<T> {
+    type Target = T;
+
+    #[inline]
+    fn deref(&self) -> &T {
+        &self.0
+    }
+}
+
+impl<T: LocalObject> Drop for Local<T> {
+    #[inline]
+    fn drop(&mut self) {
+        let mut this = self;
+        T::destroy_in(&mut this)
+    }
 }
 
 // The destructor call at the end of the scope of a local object.
@@ -98,6 +194,13 @@ macro_rules! object {
     };
     ($name:ident, $ty:ident ($($arg:expr),* $(,)?)) => {
         $crate::object!($name, $ty::construct($($arg),*));
+    };
+    (mut $name:ident, $ty:ty, |$this:ident| $init:expr) => {
+        let mut $name = $crate::Local::<$ty>::new();
+        {
+            let $this = &mut $name;
+            $init;
+        }
     };
     ($name:ident, $ty:ty, |$this:ident| $init:expr) => {
         let $name: $crate::Value<$ty> = $crate::__object::storage::<$ty>();

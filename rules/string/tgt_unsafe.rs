@@ -27,13 +27,13 @@ fn t7() -> libc::c_char {
     0 as libc::c_char
 }
 
-unsafe fn f1(a0: *const Vec<libc::c_char>, a1: usize, a2: usize) -> Vec<libc::c_char> {
-    let __range = a1..::std::cmp::min(a1 + a2, (*a0).len() - 1);
-    let mut __tmp1 = (&*a0)[__range].to_vec();
+fn f1(a0: &Vec<libc::c_char>, a1: usize, a2: usize) -> Vec<libc::c_char> {
+    let __range = a1..::std::cmp::min(a1 + a2, a0.len() - 1);
+    let mut __tmp1 = a0[__range].to_vec();
     __tmp1.push(0);
     __tmp1
 }
-fn f2(a0: Vec<libc::c_char>) -> usize {
+fn f2(a0: &Vec<libc::c_char>) -> usize {
     (a0.len() - 1)
 }
 unsafe fn f3(a0: Vec<libc::c_char>, a1: *const libc::c_char) -> Vec<libc::c_char> {
@@ -58,7 +58,7 @@ unsafe fn f4(
     });
     a0
 }
-fn f5(a0: Vec<libc::c_char>) -> *const libc::c_char {
+fn f5(a0: &Vec<libc::c_char>) -> *const libc::c_char {
     a0.as_ptr()
 }
 fn f6(a0: &mut Vec<libc::c_char>) -> *const libc::c_char {
@@ -95,7 +95,7 @@ fn f9(a0: usize, a1: libc::c_char) -> Vec<libc::c_char> {
 unsafe fn f10(a0: *const libc::c_char) -> Vec<libc::c_char> {
     std::slice::from_raw_parts(a0, (0..).take_while(|&i| *a0.add(i) != 0).count() + 1).to_vec()
 }
-fn f11(a0: Vec<libc::c_char>) -> *const libc::c_char {
+fn f11(a0: &Vec<libc::c_char>) -> *const libc::c_char {
     a0.as_ptr()
 }
 fn f12(a0: &mut Vec<libc::c_char>) -> RandomAccessIterator<libc::c_char> {
@@ -119,7 +119,7 @@ unsafe fn f14(
 unsafe fn f15(a0: &mut Vec<libc::c_char>) -> RandomAccessIterator<libc::c_char> {
     RandomAccessIterator::Vec(a0.as_mut_ptr().add(a0.len() - 1))
 }
-unsafe fn f16(a0: Vec<libc::c_char>, a1: *const libc::c_char) -> usize {
+unsafe fn f16(a0: &Vec<libc::c_char>, a1: *const libc::c_char) -> usize {
     match a0.iter().rposition(|&c| {
         ::std::ffi::CStr::from_ptr(a1)
             .to_bytes()
@@ -139,12 +139,12 @@ unsafe fn f17(a0: Vec<libc::c_char>, a1: *const libc::c_char) -> Vec<libc::c_cha
     __tmp2.push(0);
     __tmp2
 }
-unsafe fn f18(a0: Vec<libc::c_char>, a1: *const libc::c_char) -> bool {
-    a0 == {
+unsafe fn f18(a0: &Vec<libc::c_char>, a1: *const libc::c_char) -> bool {
+    *a0 == {
         std::slice::from_raw_parts(a1, (0..).take_while(|&i| *a1.add(i) != 0).count() + 1).to_vec()
     }
 }
-fn f19(a0: Vec<libc::c_char>) -> usize {
+fn f19(a0: &Vec<libc::c_char>) -> usize {
     (a0.len() - 1)
 }
 fn f21(a0: &mut Vec<libc::c_char>, a1: usize, a2: libc::c_char) -> &mut Vec<libc::c_char> {
@@ -155,7 +155,7 @@ fn f21(a0: &mut Vec<libc::c_char>, a1: usize, a2: libc::c_char) -> &mut Vec<libc
     a0
 }
 
-fn f22(a0: Vec<libc::c_char>) -> bool {
+fn f22(a0: &Vec<libc::c_char>) -> bool {
     a0.len() <= 1
 }
 
@@ -185,12 +185,12 @@ fn f26(a0: &mut Vec<libc::c_char>, a1: usize) -> &mut libc::c_char {
     &mut a0[a1]
 }
 
-fn f27(a0: Vec<libc::c_char>) -> Vec<libc::c_char> {
+fn f27(a0: &Vec<libc::c_char>) -> Vec<libc::c_char> {
     a0.clone()
 }
 
 fn f28(a0: &mut Vec<libc::c_char>) -> Vec<libc::c_char> {
-    std::mem::replace(&mut *a0, vec![0])
+    std::mem::replace(a0, vec![0])
 }
 
 fn f29(a0: &mut Vec<libc::c_char>, a1: Vec<libc::c_char>) -> &mut Vec<libc::c_char> {
@@ -199,17 +199,17 @@ fn f29(a0: &mut Vec<libc::c_char>, a1: Vec<libc::c_char>) -> &mut Vec<libc::c_ch
 }
 
 fn f30<'a>(a0: &'a mut Vec<libc::c_char>, a1: &mut Vec<libc::c_char>) -> &'a mut Vec<libc::c_char> {
-    *a0 = std::mem::replace(&mut *a1, vec![0]);
+    *a0 = std::mem::replace(a1, vec![0]);
     a0
 }
 
-unsafe fn f31(a0: Vec<libc::c_char>, a1: *const libc::c_char) -> bool {
-    a0 != {
+unsafe fn f31(a0: &Vec<libc::c_char>, a1: *const libc::c_char) -> bool {
+    *a0 != {
         std::slice::from_raw_parts(a1, (0..).take_while(|&i| *a1.add(i) != 0).count() + 1).to_vec()
     }
 }
 
-unsafe fn f32(a0: Vec<libc::c_char>, a1: *const libc::c_char, a2: usize) -> usize {
+unsafe fn f32(a0: &Vec<libc::c_char>, a1: *const libc::c_char, a2: usize) -> usize {
     let __hay = &a0[..a0.len() - 1];
     let __needle = ::std::slice::from_raw_parts(a1, libc::strlen(a1));
     (a2..=__hay.len().saturating_sub(__needle.len()))

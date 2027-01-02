@@ -15,18 +15,18 @@ pub fn main() {
 }
 unsafe fn main_0() -> i32 {
     object!(v, (CxxVector<i32>), |v| Constructor::construct((v), ()));
-    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (4)).bind_rvalue());
-    CxxVector::push_back_rvalue((&mut v).bind_lvalue(), (&mut (7)).bind_rvalue());
+    CxxVector::push_back((&mut v).bind_lvalue(), (4));
+    CxxVector::push_back((&mut v).bind_lvalue(), (7));
     object!(it, (RandomAccessIterator<i32>), |it| {
         temporary!(__tmp_1: i32 = ZeroInitialization::zero_init());
         temporary!(__tmp_2: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_3: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         match ((temporary!(__tmp_1 = 7) as *const i32),) {
             (__tmp_0,) => {
-                let __it = (temporary!(__tmp_2 = CxxVector::begin((&mut v).bind_lvalue())))
+                let __it = (temporary!(__tmp_2 = (v).begin()))
                     .bind_parameter_object()
                     .as_ptr();
-                let __last = (temporary!(__tmp_3 = CxxVector::end((&mut v).bind_lvalue())))
+                let __last = (temporary!(__tmp_3 = (v).end()))
                     .bind_parameter_object()
                     .as_ptr();
                 while NotEqualComparable::is_not_equal(
@@ -45,7 +45,7 @@ unsafe fn main_0() -> i32 {
     assert!(
         (NotEqualComparable::is_not_equal(
             (&mut it).bind_lvalue_const(),
-            (&mut (CxxVector::end((&mut v).bind_lvalue()))).bind_lvalue_const()
+            (&mut ((v).end())).bind_lvalue_const()
         ))
     );
     assert!(
@@ -56,10 +56,10 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_4: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_5: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         {
-            let __first = (temporary!(__tmp_4 = CxxVector::begin((&mut v).bind_lvalue())))
+            let __first = (temporary!(__tmp_4 = (v).begin()))
                 .bind_parameter_object()
                 .as_ptr();
-            let __last = (temporary!(__tmp_5 = CxxVector::end((&mut v).bind_lvalue())))
+            let __last = (temporary!(__tmp_5 = (v).end()))
                 .bind_parameter_object()
                 .as_ptr();
             let mut __n: isize = 0;
@@ -81,10 +81,10 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_6: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_7: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         {
-            let __first = (temporary!(__tmp_6 = CxxVector::begin((&mut v).bind_lvalue())))
+            let __first = (temporary!(__tmp_6 = (v).begin()))
                 .bind_parameter_object()
                 .as_ptr();
-            let __last = (temporary!(__tmp_7 = CxxVector::end((&mut v).bind_lvalue())))
+            let __last = (temporary!(__tmp_7 = (v).end()))
                 .bind_parameter_object()
                 .as_ptr();
             let mut __n: isize = 0;
@@ -121,10 +121,7 @@ unsafe fn main_0() -> i32 {
             }
         }
     };
-    assert!(
-        (((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))) == (4))
-            && ((*CxxVector::element((&mut v).bind_lvalue(), (1_usize))) == (7)))
-    );
+    assert!((((*(v).element((0_usize))) == (4)) && ((*(v).element((1_usize))) == (7))));
     return 0;
 }
 pub unsafe fn __cpp2rust_init_globals() {}

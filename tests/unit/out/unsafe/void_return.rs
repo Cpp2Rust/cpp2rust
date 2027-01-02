@@ -130,8 +130,8 @@ unsafe fn main_0() -> i32 {
         temporary!(__tmp_4: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         temporary!(__tmp_5: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         ({
-            temporary!(__tmp_4 = CxxVector::begin((&mut v).bind_lvalue()));
-            temporary!(__tmp_5 = CxxVector::end((&mut v).bind_lvalue()));
+            temporary!(__tmp_4 = (v).begin());
+            temporary!(__tmp_5 = (v).end());
             f1_0(
                 ParameterObject::bind(&mut __tmp_4),
                 ParameterObject::bind(&mut __tmp_5),

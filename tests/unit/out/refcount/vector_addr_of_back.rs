@@ -12,9 +12,9 @@ pub fn main() {
 }
 fn main_0() -> i32 {
     object!(outer, (CxxVector<CxxVector<i32>>), |outer| {
-        Constructor::construct((outer.clone()), ())
+        CxxVector::construct((outer.clone()), ())
     });
-    object!(inner, (CxxVector<i32>), |inner| Constructor::construct(
+    object!(inner, (CxxVector<i32>), |inner| CxxVector::construct(
         (inner.clone()),
         ()
     ));
@@ -22,11 +22,11 @@ fn main_0() -> i32 {
         (outer.as_pointer()).bind_lvalue(),
         (inner.as_pointer()).bind_lvalue_const(),
     );
-    let mut sink: Ptr<CxxVector<i32>> = (CxxVector::back((outer.as_pointer()).bind_lvalue()));
-    assert!((CxxVector::size(((sink).clone()).bind_lvalue_const()) == 0_usize));
+    let mut sink: Ptr<CxxVector<i32>> = ({ (*outer.borrow()).back() });
+    assert!(({ ((*sink.upgrade().deref()).size() == 0_usize) }));
     let mut p: Ptr<CxxVector<CxxVector<i32>>> = (outer.as_pointer());
-    sink = (CxxVector::back(((p).clone()).bind_lvalue()));
-    assert!((CxxVector::size(((sink).clone()).bind_lvalue_const()) == 0_usize));
+    sink = ({ (*p.upgrade().deref()).back() });
+    assert!(({ ((*sink.upgrade().deref()).size() == 0_usize) }));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

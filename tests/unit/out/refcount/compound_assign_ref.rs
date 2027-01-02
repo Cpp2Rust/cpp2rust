@@ -11,18 +11,12 @@ pub fn main() {
     libcc2rs::cpp2rust_exit(main_0());
 }
 fn main_0() -> i32 {
-    object!(v, (CxxVector<i32>), |v| Constructor::construct(
-        (v.clone()),
-        ()
-    ));
-    CxxVector::push_back_rvalue(
-        (v.as_pointer()).bind_lvalue(),
-        ((Rc::new(RefCell::new(10))).as_pointer()).bind_rvalue(),
-    );
+    object!(mut v, (CxxVector<i32>), |v| CxxVector::construct((v), ()));
+    CxxVector::push_back((&mut v), (10));
     {
-        CxxVector::front((v.as_pointer()).bind_lvalue()).with_mut(|__v| *__v = *__v + 5)
+        (v).front().with_mut(|__v| *__v = *__v + 5)
     };
-    assert!(((CxxVector::front((v.as_pointer()).bind_lvalue()).read()) == 15));
+    assert!((((v).front().read()) == 15));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

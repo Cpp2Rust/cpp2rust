@@ -33,10 +33,10 @@ pub unsafe fn sum_1(v: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
     let v = (v.as_ptr() as *const CxxVector<i32>);
     let mut total: i32 = 0;
     {
-        let mut it: RandomAccessIterator<i32> = CxxVector::begin_const((v).bind_lvalue_const());
+        let mut it: RandomAccessIterator<i32> = (*v).begin();
         'loop_: while NotEqualComparable::is_not_equal(
             (&mut it).bind_lvalue_const(),
-            (&mut (CxxVector::end_const((v).bind_lvalue_const()))).bind_lvalue_const(),
+            (&mut ((*v).end())).bind_lvalue_const(),
         ) {
             'for_body: {
                 total += (*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr()
@@ -45,7 +45,7 @@ pub unsafe fn sum_1(v: LvalueRef<Const<CxxVector<i32>>>) -> i32 {
             PrefixIncrement::prefix_increment((&mut it).bind_lvalue()).as_ptr();
         }
     }
-    return ((total) + (*CxxVector::at_const((v).bind_lvalue_const(), (0_usize))));
+    return ((total) + (*(*v).at((0_usize))));
 }
 pub fn main() {
     unsafe {
@@ -71,35 +71,30 @@ unsafe fn main_0() -> i32 {
             ),
         );
     });
-    assert!(((*CxxVector::data((h.ref_).bind_lvalue())) == (1)));
-    (*CxxVector::front((h.ref_).bind_lvalue())) = 9;
-    assert!(((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))) == (9)));
-    (*CxxVector::front((h.ref_).bind_lvalue())) = 1;
-    assert!(((*CxxVector::back((&mut h.vec_).bind_lvalue())) == (5)));
+    assert!(((*(*h.ref_).data()) == (1)));
+    (*(*h.ref_).front()) = 9;
+    assert!(((*(v).element((0_usize))) == (9)));
+    (*(*h.ref_).front()) = 1;
+    assert!(((*(h.vec_).back()) == (5)));
     let mut p: *mut CxxVector<i32> = (&mut h.vec_ as *mut CxxVector<i32>);
-    assert!(((*CxxVector::data((p).bind_lvalue())) == (4)));
-    (*CxxVector::front(
-        ((pick_0(LvalueRef::bind(&mut v), LvalueRef::bind(&mut h.vec_), false)).as_ptr()
-            as *mut CxxVector<i32>)
-            .bind_lvalue(),
-    )) = 7;
-    assert!(((*CxxVector::element((&mut h.vec_).bind_lvalue(), (0_usize))) == (7)));
+    assert!(((*(*p).data()) == (4)));
+    (*(*((pick_0(LvalueRef::bind(&mut v), LvalueRef::bind(&mut h.vec_), false)).as_ptr()
+        as *mut CxxVector<i32>))
+        .front()) = 7;
+    assert!(((*(h.vec_).element((0_usize))) == (7)));
     let mut m: Map<i32, (i32, CxxVector<i32>)> = Map::new();
     let _dtor_m = DestroyGuard::new(&raw mut m);
-    CxxVector::push_back_rvalue(
+    CxxVector::push_back(
         (&mut (*(m).subscript_move((&mut (1)), || ZeroInitialization::zero_init()))).bind_lvalue(),
-        (&mut (8)).bind_rvalue(),
+        (8),
     );
     {
         temporary!(__tmp_0: RandomAccessIterator<i32> = ZeroInitialization::zero_init());
         assert!(
             ((*((Indirection::indirection(
                 (temporary!(
-                    __tmp_0 = CxxVector::begin(
-                        (&mut (*(m)
-                            .subscript_move((&mut (1)), || ZeroInitialization::zero_init())))
-                            .bind_lvalue()
-                    )
+                    __tmp_0 = (*(m).subscript_move((&mut (1)), || ZeroInitialization::zero_init()))
+                        .begin()
                 ))
                 .bind_lvalue_const()
             ))
@@ -108,7 +103,7 @@ unsafe fn main_0() -> i32 {
         )
     };
     let c: *const CxxVector<i32> = &v;
-    assert!(((*CxxVector::at_const((c).bind_lvalue_const(), (2_usize))) == (3)));
+    assert!(((*(*c).at((2_usize))) == (3)));
     assert!(((sum_1(LvalueRef::bind(&v),)) == (7)));
     return 0;
 }

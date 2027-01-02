@@ -37,7 +37,7 @@ impl ConstMove {
         field!(this, mark).write((o.with(|__s| __s.mark) + 1));
     }
     pub fn constructor_3(this: Ptr<Self>, o: RvalueRef<Const<ConstMove>>) {
-        let o = o.as_pointer();
+        let o = o.const_cast();
         field!(this, mark).write((o.with(|__s| __s.mark) + 10));
     }
 }
@@ -63,7 +63,7 @@ impl ThrowingMove {
         field!(this, moves).write(0);
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<ThrowingMove>>) {
-        let o = o.as_pointer();
+        let o = o.const_cast();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(this, copies).write((o.with(|__s| __s.copies) + 1));
         field!(this, moves).write(o.with(|__s| __s.moves));
@@ -93,7 +93,7 @@ impl NoexceptMove {
         field!(this, moves).write(0);
     }
     pub fn constructor_2(this: Ptr<Self>, o: LvalueRef<Const<NoexceptMove>>) {
-        let o = o.as_pointer();
+        let o = o.const_cast();
         field!(this, v).write(o.with(|__s| __s.v));
         field!(this, copies).write((o.with(|__s| __s.copies) + 1));
         field!(this, moves).write(o.with(|__s| __s.moves));
@@ -154,27 +154,23 @@ fn main_0() -> i32 {
         )
     };
     assert!(({ (*e.borrow()).v } == 0));
-    object!(vec_, (CxxVector<MoveOnly>), |vec_| Constructor::construct(
-        (vec_.clone()),
-        ()
-    ));
+    object!(
+        mut vec_,
+        (CxxVector<MoveOnly>),
+        |vec_| CxxVector::construct((vec_), ())
+    );
     {
         temporary!(__tmp_2: Value<MoveOnly > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        CxxVector::push_back_rvalue(
-            (vec_.as_pointer()).bind_lvalue(),
+        CxxVector::push_back(
+            (&mut vec_),
             (temporary!(__tmp_2, MoveOnly::constructor_1(__tmp_2.as_pointer(), 7))).bind_rvalue(),
         )
     };
     object!(f, MoveOnly::constructor_1(8));
-    CxxVector::push_back_rvalue(
-        (vec_.as_pointer()).bind_lvalue(),
-        (f.as_pointer()).bind_rvalue(),
-    );
+    CxxVector::push_back((&mut vec_), (f.as_pointer()).bind_rvalue());
     assert!(
-        ((CxxVector::element((vec_.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.v) == 7)
-            && (CxxVector::element((vec_.as_pointer()).bind_lvalue(), (1_usize))
-                .with(|__s| __s.v)
-                == 8))
+        (((vec_).element((0_usize)).with(|__s| __s.v) == 7)
+            && ((vec_).element((1_usize)).with(|__s| __s.v) == 8))
     );
     assert!(({ (*f.borrow()).v } == 0));
     let m: Value<ConstMove> = Rc::new(RefCell::new(<ConstMove>::default()));
@@ -211,14 +207,15 @@ fn main_0() -> i32 {
     object!(g1, MoveOnly::constructor_3(RvalueRef::bind(g.as_pointer())));
     assert!(({ (*g1.borrow()).v } == 3));
     assert!(({ (*g.borrow()).v } == 0));
-    object!(nv, (CxxVector<NoexceptMove>), |nv| Constructor::construct(
-        (nv.clone()),
-        ()
-    ));
+    object!(
+        mut nv,
+        (CxxVector<NoexceptMove>),
+        |nv| CxxVector::construct((nv), ())
+    );
     {
         temporary!(__tmp_3: Value<NoexceptMove > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-        CxxVector::push_back_rvalue(
-            (nv.as_pointer()).bind_lvalue(),
+        CxxVector::push_back(
+            (&mut nv),
             (temporary!(
                 __tmp_3,
                 NoexceptMove::constructor_1(__tmp_3.as_pointer(), 4)
@@ -227,13 +224,9 @@ fn main_0() -> i32 {
         )
     };
     assert!(
-        (((CxxVector::element((nv.as_pointer()).bind_lvalue(), (0_usize)).with(|__s| __s.v) == 4)
-            && (CxxVector::element((nv.as_pointer()).bind_lvalue(), (0_usize))
-                .with(|__s| __s.moves)
-                == 1))
-            && (CxxVector::element((nv.as_pointer()).bind_lvalue(), (0_usize))
-                .with(|__s| __s.copies)
-                == 0))
+        ((((nv).element((0_usize)).with(|__s| __s.v) == 4)
+            && ((nv).element((0_usize)).with(|__s| __s.moves) == 1))
+            && ((nv).element((0_usize)).with(|__s| __s.copies) == 0))
     );
     return 0;
 }

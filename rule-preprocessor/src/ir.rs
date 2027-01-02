@@ -80,6 +80,10 @@ pub struct TypeInfo {
     pub reference_marker: Option<ReferenceMarker>,
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub is_parameter_object: bool,
+    /// Whether what a rule passes a `&mut` parameter to takes a pointer to the
+    /// object too.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub accepts_pointer: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -255,6 +259,10 @@ pub struct PlaceholderInner {
     pub access: Access,
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub is_index_base: bool,
+    /// Whether the rule uses the reference that it takes, e.g., passes it on,
+    /// rather than the object.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub by_ref: bool,
     /// Whether the placeholder is in a loop, a closure or a branch, which may
     /// evaluate it other than once.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]

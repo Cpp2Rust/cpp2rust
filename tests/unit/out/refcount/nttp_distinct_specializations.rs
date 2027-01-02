@@ -16,7 +16,7 @@ pub struct S_2_ {
 }
 impl S_2_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (this.with(|__s| __s.v) - this.with(|__s| __s.w));
     }
 }
@@ -28,7 +28,7 @@ pub struct S_1_ {
 }
 impl S_1_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (this.with(|__s| __s.v) * 1);
     }
 }
@@ -40,7 +40,7 @@ pub struct S_3_ {
 }
 impl S_3_ {
     pub fn get(this: LvalueRef<Const<Self>>) -> i32 {
-        let this = this.as_pointer();
+        let this = this.const_cast();
         return (this.with(|__s| __s.v) * 3);
     }
 }

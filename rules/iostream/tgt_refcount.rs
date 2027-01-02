@@ -31,7 +31,3 @@ fn f2() -> Ptr<::std::fs::File> {
 fn f3() -> Ptr<::std::fs::File> {
     libcc2rs::cin()
 }
-
-fn f4(a0: LvalueRef<::std::fs::File>) -> i32 {
-    a0.as_pointer().with_mut(libcc2rs::istream_get)
-}

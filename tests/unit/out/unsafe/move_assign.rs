@@ -121,14 +121,14 @@ unsafe fn main_0() -> i32 {
     ));
     {
         temporary!(__tmp_3: MoveOnly = ZeroInitialization::zero_init());
-        CxxVector::push_back_rvalue(
+        CxxVector::push_back(
             (&mut vec_).bind_lvalue(),
             (temporary!(__tmp_3, MoveOnly::constructor_1(&raw mut __tmp_3, 7))).bind_rvalue(),
         )
     };
     object!(d, MoveOnly::constructor_1(8));
-    assign!((*CxxVector::element((&mut vec_).bind_lvalue(), (0_usize))) = RvalueRef(d));
-    assert!((((*CxxVector::element((&mut vec_).bind_lvalue(), (0_usize))).v) == (8)));
+    assign!((*(vec_).element((0_usize))) = RvalueRef(d));
+    assert!((((*(vec_).element((0_usize))).v) == (8)));
     assert!(((d.v) == (0)));
     let mut m: ConstMoveAssign = <ConstMoveAssign>::default();
     let mut m1: ConstMoveAssign = <ConstMoveAssign>::default();

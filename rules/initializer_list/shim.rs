@@ -24,25 +24,16 @@ impl<T: ByteRepr> CxxInitializerList<T> {
         Self::new(Ptr::null(), 0)
     }
 
-    pub fn size(this: LvalueRef<Const<Self>>) -> usize
-    where
-        T: ByteRepr,
-    {
-        this.as_pointer().with(|l| l.len)
+    pub fn size(&self) -> usize {
+        self.len
     }
 
-    pub fn begin(this: LvalueRef<Const<Self>>) -> Ptr<T>
-    where
-        T: ByteRepr,
-    {
-        this.as_pointer().with(|l| l.elems.clone())
+    pub fn begin(&self) -> Ptr<T> {
+        self.elems.clone()
     }
 
-    pub fn end(this: LvalueRef<Const<Self>>) -> Ptr<T>
-    where
-        T: ByteRepr,
-    {
-        this.as_pointer().with(|l| l.elems.offset(l.len))
+    pub fn end(&self) -> Ptr<T> {
+        self.elems.offset(self.len)
     }
 
     fn shared(this: LvalueRef<Const<Self>>) -> Self
@@ -125,23 +116,16 @@ impl<T> CxxInitializerListUnsafe<T> {
         }
     }
 
-    /// # Safety
-    /// `this` points to a live list.
-    pub unsafe fn size(this: LvalueRefUnsafe<Const<Self>>) -> usize {
-        unsafe { (*this.as_const_ptr()).len }
+    pub fn size(&self) -> usize {
+        self.len
     }
 
-    /// # Safety
-    /// `this` points to a live list.
-    pub unsafe fn begin(this: LvalueRefUnsafe<Const<Self>>) -> *const T {
-        unsafe { (*this.as_const_ptr()).elems }
+    pub fn begin(&self) -> *const T {
+        self.elems
     }
 
-    /// # Safety
-    /// `this` points to a live list.
-    pub unsafe fn end(this: LvalueRefUnsafe<Const<Self>>) -> *const T {
-        let list = unsafe { &*this.as_const_ptr() };
-        list.elems.wrapping_add(list.len)
+    pub fn end(&self) -> *const T {
+        self.elems.wrapping_add(self.len)
     }
 }
 

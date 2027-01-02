@@ -46,7 +46,7 @@ pub unsafe fn test_2() {
         temporary!(__tmp_1: *mut i32 = ZeroInitialization::zero_init());
         {
             Constructor::construct((v), ());
-            let mut __pos = CxxVector::<Foo, CxxAllocator<Foo>>::end((v).bind_lvalue());
+            let mut __pos = (*(v)).end();
             CxxVector::<Foo, CxxAllocator<Foo>>::insert_iterators(
                 (v).bind_lvalue(),
                 ParameterObject::bind(&raw mut __pos),
@@ -57,9 +57,8 @@ pub unsafe fn test_2() {
         }
     });
     assert!(
-        ((((CxxVector::size((&mut v).bind_lvalue_const())) == (5_usize))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))).v) == (1)))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), (4_usize))).v) == (5)))
+        (((((v).size()) == (5_usize)) && (((*(v).element((0_usize))).v) == (1)))
+            && (((*(v).element((4_usize))).v) == (5)))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_0)) == (5)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (0)));
@@ -71,7 +70,7 @@ pub unsafe fn test_3() {
         let mut k: i32 = 1;
         'loop_: while ((k) <= (5)) {
             'for_body: {
-                (*(src).subscript(&(k), || 0_i32)) = ((k) * (10));
+                (*(src).subscript((&k), || 0_i32)) = ((k) * (10));
             }
             k.prefix_inc();
         }
@@ -83,7 +82,7 @@ pub unsafe fn test_3() {
         temporary!(__tmp_3: BidirectionalIterator<(i32, i32)> = ZeroInitialization::zero_init());
         {
             Constructor::construct((v), ());
-            let mut __pos = CxxVector::<Foo, CxxAllocator<Foo>>::end((v).bind_lvalue());
+            let mut __pos = (*(v)).end();
             CxxVector::<Foo, CxxAllocator<Foo>>::insert_iterators(
                 (v).bind_lvalue(),
                 ParameterObject::bind(&raw mut __pos),
@@ -93,9 +92,8 @@ pub unsafe fn test_3() {
         }
     });
     assert!(
-        ((((CxxVector::size((&mut v).bind_lvalue_const())) == (5_usize))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))).v) == (10)))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), (4_usize))).v) == (50)))
+        (((((v).size()) == (5_usize)) && (((*(v).element((0_usize))).v) == (10)))
+            && (((*(v).element((4_usize))).v) == (50)))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_0)) == (5)));
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut moves_1)) == (0)));
@@ -149,7 +147,7 @@ pub unsafe fn test_4() {
         temporary!(__tmp_5: p10_input_iterators_Input = ZeroInitialization::zero_init());
         {
             Constructor::construct((v), ());
-            let mut __pos = CxxVector::<Foo, CxxAllocator<Foo>>::end((v).bind_lvalue());
+            let mut __pos = (*(v)).end();
             CxxVector::<Foo, CxxAllocator<Foo>>::insert_iterators(
                 (v).bind_lvalue(),
                 ParameterObject::bind(&raw mut __pos),
@@ -169,9 +167,8 @@ pub unsafe fn test_4() {
         }
     });
     assert!(
-        ((((CxxVector::size((&mut v).bind_lvalue_const())) == (5_usize))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))).v) == (1)))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), (4_usize))).v) == (5)))
+        (((((v).size()) == (5_usize)) && (((*(v).element((0_usize))).v) == (1)))
+            && (((*(v).element((4_usize))).v) == (5)))
     );
     assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut constructions_0)) == (5)));
 }
@@ -258,7 +255,7 @@ pub unsafe fn test_6() {
         temporary!(__tmp_7: p10_non_trivial_input_iterators_Input = ZeroInitialization::zero_init());
         {
             Constructor::construct((v), ());
-            let mut __pos = CxxVector::<Foo, CxxAllocator<Foo>>::end((v).bind_lvalue());
+            let mut __pos = (*(v)).end();
             CxxVector::<Foo, CxxAllocator<Foo>>::insert_iterators(
                 (v).bind_lvalue(),
                 ParameterObject::bind(&raw mut __pos),
@@ -282,9 +279,8 @@ pub unsafe fn test_6() {
         }
     });
     assert!(
-        ((((CxxVector::size((&mut v).bind_lvalue_const())) == (3_usize))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))).v) == (1)))
-            && (((*CxxVector::element((&mut v).bind_lvalue(), (2_usize))).v) == (3)))
+        (((((v).size()) == (3_usize)) && (((*(v).element((0_usize))).v) == (1)))
+            && (((*(v).element((2_usize))).v) == (3)))
     );
     assert!(
         (((first.p) == (src.as_mut_ptr()))

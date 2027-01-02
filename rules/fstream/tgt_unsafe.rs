@@ -50,7 +50,7 @@ unsafe fn f5(a0: *const libc::c_char) -> ::std::fs::File {
     .unwrap()
 }
 
-fn f6(a0: ::std::fs::File) -> ::std::fs::File {
+fn f6(a0: &::std::fs::File) -> ::std::fs::File {
     a0.try_clone().unwrap()
 }
 

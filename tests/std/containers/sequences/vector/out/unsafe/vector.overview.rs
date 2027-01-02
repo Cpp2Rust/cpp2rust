@@ -15,7 +15,7 @@ pub unsafe fn test_0() {
                 .bind_parameter_object(),
         )
     ));
-    let mut x: i32 = (*CxxVector::element((&mut v).bind_lvalue(), (1_usize)));
+    let mut x: i32 = (*(v).element((1_usize)));
     assert!(((x) == (2)));
 }
 pub unsafe fn test_1() {
@@ -28,7 +28,7 @@ pub unsafe fn test_1() {
     ));
     object!(a, (CxxAllocator<i32>), |a| Constructor::construct(
         (a),
-        (CxxVector::get_allocator((&mut v).bind_lvalue_const()),)
+        ((v).get_allocator(),)
     ));
     object!(w, (CxxVector<i32>), |w| Constructor::construct(
         (w),
@@ -38,10 +38,7 @@ pub unsafe fn test_1() {
             (&mut a).bind_lvalue_const()
         )
     ));
-    assert!(
-        (((CxxVector::size((&mut w).bind_lvalue_const())) == (2_usize))
-            && ((*CxxVector::element((&mut w).bind_lvalue(), (1_usize))) == (5)))
-    );
+    assert!(((((w).size()) == (2_usize)) && ((*(w).element((1_usize))) == (5))));
 }
 pub unsafe fn test_2() {
     object!(v, (CxxVector<i32>), |v| Constructor::construct(
@@ -51,9 +48,9 @@ pub unsafe fn test_2() {
                 .bind_parameter_object(),
         )
     ));
-    let mut p: *mut i32 = CxxVector::data((&mut v).bind_lvalue());
+    let mut p: *mut i32 = (v).data();
     (*p) = 7;
-    assert!(((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))) == (7)));
+    assert!(((*(v).element((0_usize))) == (7)));
     p.prefix_inc();
     assert!(((*p) == (2)));
 }
@@ -65,7 +62,7 @@ pub unsafe fn test_3() {
                 .bind_parameter_object(),
         )
     ));
-    let mut p: *const i32 = CxxVector::data_const((&v).bind_lvalue_const());
+    let mut p: *const i32 = (v).data();
     assert!((((*p.offset((0) as isize)) == (1)) && ((*p.offset((2) as isize)) == (3))));
 }
 pub unsafe fn test_4() {
@@ -76,10 +73,10 @@ pub unsafe fn test_4() {
                 .bind_parameter_object(),
         )
     ));
-    let r: *mut i32 = &mut (*CxxVector::element((&mut v).bind_lvalue(), (1_usize)));
+    let r: *mut i32 = &mut (*(v).element((1_usize)));
     (*r) = 8;
-    assert!(((*CxxVector::element((&mut v).bind_lvalue(), (1_usize))) == (8)));
-    (*CxxVector::element((&mut v).bind_lvalue(), (1_usize))) = 9;
+    assert!(((*(v).element((1_usize))) == (8)));
+    (*(v).element((1_usize))) = 9;
     assert!(((*r) == (9)));
 }
 pub unsafe fn test_5() {
@@ -90,9 +87,9 @@ pub unsafe fn test_5() {
                 .bind_parameter_object(),
         )
     ));
-    let r: *const i32 = &(*CxxVector::element((&mut v).bind_lvalue(), (2_usize)));
+    let r: *const i32 = &(*(v).element((2_usize)));
     assert!(((*r) == (3)));
-    (*CxxVector::element((&mut v).bind_lvalue(), (2_usize))) = 6;
+    (*(v).element((2_usize))) = 6;
     assert!(((*r) == (6)));
 }
 pub unsafe fn test_6() {
@@ -103,11 +100,11 @@ pub unsafe fn test_6() {
                 .bind_parameter_object(),
         )
     ));
-    let mut n: usize = CxxVector::size((&mut v).bind_lvalue_const());
+    let mut n: usize = (v).size();
     assert!(((n) == (3_usize)));
     n = 0_usize;
     n.prefix_dec();
-    assert!(((n) > (CxxVector::size((&mut v).bind_lvalue_const()))));
+    assert!(((n) > ((v).size())));
 }
 pub unsafe fn test_7() {
     let mut d: isize = 0_isize;
@@ -124,9 +121,9 @@ pub unsafe fn test_8() {
                 .bind_parameter_object(),
         )
     ));
-    let mut it: RandomAccessIterator<i32> = CxxVector::begin((&mut v).bind_lvalue());
+    let mut it: RandomAccessIterator<i32> = (v).begin();
     (*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32)) = 5;
-    assert!(((*CxxVector::element((&mut v).bind_lvalue(), (0_usize))) == (5)));
+    assert!(((*(v).element((0_usize))) == (5)));
     PrefixIncrement::prefix_increment((&mut it).bind_lvalue()).as_ptr();
     assert!(
         ((*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *mut i32))
@@ -140,7 +137,7 @@ pub unsafe fn test_8() {
     assert!(
         (Cpp17EqualityComparable::is_equal(
             (&mut it).bind_lvalue_const(),
-            (&mut (CxxVector::end((&mut v).bind_lvalue()))).bind_lvalue_const()
+            (&mut ((v).end())).bind_lvalue_const()
         ))
     );
 }
@@ -152,7 +149,7 @@ pub unsafe fn test_9() {
                 .bind_parameter_object(),
         )
     ));
-    let mut it: RandomAccessIterator<i32> = CxxVector::begin_const((&mut v).bind_lvalue_const());
+    let mut it: RandomAccessIterator<i32> = (v).begin();
     assert!(
         ((*((Indirection::indirection((&mut it).bind_lvalue_const())).as_ptr() as *const i32))
             == (1))
@@ -170,7 +167,7 @@ pub unsafe fn test_9() {
     assert!(
         (Cpp17EqualityComparable::is_equal(
             (&mut it).bind_lvalue_const(),
-            (&mut (CxxVector::end_const((&mut v).bind_lvalue_const()))).bind_lvalue_const()
+            (&mut ((v).end())).bind_lvalue_const()
         ))
     );
 }

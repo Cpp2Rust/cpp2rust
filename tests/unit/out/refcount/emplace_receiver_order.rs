@@ -13,10 +13,12 @@ pub fn select_rows_0(
     calls.with_mut(|__v| {
         __v.prefix_inc();
     });
-    CxxVector::element(
-        (CxxVector::element(((rows).clone()).bind_lvalue(), (0_usize))).bind_lvalue(),
-        (2_usize),
-    )
+    ({
+        (*({ (*rows.upgrade().deref()).element((0_usize)) })
+            .upgrade()
+            .deref())
+        .element((2_usize))
+    })
     .write(9);
     return rows;
 }
@@ -31,11 +33,11 @@ fn main_0() -> i32 {
             'for_body: {
                 object!(rows, (CxxVector<CxxVector<i32>>), |rows| {
                     temporary!(__tmp_0: Value<Box<[ CxxVector<i32> ]> > = Rc::new(RefCell::new((0..1).map(|_| ZeroInitialization::zero_init()).collect())));
-                    Constructor::construct(
+                    CxxVector::construct(
                         (rows.clone()),
                         (((Rc::new(RefCell::new(CxxInitializerList::new(
                             (temporary!(__tmp_0, {
-                                Constructor::construct(
+                                CxxVector::construct(
                                     (__tmp_0.as_pointer().decay().offset(0)),
                                     (((Rc::new(RefCell::new(CxxInitializerList::new(
                                         ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3]))))
@@ -65,23 +67,23 @@ fn main_0() -> i32 {
                             ((receiver).clone()).bind_lvalue(),
                             (
                                 <RvalueRef<Ptr<i32>>>::bind(temporary!(
-                                    __tmp_1 = Rc::new(RefCell::new(CxxVector::data(
-                                        (CxxVector::element(
-                                            (rows.as_pointer()).bind_lvalue(),
-                                            (0_usize)
-                                        ))
-                                        .bind_lvalue()
-                                    )))
+                                    __tmp_1 = Rc::new(RefCell::new(
+                                        ({
+                                            (*({ (*rows.borrow()).element((0_usize)) })
+                                                .upgrade()
+                                                .deref())
+                                            .data()
+                                        })
+                                    ))
                                 )),
                                 <RvalueRef<Ptr<i32>>>::bind(temporary!(
                                     __tmp_2 = Rc::new(RefCell::new(
-                                        CxxVector::data(
-                                            (CxxVector::element(
-                                                (rows.as_pointer()).bind_lvalue(),
-                                                (0_usize)
-                                            ))
-                                            .bind_lvalue()
-                                        )
+                                        ({
+                                            (*({ (*rows.borrow()).element((0_usize)) })
+                                                .upgrade()
+                                                .deref())
+                                            .data()
+                                        })
                                         .offset((3) as isize)
                                     ))
                                 )),
@@ -97,23 +99,23 @@ fn main_0() -> i32 {
                                 .bind_lvalue(),
                             (
                                 <RvalueRef<Ptr<i32>>>::bind(temporary!(
-                                    __tmp_3 = Rc::new(RefCell::new(CxxVector::data(
-                                        (CxxVector::element(
-                                            (rows.as_pointer()).bind_lvalue(),
-                                            (0_usize)
-                                        ))
-                                        .bind_lvalue()
-                                    )))
+                                    __tmp_3 = Rc::new(RefCell::new(
+                                        ({
+                                            (*({ (*rows.borrow()).element((0_usize)) })
+                                                .upgrade()
+                                                .deref())
+                                            .data()
+                                        })
+                                    ))
                                 )),
                                 <RvalueRef<Ptr<i32>>>::bind(temporary!(
                                     __tmp_4 = Rc::new(RefCell::new(
-                                        CxxVector::data(
-                                            (CxxVector::element(
-                                                (rows.as_pointer()).bind_lvalue(),
-                                                (0_usize)
-                                            ))
-                                            .bind_lvalue()
-                                        )
+                                        ({
+                                            (*({ (*rows.borrow()).element((0_usize)) })
+                                                .upgrade()
+                                                .deref())
+                                            .data()
+                                        })
                                         .offset((3) as isize)
                                     ))
                                 )),
@@ -123,17 +125,15 @@ fn main_0() -> i32 {
                 }
                 printf!(
                     b"source=%d inserted=%d calls=%d\n",
-                    (CxxVector::element(
-                        (CxxVector::element((rows.as_pointer()).bind_lvalue(), (0_usize)))
-                            .bind_lvalue(),
-                        (2_usize)
-                    )
+                    (({
+                        (*({ (*rows.borrow()).element((0_usize)) }).upgrade().deref())
+                            .element((2_usize))
+                    })
                     .read()),
-                    (CxxVector::element(
-                        (CxxVector::element((rows.as_pointer()).bind_lvalue(), (1_usize)))
-                            .bind_lvalue(),
-                        (2_usize)
-                    )
+                    (({
+                        (*({ (*rows.borrow()).element((1_usize)) }).upgrade().deref())
+                            .element((2_usize))
+                    })
                     .read()),
                     (*calls.borrow())
                 );
@@ -162,23 +162,12 @@ impl
         let args_3 = args_3.as_pointer();
         &({
             let __p = ((p).to_any()).reinterpret_cast::<CxxVector<i32>>();
-            {
-                temporary!(__tmp_5: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                temporary!(__tmp_6: Value<Ptr< i32 > > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
-                {
-                    Constructor::construct((__p.clone()), ());
-                    let __pos: Value<RandomAccessIterator<i32>> =
-                        Rc::new(RefCell::new(CxxVector::end((__p.clone()).bind_lvalue())));
-                    CxxVector::insert_iterators(
-                        (__p.clone()).bind_lvalue(),
-                        ParameterObject::bind(__pos.as_pointer()),
-                        (temporary!(__tmp_5 = Rc::new(RefCell::new((args_2.read())))))
-                            .bind_parameter_object(),
-                        (temporary!(__tmp_6 = Rc::new(RefCell::new((args_3.read())))))
-                            .bind_parameter_object(),
-                    );
-                }
-            };
+            CxxVector::construct_range(
+                (__p.clone()),
+                ((Rc::new(RefCell::new((args_2.read())))).as_pointer()).bind_parameter_object(),
+                ((Rc::new(RefCell::new((args_3.read())))).as_pointer()).bind_parameter_object(),
+                (),
+            );
             __p
         });
     }
