@@ -59,9 +59,12 @@ bool CanUnbox(clang::ASTContext &ctx, const clang::VarDecl *decl) {
          !IsVaListType(decl->getType());
 }
 
+// An object is also translated to itself when a member of its base class is
+// used, e.g., std::vector::get_allocator in libstdc++.
 template <typename E> E *IgnoreNoOpCasts(E *expr) {
   while (auto *cast = clang::dyn_cast<clang::ImplicitCastExpr>(expr)) {
-    if (cast->getCastKind() != clang::CK_NoOp) {
+    if (cast->getCastKind() != clang::CK_NoOp &&
+        cast->getCastKind() != clang::CK_UncheckedDerivedToBase) {
       break;
     }
     expr = cast->getSubExpr();
@@ -159,6 +162,11 @@ public:
                             DataRecursionQueue *queue = nullptr) {
     return TraverseSynOrSemInitListExpr(
         expr->isSemanticForm() ? expr : expr->getSemanticForm(), queue);
+  }
+
+  // The bound of an array is a constant, so the variables in it aren't used.
+  bool TraverseConstantArrayTypeLoc(clang::ConstantArrayTypeLoc loc, bool) {
+    return TraverseTypeLoc(loc.getElementLoc());
   }
 
   bool TraverseDecltypeTypeLoc(clang::DecltypeTypeLoc, bool) { return true; }

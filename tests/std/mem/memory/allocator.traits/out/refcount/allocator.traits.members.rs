@@ -198,27 +198,21 @@ pub fn test_8() {
         (v.as_pointer()).bind_lvalue(),
         ((Rc::new(RefCell::new(1))).as_pointer()).bind_rvalue(),
     );
-    object!(u, (CxxVector<i32, Alloc_int_>), |u| CxxVector::construct(
-        (u.clone()),
-        ((v.as_pointer()).bind_lvalue_const(),)
-    ));
+    object!(mut u, (CxxVector<i32, Alloc_int_>), |u| {
+        CxxVector::construct((u), ((v.as_pointer()).bind_lvalue_const(),))
+    });
     {
         temporary!(__tmp_0: Value<Alloc_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (temporary!(
                 __tmp_0,
-                Constructor::construct((__tmp_0.as_pointer()), ((*u.borrow()).get_allocator(),))
+                Constructor::construct((__tmp_0.as_pointer()), ((u).get_allocator(),))
             )
             .with(|__s| __s.id)
                 == 3)
         )
     };
-    assert!(
-        ({
-            ((*u.borrow()).size() == 1_usize)
-                && ((({ (*u.borrow()).element((0_usize)) }).read()) == 1)
-        })
-    );
+    assert!((((u).size() == 1_usize) && (((u).element((0_usize)).read()) == 1)));
 }
 thread_local!(
     pub static allocator_constructed_9: Value<i32> = Rc::new(RefCell::new(0));
@@ -443,15 +437,15 @@ pub fn test_15() {
     object!(v, (CxxVector<i32, FullAlloc_int_>), |v| {
         CxxVector::construct((v.clone()), ())
     });
-    object!(u, (CxxVector<i32, FullAlloc_int_>), |u| {
-        CxxVector::construct((u.clone()), ((v.as_pointer()).bind_lvalue_const(),))
+    object!(mut u, (CxxVector<i32, FullAlloc_int_>), |u| {
+        CxxVector::construct((u), ((v.as_pointer()).bind_lvalue_const(),))
     });
     {
         temporary!(__tmp_2: Value<FullAlloc_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         assert!(
             (temporary!(
                 __tmp_2,
-                Constructor::construct((__tmp_2.as_pointer()), ((*u.borrow()).get_allocator(),))
+                Constructor::construct((__tmp_2.as_pointer()), ((u).get_allocator(),))
             )
             .with(|__s| __s.id)
                 == 1)

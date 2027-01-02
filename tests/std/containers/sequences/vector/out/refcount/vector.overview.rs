@@ -20,8 +20,8 @@ pub fn test_0() {
     assert!((x == 2));
 }
 pub fn test_1() {
-    object!(v, (CxxVector<i32>), |v| CxxVector::construct(
-        (v.clone()),
+    object!(mut v, (CxxVector<i32>), |v| CxxVector::construct(
+        (v),
         (((Rc::new(RefCell::new(CxxInitializerList::new(
             ((Rc::new(RefCell::new(Box::<[_]>::from([1, 2, 3,])))).decay()),
             3
@@ -31,7 +31,7 @@ pub fn test_1() {
     ));
     object!(a, (CxxAllocator<i32>), |a| Constructor::construct(
         (a.clone()),
-        ((*v.borrow()).get_allocator(),)
+        ((v).get_allocator(),)
     ));
     object!(mut w, (CxxVector<i32>), |w| CxxVector::construct(
         (w),

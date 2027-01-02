@@ -395,10 +395,10 @@ pub fn test_14() {
     assert!((empty_allocations_12.with(|rc| *rc.borrow()) == 2));
 }
 pub fn test_15() {
-    object!(u, (CxxVector<i32, Alloc_int_>), |u| {
+    object!(mut u, (CxxVector<i32, Alloc_int_>), |u| {
         temporary!(__tmp_3: Value<Alloc_int_ > = Rc::new(RefCell::new(ZeroInitialization::zero_init())));
         CxxVector::construct(
-            (u.clone()),
+            (u),
             (
                 (temporary!(__tmp_3, Alloc_int_::constructor_2(__tmp_3.as_pointer(), 7)))
                     .bind_lvalue_const(),
@@ -410,7 +410,7 @@ pub fn test_15() {
         assert!(
             (temporary!(
                 __tmp_4,
-                Constructor::construct((__tmp_4.as_pointer()), ((*u.borrow()).get_allocator(),))
+                Constructor::construct((__tmp_4.as_pointer()), ((u).get_allocator(),))
             )
             .with(|__s| __s.id)
                 == 7)
@@ -423,10 +423,7 @@ pub fn test_15() {
             ({
                 temporary!(
                     __tmp_5,
-                    Constructor::construct(
-                        (__tmp_5.as_pointer()),
-                        ((*u.borrow()).get_allocator(),)
-                    )
+                    Constructor::construct((__tmp_5.as_pointer()), ((u).get_allocator(),))
                 );
                 temporary!(__tmp_6, Alloc_int_::constructor_2(__tmp_6.as_pointer(), 7));
                 operator_eq_3(
