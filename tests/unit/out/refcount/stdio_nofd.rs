@@ -84,6 +84,8 @@ pub fn test_fputc_fputs_0() {
             (3_usize)
         ) == 0)
     );
+    assert!((fprintf!((fp).clone(), b"%d", 7) < 0));
+    assert!(((fp).with(|__f| __f.err) as i32 != 0));
     assert!(
         ({
             let __r = (fp).with(|__f| __f.close());
@@ -784,6 +786,7 @@ pub fn test_setvbuf_7() {
             false => -1,
         } >= 0)
     );
+    assert!((fprintf!((fp).clone(), b"%d", 42) == 2));
     assert!(
         ({
             let __r = (fp).with(|__f| __f.close());

@@ -33,7 +33,11 @@ thread_local! {
 // Like C's `fprintf`: writes `fmt`, formatted with `va`, to `stream`.
 pub fn fprintf(stream: Ptr<CFile>, fmt: Ptr<i8>, va: &[VaArg]) -> i32 {
     let s = fmt.with_c_bytes(|fmt| crate::format_c(fmt, va));
-    stream.with_mut(|f| f.write(&s)) as i32
+    if stream.with_mut(|f| f.write(&s)) == s.len() {
+        s.len() as i32
+    } else {
+        -1
+    }
 }
 
 // `fprintf` and `printf` with a literal format, which the converter emits so
