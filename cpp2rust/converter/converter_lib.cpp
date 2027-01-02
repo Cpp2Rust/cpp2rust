@@ -3366,6 +3366,22 @@ std::vector<SwitchArm> AnalyzeSwitchArms(clang::CompoundStmt *body) {
   return arms;
 }
 
+bool IsDivergingFunction(const clang::FunctionDecl *decl) {
+  if (!decl->getReturnType()->isVoidType() || decl->isMain() ||
+      decl->isOverloadedOperator() ||
+      clang::isa<clang::CXXConstructorDecl, clang::CXXDestructorDecl,
+                 clang::CXXConversionDecl>(decl)) {
+    return false;
+  }
+  if (auto *method = clang::dyn_cast<clang::CXXMethodDecl>(decl);
+      method && method->isVirtual()) {
+    return false;
+  }
+  return llvm::any_of(decl->redecls(), [](const clang::FunctionDecl *redecl) {
+    return redecl->isNoReturn();
+  });
+}
+
 bool CompoundHasTopLevelLabel(const clang::CompoundStmt *compound) {
   for (const auto *child : compound->body()) {
     if (clang::isa<clang::LabelStmt>(child)) {

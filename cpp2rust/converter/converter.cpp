@@ -876,10 +876,55 @@ void Converter::ConvertGotoBlock(clang::CompoundStmt *body) {
   StrCat(token::kSemiColon);
 }
 
+static constexpr char kNoreturnPanic[] =
+    R"(panic!("ub: noreturn function returns"))";
+
+// The last statement of a function body that is run sequentially, without jumps
+// to its labels.
+static const clang::Stmt *GetLastStmt(const clang::Stmt *body) {
+  auto *compound = clang::dyn_cast<clang::CompoundStmt>(body);
+  return compound && !compound->body_empty() &&
+                 !CompoundHasTopLevelLabel(compound)
+             ? compound->body_back()
+             : nullptr;
+}
+
+static bool EndsWithReturn(const clang::Stmt *body) {
+  return llvm::isa_and_nonnull<clang::ReturnStmt>(GetLastStmt(body));
+}
+
+bool Converter::IsDivergingCall(const clang::Stmt *stmt) {
+  auto *expr = clang::dyn_cast_or_null<clang::Expr>(stmt);
+  auto *call = expr ? clang::dyn_cast<clang::CallExpr>(
+                          expr->IgnoreUnlessSpelledInSource())
+                    : nullptr;
+  auto *callee = call ? call->getDirectCallee() : nullptr;
+  if (!callee) {
+    return false;
+  }
+  if (Mapper::Contains(ctx_, call)) {
+    const auto *rule = RuleRegistry::GetExprRule(ctx_, call);
+    return rule && rule->return_type.type == "!";
+  }
+  return IsUserDefinedDecl(callee) && IsDivergingFunction(callee);
+}
+
+bool Converter::EndsWithDivergingCall(const clang::Stmt *body) {
+  return IsDivergingCall(GetLastStmt(body));
+}
+
 void Converter::ConvertFunctionBody(clang::FunctionDecl *decl) {
   ConvertBodyStmts(decl->getBody());
   if (auto *dtor = clang::dyn_cast<clang::CXXDestructorDecl>(decl)) {
     StrCat(DestroyMembers(dtor->getParent()));
+  }
+  if (IsDivergingFunction(decl)) {
+    // A return statement is translated to a panic.
+    if (!EndsWithReturn(decl->getBody()) &&
+        !EndsWithDivergingCall(decl->getBody())) {
+      StrCat(kNoreturnPanic);
+    }
+    return;
   }
   if (decl->getReturnType()->isVoidType()) {
     return;
@@ -894,8 +939,7 @@ void Converter::ConvertFunctionBody(clang::FunctionDecl *decl) {
   if (!compound || compound->body_empty()) {
     return;
   }
-  if (CompoundHasTopLevelLabel(compound) ||
-      !clang::isa<clang::ReturnStmt>(compound->body_back())) {
+  if (!EndsWithReturn(compound) && !EndsWithDivergingCall(compound)) {
     StrCat(R"(panic!("ub: non-void function does not return a value"))");
   }
 }
@@ -1986,7 +2030,12 @@ bool Converter::VisitReturnStmt(clang::ReturnStmt *stmt) {
     ConvertVarInit(return_type, stmt->getRetValue());
   } else {
     Convert(stmt->getRetValue());
-    StrCat(token::kSemiColon, keyword::kReturn, token::kSemiColon);
+    StrCat(token::kSemiColon);
+    if (!IsDivergingFunction(curr_function_)) {
+      StrCat(keyword::kReturn, token::kSemiColon);
+    } else if (!IsDivergingCall(stmt->getRetValue())) {
+      StrCat(kNoreturnPanic, token::kSemiColon);
+    }
   }
   return false;
 }
@@ -2724,10 +2773,17 @@ void Converter::ConvertFunctionToFunctionPointer(
                               method->getParent()->getLambdaCallOperator());
     return;
   }
-  EmitFresh(std::format(
-      "Some({} as {} {})", GetFunctionRefName(fn_decl), keyword_unsafe_,
-      ConvertFunctionPointerType(
-          fn_decl->getType()->getAs<clang::FunctionProtoType>())));
+  auto type = ConvertFunctionPointerType(
+      fn_decl->getType()->getAs<clang::FunctionProtoType>());
+  auto name = GetFunctionRefName(fn_decl);
+  if (IsDivergingFunction(fn_decl)) {
+    // Not returning isn't part of the type in C. `!` and () are ABI-compatible.
+    EmitFresh(
+        std::format("Some(std::mem::transmute::<{0} {1} -> !, {0} {1}>({2}))",
+                    keyword_unsafe_, type, name));
+    return;
+  }
+  EmitFresh(std::format("Some({} as {} {})", name, keyword_unsafe_, type));
 }
 
 Converter::CallInfo Converter::CollectCallInfo(clang::CallExpr *expr) {
@@ -6419,6 +6475,10 @@ void Converter::ConvertParamList(llvm::ArrayRef<clang::ParmVarDecl *> params,
 
 void Converter::ConvertFunctionReturnType(clang::FunctionDecl *decl) {
   auto return_type = decl->getReturnType();
+  if (IsDivergingFunction(decl)) {
+    StrCat(token::kArrow, '!');
+    return;
+  }
   if (return_type->isVoidType() || UsesReturnSlot(return_type)) {
     return;
   }

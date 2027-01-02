@@ -1362,11 +1362,16 @@ void ConverterRefCount::ConvertFunctionToFunctionPointer(
     MarkFresh();
     return;
   }
-  EmitFresh(
-      std::format("FnPtr::<{}>::new({})",
-                  ConvertFunctionPointerType(
-                      fn_decl->getType()->getAs<clang::FunctionProtoType>()),
-                  GetFunctionRefName(fn_decl)));
+  auto type = ConvertFunctionPointerType(
+      fn_decl->getType()->getAs<clang::FunctionProtoType>());
+  auto name = GetFunctionRefName(fn_decl);
+  if (IsDivergingFunction(fn_decl)) {
+    // Not returning isn't part of the type in C. The cast keeps the address.
+    EmitFresh(
+        std::format("FnPtr::<{0} -> !>::new({1}).cast::<{0}>()", type, name));
+    return;
+  }
+  EmitFresh(std::format("FnPtr::<{}>::new({})", type, name));
 }
 
 void ConverterRefCount::ConvertEqualsNullPtr(clang::Expr *expr) {

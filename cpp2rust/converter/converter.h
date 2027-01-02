@@ -176,6 +176,12 @@ public:
 
   virtual void ConvertFunctionBody(clang::FunctionDecl *decl);
 
+  // Whether stmt is a call that is translated to one of type `!`.
+  bool IsDivergingCall(const clang::Stmt *stmt);
+
+  // Whether body ends with a call of type `!`, and so can be of any type.
+  bool EndsWithDivergingCall(const clang::Stmt *body);
+
   void ConvertGotoBlock(clang::CompoundStmt *body);
 
   void ConvertBody(clang::Stmt *body);

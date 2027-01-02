@@ -35,6 +35,70 @@ pub unsafe fn make_pair_5(mut n: usize) -> pair {
     };
     return p;
 }
+pub static mut handled_6: std::cell::LazyCell<i32> = std::cell::LazyCell::new(|| unsafe { 0 });
+pub unsafe fn die_7(mut code: i32) -> ! {
+    libcc2rs::cpp2rust_exit(((code) - (code)));
+}
+pub unsafe fn die_twice_8(mut code: i32) -> ! {
+    die_7(code);
+}
+pub unsafe fn die_in_loop_9(mut code: i32) -> ! {
+    'loop_: while true {
+        if ((code) > (0)) {
+            die_7(code);
+        }
+        code.postfix_inc();
+    }
+    panic!("ub: noreturn function returns")
+}
+pub unsafe fn die_in_return_10(mut code: i32) -> ! {
+    if ((code) > (0)) {
+        die_7(code);
+    }
+    std::process::abort();
+}
+pub unsafe fn handle_11(mut code: i32) {
+    (*std::cell::LazyCell::force_mut(&mut *&raw mut handled_6)) += code;
+}
+pub unsafe fn user_function_12(mut x: i32) -> i32 {
+    if ((x) > (0)) {
+        return x;
+    }
+    die_twice_8(x);
+}
+pub unsafe fn library_function_13(mut x: i32) -> i32 {
+    if ((x) > (0)) {
+        return x;
+    }
+    libcc2rs::cpp2rust_exit((1));
+}
+pub unsafe fn not_last_14(mut x: i32) -> i32 {
+    if ((x) > (0)) {
+        return x;
+    } else {
+        die_in_loop_9(x);
+    }
+    panic!("ub: non-void function does not return a value")
+}
+pub unsafe fn in_expression_15(mut x: i32) -> i32 {
+    return if ((x) > (0)) {
+        x
+    } else {
+        {
+            die_in_return_10(x);
+            0
+        }
+    };
+}
+pub static mut global_handler_16: std::cell::LazyCell<Option<unsafe fn(i32)>> =
+    std::cell::LazyCell::new(|| unsafe {
+        Some(std::mem::transmute::<unsafe fn(i32) -> !, unsafe fn(i32)>(
+            die_7,
+        ))
+    });
+pub unsafe fn call_17(mut h: Option<unsafe fn(i32)>, mut code: i32) {
+    (h).unwrap()(code);
+}
 pub fn main() {
     unsafe {
         __cpp2rust_init_globals();
@@ -87,6 +151,36 @@ unsafe fn main_0() -> i32 {
     let mut q: pair = (make).unwrap()(5_u64);
     assert!(((q.a) == (5)));
     assert!(((q.b) == (10)));
-    return 0;
+    assert!(((user_function_12(1,)) == (1)));
+    assert!(((library_function_13(2,)) == (2)));
+    assert!(((not_last_14(3,)) == (3)));
+    assert!(((in_expression_15(4,)) == (4)));
+    let mut h: Option<unsafe fn(i32)> = Some(handle_11 as unsafe fn(i32));
+    (h).unwrap()(5);
+    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut handled_6)) == (5)));
+    assert!(
+        ((h) != (Some(std::mem::transmute::<unsafe fn(i32) -> !, unsafe fn(i32)>(
+            die_7
+        ))))
+    );
+    h = Some(std::mem::transmute::<unsafe fn(i32) -> !, unsafe fn(i32)>(
+        die_7,
+    ));
+    assert!(
+        ((h) == (Some(std::mem::transmute::<unsafe fn(i32) -> !, unsafe fn(i32)>(
+            die_7
+        ))))
+    );
+    assert!(((h) == (*std::cell::LazyCell::force_mut(&mut *&raw mut global_handler_16))));
+    assert!(
+        ((h) != (Some(std::mem::transmute::<unsafe fn(i32) -> !, unsafe fn(i32)>(
+            die_twice_8
+        )) as Option<unsafe fn(i32)>))
+    );
+    call_17(h, 6);
+    return 1;
 }
-pub unsafe fn __cpp2rust_init_globals() {}
+pub unsafe fn __cpp2rust_init_globals() {
+    std::cell::LazyCell::force(&*&raw const handled_6);
+    std::cell::LazyCell::force(&*&raw const global_handler_16);
+}

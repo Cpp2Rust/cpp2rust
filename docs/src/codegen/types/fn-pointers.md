@@ -72,3 +72,34 @@ function, so a pointer stays equal to itself after being cast.
 
 A lambda is also an `FnPtr`, so a capture-less lambda assigned to a function
 pointer is the lambda itself (see [Lambdas](./lambdas.md)).
+
+## Functions that don't return
+
+A `void` function declared `noreturn` is translated to one that returns `!`, so
+the code after a call to it doesn't have to produce a value:
+
+```cpp
+[[noreturn]] void die(int code) { exit(code); }
+```
+
+```rust
+pub fn die_0(mut code: i32) -> ! {
+    libcc2rs::cpp2rust_exit((code));
+}
+```
+
+If the function may return, which is undefined behavior, it panics instead.
+Virtual methods and operators declared `noreturn` return `()`, like those that
+they override or that implement the same trait.
+
+Not returning is not part of the type of a function in C++, but `fn(i32) -> !`
+and `fn(i32)` are unrelated types in Rust. Hence, a pointer to such a function
+is converted to the type without `!`. The conversion keeps the address of the
+function, by which pointers are compared:
+
+```rust
+// refcount
+FnPtr::<fn(i32) -> !>::new(die_0).cast::<fn(i32)>()
+// unsafe
+Some(std::mem::transmute::<unsafe fn(i32) -> !, unsafe fn(i32)>(die_0))
+```

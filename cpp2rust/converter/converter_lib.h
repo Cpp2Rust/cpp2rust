@@ -599,6 +599,11 @@ std::vector<SwitchArm> AnalyzeSwitchArms(clang::CompoundStmt *body);
 
 bool CompoundHasTopLevelLabel(const clang::CompoundStmt *compound);
 
+// Whether the function is translated to one that returns `!`: a void function
+// declared noreturn. Virtual methods and operators are not, as they implement
+// traits that give their return types.
+bool IsDivergingFunction(const clang::FunctionDecl *decl);
+
 std::string_view Trim(std::string_view s);
 
 void Unwrap(std::string &s, std::string_view prefix, std::string_view suffix);
