@@ -556,7 +556,10 @@ unsafe fn main_0() -> i32 {
     local_vectors_6(true);
     local_vectors_6(false);
     destroys_elements_7();
-    assert!(((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_5)) == (7125)));
+    assert!(
+        (((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_5)) == (7125))
+            || ((*std::cell::LazyCell::force_mut(&mut *&raw mut destroyed_5)) == (7521)))
+    );
     copies_while_pushing_8();
     object!(square, Square::constructor_1());
     let mut shape: *mut dyn Shape = (&mut square as *mut Square);

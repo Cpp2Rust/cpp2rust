@@ -254,7 +254,8 @@ int main() {
   local_vectors(true);
   local_vectors(false);
   destroys_elements();
-  assert(destroyed == 7125);
+  // The order in which a vector destroys its elements is unspecified.
+  assert(destroyed == 7125 || destroyed == 7521);
   copies_while_pushing();
 
   Square square;

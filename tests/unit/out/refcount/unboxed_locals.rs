@@ -602,7 +602,10 @@ fn main_0() -> i32 {
     ({ local_vectors_6(true) });
     ({ local_vectors_6(false) });
     ({ destroys_elements_7() });
-    assert!((destroyed_5.with(|rc| *rc.borrow()) == 7125));
+    assert!(
+        ((destroyed_5.with(|rc| *rc.borrow()) == 7125)
+            || (destroyed_5.with(|rc| *rc.borrow()) == 7521))
+    );
     ({ copies_while_pushing_8() });
     object!(square, Square::constructor_1());
     let mut shape: PtrDyn<dyn Shape> = (square.as_pointer()).to_dyn::<dyn Shape>(|w| w);
