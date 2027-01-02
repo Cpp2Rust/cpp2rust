@@ -144,7 +144,7 @@ impl<'tcx> UseFinder<'tcx> {
         let ExprKind::Call(callee, args) = call.kind else {
             return false;
         };
-        let TyKind::FnDef(callee, _) = *self.typeck.expr_ty(callee).kind() else {
+        let TyKind::FnDef(callee, _) = self.typeck.expr_ty(callee).kind() else {
             return false;
         };
         let Some(index) = args.iter().position(|a| a.hir_id == arg.hir_id) else {

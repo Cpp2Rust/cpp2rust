@@ -126,6 +126,15 @@ DeduceFromArguments(clang::Sema &sema, clang::TemplateParameterList *params,
   for (const auto &arg : pattern) {
     written.push_back(arg.getArgument());
   }
+  // Parameters after a pack can't be written explicitly, and Clang only deduces
+  // from a pack that comes last. libc++'s std::any::emplace has such
+  // parameters.
+  auto pack = llvm::find_if(actual, [](const clang::TemplateArgument &arg) {
+    return arg.getKind() == clang::TemplateArgument::Pack;
+  });
+  if (pack != actual.end()) {
+    actual = actual.take_front(pack - actual.begin() + 1);
+  }
   llvm::SmallVector<clang::DeducedTemplateArgument, 4> deduced(params->size());
   clang::sema::TemplateDeductionInfo info(params->getTemplateLoc());
   if (sema.DeduceTemplateArguments(params, written, actual, info, deduced,
