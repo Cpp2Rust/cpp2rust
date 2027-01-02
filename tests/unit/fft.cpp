@@ -2,6 +2,7 @@
 
 #include <cassert>
 #include <cmath>
+#include <cstdlib>
 #include <memory>
 
 struct Complex {
@@ -80,5 +81,10 @@ int main() {
   assert(narrowed == 7);
   assert(narrowed_ll == 8);
   assert(magnitude<-9>() == 9);
+  // These may be different functions: that of the C++ library and that of C.
+  int i = -10;
+  assert(std::abs(i) == 10);
+  assert(abs(i) == 10);
+  assert(::abs(i - 1) == 11);
   return 0;
 }

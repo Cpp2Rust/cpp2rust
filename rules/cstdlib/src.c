@@ -30,3 +30,5 @@ char *f9(const char *path, char *resolved_path) {
 }
 
 void f10(int a0) { return exit(a0); }
+
+int f11(int a0) { return abs(a0); }

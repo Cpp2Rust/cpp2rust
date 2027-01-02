@@ -70,3 +70,7 @@ unsafe fn f9(a0: *const libc::c_char, a1: *mut libc::c_char) -> *mut libc::c_cha
 fn f10(a0: i32) -> ! {
     libcc2rs::cpp2rust_exit(a0);
 }
+
+fn f11(a0: i32) -> i32 {
+    a0.abs()
+}

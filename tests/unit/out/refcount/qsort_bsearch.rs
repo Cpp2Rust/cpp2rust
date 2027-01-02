@@ -104,6 +104,7 @@ fn main_0() -> i32 {
     }
     .reinterpret_cast::<i32>();
     assert!(((miss).is_null()));
+    assert!(((-3_i32).abs() == 3));
     return 0;
 }
 pub fn __cpp2rust_init_globals() {}

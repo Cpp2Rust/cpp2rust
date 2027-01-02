@@ -335,6 +335,10 @@ unsafe fn main_0() -> i32 {
     assert!(((narrowed) == (7)));
     assert!(((narrowed_ll) == (8)));
     assert!(((magnitude_4()) == (9_i64)));
+    let mut i: i32 = -10_i32;
+    assert!((((i).abs()) == (10)));
+    assert!((((i).abs()) == (10)));
+    assert!(((((i) - (1)).abs()) == (11)));
     return 0;
 }
 impl Constructor<()> for Complex {

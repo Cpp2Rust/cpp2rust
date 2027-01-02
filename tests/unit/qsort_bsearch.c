@@ -24,5 +24,6 @@ int main(void) {
   int *miss = (int *)bsearch(&miss_key, arr, 8, sizeof(int), cmp_int);
   assert(miss == NULL);
 
+  assert(abs(-3) == 3);
   return 0;
 }
